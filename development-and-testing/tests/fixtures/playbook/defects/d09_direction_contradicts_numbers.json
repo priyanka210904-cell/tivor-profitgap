@@ -1,0 +1,11 @@
+{
+ "id": "d09_direction_contradicts_numbers",
+ "what": "A direction word the figures contradict: sales invoiced rose, the text says it fell.",
+ "patches": [
+  {
+   "section": "s1",
+   "old": "Sales invoiced rose from",
+   "new": "Sales invoiced fell from"
+  }
+ ]
+}

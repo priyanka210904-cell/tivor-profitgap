@@ -1,0 +1,76 @@
+# The checked-in definition of the two generated grammar files (02-ARCHITECTURE.md §12.1):
+#   config/placeholder_grammar.v1.json   <- section `placeholder` (04-PIPELINE.md §14.2; 15 §7.9; 16 §11.6)
+#   config/period_grammar.v1.json        <- section `period`      (CLAUDE.md §9.3)
+# Edit THIS file, then run `python development-and-testing/scripts/make_grammars.py`. Never edit the JSON by hand:
+# `make rules` (CI) re-generates both files and fails on any difference.
+# Decision 2026-11-20 (default, owner can change; PROGRESS.md "Deviations"): the pack names the two generated files but
+# not their generator, so one script makes both from this one definition.
+#
+# Expansion done by the generator (and nothing else):
+#   {period}     -> the named group (?P<period><period.token>)
+#   {scenarios}  -> cautious|expected|ambitious (from placeholder.scenarios)
+
+placeholder:
+  source: "04-PIPELINE.md §14.2; 15-FORECAST-TEAM.md §7.9; 16-FORECAST-LIVE.md §11.6"
+  # one placeholder: {{<kind>:<body>}}; the body never holds braces or a line break
+  token: '\{\{([a-z]+):([^{}\n]*)\}\}'
+  # the format ids a `|fmt=` option may name: the 04 §14.5 list, exactly
+  fmt_ids: [money, money_full, money_short, money_lakh, money_cr, money_k, money_m, pct, count, days, ratio, per_unit]
+  # projection scenarios (04 §14.2 `|sc=`)
+  scenarios: [cautious, expected, ambitious]
+  # kind -> body pattern (fullmatch) and, for `m`, the option keys it accepts
+  kinds:
+    m:     {body: '(?P<id>[a-z][a-z0-9_]*(?:\[[a-z0-9_]{1,40}\])?)@{period}(?P<opts>(?:\|[a-z]+=[A-Za-z0-9_]+)*)', options: [fmt, alt]}
+    t:     {body: '(?P<id>[a-z][a-z0-9_]*)@{period}'}
+    f:     {body: '(?P<id>[A-Za-z0-9][A-Za-z0-9_.-]*)'}
+    x:     {body: '(?P<id>X-\d+)@{period}'}
+    d:     {body: '(?P<id>[A-Za-z0-9][A-Za-z0-9_.-]*)'}
+    tg:    {body: '(?P<id>[A-Za-z0-9][A-Za-z0-9_-]*)\.(?P<field>from|to|by|owner)'}
+    # {{src:<place>}} or {{src:<file_id>:<place>}}: the file-carrying form names the file (files.id, a uuid) so a
+    # place printed in two files can still be cited (owner's answer of 2026-11-23, D129)
+    src:   {body: '(?:(?P<file>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}):)?(?P<id>[^{}|\n]+)'}
+    p:     {body: '(?P<id>[A-Za-z0-9][A-Za-z0-9_-]*)'}
+    block: {body: '(?P<id>[a-z][a-z0-9_]*)(?::(?P<arg>[A-Za-z0-9][A-Za-z0-9_.-]*))?'}
+    pj:    {body: '(?P<id>[a-z0-9][a-z0-9_]*)\.(?P<field>[a-z][a-z0-9_]*)(?:\|sc=(?P<sc>{scenarios}))?'}
+    fc:    {body: '(?P<id>[^{}\n]+)'}
+    fi:    {body: '(?P<id>[^{}\n]+)'}
+    fa:    {body: '(?P<id>[^{}\n]+)'}
+    rp:    {body: '(?P<id>[^{}\n]+)'}
+    rk:    {body: '(?P<id>[^{}\n]+)'}
+    acc:   {body: '(?P<id>[^{}\n]+)'}
+    pv:    {body: '(?P<id>[^{}\n]+)'}
+  # kinds that print a figure (and so carry a V/D/A tag)
+  figure_kinds: [m, f, d, tg, pj, fc, fi, fa]
+  # "What's coming" kinds: section 2a and registry copy only (15 §7.9, FC-02)
+  forecast_kinds: [fc, fi, fa, rp]
+  # Tivor Live only (16 §11.6): refused in the team edition
+  live_kinds: [rk, acc, pv]
+  # `{{block:<id>}}` ids and where they belong
+  blocks:
+    s12_with_id: [solution_recommendation, projection_link, build_confirmed]   # take the section's solution id
+    s12_plain: [projection_note, fair_note, request_quote, talk_to_us]         # talk_to_us: the old name; parsed so it is refused with a reason (writer_rules part8_block, D152)
+    forecast: [fc_note, fc_track_record, fc_assumptions, fc_chart, fc_cant, fc_action_rec, fc_lastcheck, fc_solution_link]
+    step0: [record_list, best_practice_two_versions]
+    actions: [target_and_date, action_detail]  # sections 1-11 and the panel; needs the action id (04 §11.4 E2E F3); action_detail: code prints Why, Proof, strength, Against this, What would change this (2026-12-09)
+    caveats: [caveat]                          # sections 1-11 and the panel; needs the finding id: code prints the caveat a person required for it (2026-12-09)
+    panel: [turnaround]                        # the Solution panel only
+  # section ids a placeholder may be filled in (default, owner can change: 04 does not name sections 1-11)
+  section_id: '^(?:s(?:[1-9]|1[01])|s1a|s2a|s12_intro|s12_[a-z0-9][a-z0-9_]{0,55}|panel|copy)$'
+
+period:
+  source: "CLAUDE.md §9.3"
+  # the period token inside a placeholder; the resolver then checks it against the client's form
+  token: '[A-Za-z0-9-]+'
+  forms:
+    fy_in:   {pattern: '^FY(\d{2})-(\d{2})(?:Q([1-4]))?$', countries: [IN], example: FY24-25, label: "FY ‹start_yyyy›-‹end_yy›"}
+    fy_us:   {pattern: '^FY(\d{4})(?:Q([1-4]))?$', countries: [US], example: FY2025, label: "FY ‹yyyy›", label_off_cycle: "FY ‹yyyy› (ends ‹Mon yyyy›)"}
+    quarter: {pattern: '^FY(?:\d{4}|\d{2}-\d{2})Q[1-4]$', example: FY26-27Q1, label: "Q‹n› ‹fy label›"}
+    month:   {pattern: '^M(\d{4})-(\d{2})$', example: M2026-04, label: "‹Mon yyyy›"}
+    week:    {pattern: '^W(\d{4})-(\d{2})$', example: W2026-46, label: "week of ‹d Mon yyyy›", live_only: true}
+  special:
+    all: ALL
+    latest_quarter: LATESTQ
+  rules:
+    - "Indian clients use the two-digit form; US and calendar clients the four-digit form; a client never mixes both."
+    - "The resolver refuses an id that does not match the client's form."
+    - "A week id is Tivor Live only; the resolver refuses it in a Tivor Technology job."

@@ -1,0 +1,1525 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "profit_and_loss_by_month_2023",
+ "file_sha256": "48f8a648e213fafd74516ff8ec3726285758ff5d2601498e24bee72470aef9e3",
+ "doc": "profit_and_loss_by_month_2023.xlsx",
+ "status": "extracted",
+ "doc_type": "profit_and_loss",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:xlexact",
+  "engine_version": "1.0",
+  "recipe": "R-syn-pl-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 7,
+    "field": 1,
+    "cell": "A7"
+   },
+   "printed": {
+    "label": "   4000 Sales",
+    "total": "691,583.70",
+    "period.0": "49,703.40",
+    "period.1": "58,616.10",
+    "period.2": "68,642.55",
+    "period.3": "59,639.80",
+    "period.4": "46,067.15",
+    "period.5": "67,760.60",
+    "period.6": "61,164.20",
+    "period.7": "55,725.30",
+    "period.8": "54,670.35",
+    "period.9": "67,940.35",
+    "period.10": "49,776.95",
+    "period.11": "51,876.95"
+   },
+   "cells": {
+    "label": "C000018",
+    "total": "C000031",
+    "period.0": "C000019",
+    "period.1": "C000020",
+    "period.2": "C000021",
+    "period.3": "C000022",
+    "period.4": "C000023",
+    "period.5": "C000024",
+    "period.6": "C000025",
+    "period.7": "C000026",
+    "period.8": "C000027",
+    "period.9": "C000028",
+    "period.10": "C000029",
+    "period.11": "C000030"
+   },
+   "flags": [],
+   "label": "4000 Sales",
+   "total": "691583.7",
+   "period": [
+    "49703.4",
+    "58616.1",
+    "68642.55",
+    "59639.8",
+    "46067.15",
+    "67760.6",
+    "61164.2",
+    "55725.3",
+    "54670.35",
+    "67940.35",
+    "49776.95",
+    "51876.95"
+   ],
+   "section": "income",
+   "inventory_ids": [
+    "C000018",
+    "C000019",
+    "C000020",
+    "C000021",
+    "C000022",
+    "C000023",
+    "C000024",
+    "C000025",
+    "C000026",
+    "C000027",
+    "C000028",
+    "C000029",
+    "C000030",
+    "C000031"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 10,
+    "field": 1,
+    "cell": "A10"
+   },
+   "printed": {
+    "label": "   5000 Cost of Goods Sold",
+    "total": "248,949.71",
+    "period.0": "17,889.21",
+    "period.1": "20,236.52",
+    "period.2": "23,671.97",
+    "period.3": "21,665.14",
+    "period.4": "16,934.21",
+    "period.5": "25,319.31",
+    "period.6": "22,557.37",
+    "period.7": "19,346.56",
+    "period.8": "19,721.81",
+    "period.9": "25,096.42",
+    "period.10": "17,355.07",
+    "period.11": "19,156.12"
+   },
+   "cells": {
+    "label": "C000047",
+    "total": "C000060",
+    "period.0": "C000048",
+    "period.1": "C000049",
+    "period.2": "C000050",
+    "period.3": "C000051",
+    "period.4": "C000052",
+    "period.5": "C000053",
+    "period.6": "C000054",
+    "period.7": "C000055",
+    "period.8": "C000056",
+    "period.9": "C000057",
+    "period.10": "C000058",
+    "period.11": "C000059"
+   },
+   "flags": [],
+   "label": "5000 Cost of Goods Sold",
+   "total": "248949.71",
+   "period": [
+    "17889.21",
+    "20236.52",
+    "23671.97",
+    "21665.14",
+    "16934.21",
+    "25319.31",
+    "22557.37",
+    "19346.56",
+    "19721.81",
+    "25096.42",
+    "17355.07",
+    "19156.12"
+   ],
+   "section": "cogs",
+   "inventory_ids": [
+    "C000047",
+    "C000048",
+    "C000049",
+    "C000050",
+    "C000051",
+    "C000052",
+    "C000053",
+    "C000054",
+    "C000055",
+    "C000056",
+    "C000057",
+    "C000058",
+    "C000059",
+    "C000060"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 14,
+    "field": 1,
+    "cell": "A14"
+   },
+   "printed": {
+    "label": "   6000 Bank Charges",
+    "total": "335.95",
+    "period.0": "30.43",
+    "period.1": "16.02",
+    "period.2": "38.90",
+    "period.3": "30.98",
+    "period.4": "44.12",
+    "period.5": "33.36",
+    "period.6": "21.02",
+    "period.7": "34.91",
+    "period.8": "23.51",
+    "period.9": "25.88",
+    "period.10": "18.65",
+    "period.11": "18.17"
+   },
+   "cells": {
+    "label": "C000090",
+    "total": "C000103",
+    "period.0": "C000091",
+    "period.1": "C000092",
+    "period.2": "C000093",
+    "period.3": "C000094",
+    "period.4": "C000095",
+    "period.5": "C000096",
+    "period.6": "C000097",
+    "period.7": "C000098",
+    "period.8": "C000099",
+    "period.9": "C000100",
+    "period.10": "C000101",
+    "period.11": "C000102"
+   },
+   "flags": [],
+   "label": "6000 Bank Charges",
+   "total": "335.95",
+   "period": [
+    "30.43",
+    "16.02",
+    "38.9",
+    "30.98",
+    "44.12",
+    "33.36",
+    "21.02",
+    "34.91",
+    "23.51",
+    "25.88",
+    "18.65",
+    "18.17"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000090",
+    "C000091",
+    "C000092",
+    "C000093",
+    "C000094",
+    "C000095",
+    "C000096",
+    "C000097",
+    "C000098",
+    "C000099",
+    "C000100",
+    "C000101",
+    "C000102",
+    "C000103"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 15,
+    "field": 1,
+    "cell": "A15"
+   },
+   "printed": {
+    "label": "   6050 Depreciation Expense",
+    "total": "17,000.04",
+    "period.0": "1,416.67",
+    "period.1": "1,416.67",
+    "period.2": "1,416.67",
+    "period.3": "1,416.67",
+    "period.4": "1,416.67",
+    "period.5": "1,416.67",
+    "period.6": "1,416.67",
+    "period.7": "1,416.67",
+    "period.8": "1,416.67",
+    "period.9": "1,416.67",
+    "period.10": "1,416.67",
+    "period.11": "1,416.67"
+   },
+   "cells": {
+    "label": "C000104",
+    "total": "C000117",
+    "period.0": "C000105",
+    "period.1": "C000106",
+    "period.2": "C000107",
+    "period.3": "C000108",
+    "period.4": "C000109",
+    "period.5": "C000110",
+    "period.6": "C000111",
+    "period.7": "C000112",
+    "period.8": "C000113",
+    "period.9": "C000114",
+    "period.10": "C000115",
+    "period.11": "C000116"
+   },
+   "flags": [],
+   "label": "6050 Depreciation Expense",
+   "total": "17000.04",
+   "period": [
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67",
+    "1416.67"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000104",
+    "C000105",
+    "C000106",
+    "C000107",
+    "C000108",
+    "C000109",
+    "C000110",
+    "C000111",
+    "C000112",
+    "C000113",
+    "C000114",
+    "C000115",
+    "C000116",
+    "C000117"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 17,
+    "field": 1,
+    "cell": "A17"
+   },
+   "printed": {
+    "label": "      6110 Taxes",
+    "total": "17,860.59",
+    "period.0": "1,608.53",
+    "period.1": "1,432.96",
+    "period.2": "1,447.97",
+    "period.3": "1,443.88",
+    "period.4": "1,515.32",
+    "period.5": "1,514.65",
+    "period.6": "1,399.63",
+    "period.7": "1,381.02",
+    "period.8": "1,498.37",
+    "period.9": "1,612.16",
+    "period.10": "1,524.73",
+    "period.11": "1,481.37"
+   },
+   "cells": {
+    "label": "C000119",
+    "total": "C000132",
+    "period.0": "C000120",
+    "period.1": "C000121",
+    "period.2": "C000122",
+    "period.3": "C000123",
+    "period.4": "C000124",
+    "period.5": "C000125",
+    "period.6": "C000126",
+    "period.7": "C000127",
+    "period.8": "C000128",
+    "period.9": "C000129",
+    "period.10": "C000130",
+    "period.11": "C000131"
+   },
+   "flags": [],
+   "label": "6110 Taxes",
+   "total": "17860.59",
+   "period": [
+    "1608.53",
+    "1432.96",
+    "1447.97",
+    "1443.88",
+    "1515.32",
+    "1514.65",
+    "1399.63",
+    "1381.02",
+    "1498.37",
+    "1612.16",
+    "1524.73",
+    "1481.37"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000119",
+    "C000120",
+    "C000121",
+    "C000122",
+    "C000123",
+    "C000124",
+    "C000125",
+    "C000126",
+    "C000127",
+    "C000128",
+    "C000129",
+    "C000130",
+    "C000131",
+    "C000132"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 18,
+    "field": 1,
+    "cell": "A18"
+   },
+   "printed": {
+    "label": "      6120 Wages",
+    "total": "238,675.58",
+    "period.0": "20,651.72",
+    "period.1": "19,549.04",
+    "period.2": "21,004.70",
+    "period.3": "19,798.49",
+    "period.4": "18,673.12",
+    "period.5": "19,371.72",
+    "period.6": "19,470.18",
+    "period.7": "21,088.21",
+    "period.8": "19,175.44",
+    "period.9": "19,514.05",
+    "period.10": "20,411.29",
+    "period.11": "19,967.62"
+   },
+   "cells": {
+    "label": "C000133",
+    "total": "C000146",
+    "period.0": "C000134",
+    "period.1": "C000135",
+    "period.2": "C000136",
+    "period.3": "C000137",
+    "period.4": "C000138",
+    "period.5": "C000139",
+    "period.6": "C000140",
+    "period.7": "C000141",
+    "period.8": "C000142",
+    "period.9": "C000143",
+    "period.10": "C000144",
+    "period.11": "C000145"
+   },
+   "flags": [],
+   "label": "6120 Wages",
+   "total": "238675.58",
+   "period": [
+    "20651.72",
+    "19549.04",
+    "21004.7",
+    "19798.49",
+    "18673.12",
+    "19371.72",
+    "19470.18",
+    "21088.21",
+    "19175.44",
+    "19514.05",
+    "20411.29",
+    "19967.62"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000133",
+    "C000134",
+    "C000135",
+    "C000136",
+    "C000137",
+    "C000138",
+    "C000139",
+    "C000140",
+    "C000141",
+    "C000142",
+    "C000143",
+    "C000144",
+    "C000145",
+    "C000146"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 20,
+    "field": 1,
+    "cell": "A20"
+   },
+   "printed": {
+    "label": "   6200 Rent",
+    "total": "51,000.00",
+    "period.0": "4,250.00",
+    "period.1": "4,250.00",
+    "period.2": "4,250.00",
+    "period.3": "4,250.00",
+    "period.4": "4,250.00",
+    "period.5": "4,250.00",
+    "period.6": "4,250.00",
+    "period.7": "4,250.00",
+    "period.8": "4,250.00",
+    "period.9": "4,250.00",
+    "period.10": "4,250.00",
+    "period.11": "4,250.00"
+   },
+   "cells": {
+    "label": "C000161",
+    "total": "C000174",
+    "period.0": "C000162",
+    "period.1": "C000163",
+    "period.2": "C000164",
+    "period.3": "C000165",
+    "period.4": "C000166",
+    "period.5": "C000167",
+    "period.6": "C000168",
+    "period.7": "C000169",
+    "period.8": "C000170",
+    "period.9": "C000171",
+    "period.10": "C000172",
+    "period.11": "C000173"
+   },
+   "flags": [],
+   "label": "6200 Rent",
+   "total": "51000",
+   "period": [
+    "4250",
+    "4250",
+    "4250",
+    "4250",
+    "4250",
+    "4250",
+    "4250.00",
+    "4250",
+    "4250",
+    "4250",
+    "4250",
+    "4250"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000161",
+    "C000162",
+    "C000163",
+    "C000164",
+    "C000165",
+    "C000166",
+    "C000167",
+    "C000168",
+    "C000169",
+    "C000170",
+    "C000171",
+    "C000172",
+    "C000173",
+    "C000174"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 22,
+    "field": 1,
+    "cell": "A22"
+   },
+   "printed": {
+    "label": "      6310 Electric",
+    "total": "10,691.68",
+    "period.0": "686.84",
+    "period.1": "1,024.49",
+    "period.2": "1,092.95",
+    "period.3": "803.03",
+    "period.4": "834.01",
+    "period.5": "739.37",
+    "period.6": "742.60",
+    "period.7": "1,089.12",
+    "period.8": "941.88",
+    "period.9": "708.88",
+    "period.10": "1,026.81",
+    "period.11": "1,001.70"
+   },
+   "cells": {
+    "label": "C000176",
+    "total": "C000189",
+    "period.0": "C000177",
+    "period.1": "C000178",
+    "period.2": "C000179",
+    "period.3": "C000180",
+    "period.4": "C000181",
+    "period.5": "C000182",
+    "period.6": "C000183",
+    "period.7": "C000184",
+    "period.8": "C000185",
+    "period.9": "C000186",
+    "period.10": "C000187",
+    "period.11": "C000188"
+   },
+   "flags": [],
+   "label": "6310 Electric",
+   "total": "10691.68",
+   "period": [
+    "686.84",
+    "1024.49",
+    "1092.95",
+    "803.03",
+    "834.01",
+    "739.37",
+    "742.6",
+    "1089.12",
+    "941.88",
+    "708.88",
+    "1026.81",
+    "1001.7"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000176",
+    "C000177",
+    "C000178",
+    "C000179",
+    "C000180",
+    "C000181",
+    "C000182",
+    "C000183",
+    "C000184",
+    "C000185",
+    "C000186",
+    "C000187",
+    "C000188",
+    "C000189"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 23,
+    "field": 1,
+    "cell": "A23"
+   },
+   "printed": {
+    "label": "      6320 Water",
+    "total": "1,424.67",
+    "period.1": "199.60",
+    "period.3": "254.04",
+    "period.5": "186.85",
+    "period.7": "201.37",
+    "period.9": "310.40",
+    "period.11": "272.41"
+   },
+   "cells": {
+    "label": "C000190",
+    "total": "C000197",
+    "period.1": "C000191",
+    "period.3": "C000192",
+    "period.5": "C000193",
+    "period.7": "C000194",
+    "period.9": "C000195",
+    "period.11": "C000196"
+   },
+   "flags": [],
+   "label": "6320 Water",
+   "total": "1424.67",
+   "period": [
+    "0",
+    "199.6",
+    "0",
+    "254.04",
+    "0",
+    "186.85",
+    "0",
+    "201.37",
+    "0",
+    "310.4",
+    "0",
+    "272.41"
+   ],
+   "section": "expenses",
+   "inventory_ids": [
+    "C000190",
+    "C000191",
+    "C000192",
+    "C000193",
+    "C000194",
+    "C000195",
+    "C000196",
+    "C000197"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "line": 28,
+    "field": 1,
+    "cell": "A28"
+   },
+   "printed": {
+    "label": "   7000 Interest Expense",
+    "total": "3,525.14",
+    "period.0": "268.94",
+    "period.1": "326.73",
+    "period.2": "314.88",
+    "period.3": "252.10",
+    "period.4": "266.41",
+    "period.5": "302.90",
+    "period.6": "293.77",
+    "period.7": "293.16",
+    "period.8": "299.22",
+    "period.9": "317.93",
+    "period.10": "284.85",
+    "period.11": "304.25"
+   },
+   "cells": {
+    "label": "C000241",
+    "total": "C000254",
+    "period.0": "C000242",
+    "period.1": "C000243",
+    "period.2": "C000244",
+    "period.3": "C000245",
+    "period.4": "C000246",
+    "period.5": "C000247",
+    "period.6": "C000248",
+    "period.7": "C000249",
+    "period.8": "C000250",
+    "period.9": "C000251",
+    "period.10": "C000252",
+    "period.11": "C000253"
+   },
+   "flags": [],
+   "label": "7000 Interest Expense",
+   "total": "3525.14",
+   "period": [
+    "268.94",
+    "326.73",
+    "314.88",
+    "252.10",
+    "266.41",
+    "302.9",
+    "293.77",
+    "293.16",
+    "299.22",
+    "317.93",
+    "284.85",
+    "304.25"
+   ],
+   "section": "other_expenses",
+   "inventory_ids": [
+    "C000241",
+    "C000242",
+    "C000243",
+    "C000244",
+    "C000245",
+    "C000246",
+    "C000247",
+    "C000248",
+    "C000249",
+    "C000250",
+    "C000251",
+    "C000252",
+    "C000253",
+    "C000254"
+   ]
+  }
+ ],
+ "controls": {
+  "periods": [
+   "Jan 2023",
+   "Feb 2023",
+   "Mar 2023",
+   "Apr 2023",
+   "May 2023",
+   "Jun 2023",
+   "Jul 2023",
+   "Aug 2023",
+   "Sep 2023",
+   "Oct 2023",
+   "Nov 2023",
+   "Dec 2023"
+  ],
+  "section_totals": {
+   "income": "691583.7",
+   "cogs": "248949.71",
+   "expenses": "336988.51",
+   "other_expenses": "3525.14"
+  },
+  "gross_profit_total": "442633.99",
+  "gross_profit_period": [
+   "31814.19",
+   "38379.58",
+   "44970.58",
+   "37974.66",
+   "29132.94",
+   "42441.29",
+   "38606.83",
+   "36378.74",
+   "34948.54",
+   "42843.93",
+   "32421.88",
+   "32720.83"
+  ],
+  "net_operating_income_total": "105645.48",
+  "net_operating_income_period": [
+   "3170",
+   "10490.8",
+   "15719.39",
+   "9977.57",
+   "2399.7",
+   "14928.67",
+   "11306.73",
+   "6917.44",
+   "7642.67",
+   "15005.89",
+   "3773.73",
+   "4312.89"
+  ],
+  "net_other_income_total": "-3525.14",
+  "net_other_income_period": [
+   "-268.94",
+   "-326.73",
+   "-314.88",
+   "-252.10",
+   "-266.41",
+   "-302.90",
+   "-293.77",
+   "-293.16",
+   "-299.22",
+   "-317.93",
+   "-284.85",
+   "-304.25"
+  ],
+  "net_income_total": "102120.34",
+  "net_income_period": [
+   "2901.06",
+   "10164.07",
+   "15404.51",
+   "9725.47",
+   "2133.29",
+   "14625.77",
+   "11012.96",
+   "6624.28",
+   "7343.45",
+   "14687.96",
+   "3488.88",
+   "4008.64"
+  ],
+  "printed_totals": [
+   {
+    "label": "Total Income",
+    "class": "total",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 8,
+     "field": 1,
+     "cell": "A8"
+    },
+    "sums": "context",
+    "key": "income",
+    "records_before": 1,
+    "fields": {
+     "total": "691583.7",
+     "period": [
+      "49703.4",
+      "58616.1",
+      "68642.55",
+      "59639.80",
+      "46067.15",
+      "67760.6",
+      "61164.2",
+      "55725.3",
+      "54670.35",
+      "67940.35",
+      "49776.95",
+      "51876.95"
+     ]
+    },
+    "covers": [
+     "R-0001"
+    ]
+   },
+   {
+    "label": "Total Cost of Goods Sold",
+    "class": "total",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 11,
+     "field": 1,
+     "cell": "A11"
+    },
+    "sums": "context",
+    "key": "cogs",
+    "records_before": 2,
+    "fields": {
+     "total": "248949.71",
+     "period": [
+      "17889.21",
+      "20236.52",
+      "23671.97",
+      "21665.14",
+      "16934.21",
+      "25319.31",
+      "22557.37",
+      "19346.56",
+      "19721.81",
+      "25096.42",
+      "17355.07",
+      "19156.12"
+     ]
+    },
+    "covers": [
+     "R-0002"
+    ]
+   },
+   {
+    "label": "Total 6100 Payroll Expenses",
+    "class": "subtotal",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 19,
+     "field": 1,
+     "cell": "A19"
+    },
+    "fields": {
+     "total": "256536.17",
+     "period": [
+      "22260.25",
+      "20982",
+      "22452.67",
+      "21242.37",
+      "20188.44",
+      "20886.37",
+      "20869.81",
+      "22469.23",
+      "20673.81",
+      "21126.21",
+      "21936.02",
+      "21448.99"
+     ]
+    },
+    "printed": {
+     "total": "256,536.17"
+    },
+    "sums": "rollup",
+    "records_before": 6,
+    "covers": []
+   },
+   {
+    "label": "Total 6300 Utilities",
+    "class": "subtotal",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 24,
+     "field": 1,
+     "cell": "A24"
+    },
+    "fields": {
+     "total": "12116.35",
+     "period": [
+      "686.84",
+      "1224.09",
+      "1092.95",
+      "1057.07",
+      "834.01",
+      "926.22",
+      "742.6",
+      "1290.49",
+      "941.88",
+      "1019.28",
+      "1026.81",
+      "1274.11"
+     ]
+    },
+    "printed": {
+     "total": "12,116.35"
+    },
+    "sums": "rollup",
+    "records_before": 9,
+    "covers": []
+   },
+   {
+    "label": "Total Expenses",
+    "class": "total",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 25,
+     "field": 1,
+     "cell": "A25"
+    },
+    "sums": "context",
+    "key": "expenses",
+    "records_before": 9,
+    "fields": {
+     "total": "336988.51",
+     "period": [
+      "28644.19",
+      "27888.78",
+      "29251.19",
+      "27997.09",
+      "26733.24",
+      "27512.62",
+      "27300.1",
+      "29461.3",
+      "27305.87",
+      "27838.04",
+      "28648.15",
+      "28407.94"
+     ]
+    },
+    "covers": [
+     "R-0003",
+     "R-0004",
+     "R-0005",
+     "R-0006",
+     "R-0007",
+     "R-0008",
+     "R-0009"
+    ]
+   },
+   {
+    "label": "Total Other Expenses",
+    "class": "total",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 29,
+     "field": 1,
+     "cell": "A29"
+    },
+    "sums": "context",
+    "key": "other_expenses",
+    "records_before": 10,
+    "fields": {
+     "total": "3525.14",
+     "period": [
+      "268.94",
+      "326.73",
+      "314.88",
+      "252.1",
+      "266.41",
+      "302.9",
+      "293.77",
+      "293.16",
+      "299.22",
+      "317.93",
+      "284.85",
+      "304.25"
+     ]
+    },
+    "covers": [
+     "R-0010"
+    ]
+   }
+  ],
+  "_cells": {
+   "section_totals.income.total": "C000045",
+   "section_totals.cogs.total": "C000074",
+   "gross_profit_total": "C000088",
+   "gross_profit_period.0": "C000076",
+   "gross_profit_period.1": "C000077",
+   "gross_profit_period.2": "C000078",
+   "gross_profit_period.3": "C000079",
+   "gross_profit_period.4": "C000080",
+   "gross_profit_period.5": "C000081",
+   "gross_profit_period.6": "C000082",
+   "gross_profit_period.7": "C000083",
+   "gross_profit_period.8": "C000084",
+   "gross_profit_period.9": "C000085",
+   "gross_profit_period.10": "C000086",
+   "gross_profit_period.11": "C000087",
+   "section_totals.expenses.total": "C000225",
+   "net_operating_income_total": "C000239",
+   "net_operating_income_period.0": "C000227",
+   "net_operating_income_period.1": "C000228",
+   "net_operating_income_period.2": "C000229",
+   "net_operating_income_period.3": "C000230",
+   "net_operating_income_period.4": "C000231",
+   "net_operating_income_period.5": "C000232",
+   "net_operating_income_period.6": "C000233",
+   "net_operating_income_period.7": "C000234",
+   "net_operating_income_period.8": "C000235",
+   "net_operating_income_period.9": "C000236",
+   "net_operating_income_period.10": "C000237",
+   "net_operating_income_period.11": "C000238",
+   "section_totals.other_expenses.total": "C000268",
+   "net_other_income_total": "C000282",
+   "net_other_income_period.0": "C000270",
+   "net_other_income_period.1": "C000271",
+   "net_other_income_period.2": "C000272",
+   "net_other_income_period.3": "C000273",
+   "net_other_income_period.4": "C000274",
+   "net_other_income_period.5": "C000275",
+   "net_other_income_period.6": "C000276",
+   "net_other_income_period.7": "C000277",
+   "net_other_income_period.8": "C000278",
+   "net_other_income_period.9": "C000279",
+   "net_other_income_period.10": "C000280",
+   "net_other_income_period.11": "C000281",
+   "net_income_total": "C000296",
+   "net_income_period.0": "C000284",
+   "net_income_period.1": "C000285",
+   "net_income_period.2": "C000286",
+   "net_income_period.3": "C000287",
+   "net_income_period.4": "C000288",
+   "net_income_period.5": "C000289",
+   "net_income_period.6": "C000290",
+   "net_income_period.7": "C000291",
+   "net_income_period.8": "C000292",
+   "net_income_period.9": "C000293",
+   "net_income_period.10": "C000294",
+   "net_income_period.11": "C000295"
+  }
+ },
+ "coverage": {
+  "tables_found": 1,
+  "tables_assigned": 1,
+  "money_tokens": 254,
+  "money_tokens_assigned": 254,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 1,
+     "field": 1,
+     "cell": "A1"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 2,
+     "field": 1,
+     "cell": "A2"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 3,
+     "field": 1,
+     "cell": "A3"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 5,
+     "field": 2,
+     "cell": "B5"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 6,
+     "field": 1,
+     "cell": "A6"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 8,
+     "field": 1,
+     "cell": "A8"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 9,
+     "field": 1,
+     "cell": "A9"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 11,
+     "field": 1,
+     "cell": "A11"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 12,
+     "field": 1,
+     "cell": "A12"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 13,
+     "field": 1,
+     "cell": "A13"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 16,
+     "field": 1,
+     "cell": "A16"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 19,
+     "field": 1,
+     "cell": "A19"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 21,
+     "field": 1,
+     "cell": "A21"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 24,
+     "field": 1,
+     "cell": "A24"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 25,
+     "field": 1,
+     "cell": "A25"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 26,
+     "field": 1,
+     "cell": "A26"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 27,
+     "field": 1,
+     "cell": "A27"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 29,
+     "field": 1,
+     "cell": "A29"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 30,
+     "field": 1,
+     "cell": "A30"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 31,
+     "field": 1,
+     "cell": "A31"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Profit and Loss",
+     "line": 33,
+     "field": 1,
+     "cell": "A33"
+    },
+    "reason": "header"
+   }
+  ]
+ },
+ "flags": [
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!E8: Text '59,639.80' = 59639.80 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "E8"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!D15: Text '1,416.67' = 1416.67 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "D15"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!B18: Text '20,651.72' = 20651.72 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "B18"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!H20: Text '4,250.00' = 4250.00 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "H20"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!L22: Text '1,026.81' = 1026.81 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "L22"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!E28: Text '252.10' = 252.10 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "E28"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!B30: Text '(268.94)' = -268.94 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "B30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!C30: Text '(326.73)' = -326.73 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "C30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!D30: Text '(314.88)' = -314.88 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "D30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!E30: Text '(252.10)' = -252.10 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "E30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!F30: Text '(266.41)' = -266.41 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "F30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!G30: Text '(302.90)' = -302.90 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "G30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!H30: Text '(293.77)' = -293.77 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "H30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!I30: Text '(293.16)' = -293.16 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "I30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!J30: Text '(299.22)' = -299.22 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "J30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!K30: Text '(317.93)' = -317.93 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "K30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!L30: Text '(284.85)' = -284.85 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "L30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!M30: Text '(304.25)' = -304.25 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "M30"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Profit and Loss!N30: Text '(3,525.14)' = -3525.14 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Profit and Loss",
+    "cell": "N30"
+   }
+  }
+ ]
+}

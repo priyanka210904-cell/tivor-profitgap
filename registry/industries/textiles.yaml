@@ -1,0 +1,339 @@
+# registry/industries/textiles.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/textiles.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/textiles.js (structure; sample data only), docs/80-industries/textiles.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: textiles
+label: "Textiles & apparel"
+version: 1
+research: "docs/80-industries/textiles.md"
+design_spec: "design/dashboards/specs/textiles.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Textiles Pvt Ltd"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [consumer, advanced_industries]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["textile", "textiles", "garment", "garments", "apparel", "knitwear", "spinning", "weaving", "fabric", "hosiery"]
+  fallback: generic
+
+look:
+  layout: story
+  motif:
+    pattern: woven-crosshatch
+    pattern_drawn_as: crosshatch     # design/dashboards/assets/modules.js motifName()
+    glyph: spool
+    glyph_drawn_as: spool
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: waterfall
+    modules: [textiles.cost_per_piece_bridge, lib.cash_bridge, textiles.quote_bridge]
+    spec_heroes: [s_cost_bridge, s_cash_bridge, s_quote_bridge]   # the sample questions' heroes in the design spec
+    why: "Makers price by the piece; a cost-per-piece bridge from costed to actual shows exactly where each order loses money."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "piece"
+  units: "pieces"
+  order: "order"
+  orders: "orders"
+  style: "style"
+  line: "line"
+  lines: "lines"
+  buyer: "buyer"
+  customer: "buyer"
+  customers: "buyers"
+  item: "style"
+  items: "styles"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: cost_per_unit
+    status: new
+    label: "Cost per piece"
+    definition: "All order costs ÷ pieces shipped"
+    spec_id: k_cpp
+  - metric: sewing_efficiency
+    status: new
+    label: "Sewing efficiency"
+    definition: "Standard minutes made ÷ minutes paid on sewing lines"
+    spec_id: k_eff
+  - metric: fabric_per_unit
+    status: new
+    label: "Fabric per piece"
+    definition: "Fabric kg issued to cutting ÷ pieces shipped"
+    spec_id: k_fabric
+  - metric: on_time_orders_pct
+    status: new
+    label: "Orders shipped on time"
+    definition: "Orders shipped by the buyer’s date ÷ all orders"
+    spec_id: k_ontime
+  - metric: stock_days
+    status: new
+    label: "Fabric and yarn stock"
+    definition: "Stock value ÷ fabric and trims used per day"
+    spec_id: k_stock
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days to get paid"
+    definition: "Money owed by buyers ÷ sales per day. Money owed may include tax; sales do not, so the days can read high"
+    spec_id: k_days
+    spec_metric: receivable_days       # renamed, chapter 09 §4.3
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: waterfall
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_cost_bridge, module: textiles.cost_per_piece_bridge, type: waterfall, hero: true}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, hero: true, params: {measure: pl_after_interest}}
+  - {section: s_quote_bridge, module: textiles.quote_bridge, type: waterfall, hero: true}
+  - {section: s_ladder, module: base.margin_ladder, type: ladder, params: {per_unit: unit}}
+  - {section: s_cost_split, module: lib.ranked_by_item, type: hbars, params: {measure: cost_per_unit, dimension: "cost line"}}
+  - {section: s_order_profit, module: lib.ranked_by_party, type: hbars, params: {measure: order_profit, dimension: order}}
+  - {section: s_line_eff, module: lib.target_bullet, type: bullet, params: {measure: sewing_efficiency, dimension: line, target_basis: efm_target}}
+  - {section: s_eff_months, module: lib.metric_trend, type: line, params: {measure: [sewing_efficiency], grain: month}}
+  - {section: s_fabric_style, module: lib.category_bars, type: bars, params: {measure: [fabric_per_unit_costed, fabric_per_unit], dimension: style}}
+  - {section: s_cut_ship, module: lib.stage_funnel, type: funnel, params: {measure: pieces_cut, stages: [cut, sewn, packed, shipped]}}
+  - {section: s_late_orders, module: lib.item_cards, type: cards, params: {dimension: order}}
+  - {section: s_stock_months, module: lib.balance_area, type: area, params: {measure: stock_value}}
+  - {section: s_leftover, module: lib.ranked_by_item, type: hbars, params: {measure: leftover_fabric_value, dimension: "fabric type"}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "buyer group"}}
+  - {section: s_capacity, module: lib.grid_heatmap, type: heatmap, params: {measure: line_loading_pct, rows: line, cols: month}}
+  - {section: s_buyer_table, module: lib.scorecard_table, type: table, params: {dimension: order}}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.profit_bridge, lib.monthly_in_out, lib.bank_vs_safe_level, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: sales_register
+    label: "Sales register (with pieces)"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Tally PDF", "Tally Excel"]
+    why: null
+    unlocks: [textiles.cost_per_piece_bridge, lib.cash_bridge, textiles.quote_bridge]
+  - record_id: purchase_register
+    label: "Purchase register (fabric kg, yarn kg, trims)"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally PDF", "Excel"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements_all_accounts
+    label: "Bank statements, all accounts"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["Bank PDF", "Bank Excel or CSV"]
+    why: null
+    unlocks: [textiles.cost_per_piece_bridge, lib.cash_bridge, textiles.quote_bridge]
+  - record_id: order_costing_sheets
+    label: "Order costing sheets (costed and actual)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel", "PDF signed off by merchandising"]
+    why: null
+    unlocks: [textiles.cost_per_piece_bridge, lib.cash_bridge, textiles.quote_bridge]
+  - record_id: fabric_issue_and_return_register
+    label: "Fabric issue and return register"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Store register scans (PDF)"]
+    why: null
+    unlocks: []
+  - record_id: cutting_register_and_marker_plans
+    label: "Cutting register and marker plans"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Cutting software report (PDF or CSV)"]
+    why: null
+    unlocks: []
+  - record_id: daily_output_sheets_per_line
+    label: "Daily output sheets per line"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel copy", "Scanned sheets (PDF)"]
+    why: null
+    unlocks: []
+  - record_id: wages_and_attendance_register
+    label: "Wages and attendance register"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Payroll Excel", "Payroll PDF"]
+    why: null
+    unlocks: []
+  - record_id: quality_reports
+    label: "Quality reports (DHU, rejects)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Inspection reports (PDF)"]
+    why: null
+    unlocks: []
+  - record_id: packing_lists_invoices_and_buyer_delivery_dates
+    label: "Packing lists, invoices and buyer delivery dates"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel order book"]
+    why: null
+    unlocks: []
+  - record_id: stock_statements
+    label: "Stock statements (monthly)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Stock statement to bank (PDF)", "Stock register (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: debtors_and_creditors_ageing
+    label: "Debtors and creditors ageing (MSME flag)"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally PDF", "Tally Excel"]
+    why: null
+    unlocks: []
+  - record_id: freight_ledger_and_air_waybills
+    label: "Freight ledger and air waybills"
+    doc_types: [account_ledger]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally Excel", "Invoices (PDF)"]
+    why: null
+    unlocks: []
+  - record_id: production_plan_line_loading
+    label: "Production plan / line loading"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Planning software export (PDF)"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists textiles, and textiles is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Job-work payments"
+      metric_text: "Owed to micro and small manufacturers or service providers for more than 45 days at year end"
+      threshold_text: "> ₹0"
+      why: "Not tax-deductible until paid [9] (sample: ₹68,40,000)"
+      sources: ["https://taxguru.in/income-tax/applicability-provisions-section-43bh-income-tax-act-1961.html"]
+      related_rule: rr_msme_supplier_late
+      status: related_rule_exists
+    - name: "Buyer concentration"
+      metric_text: "Top buyer ÷ sales"
+      threshold_text: "> 25%"
+      why: "One brand's move takes a quarter of sales (sample: 29%)"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Old buyer balances"
+      metric_text: "Owed more than 90 days past due"
+      threshold_text: "> 1% of sales"
+      why: "Lower chance of full payment (sample: ₹52,00,000, 1.1% of sales)"
+      sources: []
+      related_rule: rr_receivables_ageing
+      status: related_rule_exists
+    - name: "On-time shipping"
+      metric_text: "Orders on time ÷ orders"
+      threshold_text: "< 85%"
+      why: "Brands score suppliers; next season's orders and prices are at risk (sample: 78%)"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Efficiency vs costing"
+      metric_text: "Actual sewing efficiency − costed"
+      threshold_text: "< −5 points"
+      why: "Every quote is under-priced"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Cut-to-ship"
+      metric_text: "Shipped ÷ cut"
+      threshold_text: "< 97%"
+      why: "Lost pieces carry full fabric and making cost [3]"
+      sources: ["https://onlineclothingstudy.com/2013/10/what-is-cut-to-ship-ratio-in-apparel.html"]
+      related_rule: null
+      status: proposed
+    - name: "Stock days"
+      metric_text: "Fabric and yarn stock days"
+      threshold_text: "> 60"
+      why: "Cash tied up; leftover risk"
+      sources: []
+      related_rule: rr_stock_ageing
+      status: related_rule_exists
+    - name: "Air freight"
+      metric_text: "Air freight ÷ sales"
+      threshold_text: "> 0.5%"
+      why: "Lateness is being paid for by the maker (sample: 0.6%)"
+      sources: []
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/textiles.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: cost_per_unit, status: new, seen_in: [s_cost_split, k_cpp]}
+  - {id: sewing_efficiency, status: new, seen_in: [s_line_eff, s_eff_months, k_eff]}
+  - {id: fabric_per_unit, status: new, seen_in: [s_fabric_style, k_fabric]}
+  - {id: on_time_orders_pct, status: new, seen_in: [k_ontime]}
+  - {id: stock_days, status: new, seen_in: [k_stock]}
+  - {id: days_sales_outstanding, status: new, seen_in: [k_days]}
+  - {id: pl_after_interest, status: exists, seen_in: [s_cash_bridge]}
+  - {id: order_profit, status: new, seen_in: [s_order_profit]}
+  - {id: fabric_per_unit_costed, status: new, seen_in: [s_fabric_style]}
+  - {id: pieces_cut, status: new, seen_in: [s_cut_ship]}
+  - {id: stock_value, status: new, seen_in: [s_stock_months]}
+  - {id: leftover_fabric_value, status: new, seen_in: [s_leftover]}
+  - {id: line_loading_pct, status: new, seen_in: [s_capacity]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: cost_per_unit
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: relative
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

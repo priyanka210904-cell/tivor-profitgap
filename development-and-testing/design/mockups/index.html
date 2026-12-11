@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivor Mockups</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script>try{var t=localStorage.getItem("pg.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* Index page-local layout only. Every colour comes from tokens.css variables. */
+  body { min-height: 100vh; }
+  .ix { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .ix-top { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .ix-top .ix { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  .ix-top .brand { padding: 0; }
+  .ix-top__r { display: flex; align-items: center; gap: 12px; }
+  .theme { display: inline-flex; border: 1px solid var(--ink); border-radius: var(--r-1); overflow: hidden; }
+  .theme button { height: 30px; padding: 0 12px; border: 0; background: var(--surface); font: 500 12px/1 var(--font-sans); color: var(--ink); }
+  .theme button + button { border-left: 1px solid var(--line-mid); }
+  .theme button[aria-pressed="true"] { background: var(--action); color: var(--on-action); font-weight: 700; }
+
+  .ix-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--line-strong); }
+  .ix-hero h1 { font: 700 40px/48px var(--font-sans); letter-spacing: -.02em; max-width: 20ch; }
+  .ix-hero p { margin-top: 16px; }
+  .ix-hero .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 24px; }
+
+  .ix-sec { padding: 40px 0 8px; }
+  .ix-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ix-sec__head h2 { font: 700 20px/28px var(--font-sans); }
+  .ix-sec__head p { font-size: 13px; color: var(--ink-2); }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-height: 148px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); color: var(--ink); text-decoration: none; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .tile:hover { border-color: var(--ink); text-decoration: none; box-shadow: var(--shadow-1); }
+  .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .tile__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tile__id { font: 600 12px/16px var(--font-mono); color: var(--ink-2); letter-spacing: .02em; }
+  .tile__t { font: 600 16px/24px var(--font-sans); }
+  .tile__p { font-size: 13px; line-height: 20px; color: var(--ink-2); flex: 1 1 auto; }
+  .tile__go { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 12px/16px var(--font-mono); color: var(--ink-muted); padding-top: 10px; border-top: 1px solid var(--line); }
+  .tile__go::after { content: "\2192"; font: 400 15px/1 var(--font-glyph); color: var(--ink); }
+  .tile:hover .tile__go { color: var(--ink); }
+  .tile--gate { border: 2px solid var(--line-strong); padding: 17px 19px; }
+  .tile--wide { grid-column: span 3; min-height: 0; flex-direction: row; align-items: center; gap: 24px; }
+  .tile--wide .tile__body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tile--wide .tile__go { border-top: 0; padding-top: 0; flex: none; }
+
+  .ix-note { margin: 40px 0 0; padding: 20px 0 56px; border-top: 1px solid var(--line-strong); font-size: 12px; line-height: 18px; color: var(--ink-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .ix-note b { display: block; color: var(--ink); margin-bottom: 4px; font-size: 13px; }
+
+  @media (max-width: 960px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile--wide { grid-column: span 2; } .ix-note { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+  @media (max-width: 720px) {
+    .ix { padding: 0 16px; }
+    .ix-hero { padding: 40px 0 32px; }
+    .ix-hero h1 { font-size: 32px; line-height: 40px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+    .tile--wide { grid-column: auto; flex-direction: column; align-items: stretch; gap: 10px; }
+    .tile--wide .tile__go { border-top: 1px solid var(--line); padding-top: 10px; }
+    .ix-top .brand__name small { display: none; }
+  }
+</style>
+</head>
+<body data-page="index">
+
+<header class="ix-top">
+  <div class="ix">
+    <a class="brand" href="index.html" aria-label="Tivor mockups home">
+      <span class="brand__mark" aria-hidden="true">PG</span>
+      <span class="brand__name">Tivor<small>Tivor internal platform</small></span>
+    </a>
+    <div class="ix-top__r">
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="ix">
+
+    <section class="ix-hero" aria-labelledby="h">
+      <span class="eyebrow">Mockups · monochrome v1.0</span>
+      <h1 id="h" class="mt-2">Every screen of the Tivor platform</h1>
+      <p class="lede">An operator uploads three years of a company’s financial records and a plain-language problem. The platform returns a verified dashboard and a turnaround playbook, and every number opens to its source. These are 16 linked pages built on one shared design system and one set of sample data.</p>
+      <div class="meta" id="meta">
+        <span class="chip chip--label">Sample data only</span>
+      </div>
+    </section>
+
+    <section class="ix-sec" aria-labelledby="s-ds">
+      <div class="ix-sec__head"><h2 id="s-ds">Design system</h2><p>Tokens, type, components and chart styles</p></div>
+      <div class="tiles">
+        <a class="tile tile--wide" href="design-system.html">
+          <div class="tile__body">
+            <div class="tile__top"><span class="tile__id">DS</span></div>
+            <div class="tile__t">Design system</div>
+            <p class="tile__p">The greyscale tokens, type scale, buttons, status chips, V/D/A tags, tables, charts and the provenance drawer, each shown in every state and readable without colour.</p>
+          </div>
+          <span class="tile__go">design-system.html</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ix-sec" aria-labelledby="s-op">
+      <div class="ix-sec__head"><h2 id="s-op">Operator app</h2><p>14 screens, in pipeline order. Hard gates are outlined.</p></div>
+      <div class="tiles" id="op"></div>
+    </section>
+
+    <section class="ix-sec" aria-labelledby="s-cd">
+      <div class="ix-sec__head"><h2 id="s-cd">Client dashboard</h2><p>The deliverable that is deployed to Vercel</p></div>
+      <div class="tiles">
+        <a class="tile tile--wide" href="client-dashboard.html">
+          <div class="tile__body">
+            <div class="tile__top"><span class="tile__id">CD-01 · CD-02</span></div>
+            <div class="tile__t">Client dashboard</div>
+            <p class="tile__p">What the client sees: bank money movement, related party, loans, margin ladder, customers and the solution panel. Year selector, tags on every figure, and provenance on every number. Desktop and mobile.</p>
+          </div>
+          <span class="tile__go">client-dashboard.html</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="ix-note">
+      <div><b>Sample data</b>Sample Exporter Pvt Ltd is a fictional company. Every figure comes from one shared data file, and the figures tie to each other.</div>
+      <div><b>Monochrome, on purpose</b>Black, white and greys only. Status is carried by shape, weight, fill and words, so nothing depends on colour.</div>
+      <div><b>Try this</b>Click any underlined number to open its provenance. Press Esc to close it. Use the theme switch above to check dark mode.</div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  /* One line of purpose per screen. File names follow the pipeline order of the design spec. */
+  var OPS = [
+    { id: 'OP-01', file: 'op-01-login.html', t: 'Sign in', s: 'Entry', p: 'Operator sign-in with Google Workspace or a passkey. There is no password field and no fallback secret.' },
+    { id: 'OP-02', file: 'op-02-engagements.html', t: 'Engagements', s: 'Triage', p: 'Every engagement in one table, with blocked ones first, so the operator sees what needs a decision.' },
+    { id: 'OP-03', file: 'op-03-intake.html', t: 'Intake', s: 'Stage 1', p: 'Capture the client’s problem in their own words, plus the routing facts: industry, turnover band, accounting system, urgency.' },
+    { id: 'OP-04', file: 'op-04-scoping.html', t: 'Scoping', s: 'Stage 2', p: 'Three to five questions that end in one confirmed sentence describing the problem to solve.' },
+    { id: 'OP-05', file: 'op-05-modules.html', t: 'Module confirmation', s: 'Stage 3', p: 'The system proposes which analyses to run and why; the operator confirms or overrides, and overrides are logged.' },
+    { id: 'OP-06', file: 'op-06-documents.html', t: 'Documents', s: 'Stages 4–5', p: 'Ask for at most three documents first, then upload and validate. Rejected files say why and show export steps.' },
+    { id: 'OP-07', file: 'op-07-reconciliation.html', t: 'Extraction and reconciliation', s: 'Stages 6–7', p: 'The hard gate: extracted totals must equal the printed control totals, and nothing proceeds unverified.', gate: true },
+    { id: 'OP-08', file: 'op-08-analysis.html', t: 'Analysis and red-team', s: 'Stages 8–9', p: 'An issue tree that must add up, hypotheses that can be disproved, and a second vendor’s adversarial review.' },
+    { id: 'OP-09', file: 'op-09-forks.html', t: 'Judgment forks', s: 'Stage 10', p: 'Ambiguities that need a human answer, each with the evidence, the options and what it blocks.' },
+    { id: 'OP-10', file: 'op-10-validation.html', t: 'Output validation', s: 'Stage 11', p: 'The ship gate: nine checks on the frozen fact model, and the cross-check that every artifact shows the same numbers.', gate: true },
+    { id: 'OP-11', file: 'op-11-deliver.html', t: 'Deliver', s: 'Stages 12–13', p: 'Deploy the dashboard to Vercel behind protection after a secret scan, download the playbook, and make the Tier-1 asks.' },
+    { id: 'OP-12', file: 'op-12-provenance.html', t: 'Provenance', s: 'Any number', p: 'Full-page lineage for any figure: definition, formula, source records and files, with every operand one click away.' },
+    { id: 'OP-13', file: 'op-13-audit.html', t: 'Audit log', s: 'Accountability', p: 'An append-only record of what operators, agents and the system did, including every refused action.' },
+    { id: 'OP-14', file: 'op-14-settings.html', t: 'Settings', s: 'Configuration', p: 'Which model runs each stage, which accounts and connectors are allowed, and how long client data is kept.' }
+  ];
+  $('#op').innerHTML = OPS.map(function (o) {
+    return '<a class="tile' + (o.gate ? ' tile--gate' : '') + '" href="' + o.file + '">' +
+      '<div class="tile__top"><span class="tile__id">' + o.id + '</span>' + (o.gate ? '<span class="chip chip--blocked chip--sm">Hard gate</span>' : '<span class="chip chip--label chip--sm">' + esc(o.s) + '</span>') + '</div>' +
+      '<div class="tile__t">' + esc(o.t) + '</div><p class="tile__p">' + esc(o.p) + '</p><span class="tile__go">' + o.file + '</span></a>';
+  }).join('');
+
+  /* Theme switch: System / Light / Dark. Storage is a convenience only; the page works without it. */
+  var root = document.documentElement;
+  function apply(t) {
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === (t || 'system')); });
+  }
+  /* Same key and values as app.js (pg.theme = light | dark | auto), so the choice follows the reader to every page. */
+  var saved = null;
+  try { saved = localStorage.getItem('pg.theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') apply(saved);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-theme-set'); apply(t);
+      try { localStorage.setItem('pg.theme', t === 'system' ? 'auto' : t); } catch (e) {}
+    });
+  });
+
+  /* Meta chips fill from the shared data when it is present. */
+  document.addEventListener('pg:ready', function () {
+    try {
+      var c = PG.company;
+      $('#meta').innerHTML = '<span class="chip chip--label">Sample data only</span>' +
+        '<span class="chip chip--label">' + esc(c.name) + '</span>' +
+        '<span class="chip chip--label" style="text-transform:none">' + esc(c.engagementId) + '</span>' +
+        '<span class="chip chip--label">Fact model <span style="text-transform:none">' + esc(c.factModelVersion) + '</span></span>' +
+        '<span class="chip chip--label">As of ' + esc(c.asOf) + '</span>';
+    } catch (e) { /* static content stays */ }
+  });
+})();
+</script>
+</body>
+</html>

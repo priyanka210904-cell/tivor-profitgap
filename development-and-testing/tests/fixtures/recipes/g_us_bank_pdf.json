@@ -1,0 +1,110 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-bank-pdf-A",
+ "version": 1,
+ "format": "pdf",
+ "doc_type": "bank_statement",
+ "format_fingerprint": {
+  "producer": "US monthly bank statement (G-US synthetic)",
+  "doc_type": "bank_statement",
+  "header_regex": "^Date,Description,Withdrawals,Deposits,Balance$"
+ },
+ "sign": {
+  "convention": "in_out_columns"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "date": {
+   "col": {
+    "header_regex": "^Date$"
+   },
+   "format": "MM/DD"
+  },
+  "description": {
+   "col": {
+    "header_regex": "^Description$"
+   }
+  },
+  "amount_out": {
+   "col": {
+    "header_regex": "^Withdrawals$"
+   }
+  },
+  "amount_in": {
+   "col": {
+    "header_regex": "^Deposits$"
+   }
+  },
+  "balance": {
+   "col": {
+    "header_regex": "^Balance$"
+   }
+  }
+ },
+ "regions": [
+  {
+   "id": "history",
+   "where": {
+    "pages": "all"
+   },
+   "repeat_header": true,
+   "header_row_regex": "^Date,Description,Withdrawals,Deposits,Balance$"
+  }
+ ],
+ "year": {
+  "from_row_regex": "Statement period \\d{2}/\\d{2}/\\d{4} - \\d{2}/\\d{2}/\\d{4}"
+ },
+ "controls": {
+  "opening_balance": {
+   "label_regex": "^Beginning balance$"
+  },
+  "closing_balance": {
+   "label_regex": "^Ending balance$"
+  }
+ },
+ "row_classes": [
+  {
+   "class": "informational",
+   "when": {
+    "row_text_regex": "^Ending balance on \\d{2}/\\d{2}/\\d{4},"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "pdf": {
+  "column_x": [
+   {
+    "field": "date",
+    "x0": "50",
+    "x1": "95"
+   },
+   {
+    "field": "description",
+    "x0": "95",
+    "x1": "360"
+   },
+   {
+    "field": "amount_out",
+    "x0": "360",
+    "x1": "440"
+   },
+   {
+    "field": "amount_in",
+    "x0": "440",
+    "x1": "510"
+   },
+   {
+    "field": "balance",
+    "x0": "510",
+    "x1": "580"
+   }
+  ]
+ }
+}

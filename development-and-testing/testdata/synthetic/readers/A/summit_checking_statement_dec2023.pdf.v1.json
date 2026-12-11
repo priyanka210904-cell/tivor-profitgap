@@ -1,0 +1,788 @@
+{
+  "doc": "summit_checking_statement_dec2023.pdf",
+  "status": "extracted",
+  "doc_type": "bank_statement",
+  "records": [
+    {
+      "date": "2023-12-15",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231214 CO Entry Descr:Sq231214Sec:CCD Trace#:399482331069159 Eed:231215 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 2331069159Tc",
+      "amount_cents": 97806,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-15",
+      "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:231215 CO Entry Descr:Ach Pmt Sec:CCD Trace#:474591612352378 Eed:231215 Ind ID:Inv23563 Ind Name:Harbor and Pine Provisi Trn: 1612352378Tc",
+      "amount_cents": 431394,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-15",
+      "description": "Remote Online Deposit 5",
+      "amount_cents": 48490,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-18",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231215 CO Entry Descr:Sq231215Sec:CCD Trace#:883627840294212 Eed:231218 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7840294212Tc",
+      "amount_cents": 174604,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-19",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231218 CO Entry Descr:Sq231218Sec:CCD Trace#:615030916103746 Eed:231219 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0916103746Tc",
+      "amount_cents": 168524,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-20",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231219 CO Entry Descr:Sq231219Sec:CCD Trace#:421374483703997 Eed:231220 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 4483703997Tc",
+      "amount_cents": 55391,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-20",
+      "description": "Remote Online Deposit 3",
+      "amount_cents": 85743,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-21",
+      "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:231221 CO Entry Descr:Ach Pmt Sec:CCD Trace#:859968682022101 Eed:231221 Ind ID:Inv23953 Ind Name:Harbor and Pine Provisi Trn: 8682022101Tc",
+      "amount_cents": 378710,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-22",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231221 CO Entry Descr:Sq231221Sec:CCD Trace#:330550725227939 Eed:231222 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0725227939Tc",
+      "amount_cents": 85066,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-27",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231226 CO Entry Descr:Sq231226Sec:CCD Trace#:637599754097156 Eed:231227 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 9754097156Tc",
+      "amount_cents": 240171,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231227 CO Entry Descr:Sq231227Sec:CCD Trace#:173413266476486 Eed:231228 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3266476486Tc",
+      "amount_cents": 223903,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Fedwire Credit Via: Northeast Coastal Bank/011302591 B/O: Lobster Shack Restaurant Group Portland ME 04101 Ref: Summit Nyc/Ctr/Bnf=Harbor & Pine Provisions LLC Portland ME Imad: 1228Mmqfmp2N004417 Trn: 2208771362Ff",
+      "amount_cents": 875000,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-29",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231228 CO Entry Descr:Sq231228Sec:CCD Trace#:635603720609401 Eed:231229 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3720609401Tc",
+      "amount_cents": 200896,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240101 CO Entry Descr:Sq240101Sec:CCD Trace#:291716339097156 Eed:240102 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 6339097156Tc",
+      "amount_cents": 97724,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240102 CO Entry Descr:Ach Pmt Sec:CCD Trace#:043628823522342 Eed:240102 Ind ID:Inv23984 Ind Name:Harbor and Pine Provisi Trn: 8823522342Tc",
+      "amount_cents": 207600,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Remote Online Deposit 1",
+      "amount_cents": 164997,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240102 CO Entry Descr:Sq240102Sec:CCD Trace#:445150879175486 Eed:240103 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0879175486Tc",
+      "amount_cents": 96097,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "Orig CO Name:Kennebec Natural Foods Orig ID:3301958824 Desc Date:240103 CO Entry Descr:Ach Pmt Sec:CCD Trace#:758511097416613 Eed:240103 Ind ID:Inv23622 Ind Name:Harbor and Pine Provisi Trn: 1097416613Tc",
+      "amount_cents": 418728,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-04",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240103 CO Entry Descr:Sq240103Sec:CCD Trace#:955875950659310 Eed:240104 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 5950659310Tc",
+      "amount_cents": 226907,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-05",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240104 CO Entry Descr:Sq240104Sec:CCD Trace#:930377942100644 Eed:240105 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7942100644Tc",
+      "amount_cents": 221073,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-05",
+      "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240105 CO Entry Descr:Ach Pmt Sec:CCD Trace#:644027544677867 Eed:240105 Ind ID:Inv23845 Ind Name:Harbor and Pine Provisi Trn: 7544677867Tc",
+      "amount_cents": 508798,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-08",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240105 CO Entry Descr:Sq240105Sec:CCD Trace#:562365286112851 Eed:240108 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 5286112851Tc",
+      "amount_cents": 99836,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240108 CO Entry Descr:Sq240108Sec:CCD Trace#:997747721590181 Eed:240109 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7721590181Tc",
+      "amount_cents": 38691,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:240109 CO Entry Descr:Ach Pmt Sec:CCD Trace#:875439407288048 Eed:240109 Ind ID:Inv23801 Ind Name:Harbor and Pine Provisi Trn: 9407288048Tc",
+      "amount_cents": 474560,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240109 CO Entry Descr:Sq240109Sec:CCD Trace#:512291169251740 Eed:240110 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 1169251740Tc",
+      "amount_cents": 77186,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-11",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240110 CO Entry Descr:Sq240110Sec:CCD Trace#:732876248308266 Eed:240111 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 6248308266Tc",
+      "amount_cents": 194775,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-12",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240111 CO Entry Descr:Sq240111Sec:CCD Trace#:805049133072299 Eed:240112 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 9133072299Tc",
+      "amount_cents": 143682,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-16",
+      "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240115 CO Entry Descr:Sq240115Sec:CCD Trace#:088733056233538 Eed:240116 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3056233538Tc",
+      "amount_cents": 169250,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-16",
+      "description": "Orig CO Name:Granite State Market LLC Orig ID:2026441190 Desc Date:240116 CO Entry Descr:Ach Pmt Sec:CCD Trace#:225749223476515 Eed:240116 Ind ID:Inv23644 Ind Name:Harbor and Pine Provisi Trn: 9223476515Tc",
+      "amount_cents": 537288,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "Check 1042 ^",
+      "amount_cents": -259440,
+      "group": "checks_paid",
+      "check_number": "1042",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "Check 1044 * ^",
+      "amount_cents": -68159,
+      "group": "checks_paid",
+      "check_number": "1044",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Check 1045 ^",
+      "amount_cents": -227002,
+      "group": "checks_paid",
+      "check_number": "1045",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Check 1046 ^",
+      "amount_cents": -38687,
+      "group": "checks_paid",
+      "check_number": "1046",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "Check 1047 ^",
+      "amount_cents": -207183,
+      "group": "checks_paid",
+      "check_number": "1047",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Check 1048 ^",
+      "amount_cents": -96640,
+      "group": "checks_paid",
+      "check_number": "1048",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Check 1051 * ^",
+      "amount_cents": -373966,
+      "group": "checks_paid",
+      "check_number": "1051",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-20",
+      "description": "Check 1052 ^",
+      "amount_cents": -312297,
+      "group": "checks_paid",
+      "check_number": "1052",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Check 1053 ^",
+      "amount_cents": -60467,
+      "group": "checks_paid",
+      "check_number": "1053",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-16",
+      "description": "Check 1054 ^",
+      "amount_cents": -360253,
+      "group": "checks_paid",
+      "check_number": "1054",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "Check 1057 * ^",
+      "amount_cents": -21440,
+      "group": "checks_paid",
+      "check_number": "1057",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-22",
+      "description": "Check 1060 * ^",
+      "amount_cents": -79751,
+      "group": "checks_paid",
+      "check_number": "1060",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-08",
+      "description": "Check 1062 * ^",
+      "amount_cents": -253422,
+      "group": "checks_paid",
+      "check_number": "1062",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-04",
+      "description": "Check 1063 ^",
+      "amount_cents": -343808,
+      "group": "checks_paid",
+      "check_number": "1063",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-15",
+      "description": "Card Purchase 12/14 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+      "amount_cents": -27430,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-15",
+      "description": "Card Purchase 12/13 Restaurant Depot 207-883-3300 ME Card 4417",
+      "amount_cents": -22068,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-15",
+      "description": "Card Purchase 12/13 Sunoco 0412 3301 Falmouth ME Card 4417",
+      "amount_cents": -51813,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-18",
+      "description": "Card Purchase 12/17 Sunoco 0412 3301 Falmouth ME Card 4417",
+      "amount_cents": -25019,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-18",
+      "description": "Card Purchase 12/15 Usps PO 2246800101 Portland ME Card 4417",
+      "amount_cents": -23455,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-18",
+      "description": "Orig CO Name:Acadia Mutual Ins Orig ID:3041287760 Desc Date:231218 CO Entry Descr:Premium Sec:PPD Trace#:930752222346668 Eed:231218 Ind ID:Pol88213 Ind Name:Harbor & Pine Provisions Trn: 2222346668Tc",
+      "amount_cents": -64212,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-19",
+      "description": "Card Purchase 12/16 Home Depot #2402 Portland ME Card 4417",
+      "amount_cents": -32415,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-19",
+      "description": "12/19 Online Payment 11223344556 To Central Maine Power",
+      "amount_cents": -48817,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-21",
+      "description": "Card Purchase 12/18 Webstaurantstore 717-392-7472 PA Card 4417",
+      "amount_cents": -61753,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-21",
+      "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:231221 CO Entry Descr:Net Pay Sec:CCD Trace#:951542309338623 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 2309338623Tc",
+      "amount_cents": -822777,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-21",
+      "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:231221 CO Entry Descr:Tax 551029 Sec:CCD Trace#:387606788406945 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 6788406945Tc",
+      "amount_cents": -261578,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-26",
+      "description": "Card Purchase 12/25 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+      "amount_cents": -19899,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-26",
+      "description": "Card Purchase 12/23 Ups*1Z8842Rw03 800-742-5877 GA Card 4417",
+      "amount_cents": -11858,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-27",
+      "description": "Card Purchase 12/27 Coastal Spice Traders 207-761-4420 ME Card 4417",
+      "amount_cents": -25243,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-27",
+      "description": "12/27 Online Payment 11223347310 To Unitil Gas Maine",
+      "amount_cents": -37205,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Card Purchase 12/28 Usps PO 2246800101 Portland ME Card 4417",
+      "amount_cents": -50484,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-29",
+      "description": "Card Purchase 12/26 Coastal Spice Traders 207-761-4420 ME Card 4417",
+      "amount_cents": -78820,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-29",
+      "description": "Online Transfer To Sav ...4410 Transaction#: 19283746501 12/29",
+      "amount_cents": -250000,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Card Purchase 01/01 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+      "amount_cents": -68587,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Card Purchase 12/30 Restaurant Depot 207-883-3300 ME Card 4417",
+      "amount_cents": -61248,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Card Purchase 12/31 Sunoco 0412 3301 Falmouth ME Card 4417",
+      "amount_cents": -6837,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Orig CO Name:Wharf Street Holdings Orig ID:1462209915 Desc Date:240101 CO Entry Descr:Rent Sec:PPD Trace#:783612566787589 Eed:240102 Ind ID:Unit 3B Ind Name:Harbor & Pine Provisions Trn: 2566787589Tc",
+      "amount_cents": -345000,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "Card Purchase 01/02 Restaurant Depot 207-883-3300 ME Card 4417",
+      "amount_cents": -35422,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "01/03 Online Payment 11223349021 To Portland Water District",
+      "amount_cents": -21460,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-04",
+      "description": "Card Purchase 01/03 Staples 00117 South Portland ME Card 4417",
+      "amount_cents": -68612,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-04",
+      "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:240104 CO Entry Descr:Net Pay Sec:CCD Trace#:978794571912675 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 4571912675Tc",
+      "amount_cents": -810716,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-04",
+      "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:240104 CO Entry Descr:Tax 551029 Sec:CCD Trace#:332936568126489 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 6568126489Tc",
+      "amount_cents": -286529,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-05",
+      "description": "Card Purchase 01/03 Home Depot #2402 Portland ME Card 4417",
+      "amount_cents": -2109,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-05",
+      "description": "Card Purchase 01/03 Usps PO 2246800101 Portland ME Card 4417",
+      "amount_cents": -8750,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-08",
+      "description": "Card Purchase 01/08 Usps PO 2246800101 Portland ME Card 4417",
+      "amount_cents": -4066,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Card Purchase 01/08 Coastal Spice Traders 207-761-4420 ME Card 4417",
+      "amount_cents": -20557,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Card Purchase 01/06 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+      "amount_cents": -20360,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Card Purchase 01/08 Staples 00117 South Portland ME Card 4417",
+      "amount_cents": -8231,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Card Purchase 01/08 Home Depot #2402 Portland ME Card 4417",
+      "amount_cents": -7426,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-09",
+      "description": "Online Domestic Wire Transfer Via: Pinecrest Bk Nyc/026014471 A/C: Midcoast Glass Container Co Biddeford ME 04005 Ref: Inv 7781 Jar Lids Imad: 0109B1Qgc06C011284 Trn: 3319004009Es",
+      "amount_cents": -328305,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "Card Purchase 01/09 Amzn Mktp US*R72Hk1 Amzn.Com/Bill WA Card 4417",
+      "amount_cents": -28945,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-10",
+      "description": "01/10 Online Payment 11223351187 To Consolidated Communications",
+      "amount_cents": -18999,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-11",
+      "description": "Card Purchase 01/09 Uline *Shipping Supply 800-295-5510 WI Card 4417",
+      "amount_cents": -9811,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-11",
+      "description": "Card Purchase 01/10 Sunoco 0412 3301 Falmouth ME Card 4417",
+      "amount_cents": -9037,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-12",
+      "description": "Online Transfer To Chk ...7726 Transaction#: 19402266718 01/12",
+      "amount_cents": -120000,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-16",
+      "description": "Orig CO Name:Me Revenue Svcs Orig ID:1016000081 Desc Date:240116 CO Entry Descr:Sales Tax Sec:CCD Trace#:378206687150805 Eed:240116 Ind ID:22781146 Ind Name:Harbor and Pine Provisions Trn: 6687150805Tc",
+      "amount_cents": -212235,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Domestic Incoming Wire Fee",
+      "amount_cents": -1500,
+      "group": "fees",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-16",
+      "description": "Monthly Service Fee",
+      "amount_cents": -1500,
+      "group": "fees",
+      "check_number": null,
+      "balance_cents": null
+    }
+  ],
+  "controls": {
+    "opening_balance_cents": 831309,
+    "closing_balance_cents": 450596,
+    "group_totals": {
+      "deposits_and_additions": 6742890,
+      "checks_paid": -2702515,
+      "electronic_withdrawals": -4418088,
+      "fees": -3000
+    },
+    "daily_balances": [
+      {
+        "date": "2023-12-15",
+        "balance_cents": 1307688
+      },
+      {
+        "date": "2023-12-18",
+        "balance_cents": 1369606
+      },
+      {
+        "date": "2023-12-19",
+        "balance_cents": 1456898
+      },
+      {
+        "date": "2023-12-20",
+        "balance_cents": 1285735
+      },
+      {
+        "date": "2023-12-21",
+        "balance_cents": 518337
+      },
+      {
+        "date": "2023-12-22",
+        "balance_cents": 523652
+      },
+      {
+        "date": "2023-12-26",
+        "balance_cents": 491895
+      },
+      {
+        "date": "2023-12-27",
+        "balance_cents": 669618
+      },
+      {
+        "date": "2023-12-28",
+        "balance_cents": 1303884
+      },
+      {
+        "date": "2023-12-29",
+        "balance_cents": 1175960
+      },
+      {
+        "date": "2024-01-02",
+        "balance_cents": 1164609
+      },
+      {
+        "date": "2024-01-03",
+        "balance_cents": 1601112
+      },
+      {
+        "date": "2024-01-04",
+        "balance_cents": 318354
+      },
+      {
+        "date": "2024-01-05",
+        "balance_cents": 1037366
+      },
+      {
+        "date": "2024-01-08",
+        "balance_cents": 879714
+      },
+      {
+        "date": "2024-01-09",
+        "balance_cents": 623977
+      },
+      {
+        "date": "2024-01-10",
+        "balance_cents": 118437
+      },
+      {
+        "date": "2024-01-11",
+        "balance_cents": 294364
+      },
+      {
+        "date": "2024-01-12",
+        "balance_cents": 318046
+      },
+      {
+        "date": "2024-01-16",
+        "balance_cents": 450596
+      }
+    ]
+  },
+  "flags": []
+}

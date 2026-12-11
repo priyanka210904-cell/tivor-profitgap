@@ -1,0 +1,333 @@
+# registry/industries/generic.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/generic.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/generic.js (structure; sample data only), docs/80-industries/generic.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: generic
+label: "Any other business"
+version: 1
+research: "docs/80-industries/generic.md"
+design_spec: "design/dashboards/specs/generic.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Company"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [advanced_industries, consumer, energy_materials, financial_services, insurance, life_sciences, private_equity, social_healthcare_public, tmt, travel_logistics_infrastructure]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: []
+  fallback: generic
+
+look:
+  layout: classic
+  motif:
+    pattern: none
+    pattern_drawn_as: none     # design/dashboards/assets/modules.js motifName()
+    glyph: building
+    glyph_drawn_as: building
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: ladder
+    modules: [base.margin_ladder, lib.cash_ladder]
+    spec_heroes: [s_ladder, s_cash_ladder, s_line_ladder]   # the sample questions' heroes in the design spec
+    why: "Any business can read a margin ladder: every kind of cost from sales down to profit, to scale."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "order"
+  units: "orders"
+  customer: "customer"
+  customers: "customers"
+  line: "product line"
+  lines: "product lines"
+  item: "product line"
+  items: "product lines"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: revenue_invoiced
+    status: exists
+    label: "Revenue"
+    definition: "Sales billed in the period, before GST or sales tax"
+    spec_id: revenue
+  - metric: gross_margin_pct
+    status: new
+    label: "Gross margin"
+    definition: "Revenue minus materials, direct labour and freight-in, ÷ revenue"
+    spec_id: gm
+  - metric: margin_after_interest_pct
+    status: exists
+    label: "Result after interest"
+    definition: "Margin before interest minus interest paid, ÷ revenue (not profit before tax)"
+    spec_id: pbt
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days to collect"
+    definition: "Money owed by customers at period end ÷ revenue × days in the period. Money owed may include tax; sales do not, so the days can read high"
+    spec_id: dso
+    spec_metric: days_to_collect       # renamed, chapter 09 §4.3
+  - metric: days_payable
+    status: new
+    label: "Days to pay suppliers"
+    definition: "Money owed to suppliers at period end ÷ direct costs × days in the period. Money owed may include tax; costs do not"
+    spec_id: dpo
+  - metric: cash_buffer_days
+    status: new
+    label: "Cash buffer"
+    definition: "Bank balance at period end ÷ average daily money out"
+    spec_id: buffer
+
+# Bank-only key numbers (owner approval 2026-12-03, J-2026-41D95A): used only after the pack's own and the generic
+# key numbers above, when fewer than four of those are proved (a job with bank records only proves none of them).
+# Kept out of `kpis` so every pack still lists 4 to 6 (DTP-07).
+fallback_kpis:
+  - metric: closing_cash
+    status: exists
+    label: "Bank balance at period end"
+    definition: "The bank balance at the end of the period, every account added together, from the proved statements"
+    spec_id: cash
+  - metric: money_in
+    status: exists
+    label: "Money in"
+    definition: "Every bank receipt in the period, transfers between the client's own accounts left out"
+    spec_id: money_in
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: ladder
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_ladder, module: base.margin_ladder, type: ladder, hero: true}
+  - {section: s_monthly, module: base.monthly_revenue_spend, type: bars}
+  - {section: s_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: pl_after_interest}}
+  - {section: s_gm_where, module: lib.ranked_by_item, type: hbars, params: {measure: gross_margin_change_pts, dimension: "product line"}}
+  - {section: s_price, module: lib.scorecard_table, type: table, params: {dimension: "product line"}}
+  - {section: s_cost_lines, module: lib.mix_stacked, type: stacked_bar, params: {axis: period, measure: total_costs, dimension: "cost line"}}
+  - {section: s_cash_ladder, module: lib.cash_ladder, type: ladder, hero: true}
+  - {section: s_cash_months, module: lib.monthly_in_out, type: bars}
+  - {section: s_cash, module: lib.bank_vs_safe_level, type: line, params: {safe_level: one_month_payments}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "age only"}}
+  - {section: s_customers, module: base.top_customers, type: hbars}
+  - {section: s_targets, module: lib.target_bullet, type: bullet, params: {measure: days_sales_outstanding, dimension: "cash day component", target_basis: efm_target}}
+  - {section: s_line_ladder, module: base.margin_ladder, type: ladder, hero: true, params: {segment: "product line"}}
+  - {section: s_lines_table, module: lib.scorecard_table, type: table, params: {dimension: "product line"}}
+  - {section: s_install_bars, module: lib.period_bars, type: bars, params: {measure: [segment_profit], grain: quarter}}
+  - {section: s_install_note, module: lib.finding_note, type: finding}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.expense_categories, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.cash_bridge]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: profit_and_loss_and_balance_sheet_3_years
+    label: "Profit and loss and balance sheet, 3 years"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF (signed accounts)", "Excel (or Tally export)"]
+    why: null
+    unlocks: [base.margin_ladder, lib.cash_ladder]
+  - record_id: bank_statements_every_account
+    label: "Bank statements, every account"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "CSV or Excel download"]
+    why: null
+    unlocks: [base.margin_ladder, lib.cash_ladder]
+  - record_id: sales_register_with_item_quantity_price_discount
+    label: "Sales register with item, quantity, price, discount"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel", "PDF from the accounting software"]
+    why: null
+    unlocks: [base.margin_ladder, lib.cash_ladder]
+  - record_id: purchase_register_with_item_quantity_price
+    label: "Purchase register with item, quantity, price"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: debtors_ageing_at_year_end
+    label: "Debtors ageing at year end"
+    doc_types: [ageing]
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: [base.margin_ladder, lib.cash_ladder]
+  - record_id: creditors_list_at_year_end
+    label: "Creditors list at year end"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: price_list
+    label: "Price list (this year and last)"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: cost_centre_or_line_costing_records
+    label: "Cost-centre or line costing records (if kept)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: bad_debts_and_credit_notes_ledger
+    label: "Bad debts and credit notes ledger"
+    doc_types: [account_ledger]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: gst_returns_or_sales_tax_returns
+    label: "GST returns (India) or sales tax returns (US)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF returns", "Excel or JSON download from the portal"]
+    why: null
+    unlocks: []
+  - record_id: loan_statements
+    label: "Loan statements"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF from the lender", "Excel"]
+    why: null
+    unlocks: []
+  - record_id: payroll_summary
+    label: "Payroll summary (headcount and cost)"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists generic, and generic is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Thin cash buffer"
+      metric_text: "Bank balance ÷ daily money out"
+      threshold_text: "< 27 days (watch), < 15 days (urgent)"
+      why: "The median US small business holds 27 days [4]"
+      sources: ["https://www.JPMORGANCHASE.com/content/dam/jpmc/jpmorgan-chase-and-co/institute/pdf/jpmc-institute-small-business-report-exec-summary.pdf"]
+      related_rule: rr_cash_runway
+      status: related_rule_exists
+    - name: "MSME 45-day rule (India)"
+      metric_text: "Money owed > 45 days by buyers, if the client is a registered micro or small enterprise"
+      threshold_text: "Any amount"
+      why: "The client can claim interest at three times the RBI bank rate [7]"
+      sources: ["https://tallysolutions.com/gst/udyam-payment-rules/"]
+      related_rule: null
+      status: proposed
+    - name: "One big customer"
+      metric_text: "Largest customer ÷ revenue"
+      threshold_text: "> 20%"
+      why: "Losing it would remove a large share of sales"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Old money owed"
+      metric_text: "Money owed > 60 days ÷ all money owed"
+      threshold_text: "> 25%"
+      why: "Cash tied up and a bad-debt risk"
+      sources: []
+      related_rule: rr_receivables_ageing
+      status: related_rule_exists
+    - name: "Margin slipping"
+      metric_text: "Gross margin change year on year"
+      threshold_text: "Down > 2 points"
+      why: "The first sign that prices lag costs"
+      sources: []
+      related_rule: rr_margin_erosion
+      status: related_rule_exists
+    - name: "Recent losses"
+      metric_text: "Profit in each of the last 3 months"
+      threshold_text: "All negative"
+      why: "The trend is still down"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Cash gap"
+      metric_text: "Days to collect − days to pay"
+      threshold_text: "> 30 days"
+      why: "Growth will consume cash"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Bad debts"
+      metric_text: "Bad debts written off ÷ revenue"
+      threshold_text: "> 1%"
+      why: "Collections or credit checks need attention"
+      sources: []
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks:
+  - metric: cash_buffer_days
+    reference_value: "27"
+    unit: days
+    worse_when: below
+    country: US
+    scope: "median US small business, 2015 data (JPMorgan Chase Institute)"
+    source: "https://www.JPMORGANCHASE.com/content/dam/jpmc/jpmorgan-chase-and-co/institute/pdf/jpmc-institute-small-business-report-exec-summary.pdf"
+    research_ref: "docs/80-industries/generic.md §9 [4]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: revenue_invoiced, status: exists, seen_in: [revenue]}
+  - {id: gross_margin_pct, status: new, seen_in: [gm]}
+  - {id: margin_after_interest_pct, status: exists, seen_in: [pbt]}
+  - {id: days_sales_outstanding, status: new, seen_in: [s_targets, dso]}
+  - {id: days_payable, status: new, seen_in: [dpo]}
+  - {id: cash_buffer_days, status: new, seen_in: [buffer]}
+  - {id: pl_after_interest, status: exists, seen_in: [s_bridge]}
+  - {id: gross_margin_change_pts, status: new, seen_in: [s_gm_where]}
+  - {id: total_costs, status: new, seen_in: [s_cost_lines]}
+  - {id: segment_profit, status: new, seen_in: [s_install_bars]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis: []   # generic pack: none (15 §4.2)

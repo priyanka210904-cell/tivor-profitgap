@@ -1,0 +1,75 @@
+{
+ "doc": "balance_sheet_2023.pdf",
+ "status": "extracted",
+ "doc_type": "balance_sheet",
+ "records": [
+  {
+   "section": "assets",
+   "label": "1000 Checking",
+   "amount_cents": 11092257
+  },
+  {
+   "section": "assets",
+   "label": "1010 Savings",
+   "amount_cents": 3000000
+  },
+  {
+   "section": "assets",
+   "label": "1200 Accounts Receivable (A/R)",
+   "amount_cents": 6384165
+  },
+  {
+   "section": "assets",
+   "label": "1300 Inventory Asset",
+   "amount_cents": 2920714
+  },
+  {
+   "section": "assets",
+   "label": "1500 Equipment",
+   "amount_cents": 8500000
+  },
+  {
+   "section": "assets",
+   "label": "1510 Accumulated Depreciation",
+   "amount_cents": -3400004
+  },
+  {
+   "section": "liabilities",
+   "label": "2000 Accounts Payable (A/P)",
+   "amount_cents": 1817308
+  },
+  {
+   "section": "liabilities",
+   "label": "2100 Meridian Card 4417",
+   "amount_cents": 34302
+  },
+  {
+   "section": "liabilities",
+   "label": "2300 Line of Credit",
+   "amount_cents": 4000000
+  },
+  {
+   "section": "equity",
+   "label": "3000 Opening Balance Equity",
+   "amount_cents": 10000000
+  },
+  {
+   "section": "equity",
+   "label": "3100 Retained Earnings",
+   "amount_cents": 2433488
+  },
+  {
+   "section": "equity",
+   "label": "Net Income",
+   "amount_cents": 10212034
+  }
+ ],
+ "controls": {
+  "total_assets_cents": 28497132,
+  "total_liabilities_cents": 5851610,
+  "total_equity_cents": 22645522,
+  "total_liabilities_and_equity_cents": 28497132
+ },
+ "flags": [],
+ "expected_flags": []
+}

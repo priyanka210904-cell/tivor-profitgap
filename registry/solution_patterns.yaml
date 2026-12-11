@@ -1,0 +1,992 @@
+# registry/solution_patterns.yaml  (DRAFT, change D of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/10-TIVOR-SOLUTIONS.md (section 4) and docs/81-solution-benchmarks.md (the evidence table).
+# Copied to registry/solution_patterns.yaml in Phase 1 (CLAUDE.md §9.2 item 129). Domain content: drafted by
+# Claude Code, approved by the owner pattern by pattern (chapter 10 §4.3). Production refuses real client jobs
+# while `status` (file level) is draft; a pattern whose own `status` is not `approved` is never served.
+#
+# CONVENTIONS (the registry lint, chapter 10 tests ST-30 to ST-34, checks every one):
+#  - Every decimal is a quoted string. Integers appear only as counts (weeks in build bands, schema_version).
+#  - Every lever range has at least one source id from `sources`. A range whose only sources are of kind
+#    tivor_assumption is allowed only for a `display: fixed` lever, carries `confidence: unsupported`, and is
+#    listed in docs/81 §3 ("ranges not supported by a source"). Adoption ranges use the kind client_choice.
+#  - Source kinds vendor_claim, vendor_data and vendor_commissioned are labelled on every client page as
+#    "the seller's own claim" (the word "vendor" is banned on screens, 05-UI §3.2).
+#  - Presets: cautious <= expected <= ambitious in the lever's direction; all inside [min, max]; on a step.
+#  - Every formula set named exists in registry/projections.yaml; every range names the formula sets it fits.
+#  - `kinds` values: software | ai_assistant | automation | hardware | connection (the spec samples' value
+#    "sensor" is normalised to "hardware").
+#  - `spec_examples` map each sample solution in design/dashboards/specs/*.js to this pattern. `bind` values are
+#    expressions over that sample's `projection.baseline` keys, used only by the consistency check
+#    (chapter 10 test ST-34). In a real job design_solution binds metric inputs and code binds facts.
+#  - Build-effort bands are Tivor estimates [est] from the sample specs. They are shown to builders only,
+#    never to a client, and never used in a client projection (the builder's answer is).
+
+schema_version: 1
+status: approved        # owner, 2026-12-01: decisions 1-4 of build/notes/registry-review-solution-patterns-2026-12-01.md, with the corrections of registry-review-remaining-drafts-2026-12-01.md §1
+approved_by: owner
+approved_at: "2026-12-01"
+owner_changes:   # owner-decided differences from the seed build/registry-drafts/solution_patterns.yaml (item 129)
+  - {date: "2026-12-01", decision: "sp-1", what: "metrics_any: dso_days, days_to_collect, receivable_days, stock_aged_share, failed_payment_revenue and power_cost_per_occupied_room removed (no such metric; the same measure is already listed, or no accepted file shows it); ar_over_90_pct -> receivables_over_90_share; export_receivables_aged -> export_receivables_overdue for solution matching only (the radar rule keeps the blocked id, owner 2026-11-16); credit_note_amount and credit_note_rate kept and defined in registry/metrics.yaml", paths: [problem_types.slow_collections.metrics_any, problem_types.export_cash_delay.metrics_any, problem_types.stock_too_high.metrics_any, problem_types.energy_cost_high.metrics_any, problem_types.claim_denials.metrics_any, problem_types.failed_payments.metrics_any]}
+  - {date: "2026-12-01", decision: "sp-2-4", what: "file approved; the 15 patterns that can match today approved; the other 13 stay draft until their key numbers are defined; the 11 assumption-only fixed ranges approved as they are, labelled as our assumption (option a)", paths: [patterns.collections_assistant.status, patterns.job_billing_tracker.status, patterns.pod_same_day_billing.status, patterns.shipment_to_cash_tracker.status, patterns.price_cost_watch.status, patterns.job_cost_checker.status, patterns.kitchen_cost_tracker.status, patterns.fabric_tracker.status, patterns.site_time_tracker.status, patterns.barcode_stock_tracker.status, patterns.stock_buying_planner.status, patterns.rfid_stock_count.status, patterns.marketplace_profit_checker.status, patterns.claim_checker.status, patterns.sales_led_rota.status]}
+  - {date: "2026-11-27", decision: "2c", what: "price_cost_watch effect range r_margin_pts_own_gap (no outside source) is a fixed lever at its old Cautious value, 0.5 points, not a slider from 0.5 to 3", paths: [patterns.price_cost_watch.levers.effect]}
+  - {date: "2026-11-28", decision: "2f", what: "every source read on a date gets a re-check date one year later (recheck_by); the sign-off list flags a source past it", paths: [sources.SRC-ICC-2022.recheck_by, sources.SRC-PYMNTS-2023.recheck_by, sources.SRC-MANZELLA-2025.recheck_by, sources.SRC-SURECOMP.recheck_by, sources.SRC-PURDUE-NCH61.recheck_by, sources.SRC-TRIBUNE-NABCONS-2024.recheck_by, sources.SRC-AWT-2023.recheck_by, sources.SRC-SITELINE-PAY.recheck_by, sources.SRC-XERO-2019.recheck_by, sources.SRC-SYNERION-NUCLEUS.recheck_by, sources.SRC-HH2.recheck_by, sources.SRC-TIMEERO.recheck_by, sources.SRC-AEM-2023.recheck_by, sources.SRC-FED-SBCS-2025.recheck_by, sources.SRC-ATRADIUS-US-2024.recheck_by, sources.SRC-ATRADIUS-IN-2024.recheck_by, sources.SRC-XERO-2026.recheck_by, sources.SRC-QB-2025.recheck_by, sources.SRC-HIGHRADIUS.recheck_by, sources.SRC-FRETRON.recheck_by, sources.SRC-AHA-2024.recheck_by, sources.SRC-EXPERIAN-2024.recheck_by, sources.SRC-EXPERIAN-2025.recheck_by, sources.SRC-BERLINER-2020.recheck_by, sources.SRC-ALTURBAG-2026.recheck_by, sources.SRC-MGMA-2025.recheck_by, sources.SRC-MGMA-2024.recheck_by, sources.SRC-CDC-STORAGE.recheck_by, sources.SRC-ROOMRACCOON-2024.recheck_by, sources.SRC-CLOUDBEDS-2026.recheck_by, sources.SRC-SITEMINDER-2025.recheck_by, sources.SRC-PNNL-2012.recheck_by, sources.SRC-PANG-2021.recheck_by, sources.SRC-ENERGYSTAR-LODGING.recheck_by, sources.SRC-PEKGUN-2013.recheck_by, sources.SRC-DUETTO.recheck_by, sources.SRC-UBERFREIGHT-2024.recheck_by, sources.SRC-FREIGHTTIGER.recheck_by, sources.SRC-NITI-RMI-2021.recheck_by, sources.SRC-ACEEE.recheck_by, sources.SRC-TOI-NORWAY-2021.recheck_by, sources.SRC-MOTIVE-2022.recheck_by, sources.SRC-FLEETX-2026.recheck_by, sources.SRC-DELOITTE-PDM.recheck_by, sources.SRC-MACHINEMETRICS-CP.recheck_by, sources.SRC-GUIDEWHEEL.recheck_by, sources.SRC-TEEPTRAK.recheck_by, sources.SRC-EVOCON.recheck_by, sources.SRC-VENDAVO.recheck_by, sources.SRC-PRICEFX.recheck_by, sources.SRC-PROFITISLE.recheck_by, sources.SRC-PAPERLESS.recheck_by, sources.SRC-NETSTOCK.recheck_by, sources.SRC-KATANA.recheck_by, sources.SRC-LEANPATH.recheck_by, sources.SRC-WINNOW.recheck_by, sources.SRC-CHAMPIONS123-2019.recheck_by, sources.SRC-7SHIFTS-2019.recheck_by, sources.SRC-NRA-LABOR-2025.recheck_by, sources.SRC-INCREFF-2026.recheck_by, sources.SRC-MCKINSEY-MARKDOWN-2022.recheck_by, sources.SRC-AUBURN-RFID-2018.recheck_by, sources.SRC-IHL-2023.recheck_by, sources.SRC-NRF-SHRINK-2023.recheck_by, sources.SRC-UNICOMMERCE.recheck_by, sources.SRC-PADDLE.recheck_by, sources.SRC-ORB-RECURLY.recheck_by, sources.SRC-GAINSIGHT-SWOOGO.recheck_by, sources.SRC-ASCARZA-2018.recheck_by, sources.SRC-KEYBANC-2024.recheck_by, sources.SRC-SPI-2025.recheck_by, sources.SRC-FORRESTER-KANTATA-2023.recheck_by, sources.SRC-METHODS-2010.recheck_by, sources.SRC-THREADSOL-2015.recheck_by, sources.SRC-CBI-COSTING.recheck_by, sources.SRC-POLYU-2012.recheck_by, sources.SRC-COATS-2023.recheck_by, sources.SRC-OCS-TECHNOPAK-2012.recheck_by]}
+  - {date: "2026-11-28", decision: "2d", what: "USD build-cost bands drafted [est] for the 12 INR-only patterns by one rule (see each band's estimate); awaiting the owner's approval", paths: [patterns.pod_same_day_billing.build_effort_bands, patterns.shipment_to_cash_tracker.build_effort_bands, patterns.price_cost_watch.build_effort_bands, patterns.customer_profit_order_guard.build_effort_bands, patterns.fabric_tracker.build_effort_bands, patterns.lot_weight_tracker.build_effort_bands, patterns.fuel_trip_watch.build_effort_bands, patterns.sewing_line_tracker.build_effort_bands, patterns.direct_booking_assistant.build_effort_bands, patterns.room_power_controls.build_effort_bands, patterns.room_rate_helper.build_effort_bands, patterns.return_load_planner.build_effort_bands]}
+drafted_by: "Claude Code, with build/10-TIVOR-SOLUTIONS.md and docs/81-solution-benchmarks.md"
+drafted_on: "2026-10-02"
+serve_limits:
+  candidates_per_problem: 3          # default, owner can change (SCHEMAS-2026-10-02b §1)
+  order: ["pattern lists the job's industry pack", "higher confidence of its effect range", "pattern id"]
+
+kinds:
+  software: "Software"
+  ai_assistant: "AI assistant"
+  automation: "Automation"
+  hardware: "Sensor / hardware"
+  connection: "Connection to your systems"
+
+hardware_kinds: [weighbridge, scale, cold_chain_sensor, barcode, rfid, machine_sensor, gps, other]   # = build_spec.v1 hardware.kind
+
+fixed_lever_labels:
+  # Client labels for levers that have no slider; shown under "Assumptions and where they come from".
+  # The pattern's lever_labels give the effect and adoption labels; months is always "Months to go live".
+  hours_saved_share: "Share of today's hours on this work that it takes over"
+  loss_cut: "Share of the loss avoided"
+  price_share: "Share of the margin won back that comes through prices"
+  fill_share: "Share of saved slots that are refilled"
+  share_in_scope: "Share of the cost it affects"
+  extra_cost_share: "Share of the extra revenue spent on running cost"
+  lost_share: "Sales lost to empty shelves today, as a share of store sales"
+
+source_kinds:
+  public_research: "peer-reviewed paper, government or university study, measured field test"
+  public_data: "independent survey or benchmark report (industry body, credit insurer, research firm)"
+  consulting: "consulting firm publication"
+  case_study: "named case published by an independent body"
+  vendor_claim: "a seller's own claim about its product (client label: the seller's own claim)"
+  vendor_data: "a seller's own data or survey (client label: the seller's own figures)"
+  vendor_commissioned: "a study paid for by a seller (client label: a study paid for by the seller)"
+  client_own_data: "the client's own verified figures in this job (a metric or fact id is cited at run time)"
+  client_choice: "the client's own choice of how much of the business uses the solution (no external source needed)"
+  tivor_assumption: "Tivor's working assumption; no external source; allowed only on fixed levers; listed in docs/81 §3"
+  builder_estimate: "Tivor engineering's answer to the build check"
+
+confidence_levels:
+  strong_evidence: "a peer-reviewed or government measured study measures this effect directly"
+  some_evidence: "at least one independent source supports the size or the cap of the effect; sellers' figures may set the top"
+  vendor_claim_only: "every source for the effect size is a seller's own claim, data or paid study"
+  unsupported: "Tivor assumption only (fixed levers only)"
+  client_choice: "adoption: the client decides"
+
+problem_types:
+  # A main problem (a finding) matches a type when its issue-tree leaf_ref is one of these metrics (04 §12.2).
+  # Metric ids are the 04 metric ids and the pack KPI ids of the SPEC samples (chapter 09 registries); the lint
+  # checks them against registry/metrics.yaml and registry/industries/*.yaml in Phase 1.
+  - {id: slow_collections, label: "Customers pay late", metrics_any: [days_receivable, days_sales_outstanding, days_in_ar, receivables_over_90_share]}
+  - {id: export_cash_delay, label: "Export money arrives late", metrics_any: [days_shipment_to_cash, export_receivables_overdue, incentives_pending]}
+  - {id: billing_lag, label: "Work is done before it is billed", metrics_any: [net_over_under_billing, profit_fade, days_sales_outstanding]}
+  - {id: credit_notes_and_bad_debts, label: "Money is lost to credit notes and bad debts", metrics_any: [credit_note_rate, credit_note_amount]}
+  - {id: costs_not_passed_on, label: "Costs rise and prices do not follow", metrics_any: [gross_margin_pct, rm_pct_of_sales, contribution_pct, contribution_per_unit]}
+  - {id: quotes_below_cost, label: "Work is quoted below its real cost", metrics_any: [gross_margin_pct, cost_per_good_hour]}
+  - {id: cost_to_serve_loss, label: "Some customers cost more to serve than they earn", metrics_any: [cost_to_serve_pct, avg_drop_value]}
+  - {id: scope_overrun, label: "Projects use more hours than were sold", metrics_any: [realization_pct, delivery_margin_pct, effective_billable_rate]}
+  - {id: input_cost_overrun, label: "Food, fabric or material use runs above plan", metrics_any: [food_cost_pct, prime_cost_pct, fabric_per_unit, cost_per_unit, rm_pct_of_sales]}
+  - {id: weight_or_material_loss, label: "Weight or material goes missing", metrics_any: [weight_loss_pct, scrap_rework_pct]}
+  - {id: fuel_cost_high, label: "Fuel use per km is high or rising", metrics_any: [km_per_litre, running_cost_per_km]}
+  - {id: labour_not_matched_to_demand, label: "Staff hours do not follow sales", metrics_any: [labor_cost_pct, payroll_pct_of_sales]}
+  - {id: labour_hours_untracked, label: "Paid hours are not tied to jobs", metrics_any: [profit_fade, payroll_pct_of_sales]}
+  - {id: machine_downtime, label: "Machines lose hours", metrics_any: [oee_pct, on_time_delivery_pct]}
+  - {id: line_efficiency_low, label: "Production lines run below planned efficiency", metrics_any: [sewing_efficiency, cost_per_unit]}
+  - {id: stock_too_high, label: "Too much cash sits in stock", metrics_any: [stock_days, stock_turns, stock_over_180_days, cash_conversion_days]}
+  - {id: markdowns_overbuying, label: "Stock is overbought and cleared at deep discounts", metrics_any: [gmroi, stock_over_180_days, gross_margin_pct]}
+  - {id: stockouts_unseen, label: "Items sell out without anyone noticing", metrics_any: [stock_turns, gmroi]}
+  - {id: channel_leakage, label: "Fees, ads and returns eat a sales channel's profit", metrics_any: [online_return_rate, gross_margin_pct]}
+  - {id: costly_booking_channel, label: "Too much business comes through costly channels", metrics_any: [acquisition_cost_pct, net_revpar]}
+  - {id: prices_not_following_demand, label: "Prices do not move with demand", metrics_any: [adr, revpar]}
+  - {id: energy_cost_high, label: "Energy cost per unit is high or rising", metrics_any: [goppar]}
+  - {id: claim_denials, label: "Insurance claims are denied and written off", metrics_any: [initial_denial_rate, receivables_over_90_share, days_in_ar]}
+  - {id: no_shows, label: "Booked slots are missed", metrics_any: [no_show_rate, visits_per_provider_day]}
+  - {id: empty_running, label: "Vehicles run empty", metrics_any: [empty_km_share, revenue_per_truck_month]}
+  - {id: failed_payments, label: "Card payments fail and customers are lost", metrics_any: [gross_revenue_retention]}
+  - {id: churn_and_downgrades, label: "Customers leave or move to smaller plans", metrics_any: [gross_revenue_retention, net_revenue_retention]}
+
+sources:
+  # URLs and claims as recorded in docs/80-industries/<id>.md (research run of 2026-10-02). They were not re-opened
+  # for this file. `kind` drives the client label; `used_for` lists the range ids that cite the source.
+  SRC-ICC-2022: {title: "Technical Advisory Briefing No. 3: Reducing discrepancy rates under documentary credits", publisher: "ICC Banking Commission", date: "2022-06-27", url: "https://library.iccwbo.org//content//tfb//BRIEFINGS//20220627_TA_Briefing_No3_reducing_discrepancy_rates.pdf", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "65–80% of documents refused at first presentation (context, not the effect)"}
+  SRC-PYMNTS-2023: {title: "Only 17% of Small Firms Are Reaping Benefits of Automating Accounts Receivables", publisher: "PYMNTS and Corcentric", date: "2023-07-06", url: "https://www.pymnts.com/accounts-receivable/2023/only-17-percent-of-small-firms-are-reaping-benefits-of-automating-accounts-receivables/", kind: vendor_commissioned, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "19-day (32%) DSO cut at firms automating most receivables work; US firms with $250M+ revenue; sponsored by a seller"}
+  SRC-MANZELLA-2025: {title: "Why exporters still struggle with letters of credit", publisher: "Manzella Report", date: "2025-03-21", url: "https://www.manzellareport.com/post/why-exporters-still-struggle-with-letters-of-credit", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "correct documents paid in 7–14 days on paper, 2–3 days electronically"}
+  SRC-SURECOMP: {title: "Surecomp enables further trade finance efficiencies with Traydstream partnership", publisher: "Surecomp", date: null, url: "https://surecomp.com/news/surecomp-enables-further-trade-finance-efficiencies-with-traydstream-partnership/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "AI document checking roughly halved letter-of-credit handling time"}
+  SRC-PURDUE-NCH61: {title: "Calculating Grain Weight Shrinkage in Corn Due to Mechanical Drying (NCH-61)", publisher: "Purdue Extension", date: null, url: "https://www.extension.purdue.edu/extmedia/NCH/NCH-61.html", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "shrink 1.2–1.5% per moisture point; handling loss 0.22–1.71%; older than 2022, still the standard reference; US maize applied to other crops as an approximation"}
+  SRC-TRIBUNE-NABCONS-2024: {title: "Storage woes: farmers grapple with post-harvest loss (NABCONS 2022 figures)", publisher: "The Tribune", date: "2024-02-26", url: "https://www.tribuneindia.com/news/india/storage-woes-farmers-grapple-with-post-harvest-loss-594651", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "Indian cereal losses 3.89–5.92% across the chain (context)"}
+  SRC-AWT-2023: {title: "Weighbridge fraud protection brochure", publisher: "Avery Weigh-Tronix", date: "2023-05", url: "https://secure.averyweigh-tronix.com/en-in/wp-content/uploads/sites/8/2023/05/AWTX_WB_Fraud_Protection_Brochure_V1May23.pdf", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "no figure used"}
+  SRC-SITELINE-PAY: {title: "Eliminate payment delays", publisher: "Siteline", date: null, url: "https://www.siteline.com/challenge/eliminate-payment-delays", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "paid about 3 weeks faster; days to get paid down about 30%"}
+  SRC-XERO-2019: {title: "How can SMBs get paid faster? New Xero research reveals all", publisher: "CreditorWatch (Xero data)", date: "2019-07-17", url: "https://creditorwatchcollect.com.au/blog/how-can-smbs-get-paid-faster-new-xero-research-reveals-all/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "10 million invoices: a pay-online option cut the wait from 22 to 12 days"}
+  SRC-SYNERION-NUCLEUS: {title: "Buddy punching and employee time theft statistics (cites Nucleus Research)", publisher: "Synerion", date: null, url: "https://blog.synerion.com/buddy-punching-and-employee-time-theft-statistics", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "2.2% of gross payroll; a research figure quoted on a seller's blog; seen in a search summary"}
+  SRC-HH2: {title: "How GPS-enabled attendance tracking eliminates time theft in construction", publisher: "hh2", date: null, url: "https://www.hh2.com/construction-human-resources/how-gps-enabled-attendance-tracking-eliminates-time-theft-in-construction", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "not used at face value"}
+  SRC-TIMEERO: {title: "Construction companies cut payroll time", publisher: "Timeero", date: null, url: "https://timeero.com/post/construction-companies-cut-payroll-time", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "7–8% of labour cost; not used at face value"}
+  SRC-AEM-2023: {title: "How telematics helps optimize construction equipment efficiency", publisher: "AEM via Heavy Equipment Guide", date: "2023-10-10", url: "https://www.heavyequipmentguide.ca/article/40883/how-telematics-helps-optimize-construction-equipment-efficiency", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "idle fuel 10–30%; not counted in the projection"}
+  SRC-FED-SBCS-2025: {title: "33% of Small Businesses Say Paying Debt is a Challenge (Federal Reserve Small Business Credit Survey)", publisher: "Coleman Report", date: "2025-04-21", url: "https://colemanreport.com/33-of-small-businesses-say-paying-debt-is-a-challenge-51-concerned-about-uneven-cash-flow/", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "rising costs the top challenge for 75% (context, not the effect)"}
+  SRC-ATRADIUS-US-2024: {title: "B2B payment practices trends, United States 2024", publisher: "Atradius", date: "2024", url: "https://atradius.us/knowledge-and-research/reports/b2b-payment-practices-trends-united-states-2024", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "overdue B2B invoices paid about 20 days late; paperwork the top cause"}
+  SRC-ATRADIUS-IN-2024: {title: "B2B payment practices trends: India 2024", publisher: "Atradius", date: "2024-09-26", url: "https://group.atradius.com/knowledge-and-research/reports/b2b-payment-practices-trends-india-2024", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "34 days past due on average (context)"}
+  SRC-XERO-2026: {title: "Small business insights: late payment results", publisher: "Xero", date: "2026-03-03", url: "https://blog.xero.com/data-insights/small-business-insights-data-late-payment-results/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "paid up to twice as fast with online payment"}
+  SRC-QB-2025: {title: "2025 Small Business Late Payments Report", publisher: "QuickBooks (Intuit)", date: "2025", url: "https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2025/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "context only"}
+  SRC-HIGHRADIUS: {title: "Collections management software", publisher: "HighRadius", date: null, url: "https://www.highradius.com/product/collections-management-software/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "20% drop in past-due balances; 30% DSO cut; 30% team productivity"}
+  SRC-FRETRON: {title: "ePOD and claims management", publisher: "Fretron", date: null, url: "https://www.fretron.com/solutions/epod-claims/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "paper PODs 7–15 days; 90% fewer billing disputes"}
+  SRC-AHA-2024: {title: "3 Ways AI Can Improve Revenue-Cycle Management", publisher: "AHA Center for Health Innovation", date: "2024-06-04", url: "https://www.aha.org/aha-center-health-innovation-market-scan/2024-06-04-3-ways-ai-can-improve-revenue-cycle-management", kind: case_study, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "a community health network cut prior-authorization denials 22% and not-covered denials 18%"}
+  SRC-EXPERIAN-2024: {title: "Provider claims denials increase: Experian Health study", publisher: "Healthcare Dive", date: "2024-09-25", url: "https://www.healthcaredive.com/news/provider-claims-denials-increase-2024-experian-health-study/727999/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "context: denials rising; top causes"}
+  SRC-EXPERIAN-2025: {title: "AI offers hope as healthcare providers tackle rising claim denials", publisher: "Experian", date: "2025-09-22", url: "https://www.experian.com/blogs/news/2025/09/22/ai-offers-hope-as-healthcare-providers-tackle-rising-claim-denials/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "69% of AI adopters report fewer denials"}
+  SRC-BERLINER-2020: {title: "It's how you say it: systematic A/B testing of digital messaging cut hospital no-show rates", publisher: "PLoS One", date: "2020", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7310733/", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "no-shows 21.1% to 14.2% with the best wording"}
+  SRC-ALTURBAG-2026: {title: "A systematic review and meta-analysis of appointment reminders for enhancing hospital attendance", publisher: "Al-Turbag, Mooney, Corry", date: "2026", url: "https://jhmhp.amegroups.org/article/view/10215/html", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "reminders raise attendance about 11% over usual care"}
+  SRC-MGMA-2025: {title: "Patient no-shows in 2025", publisher: "MGMA Stat", date: "2025-08-12", url: "https://mgma.com/mgma-stat/patient-no-shows-in-2025", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "practices credit two-way reminders"}
+  SRC-MGMA-2024: {title: "Accurately predicting no-shows with advanced analytics", publisher: "MGMA Stat", date: "2024-02-07", url: "https://www.mgma.com/mgma-stat/accurately-predicting-no-shows-with-advanced-analytics-to-address-patient-access", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "single-specialty no-show rate 5% in 2022"}
+  SRC-CDC-STORAGE: {title: "Vaccine Storage and Handling", publisher: "CDC", date: "2026-07-14", url: "https://www.cdc.gov/vaccines/hcp/storage-handling/index.html", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "guidance to use digital data loggers; no saving size"}
+  SRC-ROOMRACCOON-2024: {title: "Direct bookings lead way for independent hotels in UK, says RoomRaccoon", publisher: "Travolution", date: "2024-09-03", url: "https://www.travolution.com/news/travel-sectors/accommodation/direct-bookings-leads-way-for-independent-hotels-in-uk-says-roomraccoon/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "direct share 48% to 60% in a year for its customers"}
+  SRC-CLOUDBEDS-2026: {title: "Report: OTAs top direct bookings for independents", publisher: "Asian Hospitality (Cloudbeds data)", date: "2026-03-29", url: "https://www.asianhospitality.com/otas-vs-direct-bookings-independent-hotels-report/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "online travel site share rising to 63.4% (context)"}
+  SRC-SITEMINDER-2025: {title: "SiteMinder: hotel websites outpaced other booking sources in 2024", publisher: "LODGING (SiteMinder data)", date: "2025-01-23", url: "https://lodgingmagazine.com/siteminder-hotel-websites-outpaced-other-booking-sources-in-2024/", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "direct bookings worth more per booking"}
+  SRC-PNNL-2012: {title: "Guest Room HVAC Occupancy-Based Control Technology Demonstration", publisher: "PNNL for the US Department of Energy", date: "2012-09", url: "https://www1.eere.energy.gov/buildings/publications/pdfs/alliances/creea_guest_room_occupancy-based_controls_report.pdf", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "six hotels: 10.8%–26.5% HVAC saving, 18.4% average; payback 5.3–15.7 years at 2012 US costs"}
+  SRC-PANG-2021: {title: "Quantifying the nationwide HVAC energy savings in large hotels: the role of occupant-centric controls", publisher: "Journal of Building Performance Simulation", date: "2021", url: "https://repository.lsu.edu/construction_management_pubs/353", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "simulation 24%–58%; not used for the expected case"}
+  SRC-ENERGYSTAR-LODGING: {title: "ENERGY STAR for small business: hospitality", publisher: "ENERGY STAR (US EPA)", date: null, url: "https://www.energystar.gov/buildings/resources-audience/small-biz/lodging", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "energy management systems can cut energy costs 35%–45% (context)"}
+  SRC-PEKGUN-2013: {title: "Carlson Rezidor Hotel Group Maximizes Revenue Through Improved Demand Management and Price Optimization", publisher: "Interfaces 43(1)", date: "2013", url: "https://pubsonline.informs.org/doi/10.1287/inte.1120.0660", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "2%–4% revenue gain in hotels that followed the price suggestions; figure confirmed via the INFORMS record summary"}
+  SRC-DUETTO: {title: "Duetto product site", publisher: "Duetto", date: null, url: "https://www.duettocloud.com", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "+6% RevPAR in year one"}
+  SRC-UBERFREIGHT-2024: {title: "Uber Freight's journey to fuel efficiency", publisher: "Uber Freight", date: "2024-09-09", url: "https://www.uberfreight.com/blog/journey-to-fuel-efficiency/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "network empty miles 25% to 22% in a year"}
+  SRC-FREIGHTTIGER: {title: "Freight optimizes networks", publisher: "Freight Tiger", date: null, url: "https://blog.freighttiger.com/freight-optimizes-networks/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "19% rise in vehicle use from return loads (older case)"}
+  SRC-NITI-RMI-2021: {title: "Fast Tracking Freight in India", publisher: "NITI Aayog and RMI", date: "2021-06", url: "https://www.niti.gov.in/sites/default/files/2021-06/FreightReportNationalLevel.pdf", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "empty running near 40% (as quoted in press; the PDF returned HTTP 403, not checked in the original)"}
+  SRC-ACEEE: {title: "Leveraging Digital Freight Networks to Reduce Emissions", publisher: "ACEEE", date: null, url: "https://aceee.org/sites/default/files/pdfs/leveraging_digital_freight_networks_to_reduce_emissions.pdf", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "data on empty-mile cuts is thin and not standard (caution)"}
+  SRC-TOI-NORWAY-2021: {title: "Truckers can help save money and the environment at the same time (Institute of Transport Economics)", publisher: "sciencenorway.no", date: "2021-06-10", url: "https://sciencenorway.no/transport/truckers-can-help-save-money-and-the-environment-at-the-same-time/1872962", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "5.2–9.0% less diesel with driver training plus follow-up"}
+  SRC-MOTIVE-2022: {title: "Motive: Tracking vehicle, driver data saves fleets up to 13% on fuel", publisher: "FleetOwner", date: "2022-08-19", url: "https://fleetowner.com/emissions-efficiency/article/21248997/motive-tracking-vehicle-driver-data-saves-fleets-up-to-13-on-fuel", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "top fleets 13% less fuel"}
+  SRC-FLEETX-2026: {title: "Fuel Monitoring System India: How Much Can Fleet Owners Realistically Save Per Vehicle?", publisher: "Fleetx", date: "2026-06-09", url: "https://blog.fleetx.ai/fuel-monitoring-system-india-how-much-can-fleet-owners-realistically-save-per-vehicle/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "15–35% fuel-cost cuts including theft"}
+  SRC-DELOITTE-PDM: {title: "Predictive maintenance and the smart factory", publisher: "Deloitte", date: null, url: "https://www.deloitte.com/us/en/services/consulting/services/predictive-maintenance-and-the-smart-factory.html", kind: consulting, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "poor maintenance can reduce productive capacity by 5% to 20% (an indirect basis for the gain)"}
+  SRC-MACHINEMETRICS-CP: {title: "Carolina Precision case study", publisher: "MachineMetrics", date: null, url: "https://machinemetrics.com/carolina-precision", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "+20% utilisation; 730 admin hours a year saved"}
+  SRC-GUIDEWHEEL: {title: "Guidewheel home page", publisher: "Guidewheel", date: null, url: "https://www.guidewheel.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "+12% OEE"}
+  SRC-TEEPTRAK: {title: "IIoT OEE monitoring case study: automotive supplier", publisher: "TeepTrak", date: null, url: "https://teeptrak.com/en/iiot-oee-monitoring-case-study-automotive-supplier/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "OEE 58% to 71%"}
+  SRC-EVOCON: {title: "Evocon home page", publisher: "Evocon", date: null, url: "https://evocon.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "+15% OEE in 3 months"}
+  SRC-VENDAVO: {title: "Vendavo home page", publisher: "Vendavo", date: null, url: "https://www.vendavo.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "capture 1 to 3% of incremental gross margin"}
+  SRC-PRICEFX: {title: "Pricefx home page", publisher: "Pricefx", date: null, url: "https://www.pricefx.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "a manufacturer gained 2.5 margin points in 12 months"}
+  SRC-PROFITISLE: {title: "Profit Isle home page", publisher: "Profit Isle", date: null, url: "https://www.profitisle.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "10–30% hidden profit improvement (context)"}
+  SRC-PAPERLESS: {title: "Paperless Parts home page", publisher: "Paperless Parts", date: null, url: "https://www.paperlessparts.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "a quote from 2 hours to 15 minutes; our 30% hours share stays far below"}
+  SRC-NETSTOCK: {title: "Netstock home page", publisher: "Netstock", date: null, url: "https://www.netstock.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "reduce inventory by 10–25%"}
+  SRC-KATANA: {title: "Katana home page", publisher: "Katana", date: null, url: "https://katanamrp.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "30% fewer stock discrepancies (context)"}
+  SRC-LEANPATH: {title: "Leanpath home page", publisher: "Leanpath", date: null, url: "https://www.leanpath.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "cut food purchases 2–6%"}
+  SRC-WINNOW: {title: "Winnow home page", publisher: "Winnow", date: null, url: "https://www.winnowsolutions.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "food costs down 2–8%"}
+  SRC-CHAMPIONS123-2019: {title: "Champions 12.3 restaurants realize 7:1 ROI by reducing food waste", publisher: "Sustainable Brands (Champions 12.3 study)", date: "2019-02-15", url: "https://sustainablebrands.com/read/org-governance/champions-12-3-restaurants-realize-7-1-roi-by-reducing-food-waste", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "114 restaurants: kitchen waste down 26% in year one (waste, not food cost)"}
+  SRC-7SHIFTS-2019: {title: "7shifts making life easier for hard-working restaurant managers", publisher: "Flanagan Foodservice", date: "2019-11-19", url: "https://flanagan.ca/blog/7shifts-making-life-easier-for-hard-working-restaurant-managers", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "founder quote: labour cost falls 1 to 4 points of sales"}
+  SRC-NRA-LABOR-2025: {title: "Elevated labor costs had a significant impact on restaurant profitability in 2024", publisher: "National Restaurant Association", date: "2025-10-08", url: "https://restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-labor-costs-had-a-significant-impact-on-restaurant-profitability-in-2024/", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "profitable full-service operators ran labour 8.7 points below loss-makers (context)"}
+  SRC-INCREFF-2026: {title: "How US retailers can reduce markdown losses by 20–30%", publisher: "Increff", date: "2026-04", url: "https://www.increff.com/blog/how-us-retailers-can-reduce-markdown-losses-by-20-30", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "20–30% of markdown losses recovered"}
+  SRC-MCKINSEY-MARKDOWN-2022: {title: "Hitting the mark: Why markdowns matter more than ever", publisher: "McKinsey", date: "2022-12-02", url: "https://www.mckinsey.com/industries/retail/our-insights/hitting-the-mark-why-markdowns-matter-more-than-ever", kind: consulting, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "400 to 800 basis points of margin rate (for scale)"}
+  SRC-AUBURN-RFID-2018: {title: "The quiet case for RFID (Auburn RFID Lab and GS1 US)", publisher: "DC Velocity", date: "2018-10-09", url: "https://www.dcvelocity.com/articles/30136-the-quiet-case-for-rfid", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "stock accuracy 63% to 95%; out-of-stocks down up to 50%; count time down 96%; older but independent"}
+  SRC-IHL-2023: {title: "IHL study: inventory distortion will cost retailers $1.77 trillion in 2023", publisher: "Retail TouchPoints", date: "2023", url: "https://www.retailtouchpoints.com/features/industry-insights/ihl-study-inventory-distortion-will-cost-retailers-1-77-trillion-in-2023", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "seen in a search summary (page 403); basis for the 3% lost-sales estimate, which sits below it"}
+  SRC-NRF-SHRINK-2023: {title: "Shrink accounted for over $112 billion in industry losses in 2022", publisher: "NRF", date: "2023", url: "https://nrf.com/media-center/press-releases/shrink-accounted-over-112-billion-industry-losses-2022-according-nrf", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "shrink 1.6% of sales; not counted (context)"}
+  SRC-UNICOMMERCE: {title: "Unicommerce home page", publisher: "Unicommerce", date: null, url: "https://unicommerce.com/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "payment matching can save up to 5% of gross sales value"}
+  SRC-PADDLE: {title: "Payment recovery and dunning", publisher: "Paddle", date: null, url: "https://developer.paddle.com/concepts/retain/payment-recovery-dunning", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "17% overall cut in failed-payment churn"}
+  SRC-ORB-RECURLY: {title: "Dunning and failed payment recovery statistics", publisher: "Orb (citing Recurly)", date: null, url: "https://www.withorb.com/blog/dunning-failed-payment-recovery-statistics", kind: vendor_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "recovery 53% to 71% in one case, about 38% less lost"}
+  SRC-GAINSIGHT-SWOOGO: {title: "How Swoogo's revenue operations team boosted GRR 7 points", publisher: "Gainsight", date: null, url: "https://www.gainsight.com/customers/how-swoogos-revenue-operations-team-boosted-grr-7-points-and-increased-customer-health-15-with-gainsight/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "gross revenue retention +7 points in a year"}
+  SRC-ASCARZA-2018: {title: "Ascarza's 'Retention Futility' wins 2018 award", publisher: "American Marketing Association", date: "2019-04-24", url: "https://www.ama.org/2019/04/24/escarzas-retention-futility-targeting-high-risk-customers-might-be-ineffective-wins-2018-award/", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "targeting by risk alone can be wasted effort (why the default stays low)"}
+  SRC-KEYBANC-2024: {title: "2024 KeyBanc Capital Markets and Sapphire Ventures SaaS Survey", publisher: "Sapphire Ventures", date: "2024", url: "https://info.sapphireventures.com/2024-keybanc-capital-markets-and-sapphire-ventures-saas-survey", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "median private B2B SaaS GRR about 90% (context)"}
+  SRC-SPI-2025: {title: "5 KPIs from the SPI Professional Services Maturity Benchmark Report", publisher: "Deltek (SPI Research data)", date: "2025", url: "https://www.deltek.com/en/resources/articles/5-kpis-from-the-spi-professional-services-maturity-benchmark-report-every-pso-must-track-for-sustainable-growth", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "revenue leakage about 4.5%, leaders under 3%; independent benchmark reported by a seller"}
+  SRC-FORRESTER-KANTATA-2023: {title: "Forrester Total Economic Impact study for Kantata", publisher: "Kantata", date: "2023", url: "https://get.kantata.com/TEI-Report.html", kind: vendor_commissioned, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "project margin +3 points"}
+  SRC-METHODS-2010: {title: "Cut order planning: key to cutting room productivity", publisher: "Apparel Resources (Methods Apparel Consultancy)", date: "2010-04-01", url: "https://apparelresources.com/technology-news/manufacturing-tech/cut-order-planning-key-cutting-room-productivity", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "at least 2% of fabric issued"}
+  SRC-THREADSOL-2015: {title: "Aman Graphics Selects ThreadSol's intelloCut", publisher: "Textile World", date: "2015-09", url: "https://www.textileworld.com/textile-world/knitting-apparel/2015/09/aman-graphics-selects-threadsols-intellocut/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "10% fabric saved at one factory"}
+  SRC-CBI-COSTING: {title: "How to calculate the cost-price for an apparel item", publisher: "CBI (Netherlands Ministry of Foreign Affairs)", date: null, url: "https://cbi.eu/sites/default/files/inline-files/APPENDIX%20-how%20to%20calculate%20the%20cost-price%20for%20an%20apparel%20item.pdf", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "fabric 43% of price in a worked example (context)"}
+  SRC-POLYU-2012: {title: "PolyU-developed AI-based RFID system raises efficiency of apparel industry", publisher: "Hong Kong Polytechnic University", date: "2012-12-25", url: "https://www.polyu.edu.hk/kteo/about-kteo/news-and-events/news-releases/2012/20121225/", kind: public_research, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "pilot: efficiency +25%, labour cost -8%; older than 2022; a university release, not a paper"}
+  SRC-COATS-2023: {title: "ApparelTech improves annual productivity by 9% with Coats Digital's FastReactPlan", publisher: "Textalks", date: "2023-08-15", url: "https://textalks.com/appareltech-improves-annual-productivity-by-9-and-increases-otdp-by-7-with-coats-digitals-fastreactplan/", kind: vendor_claim, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "+9% productivity a year"}
+  SRC-OCS-TECHNOPAK-2012: {title: "Efficiency levels of major apparel manufacturing clusters in India", publisher: "Online Clothing Study (Technopak data)", date: "2012-07-02", url: "https://onlineclothingstudy.com/2012/07/efficiency-levels-of-major-apparel.html", kind: public_data, accessed: "2026-10-02", recheck_by: "2027-10-02", note: "average about 47%, benchmark about 56% (context)"}
+  SRC-CLIENT-CHOICE: {title: "Your choice", publisher: null, date: null, url: null, kind: client_choice, accessed: null, note: "client label: 'Your choice: how much of the business uses it'"}
+  SRC-CLIENT-OWN: {title: "Your own verified records in this job", publisher: null, date: null, url: null, kind: client_own_data, accessed: null, note: "at run time code adds the metric or fact id that sets the cap"}
+  SRC-TIVOR-ASSUMPTION: {title: "Tivor working assumption", publisher: null, date: null, url: null, kind: tivor_assumption, accessed: null, note: "no external source; client label: 'Our assumption: change it to your own'"}
+
+shared_ranges:
+  # Ranges used by several patterns. A pattern lists them by id under its levers.
+  adoption:
+    - {range_id: ad_25_100_s25_p50_75_100, unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "50", expected: "75", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_25_100_s25_p75_75_100, unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "75", expected: "75", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_25_100_s25_p75_100_100, unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "75", expected: "100", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_25_100_s25_p25_50_100, unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "25", expected: "50", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_20_100_s20_p60_80_100, unit: pct, min: "20", max: "100", step: "20", presets: {cautious: "60", expected: "80", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_40_100_s10_p60_80_100, unit: pct, min: "40", max: "100", step: "10", presets: {cautious: "60", expected: "80", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_40_100_s10_p50_80_100, unit: pct, min: "40", max: "100", step: "10", presets: {cautious: "50", expected: "80", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_50_100_s10_p60_80_100, unit: pct, min: "50", max: "100", step: "10", presets: {cautious: "60", expected: "80", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_50_100_s10_p70_90_100, unit: pct, min: "50", max: "100", step: "10", presets: {cautious: "70", expected: "90", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_50_100_s10_p80_100_100, unit: pct, min: "50", max: "100", step: "10", presets: {cautious: "80", expected: "100", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_50_100_s25_p75_75_100, unit: pct, min: "50", max: "100", step: "25", presets: {cautious: "75", expected: "75", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_60_100_s10_p70_90_100, unit: pct, min: "60", max: "100", step: "10", presets: {cautious: "70", expected: "90", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice}
+    - {range_id: ad_25_100_s25_p75_100_100_rooms, unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "75", expected: "100", ambitious: "100"}, sources: [SRC-CLIENT-CHOICE], confidence: client_choice, note: "rooms fitted; try a few rooms first"}
+  hours_saved_share:
+    # Fixed levers: one value in every scenario. Tivor estimates unless a source is listed.
+    - {range_id: cs_90_est, unit: pct, min: "90", max: "90", step: "1", presets: {cautious: "90", expected: "90", ambitious: "90"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, note: "fixed lever of fs_cost_cut_coverage: share of untracked hours that get a job code once crews clock in on the phone"}
+    - {range_id: hs_30_est, unit: pct, min: "30", max: "30", step: "1", presets: {cautious: "30", expected: "30", ambitious: "30"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_35_est, unit: pct, min: "35", max: "35", step: "1", presets: {cautious: "35", expected: "35", ambitious: "35"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_40_est, unit: pct, min: "40", max: "40", step: "1", presets: {cautious: "40", expected: "40", ambitious: "40"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_45_est, unit: pct, min: "45", max: "45", step: "1", presets: {cautious: "45", expected: "45", ambitious: "45"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_50_est, unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_60_est, unit: pct, min: "60", max: "60", step: "1", presets: {cautious: "60", expected: "60", ambitious: "60"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_70_est, unit: pct, min: "70", max: "70", step: "1", presets: {cautious: "70", expected: "70", ambitious: "70"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_80_est, unit: pct, min: "80", max: "80", step: "1", presets: {cautious: "80", expected: "80", ambitious: "80"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_100_est, unit: pct, min: "100", max: "100", step: "1", presets: {cautious: "100", expected: "100", ambitious: "100"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported}
+    - {range_id: hs_40_lc_docs, unit: pct, min: "40", max: "40", step: "1", presets: {cautious: "40", expected: "40", ambitious: "40"}, sources: [SRC-SURECOMP], confidence: vendor_claim_only, note: "below the seller's 'roughly halved'"}
+    - {range_id: hs_50_machine_paper, unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-MACHINEMETRICS-CP], confidence: vendor_claim_only}
+    - {range_id: hs_30_quotes, unit: pct, min: "30", max: "30", step: "1", presets: {cautious: "30", expected: "30", ambitious: "30"}, sources: [SRC-PAPERLESS], confidence: vendor_claim_only, note: "the seller reports far larger cuts"}
+    - {range_id: hs_30_collections, unit: pct, min: "30", max: "30", step: "1", presets: {cautious: "30", expected: "30", ambitious: "30"}, sources: [SRC-HIGHRADIUS], confidence: vendor_claim_only}
+    - {range_id: hs_90_rfid_count, unit: pct, min: "90", max: "90", step: "1", presets: {cautious: "90", expected: "90", ambitious: "90"}, sources: [SRC-AUBURN-RFID-2018], confidence: some_evidence, note: "below the 96% count-time cut measured"}
+  price_share:
+    # Fixed lever of fs_margin_points and fs_margin_points_loss.
+    - {range_id: ps_all_price_100, unit: pct, min: "100", max: "100", step: "1", presets: {cautious: "100", expected: "100", ambitious: "100"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "By definition the margin comes back through prices on the same work (job quotes, realization), so all of it is revenue."}
+
+patterns:
+
+  - id: collections_assistant
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Collections assistant"
+    problem_types: [slow_collections, credit_notes_and_bad_debts]
+    industries: [generic, services, wholesale, manufacturing, textiles, agro_exports, logistics, construction]
+    kinds: [ai_assistant, automation, connection, software]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Puts a pay-online link on every invoice", "Sends reminders before and after the due date, in the client's words, approved once", "Marks payments received from the bank or accounting system", "Gives the accounts lead a morning call list, biggest and oldest first, with drafted messages"]
+    formula_sets: [fs_cash_speed_days, fs_cash_speed_days_losses, fs_balance_release]
+    lever_labels: {effect: "How much faster customers pay", adoption: "Share of customers on reminders and payment links"}
+    levers:
+      effect:
+        - {range_id: r_coll_days_smb, formula_sets: [fs_cash_speed_days_losses, fs_cash_speed_days], unit: days, min: "5", max: "20", step: "1", presets: {cautious: "5", expected: "10", ambitious: "15"}, sources: [SRC-ATRADIUS-US-2024, SRC-XERO-2026], confidence: some_evidence, basis: "Overdue B2B invoices are paid about 20 days late, mostly for paperwork reasons, so 20 days is the most faster follow-up could win; the seller reports up to twice as fast with online payment."}
+        - {range_id: r_coll_days_services, formula_sets: [fs_cash_speed_days], unit: days, min: "5", max: "20", step: "1", presets: {cautious: "5", expected: "10", ambitious: "20"}, sources: [SRC-XERO-2019, SRC-SITELINE-PAY], confidence: vendor_claim_only, basis: "10 million invoices: 12 days instead of 22 with a pay-online option (the seller's own data); about 30% fewer days to get paid (the seller's own claim)."}
+        - {range_id: r_coll_pct_distribution, formula_sets: [fs_balance_release], unit: pct, min: "10", max: "30", step: "5", presets: {cautious: "10", expected: "20", ambitious: "30"}, sources: [SRC-HIGHRADIUS, SRC-ATRADIUS-IN-2024], confidence: vendor_claim_only, basis: "20% drop in past-due balances and 30% shorter payment times (the seller's own claims); Indian invoices are paid 34 days late on average (context)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est, hs_60_est, hs_30_collections]
+      loss_cut:
+        - {range_id: lc_bad_debts_25_est, formula_sets: [fs_cash_speed_days_losses], unit: pct, min: "25", max: "25", step: "1", presets: {cautious: "25", expected: "25", ambitious: "25"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Earlier follow-up avoids a quarter of bad debts."}
+        - {range_id: lc_lapsed_claims_50_own, formula_sets: [fs_balance_release], unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-CLIENT-OWN], confidence: some_evidence, basis: "Half of lapsed scheme claims are saved by claiming on time; the cap comes from the client's own claims register (most lapsed money was never claimed)."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "450000", cost_high: "650000", running_monthly: "6000", weeks_low: 4, weeks_high: 6, from: generic.sol_collect}
+      - {currency: INR, cost_low: "620000", cost_high: "940000", running_monthly: "15000", weeks_low: 6, weeks_high: 8, from: wholesale.sol_collections}
+      - {currency: USD, cost_low: "12000", cost_high: "18000", running_monthly: "250", weeks_low: 4, weeks_high: 6, from: services.sol_cash}
+    spec_examples:
+      - spec: generic.sol_collect
+        country: IN
+        formula_set: fs_cash_speed_days_losses
+        bind: {sales_year: "b.revenue", days_metric: "b.dso", rate_on_cash: "b.rate", loss_year: "b.bad_debts", work_hours_month: "b.collect_hours"}
+        ranges: {effect: r_coll_days_smb, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est, loss_cut: lc_bad_debts_25_est}
+        note: "The sample's 11% rate is a Tivor assumption (A); in a real job rate_on_cash must be a metric from the loan statements."
+      - spec: services.sol_cash
+        country: US
+        formula_set: fs_cash_speed_days
+        bind: {sales_year: "b.fees", days_metric: "b.dso", rate_on_cash: "b.credit_rate", work_hours_month: "b.billing_hours"}
+        ranges: {effect: r_coll_days_services, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_60_est}
+      - spec: wholesale.sol_collections
+        country: IN
+        formula_set: fs_balance_release
+        bind: {balance: "b.receivables", days_metric: "b.dso", rate_on_cash: "b.cc_rate", loss_year: "b.claims_lapsed", work_hours_month: "b.collect_hours/12"}
+        ranges: {effect: r_coll_pct_distribution, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_30_collections, loss_cut: lc_lapsed_claims_50_own}
+
+  - id: job_billing_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Job billing and cash tracker"
+    problem_types: [billing_lag, slow_collections]
+    industries: [construction]
+    kinds: [software, automation, ai_assistant, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Updates the work-in-progress schedule every night from job costs", "Flags jobs where billing falls behind work done, with the amount", "Drafts the monthly pay application with approved changes and retainage", "Turns a foreman's photo and note into a draft change request", "Tracks every retainage release date"]
+    formula_sets: [fs_cash_speed_days]
+    lever_labels: {effect: "Days faster to get paid", adoption: "Share of jobs billed through it"}
+    levers:
+      effect:
+        - {range_id: r_billing_days_contractors, formula_sets: [fs_cash_speed_days], unit: days, min: "5", max: "21", step: "1", presets: {cautious: "5", expected: "10", ambitious: "21"}, sources: [SRC-SITELINE-PAY, SRC-XERO-2019], confidence: vendor_claim_only, basis: "Paid about 3 weeks faster (the seller's own claim); 22 to 12 days with a pay-online option (the seller's own data)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "34000", cost_high: "48000", running_monthly: "600", weeks_low: 8, weeks_high: 12, from: construction.sol_billing}
+    spec_examples:
+      - spec: construction.sol_billing
+        country: US
+        formula_set: fs_cash_speed_days_capped
+        bind: {sales_year: "b.revenue", days_metric: "b.dso", days_avoidable: "b.extra_days", rate_on_cash: "b.credit_rate", loss_year: "0", work_hours_month: "b.billing_hours"}
+        ranges: {effect: r_billing_days_contractors, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est}
+
+  - id: pod_same_day_billing
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Same-day proof of delivery and billing"
+    problem_types: [slow_collections, credit_notes_and_bad_debts]
+    industries: [logistics, wholesale]
+    kinds: [software, automation, connection, ai_assistant]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Driver phone app takes a photo proof of delivery with time and place", "Raises the bill the same day with the photo attached", "Sends payment reminders", "Gives the accounts lead a morning list of money owed, oldest first"]
+    formula_sets: [fs_cash_speed_days_losses]
+    lever_labels: {effect: "Days cut from delivery to bill", adoption: "Share of trips with a photo proof of delivery"}
+    levers:
+      effect:
+        - {range_id: r_pod_days, formula_sets: [fs_cash_speed_days_losses], unit: days, min: "3", max: "10", step: "1", presets: {cautious: "4", expected: "7", ambitious: "9"}, sources: [SRC-FRETRON, SRC-ATRADIUS-US-2024, SRC-CLIENT-OWN], confidence: vendor_claim_only, basis: "Paper proofs take 7–15 days to reach the office (the seller's own claim); paperwork is the top cause of late payment (independent survey, cause only); capped below the client's own measured delay from delivery to bill."}
+      adoption: [ad_25_100_s25_p75_100_100]
+      hours_saved_share: [hs_50_est]
+      loss_cut:
+        - {range_id: lc_pod_credit_notes_50, formula_sets: [fs_cash_speed_days_losses], unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-FRETRON, SRC-TIVOR-ASSUMPTION], confidence: vendor_claim_only, basis: "Half of proof-related credit notes avoided; the seller claims 90% fewer billing disputes, we use 50%."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "800000", cost_high: "1200000", running_monthly: "15000", weeks_low: 6, weeks_high: 8, from: logistics.sol_podbill}
+      - {currency: USD, cost_low: "24600", cost_high: "32800", running_monthly: "650", weeks_low: 6, weeks_high: 8, from: logistics.sol_podbill, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: logistics.sol_podbill
+        country: IN
+        formula_set: fs_cash_speed_days_losses
+        bind: {sales_year: "b.revenue", days_metric: "b.del_cash", rate_on_cash: "b.rate", loss_year: "b.credit_notes", work_hours_month: "b.billing_hours"}
+        ranges: {effect: r_pod_days, adoption: ad_25_100_s25_p75_100_100, hours_saved_share: hs_50_est, loss_cut: lc_pod_credit_notes_50}
+        note: "The sample's 11% rate is a Tivor assumption (A); in a real job it must be a metric."
+
+  - id: shipment_to_cash_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Shipment-to-cash tracker"
+    problem_types: [export_cash_delay, slow_collections]
+    industries: [agro_exports, textiles, manufacturing]
+    kinds: [software, ai_assistant, automation, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Builds a live shipment list from shipping bills, invoices and bank entries", "AI assistant checks every document set against the letter of credit before it goes to the bank", "Drafts buyer reminders for approval", "Matches receipts to invoices and tracks incentive claims"]
+    formula_sets: [fs_cash_speed_days_capped]
+    lever_labels: {effect: "Days cut from shipping to money received", adoption: "Share of shipments run through it"}
+    levers:
+      effect:
+        - {range_id: r_export_days, formula_sets: [fs_cash_speed_days_capped], unit: days, min: "4", max: "19", step: "1", presets: {cautious: "5", expected: "10", ambitious: "16"}, sources: [SRC-MANZELLA-2025, SRC-PYMNTS-2023, SRC-ICC-2022], confidence: some_evidence, basis: "Floor: correct electronic documents are paid in 2–3 days against 7–14 on paper; top: firms automating most receivables work cut about 19 days (a study paid for by a seller); capped by the formula at the days the client can influence."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_40_lc_docs]
+    build_effort_bands:
+      - {currency: INR, cost_low: "900000", cost_high: "1400000", running_monthly: "18000", weeks_low: 8, weeks_high: 10, from: agro_exports.sol_cash}
+      - {currency: USD, cost_low: "32800", cost_high: "41000", running_monthly: "750", weeks_low: 8, weeks_high: 10, from: agro_exports.sol_cash, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: agro_exports.sol_cash
+        country: IN
+        formula_set: fs_cash_speed_days_capped
+        bind: {sales_year: "b.sales", days_metric: "b.days", days_avoidable: "b.avoidable_days", rate_on_cash: "b.rate", loss_year: "b.fees", work_hours_month: "b.doc_hours"}
+        ranges: {effect: r_export_days, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_40_lc_docs}
+
+  - id: price_cost_watch
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Cost and price watch"
+    problem_types: [costs_not_passed_on]
+    industries: [generic, wholesale, manufacturing, textiles, restaurants]
+    kinds: [software, ai_assistant, connection, automation]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Reads every purchase bill and spots supplier price rises the day they arrive", "Lists the products and customers still on old prices, with their margin", "Drafts the price update and customer letter for approval", "Flags orders with discounts above the limit"]
+    formula_sets: [fs_margin_points]
+    lever_labels: {effect: "Margin won back", adoption: "Share of product lines watched"}
+    levers:
+      effect:
+        - {range_id: r_margin_pts_own_gap, formula_sets: [fs_margin_points], unit: pts, display: fixed, min: "0.5", max: "0.5", step: "0.5", presets: {cautious: "0.5", expected: "0.5", ambitious: "0.5"}, sources: [SRC-CLIENT-OWN, SRC-FED-SBCS-2025], confidence: unsupported, basis: "Capped by the margin the client's own records show was lost to price rises not passed on and bigger discounts; no independent study of the size of the effect was found (docs/80-industries/generic.md)."}
+      adoption: [ad_25_100_s25_p75_75_100]
+      hours_saved_share: [hs_50_est]
+      price_share:
+        - {range_id: ps_mixed_60_est, formula_sets: [fs_margin_points], unit: pct, min: "60", max: "60", step: "1", presets: {cautious: "60", expected: "60", ambitious: "60"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Price updates give 60% of the margin won back; discount limits give the rest."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "700000", cost_high: "1000000", running_monthly: "9000", weeks_low: 6, weeks_high: 8, from: generic.sol_pricewatch}
+      - {currency: USD, cost_low: "24600", cost_high: "32800", running_monthly: "400", weeks_low: 6, weeks_high: 8, from: generic.sol_pricewatch, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: generic.sol_pricewatch
+        country: IN
+        formula_set: fs_margin_points
+        bind: {scope_sales: "b.revenue", total_sales: "b.revenue", problem_metric: "b.gm", work_hours_month: "b.purchase_hours"}
+        ranges: {effect: r_margin_pts_own_gap, adoption: ad_25_100_s25_p75_75_100, hours_saved_share: hs_50_est, price_share: ps_mixed_60_est}
+    note: "Its only effect range is capped by the client's own data and has no external source for the size of the effect. The owner must decide at approval whether a range with confidence 'unsupported' may be served at all (chapter 10 §12, item O-6)."
+
+  - id: job_cost_checker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Quote-versus-actual job cost checker"
+    problem_types: [quotes_below_cost, costs_not_passed_on]
+    industries: [manufacturing, construction, services]
+    kinds: [software, connection, ai_assistant]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Reads closed jobs every night and compares actual cost with the quote", "Shows cost against quote per job and part family", "Lists repeat parts to re-price", "Checks every new quote before it is sent"]
+    formula_sets: [fs_margin_points]
+    lever_labels: {effect: "Margin won back on repeat work", adoption: "Share of repeat work re-priced"}
+    levers:
+      effect:
+        - {range_id: r_margin_pts_repeat, formula_sets: [fs_margin_points], unit: pts, min: "1", max: "3", step: "0.5", presets: {cautious: "1", expected: "1.5", ambitious: "2.5"}, sources: [SRC-VENDAVO, SRC-PRICEFX], confidence: vendor_claim_only, basis: "Pricing software captures 1% to 3% of extra gross margin (the seller's own claim); a manufacturer gained 2.5 points in 12 months (the seller's own claim)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_30_quotes]
+      price_share: [ps_all_price_100]
+    build_effort_bands:
+      - {currency: USD, cost_low: "40000", cost_high: "65000", running_monthly: "700", weeks_low: 6, weeks_high: 9, from: manufacturing.sol_job_cost}
+    spec_examples:
+      - spec: manufacturing.sol_job_cost
+        country: US
+        formula_set: fs_margin_points_capped
+        bind: {scope_sales: "b.repeat_sales", total_sales: "b.sales", problem_metric: "b.gross_margin", cap_year: "b.family_loss", work_hours_month: "b.quote_hours/12"}
+        ranges: {effect: r_margin_pts_repeat, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_30_quotes, price_share: ps_all_price_100}
+
+  - id: customer_profit_order_guard
+    status: draft
+    name: "Customer profit and order guard"
+    problem_types: [cost_to_serve_loss]
+    industries: [wholesale, logistics, generic]
+    kinds: [software, connection, ai_assistant]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Shows profit per outlet after delivery, visits, schemes and credit", "Warns in the order app about orders below the minimum or over the credit limit", "Suggests delivery days and minimum orders for each round of shop visits", "Sends a weekly summary to the partners"]
+    formula_sets: [fs_margin_points_loss]
+    lever_labels: {effect: "Margin won back on accounts below the line", adoption: "Share of those accounts moved to new terms"}
+    levers:
+      effect:
+        - {range_id: r_margin_pts_cost_to_serve, formula_sets: [fs_margin_points_loss], unit: pts, min: "1", max: "3", step: "0.5", presets: {cautious: "1", expected: "2", ambitious: "3"}, sources: [SRC-VENDAVO, SRC-PROFITISLE], confidence: vendor_claim_only, basis: "1% to 3% of extra gross margin from pricing software (the seller's own claim), applied here to minimum orders, delivery days and terms, which is an indirect use of the figure."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est]
+      price_share:
+        - {range_id: ps_terms_only_0, formula_sets: [fs_margin_points_loss], unit: pct, min: "0", max: "0", step: "1", presets: {cautious: "0", expected: "0", ambitious: "0"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "The gain comes from terms and delivery cost, not prices, so no revenue effect is counted."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "880000", cost_high: "1360000", running_monthly: "18000", weeks_low: 8, weeks_high: 12, from: wholesale.sol_margin_guard}
+      - {currency: USD, cost_low: "32800", cost_high: "49200", running_monthly: "750", weeks_low: 8, weeks_high: 12, from: wholesale.sol_margin_guard, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: wholesale.sol_margin_guard
+        country: IN
+        formula_set: fs_margin_points_loss
+        bind: {scope_sales: "b.below_sales", problem_metric: "b.below_loss", work_hours_month: "b.beat_hours/12"}
+        ranges: {effect: r_margin_pts_cost_to_serve, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est, price_share: ps_terms_only_0}
+
+  - id: project_scope_guard
+    status: draft
+    name: "Project hours and scope guard"
+    problem_types: [scope_overrun]
+    industries: [services, construction]
+    kinds: [software, ai_assistant, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Compares hours used with hours sold every night per project", "Messages the lead when a project burns hours faster than it progresses", "Drafts a change request from extra items in tickets and emails", "Asks people to confirm work missing from timesheets"]
+    formula_sets: [fs_margin_points]
+    lever_labels: {effect: "Realization gained", adoption: "Share of projects run through it"}
+    levers:
+      effect:
+        - {range_id: r_realization_pts, formula_sets: [fs_margin_points], unit: pts, min: "1", max: "3", step: "0.5", presets: {cautious: "1", expected: "2", ambitious: "3"}, sources: [SRC-SPI-2025, SRC-FORRESTER-KANTATA-2023], confidence: some_evidence, basis: "Revenue leakage averages about 4.5% and leading firms stay under 3% (independent benchmark); project margin +3 points in a study paid for by a seller."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est]
+      price_share: [ps_all_price_100]
+    build_effort_bands:
+      - {currency: USD, cost_low: "42000", cost_high: "58000", running_monthly: "600", weeks_low: 8, weeks_high: 10, from: services.sol_scope}
+    spec_examples:
+      - spec: services.sol_scope
+        country: US
+        formula_set: fs_margin_points
+        bind: {scope_sales: "b.work_value", total_sales: "b.work_value", problem_metric: "b.realization", work_hours_month: "b.admin_hours"}
+        ranges: {effect: r_realization_pts, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est, price_share: ps_all_price_100}
+
+  - id: kitchen_cost_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Daily kitchen cost tracker"
+    problem_types: [input_cost_overrun]
+    industries: [restaurants, hospitality]
+    kinds: [software, ai_assistant, connection, hardware]
+    hardware: {needed: "yes", kinds: [scale], note: "optional waste scale at each dish pit, supplied and fitted by Tivor"}
+    what_it_does: ["Reads every supplier bill and updates dish costs", "Compares till sales with stock used every morning", "Sends an early-morning message with yesterday's food cost and the likely cause", "Optional waste scale logs what is thrown away"]
+    formula_sets: [fs_cost_cut_pct]
+    lever_labels: {effect: "Cut in food and drink spend", adoption: "How fully the kitchens use it"}
+    levers:
+      effect:
+        - {range_id: r_food_spend_pct, formula_sets: [fs_cost_cut_pct], unit: pct, min: "1", max: "6", step: "0.5", presets: {cautious: "1.5", expected: "3", ambitious: "5"}, sources: [SRC-LEANPATH, SRC-WINNOW, SRC-CHAMPIONS123-2019], confidence: some_evidence, basis: "2–6% and 2–8% cuts in food spend (the sellers' own figures); an independent study of 114 restaurants found kitchen waste down 26% in year one (waste, not food cost); 1% is our cautious floor."}
+      adoption: [ad_40_100_s10_p60_80_100]
+      hours_saved_share: [hs_70_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "24000", cost_high: "36000", running_monthly: "450", weeks_low: 6, weeks_high: 10, from: restaurants.sol_kitchen}
+    spec_examples:
+      - spec: restaurants.sol_kitchen
+        country: US
+        formula_set: fs_cost_cut_pct
+        bind: {cost_year: "b.food_cost", problem_metric: "b.food_pct", work_hours_month: "b.admin_hours"}
+        ranges: {effect: r_food_spend_pct, adoption: ad_40_100_s10_p60_80_100, hours_saved_share: hs_70_est}
+        note: "The sample lists kind 'sensor'; normalised to 'hardware'."
+
+  - id: fabric_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Fabric tracker for the cutting room"
+    problem_types: [input_cost_overrun, weight_or_material_loss]
+    industries: [textiles]
+    kinds: [software, ai_assistant, hardware, connection]
+    hardware: {needed: "yes", kinds: [scale, barcode], note: "standard scales and scanners, supplied and fitted by Tivor"}
+    what_it_does: ["Connected scales at the fabric store and cutting tables", "Barcode labels on every roll", "Fabric per piece against the marker plan for every lay, the same day", "AI assistant suggests leftover rolls for the next order and drafts purchase quantities"]
+    formula_sets: [fs_cost_cut_pct]
+    lever_labels: {effect: "Fabric saved", adoption: "Share of orders cut with it"}
+    levers:
+      effect:
+        - {range_id: r_fabric_pct, formula_sets: [fs_cost_cut_pct], unit: pct, min: "1", max: "5", step: "0.5", presets: {cautious: "1.5", expected: "2.5", ambitious: "4"}, sources: [SRC-METHODS-2010, SRC-THREADSOL-2015, SRC-CBI-COSTING], confidence: vendor_claim_only, basis: "Cut planning saves at least 2% of fabric (the seller's own claim); one factory saved 10% (the seller's own claim); the cap of 5% is half of that and inside the client's own gap to costing; the 1% floor is half the lower claim (A)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_35_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "1400000", cost_high: "2200000", running_monthly: "22000", weeks_low: 8, weeks_high: 10, from: textiles.sol_fabric}
+      - {currency: USD, cost_low: "32800", cost_high: "41000", running_monthly: "900", weeks_low: 8, weeks_high: 10, from: textiles.sol_fabric, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: textiles.sol_fabric
+        country: IN
+        formula_set: fs_cost_cut_pct
+        bind: {cost_year: "b.fabric_cost", problem_metric: "b.grams", work_hours_month: "b.store_hours"}
+        ranges: {effect: r_fabric_pct, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_35_est}
+
+  - id: lot_weight_tracker
+    status: draft
+    name: "Lot weight tracker with weighbridge and scale connection"
+    problem_types: [weight_or_material_loss]
+    industries: [agro_exports, wholesale, manufacturing]
+    kinds: [hardware, connection, software, ai_assistant]
+    hardware: {needed: "yes", kinds: [weighbridge, scale, barcode], note: "scales and the weighbridge connection, supplied and fitted by Tivor"}
+    what_it_does: ["Reads weights straight from the existing weighbridge display", "Adds platform scales at cleaning and packing", "Lot barcodes follow each lot from arrival to shipping", "Same-day alert when a lot loses more than the allowance"]
+    formula_sets: [fs_loss_points_capped]
+    lever_labels: {effect: "Cut in weight lost", adoption: "Share of lots weighed at every step"}
+    levers:
+      effect:
+        - {range_id: r_weight_loss_pts, formula_sets: [fs_loss_points_capped], unit: pts, min: "0.3", max: "1.2", step: "0.1", presets: {cautious: "0.4", expected: "0.7", ambitious: "1.1"}, sources: [SRC-PURDUE-NCH61, SRC-TRIBUNE-NABCONS-2024], confidence: some_evidence, basis: "Top: one point of grain moisture weighs 1.2% (shrink factors 1.2–1.5% per point); normal handling loss 0.22–1.71%; the floor of 0.3 is a cautious assumption (A); the formula never goes below the client's allowance."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "1600000", cost_high: "2400000", running_monthly: "25000", weeks_low: 10, weeks_high: 12, from: agro_exports.sol_yield}
+      - {currency: USD, cost_low: "41000", cost_high: "49200", running_monthly: "1050", weeks_low: 10, weeks_high: 12, from: agro_exports.sol_yield, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: agro_exports.sol_yield
+        country: IN
+        formula_set: fs_loss_points_capped
+        bind: {qty_year: "b.bought_t", loss_pct: "b.loss_pct", price_per_unit: "b.price", allowance_pct: "b.allowance", work_hours_month: "b.weigh_hours"}
+        ranges: {effect: r_weight_loss_pts, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est}
+        note: "allowance_pct is a fact (the client's own allowance); the sample marks it A."
+
+  - id: fuel_trip_watch
+    status: draft
+    name: "Fuel and trip watch"
+    problem_types: [fuel_cost_high]
+    industries: [logistics, construction]
+    kinds: [hardware, software, ai_assistant, connection]
+    hardware: {needed: "yes", kinds: [gps, other], note: "fuel-level sensor and GPS unit per truck, fitted and serviced by Tivor"}
+    what_it_does: ["Records fills, drops and idling per truck", "Matches fuel cards and pump bills to the litres that reached the tank", "Sends an early-morning alert and a weekly driver score"]
+    formula_sets: [fs_cost_cut_pct]
+    lever_labels: {effect: "Cut in diesel per km", adoption: "Share of trucks where alerts are acted on"}
+    levers:
+      effect:
+        - {range_id: r_diesel_pct, formula_sets: [fs_cost_cut_pct], unit: pct, min: "3", max: "10", step: "1", presets: {cautious: "3", expected: "5", ambitious: "8"}, sources: [SRC-TOI-NORWAY-2021, SRC-MOTIVE-2022, SRC-FLEETX-2026], confidence: some_evidence, basis: "Driver training with follow-up cut diesel 5.2–9.0% (independent); top fleets 13% (the seller's own claim); Indian fleets 15–35% including theft (the seller's own claim); capped at 10%."}
+      adoption: [ad_25_100_s25_p75_100_100]
+      hours_saved_share: [hs_100_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "1600000", cost_high: "2200000", running_monthly: "38000", weeks_low: 8, weeks_high: 10, from: logistics.sol_fuel}
+      - {currency: USD, cost_low: "32800", cost_high: "41000", running_monthly: "1600", weeks_low: 8, weeks_high: 10, from: logistics.sol_fuel, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: logistics.sol_fuel
+        country: IN
+        formula_set: fs_cost_cut_pct
+        bind: {cost_year: "b.diesel", problem_metric: "b.diesel/b.own_rev*100", work_hours_month: "b.check_hours"}
+        ranges: {effect: r_diesel_pct, adoption: ad_25_100_s25_p75_100_100, hours_saved_share: hs_100_est}
+
+  - id: site_time_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Site time and equipment tracker"
+    problem_types: [labour_hours_untracked]
+    industries: [construction, services]
+    kinds: [hardware, software, connection]
+    hardware: {needed: "yes", kinds: [gps, rfid, machine_sensor], note: "machine trackers and tool tags, supplied and fitted by Tivor"}
+    what_it_does: ["Phone time clock that works only inside the job site boundary", "Every hour carries a job and cost code into payroll the same day", "Trackers on owned machines record working and idle hours per job", "A Friday labour-against-budget message per site lead"]
+    formula_sets: [fs_cost_cut_coverage]
+    lever_labels: {effect: "Field labour cost saved", adoption: "Share of crews using it"}
+    levers:
+      effect:
+        - {range_id: r_field_labour_pct, formula_sets: [fs_cost_cut_coverage], unit: pct, min: "0.5", max: "2", step: "0.5", presets: {cautious: "0.5", expected: "1.5", ambitious: "2"}, sources: [SRC-SYNERION-NUCLEUS, SRC-HH2, SRC-TIMEERO], confidence: vendor_claim_only, basis: "Buddy punching costs about 2.2% of gross payroll (a research figure quoted by a seller); sellers claim 7–8% of labour cost, not used at face value; capped at 2.0%, below the 2.2% figure."}
+      adoption: [ad_20_100_s20_p60_80_100]
+      hours_saved_share: [hs_70_est]
+      coded_share: [cs_90_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "26000", cost_high: "38000", running_monthly: "700", weeks_low: 6, weeks_high: 8, from: construction.sol_site}
+    spec_examples:
+      - spec: construction.sol_site
+        country: US
+        formula_set: fs_cost_cut_coverage
+        bind: {cost_year: "b.field_labour", problem_metric: "b.uncoded", work_hours_month: "b.timecard_hours"}
+        ranges: {effect: r_field_labour_pct, adoption: ad_20_100_s20_p60_80_100, hours_saved_share: hs_70_est, coded_share: cs_90_est}
+
+  - id: machine_monitoring
+    status: draft
+    name: "Live machine tracker with a morning message"
+    problem_types: [machine_downtime]
+    industries: [manufacturing, textiles]
+    kinds: [hardware, software, ai_assistant, automation]
+    hardware: {needed: "yes", kinds: [machine_sensor], note: "clip-on power sensors and wireless hubs, supplied and fitted by Tivor"}
+    what_it_does: ["Records run, idle and stop time per minute", "Operators tap stop reasons on a tablet", "Live board by line and shift", "An early-morning summary of lost hours and causes"]
+    formula_sets: [fs_capacity_hours]
+    lever_labels: {effect: "More good hours from the same machines", adoption: "Share of machine hours covered"}
+    levers:
+      effect:
+        - {range_id: r_good_hours_pct, formula_sets: [fs_capacity_hours], unit: pct, min: "5", max: "20", step: "1", presets: {cautious: "5", expected: "8", ambitious: "18"}, sources: [SRC-DELOITTE-PDM, SRC-MACHINEMETRICS-CP, SRC-GUIDEWHEEL, SRC-TEEPTRAK, SRC-EVOCON], confidence: some_evidence, basis: "Poor maintenance cuts productive capacity by 5% to 20% (consulting firm; an indirect basis); sellers' own cases mostly +11% to +23%; expected 8% sits below every seller case."}
+      adoption: [ad_25_100_s25_p25_50_100]
+      hours_saved_share: [hs_50_machine_paper]
+    build_effort_bands:
+      - {currency: USD, cost_low: "120000", cost_high: "170000", running_monthly: "2400", weeks_low: 10, weeks_high: 14, from: manufacturing.sol_machine_watch}
+    spec_examples:
+      - spec: manufacturing.sol_machine_watch
+        country: US
+        formula_set: fs_capacity_hours
+        bind: {good_hours_year: "b.good_hours", oee_pct: "b.oee", backlog_hours: "b.backlog_hours", margin_per_hour: "b.margin_per_hour", rev_per_hour: "b.rev_per_hour", overtime_hours_year: "b.ot_hours", overtime_rate: "b.ot_rate", work_hours_month: "b.paper_hours/12"}
+        ranges: {effect: r_good_hours_pct, adoption: ad_25_100_s25_p25_50_100, hours_saved_share: hs_50_machine_paper}
+
+  - id: sewing_line_tracker
+    status: draft
+    name: "Live sewing-line tracker"
+    problem_types: [line_efficiency_low]
+    industries: [textiles, manufacturing]
+    kinds: [hardware, software, ai_assistant, automation]
+    hardware: {needed: "yes", kinds: [barcode, other], note: "bundle tags, scanners and line screens, supplied and fitted by Tivor"}
+    what_it_does: ["Bundle barcode tags and scanners per operation", "A screen per line showing hour-by-hour output against target", "Supervisor alerts within the hour, naming the slowest operation", "AI assistant drafts the next day's line plan"]
+    formula_sets: [fs_efficiency_points]
+    lever_labels: {effect: "Efficiency gain", adoption: "Share of sewing lines using it"}
+    levers:
+      effect:
+        - {range_id: r_line_eff_pts, formula_sets: [fs_efficiency_points], unit: pts, min: "2", max: "12", step: "1", presets: {cautious: "3", expected: "6", ambitious: "8"}, sources: [SRC-POLYU-2012, SRC-COATS-2023, SRC-OCS-TECHNOPAK-2012], confidence: some_evidence, basis: "A university pilot raised efficiency 25% (about 12 points from 46%); planning software users report about 9% a year (the seller's own claim); the 2-point floor is a cautious assumption (A)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_50_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "2400000", cost_high: "3600000", running_monthly: "30000", weeks_low: 10, weeks_high: 12, from: textiles.sol_line}
+      - {currency: USD, cost_low: "41000", cost_high: "49200", running_monthly: "1250", weeks_low: 10, weeks_high: 12, from: textiles.sol_line, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: textiles.sol_line
+        country: IN
+        formula_set: fs_efficiency_points
+        bind: {making_cost_year: "b.making_cost", efficiency_pct: "b.eff", work_hours_month: "b.sup_hours"}
+        ranges: {effect: r_line_eff_pts, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_50_est}
+
+  - id: barcode_stock_tracker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Barcode job, stock and reorder tracker"
+    problem_types: [stock_too_high]
+    industries: [manufacturing, wholesale, retail_ecom, textiles]
+    kinds: [hardware, software, connection, automation, ai_assistant]
+    hardware: {needed: "yes", kinds: [barcode], note: "handheld scanners and label printers, supplied and fitted by Tivor"}
+    what_it_does: ["Scans every job, case or batch at each move", "Live stock by item, batch and location, in step with the accounts", "Monday list of stuck jobs and slow stock", "Reorder suggestions and near-expiry alerts"]
+    formula_sets: [fs_balance_release_prop, fs_balance_release]
+    lever_labels: {effect: "Less stock for the same sales", adoption: "Share of items and jobs scanned"}
+    levers:
+      effect:
+        - {range_id: r_stock_pct, formula_sets: [fs_balance_release_prop, fs_balance_release], unit: pct, min: "10", max: "25", step: "5", presets: {cautious: "10", expected: "15", ambitious: "25"}, sources: [SRC-NETSTOCK, SRC-KATANA], confidence: vendor_claim_only, basis: "Customers reduce inventory by 10% to 25% (the seller's own claim); 30% fewer stock mismatches (the seller's own claim, context)."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_40_est, hs_30_est]
+      loss_cut:
+        - {range_id: lc_writeoffs_50_est, formula_sets: [fs_balance_release], unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Half of today's expiry and damage write-offs are avoided."}
+    build_effort_bands:
+      - {currency: USD, cost_low: "45000", cost_high: "70000", running_monthly: "500", weeks_low: 8, weeks_high: 12, from: manufacturing.sol_wip_tracker}
+      - {currency: INR, cost_low: "740000", cost_high: "1120000", running_monthly: "12000", weeks_low: 8, weeks_high: 12, from: wholesale.sol_scan_stock}
+    spec_examples:
+      - spec: manufacturing.sol_wip_tracker
+        country: US
+        formula_set: fs_balance_release_prop
+        bind: {balance: "b.inventory", days_metric: "b.stock_days", rate_on_cash: "b.loc_rate", loss_year: "b.writeoffs", work_hours_month: "b.count_hours/12"}
+        ranges: {effect: r_stock_pct, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_40_est}
+      - spec: wholesale.sol_scan_stock
+        country: IN
+        formula_set: fs_balance_release
+        bind: {balance: "b.stock", days_metric: "b.stock_days", rate_on_cash: "b.cc_rate", loss_year: "b.writeoffs", work_hours_month: "b.count_hours/12"}
+        ranges: {effect: r_stock_pct, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_30_est, loss_cut: lc_writeoffs_50_est}
+
+  - id: stock_buying_planner
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Stock buying planner"
+    problem_types: [markdowns_overbuying, stock_too_high]
+    industries: [retail_ecom, wholesale, textiles]
+    kinds: [software, ai_assistant, automation, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Forecasts sales by item, store and channel", "Suggests order quantities for the buyer to approve and flags over-buys", "Suggests early, small markdowns", "Sends a weekly slow-stock summary"]
+    formula_sets: [fs_cost_cut_pct]
+    lever_labels: {effect: "Cut in markdown losses", adoption: "Share of buying decisions made with it"}
+    levers:
+      effect:
+        - {range_id: r_markdown_pct, formula_sets: [fs_cost_cut_pct], unit: pct, min: "10", max: "30", step: "2", presets: {cautious: "12", expected: "18", ambitious: "26"}, sources: [SRC-INCREFF-2026, SRC-MCKINSEY-MARKDOWN-2022], confidence: vendor_claim_only, basis: "Retailers recover 20–30% of markdown losses (the seller's own figure); markdown optimisation is worth 400–800 basis points of margin (consulting firm, for scale); 10% is our cautious floor."}
+      adoption: [ad_50_100_s10_p60_80_100]
+      hours_saved_share: [hs_40_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "40000", cost_high: "60000", running_monthly: "800", weeks_low: 8, weeks_high: 12, from: retail_ecom.sol_buying}
+    spec_examples:
+      - spec: retail_ecom.sol_buying
+        country: US
+        formula_set: fs_cost_cut_pct_capped
+        bind: {cost_year: "b.markdown_loss", problem_metric: "b.markdown_loss", cap_year: "b.markdown_rise", work_hours_month: "b.planning_hours"}
+        ranges: {effect: r_markdown_pct, adoption: ad_50_100_s10_p60_80_100, hours_saved_share: hs_40_est}
+
+  - id: rfid_stock_count
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Live stock count with RFID tags"
+    problem_types: [stockouts_unseen]
+    industries: [retail_ecom, healthcare]
+    kinds: [hardware, software, connection]
+    hardware: {needed: "yes", kinds: [rfid], note: "tags and handheld readers, supplied and fitted by Tivor"}
+    what_it_does: ["Item tags and handheld readers", "Same-day stock sync to every sales channel", "Weekly report of missing items", "Delivery check against the order"]
+    formula_sets: [fs_revenue_kept_share]
+    lever_labels: {effect: "Cut in sales lost to empty shelves", adoption: "Share of stock tagged and counted"}
+    levers:
+      effect:
+        - {range_id: r_stockout_pct, formula_sets: [fs_revenue_kept_share], unit: pct, min: "10", max: "50", step: "5", presets: {cautious: "15", expected: "25", ambitious: "40"}, sources: [SRC-AUBURN-RFID-2018], confidence: some_evidence, basis: "An independent university lab found out-of-stocks cut by up to 50% with RFID (2018); 10% is our cautious floor."}
+      adoption: [ad_50_100_s10_p60_80_100]
+      hours_saved_share: [hs_90_rfid_count]
+      lost_share:
+        - {range_id: ls_store_sales_3_est, formula_sets: [fs_revenue_kept_share], unit: pct, min: "3", max: "3", step: "1", presets: {cautious: "3", expected: "3", ambitious: "3"}, sources: [SRC-IHL-2023, SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Sales lost to empty shelves and oversold items taken as 3% of store sales [est], below the figure worked out from an industry study seen only in a search summary."}
+    build_effort_bands:
+      - {currency: USD, cost_low: "38000", cost_high: "52000", running_monthly: "700", weeks_low: 10, weeks_high: 14, from: retail_ecom.sol_count}
+    spec_examples:
+      - spec: retail_ecom.sol_count
+        country: US
+        formula_set: fs_revenue_kept_share
+        bind: {sales_year: "b.lost_sales*100/3", gross_margin_pct: "b.gm_pct", work_hours_month: "b.count_hours"}
+        ranges: {effect: r_stockout_pct, adoption: ad_50_100_s10_p60_80_100, hours_saved_share: hs_90_rfid_count, lost_share: ls_store_sales_3_est}
+        note: "Store sales are implied by the sample's own 3% assumption. The sample also adds the value of counting hours to the gain; the registry never turns freed hours into money (chapter 10 §5.7)."
+
+  - id: marketplace_profit_checker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Marketplace profit checker"
+    problem_types: [channel_leakage]
+    industries: [retail_ecom]
+    kinds: [connection, automation, software, ai_assistant]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Daily profit per item after every fee, ad and return", "Drafts ad and listing changes for approval", "Checks each payout against its orders"]
+    formula_sets: [fs_leak_recovery_pct]
+    lever_labels: {effect: "Money saved or recovered, as a share of marketplace sales", adoption: "Share of listings managed with it"}
+    levers:
+      effect:
+        - {range_id: r_marketplace_pct, formula_sets: [fs_leak_recovery_pct], unit: pct, min: "1", max: "5", step: "0.5", presets: {cautious: "1.5", expected: "3", ambitious: "4.5"}, sources: [SRC-UNICOMMERCE], confidence: vendor_claim_only, basis: "Payment matching can save up to 5% of gross sales value (the seller's own claim); 1% is our cautious floor."}
+      adoption: [ad_50_100_s10_p70_90_100]
+      hours_saved_share: [hs_80_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "18000", cost_high: "28000", running_monthly: "300", weeks_low: 5, weeks_high: 8, from: retail_ecom.sol_channel}
+    spec_examples:
+      - spec: retail_ecom.sol_channel
+        country: US
+        formula_set: fs_leak_recovery_pct
+        bind: {base_year: "b.mp_sales", problem_metric: "b.mp_result", work_hours_month: "b.recon_hours"}
+        ranges: {effect: r_marketplace_pct, adoption: ad_50_100_s10_p70_90_100, hours_saved_share: hs_80_est}
+
+  - id: claim_checker
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Claim checker and follow-up assistant"
+    problem_types: [claim_denials]
+    industries: [healthcare]
+    kinds: [software, ai_assistant, automation, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Checks coverage, prior authorization, codes and missing details before sending", "Checks claim status daily and builds a work list", "Drafts appeals for staff approval", "Sends a weekly denial note"]
+    formula_sets: [fs_billed_recovery]
+    lever_labels: {effect: "Share of denials prevented", adoption: "Share of claims run through the checker"}
+    levers:
+      effect:
+        - {range_id: r_denials_prevented_pct, formula_sets: [fs_billed_recovery], unit: pct, min: "10", max: "22", step: "2", presets: {cautious: "12", expected: "18", ambitious: "22"}, sources: [SRC-AHA-2024, SRC-EXPERIAN-2025, SRC-EXPERIAN-2024], confidence: some_evidence, basis: "A community health network cut prior-authorization denials 22% and not-covered denials 18% with checks before sending (independent case study); 69% of AI adopters report fewer denials (the seller's own survey). Capped at 22%, the largest cut in the measured case."}
+      adoption: [ad_50_100_s10_p70_90_100]
+      hours_saved_share: [hs_60_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "22000", cost_high: "34000", running_monthly: "700", weeks_low: 8, weeks_high: 10, from: healthcare.sol_claims}
+    spec_examples:
+      - spec: healthcare.sol_claims
+        country: US
+        formula_set: fs_billed_recovery
+        bind: {loss_year: "b.writeoff", problem_metric: "b.denial_rate", work_hours_month: "b.status_hours"}
+        ranges: {effect: r_denials_prevented_pct, adoption: ad_50_100_s10_p70_90_100, hours_saved_share: hs_60_est}
+        note: "The sample's hours formula also counts rework hours that fall with denials; the registry counts only the status-check hours the assistant takes over (lower, on purpose)."
+
+  - id: reminders_waitlist
+    status: draft
+    name: "Smart reminders and waitlist refill"
+    problem_types: [no_shows]
+    industries: [healthcare, services]
+    kinds: [automation, ai_assistant, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Two-way text reminders", "Flags likely no-shows for a staff call", "Offers freed slots to a waitlist automatically", "Sends a monthly no-show note"]
+    formula_sets: [fs_capacity_refill]
+    lever_labels: {effect: "Cut in no-show rate", adoption: "Share of appointments covered"}
+    levers:
+      effect:
+        - {range_id: r_noshow_pts, formula_sets: [fs_capacity_refill], unit: pts, min: "1", max: "4", step: "0.5", presets: {cautious: "1.5", expected: "2.5", ambitious: "3.5"}, sources: [SRC-BERLINER-2020, SRC-ALTURBAG-2026, SRC-MGMA-2025, SRC-MGMA-2024], confidence: strong_evidence, basis: "In a large health system trial the best reminder wording cut no-shows from 21.1% to 14.2% (6.9 points); a meta-analysis finds reminders raise attendance about 11%; the range stays well below the trial."}
+      adoption: [ad_50_100_s10_p70_90_100]
+      hours_saved_share: [hs_80_est]
+      fill_share:
+        - {range_id: fs_refill_50_est, formula_sets: [fs_capacity_refill], unit: pct, min: "50", max: "50", step: "1", presets: {cautious: "50", expected: "50", ambitious: "50"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Half of the slots saved become extra visits."}
+    build_effort_bands:
+      - {currency: USD, cost_low: "14000", cost_high: "22000", running_monthly: "450", weeks_low: 5, weeks_high: 7, from: healthcare.sol_schedule}
+    spec_examples:
+      - spec: healthcare.sol_schedule
+        country: US
+        formula_set: fs_capacity_refill
+        bind: {booked_year: "b.booked", noshow_pct: "b.noshow_rate", rev_per_visit: "b.rev_visit", margin_per_visit: "b.margin_visit", work_hours_month: "b.reminder_hours"}
+        ranges: {effect: r_noshow_pts, adoption: ad_50_100_s10_p70_90_100, hours_saved_share: hs_80_est, fill_share: fs_refill_50_est}
+
+  - id: direct_booking_assistant
+    status: draft
+    name: "Direct booking and guest reply assistant"
+    problem_types: [costly_booking_channel]
+    industries: [hospitality]
+    kinds: [software, ai_assistant, automation, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Booking page linked to the channel manager and front-desk system", "AI replies on the website and WhatsApp with payment links; staff approve exceptions", "Returning-guest list and offers", "Weekly channel report"]
+    formula_sets: [fs_channel_shift]
+    lever_labels: {effect: "Room revenue moved from online travel sites to direct", adoption: "Share of enquiries and past guests it reaches"}
+    levers:
+      effect:
+        - {range_id: r_direct_shift_pts, formula_sets: [fs_channel_shift], unit: pts, min: "2", max: "8", step: "0.5", presets: {cautious: "2.5", expected: "4", ambitious: "7"}, sources: [SRC-ROOMRACCOON-2024, SRC-CLOUDBEDS-2026, SRC-SITEMINDER-2025], confidence: vendor_claim_only, basis: "UK independents' direct share rose from 48% to 60% in a year (the seller's own data); online travel sites are still gaining share (the seller's own data, context); kept well below the sellers' figures."}
+      adoption: [ad_60_100_s10_p70_90_100]
+      hours_saved_share: [hs_45_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "450000", cost_high: "650000", running_monthly: "12000", weeks_low: 8, weeks_high: 10, from: hospitality.sol_direct}
+      - {currency: USD, cost_low: "32800", cost_high: "41000", running_monthly: "500", weeks_low: 8, weeks_high: 10, from: hospitality.sol_direct, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: hospitality.sol_direct
+        country: IN
+        formula_set: fs_channel_shift
+        bind: {channel_revenue: "b.room_rev", costly_share_pct: "b.ota_share", costly_fee_pct: "b.comm_rate", cheap_fee_pct: "b.direct_fee", work_hours_month: "b.enquiry_hours"}
+        ranges: {effect: r_direct_shift_pts, adoption: ad_60_100_s10_p70_90_100, hours_saved_share: hs_45_est}
+
+  - id: room_power_controls
+    status: draft
+    name: "Room power controls"
+    problem_types: [energy_cost_high]
+    industries: [hospitality, healthcare]
+    kinds: [hardware, software, automation, connection]
+    hardware: {needed: "yes", kinds: [other], note: "key-card switches, occupancy sensors and air-conditioning relays, supplied and fitted by Tivor (a licensed electrician on Tivor's side does the wiring)"}
+    what_it_does: ["Key-card switches, room sensors and air-conditioning relays in every room", "Front-desk link sets back unsold rooms", "Main-panel meter", "Daily power message and alerts"]
+    formula_sets: [fs_cost_cut_pct_share]
+    lever_labels: {effect: "Cut in guest-room air-conditioning power", adoption: "Share of rooms fitted"}
+    levers:
+      effect:
+        - {range_id: r_room_hvac_pct, formula_sets: [fs_cost_cut_pct_share], unit: pct, min: "8", max: "30", step: "2", presets: {cautious: "10", expected: "18", ambitious: "28"}, sources: [SRC-PNNL-2012, SRC-PANG-2021, SRC-ENERGYSTAR-LODGING], confidence: strong_evidence, basis: "A US field test in six hotels measured 10.8%–26.5% guest-room HVAC savings, 18.4% average; simulations show 24%–58%; the top of 30% is above the field test's best hotel and rests on the simulation."}
+      adoption: [ad_25_100_s25_p75_100_100_rooms]
+      hours_saved_share: [hs_50_est]
+      share_in_scope:
+        - {range_id: sis_room_ac_35_est, formula_sets: [fs_cost_cut_pct_share], unit: pct, min: "35", max: "35", step: "1", presets: {cautious: "35", expected: "35", ambitious: "35"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "Guest-room air-conditioning taken as 35% of the power bill until a meter in the pilot replaces it."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "780000", cost_high: "1130000", running_monthly: "4000", weeks_low: 8, weeks_high: 12, from: hospitality.sol_energy}
+      - {currency: USD, cost_low: "32800", cost_high: "49200", running_monthly: "150", weeks_low: 8, weeks_high: 12, from: hospitality.sol_energy, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: hospitality.sol_energy
+        country: IN
+        formula_set: fs_cost_cut_pct_share
+        bind: {cost_year: "b.power_cost", units: "b.rooms_sold", work_hours_month: "b.engineer_hours"}
+        ranges: {effect: r_room_hvac_pct, adoption: ad_25_100_s25_p75_100_100_rooms, hours_saved_share: hs_50_est, share_in_scope: sis_room_ac_35_est}
+
+  - id: room_rate_helper
+    status: draft
+    name: "Daily room-rate helper"
+    problem_types: [prices_not_following_demand]
+    industries: [hospitality]
+    kinds: [software, ai_assistant, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Suggests a rate for each night from pace, weekday, season, events and nearby public rates", "One-tap approval on a phone", "Pushes approved rates to the channel manager", "Weekly pace and pricing note"]
+    formula_sets: [fs_gap_share, fs_revenue_lift_pct]
+    lever_labels: {effect: "Room revenue increase (fs_revenue_lift_pct) or share of the sold-out-night gap won back (fs_gap_share)", adoption: "Share of nights priced with the helper"}
+    levers:
+      effect:
+        - {range_id: r_room_rev_pct, formula_sets: [fs_revenue_lift_pct], unit: pct, min: "1", max: "6", step: "0.5", presets: {cautious: "1.5", expected: "3", ambitious: "5"}, sources: [SRC-PEKGUN-2013, SRC-DUETTO], confidence: strong_evidence, basis: "A peer-reviewed case found 2%–4% more revenue in hotels that followed price suggestions; the top of 6% is the seller's own claim."}
+        - {range_id: r_rate_gap_share, formula_sets: [fs_gap_share], unit: pct, min: "25", max: "100", step: "25", presets: {cautious: "50", expected: "75", ambitious: "100"}, sources: [SRC-PEKGUN-2013, SRC-CLIENT-OWN], confidence: some_evidence, basis: "Hotels that followed price suggestions gained 2%–4% of revenue (peer-reviewed); when the measured gap is smaller than that (the sample: 0.8% of room revenue), up to the whole gap can be won back; never more than the gap (capped by your own numbers)."}
+      adoption: [ad_50_100_s10_p70_90_100]
+      hours_saved_share: [hs_70_est]
+    build_effort_bands:
+      - {currency: INR, cost_low: "550000", cost_high: "800000", running_monthly: "15000", weeks_low: 6, weeks_high: 8, from: hospitality.sol_rates}
+      - {currency: USD, cost_low: "24600", cost_high: "32800", running_monthly: "650", weeks_low: 6, weeks_high: 8, from: hospitality.sol_rates, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: hospitality.sol_rates
+        country: IN
+        formula_set: fs_gap_share
+        bind: {gap_year: "b.gap", revenue_base: "b.room_rev", unit_metric: "b.revpar", cost_to_sell_pct: "b.acq_pct", work_hours_month: "b.rate_hours"}
+        ranges: {effect: r_rate_gap_share, adoption: ad_50_100_s10_p70_90_100, hours_saved_share: hs_70_est}
+
+  - id: return_load_planner
+    status: draft
+    name: "Return-load planner"
+    problem_types: [empty_running]
+    industries: [logistics]
+    kinds: [software, ai_assistant, connection, automation]
+    hardware: {needed: "no", kinds: [], note: "uses the client's existing GPS"}
+    what_it_does: ["Lists each evening the trucks that are due to run empty the next day, and where", "Matches them with open orders and freight exchange loads", "Ranks the next trip by money earned", "Weekly empty-km report per corridor"]
+    formula_sets: [fs_utilisation_points]
+    lever_labels: {effect: "Cut in empty-km share", adoption: "Share of trips planned with it"}
+    levers:
+      effect:
+        - {range_id: r_empty_km_pts, formula_sets: [fs_utilisation_points], unit: pts, min: "2", max: "8", step: "1", presets: {cautious: "2", expected: "4", ambitious: "6"}, sources: [SRC-UBERFREIGHT-2024, SRC-FREIGHTTIGER, SRC-NITI-RMI-2021, SRC-ACEEE], confidence: vendor_claim_only, basis: "A network fell from 25% to 22% empty miles in a year (the seller's own claim); 19% more vehicle use from return loads (the seller's own claim); empty running in India is near 40% (context); data on these cuts is thin, so the range stays modest."}
+      adoption: [ad_25_100_s25_p50_75_100]
+      hours_saved_share: [hs_40_est]
+      extra_cost_share:
+        - {range_id: ecs_25_est, formula_sets: [fs_utilisation_points], unit: pct, min: "25", max: "25", step: "1", presets: {cautious: "25", expected: "25", ambitious: "25"}, sources: [SRC-TIVOR-ASSUMPTION], confidence: unsupported, basis: "A quarter of the extra revenue goes on extra running cost (loading, tolls, wear)."}
+    build_effort_bands:
+      - {currency: INR, cost_low: "1400000", cost_high: "2000000", running_monthly: "30000", weeks_low: 8, weeks_high: 12, from: logistics.sol_returnload}
+      - {currency: USD, cost_low: "32800", cost_high: "49200", running_monthly: "1250", weeks_low: 8, weeks_high: 12, from: logistics.sol_returnload, estimate: "drafted for owner answer 2d: build weeks x 4100 USD a week (median of this file's USD bands); running = INR / 24 (patterns with both)"}
+    spec_examples:
+      - spec: logistics.sol_returnload
+        country: IN
+        formula_set: fs_utilisation_points
+        bind: {total_km: "b.total_km", empty_pct: "b.empty_pct", rev_per_loaded_km: "b.rev_per_loaded_km", work_hours_month: "b.dispatch_hours"}
+        ranges: {effect: r_empty_km_pts, adoption: ad_25_100_s25_p50_75_100, hours_saved_share: hs_40_est, extra_cost_share: ecs_25_est}
+
+  - id: sales_led_rota
+    status: approved   # owner, 2026-12-01 (decision 3)
+    name: "Sales-led staff rota"
+    problem_types: [labour_not_matched_to_demand]
+    industries: [restaurants, retail_ecom, hospitality, healthcare]
+    kinds: [software, ai_assistant, automation, connection]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Forecasts covers or visits for each part of the day", "Drafts the rota for the manager to approve", "Sends a slow-day message in the early afternoon", "Compares planned with actual hours"]
+    formula_sets: [fs_cost_points]
+    lever_labels: {effect: "Labour cost cut, in points of sales", adoption: "Share of shifts planned with it"}
+    levers:
+      effect:
+        - {range_id: r_labour_pts, formula_sets: [fs_cost_points], unit: pts, min: "1", max: "4", step: "0.5", presets: {cautious: "1", expected: "1", ambitious: "1.5"}, sources: [SRC-7SHIFTS-2019, SRC-NRA-LABOR-2025, SRC-CLIENT-OWN], confidence: vendor_claim_only, basis: "Labour cost falls 1 to 4 points of sales with forecast-based rotas (the seller's founder); presets stay at the low end because the client's own measured slack sets the realistic ceiling."}
+      adoption: [ad_40_100_s10_p50_80_100]
+      hours_saved_share: [hs_80_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "28000", cost_high: "40000", running_monthly: "600", weeks_low: 6, weeks_high: 9, from: restaurants.sol_labor}
+    spec_examples:
+      - spec: restaurants.sol_labor
+        country: US
+        formula_set: fs_cost_points_capped
+        bind: {scope_sales: "b.sales", total_sales: "b.sales", problem_metric: "b.labor_pct", cap_year: "b.slack", work_hours_month: "b.sched_hours"}
+        ranges: {effect: r_labour_pts, adoption: ad_40_100_s10_p50_80_100, hours_saved_share: hs_80_est}
+
+  - id: failed_payment_rescue
+    status: draft
+    name: "Failed-payment rescue"
+    problem_types: [failed_payments]
+    industries: [saas]
+    kinds: [automation, connection, ai_assistant, software]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["Retries failed charges at the best time for the decline reason", "Sends card-expiry and failed-charge reminders with an update link", "Sends failures on larger accounts to a person the same day with a drafted message", "Monthly report of revenue rescued"]
+    formula_sets: [fs_revenue_kept_pct]
+    lever_labels: {effect: "Cut in revenue lost to failed payments", adoption: "Share of card charges covered"}
+    levers:
+      effect:
+        - {range_id: r_failed_pay_pct, formula_sets: [fs_revenue_kept_pct], unit: pct, min: "10", max: "40", step: "5", presets: {cautious: "10", expected: "20", ambitious: "35"}, sources: [SRC-PADDLE, SRC-ORB-RECURLY], confidence: vendor_claim_only, basis: "Smarter retries cut failed-payment churn about 17% (the seller's own claim); one case moved recovery from 53% to 71%, about 38% less lost (the seller's own figures)."}
+      adoption: [ad_50_100_s10_p80_100_100]
+      hours_saved_share: [hs_60_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "14000", cost_high: "20000", running_monthly: "250", weeks_low: 4, weeks_high: 6, from: saas.sol_payments}
+    spec_examples:
+      - spec: saas.sol_payments
+        country: US
+        formula_set: fs_revenue_kept_pct
+        bind: {lost_revenue_year: "b.failed_arr", gross_margin_pct: "b.gm", work_hours_month: "b.chase_hours"}
+        ranges: {effect: r_failed_pay_pct, adoption: ad_50_100_s10_p80_100_100, hours_saved_share: hs_60_est}
+
+  - id: renewal_early_warning
+    status: draft
+    name: "Renewal early-warning assistant"
+    problem_types: [churn_and_downgrades]
+    industries: [saas, services]
+    kinds: [software, ai_assistant, connection, automation]
+    hardware: {needed: "no", kinds: []}
+    what_it_does: ["One view per customer with a plain risk level and the reason", "Monday call list with drafted notes", "Tracks which calls saved revenue"]
+    formula_sets: [fs_revenue_kept_rate]
+    lever_labels: {effect: "Share of at-risk revenue kept", adoption: "Share of accounts with a named person acting on alerts"}
+    levers:
+      effect:
+        - {range_id: r_at_risk_kept_pct, formula_sets: [fs_revenue_kept_rate], unit: pct, min: "5", max: "25", step: "1", presets: {cautious: "6", expected: "10", ambitious: "18"}, sources: [SRC-GAINSIGHT-SWOOGO, SRC-ASCARZA-2018, SRC-KEYBANC-2024], confidence: vendor_claim_only, basis: "A customer raised gross revenue retention 7 points in a year (the seller's own claim); independent research warns that targeting by risk alone can be wasted effort, so the default stays low."}
+      adoption: [ad_50_100_s25_p75_75_100]
+      hours_saved_share: [hs_30_est]
+    build_effort_bands:
+      - {currency: USD, cost_low: "30000", cost_high: "42000", running_monthly: "700", weeks_low: 8, weeks_high: 10, from: saas.sol_renewal}
+    spec_examples:
+      - spec: saas.sol_renewal
+        country: US
+        formula_set: fs_revenue_kept_rate
+        bind: {lost_revenue_year: "b.lost_arr", start_revenue: "b.start_arr", retention_pct: "b.grr", gross_margin_pct: "b.gm", work_hours_month: "b.cs_hours"}
+        ranges: {effect: r_at_risk_kept_pct, adoption: ad_50_100_s25_p75_75_100, hours_saved_share: hs_30_est}
+
+candidates:
+  # Seen in the research but NOT registered: no cited range for the size of the effect. Never served.
+  # Each needs a sourced range and the owner's approval before it can move into `patterns`.
+  - {id: cold_storage_temperature_monitoring, kinds: [hardware, software, automation], hardware_kinds: [cold_chain_sensor], industries: [agro_exports, restaurants, healthcare], evidence: "spoilage claims are sellers' own; CDC recommends digital data loggers for vaccines but gives no saving size", sources: [SRC-CDC-STORAGE]}
+  - {id: residue_test_tracker, kinds: [software], industries: [agro_exports], evidence: "none collected"}
+  - {id: ra_bill_tracker, kinds: [software, connection], industries: [construction], evidence: "not quantified (India running bills, retention, TDS matching)"}
+  - {id: lien_waiver_automation, kinds: [software, automation], industries: [construction], evidence: "part of a seller's billing tool; no figure"}
+  - {id: site_progress_capture, kinds: [hardware, software], industries: [construction], evidence: "drones or site cameras; not assessed"}
+  - {id: delivery_margin_checker, kinds: [connection, automation], industries: [restaurants], evidence: "no impact study found"}
+  - {id: cod_risk_check, kinds: [connection, ai_assistant], industries: [retail_ecom], evidence: "seller data seen only in a search summary"}
+  - {id: returns_reason_grading, kinds: [software], industries: [retail_ecom], evidence: "none collected"}
+  - {id: capacity_planning, kinds: [software], industries: [services], evidence: "no independent impact study found"}
+  - {id: estimate_assistant, kinds: [ai_assistant], industries: [services], evidence: "overlaps project_scope_guard"}
+  - {id: process_energy_meters, kinds: [hardware, software], hardware_kinds: [machine_sensor], industries: [textiles, manufacturing], evidence: "no independent study from 2022 on with a range"}
+  - {id: fabric_inspection_app, kinds: [software], industries: [textiles], evidence: "none collected"}
+  - {id: delivery_route_planner, kinds: [software, ai_assistant], industries: [wholesale, generic], evidence: "development sample only (design/dashboards/specs/_dev_sample.js sol_route, no projection)"}
+
+dev_sample_mapping:
+  # design/dashboards/specs/_dev_sample.js is a test fixture for the engine. Its ranges are made up and are NOT registered.
+  - {spec: _dev_sample.sol_price, pattern: price_cost_watch, ranges_registered: false}
+  - {spec: _dev_sample.sol_collect, pattern: collections_assistant, ranges_registered: false}
+  - {spec: _dev_sample.sol_scale, pattern: lot_weight_tracker, ranges_registered: false, note: "uses a waste-share formula, not fs_loss_points_capped"}
+  - {spec: _dev_sample.sol_route, pattern: delivery_route_planner, ranges_registered: false, note: "candidate only; the sample has no projection"}

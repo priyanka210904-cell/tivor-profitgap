@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules · Tivor</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-05 page-local layout. Colours come from tokens.css variables only. */
+  .modules { align-items: start; }
+  .modules__side { position: sticky; top: calc(var(--topbar-h) + 24px); }
+  .infer .card__body { padding: 24px; }
+  .infer__sentence { font: 400 22px/34px var(--font-sans); letter-spacing: -.01em; max-width: 44ch; margin-top: 6px; }
+  .infer__sentence b { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .infer__sub { margin-top: 10px; color: var(--ink-2); font-size: 13px; }
+  .picker { display: none; }
+  .picker.is-open { display: block; }
+  .picker__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line-mid); border-radius: var(--r-1); cursor: pointer; background: var(--surface); }
+  .opt:hover { border-color: var(--ink); }
+  .opt.is-on { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+  .opt.is-soon { border-style: dashed; cursor: not-allowed; background: var(--surface-2); }
+  .opt.is-soon:hover { border-color: var(--ink-muted); }
+  .opt.is-locked { cursor: not-allowed; }
+  .opt .check { display: contents; }
+  .opt input { margin-top: 2px; }
+  .opt__name { font-weight: 600; font-size: 14px; line-height: 20px; }
+  .opt__name .id { font-weight: 500; color: var(--ink-2); margin-right: 6px; font-size: 12px; }
+  .opt__desc { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; }
+  .rank { display: flex; flex-direction: column; }
+  .rank__head, .rank__row { display: grid; grid-template-columns: 24px minmax(0, 1.5fr) 118px minmax(150px, 1fr) 48px; gap: 16px; align-items: center; }
+  .rank__head { padding: 0 20px 10px; font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); border-bottom: 1px solid var(--line-mid); }
+  .rank__row { padding: 16px 20px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .rank__row:last-child { border-bottom: 0; }
+  .rank__row.is-on { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface); }
+  .rank__row.is-below { border: 1.5px dashed var(--ink-muted); margin: 6px 12px; border-radius: var(--r-1); padding: 12px 6px; background: var(--surface-2); }
+  .rank__row.is-below + .rank__row.is-below { margin-top: 0; }
+  .rank__row.is-locked { cursor: default; }
+  .rank__name { min-width: 0; }
+  .rank__name b { font-weight: 600; font-size: 14px; }
+  .rank__name .id { color: var(--ink-2); font-size: 12px; margin-right: 6px; }
+  .rank__reason { display: block; margin-top: 2px; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .rank__conf { text-align: right; font: 500 14px/20px var(--font-mono); }
+  .rank__meterwrap { padding-top: 14px; }
+  .rank__row .check { display: contents; }
+  .sect-sep { padding: 10px 20px; background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sect-sep span:last-child { white-space: nowrap; }
+  .changes { display: none; }
+  .changes.is-on { display: block; }
+  .bullets { display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 19px; color: var(--ink-2); }
+  .bullets li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; }
+  .bullets li::before { content: attr(data-n); font: 600 11px/20px var(--font-mono); text-align: center; border: 1px solid var(--ink); border-radius: 4px; height: 20px; color: var(--ink); }
+  .sel-list { display: flex; flex-direction: column; }
+  .sel-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .sel-list li:last-child { border-bottom: 0; }
+  @media (max-width: 1100px) {
+    .modules > .col-8, .modules > .col-4 { grid-column: 1 / -1; }
+    .modules__side { position: static; }
+  }
+  @media (max-width: 900px) { .picker__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .rank__head { display: none; }
+    .rank__row { grid-template-columns: 24px minmax(0, 1fr) 44px; gap: 8px 12px; }
+    .rank__row > .rank__cov { grid-column: 2 / 3; grid-row: 2; }
+    .rank__row > .rank__meterwrap { grid-column: 2 / 4; grid-row: 3; padding-top: 12px; }
+    .infer__sentence { font-size: 19px; line-height: 30px; }
+    .infer .card__body { padding: 16px; }
+  }
+</style>
+</head>
+<body data-page="op-05">
+  <div class="app">
+    <aside id="pg-sidebar"></aside>
+    <div class="app__main">
+      <header id="pg-topbar"></header>
+      <main class="page" id="pg-main">
+
+        <div class="page-head">
+          <div class="page-head__text">
+            <span class="eyebrow">Stage 3 of 13 · Modules</span>
+            <h1>Modules</h1>
+            <p>You gave us the industry. The system works out what kind of problem this is, and you confirm it. The owner’s own diagnosis is evidence, not a verdict.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--secondary" id="btn-back" href="op-04-scoping.html">Back to scoping</a>
+          </div>
+        </div>
+
+        <div class="grid modules">
+          <div class="col-8 stack stack--24">
+
+            <!-- Plain-English inference -->
+            <section class="card card--frame infer" aria-labelledby="h-infer">
+              <div class="card__head">
+                <h2 id="h-infer">What we think we’re looking at</h2>
+                <span id="infer-chip"></span>
+              </div>
+              <div class="card__body">
+                <span class="eyebrow">From what you’ve told us</span>
+                <p class="infer__sentence" id="sentence" aria-live="polite"></p>
+                <p class="infer__sub" id="sub"></p>
+                <div class="btn-row mt-5">
+                  <button type="button" class="btn btn--primary btn--go" id="btn-ok">That’s right</button>
+                  <button type="button" class="btn btn--secondary" id="btn-change" aria-expanded="false" aria-controls="picker">Change what we look at <span aria-hidden="true">&#9662;</span></button>
+                </div>
+                <div class="note note--dashed changes mt-4" id="changes" role="status"></div>
+              </div>
+            </section>
+
+            <!-- Override picker -->
+            <section class="card picker" id="picker" aria-labelledby="h-pick">
+              <div class="card__head">
+                <div>
+                  <h2 id="h-pick">All 13 modules</h2>
+                  <p>Pick up to three. Any change is logged with your name and the reason.</p>
+                </div>
+                <span class="count count--outline" id="pick-count" aria-label="Selected modules"></span>
+              </div>
+              <div class="card__body">
+                <div class="picker__grid" id="picker-grid"></div>
+              </div>
+              <div class="card__foot">Only modules marked v1 can be delivered today. The others are recorded as demand and shown as coming later.</div>
+            </section>
+
+            <!-- Ranked evidence -->
+            <section class="card card--flush" aria-labelledby="h-rank">
+              <div class="card__head">
+                <div>
+                  <h2 id="h-rank">How sure we are</h2>
+                  <p>Confidence from 0 to 1. A module needs at least <span class="mono">0.45</span> to be suggested, and at most three are kept.</p>
+                </div>
+                <span class="chip chip--label" id="rank-chip"></span>
+              </div>
+              <div class="rank__head" style="padding-top:12px" aria-hidden="true">
+                <span></span><span>Module and reason</span><span>Coverage</span><span>Confidence</span><span style="text-align:right">Score</span>
+              </div>
+              <div class="rank" id="rank"></div>
+              <details class="acc" id="more" style="margin:0;border-left:0;border-right:0;border-bottom:0;border-radius:0 0 var(--r-2) var(--r-2)">
+                <summary id="more-sum"></summary>
+                <div class="rank" id="rank-more"></div>
+              </details>
+            </section>
+          </div>
+
+          <aside class="col-4 modules__side stack stack--24" aria-label="Selection summary">
+            <section class="card">
+              <div class="card__head"><h3>Selected</h3><span class="count" id="sel-count"></span></div>
+              <div class="card__body"><ul class="sel-list" id="sel-list"></ul></div>
+            </section>
+            <section class="card">
+              <div class="card__head"><h3>What confirming does</h3></div>
+              <div class="card__body">
+                <ol class="bullets">
+                  <li data-n="1">Sets the document request: the six core documents plus what these modules add. At most three asks first.</li>
+                  <li data-n="2">Loads the analysis template for each module.</li>
+                  <li data-n="3">Writes your confirmation, or each override, to the audit log.</li>
+                </ol>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var THRESH = (window.PG && +PG.moduleThreshold) || 0.45, MAXSEL = 3;
+  var I = (window.PG && PG.intake) || {};
+  var isCrisis = String(I.urgency || '').toLowerCase() === 'crisis';
+
+  /* Static taxonomy: plain descriptions and v1/v2/v3 coverage (spec §6.3, §6.4). */
+  var DESC = {
+    M1: 'Why the business works hard but keeps little profit.',
+    M2: 'Why cash runs short: collections, stock, payments and debt.',
+    M3: 'Whether prices cover costs and what the buyer will accept.',
+    M4: 'Which costs are rising and which can be cut.',
+    M5: 'How to win more customers and keep the ones you have.',
+    M6: 'Material waste, yield and delays in the factory or supply chain.',
+    M7: 'Whether the team is the right size and shape.',
+    M8: 'Whether to expand, and where.',
+    M9: 'What could hurt most: too few customers or suppliers.',
+    M10: 'Where software or automation would pay back.',
+    M11: 'A plan to get through the next six months.',
+    M12: 'Buying, selling or raising money.',
+    M13: 'Certifications and rules that buyers ask for.'
+  };
+  var NAMES = { M1: 'Profitability diagnostic', M2: 'Cash & working capital', M3: 'Pricing', M4: 'Cost reduction', M5: 'Growth & sales engine', M6: 'Factory & supply chain', M7: 'Organisation & people', M8: 'Strategy / where to play', M9: 'Risk & concentration', M10: 'Digital & automation', M11: 'Turnaround / distress', M12: 'M&A / valuation / fundraise', M13: 'Sustainability & compliance' };
+  var VER = { M1: 1, M2: 1, M3: 1, M4: 1, M6: 1, M11: 1, M5: 2, M8: 2, M9: 2, M12: 2, M7: 3, M10: 3, M13: 3 };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function chipHtml(state, text) { return (window.PGUI && PGUI.chip) ? PGUI.chip(state, text) : '<span class="chip chip--' + state + '">' + esc(text) + '</span>'; }
+  function toast(t, k) { if (window.PGUI && PGUI.toast) PGUI.toast(t, k); }
+  function hrefFor(id, fb) { var n = (window.PGUI && PGUI.nav) || []; for (var i = 0; i < n.length; i++) if (n[i].id === id && n[i].href) return n[i].href; return fb; }
+  function conf(m) { var c = m.confidence; if (typeof c === 'string') return ({ high: .85, medium: .6, low: .3 })[c.toLowerCase()] || 0; return +c || 0; }
+  function f2(n) { return n.toFixed(2); }
+  function covChip(id) { var v = VER[id] || 1; return v === 1 ? '<span class="chip chip--sm chip--ink">In v1</span>' : '<span class="chip chip--sm chip--label">Coming in v' + v + '</span>'; }
+
+  /* ---------- state ---------- */
+  var src = ((window.PG && PG.modules) || []).map(function (m) { return { id: m.id, name: m.name || NAMES[m.id] || m.id, c: conf(m), reason: m.reason || '', inferred: !!m.selected }; });
+  ((window.PG && PG.modules) || []).forEach(function (m) { var v = /^v(\d)$/.exec(String(m.release || '')); if (v) VER[m.id] = +v[1]; });
+  /* Guarantee all 13 rows exist, in case the data holds fewer. */
+  Object.keys(NAMES).forEach(function (id) { if (!src.some(function (m) { return m.id === id; })) src.push({ id: id, name: NAMES[id], c: 0, reason: 'Nothing in the intake or answers points here.', inferred: false }); });
+  src.sort(function (a, b) { return (b.c - a.c) || (parseInt(a.id.slice(1), 10) - parseInt(b.id.slice(1), 10)); });
+  var inferred = src.filter(function (m) { return m.inferred; }).map(function (m) { return m.id; });
+  if (!inferred.length) inferred = src.filter(function (m) { return m.c >= THRESH; }).slice(0, MAXSEL).map(function (m) { return m.id; });
+  var sel = inferred.slice();
+  var byId = {}; src.forEach(function (m) { byId[m.id] = m; });
+
+  function locked(id) { return id === 'M11' && isCrisis; }
+
+  /* ---------- render ---------- */
+  function sentence() {
+    var s = sel.slice().sort(function (a, b) { return byId[b].c - byId[a].c; });
+    var nm = function (id) { return '<b>' + esc(byId[id].name) + '</b>'; };
+    if (!s.length) return 'No module is selected. Pick at least one to continue.';
+    if (s.length === 1) return 'this looks like a ' + nm(s[0]) + ' problem. We’ll examine it.';
+    if (s.length === 2) return 'this looks like a ' + nm(s[0]) + ' problem, with a ' + nm(s[1]) + ' problem underneath. We’ll examine both.';
+    return 'this looks like a ' + nm(s[0]) + ' problem, with ' + nm(s[1]) + ' and ' + nm(s[2]) + ' problems underneath. We’ll examine all three.';
+  }
+  function rowHtml(m, first) {
+    var on = sel.indexOf(m.id) > -1, below = m.c < THRESH, lk = locked(m.id);
+    var pct = Math.round(m.c * 100);
+    var meter = '<div class="meter' + (below ? ' meter--below' : '') + '" role="img" aria-label="Confidence ' + f2(m.c) + ' of 1, threshold ' + f2(THRESH) + '">' +
+      '<div class="meter__fill" style="--w:' + pct + '%"></div><div class="meter__tick" style="--t:' + (THRESH * 100) + '%"' + (first ? ' data-label="0.45"' : '') + '></div></div>';
+    return '<label class="rank__row' + (on ? ' is-on' : '') + (below ? ' is-below' : '') + (lk ? ' is-locked' : '') + '" data-id="' + m.id + '">' +
+      '<span class="check"><input type="checkbox" data-id="' + m.id + '"' + (on ? ' checked' : '') + (lk ? ' disabled' : '') + ' aria-label="' + esc(m.name) + '"></span>' +
+      '<span class="rank__name"><span class="id">' + m.id + '</span><b>' + esc(m.name) + '</b>' +
+        (lk ? ' <span class="chip chip--sm chip--input">Added by Crisis</span>' : '') +
+        (below && on ? ' <span class="chip chip--sm chip--input">Override</span>' : '') +
+        (!below && !on && sel.length >= MAXSEL ? ' <span class="chip chip--sm chip--label">Not kept: limit of ' + MAXSEL + '</span>' : '') +
+        '<span class="rank__reason">' + esc(m.reason || '') + '</span></span>' +
+      '<span class="rank__cov">' + covChip(m.id) + '</span>' +
+      '<span class="rank__meterwrap">' + meter + '</span>' +
+      '<span class="rank__conf num">' + f2(m.c) + '</span></label>';
+  }
+  function renderRank() {
+    var above = src.filter(function (m) { return m.c >= THRESH; });
+    var below = src.filter(function (m) { return m.c < THRESH; });
+    var shownBelow = below.slice(0, 3), restBelow = below.slice(3);
+    var html = '';
+    above.forEach(function (m, i) { html += rowHtml(m, i === 0); });
+    if (shownBelow.length) {
+      html += '<div class="sect-sep"><span>Below the 0.45 threshold: not suggested</span><span class="mono">' + below.length + ' modules</span></div>';
+      shownBelow.forEach(function (m) { html += rowHtml(m, false); });
+    }
+    $('rank').innerHTML = html;
+    var more = $('more');
+    if (restBelow.length) {
+      more.hidden = false;
+      $('more-sum').textContent = 'Show the other ' + restBelow.length + ' modules';
+      $('rank-more').innerHTML = restBelow.map(function (m) { return rowHtml(m, false); }).join('');
+    } else more.hidden = true;
+    $('rank-chip').textContent = above.length + (above.length === 1 ? ' module' : ' modules') + ' at or above 0.45';
+  }
+  function renderPicker() {
+    $('picker-grid').innerHTML = Object.keys(NAMES).map(function (id) {
+      var on = sel.indexOf(id) > -1, soon = (VER[id] || 1) > 1, lk = locked(id);
+      return '<label class="opt' + (on ? ' is-on' : '') + (soon ? ' is-soon' : '') + (lk ? ' is-locked' : '') + '">' +
+        '<input type="checkbox" data-id="' + id + '"' + (on ? ' checked' : '') + ((soon && !on) || lk ? ' disabled' : '') + ' aria-label="' + esc(NAMES[id]) + '">' +
+        '<span><span class="opt__name"><span class="id">' + id + '</span>' + esc(byId[id] ? byId[id].name : NAMES[id]) + '</span><span class="opt__desc" style="display:block">' + esc(DESC[id]) + (lk ? ' Added automatically because urgency is Crisis.' : '') + '</span></span>' +
+        '<span>' + covChip(id) + '</span></label>';
+    }).join('');
+    $('pick-count').textContent = sel.length + ' of ' + MAXSEL;
+  }
+  function renderSide() {
+    var s = sel.slice().sort(function (a, b) { return byId[b].c - byId[a].c; });
+    $('sel-count').textContent = s.length + '/' + MAXSEL;
+    $('sel-list').innerHTML = s.length ? s.map(function (id) {
+      return '<li><span class="id" style="font-weight:600">' + id + '</span><span>' + esc(byId[id].name) + '</span>' + covChip(id) + '</li>';
+    }).join('') : '<li style="display:block" class="muted">Nothing selected.</li>';
+  }
+  function renderTop() {
+    var added = sel.filter(function (id) { return inferred.indexOf(id) < 0; });
+    var removed = inferred.filter(function (id) { return sel.indexOf(id) < 0; });
+    var changed = added.length || removed.length;
+    $('sentence').innerHTML = 'From what you’ve told us, ' + sentence();
+    var later = sel.filter(function (id) { return (VER[id] || 1) > 1; });
+    $('sub').textContent = later.length ? later.map(function (id) { return byId[id].name; }).join(', ') + ' is not covered by v1 yet. We can record it, and the analysis will use the six core documents only.' : (sel.length ? 'Every selected module is covered in v1.' : '');
+    $('infer-chip').innerHTML = changed ? '<span class="chip chip--label">Changed by you</span>' : chipHtml('input', 'Needs input');
+    $('btn-ok').textContent = changed ? 'Confirm my selection' : 'That’s right';
+    var ch = $('changes');
+    if (changed) {
+      var parts = [];
+      if (added.length) parts.push('added ' + added.map(function (i) { return '<b class="id">' + i + '</b>'; }).join(', '));
+      if (removed.length) parts.push('removed ' + removed.map(function (i) { return '<b class="id">' + i + '</b>'; }).join(', '));
+      ch.innerHTML = '<b>Override.</b> You ' + parts.join(' and ') + '. This will be logged as <span class="mono">op:aswin · Module override</span> when you confirm. <button type="button" class="btn btn--ghost btn--sm" id="btn-reset">Reset to suggestion</button>';
+      ch.classList.add('is-on');
+    } else { ch.classList.remove('is-on'); ch.innerHTML = ''; }
+    $('btn-ok').classList.toggle('btn--gated', !sel.length);
+    $('btn-ok').classList.toggle('btn--primary', !!sel.length);
+    if (!sel.length) { $('btn-ok').setAttribute('aria-disabled', 'true'); $('btn-ok').setAttribute('data-reason', 'Pick at least one module.'); } else { $('btn-ok').removeAttribute('aria-disabled'); $('btn-ok').removeAttribute('data-reason'); }
+  }
+  function renderAll() { renderTop(); renderRank(); renderPicker(); renderSide(); }
+
+  /* ---------- events ---------- */
+  function toggle(id, on) {
+    var i = sel.indexOf(id);
+    if (on && i < 0) {
+      if ((VER[id] || 1) > 1) { toast('Coming in v' + VER[id] + '. Recorded as demand, not delivered yet.', 'fail'); }
+      if (sel.length >= MAXSEL) { toast('At most ' + MAXSEL + ' modules. Untick one first.', 'fail'); renderAll(); return; }
+      sel.push(id);
+    }
+    if (!on && i > -1) {
+      if (locked(id)) { toast('Turnaround stays on while urgency is Crisis.', 'fail'); renderAll(); return; }
+      sel.splice(i, 1);
+    }
+    renderAll();
+    var again = document.querySelector('[data-id="' + id + '"] input, input[data-id="' + id + '"]'); if (again) again.focus();
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t.matches || !t.matches('input[type="checkbox"][data-id]')) return;
+    toggle(t.getAttribute('data-id'), t.checked);
+  });
+  $('btn-change').addEventListener('click', function () {
+    var open = !$('picker').classList.contains('is-open');
+    $('picker').classList.toggle('is-open', open);
+    this.setAttribute('aria-expanded', open);
+    if (open) $('picker').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  $('changes').addEventListener('click', function (e) {
+    if (e.target.id === 'btn-reset') { sel = inferred.slice(); renderAll(); toast('Back to the suggested modules.', 'ok'); }
+  });
+  $('btn-ok').addEventListener('click', function () {
+    if (!sel.length) { toast('Pick at least one module.', 'fail'); return; }
+    var changed = sel.some(function (id) { return inferred.indexOf(id) < 0; }) || inferred.some(function (id) { return sel.indexOf(id) < 0; });
+    toast(changed ? 'Override logged. Modules confirmed: ' + sel.join(', ') + '.' : 'Modules confirmed: ' + sel.join(', ') + '.', 'ok');
+    setTimeout(function () { location.href = hrefFor('op-06', 'op-06-documents.html'); }, 600);
+  });
+
+  renderAll();
+});
+</script>
+</body>
+</html>

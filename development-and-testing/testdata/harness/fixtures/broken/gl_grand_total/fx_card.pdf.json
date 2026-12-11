@@ -1,0 +1,73 @@
+{
+  "doc": "fx_card.pdf",
+  "status": "extracted",
+  "doc_type": "credit_card_statement",
+  "records": [
+    {
+      "date": "2024-04-24",
+      "transaction_date": "2024-04-24",
+      "description": "PAYMENT - THANK YOU",
+      "amount_cents": -321580,
+      "group": "payments_and_other_credits",
+      "reference": "1001",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-24",
+      "transaction_date": "2024-04-21",
+      "description": "RESTAURANT DEPOT PORTLAND ME",
+      "amount_cents": 45612,
+      "group": "purchases_and_adjustments",
+      "reference": "2231",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-02",
+      "transaction_date": "2024-05-01",
+      "description": "ULINE *SHIP SUPPLIES",
+      "amount_cents": 98000,
+      "group": "purchases_and_adjustments",
+      "reference": "3310",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-09",
+      "transaction_date": "2024-05-08",
+      "description": "RETURN NORTHEAST GLASS JAR",
+      "amount_cents": -21240,
+      "group": "purchases_and_adjustments",
+      "reference": "4120",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-22",
+      "transaction_date": "2024-05-22",
+      "description": "ANNUAL MEMBERSHIP FEE",
+      "amount_cents": 9500,
+      "group": "fees_charged",
+      "reference": "5501",
+      "card_last4": null
+    },
+    {
+      "date": "2024-05-22",
+      "transaction_date": "2024-05-22",
+      "description": "INTEREST CHARGED ON PURCHASES",
+      "amount_cents": 4137,
+      "group": "interest_charged",
+      "reference": null,
+      "card_last4": null
+    }
+  ],
+  "controls": {
+    "previous_balance_cents": 321580,
+    "new_balance_cents": 136009,
+    "group_totals": {
+      "payments_and_other_credits": -321580,
+      "purchases_and_adjustments": 122372,
+      "fees_charged": 9500,
+      "interest_charged": 4137
+    }
+  },
+  "flags": [],
+  "expected_flags": []
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · Tivor Live</title>
+<meta name="description" content="Tivor Live Plan: the playbook's actions with owner, date and status, measured against their targets, plus suggested next steps and follow-ups.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the plan</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var STATE = {
+    on_track: ['ok', 'On track'],
+    slipping: ['look', 'Slipping'],
+    done: ['ok', 'Done: the numbers confirm it'],
+    marked: ['wait', 'Marked done: the numbers do not show it yet']
+  };
+  var CHANGED = {};
+  var ADVICE = null;
+
+  function item(p) {
+    var st = STATE[CHANGED[p.id] || p.state];
+    var g = p.progress;
+    return '<article class="pl-item' + (p.state === 'slipping' ? ' lv-card--strong' : '') + '" id="pl-' + p.id + '" aria-labelledby="pl-' + p.id + '-h">' +
+      '<div class="pl-item__top"><h2 class="pl-item__t" id="pl-' + p.id + '-h">' + esc(p.text) + '</h2>' + LV.st(st[0], st[1]) + '</div>' +
+      '<p class="pl-meta"><span>Owner: <b>' + esc(p.owner) + '</b></span><span>By: <b>' + esc(p.by) + '</b></span><span>' + LV.str(p.strength) + '</span></p>' +
+      '<p class="lv-small"><b>Target:</b> ' + esc(p.target) + '</p>' +
+      '<div class="pl-prog"><span class="pl-prog__l">' + esc(g.label) + ': ' + LV.fig(g.now, g.tag) + ' <span class="lv-ink2">· target ' + esc(g.target) + '</span></span>' +
+        '<div class="lv-bar" role="img" aria-label="About ' + g.pct + ' percent of the way to the target"><span class="lv-bar__fill' + (p.state === 'slipping' ? ' lv-bar__fill--hatch' : '') + '" style="width:' + g.pct + '%"></span></div>' +
+        '<span class="lv-xs lv-ink2 pl-prog__pct">' + (g.pct >= 100 ? 'At target' : 'Part way') + '</span></div>' +
+      '<p class="lv-small lv-ink2">' + esc(g.note) + '</p>' +
+      (p.why ? '<details class="lv-fold"><summary>Why this keeps coming back</summary><div><dl class="pl-why">' + p.why.map(function (w) { return '<dt><b>' + esc(w[0]) + '</b></dt><dd class="lv-small">' + esc(w[1]) + '</dd>'; }).join('') + '</dl></div></details>' : '') +
+      (p.advice && LV.data().plan.advice ? '<p class="lv-extra"><span aria-hidden="true">→</span><span>A suggested next step is waiting for this action. <a href="#advice">Read it</a></span></p>' : '') +
+      '<div class="lv-actions-row"><button type="button" class="lv-link lv-link--sm" data-act="prog" data-id="' + p.id + '">Update progress</button></div>' +
+      '</article>';
+  }
+
+  function render(d) {
+    var P = d.plan, S = P.summary;
+    var adv = '';
+    if (P.advice) {
+      var a = P.advice;
+      adv = '<section class="lv-sec" id="advice" aria-labelledby="adv-h"><div class="lv-sec__head"><h2 class="lv-h2" id="adv-h">Suggested next step</h2><span class="lv-small lv-ink2">' + esc(a.helper) + '</span></div>' +
+        '<p>For the action “' + esc((P.items.filter(function (x) { return x.id === a.on; })[0] || {}).text || '') + '”.</p>' +
+        LV.rec(a, { decide: true, lead: 'Options first, each with what code worked out. Then our recommendation.' }) +
+        (ADVICE ? '<p class="lv-state">' + LV.st('ok', ADVICE) + '</p>' :
+        '<div class="lv-actions-row"><button type="button" class="btn btn--secondary btn--lg" data-act="accept">Add option ' + esc(a.pick) + ' to the plan</button><button type="button" class="lv-link" data-act="differ">Choose differently</button></div>') +
+        '</section>';
+    }
+    return LV.head({ eyebrow: 'Plan', title: 'Keep the playbook moving',
+        lede: esc(P.from) + ' Progress comes from your checked numbers, not from what anyone typed.',
+        action: LV.big('Update progress', 'progTop') }) +
+      '<div class="pl-summary">' +
+        '<div><b>' + S.onTrack + '</b><span class="lv-small">on track</span></div>' +
+        '<div><b>' + S.slipping + '</b><span class="lv-small">slipping</span></div>' +
+        '<div><b>' + S.done + '</b><span class="lv-small">done, confirmed by the numbers</span></div>' +
+        '<div><b>' + S.marked + '</b><span class="lv-small">marked done, not yet in the numbers</span></div>' +
+      '</div>' +
+      '<p class="lv-links"><button type="button" class="lv-link lv-link--sm" data-act="addItem">Add an action</button></p>' +
+      '<p class="lv-small lv-ink2">Ordered as in the playbook: strongest first. Each bar shows how far the measured figure has moved toward its target (realised vs target). Hatched bars are slipping.</p>' +
+      '<div class="lv-cards">' + P.items.map(item).join('') + '</div>' +
+      adv +
+      '<section class="lv-sec" aria-labelledby="fu-h"><h2 class="lv-h2" id="fu-h">Follow-ups</h2><div class="lv-rows">' +
+        P.followups.map(function (f) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(f.text) + '</b><span class="lv-small lv-ink2">' + esc(f.kind) + ' · ' + esc(f.due) + '</span></div><div class="lv-row__side"><button type="button" class="lv-link lv-link--sm" data-act="fudone">Mark done</button></div></div>'; }).join('') +
+      '</div></section>';
+  }
+
+  function progModal(id) {
+    var P = LV.data().plan;
+    var opts = P.items.map(function (p) { return '<option value="' + p.id + '"' + (p.id === id ? ' selected' : '') + '>' + esc(p.text) + '</option>'; }).join('');
+    LV.modal({ title: 'Update progress', body:
+      '<div class="lv-field"><label for="pg-i">Action</label><select id="pg-i" class="lv-select">' + opts + '</select></div>' +
+      '<fieldset class="lv-choices"><legend>How is it going?</legend>' +
+        '<label><input type="radio" name="pg-s" value="on_track" checked> On track</label>' +
+        '<label><input type="radio" name="pg-s" value="slipping"> Slipping</label>' +
+        '<label><input type="radio" name="pg-s" value="marked"> Done</label></fieldset>' +
+      '<div class="lv-field"><label for="pg-n">Note</label><textarea id="pg-n" class="lv-textarea"></textarea></div>' +
+      '<p class="lv-small lv-ink2">“Done” shows as confirmed only when the measured figure reaches the target. Until then it reads “marked done by you; the numbers do not show it yet”.</p>',
+      ok: 'Save', onOk: function (m) {
+        var i = LV.$('#pg-i', m).value, s = LV.$('input[name="pg-s"]:checked', m).value;
+        var it = P.items.filter(function (x) { return x.id === i; })[0];
+        CHANGED[i] = (s === 'marked' && it.progress.pct >= 100) ? 'done' : s;
+        LV.rerender(); LV.toast('Saved. Kept in the activity log.');
+      } });
+  }
+  LV.on('prog', function (el) { progModal(el.getAttribute('data-id')); });
+  LV.on('progTop', function () { progModal(null); });
+  LV.on('accept', function () { ADVICE = 'Added to the plan by you, following our recommendation'; LV.rerender(); LV.toast('Added to the plan.'); });
+  LV.on('differ', function () {
+    var a = LV.data().plan.advice;
+    LV.reason({ title: 'Choose differently', legend: 'Your choice', choices: a.options.filter(function (o) { return o.k !== a.pick; }).map(function (o) { return o.k + '. ' + o.text; }), label: 'Why? (kept with the plan)', required: true, ok: 'Save my choice',
+      onOk: function (r) { ADVICE = 'You chose ' + r.split('.')[0] + '. Your reason is recorded'; LV.rerender(); } });
+  });
+  LV.on('fudone', function () {
+    LV.reason({ title: 'Mark this follow-up done', label: 'What did you find?', ok: 'Mark done', onOk: function () { LV.toast('Marked done. Kept in the activity log.'); } });
+  });
+  LV.on('addItem', function () {
+    LV.modal({ title: 'Add an action', body: '<div class="lv-field"><label for="ai-t">What will be done</label><input id="ai-t" class="lv-input" type="text"></div><div class="lv-field"><label for="ai-o">Owner</label><input id="ai-o" class="lv-input" type="text"></div><div class="lv-field"><label for="ai-b">By when</label><input id="ai-b" class="lv-input" type="date"></div><p class="lv-small lv-ink2">Pick the figure that will show progress from the list your site already checks. Only site admins and approvers can add actions.</p>', ok: 'Add it to the plan', onOk: function () { LV.toast('Added to the plan (sample mockup: nothing is saved).'); } });
+  });
+  LV.page('plan', render, { title: 'Plan' });
+})();
+</script>
+</body>
+</html>

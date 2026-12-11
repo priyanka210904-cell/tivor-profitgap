@@ -1,0 +1,274 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "sales_register",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-sales-A",
+    "format_fingerprint": {
+      "producer": "Sales register with invoice lines (synthetic)",
+      "header_regex": "^Invoice No,Date,Customer,Item,Qty,Rate,Amount$",
+      "doc_type": "sales_register"
+    },
+    "columns": {
+      "invoice_no": {
+        "col": 1
+      },
+      "date": {
+        "col": 2
+      },
+      "customer": {
+        "col": 3
+      },
+      "item": {
+        "col": 4,
+        "output": false
+      },
+      "qty": {
+        "col": 5,
+        "output": false
+      },
+      "rate": {
+        "col": 6,
+        "output": false
+      },
+      "amount": {
+        "col": 7
+      }
+    },
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "invoice_no",
+            "op": "empty"
+          },
+          {
+            "field": "item",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "sum": [
+        "amount"
+      ]
+    },
+    "control_rows": [
+      {
+        "name": "period_totals",
+        "key_regex": "^Total (\\w+ \\d{4})",
+        "when": {
+          "row_text_regex": "^Total [A-Z][a-z]+ \\d{4},"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "quarter_totals",
+        "key_regex": "^TOTAL (Q\\d \\d{4})",
+        "when": {
+          "row_text_regex": "^TOTAL Q\\d \\d{4},"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "grand_total",
+        "when": {
+          "row_text_regex": "^GRAND TOTAL,"
+        },
+        "fields": {
+          "printed_grand_total": "amount"
+        },
+        "foots": "rollup"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "empty"
+            },
+            {
+              "field": "item",
+              "op": "empty"
+            },
+            {
+              "field": "amount",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "header",
+        "when": {
+          "field": "amount",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "sales_register",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-sales-B",
+    "format_fingerprint": {
+      "header_regex": "(?i)invoice.*customer.*amount",
+      "doc_type": "sales_register",
+      "producer": "Sales register with invoice lines (synthetic)"
+    },
+    "columns": {
+      "invoice_no": {
+        "col": {
+          "header_regex": "^invoice"
+        }
+      },
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        }
+      },
+      "customer": {
+        "col": {
+          "header_regex": "^customer$"
+        }
+      },
+      "item": {
+        "col": {
+          "header_regex": "^item$"
+        },
+        "output": false
+      },
+      "qty": {
+        "col": {
+          "header_regex": "^qty$"
+        },
+        "output": false
+      },
+      "rate": {
+        "col": {
+          "header_regex": "^rate$"
+        },
+        "output": false
+      },
+      "amount": {
+        "col": {
+          "header_regex": "^amount$"
+        }
+      }
+    },
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "invoice_no",
+            "op": "empty"
+          },
+          {
+            "field": "qty",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "sum": [
+        "amount"
+      ]
+    },
+    "control_rows": [
+      {
+        "name": "period_totals",
+        "key_regex": "(?i)^total ([a-z]+ \\d{4})",
+        "when": {
+          "row_text_regex": "(?i)^total (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "quarter_totals",
+        "key_regex": "(?i)^total (q\\d \\d{4})",
+        "when": {
+          "row_text_regex": "(?i)^total q\\d"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "grand_total",
+        "when": {
+          "row_text_regex": "(?i)^grand total"
+        },
+        "fields": {
+          "printed_grand_total": "amount"
+        },
+        "foots": "rollup"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "empty"
+            },
+            {
+              "field": "qty",
+              "op": "empty"
+            },
+            {
+              "field": "amount",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "header",
+        "when": {
+          "field": "amount",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

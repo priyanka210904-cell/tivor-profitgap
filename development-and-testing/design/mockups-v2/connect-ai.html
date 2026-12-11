@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect AI · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* connect-ai page-local layout. Colours come only from tokens.css variables. */
+  .sec { margin-top: 32px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); max-width: 70ch; }
+
+  .vcard .card__head { align-items: flex-start; }
+  .vcard__name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .vcard__name h2 { font: 700 18px/26px var(--font-sans); }
+  .vfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .vfacts > div { padding: 12px 20px; border-right: 1px solid var(--line); min-width: 0; }
+  .vfacts > div:last-child { border-right: 0; }
+  .vfacts .v { font: 500 18px/26px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
+  .vfacts .v.small-v { font-size: 13px; line-height: 26px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }
+  ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; font-size: 13px; line-height: 20px; }
+  ol.steps > li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-mid); font: 600 12px/1 var(--font-mono); color: var(--ink); background: var(--surface); }
+  ol.steps .say { display: inline-block; margin-top: 4px; padding: 2px 8px; border: 1px dashed var(--ink-muted); border-radius: var(--r-1); font-family: var(--font-mono); font-size: 12px; }
+  .urlrow { display: flex; gap: 8px; margin-top: 6px; }
+  .urlrow .input { flex: 1 1 auto; min-width: 0; }
+  .ph { font: 600 10px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); border: 1px dashed var(--line-mid); border-radius: var(--r-pill); padding: 0 8px; white-space: nowrap; }
+
+  /* How work is shared */
+  .flowd { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.1fr) 28px minmax(0, 1.25fr) 28px minmax(0, 1fr); align-items: stretch; gap: 0; }
+  .flowd__box { border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); padding: 14px 16px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .flowd__box h3 { font: 600 13px/18px var(--font-sans); }
+  .flowd__box p { font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .flowd__box .big { font: 500 24px/30px var(--font-mono); font-variant-numeric: tabular-nums; }
+  .flowd__box--strong { border: 2px solid var(--line-strong); }
+  .flowd__arrow { display: grid; place-items: center; font: 700 18px/1 var(--font-glyph); color: var(--ink); }
+  .flowd__arrow::before { content: "\2192"; }
+  .lanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lane { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface-2); font-size: 12px; line-height: 16px; }
+  .lane b { font-family: var(--font-mono); font-weight: 600; }
+  .swapnote { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .swapnote .note { font-size: 12px; line-height: 18px; }
+
+  /* Queue */
+  .qbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .qbar .tabs { border-bottom: 0; }
+  #q-table td .sub { font-family: var(--font-mono); }
+  #q-table tr.is-clickable:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; line-height: 20px; }
+  .kv dt { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+  .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .testlog { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .testlog li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .testlog li:last-child { border-bottom: 0; }
+
+  @media (max-width: 1200px) {
+    .flowd { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .flowd__arrow { height: 28px; }
+    .flowd__arrow::before { content: "\2193"; }
+  }
+  @media (max-width: 720px) {
+    .vfacts { grid-template-columns: minmax(0, 1fr); }
+    .vfacts > div { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
+    .vfacts > div:last-child { border-bottom: 0; }
+    .swapnote { grid-template-columns: minmax(0, 1fr); }
+    .qbar { padding: 12px; }
+    .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .kv dd { margin-bottom: 8px; }
+    /* Queue table stacks into cards on phones. */
+    #q-table thead { display: none; }
+    #q-table, #q-table tbody, #q-table tr, #q-table td { display: block; width: 100%; }
+    #q-table tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    #q-table td { padding: 2px 0; border: 0; text-align: left; }
+    #q-table td[data-l] { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #q-table td[data-l]::before { content: attr(data-l); flex: none; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  }
+</style>
+</head>
+<body data-page="connect-ai">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Your AI subscriptions</span>
+          <h1>Connect AI</h1>
+          <p>Connect your own Claude and ChatGPT subscriptions to the Tivor server. The platform makes no model calls itself: it creates tasks, and your connected sessions pick them up. Connect both so you can take tasks from either side.</p>
+        </div>
+        <div class="page-head__actions">
+          <button type="button" class="btn btn--secondary" id="btn-test-all">Test both connections</button>
+        </div>
+      </header>
+
+      <div class="alert alert--info" role="note">
+        <div class="alert__body">
+          <span class="alert__title">Your subscription stays yours; the platform never stores your login.</span>
+          <p>You sign in to Claude and ChatGPT in their own apps. Tivor only sees the tasks your session picks up and the results it sends back. Every connection is read-only on client data and cannot sign off or ship.</p>
+        </div>
+      </div>
+
+      <section class="sec" aria-labelledby="h-conn">
+        <div class="sec-head">
+          <h2 id="h-conn">Your connections</h2>
+          <p>Steps below are placeholders until each app's connector screen is confirmed. The server address is fictional for this mockup.</p>
+        </div>
+        <div class="grid--2" id="vcards"></div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-flow">
+        <div class="sec-head">
+          <h2 id="h-flow">How work is shared</h2>
+          <p id="flow-sub"></p>
+        </div>
+        <div class="card card--pad">
+          <div class="flowd" id="flowd"></div>
+          <div class="swapnote" id="swapnote"></div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-q">
+        <div class="sec-head">
+          <h2 id="h-q">My task queue</h2>
+          <p>Open a row for the exact words to type in Claude or ChatGPT. A task marked "other vendor" can only be taken by the side that did not do the task it checks.</p>
+        </div>
+        <div class="card card--flush">
+          <div class="qbar">
+            <div class="tabs tabs--pill" role="tablist" aria-label="Queue filter" id="q-tabs"></div>
+            <div class="seg" role="radiogroup" aria-label="Vendor filter" id="q-seg">
+              <label><input type="radio" name="qv" value="all" checked><span>All</span></label>
+              <label><input type="radio" name="qv" value="claude"><span>Claude</span></label>
+              <label><input type="radio" name="qv" value="chatgpt"><span>ChatGPT</span></label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="q-table">
+              <thead><tr><th>Task</th><th>Job · step</th><th>Kind</th><th>Runs on</th><th>Status</th><th class="num">Age</th></tr></thead>
+              <tbody id="q-body"></tbody>
+            </table>
+          </div>
+          <div class="card__foot" id="q-foot"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  var P = window.PG2 || {}, UI = window.UI || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var users = P.users || [], tasks = P.tasks || [], jobs = P.jobs || [], steps = P.steps || [];
+  var MCP = P.mcpUrl || 'https://mcp.profitgap.internal/mcp';
+  var VN = { claude: 'Claude', chatgpt: 'ChatGPT', any: 'Either' };
+  var KIND = P.taskKindText || { reader_a: 'Reader A', reader_b: 'Reader B', tester: 'Tester', recipe: 'Recipe', label_vote: 'Label vote', analyst: 'Analyst', blind_analyst: 'Blind analyst', red_team: 'Red team', writer: 'Writer', question_writer: 'Question writer' };
+  function me() { var id = (P.me || {}).id; return users.find(function (u) { return u.id === id; }) || users[0] || { ai: {} }; }
+  function uname(id) { var u = users.find(function (x) { return x.id === id; }); return u ? u.name : (id || '—'); }
+  function vbadge(v) { return UI.vendor ? UI.vendor(v) : '<span class="tag">' + esc(VN[v] || v) + '</span>'; }
+  function chip(s, t) { return UI.chip ? UI.chip(s, t) : '<span class="chip">' + esc(t) + '</span>'; }
+  function stepName(n) { var s = steps.find(function (x) { return x.n === n; }); return s ? s.name : 'Step ' + n; }
+  function taskById(id) { return tasks.find(function (t) { return t.id === id; }); }
+  function aiStatusChip(st) {
+    if (st === 'connected') return chip('pass', 'Connected');
+    if (st === 'expired') return chip('fail', 'Expired: reconnect');
+    return chip('pending', 'Not connected');
+  }
+
+  /* Which vendor can run this task: 'claude' | 'chatgpt' | 'any', after the independence rule. */
+  function runsOn(t) {
+    if (t.mustDifferFrom) {
+      var o = taskById(t.mustDifferFrom);
+      if (o && o.claimedBy && o.claimedBy.vendor) return o.claimedBy.vendor === 'claude' ? 'chatgpt' : 'claude';
+    }
+    return t.vendorRequired || 'any';
+  }
+  function canTake(t, u) {
+    var v = runsOn(t), ai = (u && u.ai) || {};
+    if (v === 'any') return (ai.claude || {}).status === 'connected' || (ai.chatgpt || {}).status === 'connected';
+    return (ai[v] || {}).status === 'connected';
+  }
+
+  /* ---------- 1. vendor cards ---------- */
+  var STEPS = {
+    claude: [
+      'Open Claude (web or desktop) and go to <b>Settings → Connectors</b>. <span class="ph">placeholder</span>',
+      'Choose <b>Add custom connector</b> and paste the Tivor server address:<div class="urlrow"><input class="input input--mono" readonly value="' + MCP + '" aria-label="Tivor server address for Claude"><button type="button" class="btn btn--secondary btn--sm" data-copy>Copy</button></div>',
+      'A Tivor sign-in page opens. Sign in with your <b>Tivor</b> email, password and one-time code. Claude never sees that password.',
+      'Approve the tools: <b>read my tasks, read locked job data, submit task results</b>. There is no tool to sign off or ship.',
+      'Start a chat and type:<br><span class="say">pick up my next Tivor task</span>'
+    ],
+    chatgpt: [
+      'Use a ChatGPT <b>Business or Enterprise</b> workspace: submitting results and other write actions need one (a Plus or Pro login gets read-only tools at most). Your workspace admin publishes the Tivor app once. <span class="ph">placeholder</span>',
+      'Open ChatGPT on the web and go to <b>Settings → Apps</b> to find Tivor. <span class="ph">placeholder</span>',
+      'Choose <b>Create</b> and paste the Tivor server address:<div class="urlrow"><input class="input input--mono" readonly value="' + MCP + '" aria-label="Tivor server address for ChatGPT"><button type="button" class="btn btn--secondary btn--sm" data-copy>Copy</button></div>',
+      'A Tivor sign-in page opens. Sign in with your <b>Tivor</b> email, password and one-time code. ChatGPT never sees that password.',
+      'Approve the same tools: <b>read my tasks, read locked job data, submit task results</b>. Nothing that signs off or ships.',
+      'In a new chat with the Tivor connector on, type:<br><span class="say">pick up my next Tivor task</span>'
+    ]
+  };
+
+  function renderCards() {
+    var u = me(), ai = u.ai || {};
+    $('#vcards').innerHTML = ['claude', 'chatgpt'].map(function (v) {
+      var a = ai[v] || { status: 'not_connected' };
+      var connected = a.status === 'connected';
+      var btn = connected
+        ? '<button type="button" class="btn btn--secondary btn--sm" data-disconnect="' + v + '">Disconnect</button>'
+        : '<button type="button" class="btn btn--primary btn--sm" data-connect="' + v + '">' + (a.status === 'expired' ? 'Reconnect' : 'I have added it') + '</button>';
+      return '<article class="card vcard' + (a.status === 'expired' ? ' card--frame' : '') + '" aria-labelledby="vh-' + v + '">' +
+        '<div class="card__head"><div class="stack stack--4"><div class="vcard__name">' + (UI.vendor ? UI.vendor(v, { compact: true }) : '') + '<h2 id="vh-' + v + '">' + VN[v] + '</h2></div>' +
+        '<p>Your own ' + VN[v] + ' subscription, connected as a remote MCP connector.</p></div>' + aiStatusChip(a.status) + '</div>' +
+        '<div class="vfacts">' +
+          '<div><span class="eyebrow">Plan</span><div class="v">' + esc(a.plan || '—') + '</div><span class="small muted">' + (v === 'chatgpt' ? 'Saving or changing data needs Business or Enterprise' : 'Team, Max or Pro all work') + '</span></div>' +
+          '<div><span class="eyebrow">Sessions open</span><div class="v">' + (connected ? esc(a.sessions || 0) : '0') + '</div></div>' +
+          '<div><span class="eyebrow">Last seen</span><div class="v small-v">' + esc(a.lastSeen || 'never') + '</div></div>' +
+        '</div>' +
+        '<div class="card__body"><ol class="steps">' + STEPS[v].map(function (s) { return '<li><div>' + s + '</div></li>'; }).join('') + '</ol></div>' +
+        '<div class="card__foot"><div class="btn-row"><button type="button" class="btn btn--primary btn--sm" data-test="' + v + '">Test connection</button>' + btn +
+        '<span class="small muted">Each open chat with the connector counts as one session.</span></div></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* ---------- 2. diagram ---------- */
+  function renderFlow() {
+    var on = { claude: 0, chatgpt: 0 }, people = { claude: 0, chatgpt: 0 };
+    users.forEach(function (u) {
+      ['claude', 'chatgpt'].forEach(function (v) {
+        var a = (u.ai || {})[v] || {};
+        if (a.status === 'connected') { on[v] += (a.sessions || 0); if (a.sessions) people[v]++; }
+      });
+    });
+    var queued = tasks.filter(function (t) { return t.status === 'queued'; }).length;
+    var claimed = tasks.filter(function (t) { return t.status === 'claimed'; }).length;
+    var activeJobs = jobs.filter(function (j) { return j.status !== 'shipped'; }).length;
+    $('#flow-sub').textContent = 'Right now: ' + (on.claude + on.chatgpt) + ' sessions online across the team, ' + queued + ' tasks waiting, ' + claimed + ' being worked.';
+    $('#flowd').innerHTML =
+      '<div class="flowd__box"><span class="eyebrow">1 · Jobs</span><div class="big">' + activeJobs + '</div><h3>Open jobs create tasks</h3><p>Each step of the 16-step flow becomes one or more tasks: readers, testers, voters, analysts, writers.</p></div>' +
+      '<div class="flowd__arrow" aria-hidden="true"></div>' +
+      '<div class="flowd__box"><span class="eyebrow">2 · Queue</span><div class="big">' + queued + '</div><h3>Tasks wait in the queue</h3><p>Each task says which side may run it: Claude, ChatGPT, or either. The server sets this, not the worker.</p></div>' +
+      '<div class="flowd__arrow" aria-hidden="true"></div>' +
+      '<div class="flowd__box"><span class="eyebrow">3 · Sessions pick up</span><h3>Connected sessions take tasks</h3><div class="lanes">' +
+        '<div class="lane">' + vbadge('claude') + '<span><b>' + on.claude + '</b> sessions · ' + people.claude + ' people</span></div>' +
+        '<div class="lane">' + vbadge('chatgpt') + '<span><b>' + on.chatgpt + '</b> sessions · ' + people.chatgpt + ' people</span></div>' +
+      '</div><p>More people or more open sessions means more tasks run at the same time.</p></div>' +
+      '<div class="flowd__arrow" aria-hidden="true"></div>' +
+      '<div class="flowd__box flowd__box--strong"><span class="eyebrow">4 · Other vendor tests</span><h3>The other side checks the work</h3><p>If reader A ran in Claude, reader B and the tester must run in ChatGPT, and the other way round. The server refuses a result from the wrong side, and the gate decides.</p></div>';
+    $('#swapnote').innerHTML =
+      '<div class="note"><b>Example.</b> Reader A for a bank statement is claimed in Claude. Reader B and the tester for that file now show "Runs on: ChatGPT" for everyone on the team.</div>' +
+      '<div class="note note--dashed"><b>If one side is short.</b> When nobody has a ChatGPT session open, those tasks wait. The job shows "waiting for AI" rather than letting the same vendor check itself.</div>';
+  }
+
+  /* ---------- 3. queue ---------- */
+  var tab = 'mine', vf = 'all';
+  function rowsFor() {
+    var u = me();
+    return tasks.filter(function (t) {
+      if (tab === 'mine') { if (!(t.claimedBy && t.claimedBy.user === u.id)) return false; }
+      else if (tab === 'claimable') { if (!(t.status === 'queued' && canTake(t, u))) return false; }
+      if (vf !== 'all') { var r = t.claimedBy ? t.claimedBy.vendor : runsOn(t); if (r !== vf && r !== 'any') return false; }
+      return true;
+    });
+  }
+  function statusChip(t) {
+    if (t.status === 'done') return chip('pass', 'Done');
+    if (t.status === 'failed') return chip('fail', 'Failed');
+    if (t.status === 'claimed') return chip('running', 'Working');
+    return chip('pending', 'Queued');
+  }
+  function renderTabs() {
+    var u = me();
+    var n = {
+      claimable: tasks.filter(function (t) { return t.status === 'queued' && canTake(t, u); }).length,
+      mine: tasks.filter(function (t) { return t.claimedBy && t.claimedBy.user === u.id; }).length,
+      all: tasks.length
+    };
+    var defs = [['claimable', 'I can take'], ['mine', 'Taken by me'], ['all', 'Whole team']];
+    $('#q-tabs').innerHTML = defs.map(function (d) {
+      return '<button type="button" class="tab" role="tab" aria-selected="' + (tab === d[0]) + '" data-tab="' + d[0] + '">' + d[1] + '<span class="count' + (tab === d[0] ? '' : ' count--outline') + '">' + n[d[0]] + '</span></button>';
+    }).join('');
+  }
+  function renderQueue() {
+    renderTabs();
+    var rows = rowsFor();
+    $('#q-body').innerHTML = rows.length ? rows.map(function (t) {
+      var r = t.claimedBy ? t.claimedBy.vendor : runsOn(t);
+      var other = t.mustDifferFrom ? '<span class="sub">other vendor than ' + esc(t.mustDifferFrom) + '</span>' : '';
+      return '<tr class="is-clickable" tabindex="0" data-task="' + esc(t.id) + '">' +
+        '<td data-l="Task"><span class="mono bold">' + esc(t.id) + '</span></td>' +
+        '<td data-l="Job · step"><span class="mono">' + esc(t.jobId) + '</span> · ' + esc(t.step) + ' ' + esc(stepName(t.step)) + '</td>' +
+        '<td data-l="Kind">' + esc(KIND[t.kind] || t.kind) + '</td>' +
+        '<td data-l="Runs on"><div>' + (r === 'any' ? '<span class="chip chip--label">Either</span>' : vbadge(r)) + other + '</div></td>' +
+        '<td data-l="Status">' + statusChip(t) + (t.claimedBy ? '<span class="sub">' + esc(uname(t.claimedBy.user)) + '</span>' : '') +
+          (mineClaimed(t) ? '<button type="button" class="btn btn--secondary btn--sm mt-2" data-release="' + esc(t.id) + '" aria-label="Release task ' + esc(t.id) + ' back to the queue">Release</button>' : '') + '</td>' +
+        '<td data-l="Age" class="num">' + esc(t.ageMin) + ' min</td></tr>';
+    }).join('') : '<tr><td colspan="6"><div class="empty empty--sm"><div class="empty__glyph">○</div><div class="empty__title">Nothing here</div><div class="empty__text">' +
+      (tab === 'claimable' ? 'No queued task can run on the AI you have connected. Connect the other vendor to take more.' : 'No tasks match this filter.') + '</div></div></td></tr>';
+    var u = me(), ai = u.ai || {};
+    var miss = ['claude', 'chatgpt'].filter(function (v) { return (ai[v] || {}).status !== 'connected'; });
+    $('#q-foot').textContent = rows.length + ' of ' + tasks.length + ' tasks shown. ' + (miss.length ? 'Not connected: ' + miss.map(function (v) { return VN[v]; }).join(' and ') + ', so tasks that must run there are hidden from "I can take".' : 'Both vendors connected: you can take tasks from either side.');
+  }
+
+  function mineClaimed(t) { return t.status === 'claimed' && t.claimedBy && t.claimedBy.user === me().id; }
+  function releaseModal(id) {
+    var t = tasks.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    UI.closeDrawer && UI.closeDrawer();
+    UI.modal('<div class="modal__panel" tabindex="-1"><div class="modal__head"><h2 class="modal__title">Release ' + esc(t.id) + ' back to the queue?</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+      '<div class="modal__body"><p>' + esc(KIND[t.kind] || t.kind) + ' for <span class="mono">' + esc(t.jobId) + '</span> step ' + esc(t.step) + '. Your ' + VN[t.claimedBy.vendor] + ' session stops working on it, any partial result is discarded, and the next connected session that is allowed to run it picks it up. The independence rule stays the same.</p>' +
+      '<p class="small muted mt-2">Same action as <span class="mono">pg_task_release</span> in chat. Logged in the audit trail.</p></div>' +
+      '<div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Keep it</button><button type="button" class="btn btn--primary" data-release-ok="' + esc(t.id) + '">Release task</button></div></div>');
+  }
+
+  function openTask(id) {
+    var t = taskById(id); if (!t) return;
+    var r = t.claimedBy ? t.claimedBy.vendor : runsOn(t);
+    var dep = t.mustDifferFrom ? taskById(t.mustDifferFrom) : null;
+    var u = me(), take = t.status === 'queued' && canTake(t, u);
+    var vSay = r === 'any' ? 'Claude or ChatGPT' : VN[r];
+    var html = '<div class="drawer__head"><div style="min-width:0"><span class="eyebrow">Task · ' + esc(KIND[t.kind] || t.kind) + '</span><h2 class="drawer__title mono">' + esc(t.id) + '</h2></div>' +
+      '<button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+      '<div class="drawer__body">' +
+        '<div class="drawer__sec"><dl class="kv">' +
+          '<dt>Job</dt><dd><a href="job.html?job=' + encodeURIComponent(t.jobId) + '#step-' + t.step + '" class="mono">' + esc(t.jobId) + '</a></dd>' +
+          '<dt>Step</dt><dd>' + esc(t.step) + ' · ' + esc(stepName(t.step)) + '</dd>' +
+          '<dt>Status</dt><dd>' + statusChip(t) + '</dd>' +
+          '<dt>Runs on</dt><dd>' + (r === 'any' ? 'Either vendor' : vbadge(r)) + '</dd>' +
+          '<dt>Independence</dt><dd>' + (dep ? 'Must run on a different vendor from <span class="mono">' + esc(dep.id) + '</span> (' + esc(KIND[dep.kind] || dep.kind) + (dep.claimedBy ? ', done in ' + VN[dep.claimedBy.vendor] : ', not yet claimed') + '). The server refuses a result from the same vendor.' : 'No pairing rule for this task.') + '</dd>' +
+          (function () { var j = jobs.find(function (x) { return x.id === t.jobId; }), sd = j && j.steps ? j.steps[t.step] : null, def = steps.find(function (x) { return x.n === t.step; }) || {};
+            var route = (t.kind === 'tester' || t.kind === 'red_team') ? ((sd && sd.tester && sd.tester.route) || def.testerRoute) : null;
+            return route ? '<dt>Tester route</dt><dd>' + esc(route) + '. It must differ from the route the worker used; the server refuses a same-route report.</dd>' : ''; })() +
+          '<dt>Taken by</dt><dd>' + (t.claimedBy ? esc(uname(t.claimedBy.user)) + ' · ' + VN[t.claimedBy.vendor] + ' · session <span class="mono">' + esc(t.claimedBy.session) + '</span>' : 'Nobody yet') + '</dd>' +
+          '<dt>Waiting</dt><dd>' + esc(t.ageMin) + ' min</dd>' +
+        '</dl></div>' +
+        '<div class="drawer__sec"><span class="eyebrow label">How to run it</span><ol class="steps">' +
+          '<li><div>Open ' + vSay + ' with the Tivor connector on.</div></li>' +
+          '<li><div>Type<br><span class="say">pick up Tivor task ' + esc(t.id) + '</span><br>or simply <span class="say">pick up my next Tivor task</span></div></li>' +
+          '<li><div>Your session reads the task, works on the locked data and sends the result back. The gate on the server decides whether it passes.</div></li>' +
+        '</ol></div>' +
+        (take ? '' : (t.status === 'queued' ? '<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">You cannot take this one yet</span><p>It must run on ' + vSay + ', and your ' + vSay + ' connection is not active.</p></div></div>' : '')) +
+      '</div>' +
+      '<div class="drawer__foot">' + (mineClaimed(t) ? '<button type="button" class="btn btn--secondary" data-release="' + esc(t.id) + '">Release</button>' : '') + (take ? '<button type="button" class="btn btn--primary" data-copy-say="pick up Tivor task ' + esc(t.id) + '">Copy the words</button>' : '') +
+      '<a class="btn btn--secondary" href="job.html?job=' + encodeURIComponent(t.jobId) + '#step-' + t.step + '">Open job</a></div>';
+    UI.drawer(html);
+  }
+
+  /* ---------- test connection ---------- */
+  function testModal(vs) {
+    var u = me(), ai = u.ai || {};
+    var body = vs.map(function (v) {
+      var a = ai[v] || {}, ok = a.status === 'connected';
+      var checks = [
+        ['Server reachable at ' + MCP.replace('https://', ''), true],
+        ['Signed in as ' + esc(u.name) + ' (Tivor login, not stored by ' + VN[v] + ')', ok],
+        ['Tools offered: read tasks, read locked data, submit result', ok],
+        ['No tool can sign off or ship', true],
+        ['An open ' + VN[v] + ' session answered a ping', ok && (a.sessions || 0) > 0]
+      ];
+      return '<div class="stack stack--8"><div class="row row--8">' + vbadge(v) + '<b>' + VN[v] + '</b>' + aiStatusChip(a.status) + '</div><ul class="testlog">' +
+        checks.map(function (c) { return '<li><span>' + c[0] + '</span>' + chip(c[1] ? 'pass' : 'fail', c[1] ? 'OK' : 'No') + '</li>'; }).join('') + '</ul>' +
+        (ok ? (a.sessions ? '' : '<p class="small">Connected, but no chat is open. Open ' + VN[v] + ' and start a chat with the connector to take tasks.</p>') :
+          '<p class="small">' + (a.status === 'expired' ? 'The connection has expired. Follow the steps again to reconnect.' : 'Not connected yet. Follow the steps on the ' + VN[v] + ' card.') + '</p>') + '</div>';
+    }).join('<div class="divider"></div>');
+    UI.modal('<div class="modal__panel"><div class="modal__head"><h2 class="modal__title">Connection test</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+      '<div class="modal__body">' + body + '<p class="small">Simulated in this mockup. A real test sends one harmless ping task through your session and waits for the reply.</p></div>' +
+      '<div class="modal__foot"><button type="button" class="btn btn--primary" data-close>Done</button></div></div>');
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-copy]'))) {
+      var inp = b.parentNode.querySelector('input');
+      try { navigator.clipboard && navigator.clipboard.writeText(inp.value).catch(function () {}); } catch (x) {}
+      UI.toast('Server address copied');
+    } else if ((b = e.target.closest('[data-copy-say]'))) {
+      try { navigator.clipboard && navigator.clipboard.writeText(b.getAttribute('data-copy-say')).catch(function () {}); } catch (x) {}
+      UI.toast('Copied. Paste it into your AI chat.');
+    } else if ((b = e.target.closest('[data-release-ok]'))) {
+      var rt = tasks.filter(function (x) { return x.id === b.getAttribute('data-release-ok'); })[0];
+      if (rt) { rt.status = 'queued'; rt.claimedBy = null; rt.ageMin = 0; }
+      UI.closeModal(); renderFlow(); renderQueue();
+      UI.toast((rt ? rt.id : 'Task') + ' released. It is back in the queue for the next allowed session.');
+    } else if ((b = e.target.closest('[data-release]'))) {
+      releaseModal(b.getAttribute('data-release'));
+    } else if ((b = e.target.closest('[data-test]'))) {
+      testModal([b.getAttribute('data-test')]);
+    } else if ((b = e.target.closest('[data-connect]'))) {
+      var v = b.getAttribute('data-connect'), u = me(); u.ai = u.ai || {};
+      u.ai[v] = Object.assign({}, u.ai[v] || {}, { status: 'connected', plan: (u.ai[v] || {}).plan || (v === 'chatgpt' ? 'Business' : 'Team'), sessions: Math.max(1, (u.ai[v] || {}).sessions || 0), lastSeen: 'just now' });
+      renderCards(); renderFlow(); renderQueue();
+      UI.toast(VN[v] + ' connected (simulated). You can now take ' + VN[v] + ' tasks.');
+    } else if ((b = e.target.closest('[data-disconnect]'))) {
+      var v2 = b.getAttribute('data-disconnect'), u2 = me();
+      u2.ai[v2] = Object.assign({}, u2.ai[v2], { status: 'not_connected', sessions: 0 });
+      renderCards(); renderFlow(); renderQueue();
+      UI.toast(VN[v2] + ' disconnected. Tasks you already took return to the queue.');
+    } else if ((b = e.target.closest('[data-tab]'))) {
+      tab = b.getAttribute('data-tab'); renderQueue();
+    } else if ((b = e.target.closest('tr[data-task]'))) {
+      openTask(b.getAttribute('data-task'));
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('tr[data-task]');
+    if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTask(r.getAttribute('data-task')); }
+  });
+  $('#q-seg').addEventListener('change', function (e) { vf = e.target.value; renderQueue(); });
+  $('#btn-test-all').addEventListener('click', function () { testModal(['claude', 'chatgpt']); });
+
+  renderCards(); renderFlow(); renderQueue();
+  var mineN = tasks.filter(function (t) { return t.claimedBy && t.claimedBy.user === me().id; }).length;
+  if (!mineN) { tab = 'claimable'; renderQueue(); }
+});
+</script>
+</body>
+</html>

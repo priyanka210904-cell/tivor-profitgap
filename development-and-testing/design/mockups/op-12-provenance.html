@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provenance · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-12 page-local layout only. Every colour comes from tokens.css variables. */
+  .bar-top > .row { min-width: 0; max-width: 100%; }
+  #per { overflow-x: auto; max-width: 100%; }
+  .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pv-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+  .pv-list { position: sticky; top: calc(var(--topbar-h) + 16px); max-height: calc(100vh - var(--topbar-h) - 32px); overflow-y: auto; }
+  .figgroup { padding: 10px 16px 6px; font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .figgroup:first-child { border-top: 0; }
+  .figrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; width: 100%; text-align: left; padding: 11px 16px; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .figrow:hover { background: var(--surface-2); }
+  .figrow:last-child { border-bottom: 0; }
+  .figrow[aria-current="true"] { background: var(--surface-sunken); box-shadow: inset 3px 0 0 var(--ink); }
+  .figrow[aria-current="true"] .figrow__l { font-weight: 700; }
+  .figrow__l { font-size: 13px; line-height: 20px; font-weight: 500; }
+  .figrow__v { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .figrow__s { grid-column: 1 / -1; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+
+  .pv-detail > .card__body { display: flex; flex-direction: column; gap: 28px; padding: 24px; }
+  .pv-detail .sec > .label { display: block; margin-bottom: 8px; }
+  .pv-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pv-title h2 { font: 700 22px/30px var(--font-sans); letter-spacing: -.01em; }
+  .pv-val { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .pv-val .val { font: 500 34px/42px var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .pv-val .num { font-size: inherit; }
+  .pv-tagline { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--ink-2); margin-top: 6px; max-width: 70ch; }
+  .formula .eq-l { font-weight: 600; }
+  .formula .op { color: var(--ink-2); padding: 0 6px; font-weight: 600; }
+  .formula .more { color: var(--ink-2); font-style: italic; padding: 0 4px; }
+  .formula .operand { font-family: var(--font-mono); }
+  .lineage li b { font-weight: 600; }
+  .src-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); margin: 0; }
+  .kv > div { display: contents; }
+  .kv dt, .kv dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { font: 600 11px/20px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .kv dd { font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+  .kv > div:last-child dt, .kv > div:last-child dd { border-bottom: 0; }
+  .searchbox { width: 240px; }
+  .searchbox .input { height: 32px; font-size: 13px; }
+  .reg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .reg tr.is-clickable { cursor: pointer; }
+  .reg td.loc { min-width: 200px; color: var(--ink-2); }
+  .reg td:first-child { white-space: nowrap; }
+  .reg .sha { font: 400 12px/18px var(--font-mono); color: var(--ink-2); }
+  .used-list { display: flex; flex-direction: column; }
+  .used-list li { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .used-list li:last-child { border-bottom: 0; }
+  .tiny { font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .table td .tag { margin-left: 8px; }
+
+  @media (max-width: 1100px) {
+    .pv-grid { grid-template-columns: minmax(0, 1fr); }
+    .pv-list { position: static; max-height: none; }
+  }
+  @media (max-width: 720px) {
+    .pv-detail > .card__body { padding: 16px; gap: 24px; }
+    .pv-val .val { font-size: 26px; line-height: 34px; }
+    .kv { grid-template-columns: minmax(0, 1fr); }
+    .kv dt { padding-bottom: 0; border-bottom: 0; }
+    .kv dd { padding-top: 2px; }
+  }
+</style>
+</head>
+<body data-page="op-12">
+<div class="app">
+  <aside id="pg-sidebar" class="sidebar" aria-label="Primary"></aside>
+  <div class="app__main">
+    <header id="pg-topbar" class="topbar"></header>
+    <main class="page" id="pg-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Lineage</span>
+          <h1>Provenance</h1>
+          <p>Where any number comes from, in words and in files. This is the full-page view of the same panel that opens from every figure in the app: click any underlined number to open it.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--secondary" type="button" id="open-drawer">Open as drawer</button>
+        </div>
+      </div>
+
+      <div class="stack stack--24">
+        <div class="bar-top">
+          <div class="row row--16 row--wrap">
+            <span class="label" id="per-l">Period</span>
+            <div class="seg" id="per" role="radiogroup" aria-labelledby="per-l"></div>
+          </div>
+          <div class="tags-legend" aria-label="Tag legend" id="legend"></div>
+        </div>
+
+        <div class="pv-grid">
+          <aside class="card card--flush pv-list" aria-label="Figures">
+            <div id="list"></div>
+          </aside>
+          <section class="card pv-detail" id="detail" aria-live="polite" aria-label="Provenance detail"></section>
+        </div>
+
+        <section class="card card--flush" aria-labelledby="reg-h">
+          <div class="card__head">
+            <div>
+              <h2 id="reg-h">Source register</h2>
+              <p id="reg-sub">Every source location a figure can point to. Select a row to see what depends on it.</p>
+            </div>
+            <div class="row row--16 row--wrap">
+              <label class="check"><input type="checkbox" id="reg-per" checked><span id="reg-per-l">This period only</span></label>
+              <div class="searchbox">
+                <label class="sr-only" for="reg-q">Search the source register</label>
+                <input class="input" id="reg-q" type="search" placeholder="Search ref, file, metric or rule" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table reg" aria-label="Source register">
+              <thead>
+                <tr>
+                  <th scope="col">Ref</th>
+                  <th scope="col">File</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Parser rule</th>
+                  <th scope="col" class="num">Records</th>
+                  <th scope="col">sha256</th>
+                  <th scope="col" class="num">Figures</th>
+                </tr>
+              </thead>
+              <tbody id="reg"></tbody>
+            </table>
+          </div>
+          <div class="card__foot reg-foot">
+            <span id="reg-count" aria-live="polite"></span>
+            <button class="btn btn--secondary btn--sm" type="button" id="reg-more">Show 25 more</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var MINUS = '−';
+  var INR = function (n) { return PG.fmtINR(n); };
+  var FM = PG.company.factModelVersion;
+  var provs = PG.prov || {};
+  var sumF = function (a) { return PG.sum(a); };
+
+  /* ---- reverse index: which figures point at which source ------------------------ */
+  function labelOf(o, i) { return o && (o.name || o.label || o.facility || o.payee || o.key) || ('#' + (i + 1)); }
+  var used = {};                      // provId -> [{path, fig}]
+  function walk(o, path) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.v === 'number' && typeof o.prov === 'string') { (used[o.prov] = used[o.prov] || []).push({ path: path.join(' › '), fig: o }); return; }
+    if (Array.isArray(o)) { o.forEach(function (x, i) { if (x && typeof x === 'object') walk(x, path.concat(labelOf(x, i))); }); return; }
+    Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') walk(o[k], k === 'amt' ? path : path.concat(k)); });
+  }
+  (PG.periods || []).forEach(function (p) { if (PG.fy[p]) walk(PG.fy[p], [PG.fy[p].label || p]); });
+
+  function loc(pv) {
+    if (!pv) return '';
+    var a = [];
+    if (pv.sheet) a.push(pv.sheet);
+    if (pv.cell) a.push(pv.cell);
+    if (pv.voucher) a.push('Voucher ' + pv.voucher);
+    if (pv.page != null) a.push('Page ' + pv.page);
+    return a.join(' › ') || 'Whole file';
+  }
+  function ref(id) { var pv = provs[id]; return pv ? id + ' · ' + pv.file + ' › ' + loc(pv) : id; }
+
+  /* ---- metric specs ---------------------------------------------------------------- */
+  var TAGMEAN = {
+    V: 'Verified. Tied to a control total in the source.',
+    D: 'Derived. Computed in code from verified figures.',
+    A: 'Assumption. Depends on an input nobody has confirmed. A caveat is required wherever it appears.'
+  };
+  function T(label, fig, sign) { return { t: 'op', label: label, fig: fig, sign: sign || '+' }; }
+  function X(s) { return { t: 'txt', s: s }; }
+
+  function specs(p) {
+    var fy = PG.fy[p]; if (!fy) return [];
+    var L = PG.ladder(p), chk = PG.checkClosing(p);
+    var cust = fy.customers || [], cats = fy.categories || [], loans = fy.loans || [];
+    var drawn = sumF(loans.map(function (l) { return l.drawn; })), repaid = sumF(loans.map(function (l) { return l.repaid; }));
+    var bpc = fy.barrelsPerContainer;
+    var barrels = fy.containers && bpc ? fy.containers.v * bpc.v : null;
+    var list = [];
+
+    list.push({ key: 'moneyIn', group: 'Bank money movement', label: 'Money in', sub: 'All credits to the bank account', kpi: 'moneyIn',
+      fig: fy.moneyIn, fn: 'sum_splits', tag: 'V',
+      rows: (fy.inSplit || []).map(function (s) { return { label: s.label, fig: s.amt }; }),
+      lhs: 'Money in', join: '+',
+      ctrl: function () { var a = sumF((fy.inSplit || []).map(function (s) { return s.amt; })); return { ok: a === fy.moneyIn.v, text: 'Money in equals the sum of its three purpose splits', exp: fy.moneyIn.v, act: a }; } });
+
+    list.push({ key: 'moneyOut', group: 'Bank money movement', label: 'Money out', sub: 'All debits from the bank account', kpi: 'moneyOut',
+      fig: fy.moneyOut, fn: 'sum_splits', tag: 'V',
+      rows: (fy.outSplit || []).map(function (s) { return { label: s.label, fig: s.amt }; }),
+      lhs: 'Money out', join: '+', records: 'payments',
+      ctrl: function () { var a = sumF((fy.outSplit || []).map(function (s) { return s.amt; })); return { ok: a === fy.moneyOut.v, text: 'Money out equals the sum of its purpose splits', exp: fy.moneyOut.v, act: a }; } });
+
+    list.push({ key: 'closing', group: 'Bank money movement', label: 'Closing balance' + (fy.closeSide ? ' (' + fy.closeSide + ')' : ''), sub: 'Ties to the printed closing balance', kpi: 'closing',
+      fig: fy.closing, fn: 'roll_forward', tag: 'V',
+      rows: [{ label: 'Opening balance', fig: fy.opening }, { label: 'Money in', fig: fy.moneyIn }, { label: 'Money out', fig: fy.moneyOut }],
+      tokens: [T('Opening', fy.opening), X(' + '), T('Money in', fy.moneyIn), X(' ' + MINUS + ' '), T('Money out', fy.moneyOut)], lhs: 'Closing balance',
+      ctrl: function () { return { ok: chk.ok, text: 'Opening + money in ' + MINUS + ' money out equals the printed closing balance', exp: chk.expected, act: chk.actual }; } });
+
+    list.push({ key: 'revenue', group: 'Performance', label: 'Revenue (invoiced)', sub: 'Invoiced, not cash received', kpi: 'revenue',
+      fig: fy.revenue, fn: 'sum_invoices', tag: 'V',
+      rows: cust.map(function (c) { return { label: c.name, fig: c.amt }; }), lhs: 'Revenue', join: '+', records: 'customers',
+      ctrl: function () { var a = sumF(cust.map(function (c) { return c.amt; })); return { ok: a === fy.revenue.v, text: 'Revenue equals the sum of invoices by customer', exp: fy.revenue.v, act: a }; } });
+
+    list.push({ key: 'operatingSpend', group: 'Performance', label: 'Operating spend', sub: 'Everything paid to run the business, before interest', kpi: 'operatingSpend',
+      fig: fy.operatingSpend, fn: 'sum_categories', tag: fy.operatingSpend.tag,
+      rows: cats.map(function (c) { return { label: c.name, fig: c.amt }; }), lhs: 'Operating spend', join: '+', records: 'payments',
+      ctrl: function () { var a = sumF(cats.map(function (c) { return c.amt; })); return { ok: a === fy.operatingSpend.v, text: 'Operating spend equals the sum of its categories', exp: fy.operatingSpend.v, act: a }; } });
+
+    list.push({ key: 'interest', group: 'Performance', label: 'Interest paid', sub: 'Interest debited in the period', kpi: 'interest',
+      fig: fy.interest, fn: 'read_ledger', tag: fy.interest.tag, rows: [{ label: 'Interest debits', fig: fy.interest }], lhs: 'Interest paid', direct: true,
+      ctrl: null });
+
+    var after = L && L.afterInterest;
+    list.push({ key: 'afterInterest', group: 'Performance', label: 'After-interest result', sub: 'Revenue less operating spend less interest', kpi: 'afterInterest',
+      v: after, tag: 'D', fn: 'margin_ladder',
+      rows: [{ label: 'Revenue', fig: fy.revenue }, { label: 'Operating spend', fig: fy.operatingSpend, neg: true }, { label: 'Interest paid', fig: fy.interest, neg: true }],
+      tokens: [T('Revenue', fy.revenue), X(' ' + MINUS + ' '), T('Operating spend', fy.operatingSpend), X(' ' + MINUS + ' '), T('Interest', fy.interest)], lhs: 'After-interest result',
+      ctrl: function () { var a = fy.revenue.v - fy.operatingSpend.v - fy.interest.v; return { ok: a === after, text: 'The margin ladder agrees with revenue less operating spend less interest', exp: a, act: after }; } });
+
+    list.push({ key: 'loansNet', group: 'Debt', label: 'Net drawn ' + MINUS + ' repaid', sub: 'Not the outstanding balance', kpi: 'loansNet',
+      v: drawn - repaid, tag: 'D', fn: 'net_loans', neg: true,
+      rows: loans.reduce(function (a, l) { a.push({ label: l.facility + ' · drawn', fig: l.drawn }); a.push({ label: l.facility + ' · repaid', fig: l.repaid, neg: true }); return a; }, []),
+      tokens: [X('Σ drawn ('), T('all facilities', loans[0] ? loans[0].drawn : null, '+'), X(') ' + MINUS + ' Σ repaid ('), T('all facilities', loans[0] ? loans[0].repaid : null, '+'), X(')')], lhs: 'Net drawn ' + MINUS + ' repaid', tokensRaw: 'loans',
+      caveat: 'This is movement in the period. The outstanding loan balance is not in the data and is not shown.',
+      ctrl: function () { return { ok: true, text: 'Facility rows are complete: every facility has a drawn and a repaid figure', exp: loans.length, act: loans.filter(function (l) { return l.drawn && l.repaid; }).length, count: true }; } });
+
+    var rpb = barrels ? fy.revenue.v / barrels : null;
+    list.push({ key: 'revPerBarrel', group: 'Depends on an assumption', label: 'Revenue per barrel', sub: 'Uses barrels per container, an assumption', kpi: 'revPerBarrel',
+      v: rpb, tag: 'A', fn: 'revenue_per_barrel', italic: true,
+      rows: [{ label: 'Revenue', fig: fy.revenue }, { label: 'Containers', fig: fy.containers, plain: true }, { label: 'Barrels per container', fig: bpc, plain: true }],
+      tokens: [T('Revenue', fy.revenue), X(' ÷ ('), T('Containers', fy.containers), X(' × '), T('Barrels per container', bpc), X(')')], lhs: 'Revenue per barrel',
+      caveat: 'Barrels per container is ' + (bpc ? bpc.v : '?') + ' by assumption. Real drum counts are a Tier-1 ask on the Deliver screen. Until then this figure carries the A tag and a caveat.',
+      ctrl: null });
+    return list;
+  }
+
+  /* ---- state --------------------------------------------------------------------------- */
+  var periods = PG.periods || [];
+  var period = periods.indexOf('FY26') > -1 ? 'FY26' : periods[periods.length - 1];
+  var selKey = 'revenue', selSource = null;
+  (function readHash() {
+    var h = decodeURIComponent((location.hash || '').replace('#', ''));
+    if (!h) return;
+    if (/^P-/.test(h) && provs[h]) { selSource = h; return; }
+    var m = /^([A-Za-z0-9]+)\/(\w+)$/.exec(h);
+    if (m && periods.indexOf(m[1]) > -1) { period = m[1]; selKey = m[2]; }
+  })();
+  function setHash() { try { history.replaceState(null, '', '#' + encodeURIComponent(selSource ? selSource : period + '/' + selKey)); } catch (e) {} }
+
+  /* ---- rendering ------------------------------------------------------------------------ */
+  function valHTML(s) {
+    if (s.fig && !s.plain && s.fig.prov) return PGUI.fig(s.fig, 'INR');
+    var v = s.fig ? s.fig.v : s.v, tg = s.fig ? s.fig.tag : s.tag;
+    return '<span class="num' + (tg === 'A' ? ' num--a' : '') + '">' + (v == null ? '—' : INR(Math.round(v))) + '</span> ' + PGUI.tag(tg);
+  }
+  function valShort(s) {
+    var v = s.fig ? s.fig.v : s.v, tg = s.fig ? s.fig.tag : s.tag;
+    return '<span>' + (v == null ? '—' : (s.key === 'revPerBarrel' ? INR(Math.round(v)) : PG.fmtL(v))) + '</span>' + PGUI.tag(tg);
+  }
+
+  function renderPeriods() {
+    $('#per').innerHTML = periods.map(function (p) {
+      var fy = PG.fy[p] || {};
+      return '<label><input type="radio" name="per" value="' + esc(p) + '"' + (p === period ? ' checked' : '') + '><span>' + esc(fy.label || p) + (fy.partial ? ' <small>partial</small>' : '') + '</span></label>';
+    }).join('');
+    $$('input[name="per"]').forEach(function (r) { r.addEventListener('change', function () { period = r.value; selSource = null; setHash(); renderAll(); }); });
+  }
+
+  function renderList() {
+    var S = specs(period), last = null, html = '';
+    S.forEach(function (s) {
+      if (s.group !== last) { html += '<div class="figgroup">' + esc(s.group) + '</div>'; last = s.group; }
+      html += '<button type="button" class="figrow" data-k="' + s.key + '"' + (!selSource && s.key === selKey ? ' aria-current="true"' : '') + '>' +
+        '<span class="figrow__l">' + esc(s.label) + '</span><span class="figrow__v">' + valShort(s) + '</span>' +
+        '<span class="figrow__s">' + esc(s.sub) + '</span></button>';
+    });
+    $('#list').innerHTML = html;
+    $$('.figrow').forEach(function (b) { b.addEventListener('click', function () { selKey = b.getAttribute('data-k'); selSource = null; setHash(); renderAll(); if (window.innerWidth <= 1100) $('#detail').scrollIntoView({ block: 'start' }); }); });
+  }
+
+  function primaryProv(s) {
+    if (s.fig && s.fig.prov) return s.fig.prov;
+    var r = (s.rows || []).filter(function (x) { return x.fig && x.fig.prov; })[0];
+    return r ? r.fig.prov : null;
+  }
+  function uniqProvs(s) {
+    var seen = {}, out = [];
+    var add = function (f) { if (f && f.prov && !seen[f.prov]) { seen[f.prov] = 1; out.push(f.prov); } };
+    add(s.fig); (s.rows || []).forEach(function (r) { add(r.fig); });
+    return out;
+  }
+  function fnLabel(s, own) {
+    return '<span class="mono">' + esc(own && own.fn ? own.fn : 'metrics.' + s.fn) + '</span> in fact model <span class="mono">' + esc(FM) + '</span>' +
+      (s.tag === 'A' ? ', multiplied by an assumption.' : (s.tag === 'D' ? ', computed from verified figures.' : ', totals checked against the source.'));
+  }
+
+  function formulaHTML(s) {
+    var toks = s.tokens, parts = [];
+    if (!toks) {
+      var ops = (s.rows || []).filter(function (r) { return !r.neg; });
+      toks = [];
+      var many = ops.length > 4, shown = many ? ops.slice(0, 3) : ops;
+      shown.forEach(function (r, i) { if (i) toks.push(X(' + ')); toks.push(T(r.label, r.fig)); });
+      if (many) toks.push({ t: 'more', s: ' + ' + (ops.length - 3) + ' more' });
+    }
+    if (s.tokensRaw === 'loans') {
+      return '<span class="eq-l">' + esc(s.lhs) + '</span><span class="op">=</span>Σ drawn <span class="op">' + MINUS + '</span> Σ repaid, over <b>' + ((PG.fy[period].loans || []).length) + '</b> facilities (each figure below opens its own source)';
+    }
+    if (s.direct) return '<span class="eq-l">' + esc(s.lhs) + '</span><span class="op">=</span>as printed in the ledger. No formula.';
+    var h = '<span class="eq-l">' + esc(s.lhs) + '</span><span class="op">=</span>';
+    toks.forEach(function (t) {
+      if (t.t === 'op') h += t.fig && t.fig.prov ? '<button type="button" class="operand" data-prov="' + esc(t.fig.prov) + '" title="Open provenance: ' + esc(t.label) + '">' + esc(t.label) + '</button>' : '<span>' + esc(t.label) + '</span>';
+      else if (t.t === 'more') h += '<span class="more">' + esc(t.s) + '</span>';
+      else h += '<span class="op">' + esc(t.s.trim()) + '</span>';
+    });
+    return h;
+  }
+
+  function recordsSection(s) {
+    var fy = PG.fy[period], h = '';
+    var own = s.fig && s.fig.prov ? provs[s.fig.prov] : null;
+    if (own && own.largest && own.largest.length) {
+      h = '<div class="table-wrap"><table class="table table--dense"><thead><tr><th scope="col">Date</th><th scope="col">Voucher</th><th scope="col">Ledger</th><th scope="col" class="num">Amount (\u20B9)</th></tr></thead><tbody>' +
+        own.largest.map(function (r) { return '<tr><td class="mono">' + esc(r.date) + '</td><td class="mono">' + esc(r.voucher) + '</td><td>' + esc(r.ledger) + '</td><td class="num">' + INR(r.amt) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<p class="tiny mt-2">Largest ' + own.largest.length + ' of <span class="mono">' + Number(own.records).toLocaleString('en-IN') + '</span> source records behind this figure.</p>';
+      return '<div class="sec"><span class="label">Largest source records</span>' + h + '</div>';
+    }
+    if (s.records === 'customers' && fy.customers && fy.customers.length) {
+      var top = fy.customers.slice().sort(function (a, b) { return b.amt.v - a.amt.v; }).slice(0, 6);
+      h = '<div class="table-wrap"><table class="table table--dense"><thead><tr><th scope="col">Customer</th><th scope="col" class="num">Invoices</th><th scope="col" class="num">Amount (₹)</th></tr></thead><tbody>' +
+        top.map(function (c) { return '<tr><td>' + esc(c.name) + '</td><td class="num">' + c.invoices + '</td><td class="num">' + PGUI.fig(c.amt, 'INR') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<p class="tiny mt-2">Largest ' + top.length + ' of ' + fy.customers.length + ' customers. Together they sum to revenue.</p>';
+    } else if (s.records === 'payments' && fy.payments && fy.payments.length) {
+      var pays = fy.payments.slice().sort(function (a, b) { return b.amt.v - a.amt.v; }).slice(0, 6);
+      h = '<div class="table-wrap"><table class="table table--dense"><thead><tr><th scope="col">Date</th><th scope="col">Voucher</th><th scope="col">Ledger</th><th scope="col">Category</th><th scope="col" class="num">Amount (₹)</th></tr></thead><tbody>' +
+        pays.map(function (r) { return '<tr><td class="mono">' + esc(r.date) + '</td><td class="mono">' + esc(r.voucher) + '</td><td>' + esc(r.payee) + '</td><td>' + esc(r.category) + '</td><td class="num">' + PGUI.fig(r.amt, 'INR') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<p class="tiny mt-2">Largest ' + pays.length + ' payments out in the period.</p>';
+    }
+    return h ? '<div class="sec"><span class="label">Largest source records</span>' + h + '</div>' : '';
+  }
+
+  function renderDetail() {
+    var d = $('#detail');
+    if (selSource) { d.innerHTML = sourceView(selSource); wireDetail(null); return; }
+    var S = specs(period), s = S.filter(function (x) { return x.key === selKey; })[0] || S[0];
+    if (!s) { d.innerHTML = '<div class="card__body"><div class="empty"><span class="empty__title">No figures for this period</span></div></div>'; return; }
+    var fy = PG.fy[period], tg = s.fig ? s.fig.tag : s.tag, ctrl = s.ctrl ? s.ctrl() : null;
+    var uniq = uniqProvs(s), pp = primaryProv(s), pv = pp ? provs[pp] : null;
+    var own = s.fig && s.fig.prov ? provs[s.fig.prov] : null;   // the figure's own source record, when it has one
+    var recTotal = own && own.records ? own.records : uniq.reduce(function (a, id) { return a + ((provs[id] && provs[id].records) || 0); }, 0);
+    var metricId = (own && own.metric) || (s.key + '@' + period);
+    var recCtl = own && own.control ? (PG.controls || []).filter(function (c) { return c.id === own.control; })[0] : null;
+    if (recCtl) ctrl = { ok: recCtl.result === 'pass', text: recCtl.id + ': ' + recCtl.check, exp: recCtl.expected, act: recCtl.actual };
+    var def = (PG.kpiDefs && PG.kpiDefs[s.kpi]) || s.sub;
+
+    var operandRows = (s.rows || []).map(function (r) {
+      var f = r.fig; if (!f) return '';
+      return '<tr><td>' + esc(r.label) + '</td><td class="num">' + (r.plain ? '<span class="num">' + f.v + '</span> ' + PGUI.tag(f.tag) : (r.neg ? '<span class="sr-only">less </span>' : '') + PGUI.fig(f, 'INR')) + '</td><td class="mono tiny">' + esc(f.prov || '') + '</td></tr>';
+    }).join('');
+
+    var lineage =
+      '<li><span class="k">Metric</span><b class="mono">' + esc(metricId) + '</b> · ' + esc(s.label) + ', ' + esc(fy.label || period) + '</li>' +
+      '<li><span class="k">Computed by</span>' + fnLabel(s, own) + '</li>' +
+      '<li><span class="k">Records</span><b class="mono">' + recTotal.toLocaleString('en-IN') + '</b> source records · <b class="mono">0</b> plugs · <b class="mono">0</b> manual edits</li>' +
+      (ctrl
+        ? '<li><span class="k">Control check</span>' + esc(ctrl.text) + '. ' + (ctrl.count ? '<span class="mono">' + ctrl.act + ' of ' + ctrl.exp + '</span> ' : 'Expected <span class="mono">' + INR(ctrl.exp) + '</span>, actual <span class="mono">' + INR(ctrl.act) + '</span> ') + PGUI.chip(ctrl.ok ? 'pass' : 'fail', ctrl.ok ? 'Ties' : 'Does not tie') + '</li>'
+        : '<li class="is-empty"><span class="k">Control check</span>' + (tg === 'A' ? 'None. This figure depends on an assumption, so it cannot be tied to a control total.' : 'None available. Read as printed from the source.') + ' ' + PGUI.chip(tg === 'A' ? 'input' : 'na', tg === 'A' ? 'Assumption' : 'No control') + '</li>') +
+      '<li><span class="k">Source' + (uniq.length > 1 ? 's' : '') + '</span>' + (pv
+        ? '<b>' + esc(pv.file) + '</b> › ' + esc(loc(pv)) + ' · <span class="mono">' + esc(pv.sha) + '</span>' + (uniq.length > 1 ? ' <span class="tiny">and ' + (uniq.length - 1) + ' more in the table below</span>' : '')
+        : 'No source file: this figure is computed from the figures above.') + '</li>';
+
+    var ruleProvs = uniq.filter(function (id) { return provs[id] && provs[id].rule; });
+    var ruleNote = ruleProvs.length
+      ? ruleProvs.slice(0, 2).map(function (id) { var x = provs[id]; return '<div class="note"><b>Parser rule <span class="id">' + esc(x.rule) + '</span> fired</b> on <span class="mono">' + esc(id) + '</span>. ' + esc((PG.parserRules && PG.parserRules[x.rule]) || x.note || '') + '</div>'; }).join('')
+      : '<div class="note note--dashed"><b>No parser rule fired.</b> Values were read as printed, with no repair applied.</div>';
+
+    d.innerHTML = '<div class="card__body">' +
+      '<div><div class="drawer__crumbs"><span>' + esc(PG.company.engagementId) + '</span><span>›</span><span>' + esc(fy.label || period) + '</span><span>›</span><span>' + esc(s.key) + '</span></div>' +
+      '<div class="pv-title"><h2>' + esc(s.label) + '</h2>' + '<div class="src-actions">' +
+      (pp ? '<button class="btn btn--secondary btn--sm" type="button" id="a-open">Open the file at the row</button>' : '') +
+      '<button class="btn btn--secondary btn--sm" type="button" id="a-copy">Copy reference</button></div></div>' +
+      '<div class="pv-val"><span class="val">' + valHTML(s) + '</span></div>' +
+      '<div class="pv-tagline">' + PGUI.tag(tg) + '<span>' + esc(TAGMEAN[tg] || '') + '</span></div></div>' +
+      (s.caveat || (own && own.caveat) || tg === 'A' ? '<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">Caveat</span><p>' + esc(s.caveat || (own && own.caveat) || 'This figure depends on an assumption.') + '</p></div></div>' : '') +
+      '<div class="sec"><span class="label">Definition</span><p class="prose">' + esc(def) + '</p></div>' +
+      '<div class="sec"><span class="label">Formula</span><div class="formula">' + formulaHTML(s) + '</div><p class="tiny mt-2">Each underlined name is a figure. Click it to open its own provenance.</p></div>' +
+      (operandRows ? '<div class="sec"><span class="label">Figures that go in</span><div class="table-wrap"><table class="table table--dense"><thead><tr><th scope="col">Figure</th><th scope="col" class="num">Amount (₹)</th><th scope="col">Ref</th></tr></thead><tbody>' + operandRows + '</tbody></table></div></div>' : '') +
+      '<div class="sec"><span class="label">Lineage</span><ol class="lineage">' + lineage + '</ol></div>' +
+      recordsSection(s) +
+      '<div class="sec"><span class="label">Parser notes</span><div class="stack stack--8">' + ruleNote + '</div></div>' +
+      '</div>';
+    wireDetail(pp);
+  }
+
+  function sourceView(id) {
+    var pv = provs[id], users = used[id] || [];
+    var rule = pv.rule ? '<div class="note"><b>Parser rule <span class="id">' + esc(pv.rule) + '</span> fired.</b> ' + esc((PG.parserRules && PG.parserRules[pv.rule]) || pv.note || '') + '</div>' : '<div class="note note--dashed"><b>No parser rule fired.</b> ' + esc(pv.note || 'Values were read as printed.') + '</div>';
+    return '<div class="card__body">' +
+      '<div><div class="drawer__crumbs"><span>' + esc(PG.company.engagementId) + '</span><span>›</span><span>Source</span><span>›</span><span>' + esc(id) + '</span></div>' +
+      '<div class="pv-title"><h2>' + esc(pv.file) + '</h2><div class="src-actions"><button class="btn btn--secondary btn--sm" type="button" id="a-open">Open the file at the row</button><button class="btn btn--secondary btn--sm" type="button" id="a-copy">Copy reference</button></div></div>' +
+      '<div class="pv-tagline"><span class="chip chip--label">Source</span><span class="mono">' + esc(id) + '</span></div></div>' +
+      '<div class="sec"><span class="label">Location</span><dl class="kv">' +
+      '<div><dt>File</dt><dd>' + esc(pv.file) + '</dd></div><div><dt>Position</dt><dd>' + esc(loc(pv)) + '</dd></div>' +
+      '<div><dt>sha256</dt><dd class="mono">' + esc(pv.sha) + '</dd></div><div><dt>Records</dt><dd class="mono">' + (pv.records == null ? '—' : Number(pv.records).toLocaleString('en-IN')) + '</dd></div></dl></div>' +
+      '<div class="sec"><span class="label">Parser notes</span>' + rule + '</div>' +
+      '<div class="sec"><span class="label">Figures that use this source (' + users.length + ')</span>' +
+      (users.length ? '<ul class="used-list">' + users.slice(0, 12).map(function (u) { return '<li><span>' + esc(u.path) + '</span><span class="num">' + PGUI.fig(u.fig, 'INR') + '</span></li>'; }).join('') + '</ul>' + (users.length > 12 ? '<p class="tiny mt-2">and ' + (users.length - 12) + ' more.</p>' : '') : '<p class="muted">No figure points at this source in the sample data.</p>') + '</div></div>';
+  }
+
+  function wireDetail(pp) {
+    var id = selSource || pp;
+    var o = $('#a-open'), c = $('#a-copy');
+    if (o && id) o.addEventListener('click', function () { var pv = provs[id]; PGUI.toast('Opening ' + pv.file + ' at ' + loc(pv) + '.', 'info'); });
+    if (c) c.addEventListener('click', function () {
+      var text = ref(id || '') || (period + '/' + selKey);
+      if (!id) text = PG.company.engagementId + ' · ' + FM + ' · ' + period + '/' + selKey;
+      try { navigator.clipboard.writeText(text).then(function () { PGUI.toast('Reference copied.', 'ok'); }, function () { PGUI.toast('Copy is not available here. Select the text instead.', 'info'); }); }
+      catch (e) { PGUI.toast('Copy is not available here. Select the text instead.', 'info'); }
+    });
+  }
+
+  var regLimit = 25, regQ = '', regPer = true;
+  var PERIOD_IDS = function () { return periods.map(function (p) { return 'P-' + p + '-'; }); };
+  function regRows() {
+    var mine = 'P-' + period + '-', all = PERIOD_IDS(), q = regQ.trim().toLowerCase();
+    return Object.keys(provs).filter(function (id) {
+      var pv = provs[id];
+      if (regPer) { var isP = all.some(function (a) { return id.indexOf(a) === 0; }); if (isP && id.indexOf(mine) !== 0) return false; }
+      if (selSource === id) return true;
+      return !q || (id + ' ' + pv.file + ' ' + (pv.metric || '') + ' ' + (pv.rule || '') + ' ' + loc(pv)).toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function renderRegister() {
+    var ids = regRows(), total = Object.keys(provs).length, shown = ids.slice(0, Math.max(regLimit, selSource ? ids.indexOf(selSource) + 1 : 0));
+    $('#reg-sub').textContent = total + ' sources in the fact model. Select a row to see which figures depend on it.';
+    $('#reg-per-l').textContent = (PG.fy[period] && PG.fy[period].label || period) + ' only';
+    $('#reg').innerHTML = shown.map(function (id) {
+      var pv = provs[id];
+      return '<tr class="is-clickable' + (selSource === id ? ' is-selected' : '') + '" tabindex="0" data-id="' + esc(id) + '"><td class="mono">' + esc(id) + '</td><td>' + esc(pv.file) + '</td><td class="loc">' + esc(loc(pv)) + '</td>' +
+        '<td class="mono tiny">' + esc(pv.metric || '\u2014') + '</td>' +
+        '<td>' + (pv.rule ? '<span class="chip chip--label chip--sm">' + esc(pv.rule) + '</span>' : '<span class="muted">\u2014</span>') + '</td>' +
+        '<td class="num">' + (pv.records == null ? '\u2014' : Number(pv.records).toLocaleString('en-IN')) + '</td><td class="sha">' + esc(pv.sha) + '</td><td class="num">' + ((used[id] || []).length) + '</td></tr>';
+    }).join('') || '<tr><td colspan="8"><div class="empty empty--sm"><span class="empty__title">No sources match</span></div></td></tr>';
+    $('#reg-count').innerHTML = 'Showing <b class="mono">' + shown.length + '</b> of <span class="mono">' + ids.length + '</span> sources' + (regPer ? ' in this period' : '');
+    $('#reg-more').hidden = shown.length >= ids.length;
+    $$('#reg tr[data-id]').forEach(function (tr) {
+      var go = function () { selSource = tr.getAttribute('data-id'); setHash(); renderAll(); $('#detail').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      tr.addEventListener('click', go);
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+  $('#reg-more').addEventListener('click', function () { regLimit += 25; renderRegister(); });
+  $('#reg-q').addEventListener('input', function () { regQ = this.value; regLimit = 25; renderRegister(); });
+  $('#reg-per').addEventListener('change', function () { regPer = this.checked; regLimit = 25; renderRegister(); });
+
+  $('#legend').innerHTML = '<span>' + PGUI.tag('V') + ' Verified to source</span><span>' + PGUI.tag('D') + ' Derived by code</span><span>' + PGUI.tag('A') + ' Assumption</span>';
+  $('#open-drawer').addEventListener('click', function () {
+    var S = specs(period), s = S.filter(function (x) { return x.key === selKey; })[0], id = selSource || (s && primaryProv(s));
+    if (id) PGUI.openProvenance(id, s && s.fig); else PGUI.toast('This figure is computed. Open one of its operands.', 'info');
+  });
+
+  function renderAll() { renderPeriods(); renderList(); renderDetail(); renderRegister(); }
+  renderAll();
+});
+</script>
+</body>
+</html>

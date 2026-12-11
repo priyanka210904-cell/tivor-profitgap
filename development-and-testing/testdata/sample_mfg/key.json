@@ -1,0 +1,1646 @@
+{
+ "categories": {
+  "F1-R0001": "rent",
+  "F1-R0002": "raw_material",
+  "F1-R0003": "insurance",
+  "F1-R0004": "raw_material",
+  "F1-R0005": "professional_fees",
+  "F1-R0006": "labour_wages",
+  "F1-R0007": "freight_out",
+  "F1-R0008": "power_fuel",
+  "F1-R0009": "raw_material",
+  "F1-R0010": "owner_drawings",
+  "F1-R0011": "labour_wages",
+  "F1-R0012": "bank_charges",
+  "F1-R0013": "taxes_paid",
+  "F1-R0014": "rent",
+  "F1-R0015": "customer_receipts",
+  "F1-R0016": "raw_material",
+  "F1-R0017": "customer_receipts",
+  "F1-R0018": "raw_material",
+  "F1-R0019": "labour_wages",
+  "F1-R0020": "side_sales",
+  "F1-R0021": "freight_out",
+  "F1-R0022": "customer_receipts",
+  "F1-R0023": "power_fuel",
+  "F1-R0024": "raw_material",
+  "F1-R0025": "customer_receipts",
+  "F1-R0026": "customer_receipts",
+  "F1-R0027": "owner_drawings",
+  "F1-R0028": "labour_wages",
+  "F1-R0029": "bank_charges",
+  "F1-R0030": "rent",
+  "F1-R0031": "financing_in",
+  "F1-R0032": "customer_receipts",
+  "F1-R0033": "customer_receipts",
+  "F1-R0034": "capital_spend",
+  "F1-R0035": "raw_material",
+  "F1-R0036": "customer_receipts",
+  "F1-R0037": "raw_material",
+  "F1-R0038": "labour_wages",
+  "F1-R0039": "customer_receipts",
+  "F1-R0040": "freight_out",
+  "F1-R0041": "customer_receipts",
+  "F1-R0042": "power_fuel",
+  "F1-R0043": "customer_receipts",
+  "F1-R0044": "raw_material",
+  "F1-R0045": "customer_receipts",
+  "F1-R0046": "owner_drawings",
+  "F1-R0047": "labour_wages",
+  "F1-R0048": "bank_charges",
+  "F1-R0049": "rent",
+  "F1-R0050": "repairs_maintenance",
+  "F1-R0051": "interest_paid",
+  "F1-R0052": "customer_receipts",
+  "F1-R0053": "raw_material",
+  "F1-R0054": "customer_receipts",
+  "F1-R0055": "insurance",
+  "F1-R0056": "customer_receipts",
+  "F1-R0057": "raw_material",
+  "F1-R0058": "professional_fees",
+  "F1-R0059": "labour_wages",
+  "F1-R0060": "freight_out",
+  "F1-R0061": "customer_receipts",
+  "F1-R0062": "power_fuel",
+  "F1-R0063": "customer_receipts",
+  "F1-R0064": "customer_receipts",
+  "F1-R0065": "raw_material",
+  "F1-R0066": "customer_receipts",
+  "F1-R0067": "owner_drawings",
+  "F1-R0068": "labour_wages",
+  "F1-R0069": "bank_charges",
+  "F1-R0070": "taxes_paid",
+  "F1-R0071": "rent",
+  "F1-R0072": "customer_receipts",
+  "F1-R0073": "interest_paid",
+  "F1-R0074": "loan_principal_repaid",
+  "F1-R0075": "customer_receipts",
+  "F1-R0076": "raw_material",
+  "F1-R0077": "customer_receipts",
+  "F1-R0078": "raw_material",
+  "F1-R0079": "labour_wages",
+  "F1-R0080": "side_sales",
+  "F1-R0081": "freight_out",
+  "F1-R0082": "customer_receipts",
+  "F1-R0083": "customer_receipts",
+  "F1-R0084": "power_fuel",
+  "F1-R0085": "customer_receipts",
+  "F1-R0086": "raw_material",
+  "F1-R0087": "customer_receipts",
+  "F1-R0088": "owner_drawings",
+  "F1-R0089": "labour_wages",
+  "F1-R0090": "bank_charges",
+  "F1-R0091": "rent",
+  "F1-R0092": "related_party_in",
+  "F1-R0093": "interest_paid",
+  "F1-R0094": "loan_principal_repaid",
+  "F1-R0095": "customer_receipts",
+  "F1-R0096": "customer_receipts",
+  "F1-R0097": "customer_receipts",
+  "F1-R0098": "raw_material",
+  "F1-R0099": "raw_material",
+  "F1-R0100": "labour_wages",
+  "F1-R0101": "freight_out",
+  "F1-R0102": "customer_receipts",
+  "F1-R0103": "power_fuel",
+  "F1-R0104": "customer_receipts",
+  "F1-R0105": "raw_material",
+  "F1-R0106": "customer_receipts",
+  "F1-R0107": "customer_receipts",
+  "F1-R0108": "owner_drawings",
+  "F1-R0109": "labour_wages",
+  "F1-R0110": "bank_charges",
+  "F1-R0111": "rent",
+  "F1-R0112": "customer_receipts",
+  "F1-R0113": "interest_paid",
+  "F1-R0114": "loan_principal_repaid",
+  "F1-R0115": "customer_receipts",
+  "F1-R0116": "own_transfer_out",
+  "F1-R0117": "raw_material",
+  "F1-R0118": "customer_receipts",
+  "F1-R0119": "insurance",
+  "F1-R0120": "raw_material",
+  "F1-R0121": "professional_fees",
+  "F1-R0122": "labour_wages",
+  "F1-R0123": "freight_out",
+  "F1-R0124": "customer_receipts",
+  "F1-R0125": "customer_receipts",
+  "F1-R0126": "power_fuel",
+  "F1-R0127": "raw_material",
+  "F1-R0128": "customer_receipts",
+  "F1-R0129": "customer_receipts",
+  "F1-R0130": "owner_drawings",
+  "F1-R0131": "labour_wages",
+  "F1-R0132": "bank_charges",
+  "F1-R0133": "taxes_paid",
+  "F1-R0134": "rent",
+  "F1-R0135": "interest_paid",
+  "F1-R0136": "loan_principal_repaid",
+  "F1-R0137": "customer_receipts",
+  "F1-R0138": "raw_material",
+  "F1-R0139": "customer_receipts",
+  "F1-R0140": "customer_receipts",
+  "F1-R0141": "raw_material",
+  "F1-R0142": "labour_wages",
+  "F1-R0143": "side_sales",
+  "F1-R0144": "customer_receipts",
+  "F1-R0145": "freight_out",
+  "F1-R0146": "customer_receipts",
+  "F1-R0147": "power_fuel",
+  "F1-R0148": "customer_receipts",
+  "F1-R0149": "raw_material",
+  "F1-R0150": "customer_receipts",
+  "F1-R0151": "owner_drawings",
+  "F1-R0152": "labour_wages",
+  "F1-R0153": "bank_charges",
+  "F1-R0154": "rent",
+  "F1-R0155": "interest_paid",
+  "F1-R0156": "loan_principal_repaid",
+  "F1-R0157": "raw_material",
+  "F1-R0158": "customer_receipts",
+  "F1-R0159": "customer_receipts",
+  "F1-R0160": "customer_receipts",
+  "F1-R0161": "bank_charges",
+  "F1-R0162": "raw_material",
+  "F1-R0163": "labour_wages",
+  "F1-R0164": "freight_out",
+  "F1-R0165": "customer_receipts",
+  "F1-R0166": "power_fuel",
+  "F1-R0167": "customer_receipts",
+  "F1-R0168": "raw_material",
+  "F1-R0169": "customer_receipts",
+  "F1-R0170": "customer_receipts",
+  "F1-R0171": "owner_drawings",
+  "F1-R0172": "labour_wages",
+  "F1-R0173": "bank_charges",
+  "F1-R0174": "rent",
+  "F1-R0175": "interest_paid",
+  "F1-R0176": "loan_principal_repaid",
+  "F1-R0177": "customer_receipts",
+  "F1-R0178": "customer_receipts",
+  "F1-R0179": "customer_receipts",
+  "F1-R0180": "raw_material",
+  "F1-R0181": "insurance",
+  "F1-R0182": "raw_material",
+  "F1-R0183": "professional_fees",
+  "F1-R0184": "labour_wages",
+  "F1-R0185": "freight_out",
+  "F1-R0186": "customer_receipts",
+  "F1-R0187": "power_fuel",
+  "F1-R0188": "tax_refunds",
+  "F1-R0189": "customer_receipts",
+  "F1-R0190": "raw_material",
+  "F1-R0191": "customer_receipts",
+  "F1-R0192": "customer_receipts",
+  "F1-R0193": "owner_drawings",
+  "F1-R0194": "labour_wages",
+  "F1-R0195": "bank_charges",
+  "F1-R0196": "taxes_paid",
+  "F1-R0197": "rent",
+  "F1-R0198": "interest_paid",
+  "F1-R0199": "loan_principal_repaid",
+  "F1-R0200": "customer_receipts",
+  "F1-R0201": "raw_material",
+  "F1-R0202": "customer_receipts",
+  "F1-R0203": "customer_receipts",
+  "F1-R0204": "raw_material",
+  "F1-R0205": "labour_wages",
+  "F1-R0206": "side_sales",
+  "F1-R0207": "freight_out",
+  "F1-R0208": "customer_receipts",
+  "F1-R0209": "power_fuel",
+  "F1-R0210": "repairs_maintenance",
+  "F1-R0211": "raw_material",
+  "F1-R0212": "customer_receipts",
+  "F1-R0213": "owner_drawings",
+  "F1-R0214": "customer_receipts",
+  "F1-R0215": "customer_receipts",
+  "F1-R0216": "labour_wages",
+  "F1-R0217": "bank_charges",
+  "F1-R0218": "rent",
+  "F1-R0219": "interest_paid",
+  "F1-R0220": "loan_principal_repaid",
+  "F1-R0221": "customer_receipts",
+  "F1-R0222": "raw_material",
+  "F1-R0223": "customer_receipts",
+  "F1-R0224": "customer_receipts",
+  "F1-R0225": "own_transfer_in",
+  "F1-R0226": "raw_material",
+  "F1-R0227": "labour_wages",
+  "F1-R0228": "freight_out",
+  "F1-R0229": "customer_receipts",
+  "F1-R0230": "customer_receipts",
+  "F1-R0231": "power_fuel",
+  "F1-R0232": "customer_receipts",
+  "F1-R0233": "raw_material",
+  "F1-R0234": "customer_receipts",
+  "F1-R0235": "owner_drawings",
+  "F1-R0236": "labour_wages",
+  "F1-R0237": "bank_charges",
+  "F1-R0238": "rent",
+  "F1-R0239": "interest_paid",
+  "F1-R0240": "loan_principal_repaid",
+  "F1-R0241": "customer_receipts",
+  "F1-R0242": "customer_receipts",
+  "F1-R0243": "raw_material",
+  "F1-R0244": "insurance",
+  "F1-R0245": "customer_receipts",
+  "F1-R0246": "raw_material",
+  "F1-R0247": "professional_fees",
+  "F1-R0248": "labour_wages",
+  "F1-R0249": "freight_out",
+  "F1-R0250": "customer_receipts",
+  "F1-R0251": "power_fuel",
+  "F1-R0252": "customer_receipts",
+  "F1-R0253": "customer_receipts",
+  "F1-R0254": "raw_material",
+  "F1-R0255": "customer_receipts",
+  "F1-R0256": "owner_drawings",
+  "F1-R0257": "labour_wages",
+  "F1-R0258": "bank_charges",
+  "F1-R0259": "taxes_paid",
+  "F1-R0260": "rent",
+  "F1-R0261": "interest_paid",
+  "F1-R0262": "loan_principal_repaid",
+  "F1-R0263": "customer_receipts",
+  "F1-R0264": "raw_material",
+  "F1-R0265": "customer_receipts",
+  "F1-R0266": "customer_receipts",
+  "F1-R0267": "raw_material",
+  "F1-R0268": "labour_wages",
+  "F1-R0269": "side_sales",
+  "F1-R0270": "freight_out",
+  "F1-R0271": "customer_receipts",
+  "F1-R0272": "customer_receipts",
+  "F1-R0273": "power_fuel",
+  "F1-R0274": "raw_material",
+  "F1-R0275": "customer_receipts",
+  "F1-R0276": "customer_receipts",
+  "F1-R0277": "owner_drawings",
+  "F1-R0278": "asset_sales",
+  "F1-R0279": "labour_wages",
+  "F1-R0280": "bank_charges",
+  "F1-R0281": "rent",
+  "F1-R0282": "customer_receipts",
+  "F1-R0283": "interest_paid",
+  "F1-R0284": "loan_principal_repaid",
+  "F1-R0285": "customer_receipts",
+  "F1-R0286": "raw_material",
+  "F1-R0287": "customer_receipts",
+  "F1-R0288": "raw_material",
+  "F1-R0289": "labour_wages",
+  "F1-R0290": "customer_receipts",
+  "F1-R0291": "freight_out",
+  "F1-R0292": "customer_receipts",
+  "F1-R0293": "power_fuel",
+  "F1-R0294": "customer_receipts",
+  "F1-R0295": "raw_material",
+  "F1-R0296": "customer_receipts",
+  "F1-R0297": "owner_drawings",
+  "F1-R0298": "labour_wages",
+  "F1-R0299": "bank_charges",
+  "F1-R0300": "rent",
+  "F1-R0301": "related_party_out",
+  "F1-R0302": "interest_paid",
+  "F1-R0303": "loan_principal_repaid",
+  "F1-R0304": "customer_receipts",
+  "F1-R0305": "raw_material",
+  "F1-R0306": "customer_receipts",
+  "F1-R0307": "insurance",
+  "F1-R0308": "customer_receipts",
+  "F1-R0309": "raw_material",
+  "F1-R0310": "professional_fees",
+  "F1-R0311": "labour_wages",
+  "F1-R0312": "freight_out",
+  "F1-R0313": "customer_receipts",
+  "F1-R0314": "customer_receipts",
+  "F1-R0315": "power_fuel",
+  "F1-R0316": "customer_receipts",
+  "F1-R0317": "raw_material",
+  "F1-R0318": "owner_drawings",
+  "F1-R0319": "customer_receipts",
+  "F1-R0320": "customer_receipts",
+  "F1-R0321": "labour_wages",
+  "F1-R0322": "bank_charges",
+  "F1-R0323": "taxes_paid",
+  "F1-R0324": "rent",
+  "F1-R0325": "customer_receipts",
+  "F1-R0326": "financing_in",
+  "F1-R0327": "interest_paid",
+  "F1-R0328": "loan_principal_repaid",
+  "F1-R0329": "capital_spend",
+  "F1-R0330": "customer_receipts",
+  "F1-R0331": "raw_material",
+  "F1-R0332": "customer_receipts",
+  "F1-R0333": "customer_receipts",
+  "F1-R0334": "raw_material",
+  "F1-R0335": "customer_receipts",
+  "F1-R0336": "labour_wages",
+  "F1-R0337": "side_sales",
+  "F1-R0338": "freight_out",
+  "F1-R0339": "customer_receipts",
+  "F1-R0340": "customer_receipts",
+  "F1-R0341": "customer_receipts",
+  "F1-R0342": "power_fuel",
+  "F1-R0343": "customer_receipts",
+  "F1-R0344": "raw_material",
+  "F1-R0345": "owner_drawings",
+  "F1-R0346": "labour_wages",
+  "F1-R0347": "bank_charges",
+  "F1-R0348": "rent",
+  "F1-R0349": "customer_receipts",
+  "F1-R0350": "customer_receipts",
+  "F1-R0351": "interest_paid",
+  "F1-R0352": "loan_principal_repaid",
+  "F1-R0353": "customer_receipts",
+  "F1-R0354": "raw_material",
+  "F1-R0355": "customer_receipts",
+  "F1-R0356": "raw_material",
+  "F1-R0357": "customer_receipts",
+  "F1-R0358": "labour_wages",
+  "F1-R0359": "customer_receipts",
+  "F1-R0360": "freight_out",
+  "F1-R0361": "customer_receipts",
+  "F1-R0362": "customer_receipts",
+  "F1-R0363": "power_fuel",
+  "F1-R0364": "customer_receipts",
+  "F1-R0365": "raw_material",
+  "F1-R0366": "customer_receipts",
+  "F1-R0367": "owner_drawings",
+  "F1-R0368": "labour_wages",
+  "F1-R0369": "bank_charges",
+  "F1-R0370": "rent",
+  "F1-R0371": "customer_receipts",
+  "F1-R0372": "interest_paid",
+  "F1-R0373": "loan_principal_repaid",
+  "F1-R0374": "customer_receipts",
+  "F1-R0375": "raw_material",
+  "F1-R0376": "customer_receipts",
+  "F1-R0377": "insurance",
+  "F1-R0378": "customer_receipts",
+  "F1-R0379": "raw_material",
+  "F1-R0380": "professional_fees",
+  "F1-R0381": "labour_wages",
+  "F1-R0382": "repairs_maintenance",
+  "F1-R0383": "freight_out",
+  "F1-R0384": "customer_receipts",
+  "F1-R0385": "customer_receipts",
+  "F1-R0386": "customer_receipts",
+  "F1-R0387": "power_fuel",
+  "F1-R0388": "customer_receipts",
+  "F1-R0389": "raw_material",
+  "F1-R0390": "customer_receipts",
+  "F1-R0391": "owner_drawings",
+  "F1-R0392": "labour_wages",
+  "F1-R0393": "bank_charges",
+  "F1-R0394": "taxes_paid",
+  "F1-R0395": "rent",
+  "F1-R0396": "customer_receipts",
+  "F1-R0397": "interest_paid",
+  "F1-R0398": "loan_principal_repaid",
+  "F1-R0399": "customer_receipts",
+  "F1-R0400": "customer_receipts",
+  "F1-R0401": "customer_receipts",
+  "F1-R0402": "raw_material",
+  "F1-R0403": "raw_material",
+  "F1-R0404": "labour_wages",
+  "F1-R0405": "side_sales",
+  "F1-R0406": "customer_receipts",
+  "F1-R0407": "customer_receipts",
+  "F1-R0408": "customer_receipts",
+  "F1-R0409": "freight_out",
+  "F1-R0410": "customer_receipts",
+  "F1-R0411": "customer_receipts",
+  "F1-R0412": "power_fuel",
+  "F1-R0413": "raw_material",
+  "F1-R0414": "customer_receipts",
+  "F1-R0415": "owner_drawings",
+  "F1-R0416": "labour_wages",
+  "F1-R0417": "bank_charges",
+  "F1-R0418": "rent",
+  "F1-R0419": "customer_receipts",
+  "F1-R0420": "interest_paid",
+  "F1-R0421": "loan_principal_repaid",
+  "F1-R0422": "raw_material",
+  "F1-R0423": "customer_receipts",
+  "F1-R0424": "customer_receipts",
+  "F1-R0425": "customer_receipts",
+  "F1-R0426": "raw_material",
+  "F1-R0427": "labour_wages",
+  "F1-R0428": "freight_out",
+  "F1-R0429": "power_fuel",
+  "F1-R0430": "customer_receipts",
+  "F1-R0431": "customer_receipts",
+  "F1-R0432": "customer_receipts",
+  "F1-R0433": "raw_material",
+  "F1-R0434": "owner_drawings",
+  "F1-R0435": "customer_receipts",
+  "F1-R0436": "labour_wages",
+  "F1-R0437": "bank_charges",
+  "F1-R0438": "customer_receipts",
+  "F1-R0439": "rent",
+  "F1-R0440": "customer_receipts",
+  "F1-R0441": "interest_paid",
+  "F1-R0442": "loan_principal_repaid",
+  "F1-R0443": "customer_receipts",
+  "F1-R0444": "customer_receipts",
+  "F1-R0445": "raw_material",
+  "F1-R0446": "bank_charges",
+  "F1-R0447": "insurance",
+  "F1-R0448": "customer_receipts",
+  "F1-R0449": "raw_material",
+  "F1-R0450": "professional_fees",
+  "F1-R0451": "labour_wages",
+  "F1-R0452": "customer_receipts",
+  "F1-R0453": "freight_out",
+  "F1-R0454": "customer_receipts",
+  "F1-R0455": "power_fuel",
+  "F1-R0456": "customer_receipts",
+  "F1-R0457": "customer_receipts",
+  "F1-R0458": "customer_receipts",
+  "F1-R0459": "raw_material",
+  "F1-R0460": "owner_drawings",
+  "F1-R0461": "labour_wages",
+  "F1-R0462": "bank_charges",
+  "F1-R0463": "taxes_paid",
+  "F1-R0464": "rent",
+  "F1-R0465": "interest_paid",
+  "F1-R0466": "loan_principal_repaid",
+  "F1-R0467": "customer_receipts",
+  "F1-R0468": "customer_receipts",
+  "F1-R0469": "customer_receipts",
+  "F1-R0470": "raw_material",
+  "F1-R0471": "customer_receipts",
+  "F1-R0472": "raw_material",
+  "F1-R0473": "labour_wages",
+  "F1-R0474": "customer_receipts",
+  "F1-R0475": "side_sales",
+  "F1-R0476": "freight_out",
+  "F1-R0477": "customer_receipts",
+  "F1-R0478": "power_fuel",
+  "F1-R0479": "customer_receipts",
+  "F1-R0480": "raw_material",
+  "F1-R0481": "customer_receipts",
+  "F1-R0482": "owner_drawings",
+  "F1-R0483": "customer_receipts",
+  "F1-R0484": "labour_wages",
+  "F1-R0485": "bank_charges",
+  "F1-R0486": "rent",
+  "F1-R0487": "customer_receipts",
+  "F1-R0488": "interest_paid",
+  "F1-R0489": "loan_principal_repaid",
+  "F1-R0490": "customer_receipts",
+  "F1-R0491": "customer_receipts",
+  "F1-R0492": "customer_receipts",
+  "F1-R0493": "raw_material",
+  "F1-R0494": "raw_material",
+  "F1-R0495": "labour_wages",
+  "F1-R0496": "customer_receipts",
+  "F1-R0497": "freight_out",
+  "F1-R0498": "customer_receipts",
+  "F1-R0499": "customer_receipts",
+  "F1-R0500": "power_fuel",
+  "F1-R0501": "customer_receipts",
+  "F1-R0502": "customer_receipts",
+  "F1-R0503": "raw_material",
+  "F1-R0504": "owner_drawings",
+  "F1-R0505": "labour_wages",
+  "F1-R0506": "bank_charges"
+ },
+ "expected_labels": {
+  "F1-R0001": "rent",
+  "F1-R0002": "raw_material",
+  "F1-R0003": "insurance",
+  "F1-R0004": "raw_material",
+  "F1-R0005": "professional_fees",
+  "F1-R0006": "labour_wages",
+  "F1-R0007": "freight_out",
+  "F1-R0008": "power_fuel",
+  "F1-R0009": "raw_material",
+  "F1-R0010": "owner_drawings",
+  "F1-R0011": "labour_wages",
+  "F1-R0012": "bank_charges",
+  "F1-R0013": "taxes_paid",
+  "F1-R0014": "rent",
+  "F1-R0015": "customer_receipts",
+  "F1-R0016": "raw_material",
+  "F1-R0017": "customer_receipts",
+  "F1-R0018": "raw_material",
+  "F1-R0019": "labour_wages",
+  "F1-R0020": "side_sales",
+  "F1-R0021": "freight_out",
+  "F1-R0022": "customer_receipts",
+  "F1-R0023": "power_fuel",
+  "F1-R0024": "raw_material",
+  "F1-R0025": "customer_receipts",
+  "F1-R0026": "customer_receipts",
+  "F1-R0027": "owner_drawings",
+  "F1-R0028": "labour_wages",
+  "F1-R0029": "bank_charges",
+  "F1-R0030": "rent",
+  "F1-R0031": "financing_in",
+  "F1-R0032": "customer_receipts",
+  "F1-R0033": "customer_receipts",
+  "F1-R0034": "capital_spend",
+  "F1-R0035": "raw_material",
+  "F1-R0036": "customer_receipts",
+  "F1-R0037": "raw_material",
+  "F1-R0038": "labour_wages",
+  "F1-R0039": "customer_receipts",
+  "F1-R0040": "freight_out",
+  "F1-R0041": "customer_receipts",
+  "F1-R0042": "power_fuel",
+  "F1-R0043": "customer_receipts",
+  "F1-R0044": "raw_material",
+  "F1-R0045": "customer_receipts",
+  "F1-R0046": "owner_drawings",
+  "F1-R0047": "labour_wages",
+  "F1-R0048": "bank_charges",
+  "F1-R0049": "rent",
+  "F1-R0050": "repairs_maintenance",
+  "F1-R0051": "interest_paid",
+  "F1-R0052": "customer_receipts",
+  "F1-R0053": "raw_material",
+  "F1-R0054": "customer_receipts",
+  "F1-R0055": "insurance",
+  "F1-R0056": "customer_receipts",
+  "F1-R0057": "raw_material",
+  "F1-R0058": "professional_fees",
+  "F1-R0059": "labour_wages",
+  "F1-R0060": "freight_out",
+  "F1-R0061": "customer_receipts",
+  "F1-R0062": "power_fuel",
+  "F1-R0063": "customer_receipts",
+  "F1-R0064": "customer_receipts",
+  "F1-R0065": "raw_material",
+  "F1-R0066": "customer_receipts",
+  "F1-R0067": "owner_drawings",
+  "F1-R0068": "labour_wages",
+  "F1-R0069": "bank_charges",
+  "F1-R0070": "taxes_paid",
+  "F1-R0071": "rent",
+  "F1-R0072": "customer_receipts",
+  "F1-R0073": "interest_paid",
+  "F1-R0074": "loan_principal_repaid",
+  "F1-R0075": "customer_receipts",
+  "F1-R0076": "raw_material",
+  "F1-R0077": "customer_receipts",
+  "F1-R0078": "raw_material",
+  "F1-R0079": "labour_wages",
+  "F1-R0080": "side_sales",
+  "F1-R0081": "freight_out",
+  "F1-R0082": "customer_receipts",
+  "F1-R0083": "customer_receipts",
+  "F1-R0084": "power_fuel",
+  "F1-R0085": "customer_receipts",
+  "F1-R0086": "raw_material",
+  "F1-R0087": "customer_receipts",
+  "F1-R0088": "owner_drawings",
+  "F1-R0089": "labour_wages",
+  "F1-R0090": "bank_charges",
+  "F1-R0091": "rent",
+  "F1-R0092": "related_party_in",
+  "F1-R0093": "interest_paid",
+  "F1-R0094": "loan_principal_repaid",
+  "F1-R0095": "customer_receipts",
+  "F1-R0096": "customer_receipts",
+  "F1-R0097": "customer_receipts",
+  "F1-R0098": "raw_material",
+  "F1-R0099": "raw_material",
+  "F1-R0100": "labour_wages",
+  "F1-R0101": "freight_out",
+  "F1-R0102": "customer_receipts",
+  "F1-R0103": "power_fuel",
+  "F1-R0104": "customer_receipts",
+  "F1-R0105": "raw_material",
+  "F1-R0106": "customer_receipts",
+  "F1-R0107": "customer_receipts",
+  "F1-R0108": "owner_drawings",
+  "F1-R0109": "labour_wages",
+  "F1-R0110": "bank_charges",
+  "F1-R0111": "rent",
+  "F1-R0112": "customer_receipts",
+  "F1-R0113": "interest_paid",
+  "F1-R0114": "loan_principal_repaid",
+  "F1-R0115": "customer_receipts",
+  "F1-R0116": "own_transfer_out",
+  "F1-R0117": "raw_material",
+  "F1-R0118": "customer_receipts",
+  "F1-R0119": "insurance",
+  "F1-R0120": "raw_material",
+  "F1-R0121": "professional_fees",
+  "F1-R0122": "labour_wages",
+  "F1-R0123": "freight_out",
+  "F1-R0124": "customer_receipts",
+  "F1-R0125": "customer_receipts",
+  "F1-R0126": "power_fuel",
+  "F1-R0127": "raw_material",
+  "F1-R0128": "customer_receipts",
+  "F1-R0129": "customer_receipts",
+  "F1-R0130": "owner_drawings",
+  "F1-R0131": "labour_wages",
+  "F1-R0132": "bank_charges",
+  "F1-R0133": "taxes_paid",
+  "F1-R0134": "rent",
+  "F1-R0135": "interest_paid",
+  "F1-R0136": "loan_principal_repaid",
+  "F1-R0137": "customer_receipts",
+  "F1-R0138": "raw_material",
+  "F1-R0139": "customer_receipts",
+  "F1-R0140": "customer_receipts",
+  "F1-R0141": "raw_material",
+  "F1-R0142": "labour_wages",
+  "F1-R0143": "side_sales",
+  "F1-R0144": "customer_receipts",
+  "F1-R0145": "freight_out",
+  "F1-R0146": "customer_receipts",
+  "F1-R0147": "power_fuel",
+  "F1-R0148": "customer_receipts",
+  "F1-R0149": "raw_material",
+  "F1-R0150": "customer_receipts",
+  "F1-R0151": "owner_drawings",
+  "F1-R0152": "labour_wages",
+  "F1-R0153": "bank_charges",
+  "F1-R0154": "rent",
+  "F1-R0155": "interest_paid",
+  "F1-R0156": "loan_principal_repaid",
+  "F1-R0157": "raw_material",
+  "F1-R0158": "customer_receipts",
+  "F1-R0159": "customer_receipts",
+  "F1-R0160": "customer_receipts",
+  "F1-R0161": "bank_charges",
+  "F1-R0162": "raw_material",
+  "F1-R0163": "labour_wages",
+  "F1-R0164": "freight_out",
+  "F1-R0165": "customer_receipts",
+  "F1-R0166": "power_fuel",
+  "F1-R0167": "customer_receipts",
+  "F1-R0168": "raw_material",
+  "F1-R0169": "customer_receipts",
+  "F1-R0170": "customer_receipts",
+  "F1-R0171": "owner_drawings",
+  "F1-R0172": "labour_wages",
+  "F1-R0173": "bank_charges",
+  "F1-R0174": "rent",
+  "F1-R0175": "interest_paid",
+  "F1-R0176": "loan_principal_repaid",
+  "F1-R0177": "customer_receipts",
+  "F1-R0178": "customer_receipts",
+  "F1-R0179": "customer_receipts",
+  "F1-R0180": "raw_material",
+  "F1-R0181": "insurance",
+  "F1-R0182": "raw_material",
+  "F1-R0183": "professional_fees",
+  "F1-R0184": "labour_wages",
+  "F1-R0185": "freight_out",
+  "F1-R0186": "customer_receipts",
+  "F1-R0187": "power_fuel",
+  "F1-R0188": "tax_refunds",
+  "F1-R0189": "customer_receipts",
+  "F1-R0190": "raw_material",
+  "F1-R0191": "customer_receipts",
+  "F1-R0192": "customer_receipts",
+  "F1-R0193": "owner_drawings",
+  "F1-R0194": "labour_wages",
+  "F1-R0195": "bank_charges",
+  "F1-R0196": "taxes_paid",
+  "F1-R0197": "rent",
+  "F1-R0198": "interest_paid",
+  "F1-R0199": "loan_principal_repaid",
+  "F1-R0200": "customer_receipts",
+  "F1-R0201": "raw_material",
+  "F1-R0202": "customer_receipts",
+  "F1-R0203": "customer_receipts",
+  "F1-R0204": "raw_material",
+  "F1-R0205": "labour_wages",
+  "F1-R0206": "side_sales",
+  "F1-R0207": "freight_out",
+  "F1-R0208": "customer_receipts",
+  "F1-R0209": "power_fuel",
+  "F1-R0210": "repairs_maintenance",
+  "F1-R0211": "raw_material",
+  "F1-R0212": "customer_receipts",
+  "F1-R0213": "owner_drawings",
+  "F1-R0214": "customer_receipts",
+  "F1-R0215": "customer_receipts",
+  "F1-R0216": "labour_wages",
+  "F1-R0217": "bank_charges",
+  "F1-R0218": "rent",
+  "F1-R0219": "interest_paid",
+  "F1-R0220": "loan_principal_repaid",
+  "F1-R0221": "customer_receipts",
+  "F1-R0222": "raw_material",
+  "F1-R0223": "customer_receipts",
+  "F1-R0224": "customer_receipts",
+  "F1-R0225": "own_transfer_in",
+  "F1-R0226": "raw_material",
+  "F1-R0227": "labour_wages",
+  "F1-R0228": "freight_out",
+  "F1-R0229": "customer_receipts",
+  "F1-R0230": "customer_receipts",
+  "F1-R0231": "power_fuel",
+  "F1-R0232": "customer_receipts",
+  "F1-R0233": "raw_material",
+  "F1-R0234": "customer_receipts",
+  "F1-R0235": "owner_drawings",
+  "F1-R0236": "labour_wages",
+  "F1-R0237": "bank_charges",
+  "F1-R0238": "rent",
+  "F1-R0239": "interest_paid",
+  "F1-R0240": "loan_principal_repaid",
+  "F1-R0241": "customer_receipts",
+  "F1-R0242": "customer_receipts",
+  "F1-R0243": "raw_material",
+  "F1-R0244": "insurance",
+  "F1-R0245": "customer_receipts",
+  "F1-R0246": "raw_material",
+  "F1-R0247": "professional_fees",
+  "F1-R0248": "labour_wages",
+  "F1-R0249": "freight_out",
+  "F1-R0250": "customer_receipts",
+  "F1-R0251": "power_fuel",
+  "F1-R0252": "customer_receipts",
+  "F1-R0253": "customer_receipts",
+  "F1-R0254": "raw_material",
+  "F1-R0255": "customer_receipts",
+  "F1-R0256": "owner_drawings",
+  "F1-R0257": "labour_wages",
+  "F1-R0258": "bank_charges",
+  "F1-R0259": "taxes_paid",
+  "F1-R0260": "rent",
+  "F1-R0261": "interest_paid",
+  "F1-R0262": "loan_principal_repaid",
+  "F1-R0263": "customer_receipts",
+  "F1-R0264": "raw_material",
+  "F1-R0265": "customer_receipts",
+  "F1-R0266": "customer_receipts",
+  "F1-R0267": "raw_material",
+  "F1-R0268": "labour_wages",
+  "F1-R0269": "side_sales",
+  "F1-R0270": "freight_out",
+  "F1-R0271": "customer_receipts",
+  "F1-R0272": "customer_receipts",
+  "F1-R0273": "power_fuel",
+  "F1-R0274": "raw_material",
+  "F1-R0275": "customer_receipts",
+  "F1-R0276": "customer_receipts",
+  "F1-R0277": "owner_drawings",
+  "F1-R0278": "unsorted_assumed",
+  "F1-R0279": "labour_wages",
+  "F1-R0280": "bank_charges",
+  "F1-R0281": "rent",
+  "F1-R0282": "customer_receipts",
+  "F1-R0283": "interest_paid",
+  "F1-R0284": "loan_principal_repaid",
+  "F1-R0285": "customer_receipts",
+  "F1-R0286": "raw_material",
+  "F1-R0287": "customer_receipts",
+  "F1-R0288": "raw_material",
+  "F1-R0289": "labour_wages",
+  "F1-R0290": "customer_receipts",
+  "F1-R0291": "freight_out",
+  "F1-R0292": "customer_receipts",
+  "F1-R0293": "power_fuel",
+  "F1-R0294": "customer_receipts",
+  "F1-R0295": "raw_material",
+  "F1-R0296": "customer_receipts",
+  "F1-R0297": "owner_drawings",
+  "F1-R0298": "labour_wages",
+  "F1-R0299": "bank_charges",
+  "F1-R0300": "rent",
+  "F1-R0301": "related_party_out",
+  "F1-R0302": "interest_paid",
+  "F1-R0303": "loan_principal_repaid",
+  "F1-R0304": "customer_receipts",
+  "F1-R0305": "raw_material",
+  "F1-R0306": "customer_receipts",
+  "F1-R0307": "insurance",
+  "F1-R0308": "customer_receipts",
+  "F1-R0309": "raw_material",
+  "F1-R0310": "professional_fees",
+  "F1-R0311": "labour_wages",
+  "F1-R0312": "freight_out",
+  "F1-R0313": "customer_receipts",
+  "F1-R0314": "customer_receipts",
+  "F1-R0315": "power_fuel",
+  "F1-R0316": "customer_receipts",
+  "F1-R0317": "raw_material",
+  "F1-R0318": "owner_drawings",
+  "F1-R0319": "customer_receipts",
+  "F1-R0320": "customer_receipts",
+  "F1-R0321": "labour_wages",
+  "F1-R0322": "bank_charges",
+  "F1-R0323": "taxes_paid",
+  "F1-R0324": "rent",
+  "F1-R0325": "customer_receipts",
+  "F1-R0326": "financing_in",
+  "F1-R0327": "interest_paid",
+  "F1-R0328": "loan_principal_repaid",
+  "F1-R0329": "capital_spend",
+  "F1-R0330": "customer_receipts",
+  "F1-R0331": "raw_material",
+  "F1-R0332": "customer_receipts",
+  "F1-R0333": "customer_receipts",
+  "F1-R0334": "raw_material",
+  "F1-R0335": "customer_receipts",
+  "F1-R0336": "labour_wages",
+  "F1-R0337": "side_sales",
+  "F1-R0338": "freight_out",
+  "F1-R0339": "customer_receipts",
+  "F1-R0340": "customer_receipts",
+  "F1-R0341": "customer_receipts",
+  "F1-R0342": "power_fuel",
+  "F1-R0343": "customer_receipts",
+  "F1-R0344": "raw_material",
+  "F1-R0345": "owner_drawings",
+  "F1-R0346": "labour_wages",
+  "F1-R0347": "bank_charges",
+  "F1-R0348": "rent",
+  "F1-R0349": "customer_receipts",
+  "F1-R0350": "customer_receipts",
+  "F1-R0351": "interest_paid",
+  "F1-R0352": "loan_principal_repaid",
+  "F1-R0353": "customer_receipts",
+  "F1-R0354": "raw_material",
+  "F1-R0355": "customer_receipts",
+  "F1-R0356": "raw_material",
+  "F1-R0357": "customer_receipts",
+  "F1-R0358": "labour_wages",
+  "F1-R0359": "customer_receipts",
+  "F1-R0360": "freight_out",
+  "F1-R0361": "customer_receipts",
+  "F1-R0362": "customer_receipts",
+  "F1-R0363": "power_fuel",
+  "F1-R0364": "customer_receipts",
+  "F1-R0365": "raw_material",
+  "F1-R0366": "customer_receipts",
+  "F1-R0367": "owner_drawings",
+  "F1-R0368": "labour_wages",
+  "F1-R0369": "bank_charges",
+  "F1-R0370": "rent",
+  "F1-R0371": "customer_receipts",
+  "F1-R0372": "interest_paid",
+  "F1-R0373": "loan_principal_repaid",
+  "F1-R0374": "customer_receipts",
+  "F1-R0375": "raw_material",
+  "F1-R0376": "customer_receipts",
+  "F1-R0377": "insurance",
+  "F1-R0378": "customer_receipts",
+  "F1-R0379": "raw_material",
+  "F1-R0380": "professional_fees",
+  "F1-R0381": "labour_wages",
+  "F1-R0382": "repairs_maintenance",
+  "F1-R0383": "freight_out",
+  "F1-R0384": "customer_receipts",
+  "F1-R0385": "customer_receipts",
+  "F1-R0386": "customer_receipts",
+  "F1-R0387": "power_fuel",
+  "F1-R0388": "customer_receipts",
+  "F1-R0389": "raw_material",
+  "F1-R0390": "customer_receipts",
+  "F1-R0391": "owner_drawings",
+  "F1-R0392": "labour_wages",
+  "F1-R0393": "bank_charges",
+  "F1-R0394": "taxes_paid",
+  "F1-R0395": "rent",
+  "F1-R0396": "customer_receipts",
+  "F1-R0397": "interest_paid",
+  "F1-R0398": "loan_principal_repaid",
+  "F1-R0399": "customer_receipts",
+  "F1-R0400": "customer_receipts",
+  "F1-R0401": "customer_receipts",
+  "F1-R0402": "raw_material",
+  "F1-R0403": "raw_material",
+  "F1-R0404": "labour_wages",
+  "F1-R0405": "side_sales",
+  "F1-R0406": "customer_receipts",
+  "F1-R0407": "customer_receipts",
+  "F1-R0408": "customer_receipts",
+  "F1-R0409": "freight_out",
+  "F1-R0410": "customer_receipts",
+  "F1-R0411": "customer_receipts",
+  "F1-R0412": "power_fuel",
+  "F1-R0413": "raw_material",
+  "F1-R0414": "customer_receipts",
+  "F1-R0415": "owner_drawings",
+  "F1-R0416": "labour_wages",
+  "F1-R0417": "bank_charges",
+  "F1-R0418": "rent",
+  "F1-R0419": "customer_receipts",
+  "F1-R0420": "interest_paid",
+  "F1-R0421": "loan_principal_repaid",
+  "F1-R0422": "raw_material",
+  "F1-R0423": "customer_receipts",
+  "F1-R0424": "customer_receipts",
+  "F1-R0425": "customer_receipts",
+  "F1-R0426": "raw_material",
+  "F1-R0427": "labour_wages",
+  "F1-R0428": "freight_out",
+  "F1-R0429": "power_fuel",
+  "F1-R0430": "customer_receipts",
+  "F1-R0431": "customer_receipts",
+  "F1-R0432": "customer_receipts",
+  "F1-R0433": "raw_material",
+  "F1-R0434": "owner_drawings",
+  "F1-R0435": "customer_receipts",
+  "F1-R0436": "labour_wages",
+  "F1-R0437": "bank_charges",
+  "F1-R0438": "customer_receipts",
+  "F1-R0439": "rent",
+  "F1-R0440": "customer_receipts",
+  "F1-R0441": "interest_paid",
+  "F1-R0442": "loan_principal_repaid",
+  "F1-R0443": "customer_receipts",
+  "F1-R0444": "customer_receipts",
+  "F1-R0445": "raw_material",
+  "F1-R0446": "bank_charges",
+  "F1-R0447": "insurance",
+  "F1-R0448": "customer_receipts",
+  "F1-R0449": "raw_material",
+  "F1-R0450": "professional_fees",
+  "F1-R0451": "labour_wages",
+  "F1-R0452": "customer_receipts",
+  "F1-R0453": "freight_out",
+  "F1-R0454": "customer_receipts",
+  "F1-R0455": "power_fuel",
+  "F1-R0456": "customer_receipts",
+  "F1-R0457": "customer_receipts",
+  "F1-R0458": "customer_receipts",
+  "F1-R0459": "raw_material",
+  "F1-R0460": "owner_drawings",
+  "F1-R0461": "labour_wages",
+  "F1-R0462": "bank_charges",
+  "F1-R0463": "taxes_paid",
+  "F1-R0464": "rent",
+  "F1-R0465": "interest_paid",
+  "F1-R0466": "loan_principal_repaid",
+  "F1-R0467": "customer_receipts",
+  "F1-R0468": "customer_receipts",
+  "F1-R0469": "customer_receipts",
+  "F1-R0470": "raw_material",
+  "F1-R0471": "customer_receipts",
+  "F1-R0472": "raw_material",
+  "F1-R0473": "labour_wages",
+  "F1-R0474": "customer_receipts",
+  "F1-R0475": "side_sales",
+  "F1-R0476": "freight_out",
+  "F1-R0477": "customer_receipts",
+  "F1-R0478": "power_fuel",
+  "F1-R0479": "customer_receipts",
+  "F1-R0480": "raw_material",
+  "F1-R0481": "customer_receipts",
+  "F1-R0482": "owner_drawings",
+  "F1-R0483": "customer_receipts",
+  "F1-R0484": "labour_wages",
+  "F1-R0485": "bank_charges",
+  "F1-R0486": "rent",
+  "F1-R0487": "customer_receipts",
+  "F1-R0488": "interest_paid",
+  "F1-R0489": "loan_principal_repaid",
+  "F1-R0490": "customer_receipts",
+  "F1-R0491": "customer_receipts",
+  "F1-R0492": "customer_receipts",
+  "F1-R0493": "raw_material",
+  "F1-R0494": "raw_material",
+  "F1-R0495": "labour_wages",
+  "F1-R0496": "customer_receipts",
+  "F1-R0497": "freight_out",
+  "F1-R0498": "customer_receipts",
+  "F1-R0499": "customer_receipts",
+  "F1-R0500": "power_fuel",
+  "F1-R0501": "customer_receipts",
+  "F1-R0502": "customer_receipts",
+  "F1-R0503": "raw_material",
+  "F1-R0504": "owner_drawings",
+  "F1-R0505": "labour_wages",
+  "F1-R0506": "bank_charges"
+ },
+ "loan_rate": "0.08",
+ "matches": {
+  "F1-R0015": [
+   "F2-R0004"
+  ],
+  "F1-R0017": [
+   "F2-R0002"
+  ],
+  "F1-R0022": [
+   "F2-R0008"
+  ],
+  "F1-R0025": [
+   "F2-R0006"
+  ],
+  "F1-R0026": [
+   "F2-R0001"
+  ],
+  "F1-R0032": [
+   "F2-R0012"
+  ],
+  "F1-R0033": [
+   "F2-R0010"
+  ],
+  "F1-R0036": [
+   "F2-R0005"
+  ],
+  "F1-R0039": [
+   "F2-R0003",
+   "F2-R0007"
+  ],
+  "F1-R0041": [
+   "F2-R0016"
+  ],
+  "F1-R0043": [
+   "F2-R0014"
+  ],
+  "F1-R0045": [
+   "F2-R0009"
+  ],
+  "F1-R0052": [
+   "F2-R0018"
+  ],
+  "F1-R0054": [
+   "F2-R0013"
+  ],
+  "F1-R0056": [
+   "F2-R0020"
+  ],
+  "F1-R0061": [
+   "F2-R0011",
+   "F2-R0015"
+  ],
+  "F1-R0063": [
+   "F2-R0017"
+  ],
+  "F1-R0064": [
+   "F2-R0024"
+  ],
+  "F1-R0066": [
+   "F2-R0022"
+  ],
+  "F1-R0072": [
+   "F2-R0028"
+  ],
+  "F1-R0075": [
+   "F2-R0026"
+  ],
+  "F1-R0077": [
+   "F2-R0021"
+  ],
+  "F1-R0082": [
+   "F2-R0025"
+  ],
+  "F1-R0083": [
+   "F2-R0019",
+   "F2-R0023"
+  ],
+  "F1-R0085": [
+   "F2-R0030"
+  ],
+  "F1-R0087": [
+   "F2-R0032"
+  ],
+  "F1-R0095": [
+   "F2-R0029"
+  ],
+  "F1-R0096": [
+   "F2-R0034"
+  ],
+  "F1-R0097": [
+   "F2-R0036"
+  ],
+  "F1-R0102": [
+   "F2-R0027",
+   "F2-R0031"
+  ],
+  "F1-R0104": [
+   "F2-R0033"
+  ],
+  "F1-R0106": [
+   "F2-R0038"
+  ],
+  "F1-R0107": [
+   "F2-R0040"
+  ],
+  "F1-R0112": [
+   "F2-R0044"
+  ],
+  "F1-R0115": [
+   "F2-R0042"
+  ],
+  "F1-R0118": [
+   "F2-R0037"
+  ],
+  "F1-R0124": [
+   "F2-R0035",
+   "F2-R0039"
+  ],
+  "F1-R0125": [
+   "F2-R0041"
+  ],
+  "F1-R0128": [
+   "F2-R0046"
+  ],
+  "F1-R0129": [
+   "F2-R0048"
+  ],
+  "F1-R0137": [
+   "F2-R0045"
+  ],
+  "F1-R0139": [
+   "F2-R0052"
+  ],
+  "F1-R0140": [
+   "F2-R0050"
+  ],
+  "F1-R0144": [
+   "F2-R0043",
+   "F2-R0047"
+  ],
+  "F1-R0146": [
+   "F2-R0056"
+  ],
+  "F1-R0148": [
+   "F2-R0054"
+  ],
+  "F1-R0150": [
+   "F2-R0049"
+  ],
+  "F1-R0158": [
+   "F2-R0058"
+  ],
+  "F1-R0159": [
+   "F2-R0053"
+  ],
+  "F1-R0160": [
+   "F2-R0060"
+  ],
+  "F1-R0165": [
+   "F2-R0051",
+   "F2-R0055"
+  ],
+  "F1-R0167": [
+   "F2-R0064"
+  ],
+  "F1-R0169": [
+   "F2-R0057"
+  ],
+  "F1-R0170": [
+   "F2-R0062"
+  ],
+  "F1-R0177": [
+   "F2-R0068"
+  ],
+  "F1-R0178": [
+   "F2-R0066"
+  ],
+  "F1-R0179": [
+   "F2-R0061"
+  ],
+  "F1-R0186": [
+   "F2-R0059",
+   "F2-R0063"
+  ],
+  "F1-R0189": [
+   "F2-R0072"
+  ],
+  "F1-R0191": [
+   "F2-R0065"
+  ],
+  "F1-R0192": [
+   "F2-R0070"
+  ],
+  "F1-R0200": [
+   "F2-R0076"
+  ],
+  "F1-R0202": [
+   "F2-R0069"
+  ],
+  "F1-R0203": [
+   "F2-R0074"
+  ],
+  "F1-R0208": [
+   "F2-R0067",
+   "F2-R0071"
+  ],
+  "F1-R0212": [
+   "F2-R0073"
+  ],
+  "F1-R0214": [
+   "F2-R0078"
+  ],
+  "F1-R0215": [
+   "F2-R0080"
+  ],
+  "F1-R0221": [
+   "F2-R0077"
+  ],
+  "F1-R0223": [
+   "F2-R0082"
+  ],
+  "F1-R0224": [
+   "F2-R0084"
+  ],
+  "F1-R0229": [
+   "F2-R0075",
+   "F2-R0079"
+  ],
+  "F1-R0230": [
+   "F2-R0086"
+  ],
+  "F1-R0232": [
+   "F2-R0088"
+  ],
+  "F1-R0234": [
+   "F2-R0081"
+  ],
+  "F1-R0241": [
+   "F2-R0090"
+  ],
+  "F1-R0242": [
+   "F2-R0085"
+  ],
+  "F1-R0245": [
+   "F2-R0092"
+  ],
+  "F1-R0250": [
+   "F2-R0083",
+   "F2-R0087"
+  ],
+  "F1-R0252": [
+   "F2-R0096"
+  ],
+  "F1-R0253": [
+   "F2-R0089"
+  ],
+  "F1-R0255": [
+   "F2-R0094"
+  ],
+  "F1-R0263": [
+   "F2-R0098"
+  ],
+  "F1-R0265": [
+   "F2-R0093"
+  ],
+  "F1-R0266": [
+   "F2-R0100"
+  ],
+  "F1-R0271": [
+   "F2-R0102"
+  ],
+  "F1-R0272": [
+   "F2-R0091",
+   "F2-R0095"
+  ],
+  "F1-R0275": [
+   "F2-R0097"
+  ],
+  "F1-R0276": [
+   "F2-R0104"
+  ],
+  "F1-R0282": [
+   "F2-R0101"
+  ],
+  "F1-R0285": [
+   "F2-R0108"
+  ],
+  "F1-R0287": [
+   "F2-R0106"
+  ],
+  "F1-R0290": [
+   "F2-R0099",
+   "F2-R0103"
+  ],
+  "F1-R0292": [
+   "F2-R0112"
+  ],
+  "F1-R0294": [
+   "F2-R0105"
+  ],
+  "F1-R0296": [
+   "F2-R0110"
+  ],
+  "F1-R0304": [
+   "F2-R0109"
+  ],
+  "F1-R0306": [
+   "F2-R0114"
+  ],
+  "F1-R0308": [
+   "F2-R0116"
+  ],
+  "F1-R0313": [
+   "F2-R0107",
+   "F2-R0111"
+  ],
+  "F1-R0314": [
+   "F2-R0117"
+  ],
+  "F1-R0316": [
+   "F2-R0121"
+  ],
+  "F1-R0319": [
+   "F2-R0113"
+  ],
+  "F1-R0320": [
+   "F2-R0119"
+  ],
+  "F1-R0325": [
+   "F2-R0122"
+  ],
+  "F1-R0330": [
+   "F2-R0124"
+  ],
+  "F1-R0332": [
+   "F2-R0118"
+  ],
+  "F1-R0333": [
+   "F2-R0126"
+  ],
+  "F1-R0335": [
+   "F2-R0127"
+  ],
+  "F1-R0339": [
+   "F2-R0123"
+  ],
+  "F1-R0340": [
+   "F2-R0115",
+   "F2-R0120"
+  ],
+  "F1-R0341": [
+   "F2-R0129"
+  ],
+  "F1-R0343": [
+   "F2-R0131"
+  ],
+  "F1-R0349": [
+   "F2-R0132"
+  ],
+  "F1-R0350": [
+   "F2-R0128"
+  ],
+  "F1-R0353": [
+   "F2-R0134"
+  ],
+  "F1-R0355": [
+   "F2-R0136"
+  ],
+  "F1-R0357": [
+   "F2-R0132"
+  ],
+  "F1-R0359": [
+   "F2-R0137"
+  ],
+  "F1-R0361": [
+   "F2-R0125",
+   "F2-R0130"
+  ],
+  "F1-R0362": [
+   "F2-R0139"
+  ],
+  "F1-R0364": [
+   "F2-R0133"
+  ],
+  "F1-R0366": [
+   "F2-R0141"
+  ],
+  "F1-R0371": [
+   "F2-R0142"
+  ],
+  "F1-R0374": [
+   "F2-R0146"
+  ],
+  "F1-R0376": [
+   "F2-R0144"
+  ],
+  "F1-R0378": [
+   "F2-R0138"
+  ],
+  "F1-R0384": [
+   "F2-R0135",
+   "F2-R0140"
+  ],
+  "F1-R0385": [
+   "F2-R0147"
+  ],
+  "F1-R0386": [
+   "F2-R0143"
+  ],
+  "F1-R0388": [
+   "F2-R0149"
+  ],
+  "F1-R0390": [
+   "F2-R0151"
+  ],
+  "F1-R0396": [
+   "F2-R0152"
+  ],
+  "F1-R0399": [
+   "F2-R0154"
+  ],
+  "F1-R0400": [
+   "F2-R0156"
+  ],
+  "F1-R0401": [
+   "F2-R0148"
+  ],
+  "F1-R0407": [
+   "F2-R0145",
+   "F2-R0150"
+  ],
+  "F1-R0408": [
+   "F2-R0157"
+  ],
+  "F1-R0410": [
+   "F2-R0161"
+  ],
+  "F1-R0411": [
+   "F2-R0159"
+  ],
+  "F1-R0414": [
+   "F2-R0153"
+  ],
+  "F1-R0419": [
+   "F2-R0162"
+  ],
+  "F1-R0423": [
+   "F2-R0158"
+  ],
+  "F1-R0424": [
+   "F2-R0164"
+  ],
+  "F1-R0425": [
+   "F2-R0166"
+  ],
+  "F1-R0430": [
+   "F2-R0155",
+   "F2-R0160"
+  ],
+  "F1-R0431": [
+   "F2-R0167"
+  ],
+  "F1-R0432": [
+   "F2-R0171"
+  ],
+  "F1-R0435": [
+   "F2-R0163"
+  ],
+  "F1-R0438": [
+   "F2-R0169"
+  ],
+  "F1-R0440": [
+   "F2-R0172"
+  ],
+  "F1-R0443": [
+   "F2-R0174"
+  ],
+  "F1-R0444": [
+   "F2-R0176"
+  ],
+  "F1-R0448": [
+   "F2-R0168"
+  ],
+  "F1-R0452": [
+   "F2-R0177"
+  ],
+  "F1-R0454": [
+   "F2-R0182"
+  ],
+  "F1-R0456": [
+   "F2-R0165",
+   "F2-R0170"
+  ],
+  "F1-R0457": [
+   "F2-R0173"
+  ],
+  "F1-R0458": [
+   "F2-R0180"
+  ],
+  "F1-R0467": [
+   "F2-R0187"
+  ],
+  "F1-R0468": [
+   "F2-R0183"
+  ],
+  "F1-R0469": [
+   "F2-R0185"
+  ],
+  "F1-R0471": [
+   "F2-R0179"
+  ],
+  "F1-R0474": [
+   "F2-R0188"
+  ],
+  "F1-R0477": [
+   "F2-R0175",
+   "F2-R0181"
+  ],
+  "F1-R0479": [
+   "F2-R0190"
+  ],
+  "F1-R0481": [
+   "F2-R0192"
+  ],
+  "F1-R0483": [
+   "F2-R0184"
+  ],
+  "F1-R0487": [
+   "F2-R0193"
+  ],
+  "F1-R0490": [
+   "F2-R0197"
+  ],
+  "F1-R0491": [
+   "F2-R0195"
+  ],
+  "F1-R0492": [
+   "F2-R0189"
+  ],
+  "F1-R0496": [
+   "F2-R0198"
+  ],
+  "F1-R0498": [
+   "F2-R0186",
+   "F2-R0191"
+  ],
+  "F1-R0499": [
+   "F2-R0202"
+  ],
+  "F1-R0501": [
+   "F2-R0194"
+  ],
+  "F1-R0502": [
+   "F2-R0200"
+  ]
+ },
+ "metrics": {
+  "ALL": {
+   "bank_in_total": "3957128.59",
+   "bank_out_total": "3487432.99",
+   "closing_cash": "729695.60",
+   "customer_collections": "3633767.10",
+   "financing_in": "210000.00",
+   "financing_out": "70000.00",
+   "interest_cost": "19766.60",
+   "invoice_count": "212",
+   "money_in": "3927128.59",
+   "money_out": "3457432.99",
+   "opening_cash": "260000.00",
+   "operating_spend": "3059666.39",
+   "raw_material_spend": "2099126.38",
+   "related_party_in": "40000.00",
+   "related_party_out": "25000.00",
+   "revenue_invoiced": "3872085.40",
+   "side_sales": "9811.49",
+   "tax_refunds": "8150.00",
+   "units_sold": "78119",
+   "variable_spend": "2832991.39"
+  },
+  "FY2024": {
+   "bank_in_total": "1821529.46",
+   "bank_out_total": "1645936.00",
+   "closing_cash": "435593.46",
+   "customer_collections": "1589403.60",
+   "financing_in": "150000.00",
+   "financing_out": "28000.00",
+   "interest_cost": "8346.64",
+   "invoice_count": "96",
+   "money_in": "1791529.46",
+   "money_out": "1615936.00",
+   "opening_cash": "260000.00",
+   "operating_spend": "1384589.36",
+   "raw_material_spend": "917677.79",
+   "related_party_in": "40000.00",
+   "related_party_out": "0.00",
+   "revenue_invoiced": "1799368.40",
+   "side_sales": "3975.86",
+   "tax_refunds": "8150.00",
+   "units_sold": "35552",
+   "variable_spend": "1270499.36"
+  },
+  "FY2025": {
+   "bank_in_total": "2135599.13",
+   "bank_out_total": "1841496.99",
+   "closing_cash": "729695.60",
+   "customer_collections": "2044363.50",
+   "financing_in": "60000.00",
+   "financing_out": "42000.00",
+   "interest_cost": "11419.96",
+   "invoice_count": "116",
+   "money_in": "2135599.13",
+   "money_out": "1841496.99",
+   "opening_cash": "435593.46",
+   "operating_spend": "1675077.03",
+   "raw_material_spend": "1181448.59",
+   "related_party_in": "0.00",
+   "related_party_out": "25000.00",
+   "revenue_invoiced": "2072717.00",
+   "side_sales": "5835.63",
+   "tax_refunds": "0.00",
+   "units_sold": "42567",
+   "variable_spend": "1562492.03"
+  }
+ },
+ "note": "Answer key, computed by the generator in integer cents. Money as dollars strings, counts as integers. `categories` is the TRUE category of every bank line; `expected_labels` is what step 7 must end with (the same, except the name nobody answers, which ends unsorted and tagged A).",
+ "x17_held": [
+  "F1-R0406"
+ ]
+}

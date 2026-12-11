@@ -1,0 +1,10 @@
+{
+  "doc": "fx_bank_sectioned.pdf",
+  "checks": [
+    "dates_within_period",
+    "daily_balances_chain",
+    "daily_balance_dates_cover_records"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

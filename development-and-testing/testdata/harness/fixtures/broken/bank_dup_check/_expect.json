@@ -1,0 +1,8 @@
+{
+  "doc": "fx_bank_sectioned.pdf",
+  "checks": [
+    "check_numbers_unique"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/questions.list.response.json",
+  "description": "questions.list response (02 §19.6, 05 §5.5). Shell in Phase 2: effect and recommendation are null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "questions"
+  ],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "jobId",
+          "kind",
+          "text",
+          "status",
+          "options",
+          "recommendation",
+          "canSkip",
+          "conservativeOption",
+          "answer",
+          "disagreeReason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "question",
+              "sorting",
+              "judgment",
+              "format",
+              "fileinfo",
+              "decision"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "label",
+                "effect"
+              ],
+              "properties": {
+                "key": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "effect": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "recommendation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "canSkip": {
+            "type": "boolean"
+          },
+          "conservativeOption": {
+            "type": "string"
+          },
+          "answer": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "skip",
+              null
+            ]
+          },
+          "disagreeReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "categories": {
+            "description": "Label questions only: every category a person may give the name by hand (\"Another category\", labels.decide), those that fit its money's direction.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "byHand": {
+            "description": "Label questions only: the category a person gave by hand (labels.decide); it replaces the option answer.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "escalationCards": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Steps that stopped after their tries: the choices the person has (escalation.decide)."
+    },
+    "intakeCards": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Files whose step-1 check failed: the person says what the file is (intake.confirm)."
+    }
+  }
+}

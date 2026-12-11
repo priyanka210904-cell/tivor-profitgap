@@ -1,0 +1,16 @@
+{
+  "doc": "scanned_statement_apr2024.pdf",
+  "status": "cannot_extract",
+  "doc_type": "bank_statement",
+  "records": [],
+  "controls": {},
+  "flags": [
+    {
+      "code": "no_text_layer",
+      "detail": "Image-only PDF (1 scanned page, no text layer); nothing extracted, values not guessed."
+    }
+  ],
+  "expected_flags": [
+    "image-only PDF / no text layer; must not guess"
+  ]
+}

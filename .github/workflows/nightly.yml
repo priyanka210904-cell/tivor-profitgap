@@ -1,0 +1,100 @@
+# Nightly (07 §4.2 "Nightly"; owner 2026-10-27). Two jobs, left out of every push and pull request:
+#  - the long tests marked `slow` (pyproject.toml), e.g. 06 U-CMPT-01's 200 generated ledgers;
+#  - a synthetic job driven end to end by the scripted MCP test client, no AI (development-and-testing/tests/e2e/mcp_client.py over
+#    services/mcp/scripted.py): one run submits the recorded good answers, a second submits planted wrong answers,
+#    which must be refused. No AI subscription is used (D-15, W8). Until staging exists (Phase 1B) it runs against a
+#    fresh stack in the runner (Postgres 17 + the MCP server the tests start on a free port).
+# Same pinned Python and libraries as ci.yml. Real client data never enters CI (CLAUDE.md S6).
+name: nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *"      # every night, 02:00 UTC
+  workflow_dispatch:          # and on request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  slow:
+    name: slow tests (pytest -m slow)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Install every pinned library
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Slow tests
+        run: python -m pytest -q -m slow
+
+  scripted-mcp-job:
+    name: scripted MCP job (no AI)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: tivor, POSTGRES_PASSWORD: tivor, POSTGRES_DB: tivor}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tivor" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Write .env (this run only)
+        run: bash development-and-testing/scripts/ci_env.sh "${{ runner.temp }}"
+      - name: Scripted job, good answers and planted wrong answers
+        run: python -m pytest development-and-testing/tests/e2e -q -rfE
+      - name: Phase 3 gate tests (sessions, membership, tool size and time)
+        run: python -m pytest development-and-testing/tests/gates/test_phase3.py -q -rfE
+
+  whole-job:
+    # E-01 (06 §10.2): one fresh G-US synthetic job from upload (step 0) to delivered (step 15), every AI task done by
+    # the scripted worker through the real MCP server (no AI). Owner 2026-12-03: whole-job runs on request
+    # ("Run workflow") and every night; the push run leaves them out (pyproject `whole_job`). The test reports
+    # every step not passed, the open escalations and the gate's own words when the job stops.
+    name: whole job, G-US from step 0 to 15 (E-01)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: tivor, POSTGRES_PASSWORD: tivor, POSTGRES_DB: tivor}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tivor" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install every pinned library
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build the .doc reader engine (Apache POI HWPF, services/docread/poi)
+        run: mvn -q -B -f services/docread/poi/pom.xml package
+      - name: Write .env (this run only)
+        run: bash development-and-testing/scripts/ci_env.sh "${{ runner.temp }}"
+      - name: The G-US job, step 0 to 15
+        env:
+          DOCREAD_POI_JAR: ${{ github.workspace }}/services/docread/poi/target/docread-poi.jar
+        run: python -m pytest -m whole_job -rfE -p no:cacheprovider --durations=10 development-and-testing/tests/e2e/test_job_g_us.py

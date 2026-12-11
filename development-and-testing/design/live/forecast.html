@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's coming · Tivor Live</title>
+<meta name="description" content="Tivor Live, What's coming: forecasts refreshed on every checked update, shown as ranges with measured accuracy, risk cards with countdowns, and actions to take now that a person approves.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+<style>
+/* What's coming (chapter 16 §8). Page-only styles, prefixed fc-. Monochrome: greys, hatching, dashes; status by icon and word. */
+.fc-strip { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; line-height: 21px; }
+.fc-strip b { font-weight: 700; }
+.fc-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--ink); border-radius: var(--r-pill); padding: 0 10px; font: 600 12px/22px var(--font-sans); letter-spacing: .02em; white-space: nowrap; }
+.fc-chip--solid { border-style: solid; }
+.fc-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.fc-state i { font-style: normal; font-family: var(--font-glyph); }
+.fc-chart { margin-top: 14px; }
+.fc-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fc-chart .g { stroke: var(--chart-grid); stroke-width: 1; }
+.fc-chart .ax { font: 11px var(--font-mono); fill: var(--chart-axis); }
+.fc-chart .past { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.fc-chart .mid { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 6 4; }
+.fc-chart .mid2 { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 2 3; }
+.fc-chart .band { fill: url(#fc-hatch); stroke: var(--line-strong); stroke-width: 1; }
+.fc-chart .band2 { fill: var(--surface-sunken); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .85; }
+.fc-chart .floor { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.fc-chart .today { stroke: var(--ink-2); stroke-width: 1; }
+.fc-chart .win { stroke: var(--ink); stroke-width: 2; fill: none; }
+.fc-chart .lbl { font: 600 11px var(--font-sans); fill: var(--ink); }
+.fc-chart .lbl2 { font: 11px var(--font-sans); fill: var(--ink-2); }
+.fc-chart .pt { fill: var(--ink); }
+.fc-chart .hatch { stroke: var(--ink-muted); stroke-width: 1; }
+.fc-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.fc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fc-legend svg { flex: none; }
+.fc-cant { border: 1px dashed var(--ink); border-radius: var(--r-2); padding: 16px 18px; background: var(--surface-sunken); }
+.fc-cant b { display: block; font-size: 16px; line-height: 24px; }
+.fc-risks > * + * { margin-top: 16px; }
+.fc-risk { border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); padding: 20px 22px; min-width: 0; }
+.fc-risk--top { border: 2px solid var(--ink); }
+.fc-risk--paused { border-style: dashed; }
+.fc-risk__top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fc-risk__h { font: 700 19px/27px var(--font-sans); margin-top: 8px; }
+.fc-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--r-1); margin-top: 14px; }
+.fc-facts > div { padding: 10px 12px; border-left: 1px solid var(--line); min-width: 0; }
+.fc-facts > div:first-child { border-left: 0; }
+.fc-facts dt { font: 600 11px/16px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.fc-facts dd { margin: 2px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.fc-facts dd .lv-fig { white-space: normal; overflow-wrap: anywhere; }
+.fc-count { font: 700 26px/30px var(--font-mono); }
+.fc-dots { font-family: var(--font-glyph); letter-spacing: 2px; }
+.fc-body > * + * { margin-top: 12px; }
+.fc-opts { counter-reset: o; margin-top: 6px; }
+.fc-opt { border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 14px 16px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; }
+.fc-opt + .fc-opt { margin-top: 10px; }
+.fc-opt--rec { border: 2px solid var(--ink); }
+.fc-opt__n { font: 700 18px/26px var(--font-mono); }
+.fc-opt__t { font-weight: 700; }
+.fc-opt__eff { font-size: 14px; line-height: 21px; border-left: 3px dashed var(--ink); padding-left: 10px; margin-top: 6px; }
+.fc-opt__act { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 10px; }
+.fc-opt__meta { font-size: 13px; color: var(--ink-2); }
+.fc-chosen { border-left: 4px solid var(--ink); padding: 8px 12px; background: var(--surface-sunken); font-size: 14px; }
+.fc-acc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .9fr); border-top: 1px solid var(--line); }
+.fc-acc > div { padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; min-width: 0; }
+.fc-acc .h { font: 600 11px/16px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.fc-acc .mono { font-family: var(--font-mono); font-size: 13px; }
+.fc-acc .miss { font-weight: 700; }
+.fc-list { border-top: 1px solid var(--line); }
+.fc-list > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 21px; align-items: baseline; }
+.fc-wait > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.fc-slider { width: 100%; accent-color: var(--ink); margin: 8px 0 2px; }
+.fc-try-out { border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 12px 14px; margin-top: 10px; }
+.fc-try-out b { font-size: 17px; }
+.fc-watch summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.fc-watch ul { padding-left: 18px; list-style: disc; font-size: 14px; line-height: 22px; }
+.fc-ph { text-decoration: underline dotted var(--ink-muted); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fc-likn { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .fc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fc-facts > div:nth-child(3) { border-left: 0; }
+  .fc-facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .fc-risk { padding: 16px; }
+  .fc-risk__h { font-size: 17px; line-height: 24px; }
+  .fc-acc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fc-acc .h:nth-child(n+3) { display: none; }
+  .fc-acc > div.c3, .fc-acc > div.c4 { border-bottom: 2px solid var(--line-mid); }
+  .fc-list > div { grid-template-columns: minmax(0, 1fr); }
+  .fc-opt { grid-template-columns: 24px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to What's coming</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page lv-page--wide" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+/* Sample data for "What's coming" (chapter 16). Every company, person and figure is made up.
+   Display strings stand for what the server sends (code works out and formats every figure);
+   the plain numbers below are used only to draw the charts. */
+var FC = {
+  us: {
+    summary: '1 risk needs a decision before 9 Nov. 2 more we are watching.',
+    refreshed: 'Refreshed after the 06:10 update today. Next refresh after the next checked update.',
+    calibration: 'On this site, when we said “likely”, it happened 5 of 7 times; “possible”, 3 of 9 times.',
+    series: [
+      { id: 'cash', tab: 'Cash, 13 weeks', name: 'Cash in the bank', grain: 'week', state: 'holding_up',
+        acc: 'Last 8 weeks: actual cash was inside the range 7 times.', accLead: 'the range we showed 4 weeks before each week',
+        method: 'Today’s bank balance, plus the money we know is due in and out, plus a forecast of the rest. It beat simply keeping today’s balance on your own past: when we checked, using only what was known each week, actual cash was inside the range 21 of the last 26 weeks.',
+        next: 'Week of 9 Nov: between $142,000 and $231,000',
+        past: { labels: ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep', '14 Sep', '21 Sep', '2 Oct'], v: [905, 872, 918, 880, 861, 899, 870, 842.3] },
+        fut: { labels: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'],
+          mid: [798, 731, 690, 602, 455, 186, 248, 312, 391, 356, 420, 470, 438],
+          lo: [773, 699, 654, 562, 412, 142, 186, 260, 336, 298, 359, 406, 371],
+          hi: [823, 763, 726, 642, 498, 231, 310, 364, 446, 414, 481, 534, 505] },
+        floor: { v: 250, label: 'Your floor $250,000' }, ticks: [[200, '$200.0K'], [400, '$400.0K'], [600, '$600.0K'], [800, '$800.0K'], [1000, '$1.00M']], lohi: [80, 1060],
+        win: { from: 5, to: 6, n: 1 },
+        rows: [['week of 3 Aug', '$869,000 to $957,000', '$912,000', 1], ['week of 10 Aug', '$861,000 to $949,000', '$905,000', 1], ['week of 17 Aug', '$835,000 to $921,000', '$872,000', 1], ['week of 24 Aug', '$872,000 to $958,000', '$918,000', 1], ['week of 31 Aug', '$842,000 to $931,000', '$880,000', 1],
+          ['week of 7 Sep', '$892,000 to $968,000', '$861,000', 0, 'A customer paid a week later than usual.'], ['week of 14 Sep', '$851,000 to $941,000', '$899,000', 1], ['week of 21 Sep', '$826,000 to $915,000', '$870,000', 1]],
+        rowsBad: [['week of 3 Aug', '$869,000 to $957,000', '$968,000', 0], ['week of 10 Aug', '$861,000 to $949,000', '$905,000', 1], ['week of 17 Aug', '$835,000 to $921,000', '$872,000', 1], ['week of 24 Aug', '$872,000 to $958,000', '$991,000', 0], ['week of 31 Aug', '$842,000 to $931,000', '$812,000', 0],
+          ['week of 7 Sep', '$892,000 to $968,000', '$861,000', 0], ['week of 14 Sep', '$851,000 to $941,000', '$780,000', 0], ['week of 21 Sep', '$826,000 to $915,000', '$869,000', 1]],
+        accBad: 'Last 8 weeks: actual cash was inside the range 3 times.' },
+      { id: 'in', tab: 'Money coming in', name: 'Money coming in from customers', grain: 'week', state: 'holding_up',
+        acc: 'Last 8 weeks: actual money in was inside the range 6 times.', accLead: 'the range we showed 4 weeks before each week',
+        method: 'Each open invoice is expected to be paid the way that customer has paid before, counting invoices still unpaid, plus a forecast of new sales. It beat the simpler ways on your own past.',
+        next: 'Week of 5 Oct: between $301,000 and $403,000',
+        past: { labels: ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep'], v: [310, 265, 402, 288, 251, 377, 296, 238] },
+        fut: { labels: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'],
+          mid: [352, 298, 341, 402, 286, 311, 365, 330, 298, 344, 371, 325, 302],
+          lo: [301, 240, 278, 334, 213, 233, 282, 242, 205, 246, 268, 217, 189],
+          hi: [403, 356, 404, 470, 359, 389, 448, 418, 391, 442, 474, 433, 415] },
+        floor: null, ticks: [[100, '$100.0K'], [200, '$200.0K'], [300, '$300.0K'], [400, '$400.0K'], [500, '$500.0K']], lohi: [80, 520] },
+      { id: 'sales', tab: 'Sales billed', name: 'Sales billed per month', grain: 'month', state: 'holding_up',
+        acc: 'Last 6 months: actual sales were inside the range 5 times.', accLead: 'the range we showed 2 months before each month',
+        method: 'As above, plus the usual pattern of the year: a running average where recent months count more. Chosen because it was closest on your own past.',
+        next: 'October: between $1.61M and $1.79M',
+        past: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'], v: [1580, 1495, 1702, 1655, 1730, 1688, 1610, 1574, 1641] },
+        fut: { labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'], mid: [1702, 1689, 1520, 1498, 1561, 1655], lo: [1612, 1559, 1360, 1313, 1356, 1430], hi: [1792, 1819, 1680, 1683, 1766, 1880] },
+        floor: { v: 1640, label: 'Same months last year (average) $1.64M' }, ticks: [[1300, '$1.30M'], [1500, '$1.50M'], [1700, '$1.70M'], [1900, '$1.90M']], lohi: [1250, 1950] },
+      { id: 'margin', tab: 'Gross margin', name: 'Gross margin per month', grain: 'month', state: 'less_sure',
+        acc: 'Last 6 months: actual margin was inside the range 4 times.', accLead: 'the range we showed 2 months before each month',
+        method: 'If what you pay for materials keeps rising faster than what you charge, margin moves this way. Chosen because it was closest on your own past, but it has been less sure lately.',
+        next: 'November: between 25.0% and 27.8%',
+        past: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'], v: [30.1, 29.6, 29.9, 29.2, 28.8, 28.4, 28.1, 27.6, 27.2] },
+        fut: { labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'], mid: [26.9, 26.4, 25.7, 25.9, 26.2, 26.0], lo: [25.8, 25.0, 24.1, 24.1, 24.2, 23.9], hi: [28.0, 27.8, 27.3, 27.7, 28.2, 28.1] },
+        floor: { v: 29.8, label: 'Same months last year 29.8%' }, ticks: [[24, '24.0%'], [26, '26.0%'], [28, '28.0%'], [30, '30.0%']], lohi: [23, 31.2] },
+      { id: 'stock', tab: 'Stock cover', name: 'Stock cover, bar stock', grain: 'week', state: 'not_yet',
+        acc: '', cantWhy: 'Not enough history yet. Stock counts from your shop-floor system start in the week of 4 May 2026; we need 48 weeks of counts before we can check even a one-week forecast against your past. We expect to start in the week of 5 Apr 2027.',
+        past: { labels: ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep'], v: [6.1, 5.8, 6.4, 5.9, 5.5, 5.7, 5.2, 5.4] }, fut: null, floor: null,
+        ticks: [[4, '4 weeks'], [5, '5 weeks'], [6, '6 weeks'], [7, '7 weeks']], lohi: [3.6, 7.2] }
+    ],
+    others: [
+      ['Cash in the bank, 13 weeks', 'holding_up', 'Inside the range 7 of the last 8 weeks'],
+      ['Money coming in, 13 weeks', 'holding_up', 'Inside the range 6 of the last 8 weeks'],
+      ['Bills due, 13 weeks', 'holding_up', 'Inside the range 8 of the last 8 weeks'],
+      ['Sales billed, 6 months', 'holding_up', 'Inside the range 5 of the last 6 months'],
+      ['Gross margin, 6 months', 'less_sure', 'Inside the range 4 of the last 6 months'],
+      ['Stock cover, bar stock', 'not_yet', 'Not enough history yet (starts week of 5 Apr 2027)'],
+      ['Loan payments, 6 months', 'exact', 'From your loan schedule: exact dates, not a forecast']
+    ],
+    risks: [
+      { id: 'r1', series: 'cash', kind: 'Cash may go below your floor', lik: 'likely', likN: 'in 25 of 26 tests on your past records', urgent: false,
+        headline: 'Forecast: cash may go below your floor of ⟦$250,000⟧ between ⟦the week of 9 Nov⟧ and ⟦the week of 16 Nov⟧.',
+        when: 'Week of 9 Nov to week of 16 Nov', size: '$19,000 to $108,000 below your floor', count: '38', countWord: 'days until the earliest date', actBy: 'Act by 23 Oct to be ready',
+        why: 'Payroll, a loan payment of ⟦$40,500⟧ and the estimated tax payment fall in the same week, while large invoices from ⟦Lakeview Pumps⟧, ⟦Brightwater Pumps⟧ and ⟦Kestrel Ag Equipment⟧ are still unpaid.',
+        assume: ['Customers pay the way they did over their invoices of the last ⟦24⟧ months, counting invoices still unpaid.', 'Payroll and loan payments on their usual dates.', 'No new borrowing.'],
+        acc: 'Last 8 weeks: actual cash was inside the range 7 times.',
+        proof: [{ fig: '$842,300', where: 'Bank balance at 06:10 on 2 Oct · bank feed, matches the ledger’s bank register' }, { fig: '$40,500', where: 'Loan schedule · payment due 15 Nov' }, { fig: '$601,200', where: 'Late invoices · Lakeview Pumps, Brightwater Pumps, Kestrel Ag (QuickBooks, 2 Oct 06:10)' }],
+        owner: 'Dana Ortiz, Finance manager', back: '',
+        options: [
+          { k: 'A', title: 'Agree payment dates for the late invoices this week', what: 'Call ⟦Lakeview Pumps⟧, ⟦Brightwater Pumps⟧ and ⟦Kestrel Ag⟧ and send the payment reminders. Reminder drafts for these invoices are already waiting in Actions.',
+            eff: 'After this, the low point would be between $262,000 and $349,000. Likelihood of going below your floor: unlikely.', meta: 'Fixes the cause · takes 1 to 3 weeks · fits before 9 Nov · creates a plan item and links the 3 reminder drafts',
+            drafts: ['Payment reminder: Lakeview Pumps, invoice 24817', 'Payment reminder: Brightwater Pumps, invoice 24790', 'Payment reminder: Kestrel Ag Equipment, invoice 24802'],
+            tryit: { lever: 'Share of the three late invoices paid by 30 Oct', min: 30, max: 90, step: 10, def: 60, unit: '%', source: 'Your own history: 18 of 29 reminded invoices were paid within 4 weeks (D, last 12 months).',
+              rows: { 30: ['$203,000 to $290,000', 'possible'], 40: ['$222,000 to $309,000', 'possible'], 50: ['$242,000 to $329,000', 'possible'], 60: ['$262,000 to $349,000', 'unlikely'], 70: ['$281,000 to $368,000', 'unlikely'], 80: ['$301,000 to $388,000', 'unlikely'], 90: ['$320,000 to $407,000', 'unlikely'] },
+              base: 186.5 } },
+          { k: 'B', title: 'Talk to your bank about the unused part of your credit line', what: 'Use part of the ⟦$300,000⟧ you have not drawn on the line, for the weeks around the low point.',
+            eff: 'After this, the low point would be between $259,000 and $340,000. Likelihood: unlikely. It costs interest: about $1,900 for 4 weeks at the line’s rate.', meta: 'Buys time · takes 1 to 2 weeks · fits before 9 Nov · creates a to-do (no draft)', drafts: [] },
+          { k: 'C', title: 'Move the steel bar order to ⟦the week of 23 Nov⟧', what: 'Ask the supplier to deliver and bill purchase order ⟦PO-1187⟧ (⟦$96,500⟧) ⟦3 weeks⟧ later.',
+            eff: 'After this, the low point would be between $238,000 and $327,000. Likelihood: possible.', meta: 'Buys time · takes 1 to 2 weeks · fits before 9 Nov · creates a draft request to the supplier for a person to send', drafts: ['Date change request: supplier of PO-1187'] }
+        ],
+        rec: { pick: 'A', strength: 'strong', why: 'Most of the gap comes from invoices that are already more than ⟦60 days⟧ late. Agreeing dates fixes the cause, costs nothing, and the drafts are ready.',
+          proof: [{ fig: '$601,200', where: 'Invoices more than 60 days late (QuickBooks aged receivables, 2 Oct 06:10)' }, { fig: '7 of 8', where: 'Reminded invoices from these customers paid within 4 weeks this year' }],
+          mind: 'If ⟦Lakeview Pumps⟧ says it can only pay after ⟦16 Nov⟧, talking to the bank (B) becomes the stronger option.' } },
+      { id: 'r2', series: 'in', kind: 'Lakeview Pumps may pay late', lik: 'possible', likN: 'going by how this customer paid its last 14 invoices',
+        headline: 'Forecast: ⟦$174,000 to $388,100⟧ of ⟦Lakeview Pumps⟧’ invoices may arrive after ⟦the week of 9 Nov⟧, when your cash is lowest.',
+        when: 'Week of 26 Oct to week of 30 Nov', size: '$174,000 to $388,100 at risk', count: '24', countWord: 'days until the earliest date', actBy: 'Act by 19 Oct',
+        why: '⟦Lakeview Pumps⟧ paid its invoices of the last ⟦24⟧ months between ⟦18 and 75 days⟧ late, and its open invoices are already more than ⟦60 days⟧ late.',
+        assume: ['⟦Lakeview Pumps⟧ keeps paying the way it did over its invoices of the last ⟦24⟧ months, counting those still unpaid.'], acc: 'Last 8 weeks: actual money in was inside the range 6 times.',
+        proof: [{ fig: '$388,100', where: 'Lakeview Pumps · invoices more than 60 days late (QuickBooks, 2 Oct 06:10)' }], owner: 'whoever chases payments', back: 'This has come back 3 times in 6 months. See Plan → Why this keeps coming back.',
+        options: [{ k: 'A', title: 'Agree a payment date with ⟦Lakeview Pumps⟧', what: 'The same reminder draft as the first risk card, option A.', eff: 'After this, the money at risk would be between $0 and $142,000. Likelihood: unlikely.', meta: 'Fixes the cause · 1 to 3 weeks', drafts: ['Payment reminder: Lakeview Pumps, invoice 24817'] }],
+        rec: { pick: 'A', strength: 'strong', why: 'A call to them covers most of the money at risk.', proof: [{ fig: '$388,100', where: 'Lakeview Pumps · more than 60 days late' }], mind: 'If ⟦Lakeview Pumps⟧ has already sent a payment date in writing, this can wait.' } },
+      { id: 'r3', series: 'margin', kind: 'Margin may be squeezed', lik: 'possible', likN: 'in 9 of 20 tests on your past records', lessSure: true,
+        headline: 'Forecast: gross margin in November and December may be ⟦25.0% to 27.8%⟧, below ⟦29.8%⟧ in the same months last year.',
+        when: 'November to December', size: '$38,000 to $96,000 less gross profit', count: '30', countWord: 'days until the earliest date', actBy: 'Act by 15 Oct',
+        why: 'What you pay for steel bar rose in the latest supplier bills, while your selling prices for the same parts did not change.',
+        assume: ['Steel bar prices stay where the latest bills put them.', 'Selling prices stay as they are.'], acc: 'Last 6 months: actual margin was inside the range 4 times.',
+        proof: [{ fig: '+9.4%', where: 'Steel bar price per kg, last four bills vs a year ago (QuickBooks bills)' }, { fig: '27.2%', where: 'Gross margin, September (D)' }], owner: 'whoever sets prices and buys materials', back: '',
+        options: [
+          { k: 'A', title: 'Review prices on the parts that use the most steel bar', what: 'Start with the ⟦12⟧ parts that use most of it.', eff: 'After this, November and December margin would be 26.4% to 29.2%. Likelihood of the squeeze: unlikely.', meta: 'Fixes the cause · 2 to 4 weeks', drafts: [] },
+          { k: 'B', title: 'Get new quotes for steel bar', what: 'Ask other suppliers for quotes.', eff: 'After this, margin would be 25.6% to 28.4%. Likelihood: possible.', meta: 'Fixes part of the cause · 2 to 6 weeks · creates a request-for-quote draft for a person to send', drafts: ['Request for quote: steel bar'] }
+        ],
+        rec: { pick: 'A', strength: 'moderate', why: 'Prices have not moved while costs rose; a review of the parts using most of the steel bar covers most of the gap.', proof: [{ fig: '+9.4%', where: 'Steel bar price per kg' }], mind: 'If the new quotes come in well below the current price, B becomes stronger.' } }
+    ],
+    watching: ['Sales may drop: unlikely in the next 6 months on the figures we can forecast.', 'Bills bunching up in the week of 7 Dec: possible, but smaller than your bunching floor.', 'One customer becoming most of your sales: Lakeview Pumps’ share forecast at 27.0% to 34.0% over the next 6 months, below your limit of 40%.'],
+    waiting: [['Payment reminder: Lakeview Pumps, invoice 24817', 'Waiting for Dana Ortiz to approve'], ['Payment reminder: Brightwater Pumps, invoice 24790', 'Waiting for Dana Ortiz to approve'], ['Payment reminder: Kestrel Ag Equipment, invoice 24802', 'Waiting for Dana Ortiz to approve']],
+    breakText: 'The business changed around the week of 7 Sep: Lakeview Pumps, which made 31.0% of last year’s sales, has placed no new order for 9 weeks (it usually orders every 3 weeks). Dana Ortiz decided on 30 Sep that this is a lasting change.',
+    relearnStart: 'week of 9 Aug 2027'
+  },
+  in: {
+    summary: '1 risk needs a decision before 12 Oct. 2 more we are watching.',
+    refreshed: 'Refreshed after the 06:15 update today. Next refresh after the next checked update.',
+    calibration: 'Not enough past warnings on this site yet to check these words (2 so far).',
+    series: [
+      { id: 'cash', tab: 'Bank limit left, 13 weeks', name: 'Cash-credit limit left', grain: 'week', state: 'holding_up',
+        acc: 'Last 8 weeks: the actual limit left was inside the range 6 times.', accLead: 'the range we showed 4 weeks before each week',
+        method: 'Today’s limit left, plus the money we know is due in and out, plus a forecast of the rest. It beat simply keeping today’s limit left on your own past: when we checked, using only what was known each week, the actual figure was inside the range 19 of the last 26 weeks.',
+        next: 'Week of 12 Oct: between −₹28,90,000 and ₹6,10,000',
+        past: { labels: ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep'], v: [48.0, 41.2, 36.5, 44.1, 30.3, 27.0, 22.4, 16.8] },
+        fut: { labels: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'],
+          mid: [12.5, -11.4, 8.0, 18.0, 26.0, 24.0, 31.0, 36.0, 33.0, 40.0, 44.0, 41.0, 47.0],
+          lo: [4.5, -28.9, -11.0, -2.0, 5.0, 2.0, 8.0, 12.0, 8.0, 14.0, 17.0, 13.0, 18.0],
+          hi: [20.5, 6.1, 27.0, 38.0, 47.0, 46.0, 54.0, 60.0, 58.0, 66.0, 71.0, 69.0, 76.0] },
+        floor: { v: 0, label: 'Your limit: nothing left' }, ticks: [[-30, '−₹30.0 L'], [0, '₹0'], [30, '₹30.0 L'], [60, '₹60.0 L']], lohi: [-36, 80],
+        win: { from: 1, to: 3, n: 1 },
+        rows: [['week of 3 Aug', '₹41.0 L to ₹59.5 L', '₹50.2 L', 1], ['week of 10 Aug', '₹38.0 L to ₹56.0 L', '₹48.0 L', 1], ['week of 17 Aug', '₹35.5 L to ₹53.0 L', '₹41.2 L', 1], ['week of 24 Aug', '₹39.0 L to ₹57.5 L', '₹36.5 L', 0, 'A brand paid its scheme claim two weeks late.'], ['week of 31 Aug', '₹30.0 L to ₹48.5 L', '₹44.1 L', 1],
+          ['week of 7 Sep', '₹31.5 L to ₹50.0 L', '₹30.3 L', 0, 'Festival-season stock was bought a week early.'], ['week of 14 Sep', '₹19.0 L to ₹37.5 L', '₹27.0 L', 1], ['week of 21 Sep', '₹15.5 L to ₹34.0 L', '₹22.4 L', 1]],
+        rowsBad: [['week of 3 Aug', '₹41.0 L to ₹59.5 L', '₹50.2 L', 1], ['week of 10 Aug', '₹38.0 L to ₹56.0 L', '₹48.0 L', 1], ['week of 17 Aug', '₹35.5 L to ₹53.0 L', '₹58.9 L', 0], ['week of 24 Aug', '₹39.0 L to ₹57.5 L', '₹36.5 L', 0], ['week of 31 Aug', '₹30.0 L to ₹48.5 L', '₹22.0 L', 0],
+          ['week of 7 Sep', '₹31.5 L to ₹50.0 L', '₹30.3 L', 0], ['week of 14 Sep', '₹19.0 L to ₹37.5 L', '₹27.0 L', 1], ['week of 21 Sep', '₹15.5 L to ₹34.0 L', '₹41.6 L', 0]],
+        accBad: 'Last 8 weeks: the actual limit left was inside the range 3 times.' },
+      { id: 'in', tab: 'Money coming in', name: 'Money coming in from retailers and brands', grain: 'week', state: 'less_sure',
+        acc: 'Last 8 weeks: actual money in was inside the range 5 times.', accLead: 'the range we showed 4 weeks before each week',
+        method: 'Each open bill is expected to be paid the way that retailer has paid before, counting bills still unpaid; brand claims the way each brand has settled them. It beat the simpler ways on your own past, but has been less sure lately.',
+        next: 'Week of 5 Oct: between ₹18.2 L and ₹31.6 L',
+        past: { labels: ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep'], v: [26.4, 22.1, 30.8, 19.5, 24.9, 21.2, 27.3, 23.0] },
+        fut: { labels: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec'],
+          mid: [24.9, 21.0, 27.5, 30.2, 26.0, 24.4, 28.8, 27.1, 25.0, 29.6, 31.0, 27.4, 26.2],
+          lo: [18.2, 13.9, 19.4, 21.5, 16.8, 14.6, 18.4, 16.2, 13.6, 17.6, 18.5, 14.4, 12.7],
+          hi: [31.6, 28.1, 35.6, 38.9, 35.2, 34.2, 39.2, 38.0, 36.4, 41.6, 43.5, 40.4, 39.7] },
+        floor: null, ticks: [[10, '₹10.0 L'], [20, '₹20.0 L'], [30, '₹30.0 L'], [40, '₹40.0 L']], lohi: [8, 46] },
+      { id: 'kpi', tab: 'Days to collect', name: 'Days to collect from retailers', grain: 'month', state: 'relearning',
+        acc: '', cantWhy: 'The business changed around July 2026: you moved 140 small retailers to cash-and-carry terms. There is not enough history since then to check a monthly forecast: that needs 27 months of figures after the change, so we expect to start again in October 2028. Until then, the weekly forecast of money coming in covers collections.',
+        past: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'], v: [52, 54, 51, 55, 53, 56, 44, 39, 37] }, fut: null, floor: null,
+        ticks: [[30, '30 days'], [40, '40 days'], [50, '50 days'], [60, '60 days']], lohi: [28, 62] }
+    ],
+    others: [
+      ['Bank limit left, 13 weeks', 'holding_up', 'Inside the range 6 of the last 8 weeks'],
+      ['Money coming in, 13 weeks', 'less_sure', 'Inside the range 5 of the last 8 weeks'],
+      ['Bills due, 13 weeks', 'holding_up', 'Inside the range 7 of the last 8 weeks'],
+      ['Sales billed, 6 months', 'holding_up', 'Inside the range 5 of the last 6 months'],
+      ['Stock cover, personal care', 'holding_up', 'Inside the range 6 of the last 8 weeks'],
+      ['Days to collect, 6 months', 'relearning', 'The business changed around July 2026 (starts again October 2028)'],
+      ['GST payments', 'exact', 'From the GST calendar: exact due dates, not a forecast']
+    ],
+    risks: [
+      { id: 'r1', series: 'cash', kind: 'Your bank limit may be exceeded', lik: 'likely', likN: 'in 17 of 26 tests on your past records', urgent: true,
+        headline: 'Forecast: your cash-credit limit may be exceeded between ⟦the week of 12 Oct⟧ and ⟦the week of 26 Oct⟧, by ⟦₹3,10,000 to ₹28,90,000⟧.',
+        when: 'Week of 12 Oct to week of 26 Oct', size: '₹3,10,000 to ₹28,90,000 over your limit', count: '10', countWord: 'days until the earliest date', actBy: 'Act this week',
+        why: 'Payments to brands and the monthly GST payment due on ⟦20 Oct⟧ fall in these weeks, while ⟦₹42,30,000⟧ of brand scheme claims are still unpaid.',
+        assume: ['Retailers pay the way they did over their bills of the last ⟦24⟧ months, counting bills still unpaid.', 'Brands settle scheme claims the way they did this year.', 'GST and brand payments on their usual dates.'],
+        acc: 'Last 8 weeks: the actual limit left was inside the range 6 times.',
+        proof: [{ fig: '₹5,08,20,000', where: 'Cash-credit used, statement 1 Oct (PDF and Excel agree)' }, { fig: '₹5,25,00,000', where: 'Sanction letter · cash-credit limit' }, { fig: '₹42,30,000', where: 'Brand scheme claims open (Tally, 2 Oct 06:15)' }],
+        owner: 'Priya Nair, Partner (finance)', back: '',
+        options: [
+          { k: 'A', title: 'Collect from the retailers more than ⟦45 days⟧ late', what: 'Call them this week; payment reminder drafts would wait in Actions for your approval.',
+            eff: 'After this, the lowest limit left would be between ₹1,90,000 and ₹33,80,000. Likelihood of going over the limit: unlikely.', meta: 'Fixes the cause · takes 1 to 2 weeks · fits before 12 Oct only if started now · creates a plan item and 5 reminder drafts',
+            drafts: ['Payment reminder: Shree Ganesh Stores', 'Payment reminder: Lakshmi Traders', 'Payment reminder: New Bharat Mart', 'Payment reminder: Anand Retail', 'Payment reminder: City Fresh Supermart'],
+            tryit: { lever: 'Share of the late retailers’ money paid by 16 Oct', min: 20, max: 80, step: 10, def: 50, unit: '%', source: 'Your own history: 11 of 20 reminded retailers paid within 3 weeks (D, last 12 months).',
+              rows: { 20: ['−₹14,20,000 to ₹21,30,000', 'possible'], 30: ['−₹9,60,000 to ₹25,40,000', 'possible'], 40: ['−₹3,80,000 to ₹29,60,000', 'possible'], 50: ['₹1,90,000 to ₹33,80,000', 'unlikely'], 60: ['₹5,70,000 to ₹37,60,000', 'unlikely'], 70: ['₹9,40,000 to ₹41,30,000', 'unlikely'], 80: ['₹13,10,000 to ₹45,00,000', 'unlikely'] },
+              base: -11.4 } },
+          { k: 'B', title: 'Move the personal-care brand order to ⟦the week of 26 Oct⟧', what: 'Ask the brand’s team to bill the ⟦₹22,00,000⟧ order ⟦2 weeks⟧ later.',
+            eff: 'After this, the lowest limit left would be between −₹6,90,000 and ₹28,10,000. Likelihood: possible.', meta: 'Buys time · takes days · creates a date change request draft for a person to send', drafts: ['Date change request: personal-care brand order'] },
+          { k: 'C', title: 'Ask your bank about a short-term extra limit', what: 'Talk to your relationship manager about a temporary extra limit for October.',
+            eff: 'Effect depends on what the bank agrees, so we show none.', meta: 'Buys time · 1 to 2 weeks · creates a to-do (no draft)', drafts: [] }
+        ],
+        rec: { pick: 'A', strength: 'strong', why: 'The late retailers owe more than the gap, and reminders have worked for you before: ⟦11 of 20⟧ reminded retailers paid within ⟦3 weeks⟧.',
+          proof: [{ fig: '₹36,40,000', where: 'Retailers more than 45 days late (Tally outstanding report, 2 Oct)' }],
+          mind: 'If the brands confirm they pay the scheme claims before ⟦12 Oct⟧, moving the brand order (B) is enough.' } },
+      { id: 'r2', series: 'in', kind: 'Brand claims may arrive late', lik: 'possible', likN: 'going by how these brands settled their last 9 claims, partly based on similar customers', lessSure: true,
+        headline: 'Forecast: ⟦₹18,60,000 to ₹42,30,000⟧ of brand scheme claims may arrive after ⟦the week of 26 Oct⟧.',
+        when: 'Week of 26 Oct to week of 30 Nov', size: '₹18,60,000 to ₹42,30,000 at risk', count: '24', countWord: 'days until the earliest date', actBy: 'Act by 19 Oct',
+        why: 'The brands concerned settled their latest claims ⟦30 to 55 days⟧ after filing.', assume: ['Brands settle claims the way they did this year.'], acc: 'Last 8 weeks: actual money in was inside the range 5 times.',
+        proof: [{ fig: '₹42,30,000', where: 'Brand scheme claims open (Tally, 2 Oct 06:15)' }], owner: 'whoever files brand claims', back: '',
+        options: [{ k: 'A', title: 'Send the claim papers again and ask for a settlement date', what: 'An email to each brand, drafted for you to send.', eff: 'After this, the money at risk would be between ₹6,10,000 and ₹24,80,000. Likelihood: possible.', meta: 'Fixes part of the cause · 1 to 3 weeks', drafts: ['Claim follow-up: brand scheme claims'] }],
+        rec: { pick: 'A', strength: 'moderate', why: 'A clear settlement date makes the cash forecast firmer.', proof: [{ fig: '₹42,30,000', where: 'Brand scheme claims open' }], mind: 'If a brand has already given a date in writing, this can wait.' } },
+      { id: 'r3', series: 'in', kind: 'Too much money may be tied up in personal-care stock', lik: 'possible', likN: 'in 11 of 26 tests on your past records',
+        headline: 'Forecast: personal-care stock may stay above your usual cover in November, tying up ⟦₹38,00,000 to ₹61,00,000⟧.',
+        when: 'Week of 2 Nov to week of 30 Nov', size: '₹38,00,000 to ₹61,00,000 above usual cover', count: '31', countWord: 'days until the earliest date', actBy: 'Act by 26 Oct',
+        why: 'Festival-season orders arrived early and sales of some brands slowed in September.', assume: ['Sales of these items stay at the September pace.'], acc: 'Last 8 weeks: actual stock cover was inside the range 6 times.',
+        proof: [{ fig: '₹1,42,00,000', where: 'Personal-care stock on hand (Tally stock summary, 2 Oct)' }], owner: 'whoever buys stock', back: '',
+        options: [{ k: 'A', title: 'Slow the next reorders for the slow-selling brands', what: 'Hold the next reorders until stock is back to your usual cover; a to-do for your buyer, for you to approve.', eff: 'After this, money above usual cover would be between ₹9,00,000 and ₹27,00,000. Likelihood: possible.', meta: 'Fixes the cause · days · creates a to-do for your buyer (no message is sent)', drafts: ['To-do for your buyer: hold the next reorders of the slow-selling brands'] }],
+        rec: { pick: 'A', strength: 'moderate', why: 'Smaller reorders bring cover back without stopping supply.', proof: [{ fig: '₹1,42,00,000', where: 'Personal-care stock on hand' }], mind: 'If the brands offer a festival scheme that needs the stock, keep the orders.' } }
+    ],
+    watching: ['GST payment on 20 Nov: covered on the figures we can forecast.', 'Sales may drop in December: unlikely.', 'Bills bunching in the week of 9 Nov: possible, below your bunching floor.'],
+    waiting: [],
+    breakText: 'The business changed around the week of 14 Sep: your main bank account moved to a new branch account, and two months of payments now come through a new account we have only partly read. Priya Nair decided on 1 Oct that this is a lasting change.',
+    relearnStart: 'week of 16 Aug 2027'
+  }
+};
+
+(function () {
+  var esc = LV.esc;
+  var STATE = 'normal', TAB = 'cash', CHOSEN = {}, EXTRA_WAIT = {};
+  var STATE_WORD = { holding_up: ['✓', 'Holding up well'], less_sure: ['!', 'Less sure lately'], unreliable: ['✕', 'Can’t forecast this reliably'], relearning: ['✕', 'Can’t forecast this reliably'], not_yet: ['–', 'Not enough history yet'], exact: ['=', 'Exact, not a forecast'] };
+  var LIK = { likely: ['●●●', 'Likely'], possible: ['●●○', 'Possible'], unlikely: ['●○○', 'Unlikely, but worth knowing'] };
+  var CANT = 'Can’t forecast this reliably from these records.';
+  /* ⟦…⟧ marks a figure, name or count that code filled in from a placeholder inside words an AI helper wrote. */
+  function PH(h) { return h.replace(/⟦([^⟧]*)⟧/g, '<span class="fc-ph" title="Filled in by code">$1</span>'); }
+
+  function fc() { return FC[LV.co()] || FC.us; }
+  function stateOf(s) {
+    if (s.id === 'cash' && STATE === 'unreliable') { return 'unreliable'; }
+    if (s.id === 'cash' && STATE === 'relearning') { return 'relearning'; }
+    return s.state;
+  }
+  function stateWord(k) { var w = STATE_WORD[k] || STATE_WORD.not_yet; return '<span class="fc-state"><i aria-hidden="true">' + w[0] + '</i>' + esc(w[1]) + '</span>'; }
+  function lik(k) { var l = LIK[k]; return '<span class="lv-str"><span class="fc-dots" aria-hidden="true">' + l[0] + '</span>' + esc(l[1]) + '</span>'; }
+
+  /* ---------- the timeline chart (monochrome; the server sends points and strings, the page only draws) */
+  function chart(s, opts) {
+    opts = opts || {};
+    var narrow = !!opts.small || window.innerWidth < 640;
+    var W = narrow ? 400 : 920, H = opts.small ? (narrow ? 240 : 220) : (narrow ? 300 : 300), padL = narrow ? 58 : 64, padR = narrow ? 8 : 18, padT = 18, padB = 62;
+    var past = s.past, fut = (opts.noFuture ? null : s.fut);
+    var n = past.v.length + (fut ? fut.mid.length : 0);
+    var lo = s.lohi[0], hi = s.lohi[1];
+    function X(i) { return padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1)); }
+    function Y(v) { return padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo)); }
+    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(s.name + (fut ? ': past and forecast range' : ': past only')) + '">' +
+      '<defs><pattern id="fc-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--surface-2)"/><line x1="0" y1="0" x2="0" y2="7" class="hatch"/></pattern></defs>';
+    s.ticks.forEach(function (t) { var y = Y(t[0]).toFixed(1); out += '<line class="g" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (padL - 8) + '" y="' + (+y + 4) + '" text-anchor="end">' + esc(t[1]) + '</text>'; });
+    var labels = past.labels.concat(fut ? fut.labels : []);
+    var every = narrow ? (n > 14 ? 4 : 2) : (n > 14 ? 2 : 1);
+    labels.forEach(function (l, i) { if (i % every === 0) { out += '<text class="ax" x="' + X(i).toFixed(1) + '" y="' + (H - 38) + '" text-anchor="middle">' + esc(l) + '</text>'; } });
+    var t0 = past.v.length - 1;
+    // band
+    if (fut) {
+      var top = '', bot = '';
+      var sh = opts.shift || 0, from = opts.shiftFrom == null ? 99 : opts.shiftFrom;
+      fut.mid.forEach(function (m, i) { var d = i >= from ? sh : 0; top += (i ? ' L' : 'M') + X(t0 + 1 + i).toFixed(1) + ' ' + Y(fut.hi[i] + d).toFixed(1); });
+      for (var j = fut.mid.length - 1; j >= 0; j--) { var dd = j >= from ? sh : 0; bot += ' L' + X(t0 + 1 + j).toFixed(1) + ' ' + Y(fut.lo[j] + dd).toFixed(1); }
+      var pl = X(t0).toFixed(1) + ' ' + Y(past.v[t0]).toFixed(1);
+      out += '<path class="' + (opts.shift != null ? 'band2' : 'band') + '" d="M' + pl + ' ' + top.replace(/^M/, 'L') + bot + ' Z"/>';
+      if (opts.shift != null) {
+        var dm = 'M' + pl; fut.mid.forEach(function (m, i) { dm += ' L' + X(t0 + 1 + i).toFixed(1) + ' ' + Y(m).toFixed(1); });
+        out += '<path class="mid2" d="' + dm + '"/>';
+      }
+      var mm = 'M' + pl; fut.mid.forEach(function (m, i) { var d = i >= from ? sh : 0; mm += ' L' + X(t0 + 1 + i).toFixed(1) + ' ' + Y(m + d).toFixed(1); });
+      out += '<path class="mid" d="' + mm + '"/>';
+    }
+    var p = ''; past.v.forEach(function (v, i) { p += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+    out += '<path class="past" d="' + p + '"/>';
+    past.v.forEach(function (v, i) { out += '<circle class="pt" cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.8"/>'; });
+    if (s.floor && s.floor.v >= lo && s.floor.v <= hi) {
+      var fy = Y(s.floor.v).toFixed(1);
+      out += '<line class="floor" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + fy + '" y2="' + fy + '"/><text class="lbl" x="' + (W - padR) + '" y="' + (fy - 6) + '" text-anchor="end">' + esc(s.floor.label) + '</text>';
+    }
+    out += '<line class="today" x1="' + X(t0).toFixed(1) + '" x2="' + X(t0).toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB + 4) + '"/><text class="lbl2" x="' + (X(t0) + 5).toFixed(1) + '" y="' + (padT + 10) + '">Today</text>';
+    if (fut && s.win && !opts.small) {
+      var x1 = X(t0 + 1 + s.win.from) - 8, x2 = X(t0 + 1 + s.win.to) + 8, wy = H - 6;
+      out += '<path class="win" d="M' + x1.toFixed(1) + ' ' + (wy - 6) + ' L' + x1.toFixed(1) + ' ' + wy + ' L' + x2.toFixed(1) + ' ' + wy + ' L' + x2.toFixed(1) + ' ' + (wy - 6) + '"/><text class="lbl" x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (wy - 9) + '" text-anchor="middle">Risk ' + s.win.n + '</text>';
+    }
+    return out + '</svg>';
+  }
+  function legend(s) {
+    return '<div class="fc-legend" aria-hidden="true">' +
+      '<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="2.4"/></svg>What happened</span>' +
+      (s.fut ? '<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"/></svg>Forecast, middle of the range</span>' +
+        '<span><svg width="20" height="12"><rect x="0" y="0" width="20" height="12" fill="none" stroke="currentColor"/><line x1="0" y1="12" x2="12" y2="0" stroke="currentColor"/><line x1="8" y1="12" x2="20" y2="0" stroke="currentColor"/></svg>Forecast range (as wide as our past forecasts missed by)</span>' : '') +
+      (s.floor ? '<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/></svg>' + esc(s.floor.label) + '</span>' : '') +
+      '</div>';
+  }
+
+  /* ---------- sections */
+  function timeline(d) {
+    var f = fc();
+    var s = f.series.filter(function (x) { return x.id === TAB; })[0] || f.series[0];
+    var st = stateOf(s);
+    var tabs = '<div class="lv-tabs" role="tablist" aria-label="Forecasts">' + f.series.map(function (x) {
+      return '<button type="button" role="tab" data-act="tab" data-tab="' + x.id + '" aria-selected="' + (x.id === s.id) + '">' + esc(x.tab) + '</button>';
+    }).join('') + '</div>';
+    var body;
+    if (st === 'holding_up' || st === 'less_sure') {
+      body = '<div class="fc-strip"><span class="fc-chip">Forecast</span><b>' + esc(s.next) + '</b>' + LV.tag('A') + '<span>' + stateWord(st) + '</span></div>' +
+        '<div class="fc-chart">' + chart(s) + '</div>' + legend(s) +
+        '<p class="lv-small" style="margin-top:10px"><b>' + esc(s.acc) + '</b> <span class="lv-ink2">(' + esc(s.accLead) + ')</span>' + (st === 'less_sure' ? ' Less sure lately: treat this range with care.' : '') + '</p>';
+    } else {
+      var why = st === 'unreliable' ? 'Recent forecasts missed too often: ' + s.accBad.replace('Last 8 weeks: ', 'over the last 8 weeks, ').replace(/\.$/, '') + ', and a fresh check against your past agreed. We check again after every update and show it again when it holds up.'
+        : st === 'relearning' && s.id === 'cash' ? f.breakText + ' There is not enough history since then. We expect to start again in the ' + f.relearnStart + '.' : s.cantWhy;
+      body = '<div class="fc-cant" role="note"><b>' + CANT + '</b><span>' + esc(why) + '</span></div>' +
+        '<div class="fc-chart">' + chart(s, { noFuture: true }) + '</div>' + legend({ fut: null, floor: s.floor });
+    }
+    return '<section class="lv-card lv-sec" aria-labelledby="tl-h"><div class="lv-sec__head"><h2 class="lv-h3" id="tl-h">The next weeks and months</h2></div>' + tabs +
+      '<div style="margin-top:14px">' + body + '</div>' +
+      '<p class="lv-xs lv-ink2" style="margin-top:8px">' + esc(f.refreshed) + ' <button type="button" class="lv-link lv-link--sm" data-act="how" data-s="' + s.id + '">How this forecast is made</button></p></section>';
+  }
+
+  function riskCard(r, i, d) {
+    var f = fc();
+    var s = f.series.filter(function (x) { return x.id === r.series; })[0];
+    var paused = s && (stateOf(s) === 'unreliable' || stateOf(s) === 'relearning');
+    var ai = STATE !== 'paused';
+    var ch = CHOSEN[r.id];
+    var head = '<div class="fc-risk__top"><span class="lv-kind' + (r.urgent ? ' lv-kind--urgent' : '') + '"><span class="lv-kind__g" aria-hidden="true">' + (i + 1) + '</span>' + esc(r.kind) + '</span>' +
+      '<span class="fc-chip">Forecast</span>' + (paused ? '<span class="fc-chip fc-chip--solid">Paused</span>' : lik(r.lik)) + (r.urgent && !paused ? '<span class="fc-chip fc-chip--solid">Urgent</span>' : '') + '</div>';
+    if (paused) {
+      return '<article class="fc-risk fc-risk--paused" id="risk-' + (i + 1) + '" tabindex="-1">' + head +
+        '<h3 class="fc-risk__h">' + esc(r.kind) + '</h3><p>Paused: we can’t forecast this reliably right now, so this warning is on hold. ' + CANT + ' We look again after every update.</p></article>';
+    }
+    var facts = '<dl class="fc-facts">' +
+      '<div><dt>Days left</dt><dd><span class="fc-count">' + esc(r.count) + '</span> <span class="lv-small">' + esc(r.countWord) + '</span></dd></div>' +
+      '<div><dt>When</dt><dd>' + esc(r.when) + '</dd></div>' +
+      '<div><dt>How likely</dt><dd>' + esc(LIK[r.lik][1]) + (r.likN ? '<span class="fc-likn">' + esc(r.likN) + '</span>' : '') + '</dd></div>' +
+      '<div><dt>How big</dt><dd><span class="lv-fig lv-fig--a">' + esc(r.size) + '</span> ' + LV.tag('A') + '</dd></div></dl>';
+    var opts = '<div class="fc-opts">' + r.options.map(function (o) {
+      var isRec = ai && o.k === r.rec.pick;
+      return '<div class="fc-opt' + (isRec ? ' fc-opt--rec' : '') + '"><span class="fc-opt__n" aria-hidden="true">' + o.k + '</span><div>' +
+        '<div class="fc-opt__t">' + esc(o.title) + (isRec ? ' <span class="lv-pill" style="margin-left:6px">Our recommendation</span>' : '') + '</div>' +
+        '<p class="lv-small">' + esc(o.what) + '</p>' +
+        '<p class="fc-opt__eff"><b>Forecast with this action, not a promise.</b> ' + esc(o.eff) + '</p>' +
+        '<p class="fc-opt__meta">' + esc(o.meta) + '</p>' +
+        (ch ? '' : '<div class="fc-opt__act">' + (o.tryit ? '<button type="button" class="btn btn--secondary" data-act="try" data-r="' + r.id + '" data-o="' + o.k + '">Try it against the forecast</button>' : '') +
+          '<button type="button" class="lv-link" data-act="choose" data-r="' + r.id + '" data-o="' + o.k + '">Choose this</button></div>') +
+        '</div></div>';
+    }).join('') + '</div>';
+    var rec = ai ? LV.rec({ options: [], pick: r.rec.pick, title: r.options.filter(function (o) { return o.k === r.rec.pick; })[0].title, strength: r.rec.strength, why: r.rec.why, proof: r.rec.proof, mind: r.rec.mind }, { decide: true })
+        .replace('<h4>The options</h4><ul class="lv-opts"></ul>', '')
+      : '<p class="lv-small lv-ink2">Our recommendation needs the AI helpers, which are paused. The options above and their effects are worked out by code and still shown.</p>';
+    var chosenNote = ch ? '<p class="fc-chosen">You chose option ' + esc(ch.k) + ' (“' + esc(ch.title) + '”) today. ' + (ch.drafts.length ? ch.drafts.length + ' draft' + (ch.drafts.length > 1 ? 's are' : ' is') + ' waiting for approval in Actions. ' : 'A to-do was added to your Plan. ') + 'Nothing is sent, paid or written until a named person approves it. <a href="actions.html">Open Actions</a></p>' : '';
+    return PH('<article class="fc-risk' + (i === 0 ? ' fc-risk--top' : '') + '" id="risk-' + (i + 1) + '" tabindex="-1" aria-labelledby="risk-' + (i + 1) + '-h">' + head +
+      '<h3 class="fc-risk__h" id="risk-' + (i + 1) + '-h">' + esc(ai ? r.headline : 'Forecast: ' + r.kind.toLowerCase() + ' in the window shown.') + '</h3>' + facts +
+      '<div class="fc-body" style="margin-top:14px">' +
+        (ai ? '<p><b>Why:</b> ' + esc(r.why) + '</p>' : '<p class="lv-small lv-ink2">Fixed sentence written by code. AI words are paused.</p>') +
+        '<div class="lv-assume"><b>This is a forecast, not a fact. It assumes:</b><ul>' + r.assume.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' +
+        '<p class="lv-small"><b>' + esc(r.acc) + '</b>' + (r.lessSure ? ' This forecast has been less sure lately, so treat the range with care.' : '') + '</p>' +
+        '<p class="lv-small">' + esc(r.actBy) + ' · Who: ' + esc(r.owner) + '</p>' +
+        '<details class="lv-fold"><summary>How we know</summary><div>' + LV.proof(r.proof) + '</div></details>' +
+        chosenNote +
+        '<h4 class="lv-h3" style="margin-top:18px">What you can do now</h4><p class="lv-small lv-ink2">Strongest first. Code worked out each effect on the forecast.</p>' + opts + rec +
+        (r.back ? '<p class="lv-small lv-ink2">' + esc(r.back) + '</p>' : '') +
+        (ch ? '' : '<p class="lv-small"><button type="button" class="lv-link lv-link--sm" data-act="dismiss" data-r="' + r.id + '">This does not need action</button></p>') +
+      '</div></article>');
+  }
+
+  function accuracy(d) {
+    var f = fc();
+    var s = f.series[0];
+    var bad = STATE === 'unreliable';
+    var rows = bad ? s.rowsBad : s.rows;
+    var head = '<div class="h">Week</div><div class="h">Range we showed 4 weeks before</div><div class="h">What happened</div><div class="h">Inside?</div>';
+    var body = rows.map(function (r) {
+      return '<div class="c1">' + esc(r[0]) + '</div><div class="c2 mono">' + esc(r[1]) + '</div><div class="c3 mono">' + esc(r[2]) + '</div>' +
+        '<div class="c4' + (r[3] ? '' : ' miss') + '">' + (r[3] ? LV.st('ok', 'Inside') : LV.st('bad', 'Outside')) + (r[4] ? '<span class="lv-xs lv-ink2" style="display:block">' + esc(r[4]) + '</span>' : '') + '</div>';
+    }).join('');
+    var others = f.others.map(function (o) {
+      var k = o[1]; if (STATE === 'unreliable' && o === f.others[0]) { k = 'unreliable'; o = [o[0], k, s.accBad.replace('Last 8 weeks: ', '').replace(/^\w/, function (c) { return c.toUpperCase(); })]; }
+      if (STATE === 'relearning' && o === f.others[0]) { k = 'relearning'; o = [o[0], k, 'The business changed (starts again ' + f.relearnStart + ')']; }
+      return '<div><b>' + esc(o[0]) + '</b><span>' + stateWord(k) + '</span><span class="lv-ink2">' + esc(o[2]) + '</span></div>';
+    }).join('');
+    return '<section class="lv-card lv-sec" aria-labelledby="acc-h"><div class="lv-sec__head"><h2 class="lv-h3" id="acc-h">Forecast vs what happened</h2></div>' +
+      '<p>We check every forecast against what really happened, after every update. We never claim accuracy we have not measured.</p>' +
+      '<h3 class="lv-h3" style="margin-top:16px">' + esc(s.name) + ': ' + esc(bad ? s.accBad : s.acc) + '</h3>' +
+      '<div class="fc-acc" role="table" aria-label="Range we showed 4 weeks before, and what happened">' + head + body + '</div>' +
+      '<h3 class="lv-h3" style="margin-top:22px">Every forecast on this site</h3><div class="fc-list">' + others + '</div>' +
+      '<p class="lv-small" style="margin-top:14px"><b>How our words held up:</b> ' + esc(f.calibration) + '</p></section>';
+  }
+
+  function waiting() {
+    var f = fc();
+    var list = f.waiting.slice();
+    Object.keys(EXTRA_WAIT).forEach(function (k) { EXTRA_WAIT[k].forEach(function (w) { if (!list.some(function (x) { return x[0] === w; })) { list.push([w, 'Waiting for a named approver']); } }); });
+    return '<section class="lv-card lv-sec" aria-labelledby="wait-h"><div class="lv-sec__head"><h2 class="lv-h3" id="wait-h">Waiting for approval</h2></div>' +
+      (list.length ? '<div class="fc-wait">' + list.map(function (w) { return '<div><b>' + esc(w[0]) + '</b><span class="lv-ink2">' + esc(w[1]) + '</span></div>'; }).join('') + '</div>' : '<p class="lv-ink2">Nothing from this page is waiting yet.</p>') +
+      '<p class="lv-xs lv-ink2" style="margin-top:10px">Nothing is sent, paid or written to your systems until a named person approves it in Actions. <a href="actions.html">Open Actions</a></p></section>';
+  }
+
+  function render(d) {
+    var f = fc();
+    var states = '<div class="lv-quiet" role="group" aria-label="Sample states"><span>Sample states:</span><span class="lv-seg">' +
+      [['normal', 'Normal'], ['unreliable', 'Can’t forecast reliably'], ['relearning', 'Re-learning after a change'], ['paused', 'AI helpers paused']].map(function (s) {
+        return '<button type="button" data-act="state" data-state="' + s[0] + '" aria-pressed="' + (STATE === s[0]) + '">' + s[1] + '</button>';
+      }).join('') + '</span></div>';
+    var risks = f.risks;
+    var banner = STATE === 'paused' ? '<div class="lv-banner"><span aria-hidden="true" class="lv-note__i">!</span><div><b>AI helpers are paused. Forecasts and risks are still worked out by code, as of ' + esc(d.asOf) + '.</b><span class="lv-small">Cards use fixed sentences written by code. Recommendations come back when the AI helpers do.</span></div></div>' : '';
+    return LV.head({ eyebrow: 'What’s coming · ' + d.today, title: 'What’s coming in the next 13 weeks', lede: esc(f.summary), action: LV.big('Deal with the nearest risk', 'first') }) +
+      states + banner +
+      '<p class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span>Every line on this page is a forecast worked out by code from your checked figures, refreshed after every update. Forecast, not a promise. Tags: ' + LV.tag('V') + ' verified, ' + LV.tag('D') + ' derived, ' + LV.tag('A') + ' forecast or assumption.</span></p>' +
+      timeline(d) +
+      '<section aria-labelledby="risks-h"><div class="lv-sec__head"><h2 class="lv-h2" id="risks-h">Risks coming, nearest first</h2></div><div class="fc-risks">' + risks.map(function (r, i) { return riskCard(r, i, d); }).join('') + '</div>' +
+      '<details class="fc-watch lv-card" style="margin-top:16px"><summary>What we are watching (not worrying yet)</summary><ul>' + f.watching.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></details></section>' +
+      waiting() + accuracy(d) +
+      '<p class="lv-small lv-ink2">Risk cards are worded by the AI helper that watches forecasts; the actions are explained by the AI helper that keeps the plan moving. Code works out every figure, and a separate check reads every card before you see it. In the words an AI helper wrote, every figure, name and count (dotted underline) was filled in by code. <a href="agents.html">About the AI helpers</a> · <a href="briefing.html">Briefing</a> · <a href="alerts.html">Alerts</a></p>';
+  }
+
+  /* The shared nav (assets/live.js NAV) lists this app after Briefing (chapter 16 §15 applied). */
+
+  function findRisk(id) { return fc().risks.filter(function (r) { return r.id === id; })[0]; }
+  function findOpt(r, k) { return r.options.filter(function (o) { return o.k === k; })[0]; }
+
+  LV.on('state', function (el) { STATE = el.getAttribute('data-state'); LV.rerender(); var b = LV.$('[data-act="state"][data-state="' + STATE + '"]'); if (b) { b.focus(); } });
+  LV.on('tab', function (el) { TAB = el.getAttribute('data-tab'); LV.rerender(); var b = LV.$('[data-act="tab"][data-tab="' + TAB + '"]'); if (b) { b.focus(); } });
+  LV.on('first', function () { var f = LV.$('#risk-1'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.focus({ preventScroll: true }); } });
+  LV.on('how', function (el) {
+    var s = fc().series.filter(function (x) { return x.id === el.getAttribute('data-s'); })[0];
+    LV.modal({ title: 'How this forecast is made', body: '<p><b>' + esc(s.name) + '</b></p><p>' + esc(s.method || s.cantWhy) + '</p>' +
+      '<p class="lv-small">We try several simple ways on your own past: we pretend to stand at each past week, forecast forward using only what was known then, and check how close each way got. The range we would have shown on each past date is built only from misses already known by then, and the way we would have used is the one that had been best before that date, so the check tests what we actually do. A detailed way is used only if it beats simply repeating the latest figure. If another way becomes closer for long enough, we switch and tell you here.</p>' +
+      '<p class="lv-small">Not forecast: anything built on an assumption, anything typed by a person, payroll details for people without the payroll flag.</p>' +
+      '<div class="lv-techbox" data-technical><p class="lv-xs">Technical names: rolling-origin back-test with sequential ranges (each past range from errors whose targets were known at that origin; warm-up of 9 errors) and nested selection (champion at each origin chosen from earlier scores only); 80% range by the (n+1) order-statistic rule on the champion’s last 26 errors; likelihood from error replays; champion chosen by interval score with a 5% switch margin over 2 runs, and only when it beats the naive yardsticks.</p></div>' });
+  });
+  LV.on('try', function (el) {
+    var r = findRisk(el.getAttribute('data-r')), o = findOpt(r, el.getAttribute('data-o')), t = o.tryit;
+    var s = fc().series.filter(function (x) { return x.id === r.series; })[0];
+    function out(v) {
+      var row = t.rows[v];
+      return '<p><b>' + esc(t.lever) + ': ' + v + t.unit + '</b></p><div class="fc-try-out"><p>Forecast with this action, not a promise. Lowest point: <b>' + esc(row[0]) + '</b> ' + LV.tag('A') + '</p><p>Likelihood of the risk: ' + lik(row[1]) + '</p></div>';
+    }
+    function shiftFor(v) { var mids = { us: { 30: 246.5, 40: 265.5, 50: 285.5, 60: 305.5, 70: 324.5, 80: 344.5, 90: 363.5 }, in: { 20: 3.55, 30: 7.9, 40: 12.9, 50: 17.85, 60: 21.65, 70: 25.35, 80: 29.05 } }[LV.co()] || {}; return (mids[v] || t.base) - t.base; }
+    LV.modal({ title: 'Try it against the forecast', ok: 'Done', cancel: 'Close',
+      body: '<p class="lv-small">' + PH(esc(o.title)) + '. Move the assumption; code works out the forecast again with this action. Nothing is chosen or sent.</p>' +
+        '<label for="fc-sl" class="lv-small"><b>' + esc(t.lever) + '</b> (an assumption you can change)</label>' +
+        '<input id="fc-sl" class="fc-slider" type="range" min="' + t.min + '" max="' + t.max + '" step="' + t.step + '" value="' + t.def + '" aria-describedby="fc-sl-s">' +
+        '<p class="lv-xs lv-ink2" id="fc-sl-s">Allowed range ' + t.min + t.unit + ' to ' + t.max + t.unit + '. Source: ' + esc(t.source) + '</p>' +
+        '<div id="fc-try-res" aria-live="polite">' + out(t.def) + '</div><div class="fc-chart" id="fc-try-ch">' + chart(s, { small: true, shift: shiftFor(t.def), shiftFrom: 3 }) + '</div>' +
+        '<p class="lv-xs lv-ink2">Dotted line: the forecast without the action. Shaded band: the forecast with it.</p>',
+      onOpen: function (m) {
+        var sl = LV.$('#fc-sl', m);
+        sl.addEventListener('input', function () { var v = +sl.value; LV.$('#fc-try-res', m).innerHTML = out(v); LV.$('#fc-try-ch', m).innerHTML = chart(s, { small: true, shift: shiftFor(v), shiftFrom: 3 }); });
+      } });
+  });
+  LV.on('choose', function (el) {
+    var r = findRisk(el.getAttribute('data-r')), o = findOpt(r, el.getAttribute('data-o'));
+    var differs = o.k !== r.rec.pick;
+    LV.modal({ title: 'Confirm your choice', ok: 'Confirm',
+      body: '<p><b>' + esc(r.kind) + '</b></p><p>You are choosing option ' + esc(o.k) + ': “' + PH(esc(o.title)) + '”.</p>' +
+        '<ul class="lv-bul"><li>A plan item is added, owned by ' + esc(r.owner) + ', to finish by ' + esc(r.actBy.replace(/^Act (by )?/, '').replace(' to be ready', '')) + '.</li>' +
+        (o.drafts.length ? '<li>' + o.drafts.length + ' draft' + (o.drafts.length > 1 ? 's go' : ' goes') + ' to Actions: ' + esc(o.drafts.join('; ')) + '. Each waits for a named approver.</li>' : '<li>No draft: this is a to-do for a person.</li>') +
+        '<li>Nothing is sent, paid or written to your systems by choosing.</li></ul>' +
+        (differs ? '<div class="lv-field"><label for="fc-why">This differs from our recommendation. Your reason (kept in the activity log)</label><textarea id="fc-why" class="lv-textarea"></textarea><span class="lv-err" id="fc-why-e" role="alert"></span></div>' : ''),
+      onOk: function (m) {
+        if (differs) { var t = (LV.$('#fc-why', m).value || '').trim(); if (!t) { LV.$('#fc-why-e', m).textContent = 'Please write a short reason.'; LV.$('#fc-why', m).focus(); return false; } }
+        CHOSEN[r.id] = { k: o.k, title: o.title, drafts: o.drafts };
+        EXTRA_WAIT[r.id] = o.drafts;
+        LV.toast(o.drafts.length ? 'Choice saved. ' + o.drafts.length + ' draft' + (o.drafts.length > 1 ? 's are' : ' is') + ' waiting for approval in Actions. Nothing is sent until a named person approves.' : 'Choice saved. A to-do was added to your Plan.');
+        setTimeout(LV.rerender, 0);
+        return true;
+      } });
+  });
+  LV.on('dismiss', function (el) {
+    var r = findRisk(el.getAttribute('data-r'));
+    LV.reason({ title: 'This does not need action', body: '<p><b>' + esc(r.kind) + '</b></p><p class="lv-small">We raise it again only if it gets worse: more likely, sooner or bigger.</p>',
+      legend: 'Why', choices: ['We accept this risk', 'We know something Live does not', 'The data behind it is wrong', 'Not useful'], label: 'Note', required: true, ok: 'Set it aside',
+      onOk: function () { LV.toast('Set aside, with your note. It comes back only if it gets worse.'); } });
+  });
+
+  var lastNarrow = window.innerWidth < 640;
+  LV.page('forecast', render, { title: 'What’s coming', onResize: function () { var nw = window.innerWidth < 640; if (nw !== lastNarrow) { lastNarrow = nw; LV.rerender(); } } });
+  // the shared shell is drawn before "after" on site switches too; re-add the link after a full refresh
+})();
+</script>
+</body>
+</html>

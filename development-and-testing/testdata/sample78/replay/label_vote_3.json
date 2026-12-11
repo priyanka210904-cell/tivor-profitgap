@@ -1,0 +1,56 @@
+{
+ "note": "Recorded stand-in for a fresh AI session (synthetic).",
+ "submission": {
+  "basis": "Each category follows from the counterparty name quoted.",
+  "canaries_seen": [],
+  "model_self_report": "replay-fixture",
+  "votes": [
+   {
+    "category": "professional_fees",
+    "party_key": "PK-0002",
+    "reason_quote": "BRIGHTLINE ACCOUNTING"
+   },
+   {
+    "category": "capital_spend",
+    "party_key": "PK-0006",
+    "reason_quote": "FIXIT MECHANICAL"
+   },
+   {
+    "category": "CANNOT_DETERMINE",
+    "party_key": "PK-0009",
+    "reason_quote": "GREENLEAF RECYCLING"
+   },
+   {
+    "category": "customer_receipts",
+    "party_key": "PK-0010",
+    "reason_quote": "HARBOR DELI CO"
+   },
+   {
+    "category": "owner_drawings",
+    "party_key": "PK-0012",
+    "reason_quote": "JORDAN RIVERS"
+   },
+   {
+    "category": "insurance",
+    "party_key": "PK-0013",
+    "reason_quote": "LAKESIDE INSURANCE"
+   },
+   {
+    "category": "taxes_paid",
+    "party_key": "PK-0017",
+    "reason_quote": "OHIO DEPT OF TAXATION"
+   },
+   {
+    "category": "CANNOT_DETERMINE",
+    "party_key": "PK-0020",
+    "reason_quote": "RIVERBEND TRADERS"
+   },
+   {
+    "category": "customer_receipts",
+    "party_key": "PK-0022",
+    "reason_quote": "STATE OF OHIO GRANT PROGRAM"
+   }
+  ]
+ },
+ "task_kind": "label_vote_3"
+}

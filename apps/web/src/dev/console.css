@@ -1,0 +1,30 @@
+/* Console-only styles for step 7. Monochrome: colours come from tokens.css (CLAUDE.md U4). */
+.small { font-size: 13px; }
+.tag { display: inline-block; margin-left: var(--sp-2); padding: 0 var(--sp-2); border: 1px dashed var(--line-strong);
+       border-radius: var(--r-1); font-size: 12px; color: var(--ink-muted); }
+.step7 { border-top: 1px solid var(--line-mid); margin-top: var(--sp-4); padding-top: var(--sp-2); }
+.step7 h3 { font-size: 15px; margin: var(--sp-4) 0 var(--sp-2); }
+.status { font-weight: 600; }
+.checks { list-style: none; padding: 0; }
+.checks li { padding: var(--sp-1) 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+th.num { text-align: right; }
+tr.total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
+.question { border: 1px solid var(--line); border-radius: var(--r-2); padding: var(--sp-3); margin-bottom: var(--sp-3); background: var(--surface-2); }
+.question .q { font-weight: 600; margin-top: 0; }
+.rec { border-left: 3px solid var(--line-strong); padding-left: var(--sp-3); margin: var(--sp-2) 0; }
+.rec p, .rec ul { margin: var(--sp-1) 0; }
+.choices label { display: block; padding: var(--sp-1) 0; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; margin-top: var(--sp-2); padding: var(--sp-2);
+           border: 1px solid var(--line-mid); border-radius: var(--r-1); background: var(--surface); color: var(--ink); }
+select { font: inherit; }
+button.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
+button.secondary:hover { background: var(--surface-sunken); }
+button[disabled] { opacity: 0.6; cursor: default; }
+.answered { font-weight: 600; }
+.error:empty { display: none; }
+.error { font-weight: 600; }
+.effect { display: block; margin-left: var(--sp-5); font-size: 13px; color: var(--ink-2); }
+.timed-out { font-weight: 600; border-left: 3px dashed var(--line-strong); padding-left: var(--sp-3); }
+.trust { display: block; font-family: var(--font-sans); font-size: 11px; color: var(--ink-muted); }

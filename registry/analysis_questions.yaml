@@ -1,0 +1,98 @@
+# registry/analysis_questions.yaml — the fixed analysis-question catalogue (04 §12.2 item 2, §12.4).
+# DRAFT (04 §12.4): drafted by Claude Code, approved by the owner at OC-4 before Phase 6.
+# Issue-tree leaves cite these as `aq:<id>`. The 7 mandatory questions of 04 §12.2 item 5 carry the fixed ids.
+# Areas analysed fully in v1 (M1, M2, M3, M4, M6, M11) hold 8-15 questions each; other areas hold the mandatory set only,
+# except M9, which holds the customer-concentration question that invoice data can answer (added 2026-10, draft).
+# `metric_ids` are the registry metrics that answer the question (none = a question for the person or a gap).
+# Closes PD-18 (docs/88 §6): leaves no longer fall back to free text when a catalogue entry fits.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+
+questions:
+  # ---------------------------------------------------------------- mandatory (04 §12.2 item 5; R-046)
+  - {id: aq_cash_from, area: ALL, mandatory: true, question: "Where did the cash come from in each period?", metric_ids: [opening_cash, customer_collections, financing_in, money_in]}
+  - {id: aq_cash_to, area: ALL, mandatory: true, question: "Where did the cash go in each period?", metric_ids: [operating_spend, interest_cost, financing_out, capex, owner_draws, unsorted_out, closing_cash]}
+  - {id: aq_debt_funding, area: ALL, mandatory: true, question: "What funded each debt repayment?", metric_ids: [financing_out, net_borrowing_flow, after_interest_cash]}
+  - {id: aq_customers_paid, area: ALL, mandatory: true, question: "Which customers actually paid, and was every sale collected?", metric_ids: [customer_collections, unmatched_receipts, net_sales]}
+  - {id: aq_loan_balance, area: ALL, mandatory: true, question: "What is the real loan balance?", metric_ids: [debt_outstanding, net_borrowing_flow]}
+  - {id: aq_export_proceeds, area: ALL, mandatory: true, question: "Where do export proceeds land? (exporters only)", metric_ids: [], applies_when: exporter}
+  - {id: aq_cannot_show, area: ALL, mandatory: true, question: "What can't the data show?", metric_ids: []}
+
+  # ---------------------------------------------------------------- M1 Profitability
+  - {id: aq_m1_01, area: M1, mandatory: false, question: "Did the result before interest rise or fall with sales?", metric_ids: [operating_margin, margin_before_interest_pct, net_sales]}
+  - {id: aq_m1_02, area: M1, mandatory: false, question: "Which cost lines grew faster than sales?", metric_ids: [food_cost_pct, labor_cost_pct, delivery_commission_pct_of_sales, rent_pct_of_sales, utilities_pct_of_sales, other_overheads_pct_of_sales]}
+  - {id: aq_m1_03, area: M1, mandatory: false, question: "Did food and drink cost take a bigger share of sales?", metric_ids: [food_cost_pct, food_and_drink_purchases]}
+  - {id: aq_m1_04, area: M1, mandatory: false, question: "Did labor cost take a bigger share of sales?", metric_ids: [labor_cost_pct, labor_cost]}
+  - {id: aq_m1_05, area: M1, mandatory: false, question: "Did prime cost (food, drink and labor) rise as a share of sales?", metric_ids: [prime_cost_pct]}
+  - {id: aq_m1_06, area: M1, mandatory: false, question: "Did the sales mix move to channels that keep less of each sale?", metric_ids: [delivery_share, delivery_commission_rate, delivery_commission_pct_of_sales]}
+  - {id: aq_m1_07, area: M1, mandatory: false, question: "Did fees taken before payout grow as a share of sales?", metric_ids: [card_fee_rate, delivery_commission_pct_of_sales]}
+  - {id: aq_m1_08, area: M1, mandatory: false, question: "What was the result after interest in each full year?", metric_ids: [pl_after_interest, interest_cost]}
+  - {id: aq_m1_09, area: M1, mandatory: false, question: "Did fixed costs fall as a share of sales as sales grew?", metric_ids: [rent_pct_of_sales, utilities_pct_of_sales, other_overheads_pct_of_sales]}
+  - {id: aq_m1_10, area: M1, mandatory: false, question: "Does a new location earn its costs yet?", metric_ids: [], needs: "location-level costs"}
+  - {id: aq_m1_11, area: M1, mandatory: false, question: "Did the gross margin (sales minus goods and materials bought) shrink?", metric_ids: [gross_margin_pct, gross_margin, goods_purchased_pct_of_sales]}
+  - {id: aq_m1_12, area: M1, mandatory: false, question: "Did contractors take a bigger share of sales?", metric_ids: [contractor_cost_pct]}
+  - {id: aq_m1_13, area: M1, mandatory: false, question: "Was more billed work credited back or written off?", metric_ids: [credit_note_pct, credit_notes]}
+
+  # ---------------------------------------------------------------- M2 Cash & working capital
+  - {id: aq_m2_01, area: M2, mandatory: false, question: "How did the bank balance move from the start to the end of each period?", metric_ids: [opening_cash, closing_cash, net_cash_change]}
+  - {id: aq_m2_02, area: M2, mandatory: false, question: "Did the business generate cash from running the restaurants after interest?", metric_ids: [after_interest_cash]}
+  - {id: aq_m2_03, area: M2, mandatory: false, question: "How much cash went into fit-out and equipment, and how was it paid for?", metric_ids: [capex, financing_in]}
+  - {id: aq_m2_04, area: M2, mandatory: false, question: "How much cash went to loan principal?", metric_ids: [financing_out, net_borrowing_flow]}
+  - {id: aq_m2_05, area: M2, mandatory: false, question: "How much did the owner take out?", metric_ids: [owner_draws]}
+  - {id: aq_m2_06, area: M2, mandatory: false, question: "How many days of spending does the bank balance cover?", metric_ids: [cash_buffer_days]}
+  - {id: aq_m2_07, area: M2, mandatory: false, question: "Was any money paid out twice or by mistake?", metric_ids: [duplicate_payment_amount, duplicate_payment_count]}
+  - {id: aq_m2_08, area: M2, mandatory: false, question: "Is any money in or out still unexplained?", metric_ids: [unsorted_out, unmatched_receipts]}
+  - {id: aq_m2_09, area: M2, mandatory: false, question: "Are suppliers being paid on time or early?", metric_ids: [bills_paid_late_share, days_payables_outstanding]}
+  - {id: aq_m2_10, area: M2, mandatory: false, question: "Are customers taking longer to pay, and how much is overdue?", metric_ids: [days_sales_outstanding, receivables_open, receivables_overdue, receivables_overdue_share]}
+  - {id: aq_m2_11, area: M2, mandatory: false, question: "Did buying run ahead of sales, so that cash went into stock?", metric_ids: [stock_build_up_proxy, goods_purchased_pct_of_sales, stock_change]}
+  - {id: aq_m2_12, area: M2, mandatory: false, question: "How much GST or sales tax was paid to the government, and were there late-payment interest or penalties?", metric_ids: [tax_paid_to_government, tax_penalties, tax_on_sales, tax_on_purchases]}
+  - {id: aq_m2_13, area: M2, mandatory: false, question: "Were there one-off receipts (such as asset sales) that are not sales?", metric_ids: [asset_sale_proceeds, other_receipts]}
+  - {id: aq_m2_14, area: M2, mandatory: false, question: "Did the owner take out more than the business generated?", metric_ids: [cash_after_owner_draws, owner_draws, after_interest_cash]}
+
+  # ---------------------------------------------------------------- M3 Pricing
+  - {id: aq_m3_01, area: M3, mandatory: false, question: "Did the average check keep up with food cost?", metric_ids: [avg_check, food_cost_pct]}
+  - {id: aq_m3_02, area: M3, mandatory: false, question: "Are delivery prices set to cover the app commission?", metric_ids: [delivery_commission_rate], needs: "delivery menu prices"}
+  - {id: aq_m3_03, area: M3, mandatory: false, question: "Did menu prices change when supplier prices changed?", metric_ids: [], needs: "item-level sales (menu prices)"}
+  - {id: aq_m3_04, area: M3, mandatory: false, question: "Which dishes earn the least after food cost?", metric_ids: [], needs: "item-level sales and recipe costs"}
+  - {id: aq_m3_05, area: M3, mandatory: false, question: "Did discounts or comps grow?", metric_ids: [], needs: "discount lines"}
+  - {id: aq_m3_06, area: M3, mandatory: false, question: "Did covers fall when prices rose?", metric_ids: [covers, avg_check]}
+  - {id: aq_m3_07, area: M3, mandatory: false, question: "Is the card processing rate in line with the agreement?", metric_ids: [card_fee_rate]}
+  - {id: aq_m3_08, area: M3, mandatory: false, question: "Did the delivery commission rate change?", metric_ids: [delivery_commission_rate]}
+  - {id: aq_m3_09, area: M3, mandatory: false, question: "Were rises in what goods and materials cost passed on in selling prices?", metric_ids: [gross_margin_pct, goods_purchased_pct_of_sales], needs: "price lists or item-level invoices for the exact price per unit"}
+
+  # ---------------------------------------------------------------- M4 Cost reduction
+  - {id: aq_m4_01, area: M4, mandatory: false, question: "Which spending categories grew fastest?", metric_ids: [category_out]}
+  - {id: aq_m4_02, area: M4, mandatory: false, question: "Did one supplier's prices drive food cost?", metric_ids: [food_and_drink_purchases], needs: "supplier price per unit"}
+  - {id: aq_m4_03, area: M4, mandatory: false, question: "Did overtime grow as a share of pay?", metric_ids: [overtime_share, overtime_hours_share]}
+  - {id: aq_m4_04, area: M4, mandatory: false, question: "Did hours paid follow sales?", metric_ids: [sales_per_labor_hour, labor_hours]}
+  - {id: aq_m4_05, area: M4, mandatory: false, question: "Were any bills paid twice?", metric_ids: [duplicate_payment_amount]}
+  - {id: aq_m4_06, area: M4, mandatory: false, question: "Did rent and utilities grow faster than sales?", metric_ids: [rent_pct_of_sales, utilities_pct_of_sales]}
+  - {id: aq_m4_07, area: M4, mandatory: false, question: "Did repairs, marketing, linen, software and insurance grow faster than sales?", metric_ids: [other_overheads_pct_of_sales]}
+  - {id: aq_m4_08, area: M4, mandatory: false, question: "Is the card processing rate rising?", metric_ids: [card_fee_rate]}
+  - {id: aq_m4_09, area: M4, mandatory: false, question: "Is food being wasted?", metric_ids: [], needs: "stock counts and waste logs"}
+
+  # ---------------------------------------------------------------- M6 Operations and supply chain (kitchen, rota, suppliers)
+  - {id: aq_m6_01, area: M6, mandatory: false, question: "Do staff hours follow the days and weeks that are busy?", metric_ids: [sales_per_labor_hour], needs: "hours by shift"}
+  - {id: aq_m6_02, area: M6, mandatory: false, question: "Is overtime covering for too few scheduled hours?", metric_ids: [overtime_hours_share, overtime_share]}
+  - {id: aq_m6_03, area: M6, mandatory: false, question: "How much food and drink is bought for each sale?", metric_ids: [food_cost_pct]}
+  - {id: aq_m6_04, area: M6, mandatory: false, question: "Which supplier takes the largest share of food spend?", metric_ids: [], needs: "supplier_share metric"}
+  - {id: aq_m6_05, area: M6, mandatory: false, question: "Is stock on hand rising or falling?", metric_ids: [], needs: "stock counts"}
+  - {id: aq_m6_06, area: M6, mandatory: false, question: "Are delivery orders prepared at the same cost as in-store orders?", metric_ids: [], needs: "item-level sales by channel"}
+  - {id: aq_m6_07, area: M6, mandatory: false, question: "Are repairs a sign of equipment that needs replacing?", metric_ids: [category_out]}
+  - {id: aq_m6_08, area: M6, mandatory: false, question: "Did a new location need more hours per sale while it ramped up?", metric_ids: [sales_per_labor_hour], needs: "hours by location"}
+
+  # ---------------------------------------------------------------- M11 Turnaround
+  - {id: aq_m11_01, area: M11, mandatory: false, question: "How many days of spending does the cash cover now?", metric_ids: [cash_buffer_days, closing_cash]}
+  - {id: aq_m11_02, area: M11, mandatory: false, question: "Is the business generating or burning cash before loan repayments?", metric_ids: [after_interest_cash]}
+  - {id: aq_m11_03, area: M11, mandatory: false, question: "Can the loan payments be met from what the business generates?", metric_ids: [after_interest_cash, financing_out, interest_cost]}
+  - {id: aq_m11_04, area: M11, mandatory: false, question: "What could free cash fastest?", metric_ids: [duplicate_payment_amount, owner_draws, overtime_pay]}
+  - {id: aq_m11_05, area: M11, mandatory: false, question: "What is owed to the lender?", metric_ids: [debt_outstanding]}
+  - {id: aq_m11_06, area: M11, mandatory: false, question: "Which costs can be stopped without hurting sales?", metric_ids: [category_out]}
+  - {id: aq_m11_07, area: M11, mandatory: false, question: "Is the most recent quarter better or worse than the same quarter a year earlier?", metric_ids: [margin_before_interest_pct], needs: "same quarter of the prior year as a period"}
+  - {id: aq_m11_08, area: M11, mandatory: false, question: "What payments are due in the next three months?", metric_ids: [], needs: "open bills and the loan schedule (step 10c)"}
+
+  # ---------------------------------------------------------------- M9 Risk & concentration (invoice data only)
+  - {id: aq_m9_01, area: M9, mandatory: false, question: "Does one customer account for a large share of sales, and does that customer pay on time?", metric_ids: [top_customer_share, top_customer_sales, receivables_overdue_share, days_sales_outstanding]}

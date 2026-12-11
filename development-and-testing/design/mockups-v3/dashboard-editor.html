@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the dashboard · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script>
+  /* The job's industry pack is read from the same file the client dashboard uses.
+     A tiny stand-in for PGD.add keeps it, without loading the whole dashboard engine. */
+  window.PGD = window.PGD || { specs: {}, add: function (s) { this.specs[s.id] = s; } };
+</script>
+<script src="../dashboards/specs/agro_exports.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  /* dashboard-editor.html. The page is wider than 960px (up to 1200px) only because it holds a
+     dashboard preview, and dashboards may be 1200px wide (design/dashboards/SPEC.md section 1). */
+  .e-page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .e-back { display: inline-block; margin-bottom: 20px; color: var(--ink-2); font-size: 15px; }
+  .e-page h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; }
+  .e-lede { margin-top: 8px; color: var(--ink-2); max-width: 70ch; }
+  .e-job { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+  .e-job b { color: var(--ink); }
+  .e-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; margin-top: 32px; align-items: start; }
+  .e-h2 { font: 600 20px/28px var(--font-sans); margin-bottom: 10px; }
+  .e-fixed { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); }
+  .e-fixed li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; font-size: 14px; line-height: 20px; color: var(--ink-2); border-top: 1px solid var(--line); }
+  .e-fixed li:first-child { border-top: 0; }
+  .e-fixed li.is-ev { color: var(--ink); font-weight: 700; background: var(--surface); }
+  .e-fixed small { color: var(--ink-muted); font-size: 12px; white-space: nowrap; }
+  .e-sec { margin-top: 28px; }
+  .e-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .e-row { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 12px 14px; background: var(--surface); }
+  .e-row.is-main { border: 2px solid var(--ink); padding: 11px 13px; }
+  .e-row.is-moved { box-shadow: inset 4px 0 0 var(--ink); }
+  .e-row__top { display: flex; gap: 10px; align-items: flex-start; }
+  .e-row__n { flex: none; width: 24px; font: 700 13px/24px var(--font-mono); color: var(--ink-2); }
+  .e-row__t { font-weight: 600; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+  .e-row__a { font-size: 13px; line-height: 19px; color: var(--ink-2); }
+  .e-tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: var(--r-pill); background: var(--action); color: var(--on-action); font: 700 11px/20px var(--font-sans); vertical-align: 1px; white-space: nowrap; }
+  .e-acts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 0 34px; }
+  .e-acts button { background: none; border: 0; padding: 4px 0; font: 500 13px/20px var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .e-acts button[aria-disabled="true"] { color: var(--ink-muted); text-decoration: none; cursor: default; }
+  .e-refused { margin: 8px 0 0 34px; font-size: 13px; line-height: 19px; font-weight: 600; }
+  .e-refused::before { content: "\2715\00a0"; font-family: var(--font-glyph); }
+  .e-rename { margin: 8px 0 0 34px; display: flex; flex-direction: column; gap: 6px; }
+  .e-rename__row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .e-rename input { flex: 1 1 200px; min-width: 0; height: 40px; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 0 10px; font: 400 15px/20px var(--font-sans); }
+  .e-rename input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .e-add { margin-top: 12px; }
+  .e-changes { list-style: none; margin: 0; padding: 0; }
+  .e-changes li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 21px; }
+  .e-changes li:first-child { border-top: 0; }
+  .e-changes li.is-no { font-weight: 600; }
+  .e-changes small { display: block; color: var(--ink-muted); font-size: 12px; font-weight: 400; }
+  .e-muted { color: var(--ink-2); font-size: 14px; line-height: 21px; }
+  .e-note { margin-top: 20px; padding: 12px 14px; border: 1.5px dashed var(--ink); border-radius: var(--r-2); font-size: 14px; line-height: 21px; font-weight: 600; }
+  .e-save { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .e-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .e-valid { margin-top: 10px; font-size: 14px; line-height: 21px; }
+  .e-prev { position: sticky; top: 80px; }
+  .e-prev__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
+  .e-seg { display: inline-flex; border: 1px solid var(--ink); border-radius: var(--r-1); overflow: hidden; }
+  .e-seg button { border: 0; border-left: 1px solid var(--line-mid); background: var(--surface); padding: 0 14px; height: 36px; font: 500 14px/1 var(--font-sans); cursor: pointer; color: var(--ink); }
+  .e-seg button:first-child { border-left: 0; }
+  .e-seg button[aria-pressed="true"] { background: var(--action); color: var(--on-action); font-weight: 700; }
+  .e-frame { position: relative; height: 760px; overflow: hidden; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface-2); }
+  .e-frame iframe { position: absolute; top: 0; left: 0; border: 0; background: var(--surface); transform-origin: 0 0; }
+  .e-frame.is-phone { background: var(--surface-sunken); }
+  .e-prev__cap { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+  .e-pool { list-style: none; margin: 0; padding: 0; }
+  .e-pool li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .e-pool li:first-child { border-top: 0; }
+  .e-pool p { margin: 0; }
+  .e-pool .t { font-weight: 600; font-size: 15px; line-height: 22px; }
+  .e-pool .m { font-size: 13px; line-height: 19px; color: var(--ink-2); }
+  [hidden] { display: none !important; }
+  @media (max-width: 960px) {
+    .e-grid { grid-template-columns: minmax(0, 1fr); }
+    .e-prev { position: static; }
+  }
+  @media (max-width: 720px) {
+    .e-page { padding: 24px 16px 72px; }
+    .e-page h1 { font-size: 26px; line-height: 34px; }
+    .e-frame { height: 620px; }
+    .e-big { width: 100%; }
+    .e-acts, .e-refused, .e-rename { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="e-page" tabindex="-1"><p class="muted">Loading the dashboard…</p></main>
+
+<script>
+(function () {
+  'use strict';
+  var rendered = false, PG, U, job, spec, q, st, canEdit, view = 'desktop', refused = {}, renaming = null, lastMoved = null;
+  var BANNED = /\b(gates?|layers?|testers?|routes?|vendors?|models?|lanes?|recipes?|templates?|parsers?|locators?|schemas?|extractions?|extract|reconciliations?|reconcile|mcp|connectors?|tasks?|workers?|provenance|pipelines?|agents?|hash|radar|modules?|registry|levers?|guaranteed?)\b/i;
+  var TYPE_WORDS = { timeline: 'Timeline', waterfall: 'Bridge (step chart)', ladder: 'Margin ladder', line: 'Line chart', bullet: 'Against target', hbars: 'Bars', stacked_bar: 'Stacked bars', bars: 'Bars by month', funnel: 'Funnel', flow: 'Flow', table: 'Table' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function qs(n) { try { return new URLSearchParams(location.search).get(n); } catch (e) { return null; } }
+  function nowLabel() { var d = new Date(); return '2 Oct 2026, ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function sec(id) { return spec.sections[id]; }
+  function title(id) { return st.titles[id] || sec(id).title; }
+  function branchOf(id) { var mb = q.module_branches || {}; return Object.prototype.hasOwnProperty.call(mb, id) ? mb[id] : sec(id).branch; }
+  function part(id) { var b = branchOf(id); return (q.issue_tree || []).filter(function (x) { return x.id === b; })[0] || null; }
+  function key() { return 'pg3.dash.' + job.id; }
+  function saved() { try { return JSON.parse(U.store(key()) || 'null'); } catch (e) { return null; } }
+
+  function composed() {
+    var order = (q.order || []).filter(function (id) { return spec.sections[id]; });
+    if (q.hero && spec.sections[q.hero]) order = [q.hero].concat(order.filter(function (id) { return id !== q.hero; }));
+    return order;
+  }
+
+  function render() {
+    if (rendered || !window.UI3 || !window.PG3) return;
+    rendered = true; PG = window.PG3; U = window.UI3;
+    var main = document.getElementById('main');
+    job = U.job(qs('job') || 'j3') || U.job('j3');
+    if (!job || !job.dash || !window.PGD || !PGD.specs[job.dash.i]) {
+      main.innerHTML = '<a class="e-back" href="home.html">← My jobs</a><h1>Change the dashboard</h1><p class="e-lede">The dashboard is still being put together and checked. You can change it once that’s done.</p>';
+      return;
+    }
+    spec = PGD.specs[job.dash.i]; q = spec.questions[job.dash.q];
+    var me = (PG.me || {}).name;
+    canEdit = job.owner === me;   // the person running the job (and analysts on it) can change it
+    var sv = saved();
+    st = { order: composed(), titles: {}, changes: (job.dashEdits || []).slice() };
+    if (sv) { st.order = sv.order; st.titles = sv.titles || {}; st.changes = sv.changes || st.changes; }
+    st.savedOrder = st.order.slice(); st.savedTitles = JSON.stringify(st.titles); st.savedCount = st.changes.length;
+    draw();
+    window.addEventListener('resize', fit);
+  }
+
+  function dirty() { return st.order.join('.') !== st.savedOrder.join('.') || JSON.stringify(st.titles) !== st.savedTitles; }
+
+  function draw() {
+    var main = document.getElementById('main');
+    var client = U.client(job.clientId);
+    var h = '<a class="e-back" href="job.html?id=' + esc(job.id) + '">← Back to the job</a>';
+    h += '<h1>Change the dashboard</h1>';
+    h += '<p class="e-lede">' + (canEdit ? 'Choose which sections show the evidence, and in what order. The top and the bottom of the dashboard stay the same for every client. We check every change straight away.' : 'Only the person running the job can change the dashboard. You can see it and its changes here.') + '</p>';
+    h += '<p class="e-job"><b>' + esc(client.name) + '</b> · ' + esc(job.dash.industry) + ' · Question: “' + esc(q.question) + '”</p>';
+    h += '<div class="e-grid"><div class="e-left">';
+    // Fixed parts
+    h += '<section aria-labelledby="e-fx"><h2 class="e-h2" id="e-fx">How the dashboard is laid out</h2><ul class="e-fixed">' +
+      ['Header', 'Solutions panel', 'The question', 'Key numbers', 'Money basics'].map(function (t) { return '<li><span>' + t + '</span><small>Always here</small></li>'; }).join('') +
+      '<li class="is-ev"><span>The evidence (you choose)</span><small>' + st.order.length + ' sections</small></li>' +
+      ['Also worth your attention', 'Making the fixes stick', 'Data notes'].map(function (t) { return '<li><span>' + t + '</span><small>Always here</small></li>'; }).join('') + '</ul></section>';
+    // Evidence list
+    h += '<section class="e-sec" aria-labelledby="e-ev"><h2 class="e-h2" id="e-ev">The evidence</h2>';
+    h += '<p class="e-muted" style="margin-bottom:10px">' + st.order.length + ' of at most ' + job.dash.maxSections + ' sections. The first one is the main picture.</p>';
+    h += '<ol class="e-list" id="e-list">' + st.order.map(function (id, i) {
+      var p = part(id), n = st.order.length;
+      var acts = canEdit ? '<div class="e-acts" role="group" aria-label="Change ' + esc(title(id)) + '">' +
+        '<button type="button" data-act="up" data-id="' + id + '"' + (i <= 1 ? ' aria-disabled="true"' : '') + '>Move up</button>' +
+        '<button type="button" data-act="down" data-id="' + id + '"' + (i === 0 || i === n - 1 ? ' aria-disabled="true"' : '') + '>Move down</button>' +
+        '<button type="button" data-act="rename" data-id="' + id + '">Rename</button>' +
+        '<button type="button" data-act="remove" data-id="' + id + '">Remove</button>' +
+        (i === 0 ? '' : '<button type="button" data-act="main" data-id="' + id + '">Make this the main picture</button>') + '</div>' : '';
+      var ren = renaming === id ? '<form class="e-rename" data-rename="' + id + '"><label for="e-rn" class="e-muted">New title (3 to 80 characters, plain words, no numbers)</label><div class="e-rename__row"><input id="e-rn" maxlength="80" value="' + esc(title(id)) + '"><button type="submit" class="btn btn--secondary btn--sm">Check and use</button><button type="button" class="btn btn--ghost btn--sm" data-act="rename-cancel">Cancel</button></div></form>' : '';
+      return '<li class="e-row' + (i === 0 ? ' is-main' : '') + (lastMoved === id ? ' is-moved' : '') + '" data-row="' + id + '">' +
+        '<div class="e-row__top"><span class="e-row__n" aria-hidden="true">' + (i + 1) + '</span><div><p class="e-row__t">' + esc(title(id)) + (i === 0 ? '<span class="e-tag">Main picture</span>' : '') + '</p>' +
+        '<p class="e-row__a">Answers: ' + esc(p ? p.label : 'not linked to a part of this question') + ' · ' + esc(TYPE_WORDS[sec(id).type] || sec(id).type) + '</p></div></div>' +
+        acts + ren + (refused[id] ? '<p class="e-refused" role="alert">' + esc(refused[id]) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    if (canEdit) h += '<p class="e-add"><button type="button" class="pg3-link" id="e-addbtn">Add a section</button></p>';
+    if (refused._add) h += '<p class="e-refused" role="alert" style="margin-left:0">' + esc(refused._add) + '</p>';
+    // parts with no section
+    var empty = (q.issue_tree || []).filter(function (b) { return !st.order.some(function (id) { return branchOf(id) === b.id; }); });
+    if (empty.length) h += '<p class="e-muted" style="margin-top:10px">Shown as a line, not a chart: ' + empty.map(function (b) { return '“' + esc(b.label) + '” (' + (b.status === 'cant_tell' ? 'not measurable from these files' : 'disproved') + ')'; }).join('; ') + '.</p>';
+    h += '</section>';
+    // Changes
+    h += '<section class="e-sec" aria-labelledby="e-ch"><h2 class="e-h2" id="e-ch">Changes so far (' + st.changes.filter(function (c) { return !c.no; }).length + ')</h2>';
+    h += st.changes.length ? '<ul class="e-changes">' + st.changes.slice().reverse().map(function (c) {
+      return '<li class="' + (c.no ? 'is-no' : '') + '">' + (c.no ? '✕ Not allowed: ' : '✓ ') + esc(c.text) + '<small>' + esc(c.who) + ' · ' + esc(c.when) + (c.pending ? ' · not saved yet' : '') + '</small></li>';
+    }).join('') + '</ul>' : '<p class="e-muted">No changes yet.</p>';
+    if (canEdit && st.changes.some(function (c) { return c.pending && !c.no; })) h += '<p style="margin-top:6px"><button type="button" class="pg3-link" id="e-undo">Undo last change</button></p>';
+    h += '</section>';
+    h += '<p class="e-valid" id="e-valid" role="status">' + validLine() + '</p>';
+    h += '<p class="e-note">' + esc(job.reviewer) + ' (the reviewer) sees the final dashboard and this list of changes at sign-off. Changes never alter a number, only which sections show and in what order.</p>';
+    if (canEdit) h += '<div class="e-save"><button type="button" class="btn btn--primary e-big" id="e-save">Save changes</button><a href="job.html?id=' + esc(job.id) + '">Back to the job</a></div>';
+    h += '</div>';
+    // Preview
+    h += '<section class="e-prev" aria-labelledby="e-pv"><div class="e-prev__bar"><h2 class="e-h2" id="e-pv" style="margin:0">Preview</h2>' +
+      '<div class="e-seg" role="group" aria-label="Preview size"><button type="button" data-view="desktop" aria-pressed="' + (view === 'desktop') + '">Desktop</button><button type="button" data-view="phone" aria-pressed="' + (view === 'phone') + '">Phone</button></div></div>' +
+      '<div class="e-frame' + (view === 'phone' ? ' is-phone' : '') + '" id="e-frame"><iframe id="e-if" title="Dashboard preview, exactly as the client will see it" loading="lazy"></iframe></div>' +
+      '<p class="e-prev__cap">Drawn by the same program as the client’s dashboard. It updates after each change. Scroll inside the preview to see all of it.</p></section>';
+    h += '</div>';
+    main.innerHTML = h;
+    var ifr = document.getElementById('e-if');
+    ifr.src = previewSrc();
+    fit();
+    wire();
+  }
+
+  function previewSrc() {
+    var p = '../dashboards/dashboard.html?i=' + encodeURIComponent(job.dash.i) + '&q=' + job.dash.q + '&edit=1';
+    if (st.order.join('.') !== composed().join('.') || Object.keys(st.titles).length) {
+      p += '&o=' + encodeURIComponent(st.order.join('.'));
+      Object.keys(st.titles).forEach(function (k) { p += '&t-' + encodeURIComponent(k) + '=' + encodeURIComponent(st.titles[k]); });
+    }
+    return p;
+  }
+  function fit() {
+    var fr = document.getElementById('e-frame'), ifr = document.getElementById('e-if');
+    if (!fr || !ifr) return;
+    var W = fr.clientWidth, H = fr.clientHeight;
+    var base = view === 'phone' ? 390 : 1240;
+    var s = Math.min(1, W / base);
+    ifr.style.width = base + 'px';
+    ifr.style.height = Math.round(H / s) + 'px';
+    ifr.style.transform = 'scale(' + s + ')';
+    ifr.style.left = view === 'phone' ? Math.max(0, Math.round((W - base * s) / 2)) + 'px' : '0';
+  }
+
+  function validLine() {
+    var p = (q.issue_tree || []).filter(function (b) { return b.status === 'proved'; });
+    var covered = p.filter(function (b) { return st.order.some(function (id) { return branchOf(id) === b.id; }); }).length;
+    return '✓ Checked: every section is allowed for this job, every figure it draws exists and is proved, the main picture is first, ' + covered + ' of ' + p.length + ' proved parts of the question have a section.';
+  }
+
+  function snap() { return { order: st.order.slice(), titles: Object.assign({}, st.titles) }; }
+  var pre = null;   // state before the change being made, kept for "Undo last change"
+  function record(ok, text) {
+    if (ok && pre) (st.history = st.history || []).push(pre);
+    st.changes.push({ who: (PG.me || {}).name, when: nowLabel(), text: text, no: !ok, pending: true });
+    U.toast((ok ? 'Checked ✓ ' : 'Not allowed: ') + text);
+  }
+
+  function act(a, id) {
+    pre = snap();
+    var o = st.order, i = o.indexOf(id), n = o.length;
+    refused = {}; lastMoved = null;
+    var name = '‘' + (id ? title(id) : '') + '’';
+    if (a === 'up') {
+      if (i === 0) refused[id] = 'The main picture stays first. Use “Make this the main picture” on another section instead.';
+      else if (i === 1) refused[id] = 'Only the main picture can be first. Use “Make this the main picture” to move it there.';
+      else { o.splice(i, 1); o.splice(i - 1, 0, id); lastMoved = id; record(true, 'Moved ' + name + ' up.'); }
+    } else if (a === 'down') {
+      if (i === 0) refused[id] = 'The main picture stays first. Make another section the main picture instead.';
+      else if (i === n - 1) refused[id] = name + ' is already last.';
+      else { o.splice(i, 1); o.splice(i + 1, 0, id); lastMoved = id; record(true, 'Moved ' + name + ' down.'); }
+    } else if (a === 'main') {
+      o.splice(i, 1); o.unshift(id); lastMoved = id; record(true, 'Made ' + name + ' the main picture.');
+    } else if (a === 'remove') {
+      var b = branchOf(id), p = part(id);
+      var others = o.filter(function (x) { return x !== id && branchOf(x) === b; }).length;
+      if (i === 0) refused[id] = 'Can’t remove the main picture. Make another section the main picture first.';
+      else if (p && !others) refused[id] = 'Can’t remove this one: it’s the only section that answers ‘' + p.label + '’.';
+      else { o.splice(i, 1); record(true, 'Removed ' + name + '. It is back in “Add a section”.'); }
+      if (refused[id]) st.changes.push({ who: (PG.me || {}).name, when: nowLabel(), text: 'remove ' + name + ': ' + refused[id], no: true, pending: true });
+    }
+    if ((a === 'up' || a === 'down') && refused[id]) st.changes.push({ who: (PG.me || {}).name, when: nowLabel(), text: refused[id], no: true, pending: true });
+    redraw('[data-act="' + a + '"][data-id="' + id + '"]', id);
+  }
+  function redraw(focusSel, id) {
+    var y = window.scrollY;
+    draw();
+    window.scrollTo(0, y);
+    var f = focusSel && document.querySelector(focusSel);
+    if (!f && id) f = document.querySelector('[data-row="' + id + '"] button');
+    if (f) f.focus({ preventScroll: true });
+  }
+
+  function addDrawer() {
+    var pool = Object.keys(spec.sections).filter(function (id) { return st.order.indexOf(id) < 0; });
+    var mine = pool.filter(function (id) { return !!part(id); }), other = pool.filter(function (id) { return !part(id); });
+    function li(id, linked) {
+      return '<li><div><p class="t">' + esc(sec(id).title) + '</p><p class="m">' + esc(TYPE_WORDS[sec(id).type] || sec(id).type) + ' · ' + (linked ? 'Answers: ' + esc(part(id).label) : 'Doesn’t answer a part of this question. The reviewer will see it was added.') + '</p></div>' +
+        '<button type="button" class="btn btn--secondary btn--sm" data-add="' + id + '">Add<span class="sr-only">: ' + esc(sec(id).title) + '</span></button></li>';
+    }
+    var body = '<p class="e-muted">Only sections from the ' + esc(job.dash.industry) + ' set, drawn from this job’s proved numbers.</p>' +
+      '<h3 style="font:700 15px/22px var(--font-sans);margin-top:16px">Answers this question</h3>' +
+      (mine.length ? '<ul class="e-pool">' + mine.map(function (id) { return li(id, true); }).join('') + '</ul>' : '<p class="e-muted">All of them are already on the dashboard.</p>') +
+      '<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Show other sections from this industry (' + other.length + ')</summary><ul class="e-pool" style="margin-top:8px">' + other.map(function (id) { return li(id, false); }).join('') + '</ul></details>';
+    var m = U.modal(body, { title: 'Add a section', wide: true, actions: [{ label: 'Close' }] });
+    m.el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-add]'); if (!b) return;
+      var id = b.getAttribute('data-add');
+      refused = {}; pre = snap();
+      if (st.order.length >= job.dash.maxSections) refused._add = 'This dashboard already has the most sections it can show (' + job.dash.maxSections + '). Remove one first.';
+      else if (sec(id).type === 'table' && st.order.some(function (x) { return sec(x).type === 'table'; })) refused._add = 'Only one table is allowed on a dashboard. Remove the other table first.';
+      else { st.order.push(id); lastMoved = id; record(true, 'Added ‘' + sec(id).title + '’ at the end.'); }
+      if (refused._add) st.changes.push({ who: (PG.me || {}).name, when: nowLabel(), text: refused._add, no: true, pending: true });
+      m.close();
+      redraw(null, id);
+    });
+  }
+
+  function saveRename(form) {
+    var id = form.getAttribute('data-rename'), input = form.querySelector('input');
+    var v = input.value.replace(/\s+/g, ' ').trim(), err = '';
+    if (v.length < 3 || v.length > 80) err = 'Use 3 to 80 characters.';
+    else if (/\d/.test(v)) err = 'No numbers in titles: numbers come from the data, never from a title.';
+    else if (BANNED.test(v)) err = 'Use plain words: “' + v.match(BANNED)[0] + '” is not allowed on client pages.';
+    if (err) { refused = {}; refused[id] = err; st.changes.push({ who: (PG.me || {}).name, when: nowLabel(), text: 'rename of ‘' + title(id) + '’: ' + err, no: true, pending: true }); renaming = id; redraw('#e-rn'); return; }
+    var old = title(id);
+    pre = snap();
+    if (v === sec(id).title) delete st.titles[id]; else st.titles[id] = v;
+    renaming = null; refused = {};
+    if (v !== old) record(true, 'Renamed ‘' + old + '’ to ‘' + v + '’.');
+    redraw('[data-act="rename"][data-id="' + id + '"]');
+  }
+
+  function wire() {
+    var main = document.getElementById('main');
+    main.onclick = function (e) {
+      var b = e.target.closest('[data-act]');
+      if (b) {
+        var a = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+        if (a === 'rename') { renaming = id; refused = {}; redraw('#e-rn'); var inp = document.getElementById('e-rn'); if (inp) inp.select(); return; }
+        if (a === 'rename-cancel') { var rid = renaming; renaming = null; redraw('[data-act="rename"][data-id="' + rid + '"]'); return; }
+        if (b.getAttribute('aria-disabled') === 'true' && a !== 'up' && a !== 'down') return;
+        act(a, id); return;
+      }
+      var v = e.target.closest('[data-view]');
+      if (v) { view = v.getAttribute('data-view'); redraw('[data-view="' + view + '"]'); return; }
+      if (e.target.closest('#e-addbtn')) { addDrawer(); return; }
+      if (e.target.closest('#e-undo')) { undo(); return; }
+      if (e.target.closest('#e-save')) { save(); return; }
+    };
+    main.onsubmit = function (e) { var f = e.target.closest('[data-rename]'); if (f) { e.preventDefault(); saveRename(f); } };
+    main.onkeydown = function (e) { if (e.key === 'Escape' && renaming) { var rid = renaming; renaming = null; redraw('[data-act="rename"][data-id="' + rid + '"]'); } };
+  }
+
+  function undo() {
+    // Rebuild from the last saved state plus all pending changes except the last real one.
+    var pend = st.changes.filter(function (c) { return c.pending && !c.no; });
+    if (!pend.length) return;
+    var last = pend[pend.length - 1];
+    var hist = st.history || [];
+    st.changes.splice(st.changes.lastIndexOf(last), 1);
+    if (hist.length) { var prev = hist.pop(); st.order = prev.order; st.titles = prev.titles; }
+    refused = {}; lastMoved = null;
+    U.toast('Undone: ' + last.text);
+    redraw('#e-undo');
+  }
+
+  function save() {
+    if (!dirty() && !st.changes.some(function (c) { return c.pending; })) { U.toast('Nothing to save. No changes since the last save.'); return; }
+    st.changes = st.changes.map(function (c) { var x = Object.assign({}, c); delete x.pending; return x; });
+    st.savedOrder = st.order.slice(); st.savedTitles = JSON.stringify(st.titles); st.history = [];
+    U.store(key(), JSON.stringify({ order: st.order, titles: st.titles, changes: st.changes }));
+    var n = st.changes.filter(function (c) { return !c.no; }).length;
+    draw();
+    U.toast('Saved. The new version passed every check. ' + job.reviewer + ' will see ' + n + ' change' + (n === 1 ? '' : 's') + ' at sign-off.');
+  }
+
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

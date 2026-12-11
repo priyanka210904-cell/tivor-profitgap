@@ -1,0 +1,403 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-crown-fs-csv-b",
+ "version": 1,
+ "format": "csv",
+ "doc_type": "financial_statements",
+ "format_fingerprint": {
+  "producer": "Statements export, one line per row and period",
+  "doc_type": "financial_statements",
+  "header_regex": "^statement,label,period_start"
+ },
+ "text": {
+  "delimiter": ",",
+  "quote_char": "\""
+ },
+ "regions": [
+  {
+   "id": "statements",
+   "where": {
+    "sheet": "csv",
+    "range": "used"
+   },
+   "header_row_regex": "^statement,"
+  }
+ ],
+ "columns": {
+  "statement": {
+   "col": {
+    "header_regex": "^statement$"
+   }
+  },
+  "label": {
+   "col": {
+    "header_regex": "^label$"
+   }
+  },
+  "period_start": {
+   "col": {
+    "header_regex": "^period_start$"
+   },
+   "format": "YYYY-MM-DD"
+  },
+  "period_end": {
+   "col": {
+    "header_regex": "^period_end$"
+   },
+   "format": "YYYY-MM-DD"
+  },
+  "value": {
+   "col": {
+    "header_regex": "^value$"
+   }
+  }
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "thousands",
+  "per_line_exceptions": [
+   {
+    "label_regex": "per share - basic and diluted",
+    "scale": "units"
+   }
+  ]
+ },
+ "row_classes": [
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "foots": [],
+ "control_rows": [
+  {
+   "name": "current_assets",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total current assets,"
+   },
+   "fields": {
+    "current_assets": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "ppe_gross",
+   "when": {
+    "row_text_regex": "^balance_sheet,\\\"?Property, plant and equipment - gross\\\"?,"
+   },
+   "fields": {
+    "ppe_gross": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "ppe_net",
+   "when": {
+    "row_text_regex": "^balance_sheet,\\\"?Property, plant and equipment - net\\\"?,"
+   },
+   "fields": {
+    "ppe_net": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ],
+   "subtracts_label_regex": "^Less accumulated depreciation"
+  },
+  {
+   "name": "intangibles_gross",
+   "when": {
+    "row_text_regex": "^balance_sheet,Finite-lived intangible assets - gross,"
+   },
+   "fields": {
+    "intangibles_gross": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "intangibles_net",
+   "when": {
+    "row_text_regex": "^balance_sheet,Finite-lived intangible assets - net,"
+   },
+   "fields": {
+    "intangibles_net": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ],
+   "subtracts_label_regex": "^Less accumulated amortization"
+  },
+  {
+   "name": "total_assets",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total Assets,"
+   },
+   "fields": {
+    "total_assets": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "current_liabilities",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total current liabilities,"
+   },
+   "fields": {
+    "current_liabilities": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "noncurrent_liabilities",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total non-current liabilities,"
+   },
+   "fields": {
+    "noncurrent_liabilities": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "total_equity",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total shareholders' equity,"
+   },
+   "fields": {
+    "total_equity": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "total_liabilities_and_equity",
+   "when": {
+    "row_text_regex": "^balance_sheet,Total Liabilities and Shareholders' Equity,"
+   },
+   "fields": {
+    "total_liabilities_and_equity": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "revenue",
+   "when": {
+    "row_text_regex": "^income_statement,Net sales,"
+   },
+   "fields": {
+    "revenue": "value"
+   },
+   "key": "period_end",
+   "also_a_line": true
+  },
+  {
+   "name": "gross_profit",
+   "when": {
+    "row_text_regex": "^income_statement,Gross profit,"
+   },
+   "fields": {
+    "gross_profit": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ],
+   "subtracts_label_regex": "^Cost of products sold"
+  },
+  {
+   "name": "operating_income",
+   "when": {
+    "row_text_regex": "^income_statement,Income from operations,"
+   },
+   "fields": {
+    "operating_income": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ],
+   "subtracts_label_regex": "^Marketing and administrative"
+  },
+  {
+   "name": "pretax_income",
+   "when": {
+    "row_text_regex": "^income_statement,Income before income tax expense,"
+   },
+   "fields": {
+    "pretax_income": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "net_income",
+   "when": {
+    "row_text_regex": "^income_statement,Net income,"
+   },
+   "fields": {
+    "net_income": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ],
+   "subtracts_label_regex": "^Income tax expense"
+  },
+  {
+   "name": "diluted_shares",
+   "when": {
+    "row_text_regex": "^income_statement,Diluted \\(in shares\\),"
+   },
+   "fields": {
+    "diluted_shares": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "net_cash_operating",
+   "when": {
+    "row_text_regex": "^cash_flow,Net cash provided by operating activities,"
+   },
+   "fields": {
+    "net_cash_operating": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "net_cash_investing",
+   "when": {
+    "row_text_regex": "^cash_flow,Net cash used in investing activities,"
+   },
+   "fields": {
+    "net_cash_investing": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "net_cash_financing",
+   "when": {
+    "row_text_regex": "^cash_flow,Net cash \\(used in\\) provided by financing activities,"
+   },
+   "fields": {
+    "net_cash_financing": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "net_change_in_cash",
+   "when": {
+    "row_text_regex": "^cash_flow,Net \\(decrease\\) increase in cash"
+   },
+   "fields": {
+    "net_change_in_cash": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  },
+  {
+   "name": "cash_beginning",
+   "when": {
+    "row_text_regex": "^cash_flow,Cash and cash equivalents at beginning of period,"
+   },
+   "fields": {
+    "cash_beginning": "value"
+   },
+   "key": "period_end",
+   "also_a_line": true
+  },
+  {
+   "name": "cash_ending",
+   "when": {
+    "row_text_regex": "^cash_flow,Cash and cash equivalents at end of period,"
+   },
+   "fields": {
+    "cash_ending": "value"
+   },
+   "key": "period_end",
+   "foots": "rollup",
+   "within": [
+    "period_end",
+    "statement"
+   ]
+  }
+ ]
+}

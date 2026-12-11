@@ -1,0 +1,9 @@
+{
+  "doc": "fx_sales_register.xlsx",
+  "checks": [
+    "period_totals",
+    "months_sum_to_records"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

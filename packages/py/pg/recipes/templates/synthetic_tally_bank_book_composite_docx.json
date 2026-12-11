@@ -1,0 +1,394 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "doc_type": "account_ledger",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-tally-bankbook-ledger-docx-A",
+    "format": "docx",
+    "format_fingerprint": {
+      "producer": "Tally Bank Book with (as per details) vouchers (synthetic layout)",
+      "doc_type": "account_ledger",
+      "header_regex": "^[^,]*,(By|To),\\(as per details\\)"
+    },
+    "regions": [
+      {
+        "id": "book",
+        "header_row_regex": "^Date,,Particulars,Vch Type,Vch No\\.,Debit,Credit$",
+        "end_regex": ",Closing Balance,"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "DD-Mon-YY",
+        "carry_down": true
+      },
+      "by_to": {
+        "col": 2,
+        "output": false
+      },
+      "description": {
+        "col": 3
+      },
+      "voucher_type": {
+        "col": 4
+      },
+      "voucher_no": {
+        "col": 5
+      },
+      "debit": {
+        "col": 6
+      },
+      "credit": {
+        "col": 7
+      }
+    },
+    "row_classes": [
+      {
+        "class": "total",
+        "when": {
+          "all": [
+            {
+              "field": "date",
+              "op": "empty"
+            },
+            {
+              "field": "by_to",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "by_to",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "by_to",
+            "op": "empty"
+          },
+          {
+            "field": "voucher_type",
+            "op": "empty"
+          },
+          {
+            "field": "description",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "children": true
+    },
+    "controls": {
+      "closing_balance": {
+        "label_regex": "^Closing Balance$"
+      },
+      "ledger_name": {
+        "label_regex": "^.+ Book$",
+        "kind": "text"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "opening_cr",
+        "when": {
+          "all": [
+            {
+              "description_regex": "^Opening Balance$"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "credit"
+        }
+      },
+      {
+        "name": "opening_dr",
+        "when": {
+          "all": [
+            {
+              "description_regex": "^Opening Balance$"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "debit"
+        }
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "debit",
+          "credit"
+        ],
+        "includes_opening": true
+      }
+    ],
+    "constants": {
+      "balance_side_positive": "Dr"
+    }
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "doc_type": "account_ledger",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-tally-bankbook-ledger-docx-B",
+    "format": "docx",
+    "format_fingerprint": {
+      "doc_type": "account_ledger",
+      "header_regex": "(?i)\\(as per details\\)",
+      "producer": "Tally Bank Book (synthetic)"
+    },
+    "regions": [
+      {
+        "id": "book",
+        "header_row_regex": "(?i)^date,.*particulars.*credit$",
+        "end_regex": "(?i)closing balance"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        },
+        "format": "DD-Mon-YY",
+        "carry_down": true
+      },
+      "description": {
+        "col": {
+          "header_regex": "^particulars$"
+        }
+      },
+      "voucher_type": {
+        "col": {
+          "header_regex": "^vch type$"
+        }
+      },
+      "voucher_no": {
+        "col": {
+          "header_regex": "^vch no"
+        }
+      },
+      "debit": {
+        "col": {
+          "header_regex": "^debit$"
+        }
+      },
+      "credit": {
+        "col": {
+          "header_regex": "^credit$"
+        }
+      }
+    },
+    "row_classes": [
+      {
+        "class": "total",
+        "when": {
+          "all": [
+            {
+              "field": "date",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "voucher_no",
+            "op": "empty"
+          },
+          {
+            "field": "voucher_type",
+            "op": "empty"
+          },
+          {
+            "field": "description",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "children": true
+    },
+    "controls": {
+      "closing_balance": {
+        "label_regex": "(?i)^closing balance$"
+      },
+      "ledger_name": {
+        "label_regex": "^.+ Book$",
+        "kind": "text"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "opening_credit_side",
+        "when": {
+          "all": [
+            {
+              "description_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "credit"
+        }
+      },
+      {
+        "name": "opening_debit_side",
+        "when": {
+          "all": [
+            {
+              "description_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "debit"
+        }
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "debit",
+          "credit"
+        ],
+        "includes_opening": true
+      }
+    ],
+    "constants": {
+      "balance_side_positive": "Dr"
+    }
+  }
+}

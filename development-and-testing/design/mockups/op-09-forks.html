@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judgment forks · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-09 page-local layout only. Every colour comes from tokens.css variables. */
+  .section { margin-top: 32px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .stats4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  .fk { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .fk-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fk-list__grp { font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); padding: 8px 2px 0; }
+  .fk-list__grp:first-child { padding-top: 0; }
+  .fk-item { display: block; width: 100%; text-align: left; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line-mid); border-radius: var(--r-2); color: var(--ink); transition: border-color var(--dur) var(--ease); }
+  .fk-item:hover { border-color: var(--ink); }
+  .fk-item[aria-current="true"] { border: 2px solid var(--line-strong); padding: 11px 13px 11px 13px; box-shadow: inset 4px 0 0 var(--ink); background: var(--surface-2); }
+  .fk-item.is-blocking { border-color: var(--ink); }
+  .fk-item__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .fk-item__top .id { font-weight: 600; font-size: 13px; }
+  .fk-item__q { font-size: 13px; line-height: 19px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .fk-item__foot { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+
+  .fk-detail .card__head { align-items: flex-start; }
+  .fk-detail .card__head .row { flex-wrap: wrap; }
+  .fk-q { font: 600 20px/30px var(--font-sans); letter-spacing: -.01em; padding: 20px 20px 16px; max-width: 72ch; }
+  .fk-sec { padding: 0 20px 20px; }
+  .fk-sec + .fk-sec { padding-top: 4px; }
+  .fk-sec > .label { display: block; margin-bottom: 8px; }
+  .fk-sec .table-wrap { border: 1px solid var(--line); border-radius: var(--r-1); }
+  .fk-sec .table td:first-child { font-weight: 600; }
+
+  .opts { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1px solid var(--line-mid); border-radius: var(--r-2); cursor: pointer; background: var(--surface); }
+  .opt:hover { border-color: var(--ink); }
+  .opt input { margin-top: 1px; }
+  .opt__t, .opt__e { display: block; }
+  .opt__t { font-weight: 600; font-size: 14px; line-height: 22px; }
+  .opt__e { font-size: 13px; line-height: 20px; color: var(--ink-2); margin-top: 2px; }
+  .opt__e b { color: var(--ink); font-weight: 600; }
+  .opt:has(input:checked) { border: 2px solid var(--line-strong); padding: 11px 13px; background: var(--surface-2); box-shadow: inset 4px 0 0 var(--ink); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .opt--unsure { border-style: dashed; border-color: var(--ink); }
+  .opt--unsure .opt__t small { font-weight: 500; color: var(--ink-2); }
+  .opt input[disabled] { cursor: not-allowed; }
+
+  .blocks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; }
+  .blocks code { font-size: 12px; }
+  .fk-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .fk-foot .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .fk-foot .btn[data-reason]:hover::after, .fk-foot .btn[data-reason]:focus-visible::after { transform: none; }
+  .fk-done { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+
+  .facts .table td.t { max-width: 560px; min-width: 240px; }
+  .used { display: flex; flex-wrap: wrap; gap: 4px; }
+  .used code { font-size: 11px; padding: 0 5px; }
+
+  @media (max-width: 1200px) { .fk { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .stats4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .ev-table thead { display: none; }
+    .ev-table, .ev-table tbody, .ev-table tr, .ev-table td { display: block; width: 100%; }
+    .ev-table tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .ev-table tr:last-child { border-bottom: 0; }
+    .ev-table td { padding: 2px 0; border: 0; min-width: 0 !important; text-align: left !important; }
+    .ev-table td.num { font-weight: 600; }
+  }
+  @media (max-width: 720px) { .stats4 { grid-template-columns: minmax(0, 1fr); } .fk-q { font-size: 18px; line-height: 27px; padding: 16px; } .fk-sec { padding: 0 16px 16px; } }
+</style>
+</head>
+<body data-page="op-09">
+<div class="app">
+  <aside id="pg-sidebar"></aside>
+  <div class="app__main">
+    <header id="pg-topbar"></header>
+    <main class="page" id="pg-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stage 10 · Judgment forks</span>
+          <h1>Judgment forks</h1>
+          <p>Where the data allows more than one honest reading, a person decides. Each fork blocks only the figures listed on it; everything else keeps moving.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions"></div>
+      </header>
+
+      <section aria-label="Fork summary"><div class="stats4" id="stats"></div></section>
+
+      <section class="section" aria-labelledby="h-q">
+        <div class="sec-head"><h2 id="h-q">Decision queue</h2><p>Blocking forks first</p></div>
+        <div class="fk">
+          <div class="fk-list" id="fk-list" aria-label="Forks"></div>
+          <div class="card fk-detail" id="fk-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section facts" aria-labelledby="h-facts">
+        <div class="sec-head"><h2 id="h-facts">Client facts memory</h2><p>Facts the client has told us. They are carried into every session and never asked twice.</p></div>
+        <div class="card card--flush">
+          <div class="table-wrap">
+            <table class="table" id="facts-table">
+              <thead><tr><th class="w-min">ID</th><th>Fact</th><th class="w-min">Source</th><th class="w-min">Given by</th><th class="w-min">Recorded</th><th>Used in</th></tr></thead>
+              <tbody id="facts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', () => {
+  const PG = window.PG, UI = window.PGUI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CORE = ['pass', 'fail', 'blocked', 'running', 'pending', 'na', 'input'];
+  const chip = (state, text) => CORE.includes(state) ? UI.chip(state, text)
+    : `<span class="chip chip--${state}">${esc(text)}</span>`;
+
+  const UNSURE = 'I’m not sure';
+  const forks = (PG.forks || []).map(f => {
+    const o = (f.options || []).slice();
+    if (!o.some(x => x.notSure)) o.push({ label: UNSURE, effect: 'The conservative option is applied and tagged as an assumption. It is listed in the caveats until someone decides.', notSure: true });
+    return Object.assign({}, f, { options: o });
+  });
+  const ans = {};                                          // fork id -> { value, by, at }
+  forks.forEach(f => { if (f.answer != null) ans[f.id] = { value: f.answer, by: f.answeredBy || 'earlier session', at: f.answeredAt || null }; });
+  const draft = {};                                        // fork id -> chosen label before recording
+  let cur = null;
+
+  const isAnswered = f => !!ans[f.id];
+  const isBlocking = f => !!f.isBlocking && !isAnswered(f);
+  const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[1]}` : (iso || '—'); };
+  const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+  const hhmm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+  const ordered = () => forks.slice().sort((a, b) => (isAnswered(a) - isAnswered(b)) || (isBlocking(b) - isBlocking(a)));
+
+  /* ---- summary + head ------------------------------------------------------- */
+  function renderStats() {
+    const open = forks.filter(f => !isAnswered(f)).length;
+    const blk = forks.filter(isBlocking).length;
+    const done = forks.length - open;
+    const facts = (PG.facts || []).length;
+    $('#stats').innerHTML = `
+      <div class="stat ${open ? 'stat--dashed' : ''}"><div class="stat__n num">${open}</div><div class="stat__l">Open forks</div><div class="stat__s">Waiting for a decision</div></div>
+      <div class="stat ${blk ? 'stat--frame' : ''}"><div class="stat__n num">${blk}</div><div class="stat__l">Blocking</div><div class="stat__s">${blk ? 'Hold back named figures' : 'Nothing is held back'}</div></div>
+      <div class="stat"><div class="stat__n num">${done}</div><div class="stat__l">Answered</div><div class="stat__s">Stored and reused</div></div>
+      <div class="stat stat--sunken"><div class="stat__n num">${facts}</div><div class="stat__l">Client facts</div><div class="stat__s">Remembered across sessions</div></div>`;
+    $('#head-actions').innerHTML = `<a class="btn btn--secondary" href="op-08-analysis.html">Analysis</a>
+      <a class="btn btn--primary btn--go" href="op-10-validation.html">Output validation</a>`;
+  }
+
+  /* ---- list ------------------------------------------------------------------ */
+  function renderList() {
+    const o = ordered();
+    let last = null, html = '';
+    o.forEach(f => {
+      const grp = isAnswered(f) ? 'Answered' : isBlocking(f) ? 'Blocking' : 'Open';
+      if (grp !== last) { html += `<div class="fk-list__grp">${grp}</div>`; last = grp; }
+      const st = isAnswered(f) ? chip('pass', 'Answered') : isBlocking(f) ? chip('blocked', 'Blocking') : chip('input', 'Open');
+      const n = (f.blocking || []).length;
+      html += `<button type="button" class="fk-item${isBlocking(f) ? ' is-blocking' : ''}" data-id="${esc(f.id)}" aria-current="${f.id === cur}">
+        <div class="fk-item__top"><span class="id">${esc(f.id)}</span>${st}</div>
+        <div class="fk-item__q">${esc(f.question)}</div>
+        <div class="fk-item__foot">${isAnswered(f) ? 'Decision: ' + esc(ans[f.id].value) : n ? `Blocks ${n} figure${n > 1 ? 's' : ''}` : 'Blocks nothing'}</div>
+      </button>`;
+    });
+    $('#fk-list').innerHTML = html;
+    document.querySelectorAll('.fk-item').forEach(b => b.addEventListener('click', () => { cur = b.dataset.id; renderList(); renderDetail(); if (window.matchMedia('(max-width: 1200px)').matches) $('#fk-detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  }
+
+  /* ---- detail ---------------------------------------------------------------- */
+  function evidence(f) {
+    return (f.evidence || []).map(e => ({ k: e.ref, w: e.what, v: e.value }));
+  }
+  function renderDetail() {
+    const box = $('#fk-detail');
+    const f = forks.find(x => x.id === cur);
+    if (!f) { box.innerHTML = `<div class="empty"><div class="empty__title">No forks to decide</div><p class="empty__text">Every ambiguity has an answer on record.</p></div>`; return; }
+    const done = ans[f.id];
+    const chosen = draft[f.id] != null ? draft[f.id] : (done ? done.value : null);
+    const ev = evidence(f);
+    const blocks = f.blocking || [];
+    const st = done ? chip('pass', 'Answered') : isBlocking(f) ? chip('blocked', 'Blocking') : chip('input', 'Open');
+    const optHtml = f.options.map((o, i) => `
+      <label class="opt${o.notSure ? ' opt--unsure' : ''}"><input type="radio" class="radio" name="opt" value="${esc(o.label)}" ${chosen === o.label ? 'checked' : ''} ${done ? 'disabled' : ''}>
+        <span><span class="opt__t">${esc(o.label)}${o.notSure ? ' <small>· a safe default</small>' : ''}${f.conservative === i && !o.notSure ? ' <span class="chip chip--label chip--sm">Applied if unsure</span>' : ''}</span>
+        <span class="opt__e"><b>Effect.</b> ${esc(o.effect)}${o.notSure ? ` Tagged ${UI.tag('A')}.` : ''}</span></span></label>`).join('');
+    const nReal = f.options.filter(o => !o.notSure).length;
+
+    box.innerHTML = `
+      <div class="card__head">
+        <div class="row row--8"><span class="id" style="font-weight:600">${esc(f.id)}</span>${st}${f.pack ? `<span class="chip chip--label">${esc(f.pack)}</span>` : ''}</div>
+        <span class="muted" style="font-size:12px">${nReal} options + “${UNSURE}”</span>
+      </div>
+      <h3 class="fk-q">${esc(f.question)}</h3>
+      <div class="fk-sec">
+        <span class="label">Evidence</span>
+        ${ev.length ? `<div class="table-wrap"><table class="table table--dense ev-table">
+          <thead><tr><th>Source</th><th>What it shows</th><th class="num">Value</th></tr></thead>
+          <tbody>${ev.map(e => `<tr><td class="id" style="white-space:normal;overflow-wrap:anywhere;min-width:180px">${esc(e.k)}</td><td>${esc(e.w)}</td><td class="num" style="white-space:normal;text-align:right">${esc(e.v)}</td></tr>`).join('')}</tbody>
+        </table></div>` : `<p class="muted">No supporting figures are attached to this fork.</p>`}
+      </div>
+      <div class="fk-sec">
+        <span class="label" id="opt-l">Your decision</span>
+        <fieldset class="opts" aria-labelledby="opt-l">${optHtml}</fieldset>
+      </div>
+      <div class="fk-sec">
+        <span class="label">Blocks only</span>
+        <div class="blocks">${blocks.length ? blocks.map(b => `<code>${esc(b)}</code>`).join('') : '<span class="muted">Nothing. This fork does not hold back any figure.</span>'}
+          ${blocks.length ? '<span class="muted">Everything else continues.</span>' : ''}</div>
+      </div>
+      <div class="fk-sec">
+        <span class="label">Where it came from</span>
+        <p style="font-size:13px;color:var(--ink-2)">${esc(f.origin || '—')}${f.asked ? ` · asked of the ${esc(f.asked)}` : ''}</p>
+      </div>
+      <div class="card__foot fk-foot" id="fk-foot"></div>`;
+
+    const foot = $('#fk-foot');
+    if (done) {
+      foot.innerHTML = `<div class="fk-done">${chip('pass', 'Recorded')}<span>Decision <b>${esc(done.value)}</b>${done.at ? ` · logged by <span class="id">${esc(done.by)}</span> at <span class="mono">${esc(done.at)}</span>` : ' · from an earlier session'}.</span></div>
+        <button type="button" class="btn btn--secondary" id="reopen">Reopen fork</button>`;
+      $('#reopen').addEventListener('click', () => { delete draft[f.id]; delete ans[f.id]; renderStats(); renderList(); renderDetail(); UI.toast(`${f.id} reopened. The figures it blocks are held back again.`, 'info'); });
+    } else {
+      foot.innerHTML = `<span>${(f.options.find(o => o.label === chosen) || {}).notSure ? 'The conservative reading will be applied and tagged as an assumption.' : 'Every decision is written to the audit log with your name.'}</span>
+        ${chosen ? `<button type="button" class="btn btn--primary" id="rec">Record decision</button>`
+          : `<button type="button" class="btn btn--gated" id="rec" aria-disabled="true" data-reason="Choose an option first, or “${UNSURE}”.">Record decision</button>`}`;
+      $('#rec').addEventListener('click', e => {
+        if (!chosen) { e.preventDefault(); UI.toast('Choose an option first, or “' + UNSURE + '”.', 'fail'); return; }
+        ans[f.id] = { value: chosen, by: 'op:aswin', at: stamp() };
+        delete draft[f.id];
+        renderStats(); renderList(); renderDetail();
+        UI.toast((f.options.find(o => o.label === chosen) || {}).notSure ? `${f.id} recorded as an assumption. It will appear in the caveats.` : `${f.id} recorded. It is stored and will not be asked again.`, 'info');
+      });
+      box.querySelectorAll('input[name="opt"]').forEach(r => r.addEventListener('change', () => { draft[f.id] = r.value; renderDetail(); const x = box.querySelector('input[name="opt"]:checked'); if (x) x.focus(); }));
+    }
+  }
+
+  /* ---- client facts memory ---------------------------------------------------- */
+  function renderFacts() {
+    const facts = PG.facts || [];
+    $('#facts-body').innerHTML = facts.map(f => `<tr>
+      <td class="id">${esc(f.id)}</td>
+      <td class="t">${esc(f.text)}</td>
+      <td>${f.source === 'owner' ? chip('ink', 'Owner') : chip('label', 'Document')}</td>
+      <td class="nowrap"><span class="id">${esc(f.by || (f.source === 'owner' ? 'Owner' : 'System'))}</span>${f.fromFork ? `<span class="sub">from fork ${esc(f.fromFork)}</span>` : ''}</td>
+      <td class="id">${esc(fmtDate(f.date || PG.company.asOf))}</td>
+      <td><div class="used">${(f.usedBy || []).map(u => `<code>${esc(u)}</code>`).join('') || '<span class="muted">—</span>'}</div></td>
+    </tr>`).join('') || `<tr><td colspan="6"><div class="empty empty--sm" style="border:0"><p class="empty__text">No client facts recorded yet.</p></div></td></tr>`;
+  }
+
+  const h = decodeURIComponent((location.hash || '').replace('#', ''));
+  cur = (forks.find(f => f.id === h) || ordered()[0] || {}).id || null;
+  renderStats(); renderList(); renderDetail(); renderFacts();
+});
+</script>
+</body>
+</html>

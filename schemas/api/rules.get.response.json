@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/rules.get.response.json",
+  "description": "rules.get response: every row of registry/settings.yaml (02 §5.6) with its current value; numbers as strings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rules",
+    "canEdit"
+  ],
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "title",
+          "value",
+          "default",
+          "applies",
+          "locked",
+          "who",
+          "canChange",
+          "ledger"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "boolean",
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "default": {
+            "type": [
+              "string",
+              "boolean",
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "applies": {
+            "enum": [
+              "snapshot",
+              "live"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "who": {
+            "enum": [
+              "admin",
+              "owner"
+            ]
+          },
+          "canChange": {
+            "type": "boolean"
+          },
+          "ledger": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "canEdit": {
+      "type": "boolean"
+    }
+  }
+}

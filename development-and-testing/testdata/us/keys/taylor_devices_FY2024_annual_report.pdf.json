@@ -1,0 +1,1386 @@
+{
+ "doc": "taylor_devices_FY2024_annual_report.pdf",
+ "status": "extracted",
+ "doc_type": "financial_statements",
+ "scale_printed": "units",
+ "records": [
+  {
+   "label": "Cash and cash equivalents",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 283147100,
+   "xbrl_concept": "CashAndCashEquivalentsAtCarryingValue",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash and cash equivalents",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 357521900,
+   "xbrl_concept": "CashAndCashEquivalentsAtCarryingValue",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Short-term investments",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 2813127900,
+   "xbrl_concept": "ShortTermInvestments",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Short-term investments",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 2451475700,
+   "xbrl_concept": "ShortTermInvestments",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts and other receivables, net (Note 2)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 521240800,
+   "xbrl_concept": "AccountsAndOtherReceivablesNetCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts and other receivables, net (Note 2)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 555350400,
+   "xbrl_concept": "AccountsAndOtherReceivablesNetCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Inventory (Note 3)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 751205200,
+   "xbrl_concept": "InventoryNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Inventory (Note 3)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 594130400,
+   "xbrl_concept": "InventoryNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Prepaid expenses",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 72550600,
+   "xbrl_concept": "PrepaidExpenseCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Prepaid expenses",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 43960700,
+   "xbrl_concept": "PrepaidExpenseCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Prepaid income taxes",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 0,
+   "xbrl_concept": "OtherAssetsCurrent",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Prepaid income taxes",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 22894700,
+   "xbrl_concept": "OtherAssetsCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Costs and estimated earnings in excess of billings (Note 4)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 435656500,
+   "xbrl_concept": "CostsInExcessOfBillingsOnUncompletedContractsOrPrograms",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Costs and estimated earnings in excess of billings (Note 4)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 412418200,
+   "xbrl_concept": "CostsInExcessOfBillingsOnUncompletedContractsOrPrograms",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total current assets",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 4876928100,
+   "xbrl_concept": "AssetsCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total current assets",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 4437752000,
+   "xbrl_concept": "AssetsCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Maintenance and other inventory, net (Note 5)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 157982900,
+   "xbrl_concept": "OtherInventoryNoncurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Maintenance and other inventory, net (Note 5)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 100314000,
+   "xbrl_concept": "OtherInventoryNoncurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Property and equipment, net (Note 6)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 1118093300,
+   "xbrl_concept": "PropertyPlantAndEquipmentNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Property and equipment, net (Note 6)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 1172178400,
+   "xbrl_concept": "PropertyPlantAndEquipmentNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Patents, net",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 29259300,
+   "xbrl_concept": "IntangibleAssetsNetExcludingGoodwill",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Patents, net",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 0,
+   "xbrl_concept": "IntangibleAssetsNetExcludingGoodwill",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Cash value of life insurance, net",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 21482400,
+   "xbrl_concept": "OtherAssetsMiscellaneousNoncurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash value of life insurance, net",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 21012000,
+   "xbrl_concept": "OtherAssetsMiscellaneousNoncurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Other assets",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 2734300,
+   "xbrl_concept": "OtherAssetsNoncurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Other assets",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 0,
+   "xbrl_concept": "OtherAssetsNoncurrent",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Deferred income taxes (Note 10)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 101261500,
+   "xbrl_concept": "DeferredIncomeTaxAssetsNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Deferred income taxes (Note 10)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 56861500,
+   "xbrl_concept": "DeferredIncomeTaxAssetsNet",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "(total assets - unlabeled in PDF)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 6307741800,
+   "xbrl_concept": "Assets",
+   "xbrl_sign_applied": 1,
+   "label_printed": false
+  },
+  {
+   "label": "(total assets - unlabeled in PDF)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 5788117900,
+   "xbrl_concept": "Assets",
+   "xbrl_sign_applied": 1,
+   "label_printed": false
+  },
+  {
+   "label": "Accounts payable",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 143884700,
+   "xbrl_concept": "AccountsPayableCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts payable",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 171765700,
+   "xbrl_concept": "AccountsPayableCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued expenses (Note 8)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 466446300,
+   "xbrl_concept": "AccruedLiabilitiesCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued expenses (Note 8)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 407832200,
+   "xbrl_concept": "AccruedLiabilitiesCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Billings in excess of costs and estimated earnings (Note 4)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 560127400,
+   "xbrl_concept": "BillingsInExcessOfCostCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Billings in excess of costs and estimated earnings (Note 4)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 199247000,
+   "xbrl_concept": "BillingsInExcessOfCostCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued income taxes",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 12614800,
+   "xbrl_concept": "AccruedIncomeTaxes",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued income taxes",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 0,
+   "xbrl_concept": "AccruedIncomeTaxes",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Total current liabilities",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 1183073200,
+   "xbrl_concept": "LiabilitiesCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total current liabilities",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 778844900,
+   "xbrl_concept": "LiabilitiesCurrent",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Common stock, $.025 par value, authorized 8,000,000 shares, issued 4,165,315 and 4,088,193 shares",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 10405600,
+   "xbrl_concept": "CommonStockValue",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Common stock, $.025 par value, authorized 8,000,000 shares, issued 4,165,315 and 4,088,193 shares",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 10212700,
+   "xbrl_concept": "CommonStockValue",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Paid-in capital",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 1295953100,
+   "xbrl_concept": "AdditionalPaidInCapital",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Paid-in capital",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 1094708900,
+   "xbrl_concept": "AdditionalPaidInCapital",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Retained earnings",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 5112701800,
+   "xbrl_concept": "RetainedEarningsAccumulatedDeficit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Retained earnings",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 4212825600,
+   "xbrl_concept": "RetainedEarningsAccumulatedDeficit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "(unlabeled subtotal: common stock + paid-in capital + retained earnings)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 6419060500,
+   "xbrl_concept": "computed: CommonStockValue+AdditionalPaidInCapital+RetainedEarningsAccumulatedDeficit (untagged line)",
+   "xbrl_sign_applied": 1,
+   "untagged": true,
+   "optional": true
+  },
+  {
+   "label": "(unlabeled subtotal: common stock + paid-in capital + retained earnings)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 5317747200,
+   "xbrl_concept": "computed: CommonStockValue+AdditionalPaidInCapital+RetainedEarningsAccumulatedDeficit (untagged line)",
+   "xbrl_sign_applied": 1,
+   "untagged": true,
+   "optional": true
+  },
+  {
+   "label": "Treasury stock \u2014 1,046,742 and 567,751 shares at cost",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": -1294391900,
+   "xbrl_concept": "TreasuryStockValue",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Treasury stock \u2014 1,046,742 and 567,751 shares at cost",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": -308474200,
+   "xbrl_concept": "TreasuryStockValue",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Total stockholders' equity",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 5124668600,
+   "xbrl_concept": "StockholdersEquity",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total stockholders' equity",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 5009273000,
+   "xbrl_concept": "StockholdersEquity",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "(total liabilities and stockholders' equity - unlabeled in PDF)",
+   "statement": "balance_sheet",
+   "period_end": "2024-05-31",
+   "period_start": null,
+   "value_cents": 6307741800,
+   "xbrl_concept": "LiabilitiesAndStockholdersEquity",
+   "xbrl_sign_applied": 1,
+   "label_printed": false
+  },
+  {
+   "label": "(total liabilities and stockholders' equity - unlabeled in PDF)",
+   "statement": "balance_sheet",
+   "period_end": "2023-05-31",
+   "period_start": null,
+   "value_cents": 5788117900,
+   "xbrl_concept": "LiabilitiesAndStockholdersEquity",
+   "xbrl_sign_applied": 1,
+   "label_printed": false
+  },
+  {
+   "label": "Sales, net (Note 9)",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 4458280700,
+   "xbrl_concept": "Revenues",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Sales, net (Note 9)",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 4019935400,
+   "xbrl_concept": "Revenues",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cost of goods sold",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 2374355400,
+   "xbrl_concept": "CostOfGoodsAndServicesSold",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cost of goods sold",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 2325003900,
+   "xbrl_concept": "CostOfGoodsAndServicesSold",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Gross profit",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 2083925300,
+   "xbrl_concept": "GrossProfit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Gross profit",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 1694931500,
+   "xbrl_concept": "GrossProfit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Research and development costs",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 38847600,
+   "xbrl_concept": "ResearchAndDevelopmentExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Research and development costs",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 109680700,
+   "xbrl_concept": "ResearchAndDevelopmentExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Selling, general and administrative expenses",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 1097135800,
+   "xbrl_concept": "SellingGeneralAndAdministrativeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Selling, general and administrative expenses",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 904344200,
+   "xbrl_concept": "SellingGeneralAndAdministrativeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Operating income",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 947941900,
+   "xbrl_concept": "OperatingIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Operating income",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 680906600,
+   "xbrl_concept": "OperatingIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Interest, net",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 142658400,
+   "xbrl_concept": "InvestmentIncomeInterest",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Interest, net",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 69886400,
+   "xbrl_concept": "InvestmentIncomeInterest",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Miscellaneous",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 1475900,
+   "xbrl_concept": "OtherNonoperatingIncomeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Miscellaneous",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -257200,
+   "xbrl_concept": "OtherNonoperatingIncomeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total other income, net",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 144134300,
+   "xbrl_concept": "NonoperatingIncomeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Total other income, net",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 69629200,
+   "xbrl_concept": "NonoperatingIncomeExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Income before provision for income taxes",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 1092076200,
+   "xbrl_concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Income before provision for income taxes",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 750535800,
+   "xbrl_concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Provision for income taxes (Note 10)",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 192200000,
+   "xbrl_concept": "IncomeTaxExpenseBenefit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Provision for income taxes (Note 10)",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 121800000,
+   "xbrl_concept": "IncomeTaxExpenseBenefit",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net income",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 899876200,
+   "xbrl_concept": "NetIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net income",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 628735800,
+   "xbrl_concept": "NetIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Basic earnings per common share (Note 11)",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 268,
+   "xbrl_concept": "EarningsPerShareBasic",
+   "xbrl_sign_applied": 1,
+   "unit": "cents_per_share"
+  },
+  {
+   "label": "Basic earnings per common share (Note 11)",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 179,
+   "xbrl_concept": "EarningsPerShareBasic",
+   "xbrl_sign_applied": 1,
+   "unit": "cents_per_share"
+  },
+  {
+   "label": "Diluted earnings per common share (Note 11)",
+   "statement": "income_statement",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 258,
+   "xbrl_concept": "EarningsPerShareDiluted",
+   "xbrl_sign_applied": 1,
+   "unit": "cents_per_share"
+  },
+  {
+   "label": "Diluted earnings per common share (Note 11)",
+   "statement": "income_statement",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 177,
+   "xbrl_concept": "EarningsPerShareDiluted",
+   "xbrl_sign_applied": 1,
+   "unit": "cents_per_share"
+  },
+  {
+   "label": "Net income",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 899876200,
+   "xbrl_concept": "NetIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net income",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 628735800,
+   "xbrl_concept": "NetIncomeLoss",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Depreciation",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 169023900,
+   "xbrl_concept": "Depreciation",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Depreciation",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 147245500,
+   "xbrl_concept": "Depreciation",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Amortization",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 740700,
+   "xbrl_concept": "AcquisitionCosts",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Amortization",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "AcquisitionCosts",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Stock options issued for services",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 104725200,
+   "xbrl_concept": "StockOptionPlanExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Stock options issued for services",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 41725300,
+   "xbrl_concept": "StockOptionPlanExpense",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Bad debt expense",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "GainsLossesOnExtinguishmentOfDebt",
+   "xbrl_sign_applied": -1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Bad debt expense",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 2336000,
+   "xbrl_concept": "GainsLossesOnExtinguishmentOfDebt",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Loss on disposal of property and equipment",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "GainLossOnDispositionOfAssets1",
+   "xbrl_sign_applied": -1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Loss on disposal of property and equipment",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 2001500,
+   "xbrl_concept": "GainLossOnDispositionOfAssets1",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Provision for inventory obsolescence",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 38574400,
+   "xbrl_concept": "GainLossOnCondemnation",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Provision for inventory obsolescence",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 29501400,
+   "xbrl_concept": "GainLossOnCondemnation",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Deferred income taxes",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -44400000,
+   "xbrl_concept": "DeferredIncomeTaxesAndTaxCredits",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Deferred income taxes",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -49400000,
+   "xbrl_concept": "DeferredIncomeTaxesAndTaxCredits",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts and other receivables",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 34109600,
+   "xbrl_concept": "IncreaseDecreaseInAccountsReceivable",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Accounts and other receivables",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -111017800,
+   "xbrl_concept": "IncreaseDecreaseInAccountsReceivable",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Inventory",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -253318100,
+   "xbrl_concept": "IncreaseDecreaseInInventories",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Inventory",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -27721400,
+   "xbrl_concept": "IncreaseDecreaseInInventories",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Prepaid expenses",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -28589900,
+   "xbrl_concept": "IncreaseDecreaseInPrepaidExpense",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Prepaid expenses",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 2888200,
+   "xbrl_concept": "IncreaseDecreaseInPrepaidExpense",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Prepaid income taxes",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 22894700,
+   "xbrl_concept": "IncreaseDecreaseInOtherCurrentAssets",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Prepaid income taxes",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 700000,
+   "xbrl_concept": "IncreaseDecreaseInOtherCurrentAssets",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Costs and estimated earnings in excess of billings",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -23238300,
+   "xbrl_concept": "IncreaseDecreaseInOtherOperatingLiabilities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Costs and estimated earnings in excess of billings",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -78770800,
+   "xbrl_concept": "IncreaseDecreaseInOtherOperatingLiabilities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts payable",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -27881000,
+   "xbrl_concept": "IncreaseDecreaseInAccountsPayableTrade",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accounts payable",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 29082700,
+   "xbrl_concept": "IncreaseDecreaseInAccountsPayableTrade",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued expenses",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 58614100,
+   "xbrl_concept": "IncreaseDecreaseInAccruedLiabilities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued expenses",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 66400800,
+   "xbrl_concept": "IncreaseDecreaseInAccruedLiabilities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Billings in excess of costs and estimated earnings",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 360880400,
+   "xbrl_concept": "IncreaseDecreaseInBillingInExcessOfCostOfEarnings",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Billings in excess of costs and estimated earnings",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 86970700,
+   "xbrl_concept": "IncreaseDecreaseInBillingInExcessOfCostOfEarnings",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued income taxes",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 12614800,
+   "xbrl_concept": "IncreaseDecreaseInAccruedIncomeTaxesPayable",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Accrued income taxes",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "IncreaseDecreaseInAccruedIncomeTaxesPayable",
+   "xbrl_sign_applied": 1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Other assets",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -2734300,
+   "xbrl_concept": "IncreaseDecreaseInOtherOperatingAssets",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Other assets",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "IncreaseDecreaseInOtherOperatingAssets",
+   "xbrl_sign_applied": -1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Net operating activities",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 1321892400,
+   "xbrl_concept": "NetCashProvidedByUsedInOperatingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net operating activities",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 770677900,
+   "xbrl_concept": "NetCashProvidedByUsedInOperatingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Acquisition of property and equipment",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -114938800,
+   "xbrl_concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Acquisition of property and equipment",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -335949500,
+   "xbrl_concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Patent expenditures",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -30000000,
+   "xbrl_concept": "PaymentsToAcquireIntangibleAssets",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Patent expenditures",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 0,
+   "xbrl_concept": "PaymentsToAcquireIntangibleAssets",
+   "xbrl_sign_applied": -1,
+   "printed_blank": true,
+   "optional": true
+  },
+  {
+   "label": "Increase in short-term investments",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -361652200,
+   "xbrl_concept": "PaymentsToAcquireOtherInvestments",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Increase in short-term investments",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -2341730700,
+   "xbrl_concept": "PaymentsToAcquireOtherInvestments",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Increase in cash value of life insurance",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -470400,
+   "xbrl_concept": "PaymentsForProceedsFromOtherInvestingActivities",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Increase in cash value of life insurance",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -476100,
+   "xbrl_concept": "PaymentsForProceedsFromOtherInvestingActivities",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Net investing activities",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -507061400,
+   "xbrl_concept": "NetCashProvidedByUsedInInvestingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net investing activities",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -2678156300,
+   "xbrl_concept": "NetCashProvidedByUsedInInvestingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Proceeds from issuance of common stock",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 96711900,
+   "xbrl_concept": "ProceedsFromIssuanceOfCommonStock",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Proceeds from issuance of common stock",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 30270500,
+   "xbrl_concept": "ProceedsFromIssuanceOfCommonStock",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Acquisition of treasury stock",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -985917700,
+   "xbrl_concept": "PaymentsForRepurchaseOfCommonStock",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Acquisition of treasury stock",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -16974000,
+   "xbrl_concept": "PaymentsForRepurchaseOfCommonStock",
+   "xbrl_sign_applied": -1
+  },
+  {
+   "label": "Net financing activities",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -889205800,
+   "xbrl_concept": "NetCashProvidedByUsedInFinancingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net financing activities",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 13296500,
+   "xbrl_concept": "NetCashProvidedByUsedInFinancingActivities",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net change in cash and cash equivalents",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": -74374800,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Net change in cash and cash equivalents",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": -1894181900,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash and cash equivalents - beginning",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 357521900,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents instant 2023-05-31",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash and cash equivalents - beginning",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 2251703800,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents instant 2022-05-31",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash and cash equivalents - ending",
+   "statement": "cash_flow",
+   "period_end": "2024-05-31",
+   "period_start": "2023-06-01",
+   "value_cents": 283147100,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents instant 2024-05-31",
+   "xbrl_sign_applied": 1
+  },
+  {
+   "label": "Cash and cash equivalents - ending",
+   "statement": "cash_flow",
+   "period_end": "2023-05-31",
+   "period_start": "2022-06-01",
+   "value_cents": 357521900,
+   "xbrl_concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents instant 2023-05-31",
+   "xbrl_sign_applied": 1
+  }
+ ],
+ "controls": {
+  "balance_sheet": {
+   "2024-05-31": {
+    "total_assets": 6307741800,
+    "total_liabilities": null,
+    "total_equity": 5124668600,
+    "total_liabilities_and_equity": 6307741800
+   },
+   "2023-05-31": {
+    "total_assets": 5788117900,
+    "total_liabilities": null,
+    "total_equity": 5009273000,
+    "total_liabilities_and_equity": 5788117900
+   }
+  },
+  "income_statement": {
+   "2024-05-31": {
+    "revenue": 4458280700,
+    "net_income": 899876200,
+    "eps_basic": 268,
+    "eps_diluted": 258
+   },
+   "2023-05-31": {
+    "revenue": 4019935400,
+    "net_income": 628735800,
+    "eps_basic": 179,
+    "eps_diluted": 177
+   }
+  },
+  "cash_flow": {
+   "2024-05-31": {
+    "net_cash_operating": 1321892400,
+    "net_cash_investing": -507061400,
+    "net_cash_financing": -889205800,
+    "net_change_in_cash": -74374800,
+    "cash_beginning": 357521900,
+    "cash_ending": 283147100
+   },
+   "2023-05-31": {
+    "net_cash_operating": 770677900,
+    "net_cash_investing": -2678156300,
+    "net_cash_financing": 13296500,
+    "net_change_in_cash": -1894181900,
+    "cash_beginning": 2251703800,
+    "cash_ending": 357521900
+   }
+  }
+ },
+ "flags": [],
+ "key_source": {
+  "api": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000096536.json",
+  "filter": "facts where accn == '0001376474-24-000456' and form == '10-K' (Taylor Devices 10-K for FYE 2024-05-31, filed 2024-08)",
+  "accession_numbers": {
+   "10-K (XBRL facts, Financial_Report.xlsx)": "0001376474-24-000456",
+   "ARS PDF (td_ars.pdf)": "0001376474-24-000508"
+  },
+  "mapping": "statement line -> us-gaap concept and presentation sign fixed by hand in build_taylor_key.py; amounts taken only from the API; every record cross-checked against Financial_Report.xlsx (exact) and PDF statement pages 25,26,28 text",
+  "built": "2026-10-01"
+ },
+ "match_notes": {
+  "match_by": "statement + period_end (+ period_start for income/cash flow) + value_cents; label is informational (fuzzy match only as tiebreak, e.g. Inventory / Accounts payable / Prepaid income taxes / Other assets / Accrued income taxes / Net income appear in two statements)",
+  "tolerance": "document prints whole dollars (scale units): reader matches if |reader_cents - key_cents| < 50 (0.5 dollar). EPS: exact cents per share (268, 258, 179, 177).",
+  "optional_records": "records with optional=true: (a) printed_blank=true are zero values the PDF prints as blank or a dash; a reader may omit them or report 0 - neither is an error; (b) untagged=true is the unlabeled subtotal 64,190,605 / 53,177,472 above treasury stock in the PDF (not in XBRL or xlsx); reporting it is correct, omitting it is not an error.",
+  "unlabeled_lines": "PDF prints Total assets and Total liabilities and stockholders equity as bare figures without a label (label_printed=false). Readers may label them anything.",
+  "total_liabilities": "No Total liabilities line is printed (only Total current liabilities 11,830,732 / 7,788,449, which are the only liabilities). Key control is null; a reader reporting total current liabilities as total_liabilities should be accepted with a note, not counted as an error.",
+  "signs": "value_cents is as presented (parentheses = negative). XBRL IncreaseDecrease concepts were sign-flipped to presentation; xbrl_sign_applied records the flip.",
+  "periods": "columns: FY2024 = 2023-06-01..2024-05-31, FY2023 = 2022-06-01..2023-05-31; balance sheet instants 2024-05-31 and 2023-05-31. Statement of stockholders equity is out of scope."
+ }
+}

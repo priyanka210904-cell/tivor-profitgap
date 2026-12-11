@@ -1,0 +1,110 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-sales-A",
+ "version": 1,
+ "format": "xlsx",
+ "doc_type": "sales_register",
+ "format_fingerprint": {
+  "producer": "QuickBooks invoices and credit memos (G-US synthetic)",
+  "doc_type": "sales_register",
+  "header_regex": "^Date,Transaction Type,Num,Customer,Due Date,Terms,Amount$"
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "date": {
+   "col": 1
+  },
+  "type": {
+   "col": 2,
+   "output": false
+  },
+  "invoice_no": {
+   "col": 3
+  },
+  "customer": {
+   "col": 4
+  },
+  "due_date": {
+   "col": 5,
+   "output": false
+  },
+  "terms": {
+   "col": 6,
+   "output": false
+  },
+  "amount": {
+   "col": 7
+  }
+ },
+ "control_rows": [
+  {
+   "name": "period_totals",
+   "key_regex": "^Total (\\d{4})",
+   "when": {
+    "row_text_regex": "^Total \\d{4},"
+   },
+   "fields": {
+    "total": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "grand_total",
+   "when": {
+    "row_text_regex": "^TOTAL,"
+   },
+   "fields": {
+    "printed_grand_total": "amount"
+   },
+   "foots": "rollup"
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "not_a_record",
+   "when": {
+    "all": [
+     {
+      "field": "date",
+      "op": "empty"
+     },
+     {
+      "field": "customer",
+      "op": "empty"
+     },
+     {
+      "field": "amount",
+      "op": "nonempty"
+     }
+    ]
+   }
+  },
+  {
+   "class": "header",
+   "when": {
+    "field": "amount",
+    "op": "empty"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "regions": [
+  {
+   "id": "table",
+   "where": {
+    "sheet": "Invoice List",
+    "range": "used"
+   }
+  }
+ ]
+}

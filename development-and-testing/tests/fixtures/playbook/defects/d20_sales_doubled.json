@@ -1,0 +1,11 @@
+{
+ "id": "d20_sales_doubled",
+ "what": "A size word: \"doubled\" (04 §14.3 step 4 number word).",
+ "patches": [
+  {
+   "section": "s7",
+   "old": "We looked at which customers buy again.",
+   "new": "Sales to customers who buy again doubled."
+  }
+ ]
+}

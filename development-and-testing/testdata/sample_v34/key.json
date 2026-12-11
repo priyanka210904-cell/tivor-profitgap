@@ -1,0 +1,130 @@
+{
+ "_note": "Worked out by hand from build.py (2026-11-14), independently of both engines. Values are full engine strings.",
+ "metrics": {
+  "bank_in@FY2023": "4000.250000",
+  "bank_in@FY2023Q1": "2500.000000",
+  "bank_in@FY2023Q4": "1500.250000",
+  "any_in@FY2023": "138200.750000",
+  "any_in@FY2023Q4": "1500.250000",
+  "payments_out@FY2023": "1750.750000",
+  "payments_out@FY2023Q1": "1500.000000",
+  "pay_gross@FY2023": "14200.000000",
+  "pay_gross@FY2023Q1": "9000.000000",
+  "pay_gross@FY2023Q2": "5200.000000",
+  "pay_count@FY2023": "3",
+  "fs_cash_in@FY2023": "4200.500000",
+  "fs_cash_out@FY2023": "1200.250000",
+  "fs_cash_net@FY2023": "3000.250000",
+  "fs_income_in@FY2023": "50000.000000",
+  "ar_open@FY2023": "1650.000000",
+  "ar_over_90@FY2023": "250.000000",
+  "ot_sum@FY2023": "450.500000",
+  "ot_sum@FY2023Q1": "450.500000",
+  "ot_sum@FY2023Q2": "0.000000",
+  "ot_share@FY2023": "0.0317253521",
+  "ot_share@FY2023Q1": "0.0500555556",
+  "ot_share@FY2023Q2": "0.0000000000",
+  "pay_runs@FY2023": "2",
+  "pay_runs@FY2023Q1": "1",
+  "pay_runs@FY2023Q2": "1",
+  "ar_open@FY2023Q2": "500.000000",
+  "ap_open@FY2023": "420.000000",
+  "ar_export@FY2023": "1250.000000",
+  "ar_export_overdue@FY2023": "250.000000",
+  "ar_export_overdue@FY2023Q2": "0.000000",
+  "ar_past_all@FY2023Q2": "0.000000",
+  "pt_revenue@FY2023": "50000.000000",
+  "pt_liab@FY2023": "10.000000",
+  "pt_ncf_ex_borrowing@FY2023": "4200.500000"
+ },
+ "not_measurable": {
+  "fs_cash_in@FY2023Q1": "annual_figure_only",
+  "fs_cash_in@FY2023Q4": "annual_figure_only",
+  "fs_cash_in@ALL": "annual_figure_only",
+  "ap_over_90@FY2023": "bucket_unmapped",
+  "ar_open@FY2023Q3": "source_missing",
+  "ap_open@FY2023Q2": "more_than_one_ageing",
+  "ar_past_all@FY2023": "terms_unclear",
+  "pt_revenue@FY2023Q1": "annual_figure_only",
+  "pt_revenue@ALL": "annual_figure_only",
+  "pt_assets@FY2023": "more_than_one_statement",
+  "pt_equity@FY2023": "source_missing",
+  "pt_mix@FY2023": "more_than_one_statement"
+ },
+ "record_tables": [
+  {
+   "file_id": "F1",
+   "doc_type": "bank",
+   "rows": 4,
+   "signed_total": "2249.500000"
+  },
+  {
+   "file_id": "F2",
+   "doc_type": "fs",
+   "rows": 6,
+   "signed_total": "123000.250000"
+  },
+  {
+   "file_id": "F3",
+   "doc_type": "payment",
+   "rows": 2,
+   "signed_total": "-1750.750000"
+  },
+  {
+   "file_id": "F4",
+   "doc_type": "payroll",
+   "rows": 3,
+   "signed_total": "-14200.000000"
+  },
+  {
+   "file_id": "F5",
+   "doc_type": "ageing",
+   "rows": 3,
+   "signed_total": "1650.000000"
+  },
+  {
+   "file_id": "F6",
+   "doc_type": "ageing",
+   "rows": 2,
+   "signed_total": "420.000000"
+  },
+  {
+   "file_id": "F7",
+   "doc_type": "gov",
+   "rows": 2,
+   "signed_total": "60.000000"
+  },
+  {
+   "file_id": "F8",
+   "doc_type": "sefa",
+   "rows": 2,
+   "signed_total": "7500.000000"
+  },
+  {
+   "file_id": "G1",
+   "doc_type": "ageing",
+   "rows": 1,
+   "signed_total": "500.000000"
+  },
+  {
+   "file_id": "G2",
+   "doc_type": "ageing",
+   "rows": 1,
+   "signed_total": "100.000000"
+  },
+  {
+   "file_id": "G3",
+   "doc_type": "ageing",
+   "rows": 1,
+   "signed_total": "50.000000"
+  },
+  {
+   "file_id": "G4",
+   "doc_type": "fs",
+   "rows": 1,
+   "signed_total": "-10.000000"
+  }
+ ],
+ "_note_v35": "Contract v35 entries worked out by hand (2026-11-14) from build.py: overtime 450.50 in Q1 only; gross 14200.00 (Q1 9000.00, Q2 5200.00); pay dates 2023-03-31 and 2023-04-28; G1 dated 2023-06-30 is outside FY2023's last day, so ar_open@FY2023 stays 1650.00; G2 and G3 are two payables lists on 2023-06-30; Customer One terms 30 days (0-30 no, Over 90 yes), Customer Five no terms (''). any_in now leaves ageing rows out (v35: two lists are never added): FY2023 = bank 4000.25 + statement lines in 134200.50; Q4 = bank 1500.25.",
+ "_note_v36": "Contract v36 entries worked out by hand (2026-11-14) from build.py: F2 prints revenue 50000.00, cash 1000.00 -> 4000.25, financing -1200.25 at 2023-12-31, total_equity only at 2022-12-31; G4 prints total_assets (also printed by F2: never added) and total_liabilities 10.00. Net cash flow ex borrowing = 4000.25 - 1000.00 - (-1200.25) = 4200.50."
+}

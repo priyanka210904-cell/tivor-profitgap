@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask · Tivor Live</title>
+<meta name="description" content="Tivor Live Ask: type a question and get a one-line answer plus dashboard sections chosen for that question, with every figure worked out by code.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="../dashboards/assets/dashboards.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+<!-- Shared with the dashboards: the chart drawers and the spec files (design/dashboards/). This page only collects the specs. -->
+<script src="../dashboards/assets/projection.js"></script>
+<script src="../dashboards/assets/modules.js"></script>
+<script>window.PGD = window.PGD || {}; window.PGD.specs = window.PGD.specs || {}; if (!window.PGD.add) { window.PGD.add = function (s) { if (s && s.id) { window.PGD.specs[s.id] = s; } }; }</script>
+<script src="../dashboards/specs/manufacturing.js"></script>
+<script src="../dashboards/specs/wholesale.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the question box</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page lv-page--wide" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var M = window.PGDModules || null;
+  var STATUS = { proved: ['✓', 'Proved'], disproved: ['✕', 'Disproved'], cant_tell: ['?', 'Can’t tell from this data'] };
+  var ASKED = null;   // { text, map: index | 'cannot' | 'software', guessed: bool }
+  var SAVED = false;
+
+  function spec(d) { return (window.PGD && window.PGD.specs && window.PGD.specs[d.pack.spec]) || null; }
+  function rich(t) { return M && M.rich ? M.rich(t) : esc(t); }
+  function tagH(t) { return LV.tag(t); }
+
+  function classify(d, text) {
+    var t = text.toLowerCase();
+    var exact = null;
+    d.ask.suggestions.forEach(function (s) { if (s.q.toLowerCase() === t) { exact = s.map; } });
+    if (exact !== null) { return { map: exact, guessed: false }; }
+    if (/software|build|automate|app\b|sensor/.test(t)) { return { map: 'software', guessed: false }; }
+    var best = null, score = 0;
+    d.ask.keywords.forEach(function (k) {
+      var n = 0; k.words.forEach(function (w) { if (t.indexOf(w) >= 0) { n++; } });
+      if (n > score) { score = n; best = k.map; }
+    });
+    return best === null ? { map: 'cannot', guessed: false } : { map: best, guessed: true };
+  }
+
+  function chips(list) {
+    if (!list || !list.length) { return ''; }
+    return '<div class="pgd-proof"><span class="pgd-k">Proof</span><ul class="pgd-proof__list">' + list.map(function (it) {
+      return '<li><button type="button" class="pgd-pchip" data-act="where" data-fig="' + esc(it.figure) + '" data-where="' + esc(it.where) + '" aria-label="Where this number came from: ' + esc(it.figure) + '">' +
+        '<span class="pgd-pchip__f">' + esc(it.figure) + '</span><span class="pgd-pchip__w">' + esc(String(it.where || '').split(' · ')[0]) + '</span></button></li>';
+    }).join('') + '</ul></div>';
+  }
+
+  function moduleCard(s, id, i, q) {
+    var sec = s.sections[id];
+    if (!sec) { return ''; }
+    var b = null; (q.issue_tree || []).forEach(function (x) { if (x.id === sec.branch) { b = x; } });
+    var full = i === 0 || sec.width === 'full';
+    var eb = (i === 0 ? '<span>Main chart</span>' : '') + (b ? '<span>' + (STATUS[b.status] || STATUS.cant_tell)[0] + ' ' + esc((STATUS[b.status] || STATUS.cant_tell)[1]) + ': ' + esc(b.label) + '</span>' : '');
+    return '<article class="ak-mod' + (i === 0 ? ' ak-mod--hero' : full ? ' ak-mod--full' : '') + '" aria-labelledby="mh-' + esc(id) + '">' +
+      (eb ? '<p class="ak-mod__eb">' + eb + '</p>' : '') +
+      '<h3 class="ak-mod__h" id="mh-' + esc(id) + '">' + esc(sec.title) + '</h3>' +
+      (sec.subtitle ? '<p class="ak-mod__sub">' + rich(sec.subtitle) + '</p>' : '') +
+      '<div class="pgd-chart pgd-chart--' + esc(sec.type) + '" data-sec="' + esc(id) + '">' + (M ? '' : '<p class="lv-fallback">Chart not available here.</p>') + '</div>' +
+      (sec.finding ? '<p class="ak-mod__find">' + rich(sec.finding) + '</p>' : '') +
+      chips(sec.proof) + '</article>';
+  }
+
+  function answer(d) {
+    var s = spec(d);
+    if (!ASKED) { return ''; }
+    if (ASKED.map === 'cannot') {
+      return '<section class="ak-answer lv-card" aria-live="polite"><p class="ak-q">You asked: “' + esc(ASKED.text) + '”</p>' +
+        '<p class="ak-a">We can’t tell from your records.</p>' +
+        '<p>None of your checked measures covers this. We would rather say so than guess. Forecasts of prices or weather outside your business are not something Live makes.</p>' +
+        '<div class="lv-actions-row"><button type="button" class="btn btn--secondary btn--lg" data-act="propose">Ask your site admin for a new measure</button><button type="button" class="lv-link" data-act="clear">Ask something else</button></div></section>';
+    }
+    if (ASKED.map === 'software') {
+      return '<section class="ak-answer lv-card" aria-live="polite"><p class="ak-q">You asked: “' + esc(ASKED.text) + '”</p>' +
+        '<p class="ak-a">We’ll look into it.</p>' +
+        '<p>An AI helper checks whether this problem keeps coming back and whether a known kind of fix suits it. If one does, Tivor engineering is asked whether they can build it, and only then does it appear in Solutions, with the problem first.</p>' +
+        '<p><a href="solutions.html">See what is already in Solutions</a></p></section>';
+    }
+    if (!s || !M) {
+      return '<section class="ak-answer lv-fallback" aria-live="polite"><b>The dashboard sections could not be loaded here.</b> They come from the shared files in <code>design/dashboards/</code>. <a href="' + esc(d.dashboardBase) + '&q=' + ASKED.map + '">Open the full dashboard</a>.</section>';
+    }
+    var q = s.questions[ASKED.map];
+    var kpis = (q.kpis && q.kpis.length ? q.kpis.map(function (id) { return s.kpis.filter(function (k) { return k.id === id; })[0]; }).filter(Boolean) : s.kpis).slice(0, 6);
+    var order = q.order || [];
+    if (q.hero && order[0] !== q.hero) { order = [q.hero].concat(order.filter(function (x) { return x !== q.hero; })); }
+    return '<section class="ak-answer" aria-live="polite" aria-labelledby="ans-h">' +
+      '<p class="ak-q">You asked: “' + esc(ASKED.text) + '”' + (ASKED.guessed ? ' · We read it as: “' + esc(q.question) + '”' : '') + '</p>' +
+      '<h2 class="ak-a" id="ans-h">' + rich(q.answer) + '</h2>' +
+      '<p class="lv-small lv-ink2">Figures for ' + esc(s.period.current) + ', the last full year, checked and locked · as of ' + esc(d.asOf) + ' · ' + LV.trust(s.trust === 'full' ? 'full' : s.trust) + '</p>' +
+      '<p class="lv-small lv-ink2">Checked by code and a separate check. Not reviewed by a person.</p>' +
+      '<div class="lv-actions-row"><a href="' + esc(d.dashboardBase) + '&q=' + ASKED.map + '">Open as a full dashboard</a>' +
+        '<button type="button" class="lv-link" data-act="save">' + (SAVED ? 'Saved to your Briefing ✓' : 'Save to my Briefing') + '</button>' +
+        '<button type="button" class="lv-link" data-act="clear">Ask something else</button></div>' +
+
+      '<p class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span>An answer shows what your checked numbers say. It does not make a plan: suggested actions go to your <a href="plan.html">Plan</a>, where a person accepts each one.</span></p>' +
+
+      '<section class="lv-sec" id="tree" aria-labelledby="tr-h"><h3 class="lv-h3" id="tr-h">What we tested to answer it</h3><div class="ak-tree">' +
+        (q.issue_tree || []).map(function (b) { var st = STATUS[b.status] || STATUS.cant_tell; return '<div class="ak-branch ak-branch--' + esc(b.status) + '"><span class="ak-branch__g" aria-hidden="true">' + st[0] + '</span><span>' + rich(b.label) + ' <span class="lv-fig">' + esc(b.figure) + '</span></span><span class="ak-branch__s">' + esc(st[1]) + '</span></div>'; }).join('') +
+      '</div></section>' +
+
+      '<section class="lv-sec" aria-labelledby="kp-h"><h3 class="lv-h3" id="kp-h">Key numbers</h3><div class="pgd-kpis">' + kpis.map(function (k) { return M.kpiTile(k); }).join('') + '</div></section>' +
+
+      '<section class="lv-sec" aria-labelledby="ev-h"><div class="lv-sec__head"><h3 class="lv-h3" id="ev-h">The evidence, chosen for this question</h3><span class="lv-small lv-ink2">' + order.length + ' sections, main chart first</span></div>' +
+        '<div class="ak-mods">' + order.map(function (id, i) { return moduleCard(s, id, i, q); }).join('') + '</div></section>' +
+
+      '<section class="lv-sec" aria-labelledby="dn-h"><h3 class="lv-h3" id="dn-h">Data notes</h3><p class="lv-small">' + esc(d.trustWhy || 'Every figure comes from records that passed the four checks.') + '</p><p class="lv-small lv-ink2">Other things worth your attention come to you in Alerts and the Briefing, not in answers.</p></section>' +
+      '</section>';
+  }
+
+  function render(d) {
+    var s = spec(d);
+    if (ASKED && ASKED.co !== LV.co()) { ASKED = null; }
+    return LV.head({ eyebrow: 'Ask', title: 'Ask a question about your business',
+        lede: 'You get a one-line answer and the dashboard sections that answer it, drawn the same way as your checked dashboard. The page re-shapes to each question.' }) +
+      '<section class="ak-box" aria-label="Ask a question"><form class="ak-form" data-form="ask"><label class="sr-only" for="ak-in">Your question</label>' +
+        '<input id="ak-in" class="lv-input" type="text" autocomplete="off" placeholder="For example: why is cash so tight?" value="' + esc(ASKED ? ASKED.text : '') + '">' +
+        '<button type="submit" class="btn btn--primary lv-big">Ask</button></form>' +
+        '<div class="ak-sugg" role="group" aria-label="Try one of these">' + d.ask.suggestions.map(function (x) { return '<button type="button" data-act="sugg" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>'; }).join('') + '</div></section>' +
+      '<p class="lv-codenote"><span class="lv-codenote__i" aria-hidden="true">123</span><span><b>Numbers from code.</b> Every figure in an answer was worked out by code from your checked records. The AI helper chose which sections to show and wrote the words with gaps that code fills; it never types a number. A separate check, done a different way, made sure the answer fits the question. When the records can’t answer, it says so.</span></p>' +
+      answer(d) +
+      (ASKED ? '' : '<section class="lv-sec ak-recent" aria-labelledby="rc-h"><h2 class="lv-h3" id="rc-h">Recent questions at this site</h2><ul>' + d.ask.recent.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></section>') +
+      (s ? '' : '<p class="lv-fallback">The shared dashboard files did not load, so answers will show text only.</p>');
+  }
+
+  function drawCharts() {
+    if (!M) { return; }
+    var s = spec(LV.data());
+    if (!s) { return; }
+    try { M.ensureDefs(); } catch (e) { /* ignore */ }
+    LV.$all('.pgd-chart[data-sec]').forEach(function (el) {
+      var id = el.getAttribute('data-sec'), sec = s.sections[id];
+      var w = el.clientWidth || 600;
+      if (el._w === w) { return; }
+      try {
+        el.innerHTML = M.render(sec.type, sec.data, { width: w, motif: s.motif && s.motif.pattern, uid: 'ak-' + id, title: sec.title, spec: s, vocab: s.vocabulary, tag: sec.tag });
+        el._w = w;
+      } catch (e) { el.innerHTML = '<p class="lv-fallback">This chart could not be drawn: ' + esc(e.message) + '</p>'; }
+    });
+  }
+  function ask(text) {
+    text = String(text || '').trim();
+    if (!text) { var i = LV.$('#ak-in'); if (i) { i.focus(); } return; }
+    var c = classify(LV.data(), text);
+    ASKED = { text: text, map: c.map, guessed: c.guessed, co: LV.co() }; SAVED = false;
+    LV.rerender();
+    var a = LV.$('.ak-answer'); if (a) { a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.getAttribute('data-form') === 'ask') { e.preventDefault(); ask(LV.$('#ak-in').value); }
+  });
+  LV.on('sugg', function (el) { ask(el.getAttribute('data-q')); });
+  LV.on('clear', function () { ASKED = null; LV.rerender(); var i = LV.$('#ak-in'); if (i) { i.focus(); } });
+  LV.on('save', function () { SAVED = true; LV.rerender(); LV.toast('Saved. It will show in your Briefing when its figures change.'); });
+  LV.on('propose', function () {
+    LV.reason({ title: 'Ask for a new measure', body: '<p>Your site admin decides whether to add a new measure. If they do, Tivor writes it with a test, and it is checked like every other figure.</p>', label: 'What would you like to measure?', required: true, ok: 'Send to the site admin',
+      onOk: function () { LV.toast('Sent to your site admin, inside Live.'); } });
+  });
+
+  LV.page('ask', render, {
+    title: 'Ask',
+    after: function (d) {
+      if (!ASKED) {
+        var p = LV.param('q');
+        if (p) {
+          var idx = /^q(\d)$/.test(p) ? Number(p.slice(1)) - 1 : null;
+          if (idx !== null && d.ask.suggestions[idx]) { ASKED = { text: d.ask.suggestions[idx].q, map: d.ask.suggestions[idx].map, guessed: false, co: LV.co() }; LV.rerender(); return; }
+        }
+      }
+      drawCharts();
+    },
+    onResize: function () { drawCharts(); }
+  });
+})();
+</script>
+</body>
+</html>

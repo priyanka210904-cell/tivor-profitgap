@@ -1,0 +1,194 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-sbi-text-statement-A",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: State Bank of India account statement downloaded as tab-separated text (often named .xls): an account block, \"Opening Balance as on <date>\", Start Date / End Date, then Txn Date, Value Date, Description, Ref No./Cheque No., Branch Code, Debit, Credit, Balance; Ref No./Cheque No. is kept as check_number (it prints the payee of a transfer)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)^txn date\\s*,\\s*value date\\s*,\\s*description\\s*,\\s*ref no\\./cheque no\\.\\s*,\\s*branch code\\s*,\\s*debit\\s*,\\s*credit\\s*,\\s*balance"
+  },
+  "regions": [
+   {
+    "id": "txns",
+    "where": {
+     "range": "used"
+    },
+    "header_row_regex": "(?i)^txn date\\s*,\\s*value date\\s*,\\s*description\\s*,\\s*ref no\\./cheque no\\.\\s*,\\s*branch code\\s*,\\s*debit\\s*,\\s*credit\\s*,\\s*balance"
+   }
+  ],
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^\\s*txn date\\s*$"
+    },
+    "format": "DD Mon YYYY"
+   },
+   "value_date": {
+    "col": {
+     "header_regex": "(?i)^\\s*value date\\s*$"
+    },
+    "output": false
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^\\s*description\\s*$"
+    }
+   },
+   "check_number": {
+    "col": {
+     "header_regex": "(?i)^\\s*ref no"
+    }
+   },
+   "branch_code": {
+    "col": {
+     "header_regex": "(?i)^\\s*branch code\\s*$"
+    },
+    "output": false
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^\\s*debit\\s*$"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^\\s*credit\\s*$"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^\\s*balance\\s*$"
+    }
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "date_regex": "^(?!\\s*\\d{1,2} [A-Za-z]{3} \\d{4}\\s*$)"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^\\s*opening balance as on"
+   }
+  },
+  "text": {
+   "delimiter": "\t",
+   "quote_char": "\""
+  }
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-sbi-text-statement-B",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: State Bank of India account statement downloaded as tab-separated text (often named .xls): an account block, \"Opening Balance as on <date>\", Start Date / End Date, then Txn Date, Value Date, Description, Ref No./Cheque No., Branch Code, Debit, Credit, Balance; Ref No./Cheque No. is kept as check_number (it prints the payee of a transfer) (reader B)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)^txn date\\s*,\\s*value date\\s*,\\s*description\\s*,\\s*ref no\\./cheque no\\.\\s*,\\s*branch code\\s*,\\s*debit\\s*,\\s*credit\\s*,\\s*balance"
+  },
+  "regions": [
+   {
+    "id": "txns",
+    "where": {
+     "range": "used"
+    },
+    "header_row_regex": "(?i)^txn date\\s*,\\s*value date\\s*,\\s*description\\s*,\\s*ref no\\./cheque no\\.\\s*,\\s*branch code\\s*,\\s*debit\\s*,\\s*credit\\s*,\\s*balance"
+   }
+  ],
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^\\s*txn\\s+date"
+    },
+    "format": "DD Mon YYYY"
+   },
+   "value_date": {
+    "col": {
+     "header_regex": "(?i)^\\s*value\\s+date"
+    },
+    "output": false
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^\\s*desc"
+    }
+   },
+   "check_number": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:ref|chq|cheque)"
+    }
+   },
+   "branch_code": {
+    "col": {
+     "header_regex": "(?i)^\\s*branch"
+    },
+    "output": false
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:debit|withdrawal)"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:credit|deposit)"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^\\s*bal"
+    }
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "date_regex": "^(?!\\s*\\d{1,2} [A-Za-z]{3} \\d{4}\\s*$)"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^\\s*opening balance as on"
+   }
+  },
+  "text": {
+   "delimiter": "\t",
+   "quote_char": "\""
+  }
+ }
+}

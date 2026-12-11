@@ -1,0 +1,182 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-sales-register-xlsx-A",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "sales_register",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime Sales Register exported to Excel: title lines with the company, the report name and the period, then Date | Particulars (the customer) | Voucher Type | Voucher No. | Gross Total, with GSTIN/UIN and Value (the taxable value, set aside) when printed, one line per invoice and a Grand Total line (synthetic samples only, not yet checked against a real export)",
+   "doc_type": "sales_register",
+   "header_regex": "(?i)^date,particulars,(vch|voucher) type,(vch|voucher) no\\.?,(.*,)?gross total$"
+  },
+  "sign": {
+   "convention": "signed_amount",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^date$"
+    }
+   },
+   "customer": {
+    "col": {
+     "header_regex": "(?i)^particulars$"
+    }
+   },
+   "voucher_type": {
+    "col": {
+     "header_regex": "(?i)^(vch|voucher) type$"
+    },
+    "output": false
+   },
+   "invoice_no": {
+    "col": {
+     "header_regex": "(?i)^(vch|voucher) no\\.?$"
+    }
+   },
+   "gstin": {
+    "col": {
+     "header_regex": "(?i)^gstin(/uin)?$"
+    },
+    "output": false
+   },
+   "taxable_value": {
+    "col": {
+     "header_regex": "(?i)^value$"
+    },
+    "output": false
+   },
+   "amount": {
+    "col": {
+     "header_regex": "(?i)^gross total$"
+    }
+   }
+  },
+  "control_rows": [
+   {
+    "name": "grand_total",
+    "when": {
+     "customer_regex": "(?i)^grand total$"
+    },
+    "fields": {
+     "printed_grand_total": "amount"
+    },
+    "foots": "all"
+   }
+  ],
+  "date_blocks": {
+   "pattern": "statement_period_header",
+   "regex": "^([0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4}) to ([0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4})$"
+  },
+  "row_classes": [
+   {
+    "class": "header",
+    "when": {
+     "field": "amount",
+     "op": "empty"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ]
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-sales-register-xlsx-B",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "sales_register",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime Sales Register exported to Excel (reader B)",
+   "doc_type": "sales_register",
+   "header_regex": "(?i)date.*particulars.*v(?:ch|oucher)\\s*no.*gross\\s*total"
+  },
+  "sign": {
+   "convention": "signed_amount",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^\\s*date\\s*$"
+    }
+   },
+   "customer": {
+    "col": {
+     "header_regex": "(?i)^\\s*particulars\\s*$"
+    }
+   },
+   "invoice_no": {
+    "col": {
+     "header_regex": "(?i)^\\s*v(?:ch|oucher)\\.?\\s*no\\b"
+    }
+   },
+   "voucher_type": {
+    "col": {
+     "header_regex": "(?i)^\\s*v(?:ch|oucher)\\.?\\s*type\\s*$"
+    },
+    "output": false
+   },
+   "gstin": {
+    "col": {
+     "header_regex": "(?i)^\\s*gstin"
+    },
+    "output": false
+   },
+   "taxable_value": {
+    "col": {
+     "header_regex": "(?i)^\\s*value\\s*$"
+    },
+    "output": false
+   },
+   "amount": {
+    "col": {
+     "header_regex": "(?i)^\\s*gross\\s+total\\s*$"
+    }
+   }
+  },
+  "control_rows": [
+   {
+    "name": "grand_total",
+    "when": {
+     "row_text_regex": "(?i)(?:^|,)\\s*grand\\s+total\\s*(?:,|$)"
+    },
+    "fields": {
+     "printed_grand_total": "amount"
+    },
+    "foots": "rollup"
+   }
+  ],
+  "date_blocks": {
+   "pattern": "statement_period_header",
+   "regex": "(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})\\s+to\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})"
+  },
+  "row_classes": [
+   {
+    "class": "header",
+    "when": {
+     "field": "amount",
+     "op": "empty"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "_generated": "generated from config/grammar_source.v1.yaml by development-and-testing/scripts/make_grammars.py; do not edit",
+ "version": 1,
+ "source": "04-PIPELINE.md §14.2; 15-FORECAST-TEAM.md §7.9; 16-FORECAST-LIVE.md §11.6",
+ "token": "\\{\\{([a-z]+):([^{}\\n]*)\\}\\}",
+ "period_token": "[A-Za-z0-9-]+",
+ "fmt_ids": [
+  "money",
+  "money_full",
+  "money_short",
+  "money_lakh",
+  "money_cr",
+  "money_k",
+  "money_m",
+  "pct",
+  "count",
+  "days",
+  "ratio",
+  "per_unit"
+ ],
+ "scenarios": [
+  "cautious",
+  "expected",
+  "ambitious"
+ ],
+ "kinds": {
+  "m": {
+   "body": "(?P<id>[a-z][a-z0-9_]*(?:\\[[a-z0-9_]{1,40}\\])?)@(?P<period>[A-Za-z0-9-]+)(?P<opts>(?:\\|[a-z]+=[A-Za-z0-9_]+)*)",
+   "options": [
+    "fmt",
+    "alt"
+   ]
+  },
+  "t": {
+   "body": "(?P<id>[a-z][a-z0-9_]*)@(?P<period>[A-Za-z0-9-]+)"
+  },
+  "f": {
+   "body": "(?P<id>[A-Za-z0-9][A-Za-z0-9_.-]*)"
+  },
+  "x": {
+   "body": "(?P<id>X-\\d+)@(?P<period>[A-Za-z0-9-]+)"
+  },
+  "d": {
+   "body": "(?P<id>[A-Za-z0-9][A-Za-z0-9_.-]*)"
+  },
+  "tg": {
+   "body": "(?P<id>[A-Za-z0-9][A-Za-z0-9_-]*)\\.(?P<field>from|to|by|owner)"
+  },
+  "src": {
+   "body": "(?:(?P<file>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}):)?(?P<id>[^{}|\\n]+)"
+  },
+  "p": {
+   "body": "(?P<id>[A-Za-z0-9][A-Za-z0-9_-]*)"
+  },
+  "block": {
+   "body": "(?P<id>[a-z][a-z0-9_]*)(?::(?P<arg>[A-Za-z0-9][A-Za-z0-9_.-]*))?"
+  },
+  "pj": {
+   "body": "(?P<id>[a-z0-9][a-z0-9_]*)\\.(?P<field>[a-z][a-z0-9_]*)(?:\\|sc=(?P<sc>cautious|expected|ambitious))?"
+  },
+  "fc": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "fi": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "fa": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "rp": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "rk": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "acc": {
+   "body": "(?P<id>[^{}\\n]+)"
+  },
+  "pv": {
+   "body": "(?P<id>[^{}\\n]+)"
+  }
+ },
+ "figure_kinds": [
+  "m",
+  "f",
+  "d",
+  "tg",
+  "pj",
+  "fc",
+  "fi",
+  "fa"
+ ],
+ "forecast_kinds": [
+  "fc",
+  "fi",
+  "fa",
+  "rp"
+ ],
+ "live_kinds": [
+  "rk",
+  "acc",
+  "pv"
+ ],
+ "blocks": {
+  "s12_with_id": [
+   "solution_recommendation",
+   "projection_link",
+   "build_confirmed"
+  ],
+  "s12_plain": [
+   "projection_note",
+   "fair_note",
+   "request_quote",
+   "talk_to_us"
+  ],
+  "forecast": [
+   "fc_note",
+   "fc_track_record",
+   "fc_assumptions",
+   "fc_chart",
+   "fc_cant",
+   "fc_action_rec",
+   "fc_lastcheck",
+   "fc_solution_link"
+  ],
+  "step0": [
+   "record_list",
+   "best_practice_two_versions"
+  ],
+  "actions": [
+   "target_and_date",
+   "action_detail"
+  ],
+  "caveats": [
+   "caveat"
+  ],
+  "panel": [
+   "turnaround"
+  ]
+ },
+ "section_id": "^(?:s(?:[1-9]|1[01])|s1a|s2a|s12_intro|s12_[a-z0-9][a-z0-9_]{0,55}|panel|copy)$"
+}

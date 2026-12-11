@@ -1,0 +1,7 @@
+Synthetic task inputs for the numeral-scan tests (04-PIPELINE.md §14.3 step 2: a locator, id or date passes only
+when it also appears in the inputs). Made-up client.
+
+Fact F-12: the owner says the two biggest buyers moved to another mill.
+Question Q-7 (answered). Finding FND-3. Target T-2. Check X-06. Party key PK-4.
+Voucher: Receipt 4471, Sales sheet cell G50, bank statement p. 14.
+Statement dates: 2026-03-31, 15 Mar 2026, Apr 2026.

@@ -1,0 +1,11 @@
+{
+  "doc": "fx_general_ledger.xlsx",
+  "checks": [
+    "account_beginning_plus_sum_eq_ending"
+  ],
+  "crosscheck": [
+    "tb_vs_gl_ending",
+    "bs_vs_gl_ending"
+  ],
+  "exact": true
+}

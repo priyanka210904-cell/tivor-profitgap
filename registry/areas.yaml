@@ -1,0 +1,110 @@
+# registry/areas.yaml — the 13 analysis areas (04 §12.1), the one list step 2 proposes from (approved; moved from
+# registry/diagnose/ on 2026-12-02, when services/orchestrator/areas.py stopped keeping its own copy).
+# `v1_full: true` = analysed fully from financial data in v1 (default, owner can change);
+# the others are proposed but marked "needs more documents" with the documents listed.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+
+areas:
+  - id: M1
+    label: "Profitability"
+    trigger: "working hard but no profit"
+    capability: "Strategy & Corporate Finance"
+    v1_full: true
+    triggers: ["profit", "no profit", "margin", "losing money", "loss", "profit is down", "not making money"]
+    metrics: [net_sales, operating_margin, margin_before_interest_pct, pl_after_interest, food_cost_pct, labor_cost_pct, prime_cost_pct, delivery_commission_pct_of_sales, gross_margin, gross_margin_pct, goods_purchased_pct_of_sales, contractor_cost_pct, credit_note_pct, tax_penalties]
+  - id: M2
+    label: "Cash & working capital"
+    trigger: "no cash"
+    capability: "Strategy & Corporate Finance"
+    v1_full: true
+    triggers: ["cash", "running short", "short of cash", "no cash", "can't pay", "bank balance", "overdraft", "customers pay late", "debtors", "receivables", "collections", "working capital", "stock", "inventory", "gst", "suppliers want paying"]
+    metrics: [opening_cash, closing_cash, money_in, money_out, customer_collections, after_interest_cash, cash_buffer_days, net_borrowing_flow, capex, receivables_open, receivables_overdue_share, days_sales_outstanding, payables_open, days_payables_outstanding, bills_paid_late_share, stock_build_up_proxy, tax_paid_to_government, tax_penalties, asset_sale_proceeds, other_receipts, cash_after_owner_draws]
+  - id: M3
+    label: "Pricing"
+    trigger: "are we charging enough?"
+    capability: "Growth, Marketing & Sales"
+    v1_full: true
+    triggers: ["price", "pricing", "charging", "menu price"]
+    metrics: [avg_check, food_cost_pct, delivery_commission_rate, gross_margin_pct, goods_purchased_pct_of_sales, credit_note_pct]
+  - id: M4
+    label: "Cost reduction"
+    trigger: "where to cut"
+    capability: "Operations"
+    v1_full: true
+    triggers: ["cost", "costs", "cut", "spend", "expenses"]
+    metrics: [operating_spend, food_cost_pct, labor_cost_pct, overtime_share, duplicate_payment_amount, other_overheads_pct_of_sales, goods_purchased_pct_of_sales, contractor_cost_pct, tax_penalties]
+  - id: M5
+    label: "Growth & sales"
+    trigger: "sell more"
+    capability: "Growth, Marketing & Sales"
+    v1_full: false
+    needs_documents: ["item-level sales from the till", "marketing campaign records"]
+    triggers: ["grow", "sell more", "more customers", "growth"]
+    metrics: [net_sales, covers, delivery_share]
+  - id: M6
+    label: "Factory & supply chain"
+    trigger: "inefficient"
+    capability: "Operations"
+    v1_full: true
+    triggers: ["inefficient", "supplier", "suppliers", "waste", "kitchen", "staff hours", "operations"]
+    metrics: [food_and_drink_purchases, sales_per_labor_hour, overtime_hours_share, goods_purchased, goods_purchased_pct_of_sales, stock_build_up_proxy, days_payables_outstanding]
+  - id: M7
+    label: "Organisation & people"
+    trigger: "right team?"
+    capability: "People & Organizational Performance"
+    v1_full: false
+    needs_documents: ["staff schedules by shift", "role list"]
+    triggers: ["team", "staff", "people", "hiring"]
+    metrics: [labor_hours, overtime_hours_share]
+  - id: M8
+    label: "Strategy / where to play"
+    trigger: "expand?"
+    capability: "Strategy & Corporate Finance"
+    v1_full: false
+    needs_documents: ["location-level profit and loss", "market study"]
+    triggers: ["expand", "new location", "where to play", "open another"]
+    metrics: [net_sales]
+  - id: M9
+    label: "Risk & concentration"
+    trigger: "what could kill us"
+    capability: "Risk & Resilience"
+    v1_full: false
+    needs_documents: ["supplier contracts", "lease agreements"]
+    triggers: ["risk", "depend", "concentration", "kill us", "one big customer", "biggest client", "main customer"]
+    metrics: [delivery_share, top_customer_share, top_customer_sales, receivables_overdue_share]
+  - id: M10
+    label: "Digital & automation"
+    trigger: "automate?"
+    capability: "Technology (McKinsey Digital); AI (QuantumBlack) for AI use cases"
+    v1_full: false
+    needs_documents: ["list of systems in use"]
+    triggers: ["automate", "software", "digital", "ai"]
+    metrics: []
+  - id: M11
+    label: "Turnaround"
+    trigger: "may not survive (forced in when urgency = crisis)"
+    capability: "Transformation"
+    v1_full: true
+    forced_when_urgency: crisis
+    triggers: ["may not survive", "close down", "go under", "bankrupt", "can't make payroll", "shut"]
+    metrics: [closing_cash, cash_buffer_days, after_interest_cash, debt_outstanding, cash_after_owner_draws, days_sales_outstanding]
+  - id: M12
+    label: "M&A / valuation / fundraise"
+    trigger: "buy, sell, raise"
+    capability: "Strategy & Corporate Finance"
+    v1_full: false
+    needs_documents: ["cap table", "offer documents"]
+    triggers: ["sell the business", "valuation", "raise money", "investor", "buy a"]
+    metrics: []
+  - id: M13
+    label: "Sustainability & compliance"
+    trigger: "certifications"
+    capability: "Sustainability"
+    v1_full: false
+    needs_documents: ["permits and inspection reports"]
+    triggers: ["certification", "compliance", "sustainability", "inspection"]
+    metrics: []

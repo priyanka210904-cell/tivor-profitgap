@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign off · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  /* signoff.html page-local layout. Colours only from tokens.css variables. */
+  .s-page { max-width: 760px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .s-page p, .s-page li { font-size: 16px; line-height: 26px; }
+  .s-back { display: inline-block; margin-bottom: 24px; color: var(--ink-2); font-size: 15px; }
+  .s-eyebrow { color: var(--ink-2); font-size: 15px; font-weight: 600; }
+  .s-head h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; margin-top: 4px; overflow-wrap: anywhere; }
+  .s-head .s-problem { margin-top: 8px; color: var(--ink-2); font-size: 18px; line-height: 28px; }
+  .s-section { margin-top: 44px; }
+  .s-section > h2 { font: 600 22px/30px var(--font-sans); margin-bottom: 14px; }
+  .s-card { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); padding: 24px; }
+  .s-card--strong { border: 2px solid var(--ink); }
+  .s-found { list-style: none; margin: 0; padding: 0; }
+  .s-found li { position: relative; padding: 0 0 14px 28px; }
+  .s-found li:last-child { padding-bottom: 0; }
+  .s-found li::before { content: ""; position: absolute; left: 6px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .s-looks { list-style: none; margin: 0; padding: 0; }
+  .s-look { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .s-look:first-child { border-top: 0; padding-top: 0; }
+  .s-look .s-g { font-family: var(--font-glyph); font-weight: 700; font-size: 17px; text-align: center; }
+  .s-look__t { font-weight: 600; }
+  .s-look__w { grid-column: 2; color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .s-sub { font: 700 15px/22px var(--font-sans); margin-top: 20px; }
+  .s-card > .s-sub:first-child { margin-top: 0; }
+  .s-looks--sub { margin-top: 8px; }
+  .s-looks--sub .s-look:first-child { padding-top: 6px; }
+  .s-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .s-act__top { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .s-act__n { width: 32px; height: 32px; border-radius: 50%; background: var(--action); color: var(--on-action); display: grid; place-items: center; font: 700 15px/1 var(--font-sans); }
+  .s-act__t { font-weight: 700; font-size: 17px; line-height: 26px; }
+  .s-act__meta { color: var(--ink-2); font-size: 15px; line-height: 22px; margin-top: 2px; }
+  .s-act__str { margin: 12px 0 0 48px; }
+  .s-rule { display: flex; gap: 14px; align-items: flex-start; }
+  .s-rule .s-g { font-family: var(--font-glyph); font-weight: 700; font-size: 20px; line-height: 26px; flex: none; }
+  .s-rule b { font-weight: 700; }
+  .s-form { display: grid; gap: 20px; }
+  .s-field { display: flex; flex-direction: column; gap: 8px; }
+  .s-field label { font-weight: 600; font-size: 15px; }
+  .s-input { height: 48px; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 0 14px; font-size: 16px; background: var(--surface); width: 100%; }
+  .s-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .s-otp { letter-spacing: .4em; font-family: var(--font-mono); font-size: 20px; max-width: 220px; }
+  .s-hint { color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .s-err { font-size: 15px; font-weight: 600; display: flex; gap: 8px; }
+  .s-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
+  .s-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .linkbtn { background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); cursor: pointer; }
+  .s-done { text-align: left; }
+  .s-done .s-g { font-family: var(--font-glyph); font-size: 40px; line-height: 1; font-weight: 700; }
+  .s-done h2 { margin-top: 12px; font: 700 26px/34px var(--font-sans); }
+  .s-done p { margin-top: 8px; color: var(--ink-2); }
+  .s-textarea { width: 100%; min-height: 120px; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 12px 14px; font-size: 16px; line-height: 24px; resize: vertical; }
+  .s-textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .s-dlg { position: fixed; inset: 0; background: var(--scrim); display: grid; place-items: center; padding: 16px; z-index: 2500; }
+  .s-dlg__p { background: var(--surface); border-radius: var(--r-2); padding: 24px; width: 100%; max-width: 520px; box-shadow: var(--shadow-2); }
+  .s-dlg__p h2 { font: 600 22px/30px var(--font-sans); margin-bottom: 8px; }
+  .s-dlg__p p { color: var(--ink-2); margin-bottom: 14px; }
+  .s-dlg__a { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .s-empty { padding: 48px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .s-page { padding: 24px 16px 72px; }
+    .s-head h1 { font-size: 26px; line-height: 34px; }
+    .s-head .s-problem { font-size: 17px; }
+    .s-section { margin-top: 36px; }
+    .s-card { padding: 20px 16px; }
+    .s-big { width: 100%; }
+    .s-act__str { margin-left: 0; }
+    .s-actions { flex-direction: column; align-items: stretch; }
+    .s-actions .linkbtn { align-self: center; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="s-page" tabindex="-1">
+  <p class="s-empty muted">Loading…</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var rendered = false;
+  var job, client, PG;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function q(name) { try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; } }
+  function toast(msg) {
+    if (window.UI3 && typeof UI3.toast === 'function') { UI3.toast(msg); return; }
+    var t = document.getElementById('s-toast');
+    if (!t) { t = document.createElement('div'); t.id = 's-toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tip-bg);color:var(--tip-fg);padding:12px 18px;border-radius:8px;font-size:15px;z-index:3000;max-width:calc(100vw - 32px)'; document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+  function first(name) { return String(name || '').split(' ')[0]; }
+
+  function pickJob() {
+    var id = q('id') || q('job');
+    var byId = PG.jobs.filter(function (j) { return String(j.id) === String(id); })[0];
+    if (byId) return byId;
+    return PG.jobs.filter(function (j) { return (j.needs || []).some(function (n) { return n.type === 'signoff'; }); })[0] ||
+           PG.jobs.filter(function (j) { return j.stage === 3; })[0] || PG.jobs[0];
+  }
+
+  // Build the "things to look at" list honestly from the job's data.
+  function looks(j) {
+    var out = [];
+    (j.assumptions || []).forEach(function (a) {
+      out.push({ g: '!', t: 'Assumption', w: typeof a === 'string' ? a : (a.text || '') });
+    });
+    (j.files || []).forEach(function (f) {
+      if (f.status === 'cannot') out.push({ g: '✕', t: 'Couldn’t verify: ' + f.name, w: f.note || 'We couldn’t read this file, so its numbers are not in the results.' });
+      else if (f.status === 'look') out.push({ g: '!', t: 'Needs a look: ' + f.name, w: f.note || 'Something in this file didn’t match.' });
+      else if (!f.twin && !f.noNumbers) out.push({ g: '–', t: 'Only one version: ' + f.name, w: 'The numbers add up, but there was no second copy to compare against. Send a second version to make it fully checked.' });
+    });
+    if (j.trust === 'unverified') out.unshift({ g: '✕', t: 'Some numbers couldn’t be verified', w: 'If you approve, the client will see a clear warning next to those numbers.' });
+    return out;
+  }
+
+  function strengthWord(s) { return (({ strong: 'strong', moderate: 'moderate', weak: 'weak' })[s] || 'moderate') + ' recommendation'; }
+  function isMine(j) { return PG.me && j.owner && PG.me.name === j.owner; }
+  // Someone who neither ran the job nor was picked to review it.
+  function notMyReview(j) { return PG.me && j.reviewer && PG.me.name !== j.reviewer && PG.me.name !== j.owner; }
+
+  function render() {
+    if (rendered) return;
+    PG = window.PG3;
+    var main = document.getElementById('main');
+    if (!PG || !PG.jobs || !PG.jobs.length) { main.innerHTML = '<p class="s-empty">We couldn’t load this job. <a href="home.html">Back to my jobs</a></p>'; return; }
+    rendered = true;
+    job = pickJob();
+    client = (PG.clients || []).filter(function (c) { return c.id === job.clientId; })[0] || { name: 'Client' };
+    document.title = 'Sign off: ' + client.name + ' · Tivor';
+    draw();
+  }
+
+  function draw() {
+    var main = document.getElementById('main');
+    var jobUrl = 'job.html?id=' + encodeURIComponent(job.id);
+    var h = '<a class="s-back" href="' + jobUrl + '">← Back to the job</a>';
+    h += '<header class="s-head"><div class="s-eyebrow">Sign off</div><h1>' + esc(client.name) + '</h1><p class="s-problem">' + esc(job.problem) + '</p></header>';
+
+    if (job.stage === 4) {
+      main.innerHTML = h + '<section class="s-section"><div class="s-card"><p>This job has already been approved and delivered.</p><p style="margin-top:16px"><a class="btn btn--primary s-big" href="' + jobUrl + '">Open the job →</a></p></div></section>';
+      return;
+    }
+    if ((job.stage || 0) < 3) {
+      main.innerHTML = h + '<section class="s-section"><div class="s-card"><p>This job isn’t ready for sign-off yet. We’re still ' + (job.stage === 0 ? 'waiting for files' : job.stage === 1 ? 'checking the numbers' : 'working on the findings') + '.</p><p style="margin-top:8px" class="s-hint">We’ll tell you when it’s ready.</p><p style="margin-top:16px"><a class="btn btn--primary s-big" href="' + jobUrl + '">Back to the job</a></p></div></section>';
+      return;
+    }
+
+    // 1. What we found
+    var sum = job.summary || [];
+    h += '<section class="s-section" aria-labelledby="h-found"><h2 id="h-found">What we found</h2><div class="s-card">';
+    h += sum.length ? '<ul class="s-found">' + sum.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '<p class="s-hint">No summary yet.</p>';
+    h += '</div></section>';
+
+    // 1b. Top actions in the playbook, strongest first, each with Why + Proof
+    var A = job.actions || [];
+    if (A.length) {
+      h += '<section class="s-section" aria-labelledby="h-act"><h2 id="h-act">Top actions in the playbook</h2><p class="s-hint" style="margin:-6px 0 14px">Strongest first. Each one says why, with proof you can open.</p><ol class="s-acts">';
+      h += A.map(function (a, i) {
+        return '<li class="s-card s-act"><div class="s-act__top"><span class="s-act__n">' + (i + 1) + '</span><div><p class="s-act__t">' + esc(a.text) + '</p>' +
+          '<p class="s-act__meta">' + esc(a.owner) + ' · ' + esc(a.amount) + ' · ' + esc(a.date) + '</p></div></div>' +
+          '<div class="s-act__str">' + (window.UI3 && UI3.strength ? UI3.strength(a.strength) : esc(a.strength)) + '</div>' +
+          '<h3 class="s-sub">Why</h3><p>' + esc(a.why) + '</p>' +
+          '<h3 class="s-sub">Proof</h3>' + (window.UI3 && UI3.proofList ? UI3.proofList(a.proof) : '') + '</li>';
+      }).join('');
+      h += '</ol></section>';
+    }
+
+    // 2. Things to look at before you approve
+    var L = looks(job);
+    var J = job.judgements || [];
+    h += '<section class="s-section" aria-labelledby="h-look"><h2 id="h-look">Things to look at before you approve</h2><div class="s-card">';
+    if (J.length) {
+      var over = J.filter(function (x) { return !x.followed; }).length;
+      h += '<h3 class="s-sub">Decisions made during the job</h3><p class="s-hint">' + J.length + ' decision' + (J.length === 1 ? '' : 's') + ', ' + (over ? over + ' different from our recommendation.' : 'all as we recommended.') + '</p>';
+      h += '<ul class="s-looks s-looks--sub">' + J.map(function (x) {
+        var w = x.followed
+          ? 'Chosen: ' + x.chosen + '. Same as our recommendation (' + strengthWord(x.strength) + ').'
+          : 'Chosen: ' + x.chosen + '. We recommended: ' + x.rec + ' (' + strengthWord(x.strength) + '). ' + (x.by ? x.by + '’s reason: ' : 'Reason: ') + '“' + (x.reason || 'none given') + '”';
+        return '<li class="s-look"><span class="s-g" aria-hidden="true">' + (x.followed ? '✓' : '!') + '</span><span class="s-look__t">' + (x.followed ? 'Followed our recommendation: ' : 'Different from our recommendation: ') + esc(x.text) + '</span><span class="s-look__w">' + esc(w) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    h += '<h3 class="s-sub">Assumptions and files</h3>';
+    if (!L.length) h += '<p>Nothing to flag. Every file was fully checked and no answers were assumed.</p>';
+    else h += '<ul class="s-looks s-looks--sub">' + L.slice(0, 7).map(function (x) { return '<li class="s-look"><span class="s-g" aria-hidden="true">' + x.g + '</span><span class="s-look__t">' + esc(x.t) + '</span><span class="s-look__w">' + esc(x.w) + '</span></li>'; }).join('') + '</ul>';
+    var F = (job.files || []);
+    if (F.length && window.UI3 && UI3.aiLine) {
+      h += '<h3 class="s-sub">AI checks of the numbers, per file</h3><ul class="s-looks s-looks--sub">' + F.map(function (f) {
+        var a = f.ai, all = a && a.total && a.checked >= a.total;
+        return '<li class="s-look"><span class="s-g" aria-hidden="true">' + (f.status === 'cannot' ? '✕' : all ? '✓' : '–') + '</span><span class="s-look__t">' + esc(f.name) + '</span><span class="s-look__w">' + esc(UI3.aiLine(f, job.checkAll)) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    // v3.1 (2026-10-02b): solutions and their build checks, dashboard changes, client heads-up items.
+    var U = window.UI3;
+    var SOLS = U && U.solution ? (job.solutions || []).map(function (id) { return U.solution(id); }).filter(Boolean) : [];
+    var shownS = SOLS.filter(function (x) { return x.status === 'confirmed' || x.status === 'shown'; });
+    var notS = SOLS.filter(function (x) { return shownS.indexOf(x) < 0; });
+    if (SOLS.length) {
+      h += '<h3 class="s-sub">Solutions shown to the client</h3>';
+      h += shownS.length ? '<ul class="s-looks s-looks--sub">' + shownS.map(function (x) {
+        var a = (U.buildCheck(x.buildCheck) || {}).answer || {};
+        return '<li class="s-look"><span class="s-g" aria-hidden="true">✓</span><span class="s-look__t">' + 'Confirmed by Tivor engineering: ' + '‘' + esc(x.name) + '’, ' + esc(a.weeks || '') + '.</span><span class="s-look__w">Shown under “Making the fixes stick” with the weeks and what is included. Internal estimate, never shown to the client (C7 #2): ' + esc(a.costDisplay || '') + ' and ' + esc(a.runningDisplay || '') + '. <a href="solution.html?id=' + esc(x.id) + '">Open</a></span></li>';
+      }).join('') + '</ul>' : '<p class="s-hint">None yet.</p>';
+      if (notS.length) {
+        h += '<h3 class="s-sub">Not shown: engineering has not confirmed</h3><ul class="s-looks s-looks--sub">' + notS.map(function (x) {
+          var t = x.status === 'not_now' ? 'Left out: ‘' + x.name + '’: engineering said “Not now”.' : 'Waiting for Tivor engineering: ‘' + x.name + '’.';
+          var w = x.status === 'not_now' ? 'It will never be shown to the client.' : 'If there’s no answer by ' + (x.waitUntil || '') + ', it will be left out of the dashboard and playbook. You can approve now; nothing unconfirmed is ever shown.';
+          return '<li class="s-look"><span class="s-g" aria-hidden="true">' + (x.status === 'not_now' ? '–' : '!') + '</span><span class="s-look__t">' + esc(t) + '</span><span class="s-look__w">' + esc(w) + ' <a href="solution.html?id=' + esc(x.id) + '">Open</a></span></li>';
+        }).join('') + '</ul>';
+      }
+    }
+    var ED = (job.dashEdits || []);
+    try { var sv = JSON.parse(localStorage.getItem('pg3.dash.' + job.id) || 'null'); if (sv && sv.changes) ED = sv.changes.filter(function (c) { return !c.no; }); } catch (e) {}
+    h += '<h3 class="s-sub" id="h-dash">Dashboard changes</h3>';
+    if (ED.length) {
+      h += '<ul class="s-looks s-looks--sub"><li class="s-look"><span class="s-g" aria-hidden="true">!</span><span class="s-look__t">The dashboard was changed by ' + esc(ED[0].who) + ': ' + ED.length + ' change' + (ED.length === 1 ? '' : 's') + '.</span><span class="s-look__w">Each change was checked again by a computer program. Changes never alter a number, only which sections show and in what order.</span></li>' +
+        ED.map(function (c) { return '<li class="s-look"><span class="s-g" aria-hidden="true">·</span><span class="s-look__t" style="font-weight:500">' + esc(c.text) + '</span><span class="s-look__w">' + esc(c.who) + ', ' + esc(c.when) + '</span></li>'; }).join('') + '</ul>' +
+        '<p class="s-hint"><a href="#" id="s-finaldash">See the final dashboard</a></p>';
+    } else h += '<p class="s-hint">No changes. The dashboard is as it was composed and checked.</p>';
+    var RD = job.radar || [];
+    if (RD.length && !(PG.rules && PG.rules.radar === 'off')) {
+      h += '<h3 class="s-sub">Heads-up items for the client</h3><details class="s-looks--sub"><summary style="cursor:pointer">' + RD.length + ' item' + (RD.length === 1 ? '' : 's') + ', each checked separately</summary><ul class="s-looks" style="margin-top:8px">' + RD.map(function (r) {
+        return '<li class="s-look"><span class="s-g" aria-hidden="true">!</span><span class="s-look__t">' + esc(r.headline) + (r.headline.indexOf(r.figure) > -1 ? '' : ': ' + esc(r.figure)) + '</span><span class="s-look__w">' + esc(r.why) + ' Proof: ' + esc(r.proof[0].figure) + ' · ' + esc(r.proof[0].where) + '. Next step: ' + esc(r.next) + '</span></li>';
+      }).join('') + '</ul></details>';
+    }
+    h += '<p class="s-hint" style="margin-top:16px"><a href="' + jobUrl + '#how">See how we checked each file</a></p>';
+    h += '</div></section>';
+
+    // 3. Who can approve
+    var mine = isMine(job);
+    var other = !mine && notMyReview(job);
+    h += '<section class="s-section" aria-labelledby="h-rule"><h2 id="h-rule">Who can approve</h2><div class="s-card' + (mine ? ' s-card--strong' : '') + '"><div class="s-rule">';
+    if (mine) {
+      h += '<span class="s-g" aria-hidden="true">⊘</span><div><p><b>Someone else must approve this job. You ran it.</b></p><p class="s-hint" style="margin-top:6px">A second person always looks before anything goes to the client. ' + (job.reviewer ? esc(job.reviewer) + ' is the reviewer for this job.' : '') + '</p></div>';
+    } else if (other) {
+      h += '<span class="s-g" aria-hidden="true">⊘</span><div><p><b>' + esc(job.reviewer) + ' is the reviewer for this job.</b></p><p class="s-hint" style="margin-top:6px">Only the person picked to review a job can approve it.</p></div>';
+    } else {
+      h += '<span class="s-g" aria-hidden="true">✓</span><div><p>The person who runs a job can’t approve it. ' + esc(job.owner || 'Someone else') + ' ran this one, so you can approve it.</p></div>';
+    }
+    h += '</div></div></section>';
+
+    // 4. Confirm
+    h += '<section class="s-section" aria-labelledby="h-conf"><h2 id="h-conf">' + (mine ? 'Next step' : 'Confirm it’s you') + '</h2>';
+    if (mine || other) {
+      h += '<div class="s-actions"><button type="button" class="btn btn--primary s-big" id="s-remind">Remind ' + esc(first(job.reviewer) || 'the reviewer') + ' to review →</button><a href="' + jobUrl + '">Back to the job</a></div>';
+    } else {
+      h += '<form class="s-card s-form" id="s-form" novalidate autocomplete="off">' +
+        '<div class="s-field"><label for="s-pw">Your password</label><input class="s-input" id="s-pw" type="password" autocomplete="current-password" required></div>' +
+        '<div class="s-field"><label for="s-code">6-digit code</label><input class="s-input s-otp" id="s-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required><span class="s-hint">From your authenticator app.</span></div>' +
+        '<p class="s-err" id="s-err" role="alert" hidden><span aria-hidden="true">✕</span><span></span></p>' +
+        '<div class="s-actions"><button type="submit" class="btn btn--primary s-big">Approve and deliver</button><button type="button" class="linkbtn" id="s-sendback">Send back with a note</button></div>' +
+        '</form>';
+    }
+    h += '</section>';
+
+    main.innerHTML = h;
+    wire(mine);
+  }
+
+  function wire(mine) {
+    var fd = document.getElementById('s-finaldash');
+    if (fd) fd.addEventListener('click', function (e) { e.preventDefault(); toast('The final dashboard opens here, read-only. This mockup has no sample dashboard for this job. (demo)'); });
+    var rem = document.getElementById('s-remind');
+    if (rem) rem.addEventListener('click', function () { toast('We’ve reminded ' + (job.reviewer || 'the reviewer') + '.'); });
+    var form = document.getElementById('s-form');
+    if (!form) return;
+    var err = document.getElementById('s-err');
+    function showErr(m, focusId) { err.hidden = false; err.lastChild.textContent = m; document.getElementById(focusId).focus(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pw = document.getElementById('s-pw').value, code = document.getElementById('s-code').value.trim();
+      if (!pw) return showErr('Please enter your password.', 's-pw');
+      if (!/^\d{6}$/.test(code)) return showErr('The code must be 6 digits.', 's-code');
+      err.hidden = true;
+      var main = document.getElementById('main');
+      var jobUrl = 'job.html?id=' + encodeURIComponent(job.id);
+      main.innerHTML = '<a class="s-back" href="' + jobUrl + '">← Back to the job</a><div class="s-card s-done" tabindex="-1" id="s-done"><div class="s-g" aria-hidden="true">✓</div><h2>Approved and delivered</h2><p>' + esc(client.name) + ' can now open the dashboard and download the playbook. ' + esc(job.owner || 'The person who ran it') + ' has been told.</p><p style="margin-top:20px"><a class="btn btn--primary s-big" href="' + jobUrl + '">Open the job →</a></p></div>';
+      document.getElementById('s-done').focus();
+      toast('Approved. The client has been sent the results. (demo)');
+    });
+    document.getElementById('s-sendback').addEventListener('click', openSendBack);
+  }
+
+  function openSendBack() {
+    var html = '<h2 id="s-dlg-t">Send back with a note</h2><p>Tell ' + esc(first(job.owner) || 'them') + ' what to fix. Nothing goes to the client.</p>' +
+      '<label class="sr-only" for="s-note">Your note</label><textarea class="s-textarea" id="s-note" placeholder="e.g. Please confirm the April rent figure with the client."></textarea>' +
+      '<div class="s-dlg__a"><button type="button" class="btn btn--primary s-big" id="s-dlg-send">Send back</button><button type="button" class="linkbtn" id="s-dlg-cancel">Cancel</button></div>';
+    var prev = document.activeElement;
+    var wrap = document.createElement('div');
+    wrap.className = 's-dlg';
+    wrap.innerHTML = '<div class="s-dlg__p" role="dialog" aria-modal="true" aria-labelledby="s-dlg-t">' + html + '</div>';
+    document.body.appendChild(wrap);
+    var note = wrap.querySelector('#s-note');
+    note.focus();
+    function close() { wrap.remove(); document.removeEventListener('keydown', onKey); if (prev) prev.focus(); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    wrap.querySelector('#s-dlg-cancel').addEventListener('click', close);
+    wrap.querySelector('#s-dlg-send').addEventListener('click', function () {
+      if (!note.value.trim()) { note.focus(); toast('Please write a short note first.'); return; }
+      close(); toast('Sent back to ' + (job.owner || 'the person who ran it') + ' with your note.');
+    });
+  }
+
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

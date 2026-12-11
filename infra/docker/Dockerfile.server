@@ -1,0 +1,93 @@
+# Server image for the API and workers (owner decision 20, 2026-10-15: Python 3.14 pinned; must equal .python-version).
+# Production only: nothing from development-and-testing/ or documentation/ is copied (tests, test data, scripts, design, prototypes).
+# Chromium (owner, 2026-11-24): the dashboard screenshots of steps 12b and 13 (O5), headless, Debian's signed package.
+# Server image only. Later phases add the OCR engines (CLAUDE.md §3.1).
+#
+# The built client dashboard bundle (apps/dashboard, Vite + TypeScript; CLAUDE.md §3.1): steps 12b and 13 draw the
+# job's page files with it in Chromium (pg.render.pageshot, O5, O7). Node and pnpm exist only in this build stage;
+# the final image holds only the built files (apps/dashboard/dist: index.html and assets/; apps/panels/dist: one
+# self-contained page per in-chat panel, services/mcp/panels.py), never Node or the sources.
+# Node 24 LTS and pnpm as the devcontainer pins them (CLAUDE.md §9.2 item 36).
+FROM node:24.11.1-bookworm-slim AS dashboard
+WORKDIR /src
+RUN npm install -g pnpm@12.11.2
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps apps
+COPY packages/js packages/js
+RUN pnpm install --frozen-lockfile \
+ && pnpm --filter @tivor/dashboard build \
+ && grep -q '/assets/' apps/dashboard/dist/index.html \
+ && pnpm --filter @tivor/panels build \
+ && ls apps/panels/dist/*.html
+
+FROM python:3.14.7-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/packages/py:/app \
+    PG_REFERENCE_DOCX=/app/packages/py/pg/render/assets/reference.docx
+WORKDIR /app
+# Playbook Word and PDF (step 12; 04-PIPELINE.md §17.2, CLAUDE.md §3.1 and §9.2 item 18): pandoc makes the DOCX and
+# WeasyPrint the PDF, both from the same HTML (packages/py/pg/render/document.py; check G6-4). WeasyPrint needs Pango
+# and HarfBuzz. Server image only: never installed on anyone's machine (CLAUDE.md §5). No LibreOffice anywhere.
+# Every download below is pinned by its SHA-256 and the build fails on any other bytes (Task FU, 2026-11-22).
+#
+# pandoc 3.x (02-ARCHITECTURE.md §12.3; Debian bookworm packages only 2.17): pandoc's own release package, one static
+# binary. 3.6.4 (owner, 2026-11-23, Task FU2). GitHub publishes no digest for this release, so the SHA-256 is the
+# hash of the official release file, downloaded once on 2026-11-23 (as done for Inter).
+# The build fails unless the hash matches and `pandoc --version` says 3.
+ARG PANDOC_VERSION=3.6.4
+ARG PANDOC_SHA256=68e5516a5464b12354146e9e23bc41a4c05f302f4ba5def9bdc49f1e2db0d1e0
+ADD https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb /tmp/pandoc.deb
+# The playbook's fonts (05-UI.md; CLAUDE.md U4): Inter (body) and IBM Plex Mono (figures), from their official
+# releases under the SIL Open Font License. Inter 4.1: rsms/inter (no digest published; hash taken from the release zip
+# on 2026-11-22). IBM Plex Mono 2.5.0: IBM/plex (GitHub's published digest). Only the static TTFs and the licences are
+# kept; the PDF embeds them (pg.render.readback.pdf_fonts, checked in CI).
+ARG INTER_SHA256=9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
+ARG PLEX_MONO_SHA256=6d23f01257663d8cc49a0d64c22ced630b79e0e2a0ac08a0da86e9a38bbc481c
+ADD https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip /tmp/inter.zip
+ADD https://github.com/IBM/plex/releases/download/%40ibm%2Fplex-mono%402.5.0/ibm-plex-mono.zip /tmp/plex-mono.zip
+COPY infra/docker/install_fonts.py /tmp/install_fonts.py
+RUN printf '%s  %s\n' "$PANDOC_SHA256" /tmp/pandoc.deb "$INTER_SHA256" /tmp/inter.zip \
+      "$PLEX_MONO_SHA256" /tmp/plex-mono.zip | sha256sum -c - \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends /tmp/pandoc.deb libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b \
+      libharfbuzz-subset0 fontconfig fonts-dejavu-core chromium \
+ && rm -rf /var/lib/apt/lists/* /tmp/pandoc.deb \
+ && chromium --version | grep -E '^Chromium [0-9]+\.' \
+ && pandoc --version | head -n 1 | grep -E '^pandoc 3\.' \
+ && python -I /tmp/install_fonts.py /tmp/inter.zip /tmp/plex-mono.zip /usr/local/share/fonts/tivor \
+ && rm -f /tmp/inter.zip /tmp/plex-mono.zip /tmp/install_fonts.py \
+ && fc-cache -f \
+ && fc-list : family | grep -qx 'Inter' \
+ && fc-list : family | grep -qx 'IBM Plex Mono'
+COPY requirements.txt .
+# WeasyPrint makes the PDF; python-docx reads the DOCX back for O6 and G6-1 (pg.render.readback; the PDF is read back
+# with pypdfium2 from requirements.txt). Both only here and in CI, never on anyone's machine (D-67).
+RUN pip install --no-cache-dir -r requirements.txt \
+ && pip install --no-cache-dir weasyprint==66.0 python-docx==1.2.0 && pip check
+COPY packages/py packages/py
+COPY services services
+COPY registry registry
+COPY schemas schemas
+# The New job cards' confidence wording (06 U-CONF-04), read by pg.confidence.cards.
+COPY evidence evidence
+# The generated period and placeholder grammars (CLAUDE.md §3.2 config/), read by pg.core.grammar on import.
+COPY config config
+# The versioned task briefs (services/mcp/briefs.py), the database migrations (pg.db.migrate) and the registry seed
+# drafts that code falls back to until each file is copied into registry/ (pg.prescribe.dashboard_spec,
+# pg.analysis.financial_metrics; CLAUDE.md §9.2 item 129). Only these paths of build/; the rest of the pack stays out.
+# Every repo path that code run in this image reads must be copied here (tests/structure/test_image_contents.py).
+COPY prompts prompts
+COPY db/migrations db/migrations
+COPY build/registry-drafts build/registry-drafts
+COPY app.py .
+COPY --from=dashboard /src/apps/dashboard/dist apps/dashboard/dist
+COPY --from=dashboard /src/apps/panels/dist apps/panels/dist
+# Fail the build if the code does not even import on this Python.
+RUN python -c "import pg.core, pg.compute_py.engine, pg.compute_sql.engine, pg.labels.step7, pg.efm.step8, services.api.main" \
+ && python -c "import weasyprint, docx, pypdfium2, pg.render.document as d; assert d.have_pandoc() and d.have_weasyprint()"
+# The Tivor reference.docx (Word styles, logo header, fingerprint footer; pg.render.docx_reference), built once here
+# from pandoc's own default so every style pandoc uses exists. Not kept in git (.gitignore).
+RUN python -m pg.render.docx_reference "$PG_REFERENCE_DOCX" && test -s "$PG_REFERENCE_DOCX"
+USER nobody
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "services.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

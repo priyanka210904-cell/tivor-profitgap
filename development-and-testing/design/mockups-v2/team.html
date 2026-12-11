@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Tivor Technology</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* team: page-local layout only. Every colour comes from tokens.css variables. */
+  .pill[aria-pressed="true"] .count--outline { color: var(--on-action); border-color: var(--on-action); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .searchbox { position: relative; width: 260px; max-width: 100%; }
+  .searchbox .input { height: 32px; padding-left: 32px; font-size: 13px; }
+  .searchbox svg { position: absolute; left: 10px; top: 8px; width: 16px; height: 16px; color: var(--ink-muted); pointer-events: none; }
+  .people td { vertical-align: top; }
+  .person { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+  .person b { display: block; font-weight: 600; }
+  .person .sub { overflow-wrap: anywhere; }
+  .aicell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .aicell .sub { font-family: var(--font-mono); font-size: 11px; }
+  .role-sel { height: 30px; font-size: 13px; padding-top: 0; padding-bottom: 0; min-width: 112px; }
+  .is-me { font: 600 10px/1 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: var(--r-pill); padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .rules .card { padding: 16px 18px; }
+  .rules h3 { font: 600 14px/20px var(--font-sans); margin-bottom: 4px; }
+  .rules p { font-size: 13px; line-height: 19px; color: var(--ink-2); }
+  .kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 14px; font-size: 13px; line-height: 19px; margin: 0; }
+  .kv dt { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+  .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  /* Mobile: table turns into cards */
+  @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rules { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .searchbox { width: 100%; }
+    .people thead { display: none; }
+    .people, .people tbody, .people tr, .people td { display: block; width: 100%; }
+    .people tr { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; }
+    .people td:first-child, .people td[data-l="Role"] { grid-column: 1 / -1; }
+    .people td[data-l="Person"]::before { display: none; }
+    .people td:last-child { grid-column: 1 / -1; }
+    .people td:last-child .btn { width: 100%; }
+    .people tbody tr:last-child { border-bottom: 0; }
+    .people td { border: 0; padding: 4px 0; }
+    .people td[data-l]::before { content: attr(data-l); display: block; font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 2px; }
+    .people td.num { text-align: left; }
+    .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .kv dd { margin-bottom: 8px; }
+  }
+
+  /* stacked rows on phones for the parity-gap tables (token variables only) */
+  @media (max-width: 720px) {
+    .stk thead { display: none; }
+    .stk, .stk tbody, .stk tr, .stk td { display: block; width: 100%; }
+    .stk tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .stk td { border: 0 !important; padding: 4px 0 !important; text-align: left !important; }
+    .stk td[data-l]::before { content: attr(data-l); display: block; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  }
+</style>
+</head>
+<body data-page="team">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Admin</span>
+          <h1>Team</h1>
+          <p>Who is on the team, what they can do, and whether their own Claude and ChatGPT subscriptions are connected. Every connected session adds capacity: more sessions online means more jobs run at once.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions">
+          <button type="button" class="btn btn--primary" id="invite">Invite user</button>
+        </div>
+      </div>
+
+      <div class="stack stack--24" id="content">
+        <section class="stats" id="stats" aria-label="Team summary"></section>
+
+        <section class="rules" aria-label="Role rules">
+          <div class="card"><h3>Admin</h3><p>Team, settings and audit, plus everything an analyst and reviewer can do.</p></div>
+          <div class="card"><h3>Analyst</h3><p>Runs jobs, adds client data, answers questions. Cannot sign off a job they ran.</p></div>
+          <div class="card"><h3>Reviewer</h3><p>Signs off with password and one-time code. Maker–checker: never the person who ran the job.</p></div>
+        </section>
+
+        <div class="toolbar">
+          <div class="pills" id="filters" role="group" aria-label="Filter people"></div>
+          <div class="searchbox">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            <label class="sr-only" for="q">Search people</label>
+            <input class="input" id="q" type="search" placeholder="Search name or email" autocomplete="off">
+          </div>
+        </div>
+
+        <section class="card card--flush" aria-label="Team members">
+          <div class="table-wrap" style="border:0">
+            <table class="table people">
+              <thead><tr>
+                <th scope="col">Person</th><th scope="col">Role</th><th scope="col">Claude</th><th scope="col">ChatGPT</th>
+                <th scope="col" class="num">Active jobs</th><th scope="col">Last active</th><th scope="col" class="w-min"><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="card__foot" id="foot" aria-live="polite"></div>
+        </section>
+
+        <section class="card card--flush mt-4" aria-labelledby="h-claimed">
+          <div class="card__head"><div><h2 id="h-claimed">Tasks being worked now</h2><p class="small muted">Free a stuck task without suspending anyone. It goes back to the queue with the same independence rule.</p></div></div>
+          <div class="table-wrap" style="border:0">
+            <table class="table stk">
+              <thead><tr><th scope="col">Task</th><th scope="col">Job · step</th><th scope="col">Kind</th><th scope="col">Taken by</th><th scope="col" class="num">Age</th><th scope="col" class="w-min"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="claimed-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var D = window.PG2 || {};
+  var users = D.users || [], jobs = D.jobs || [];
+  var ROLES = ['admin', 'analyst', 'reviewer'];
+  var VEND = [{ k: 'claude', n: 'Claude' }, { k: 'chatgpt', n: 'ChatGPT' }];
+  var filter = 'all', query = '';
+
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function initials(n) { return String(n || '?').split(/\s+/).map(function (p) { return p.charAt(0); }).join('').slice(0, 2).toUpperCase(); }
+  function aiChip(a) {
+    if (!a || a.status === 'not_connected' || !a.status) return UI.chip('na', 'Not connected');
+    if (a.status === 'expired') return UI.chip('blocked', 'Expired');
+    return UI.chip('pass', 'Connected');
+  }
+  function aiCell(a, v) {
+    var sub = a && a.status === 'connected' ? (a.plan || '') + ' · ' + (a.sessions || 0) + ' session' + ((a.sessions || 0) === 1 ? '' : 's') : (a && a.lastSeen ? 'last seen ' + a.lastSeen : '');
+    return '<div class="aicell">' + aiChip(a) + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>';
+  }
+  function activeJobs(u) {
+    if (typeof u.activeJobs === 'number') return u.activeJobs;
+    if (Array.isArray(u.activeJobs)) return u.activeJobs.length;
+    return jobs.filter(function (j) { return (j.owner === u.id || j.owner === u.name) && !/ship/i.test(j.status || ''); }).length;
+  }
+
+  function guard() {
+    var me = D.me || {};
+    var admin = me.role === 'admin';
+    $('#content').hidden = !admin;
+    $('#head-actions').hidden = !admin;
+    return admin;
+  }
+
+  function renderStats() {
+    var c = VEND.map(function (v) {
+      var conn = users.filter(function (u) { return u.ai && u.ai[v.k] && u.ai[v.k].status === 'connected'; });
+      return { n: v.n, users: conn.length, sess: conn.reduce(function (a, u) { return a + (+u.ai[v.k].sessions || 0); }, 0),
+        exp: users.filter(function (u) { return u.ai && u.ai[v.k] && u.ai[v.k].status === 'expired'; }).length };
+    });
+    var both = users.filter(function (u) { return VEND.every(function (v) { return u.ai && u.ai[v.k] && u.ai[v.k].status === 'connected'; }); }).length;
+    var rc = {}; ROLES.forEach(function (r) { rc[r] = users.filter(function (u) { return u.role === r; }).length; });
+    $('#stats').innerHTML =
+      stat(users.length, 'People', rc.admin + ' admin · ' + rc.analyst + ' analyst · ' + rc.reviewer + ' reviewer') +
+      stat(c[0].users + ' / ' + users.length, 'Claude connected', c[0].sess + ' sessions online' + (c[0].exp ? ' · ' + c[0].exp + ' expired' : '')) +
+      stat(c[1].users + ' / ' + users.length, 'ChatGPT connected', c[1].sess + ' sessions online' + (c[1].exp ? ' · ' + c[1].exp + ' expired' : '')) +
+      stat(both, 'Both vendors', 'Can pick up Claude or ChatGPT tasks. The tester of a step is still on the other vendor.', both < users.length ? 'stat--dashed' : '');
+    function stat(n, l, s, cls) { return '<div class="stat ' + (cls || '') + '"><div class="stat__n">' + esc(n) + '</div><div class="stat__l">' + esc(l) + '</div><div class="stat__s">' + esc(s) + '</div></div>'; }
+  }
+
+  var FILTERS = [
+    { id: 'all', label: 'Everyone', t: function () { return true; } },
+    { id: 'admin', label: 'Admins', t: function (u) { return u.role === 'admin'; } },
+    { id: 'analyst', label: 'Analysts', t: function (u) { return u.role === 'analyst'; } },
+    { id: 'reviewer', label: 'Reviewers', t: function (u) { return u.role === 'reviewer'; } },
+    { id: 'gap', label: 'AI not connected', t: function (u) { return VEND.some(function (v) { return !u.ai || !u.ai[v.k] || u.ai[v.k].status !== 'connected'; }); } }
+  ];
+  function renderFilters() {
+    $('#filters').innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="pill" data-f="' + f.id + '" aria-pressed="' + (filter === f.id) + '">' + esc(f.label) + ' <span class="count count--outline">' + users.filter(f.t).length + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (b) {
+      b.addEventListener('click', function () { filter = b.getAttribute('data-f'); renderFilters(); renderRows(); $('[data-f="' + filter + '"]').focus(); });
+    });
+  }
+
+  function renderRows() {
+    var f = FILTERS.filter(function (x) { return x.id === filter; })[0];
+    var qq = query.toLowerCase();
+    var list = users.filter(f.t).filter(function (u) { return !qq || (u.name + ' ' + u.email).toLowerCase().indexOf(qq) > -1; });
+    var me = D.me || {};
+    $('#rows').innerHTML = list.map(function (u) {
+      var ai = u.ai || {};
+      var self = u.id === me.id;
+      return '<tr>' +
+        '<td data-l="Person"><div class="person"><span class="avatar' + (self ? '' : ' avatar--outline') + '" aria-hidden="true">' + esc(u.initials || initials(u.name)) + '</span><div style="min-width:0"><b>' + esc(u.name) + (self ? '<span class="is-me">You</span>' : '') + '</b><span class="sub">' + esc(u.email) + '</span></div></div></td>' +
+        '<td data-l="Role"><label class="sr-only" for="role-' + esc(u.id) + '">Role for ' + esc(u.name) + '</label><select class="select role-sel" id="role-' + esc(u.id) + '" data-role-for="' + esc(u.id) + '">' +
+          ROLES.map(function (r) { return '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + cap(r) + '</option>'; }).join('') + '</select></td>' +
+        '<td data-l="Claude">' + aiCell(ai.claude, 'claude') + '</td>' +
+        '<td data-l="ChatGPT">' + aiCell(ai.chatgpt, 'chatgpt') + '</td>' +
+        '<td data-l="Active jobs" class="num mono">' + activeJobs(u) + '</td>' +
+        '<td data-l="Last active" class="small">' + esc(u.lastActive || '—') + '</td>' +
+        '<td><button type="button" class="btn btn--secondary btn--sm" data-open="' + esc(u.id) + '">Details</button></td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="7"><div class="empty empty--sm" style="border:0"><div class="empty__title">No one matches</div><div class="empty__text">Clear the search or pick another filter.</div></div></td></tr>';
+    $('#foot').textContent = 'Showing ' + list.length + ' of ' + users.length + ' people · role changes and invites are written to the audit log';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-role-for]'), function (s) {
+      s.addEventListener('change', function () { changeRole(s.getAttribute('data-role-for'), s.value, s); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
+      b.addEventListener('click', function () { openUser(b.getAttribute('data-open')); });
+    });
+  }
+
+  function byId(id) { return users.filter(function (u) { return u.id === id; })[0]; }
+
+  function changeRole(id, role, sel) {
+    var u = byId(id), me = D.me || {};
+    if (!u) return;
+    var prev = u.role;
+    var admins = users.filter(function (x) { return x.role === 'admin'; }).length;
+    if (prev === 'admin' && role !== 'admin' && admins <= 1) {
+      sel.value = prev;
+      logAudit('Change role', u.name + ': admin → ' + role, 'Refused: the team must keep at least one admin.', 'refused');
+      UI.toast('Refused: the team must keep at least one admin. Logged.');
+      return;
+    }
+    modal('Change role for ' + u.name + '?',
+      '<p>' + esc(cap(prev)) + ' → <b>' + esc(cap(role)) + '</b>.</p><p>' + esc(roleNote(role)) + '</p><p class="small">This change is written to the audit log with your name.</p>',
+      '<button type="button" class="btn btn--secondary" data-x="cancel">Cancel</button><button type="button" class="btn btn--primary" data-x="ok">Change role</button>',
+      function (act) {
+        if (act === 'ok') {
+          u.role = role;
+          if (u.id === me.id) me.role = role;
+          logAudit('Change role', 'user:' + u.id, u.name + ': ' + prev + ' → ' + role, 'ok');
+          UI.toast(u.name + ' is now ' + cap(role) + '. Logged.');
+          if (u.id === me.id && role !== 'admin') { try { localStorage.setItem('pg2.role', role); } catch (e) {} location.reload(); return; }
+          refresh();
+        } else { sel.value = prev; }
+      });
+  }
+  function roleNote(r) {
+    return { admin: 'Admins manage the team, settings and audit log, and can do everything else.', analyst: 'Analysts run jobs and answer questions. They cannot sign off.', reviewer: 'Reviewers sign off jobs they did not run.' }[r] || '';
+  }
+
+  function logAudit(action, entity, detail, outcome) {
+    if (!Array.isArray(D.audit)) return;
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    D.audit.push({ time: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()), user: (D.me || {}).id, action: action, entity: entity, detail: detail, outcome: outcome });
+  }
+
+  /* Modal helper: builds head/body/foot and wires [data-x] buttons */
+  function modal(title, body, foot, cb) {
+    var root = UI.modal('<div class="modal__panel" tabindex="-1"><div class="modal__head"><h2 class="modal__title">' + esc(title) + '</h2><button type="button" class="btn btn--ghost btn--icon" data-x="cancel" aria-label="Close">\u2715</button></div><div class="modal__body">' + body + '</div><div class="modal__foot">' + foot + '</div></div>');
+    (function () {
+      var done = false;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-x]'), function (b) {
+        b.addEventListener('click', function () {
+          var act = b.getAttribute('data-x');
+          if (cb && cb(act, root) === false) return;
+          done = true;
+          UI.closeModal(root);
+        });
+      });
+      /* Escape, scrim click or the shell close button: treat as cancel so the page never shows an unconfirmed change */
+      root.addEventListener('ui:modal-close', function () { if (!done) { done = true; if (cb) cb('cancel', root); } });
+      setTimeout(function () { var first = root.querySelector('input, select, [data-x="ok"]'); if (first) first.focus(); }, 60);
+    })();
+  }
+
+  $('#invite').addEventListener('click', function () {
+    modal('Invite a team member',
+      '<div class="field" id="fi-email"><label for="inv-email">Work email</label><input class="input" id="inv-email" type="email" placeholder="name@company.internal"><span class="field__err">Enter a work email.</span></div>' +
+      '<div class="field"><label for="inv-name">Name</label><input class="input" id="inv-name" type="text" placeholder="Full name"></div>' +
+      '<div class="field"><label for="inv-role">Role</label><select class="select" id="inv-role">' + ROLES.map(function (r) { return '<option value="' + r + '"' + (r === 'analyst' ? ' selected' : '') + '>' + cap(r) + '</option>'; }).join('') + '</select><span class="field__hint" id="inv-hint">' + esc(roleNote('analyst')) + '</span></div>' +
+      '<div class="alert alert--note"><div class="alert__body"><p>They set a password and a one-time code device on first sign-in. Then they connect their own Claude and ChatGPT subscriptions from Connect AI. The platform never stores their AI login.</p></div></div>',
+      '<button type="button" class="btn btn--secondary" data-x="cancel">Cancel</button><button type="button" class="btn btn--primary" data-x="ok">Send invite</button>',
+      function (act, root) {
+        if (act !== 'ok') return;
+        var em = root.querySelector('#inv-email').value.trim();
+        if (!/.+@.+\..+/.test(em)) { root.querySelector('#fi-email').classList.add('is-error'); root.querySelector('#inv-email').focus(); return false; }
+        var nm = root.querySelector('#inv-name').value.trim() || em.split('@')[0];
+        var role = root.querySelector('#inv-role').value;
+        users.push({ id: 'u' + (users.length + 1) + 'x', name: nm, email: em, role: role, ai: { claude: { status: 'not_connected' }, chatgpt: { status: 'not_connected' } }, activeJobs: 0, lastActive: 'Invited, not signed in' });
+        logAudit('Invite user', 'user:' + em, 'Invited as ' + role, 'ok');
+        UI.toast('Invite sent to ' + em + ' as ' + cap(role) + '. Logged.');
+        refresh();
+      });
+    setTimeout(function () {
+      var s = document.getElementById('inv-role');
+      if (s) s.addEventListener('change', function () { document.getElementById('inv-hint').textContent = roleNote(s.value); });
+      var em = document.getElementById('inv-email');
+      if (em) em.addEventListener('input', function () { document.getElementById('fi-email').classList.remove('is-error'); });
+    }, 0);
+  });
+
+  function openUser(id) {
+    var u = byId(id); if (!u) return;
+    var ai = u.ai || {};
+    var owned = jobs.filter(function (j) { return j.owner === u.id || j.owner === u.name; });
+    var rev = jobs.filter(function (j) { return j.reviewer === u.id || j.reviewer === u.name; });
+    var claimed = (D.tasks || []).filter(function (t) { return t.claimedBy && (t.claimedBy.user === u.id || t.claimedBy.user === u.name); });
+    function aiBlock(v) {
+      var a = ai[v.k] || {};
+      return '<div class="drawer__sec"><h3 class="t-label">' + UI.vendor(v.k) + '</h3><dl class="kv"><dt>Status</dt><dd>' + aiChip(a) + '</dd><dt>Plan</dt><dd>' + esc(a.plan || '—') + '</dd><dt>Sessions online</dt><dd class="mono">' + esc(a.status === 'connected' ? (a.sessions || 0) : 0) + '</dd><dt>Last seen</dt><dd>' + esc(a.lastSeen || '—') + '</dd></dl></div>';
+    }
+    UI.drawer(
+      '<div class="drawer__head"><div style="min-width:0"><span class="eyebrow">' + esc(cap(u.role)) + '</span><h2 class="drawer__title">' + esc(u.name) + '</h2><p class="small muted">' + esc(u.email) + '</p></div><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">\u2715</button></div>' +
+      '<div class="drawer__body">' +
+        VEND.map(aiBlock).join('') +
+        '<div class="drawer__sec"><h3 class="t-label">Jobs</h3><dl class="kv"><dt>Runs</dt><dd>' + (owned.map(function (j) { return '<a class="mono" href="job.html?job=' + encodeURIComponent(j.id) + '">' + esc(j.id) + '</a>'; }).join(', ') || '—') + '</dd><dt>Reviews</dt><dd>' + (rev.map(function (j) { return '<a class="mono" href="job.html?job=' + encodeURIComponent(j.id) + '">' + esc(j.id) + '</a>'; }).join(', ') || '—') + '</dd><dt>Tasks now</dt><dd>' + (claimed.length ? claimed.map(function (t) { return '<span class="mono">' + esc(t.id) + '</span> ' + esc(t.kind) + (t.status === 'claimed' ? ' <button type="button" class="btn btn--ghost btn--sm" data-return="' + esc(t.id) + '">Return task to queue</button>' : ''); }).join('<br>') : 'None claimed') + '</dd></dl></div>' +
+        '<div class="drawer__sec"><p class="small muted">Maker–checker: ' + esc(u.name) + ' can never sign off a job they ran. The server refuses it and logs the attempt.</p></div>' +
+      '</div>' +
+      '<div class="drawer__foot btn-row"><button type="button" class="btn btn--secondary btn--sm" id="d-reset">Reset one-time code</button><button type="button" class="btn btn--destructive btn--sm" id="d-suspend">Suspend access</button></div>'
+    );
+    setTimeout(function () {
+      var r = document.getElementById('d-reset'), s = document.getElementById('d-suspend');
+      if (r) r.addEventListener('click', function () { logAudit('Reset one-time code', 'user:' + u.id, 'Admin reset', 'ok'); UI.toast(u.name + ' must set up a new one-time code device at next sign-in. Logged.'); });
+      if (s) s.addEventListener('click', function () {
+        if (u.id === (D.me || {}).id) { logAudit('Suspend user', 'user:' + u.id, 'Refused: cannot suspend yourself', 'refused'); UI.toast('Refused: you cannot suspend your own account. Logged.'); return; }
+        logAudit('Suspend user', 'user:' + u.id, 'Access suspended; AI sessions released their tasks', 'ok');
+        UI.toast(u.name + ' is suspended. Their claimed tasks go back to the queue. Logged.');
+      });
+    }, 0);
+  }
+
+  $('#q').addEventListener('input', function () { query = this.value.trim(); renderRows(); });
+
+  /* Parity gap 8 (doc 74 §5.3): admins return a claimed task to the queue (pg_task_reassign). */
+  function renderClaimed() {
+    var el = document.getElementById('claimed-rows'); if (!el) return;
+    var kt = D.taskKindText || {};
+    var list = (D.tasks || []).filter(function (t) { return t.status === 'claimed' && t.claimedBy; });
+    el.innerHTML = list.length ? list.map(function (t) {
+      var who = byId(t.claimedBy.user);
+      return '<tr><td class="mono" data-l="Task">' + esc(t.id) + '</td><td data-l="Job · step"><a class="mono" href="job.html?job=' + encodeURIComponent(t.jobId) + '#step-' + t.step + '">' + esc(t.jobId) + '</a> · ' + esc(t.step) + '</td><td data-l="Kind">' + esc(kt[t.kind] || t.kind) + '</td>' +
+        '<td data-l="Taken by">' + esc(who ? who.name : t.claimedBy.user) + ' ' + UI.vendor(t.claimedBy.vendor) + '<span class="sub mono">' + esc(t.claimedBy.session || '') + '</span></td><td class="num" data-l="Age">' + esc(t.ageMin) + ' min</td>' +
+        '<td><button type="button" class="btn btn--secondary btn--sm" data-return="' + esc(t.id) + '">Return task to queue</button></td></tr>';
+    }).join('') : '<tr><td colspan="6"><div class="empty empty--sm"><div class="empty__title">No task is being worked right now</div></div></td></tr>';
+  }
+  function returnModal(id) {
+    var t = (D.tasks || []).filter(function (x) { return x.id === id; })[0]; if (!t || !t.claimedBy) return;
+    var who = byId(t.claimedBy.user);
+    UI.closeDrawer && UI.closeDrawer();
+    UI.modal('<div class="modal__panel" tabindex="-1"><div class="modal__head"><h2 class="modal__title">Return ' + esc(t.id) + ' to the queue?</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">\u2715</button></div>' +
+      '<div class="modal__body"><p>' + esc(who ? who.name : t.claimedBy.user) + '\u2019s session stops working on it and any partial result is discarded. The next connected session allowed to run it picks it up. ' + esc(who ? who.name : 'They') + ' keeps their access.</p>' +
+      '<p class="small muted mt-2">Same action as <span class="mono">pg_task_reassign</span> in chat. Admin only; logged in the audit trail.</p></div>' +
+      '<div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" data-return-ok="' + esc(t.id) + '">Return task to queue</button></div></div>');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-return-ok]');
+    if (b) {
+      var t = (D.tasks || []).filter(function (x) { return x.id === b.getAttribute('data-return-ok'); })[0];
+      if (t && t.claimedBy) { logAudit('Task returned to queue', t.id + ' · ' + t.jobId, 'Admin returned the task; it was claimed by ' + ((byId(t.claimedBy.user) || {}).name || t.claimedBy.user), 'ok'); t.status = 'queued'; t.claimedBy = null; t.ageMin = 0; }
+      UI.closeModal(); renderClaimed(); UI.toast((t ? t.id : 'Task') + ' is back in the queue. Logged.');
+      return;
+    }
+    var r = e.target.closest('[data-return]'); if (r) returnModal(r.getAttribute('data-return'));
+  });
+
+  function refresh() { if (!guard()) return; renderStats(); renderFilters(); renderRows(); renderClaimed(); }
+  refresh();
+  document.addEventListener('ui:role', refresh);
+});
+</script>
+</body>
+</html>

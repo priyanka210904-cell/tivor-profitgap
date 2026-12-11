@@ -1,0 +1,330 @@
+# registry/industries/restaurants.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/restaurants.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/restaurants.js (structure; sample data only), docs/80-industries/restaurants.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: restaurants
+label: "Restaurants & food service"
+version: 1
+research: "docs/80-industries/restaurants.md"
+design_spec: "design/dashboards/specs/restaurants.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Harbor & Pine Provisions LLC"
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [consumer, travel_logistics_infrastructure]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["restaurant", "restaurants", "cafe", "bar", "qsr", "cloud kitchen", "catering", "food service", "bakery", "diner"]
+  fallback: generic
+
+look:
+  layout: cockpit
+  layout_options: {stack: 3}   # compact modules beside the hero (SPEC §2 cockpit)
+  motif:
+    pattern: dots-sparse
+    pattern_drawn_as: dots-sparse     # design/dashboards/assets/modules.js motifName()
+    glyph: fork-knife
+    glyph_drawn_as: fork-knife
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: heatmap        # calendar variant
+    modules: [lib.calendar_heatmap]
+    spec_heroes: [s_cal_prime, s_cal_sales, s_cal_wf]   # the sample questions' heroes in the design spec
+    why: "Restaurants live by the day of the week; a month calendar shows at a glance which days bleed, and it re-shapes to prime cost, sales or covers."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "cover"
+  units: "covers"
+  site: "location"
+  sites: "locations"
+  check: "average check"
+  rota: "rota"
+  customer: "guest"
+  customers: "guests"
+  item: "dish"
+  items: "dishes"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: net_sales
+    status: new
+    label: "Net sales"
+    definition: "Food and drink sales after discounts and comps, before sales tax and tips (all locations)"
+    spec_id: net_sales
+  - metric: prime_cost_pct
+    status: new
+    label: "Prime cost"
+    definition: "Food and drink cost plus all staff pay and benefits, divided by net sales"
+    spec_id: prime_cost_pct
+  - metric: cogs_pct_of_revenue
+    status: new
+    label: "Food and drink cost"
+    definition: "Food and drink bought, adjusted for stock on hand, divided by net sales"
+    spec_id: food_cost_pct
+    spec_metric: food_cost_pct       # owner, 2026-11-24: another name for the same figure
+  - metric: payroll_pct_of_sales
+    status: new
+    label: "Labor cost"
+    definition: "Payroll cost (gross pay from the payroll register, or wages paid from the bank) divided by sales invoiced"
+    spec_id: labor_cost_pct
+    spec_metric: labor_cost_pct      # owner answer G2, 2026-12-02: another name for the same figure
+  - metric: avg_check
+    status: new
+    label: "Average check per cover"
+    definition: "Net sales divided by covers (guests served, counted by the till)"
+    spec_id: avg_check
+  - metric: cash_buffer_days
+    status: new
+    label: "Cash cover"
+    definition: "Cash at period end divided by average daily money out in the period"
+    spec_id: cash_days
+    spec_metric: cash_days       # renamed, chapter 09 §4.3
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: heatmap
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_cal_prime, module: lib.calendar_heatmap, type: heatmap, hero: true, params: {measure: prime_cost_pct}}
+  - {section: s_cal_sales, module: lib.calendar_heatmap, type: heatmap, hero: true, params: {measure: net_sales}}
+  - {section: s_cal_wf, module: lib.calendar_heatmap, type: heatmap, hero: true, params: {measure: covers, filter: "one location"}}
+  - {section: s_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_prime_trend, module: lib.metric_trend, type: line, params: {measure: [prime_cost_pct], grain: month, compare: "PREV"}}
+  - {section: s_food_lines, module: lib.ranked_by_item, type: hbars, params: {measure: food_cost_change, dimension: "food category"}}
+  - {section: s_menu, module: lib.quadrant_segments, type: quadrant, params: {x: dish_count_sold, y: profit_per_plate, dimension: dish}}
+  - {section: s_labor_week, module: lib.category_bars, type: bars, params: {measure: [staff_hours], dimension: weekday}}
+  - {section: s_locations, module: lib.target_bullet, type: bullet, params: {measure: prime_cost_pct, dimension: location, target_basis: efm_target}}
+  - {section: s_delivery, module: lib.channel_flow, type: flow}
+  - {section: s_cash_months, module: lib.monthly_in_out, type: bars}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_cash_weekly, module: lib.bank_vs_safe_level, type: line, params: {safe_level: one_week_spend}}
+  - {section: s_payables, module: lib.payables_ageing, type: stacked_bar}
+  - {section: s_wf_ladder, module: base.margin_ladder, type: ladder, params: {segment: "one location"}}
+  - {section: s_daypart, module: lib.grid_heatmap, type: heatmap, params: {measure: covers, rows: weekday, cols: "time of day"}}
+  - {section: s_options, module: lib.options_table, type: table}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.receivables_ageing, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: pos_sales_summary
+    label: "POS sales summary (daily, by location)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["POS export (CSV/Excel)", "PDF day-end reports"]
+    why: null
+    unlocks: [lib.calendar_heatmap]
+  - record_id: pos_item_mix_and_covers
+    label: "POS item mix and covers"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV export", "PDF report"]
+    why: null
+    unlocks: []
+  - record_id: comps_voids_and_discounts
+    label: "Comps, voids and discounts"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV export", "PDF report"]
+    why: null
+    unlocks: []
+  - record_id: profit_and_loss_by_location
+    label: "Profit and loss, by location"
+    doc_types: [profit_and_loss]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel from the books (QuickBooks/Xero/Tally)", "PDF"]
+    why: null
+    unlocks: [lib.calendar_heatmap]
+  - record_id: supplier_bills
+    label: "Supplier bills"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Bills export (CSV/Excel)", "PDF or photo copies"]
+    why: null
+    unlocks: []
+  - record_id: unpaid_bills
+    label: "Unpaid bills (AP ageing)"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: payroll_register_with_hours
+    label: "Payroll register with hours"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel/CSV", "PDF"]
+    why: null
+    unlocks: [lib.calendar_heatmap]
+  - record_id: bank_statements
+    label: "Bank statements"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["CSV/OFX", "PDF"]
+    why: null
+    unlocks: [lib.calendar_heatmap]
+  - record_id: delivery_app_payout_statements
+    label: "Delivery app payout statements"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: stock_counts
+    label: "Stock counts"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF/signed sheet"]
+    why: null
+    unlocks: []
+  - record_id: costed_menu
+    label: "Costed menu (dish costing)"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: rent_contract_and_loan_statements
+    label: "Rent contract and loan statements"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF", "Scan"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists restaurants, and restaurants is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Thin cash"
+      metric_text: "Cash buffer days"
+      threshold_text: "< 16 days (US small-restaurant average [3])"
+      why: "One slow week can leave payroll short"
+      sources: ["https://www.jpmorganchase.com/institute/news-events/financial-health-of-usa-small-businesses-new-data"]
+      related_rule: rr_cash_runway
+      status: related_rule_exists
+    - name: "Overdue bills"
+      metric_text: "Unpaid supplier bills > 60 days"
+      threshold_text: "> 20% of unpaid bills, or any supplier > $20,000 (A, Tivor rule)"
+      why: "Risk of cash-on-delivery terms"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Comps leak"
+      metric_text: "Comps + voids ÷ gross sales"
+      threshold_text: "> 2% (A, Tivor rule)"
+      why: "Each point of sales given away costs 1% of sales in profit"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Delivery creep"
+      metric_text: "App fees ÷ delivery sales"
+      threshold_text: "> 20%, or delivery share up > 3 points a year (A; plan rates in [7])"
+      why: "Fees grow faster than visibility"
+      sources: ["https://merchants.doordash.com/en-us/products/pricing"]
+      related_rule: null
+      status: proposed
+    - name: "Losing location"
+      metric_text: "Location profit"
+      threshold_text: "< 0 for 2 quarters"
+      why: "Hidden by group totals"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Labor drift"
+      metric_text: "Labor %"
+      threshold_text: "> 34.2% full service, the profitable median [1]"
+      why: "The gap to loss-maker levels narrows"
+      sources: ["https://restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-labor-costs-had-a-significant-impact-on-restaurant-profitability-in-2024/"]
+      related_rule: rr_payroll_creep
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks:
+  - metric: cash_buffer_days
+    reference_value: "16"
+    unit: days
+    worse_when: below
+    country: US
+    scope: "median US restaurant, JPMorgan Chase Institute (older data)"
+    source: "https://www.jpmorganchase.com/institute/news-events/financial-health-of-usa-small-businesses-new-data"
+    research_ref: "docs/80-industries/restaurants.md §9 [3]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+  - metric: payroll_pct_of_sales
+    reference_value: "0.342"
+    unit: ratio
+    worse_when: above
+    country: US
+    scope: "profitable full-service operators, 2024 (median for all full-service: 36.5%)"
+    source: "https://restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-labor-costs-had-a-significant-impact-on-restaurant-profitability-in-2024/"
+    research_ref: "docs/80-industries/restaurants.md §9 [1]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: net_sales, status: new, seen_in: [s_cal_sales, net_sales]}
+  - {id: prime_cost_pct, status: new, seen_in: [s_cal_prime, s_prime_trend, s_locations, prime_cost_pct]}
+  - {id: food_cost_pct, status: new, seen_in: [food_cost_pct]}
+  - {id: labor_cost_pct, status: new, seen_in: [labor_cost_pct]}
+  - {id: avg_check, status: new, seen_in: [avg_check]}
+  - {id: cash_buffer_days, status: new, seen_in: [cash_days]}
+  - {id: covers, status: new, seen_in: [s_cal_wf, s_daypart]}
+  - {id: operating_profit, status: new, seen_in: [s_bridge, s_cash_bridge]}
+  - {id: food_cost_change, status: new, seen_in: [s_food_lines]}
+  - {id: dish_count_sold, status: new, seen_in: [s_menu]}
+  - {id: profit_per_plate, status: new, seen_in: [s_menu]}
+  - {id: staff_hours, status: new, seen_in: [s_labor_week]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: prime_cost_pct
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

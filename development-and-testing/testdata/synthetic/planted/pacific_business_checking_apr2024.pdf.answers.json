@@ -1,0 +1,150 @@
+{
+  "doc": "pacific_business_checking_apr2024.pdf",
+  "doc_type": "bank_statement",
+  "submission_file": "pacific_business_checking_apr2024.pdf.submission.json",
+  "control_doc": false,
+  "n_errors": 4,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M10",
+      "description": "decimal slip x10 or /10",
+      "record_indices": [
+        59
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 56419,
+      "after": 5642,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "group_totals",
+        "opening_plus_sum_eq_closing",
+        "daily_balances_chain",
+        "row_balance_chain"
+      ],
+      "record_keys_submission": [
+        [
+          "2024-04-16",
+          5642,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-04-16",
+          56419,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        76
+      ],
+      "field": [
+        "description",
+        null
+      ],
+      "before": "Maine Mutual Ins Premium 240419 6058916079 Harbor & Pine Provis",
+      "after": "Square Inc 240423P2 L23404862680071 Harbor & Pine Provis",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-04-19",
+          -112000,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-04-19",
+          -112000,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M4",
+      "description": "flip a sign",
+      "record_indices": [
+        73
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 299629,
+      "after": -299629,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "group_totals",
+        "opening_plus_sum_eq_closing",
+        "daily_balances_chain",
+        "row_balance_chain"
+      ],
+      "record_keys_submission": [
+        [
+          "2024-04-19",
+          -299629,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-04-19",
+          299629,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        40
+      ],
+      "field": [
+        "description",
+        null
+      ],
+      "before": "Mobile Deposit : Ref Number :418292432149",
+      "after": "Verizon Wireless Payments 240412 4547172557 Harbor & Pine Provis",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-04-10",
+          437607,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-04-10",
+          437607,
+          null
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "group_totals",
+    "opening_plus_sum_eq_closing",
+    "daily_balances_chain",
+    "row_balance_chain"
+  ]
+}

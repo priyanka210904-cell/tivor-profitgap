@@ -1,0 +1,494 @@
+Ledger,Current account - bank
+Date,Particulars,Vch Type,Vch No.,Debit,Credit,Narration
+,Opening Balance,,,"12,50,000.00",,
+01-04-2023,Staff Salary,Payment,V1,,"6,64,074.60",Salary 0423
+02-04-2023,Sunrise Estates,Payment,V2,,"1,10,000.00",Rent 0423
+03-04-2023,State Bank of India,Receipt,V3,"40,00,000.00",,Term loan drawdown REF 4401
+05-04-2023,State Bank of India,Payment,V4,,"33,425.46",Interest 0423
+06-04-2023,State Bank of India,Payment,V5,,"1,50,000.00",Principal 0423
+09-04-2023,Shakti Chemicals Pvt Ltd,Payment,V6,,"9,00,008.07",INV 7704
+11-04-2023,Prime Packaging,Payment,V7,,"1,28,244.98",Bill 0423
+14-04-2023,Swift Logistics,Payment,V8,,"86,711.42",Freight 0423
+20-04-2023,GST Payable,Payment,V9,,"1,53,145.54",GST challan 0423
+28-04-2023,Bank Charges,Payment,V10,,712.53,SMS alert
+01-05-2023,Staff Salary,Payment,V11,,"6,65,070.96",Salary 0523
+02-05-2023,Sunrise Estates,Payment,V12,,"1,10,000.00",Rent 0523
+05-05-2023,State Bank of India,Payment,V13,,"50,920.42",Interest 0523
+06-05-2023,State Bank of India,Payment,V14,,"1,50,000.00",Principal 0523
+09-05-2023,Shakti Chemicals Pvt Ltd,Payment,V15,,"10,65,353.90",INV 7705
+10-05-2023,Packing Credit A/c,Receipt,V16,"15,00,000.00",,PC drawdown REF 5523
+11-05-2023,Prime Packaging,Payment,V17,,"82,216.56",Bill 0523
+14-05-2023,Swift Logistics,Payment,V18,,"62,715.58",Freight 0523
+19-05-2023,Kaveri Foods Pvt Ltd,Receipt,V19,"8,35,050.00",,INV 1001
+20-05-2023,GST Payable,Payment,V20,,"2,56,965.39",GST challan 0523
+21-05-2023,Annapurna Traders,Receipt,V21,"11,82,350.00",,INV 1002
+28-05-2023,Bank Charges,Payment,V22,,412.66,SMS alert
+01-06-2023,Staff Salary,Payment,V23,,"7,04,813.19",Salary 0623
+02-06-2023,Sunrise Estates,Payment,V24,,"1,10,000.00",Rent 0623
+05-06-2023,State Bank of India,Payment,V25,,"47,376.84",Interest 0623
+06-06-2023,State Bank of India,Payment,V26,,"1,50,000.00",Principal 0623
+09-06-2023,Shakti Chemicals Pvt Ltd,Payment,V27,,"9,48,963.10",INV 7706
+11-06-2023,Global Spice Imports LLC,Receipt,V28,"22,31,470.00",,INV 1003
+11-06-2023,Prime Packaging,Payment,V29,,"1,02,682.14",Bill 0623
+12-06-2023,Kaveri Foods Pvt Ltd,Receipt,V30,"7,38,150.00",,INV 1004
+14-06-2023,Swift Logistics,Payment,V31,,"85,889.81",Freight 0623
+15-06-2023,Sai Agro Industries,Receipt,V32,"3,01,655.27",,REF 7001
+20-06-2023,GST Payable,Payment,V33,,"1,94,727.24",GST challan 0623
+25-06-2023,Sai Agro Industries,Payment,V34,,"3,72,152.06",REF 7002
+28-06-2023,Bank Charges,Payment,V35,,298.37,SMS alert
+29-06-2023,Annapurna Traders,Receipt,V36,"10,41,250.00",,INV 1005
+01-07-2023,Staff Salary,Payment,V37,,"6,96,619.63",Salary 0723
+02-07-2023,Sunrise Estates,Payment,V38,,"1,10,000.00",Rent 0723
+05-07-2023,State Bank of India,Payment,V39,,"30,877.46",Interest 0723
+06-07-2023,State Bank of India,Payment,V40,,"1,50,000.00",Principal 0723
+09-07-2023,Global Spice Imports LLC,Receipt,V41,"3,84,750.00",,INV 1006
+09-07-2023,Shakti Chemicals Pvt Ltd,Payment,V42,,"14,53,958.10",INV 7707
+11-07-2023,Prime Packaging,Payment,V43,,"88,261.16",Bill 0723
+14-07-2023,Swift Logistics,Payment,V44,,"1,13,280.26",Freight 0723
+16-07-2023,Kaveri Foods Pvt Ltd,Receipt,V45,"23,13,720.00",,INV 1007
+20-07-2023,GST Payable,Payment,V46,,"2,40,515.13",GST challan 0723
+28-07-2023,Bank Charges,Payment,V47,,457.02,SMS alert
+01-08-2023,Staff Salary,Payment,V48,,"6,23,412.16",Salary 0823
+02-08-2023,Sunrise Estates,Payment,V49,,"1,10,000.00",Rent 0823
+04-08-2023,Annapurna Traders,Receipt,V50,"19,20,990.00",,INV 1008
+05-08-2023,State Bank of India,Payment,V51,,"45,937.25",Interest 0823
+06-08-2023,State Bank of India,Payment,V52,,"1,50,000.00",Principal 0823
+09-08-2023,Shakti Chemicals Pvt Ltd,Payment,V53,,"12,08,612.21",INV 7708
+11-08-2023,Kaveri Foods Pvt Ltd,Receipt,V54,"4,21,800.00",,INV 1010
+11-08-2023,Prime Packaging,Payment,V55,,"1,00,874.64",Bill 0823
+14-08-2023,Global Spice Imports LLC,Receipt,V56,"22,46,190.00",,INV 1009
+14-08-2023,Swift Logistics,Payment,V57,,"95,044.64",Freight 0823
+20-08-2023,GST Payable,Payment,V58,,"2,02,361.25",GST challan 0823
+28-08-2023,Bank Charges,Payment,V59,,598.86,SMS alert
+28-08-2023,Annapurna Traders,Receipt,V60,"3,50,550.00",,INV 1011
+01-09-2023,Global Spice Imports LLC,Receipt,V61,"9,02,300.00",,INV 1012
+01-09-2023,Staff Salary,Payment,V62,,"7,08,621.47",Salary 0923
+02-09-2023,Sunrise Estates,Payment,V63,,"1,10,000.00",Rent 0923
+04-09-2023,Kaveri Foods Pvt Ltd,Receipt,V64,"8,52,970.00",,INV 1013
+05-09-2023,State Bank of India,Payment,V65,,"49,889.36",Interest 0923
+06-09-2023,State Bank of India,Payment,V66,,"1,50,000.00",Principal 0923
+09-09-2023,Shakti Chemicals Pvt Ltd,Payment,V67,,"13,40,443.76",INV 7709
+11-09-2023,Prime Packaging,Payment,V68,,"1,11,862.32",Bill 0923
+14-09-2023,Swift Logistics,Payment,V69,,"1,05,413.03",Freight 0923
+20-09-2023,Annapurna Traders,Receipt,V70,"8,72,100.00",,INV 1014
+20-09-2023,GST Payable,Payment,V71,,"1,93,534.32",GST challan 0923
+28-09-2023,Bank Charges,Payment,V72,,307.56,SMS alert
+01-10-2023,Staff Salary,Payment,V73,,"7,09,700.61",Salary 1023
+02-10-2023,Sunrise Estates,Payment,V74,,"1,10,000.00",Rent 1023
+05-10-2023,State Bank of India,Payment,V75,,"50,005.09",Interest 1023
+06-10-2023,Kaveri Foods Pvt Ltd,Receipt,V76,"4,90,200.00",,INV 1016
+06-10-2023,State Bank of India,Payment,V77,,"1,50,000.00",Principal 1023
+09-10-2023,Global Spice Imports LLC,Receipt,V78,"7,34,500.00",,INV 1015
+09-10-2023,Shakti Chemicals Pvt Ltd,Payment,V79,,"9,32,477.28",INV 7710
+11-10-2023,Prime Packaging,Payment,V80,,"1,34,755.64",Bill 1023
+14-10-2023,Swift Logistics,Payment,V81,,"1,01,120.22",Freight 1023
+17-10-2023,Annapurna Traders,Receipt,V82,"11,47,880.00",,INV 1017
+20-10-2023,GST Payable,Payment,V83,,"2,30,316.62",GST challan 1023
+28-10-2023,Bank Charges,Payment,V84,,418.38,SMS alert
+01-11-2023,Global Spice Imports LLC,Receipt,V85,"5,35,800.00",,INV 1018
+01-11-2023,Staff Salary,Payment,V86,,"6,23,022.25",Salary 1123
+02-11-2023,Sunrise Estates,Payment,V87,,"1,10,000.00",Rent 1123
+03-11-2023,Kaveri Foods Pvt Ltd,Receipt,V88,"12,32,220.00",,INV 1019
+05-11-2023,State Bank of India,Payment,V89,,"36,315.01",Interest 1123
+06-11-2023,State Bank of India,Payment,V90,,"1,50,000.00",Principal 1123
+09-11-2023,Shakti Chemicals Pvt Ltd,Payment,V91,,"12,98,328.24",INV 7711
+11-11-2023,Prime Packaging,Payment,V92,,"1,09,433.40",Bill 1123
+14-11-2023,Swift Logistics,Payment,V93,,"1,19,894.20",Freight 1123
+20-11-2023,GST Payable,Payment,V94,,"2,59,392.08",GST challan 1123
+20-11-2023,Packing Credit A/c,Payment,V95,,"15,00,000.00",PC repayment REF 5623
+28-11-2023,Bank Charges,Payment,V96,,290.12,SMS alert
+01-12-2023,Annapurna Traders,Receipt,V97,"13,78,810.00",,INV 1020
+01-12-2023,Staff Salary,Payment,V98,,"6,94,169.88",Salary 1223
+02-12-2023,Sunrise Estates,Payment,V99,,"1,10,000.00",Rent 1223
+05-12-2023,State Bank of India,Payment,V100,,"33,341.04",Interest 1223
+06-12-2023,State Bank of India,Payment,V101,,"1,50,000.00",Principal 1223
+09-12-2023,Global Spice Imports LLC,Receipt,V102,"4,21,800.00",,INV 1021
+09-12-2023,Shakti Chemicals Pvt Ltd,Payment,V103,,"15,98,126.02",INV 7712
+11-12-2023,Prime Packaging,Payment,V104,,"1,01,656.51",Bill 1223
+14-12-2023,Swift Logistics,Payment,V105,,"77,829.00",Freight 1223
+15-12-2023,Sai Agro Industries,Receipt,V106,"5,73,688.24",,REF 7001
+20-12-2023,Kaveri Foods Pvt Ltd,Receipt,V107,"10,46,960.00",,INV 1022
+20-12-2023,GST Payable,Payment,V108,,"2,21,030.77",GST challan 1223
+23-12-2023,Annapurna Traders,Receipt,V109,"8,83,500.00",,INV 1023
+25-12-2023,Sai Agro Industries,Payment,V110,,"3,29,458.53",REF 7002
+28-12-2023,Bank Charges,Payment,V111,,813.48,SMS alert
+01-01-2024,Staff Salary,Payment,V112,,"6,51,952.54",Salary 0124
+02-01-2024,Sunrise Estates,Payment,V113,,"1,10,000.00",Rent 0124
+05-01-2024,State Bank of India,Payment,V114,,"35,305.01",Interest 0124
+06-01-2024,Global Spice Imports LLC,Receipt,V115,"7,43,850.00",,INV 1024
+06-01-2024,State Bank of India,Payment,V116,,"1,50,000.00",Principal 0124
+09-01-2024,Shakti Chemicals Pvt Ltd,Payment,V117,,"15,08,849.71",INV 7701
+11-01-2024,Kaveri Foods Pvt Ltd,Receipt,V118,"18,42,940.00",,INV 1025
+11-01-2024,Prime Packaging,Payment,V119,,"1,24,918.94",Bill 0124
+14-01-2024,Swift Logistics,Payment,V120,,"89,331.79",Freight 0124
+16-01-2024,Annapurna Traders,Receipt,V121,"4,47,450.00",,INV 1026
+20-01-2024,GST Payable,Payment,V122,,"1,93,643.65",GST challan 0124
+28-01-2024,Bank Charges,Payment,V123,,832.85,SMS alert
+01-02-2024,Staff Salary,Payment,V124,,"6,31,306.63",Salary 0224
+02-02-2024,Sunrise Estates,Payment,V125,,"1,10,000.00",Rent 0224
+03-02-2024,Global Spice Imports LLC,Receipt,V126,"20,97,480.00",,INV 1027
+05-02-2024,State Bank of India,Payment,V127,,"49,873.08",Interest 0224
+06-02-2024,State Bank of India,Payment,V128,,"1,50,000.00",Principal 0224
+08-02-2024,Kaveri Foods Pvt Ltd,Receipt,V129,"8,60,700.00",,INV 1028
+09-02-2024,Shakti Chemicals Pvt Ltd,Payment,V130,,"12,46,070.01",INV 7702
+11-02-2024,Prime Packaging,Payment,V131,,"89,229.27",Bill 0224
+14-02-2024,Swift Logistics,Payment,V132,,"69,498.62",Freight 0224
+20-02-2024,GST Payable,Payment,V133,,"1,70,055.93",GST challan 0224
+22-02-2024,Annapurna Traders,Receipt,V134,"10,34,640.00",,INV 1029
+28-02-2024,Bank Charges,Payment,V135,,254.51,SMS alert
+01-03-2024,Staff Salary,Payment,V136,,"6,39,740.14",Salary 0324
+02-03-2024,Sunrise Estates,Payment,V137,,"1,10,000.00",Rent 0324
+05-03-2024,State Bank of India,Payment,V138,,"46,765.31",Interest 0324
+06-03-2024,State Bank of India,Payment,V139,,"1,50,000.00",Principal 0324
+09-03-2024,Kaveri Foods Pvt Ltd,Receipt,V140,"3,56,250.00",,INV 1031
+09-03-2024,(as per details),Payment,V141,,"11,14,848.39",
+09-03-2024,Prime Packaging,Payment,V141,,"1,21,131.40",Bill 0324
+09-03-2024,Shakti Chemicals Pvt Ltd,Payment,V141,,"9,93,716.99",INV 7703
+14-03-2024,Swift Logistics,Payment,V142,,"69,231.13",Freight 0324
+18-03-2024,Annapurna Traders,Receipt,V143,"11,82,780.00",,INV 1032
+18-03-2024,Global Spice Imports LLC,Receipt,V144,"9,12,000.00",,INV 1030
+20-03-2024,GST Payable,Payment,V145,,"2,25,434.05",GST challan 0324
+28-03-2024,Bank Charges,Payment,V146,,732.62,SMS alert
+01-04-2024,Kaveri Foods Pvt Ltd,Receipt,V147,"12,60,780.00",,INV 1034
+01-04-2024,Staff Salary,Payment,V148,,"6,58,974.82",Salary 0424
+02-04-2024,Sunrise Estates,Payment,V149,,"1,10,000.00",Rent 0424
+05-04-2024,State Bank of India,Payment,V150,,"36,580.00",Interest 0424
+06-04-2024,State Bank of India,Payment,V151,,"1,50,000.00",Principal 0424
+09-04-2024,Shakti Chemicals Pvt Ltd,Payment,V152,,"15,70,550.87",INV 7704
+11-04-2024,Prime Packaging,Payment,V153,,"1,05,925.92",Bill 0424
+14-04-2024,Swift Logistics,Payment,V154,,"1,04,764.86",Freight 0424
+17-04-2024,Global Spice Imports LLC,Receipt,V155,"11,76,920.00",,INV 1033
+20-04-2024,GST Payable,Payment,V156,,"2,36,005.25",GST challan 0424
+25-04-2024,Annapurna Traders,Receipt,V157,"10,23,120.00",,INV 1035
+28-04-2024,Bank Charges,Payment,V158,,651.46,SMS alert
+01-05-2024,Staff Salary,Payment,V159,,"6,55,777.09",Salary 0524
+02-05-2024,Sunrise Estates,Payment,V160,,"1,10,000.00",Rent 0524
+05-05-2024,State Bank of India,Payment,V161,,"36,902.30",Interest 0524
+06-05-2024,State Bank of India,Payment,V162,,"1,50,000.00",Principal 0524
+09-05-2024,Shakti Chemicals Pvt Ltd,Payment,V163,,"12,47,804.07",INV 7705
+10-05-2024,Global Spice Imports LLC,Receipt,V164,"6,29,850.00",,INV 1036
+10-05-2024,Packing Credit A/c,Receipt,V165,"15,00,000.00",,PC drawdown REF 5524
+11-05-2024,Prime Packaging,Payment,V166,,"1,38,481.32",Bill 0524
+14-05-2024,Swift Logistics,Payment,V167,,"67,955.10",Freight 0524
+17-05-2024,Kaveri Foods Pvt Ltd,Receipt,V168,"10,52,700.00",,INV 1037
+20-05-2024,GST Payable,Payment,V169,,"1,92,073.25",GST challan 0524
+21-05-2024,Annapurna Traders,Receipt,V170,"10,47,540.00",,INV 1038
+28-05-2024,Bank Charges,Payment,V171,,394.18,SMS alert
+01-06-2024,Staff Salary,Payment,V172,,"6,22,086.49",Salary 0624
+02-06-2024,Sunrise Estates,Payment,V173,,"1,10,000.00",Rent 0624
+05-06-2024,State Bank of India,Payment,V174,,"31,323.03",Interest 0624
+06-06-2024,State Bank of India,Payment,V175,,"1,50,000.00",Principal 0624
+08-06-2024,Kaveri Foods Pvt Ltd,Receipt,V176,"9,84,710.00",,INV 1040
+09-06-2024,Shakti Chemicals Pvt Ltd,Payment,V177,,"14,66,042.32",INV 7706
+10-06-2024,Global Spice Imports LLC,Receipt,V178,"10,60,690.00",,INV 1039
+11-06-2024,Prime Packaging,Payment,V179,,"99,511.81",Bill 0624
+14-06-2024,Swift Logistics,Payment,V180,,"77,922.26",Freight 0624
+15-06-2024,Sai Agro Industries,Receipt,V181,"4,24,700.48",,REF 7001
+20-06-2024,GST Payable,Payment,V182,,"1,93,809.96",GST challan 0624
+25-06-2024,Sai Agro Industries,Payment,V183,,"3,49,556.99",REF 7002
+27-06-2024,Annapurna Traders,Receipt,V184,"7,09,230.00",,INV 1041
+28-06-2024,Bank Charges,Payment,V185,,754.36,SMS alert
+01-07-2024,Staff Salary,Payment,V186,,"6,56,533.24",Salary 0724
+02-07-2024,Sunrise Estates,Payment,V187,,"1,10,000.00",Rent 0724
+05-07-2024,State Bank of India,Payment,V188,,"28,601.89",Interest 0724
+06-07-2024,State Bank of India,Payment,V189,,"1,50,000.00",Principal 0724
+08-07-2024,Kaveri Foods Pvt Ltd,Receipt,V190,"6,36,960.00",,INV 1043
+09-07-2024,Shakti Chemicals Pvt Ltd,Payment,V191,,"15,04,956.36",INV 7707
+11-07-2024,Prime Packaging,Payment,V192,,"86,194.65",Bill 0724
+14-07-2024,Swift Logistics,Payment,V193,,"88,906.82",Freight 0724
+15-07-2024,Global Spice Imports LLC,Receipt,V194,"21,31,510.00",,INV 1042
+20-07-2024,GST Payable,Payment,V195,,"2,24,466.83",GST challan 0724
+28-07-2024,Bank Charges,Payment,V196,,766.59,SMS alert
+28-07-2024,Annapurna Traders,Receipt,V197,"9,43,300.00",,INV 1044
+01-08-2024,Staff Salary,Payment,V198,,"6,52,693.57",Salary 0824
+02-08-2024,Sunrise Estates,Payment,V199,,"1,10,000.00",Rent 0824
+05-08-2024,State Bank of India,Payment,V200,,"38,651.06",Interest 0824
+06-08-2024,State Bank of India,Payment,V201,,"1,50,000.00",Principal 0824
+08-08-2024,Global Spice Imports LLC,Receipt,V202,"17,20,790.00",,INV 1045
+09-08-2024,Shakti Chemicals Pvt Ltd,Payment,V203,,"10,28,392.53",INV 7708
+11-08-2024,Kaveri Foods Pvt Ltd,Receipt,V204,"20,65,020.00",,INV 1046
+11-08-2024,Prime Packaging,Payment,V205,,"1,23,078.77",Bill 0824
+14-08-2024,Swift Logistics,Payment,V206,,"1,17,799.24",Freight 0824
+17-08-2024,Annapurna Traders,Receipt,V207,"9,12,000.00",,INV 1047
+20-08-2024,GST Payable,Payment,V208,,"2,12,628.01",GST challan 0824
+28-08-2024,Bank Charges,Payment,V209,,835.57,SMS alert
+01-09-2024,Staff Salary,Payment,V210,,"6,27,794.50",Salary 0924
+02-09-2024,Sunrise Estates,Payment,V211,,"1,10,000.00",Rent 0924
+04-09-2024,Global Spice Imports LLC,Receipt,V212,"6,46,950.00",,INV 1048
+05-09-2024,State Bank of India,Payment,V213,,"30,519.55",Interest 0924
+06-09-2024,State Bank of India,Payment,V214,,"1,50,000.00",Principal 0924
+09-09-2024,Shakti Chemicals Pvt Ltd,Payment,V215,,"10,89,790.23",INV 7709
+10-09-2024,Kaveri Foods Pvt Ltd,Receipt,V216,"11,55,040.00",,INV 1049
+11-09-2024,Prime Packaging,Payment,V217,,"1,36,916.84",Bill 0924
+14-09-2024,Swift Logistics,Payment,V218,,"1,01,620.19",Freight 0924
+20-09-2024,GST Payable,Payment,V219,,"1,84,952.67",GST challan 0924
+26-09-2024,Annapurna Traders,Receipt,V220,"10,95,650.00",,INV 1050
+28-09-2024,Bank Charges,Payment,V221,,295.27,SMS alert
+01-10-2024,Staff Salary,Payment,V222,,"6,74,494.93",Salary 1024
+02-10-2024,Sunrise Estates,Payment,V223,,"1,10,000.00",Rent 1024
+05-10-2024,State Bank of India,Payment,V224,,"48,360.36",Interest 1024
+06-10-2024,State Bank of India,Payment,V225,,"1,50,000.00",Principal 1024
+07-10-2024,State Bank of India,Receipt,V226,"25,00,000.00",,Term loan drawdown REF 4402
+09-10-2024,Shakti Chemicals Pvt Ltd,Payment,V227,,"9,03,951.67",INV 7710
+10-10-2024,Global Spice Imports LLC,Receipt,V228,"6,78,300.00",,INV 1051
+11-10-2024,Prime Packaging,Payment,V229,,"98,211.93",Bill 1024
+13-10-2024,Kaveri Foods Pvt Ltd,Receipt,V230,"3,93,300.00",,INV 1052
+14-10-2024,Swift Logistics,Payment,V231,,"1,10,319.27",Freight 1024
+20-10-2024,GST Payable,Payment,V232,,"1,83,626.38",GST challan 1024
+28-10-2024,Bank Charges,Payment,V233,,571.26,SMS alert
+01-11-2024,Staff Salary,Payment,V234,,"6,37,013.64",Salary 1124
+02-11-2024,Sunrise Estates,Payment,V235,,"1,10,000.00",Rent 1124
+04-11-2024,Annapurna Traders,Receipt,V236,"15,94,860.00",,INV 1053
+05-11-2024,State Bank of India,Payment,V237,,"38,793.66",Interest 1124
+06-11-2024,State Bank of India,Payment,V238,,"1,50,000.00",Principal 1124
+07-11-2024,Kaveri Foods Pvt Ltd,Receipt,V239,"9,59,080.00",,INV 1055
+09-11-2024,Shakti Chemicals Pvt Ltd,Payment,V240,,"11,78,685.92",INV 7711
+11-11-2024,Prime Packaging,Payment,V241,,"1,09,634.36",Bill 1124
+14-11-2024,Swift Logistics,Payment,V242,,"87,127.40",Freight 1124
+17-11-2024,Global Spice Imports LLC,Receipt,V243,"19,64,490.00",,INV 1054
+19-11-2024,Annapurna Traders,Receipt,V244,"23,57,760.00",,INV 1056
+20-11-2024,GST Payable,Payment,V245,,"1,94,155.98",GST challan 1124
+20-11-2024,Packing Credit A/c,Payment,V246,,"15,00,000.00",PC repayment REF 5624
+28-11-2024,Bank Charges,Payment,V247,,779.41,SMS alert
+01-12-2024,Staff Salary,Payment,V248,,"6,36,993.16",Salary 1224
+02-12-2024,Sunrise Estates,Payment,V249,,"1,10,000.00",Rent 1224
+05-12-2024,State Bank of India,Payment,V250,,"43,053.23",Interest 1224
+06-12-2024,State Bank of India,Payment,V251,,"1,50,000.00",Principal 1224
+07-12-2024,Kaveri Foods Pvt Ltd,Receipt,V252,"23,50,170.00",,INV 1058
+09-12-2024,Shakti Chemicals Pvt Ltd,Payment,V253,,"14,05,148.39",INV 7712
+11-12-2024,Prime Packaging,Payment,V254,,"1,04,829.59",Bill 1224
+14-12-2024,Swift Logistics,Payment,V255,,"91,735.84",Freight 1224
+15-12-2024,Global Spice Imports LLC,Receipt,V256,"5,75,700.00",,INV 1057
+15-12-2024,Sai Agro Industries,Receipt,V257,"5,13,485.81",,REF 7001
+20-12-2024,GST Payable,Payment,V258,,"1,98,760.82",GST challan 1224
+25-12-2024,Annapurna Traders,Receipt,V259,"3,70,500.00",,INV 1059
+25-12-2024,Sai Agro Industries,Payment,V260,,"2,16,040.89",REF 7002
+28-12-2024,Bank Charges,Payment,V261,,676.01,SMS alert
+01-01-2025,Staff Salary,Payment,V262,,"6,48,638.35",Salary 0125
+02-01-2025,Sunrise Estates,Payment,V263,,"1,10,000.00",Rent 0125
+04-01-2025,Kaveri Foods Pvt Ltd,Receipt,V264,"7,75,080.00",,INV 1061
+05-01-2025,State Bank of India,Payment,V265,,"33,538.40",Interest 0125
+06-01-2025,Global Spice Imports LLC,Receipt,V266,"9,95,970.00",,INV 1060
+06-01-2025,State Bank of India,Payment,V267,,"1,50,000.00",Principal 0125
+09-01-2025,Shakti Chemicals Pvt Ltd,Payment,V268,,"13,40,761.57",INV 7701
+11-01-2025,Prime Packaging,Payment,V269,,"94,124.72",Bill 0125
+14-01-2025,Swift Logistics,Payment,V270,,"95,585.00",Freight 0125
+19-01-2025,Annapurna Traders,Receipt,V271,"22,36,450.00",,INV 1062
+20-01-2025,GST Payable,Payment,V272,,"1,96,310.75",GST challan 0125
+28-01-2025,Bank Charges,Payment,V273,,706.96,SMS alert
+01-02-2025,Staff Salary,Payment,V274,,"6,40,086.71",Salary 0225
+02-02-2025,Sunrise Estates,Payment,V275,,"1,10,000.00",Rent 0225
+05-02-2025,State Bank of India,Payment,V276,,"51,310.96",Interest 0225
+06-02-2025,State Bank of India,Payment,V277,,"1,50,000.00",Principal 0225
+09-02-2025,Shakti Chemicals Pvt Ltd,Payment,V278,,"14,24,240.01",INV 7702
+11-02-2025,Prime Packaging,Payment,V279,,"90,875.87",Bill 0225
+14-02-2025,Swift Logistics,Payment,V280,,"61,299.16",Freight 0225
+15-02-2025,Kaveri Foods Pvt Ltd,Receipt,V281,"25,93,130.00",,INV 1064
+17-02-2025,Global Spice Imports LLC,Receipt,V282,"6,18,140.00",,INV 1063
+20-02-2025,GST Payable,Payment,V283,,"1,68,000.22",GST challan 0225
+21-02-2025,Annapurna Traders,Receipt,V284,"7,98,000.00",,INV 1065
+28-02-2025,Bank Charges,Payment,V285,,556.76,SMS alert
+01-03-2025,Staff Salary,Payment,V286,,"6,20,966.11",Salary 0325
+02-03-2025,Sunrise Estates,Payment,V287,,"1,10,000.00",Rent 0325
+05-03-2025,State Bank of India,Payment,V288,,"46,425.16",Interest 0325
+06-03-2025,State Bank of India,Payment,V289,,"1,50,000.00",Principal 0325
+09-03-2025,(as per details),Payment,V290,,"12,72,020.75",
+09-03-2025,Prime Packaging,Payment,V290,,"1,03,390.25",Bill 0325
+09-03-2025,Shakti Chemicals Pvt Ltd,Payment,V290,,"11,68,630.50",INV 7703
+12-03-2025,Kaveri Foods Pvt Ltd,Receipt,V291,"8,34,870.00",,INV 1067
+14-03-2025,Swift Logistics,Payment,V292,,"98,126.89",Freight 0325
+19-03-2025,Global Spice Imports LLC,Receipt,V293,"22,91,590.00",,INV 1066
+20-03-2025,GST Payable,Payment,V294,,"1,89,566.18",GST challan 0325
+27-03-2025,Annapurna Traders,Receipt,V295,"4,64,550.00",,INV 1068
+28-03-2025,Bank Charges,Payment,V296,,795.16,SMS alert
+01-04-2025,Staff Salary,Payment,V297,,"6,98,644.41",Salary 0425
+02-04-2025,Sunrise Estates,Payment,V298,,"1,10,000.00",Rent 0425
+04-04-2025,Kaveri Foods Pvt Ltd,Receipt,V299,"7,69,500.00",,INV 1070
+05-04-2025,State Bank of India,Payment,V300,,"36,267.43",Interest 0425
+06-04-2025,State Bank of India,Payment,V301,,"1,50,000.00",Principal 0425
+09-04-2025,Shakti Chemicals Pvt Ltd,Payment,V302,,"9,58,780.09",INV 7704
+10-04-2025,Global Spice Imports LLC,Receipt,V303,"21,59,570.00",,INV 1069
+11-04-2025,Prime Packaging,Payment,V304,,"1,39,679.73",Bill 0425
+14-04-2025,Swift Logistics,Payment,V305,,"1,06,762.23",Freight 0425
+20-04-2025,GST Payable,Payment,V306,,"2,19,968.28",GST challan 0425
+23-04-2025,Annapurna Traders,Receipt,V307,"22,49,100.00",,INV 1071
+28-04-2025,Bank Charges,Payment,V308,,463.09,SMS alert
+01-05-2025,Staff Salary,Payment,V309,,"6,20,195.39",Salary 0525
+02-05-2025,Sunrise Estates,Payment,V310,,"1,10,000.00",Rent 0525
+03-05-2025,Kaveri Foods Pvt Ltd,Receipt,V311,"21,56,890.00",,INV 1073
+05-05-2025,State Bank of India,Payment,V312,,"37,408.50",Interest 0525
+06-05-2025,State Bank of India,Payment,V313,,"1,50,000.00",Principal 0525
+09-05-2025,Shakti Chemicals Pvt Ltd,Payment,V314,,"13,35,204.20",INV 7705
+10-05-2025,Packing Credit A/c,Receipt,V315,"15,00,000.00",,PC drawdown REF 5525
+11-05-2025,Prime Packaging,Payment,V316,,"1,10,196.83",Bill 0525
+14-05-2025,Swift Logistics,Payment,V317,,"98,851.11",Freight 0525
+16-05-2025,Global Spice Imports LLC,Receipt,V318,"9,86,480.00",,INV 1072
+17-05-2025,Annapurna Traders,Receipt,V319,"23,16,650.00",,INV 1074
+20-05-2025,GST Payable,Payment,V320,,"1,90,722.26",GST challan 0525
+28-05-2025,Bank Charges,Payment,V321,,817.41,SMS alert
+01-06-2025,Staff Salary,Payment,V322,,"6,51,757.87",Salary 0625
+02-06-2025,Sunrise Estates,Payment,V323,,"1,10,000.00",Rent 0625
+05-06-2025,State Bank of India,Payment,V324,,"46,882.37",Interest 0625
+06-06-2025,State Bank of India,Payment,V325,,"1,50,000.00",Principal 0625
+09-06-2025,Shakti Chemicals Pvt Ltd,Payment,V326,,"9,70,259.85",INV 7706
+11-06-2025,Global Spice Imports LLC,Receipt,V327,"22,37,020.00",,INV 1075
+11-06-2025,Prime Packaging,Payment,V328,,"83,668.64",Bill 0625
+14-06-2025,Kaveri Foods Pvt Ltd,Receipt,V329,"16,01,010.00",,INV 1076
+14-06-2025,Swift Logistics,Payment,V330,,"83,108.93",Freight 0625
+15-06-2025,Sai Agro Industries,Receipt,V331,"3,90,253.10",,REF 7001
+17-06-2025,Annapurna Traders,Receipt,V332,"6,15,600.00",,INV 1077
+20-06-2025,GST Payable,Payment,V333,,"2,22,331.82",GST challan 0625
+25-06-2025,Sai Agro Industries,Payment,V334,,"3,81,276.46",REF 7002
+28-06-2025,Bank Charges,Payment,V335,,668.61,SMS alert
+01-07-2025,Staff Salary,Payment,V336,,"6,53,785.62",Salary 0725
+02-07-2025,Sunrise Estates,Payment,V337,,"1,10,000.00",Rent 0725
+05-07-2025,State Bank of India,Payment,V338,,"47,319.49",Interest 0725
+06-07-2025,State Bank of India,Payment,V339,,"1,50,000.00",Principal 0725
+09-07-2025,Kaveri Foods Pvt Ltd,Receipt,V340,"17,51,100.00",,INV 1079
+09-07-2025,Shakti Chemicals Pvt Ltd,Payment,V341,,"10,16,538.59",INV 7707
+11-07-2025,Prime Packaging,Payment,V342,,"82,023.09",Bill 0725
+14-07-2025,Swift Logistics,Payment,V343,,"64,374.04",Freight 0725
+15-07-2025,Global Spice Imports LLC,Receipt,V344,"8,08,740.00",,INV 1078
+20-07-2025,GST Payable,Payment,V345,,"1,96,565.12",GST challan 0725
+21-07-2025,Annapurna Traders,Receipt,V346,"23,91,310.00",,INV 1080
+28-07-2025,Bank Charges,Payment,V347,,155.40,SMS alert
+01-08-2025,Staff Salary,Payment,V348,,"6,57,283.63",Salary 0825
+02-08-2025,Sunrise Estates,Payment,V349,,"1,10,000.00",Rent 0825
+04-08-2025,Global Spice Imports LLC,Receipt,V350,"20,38,420.00",,INV 1081
+05-08-2025,State Bank of India,Payment,V351,,"46,284.72",Interest 0825
+06-08-2025,State Bank of India,Payment,V352,,"1,50,000.00",Principal 0825
+08-08-2025,Kaveri Foods Pvt Ltd,Receipt,V353,"4,67,400.00",,INV 1082
+09-08-2025,Shakti Chemicals Pvt Ltd,Payment,V354,,"12,78,063.05",INV 7708
+11-08-2025,Prime Packaging,Payment,V355,,"96,439.54",Bill 0825
+14-08-2025,Swift Logistics,Payment,V356,,"84,829.10",Freight 0825
+20-08-2025,GST Payable,Payment,V357,,"2,57,983.96",GST challan 0825
+21-08-2025,Annapurna Traders,Receipt,V358,"8,98,490.00",,INV 1083
+28-08-2025,Bank Charges,Payment,V359,,266.89,SMS alert
+01-09-2025,Global Spice Imports LLC,Receipt,V360,"11,54,530.00",,INV 1084
+01-09-2025,Staff Salary,Payment,V361,,"7,01,947.94",Salary 0925
+02-09-2025,Sunrise Estates,Payment,V362,,"1,10,000.00",Rent 0925
+05-09-2025,State Bank of India,Payment,V363,,"40,233.61",Interest 0925
+06-09-2025,State Bank of India,Payment,V364,,"1,50,000.00",Principal 0925
+09-09-2025,Shakti Chemicals Pvt Ltd,Payment,V365,,"15,19,228.91",INV 7709
+11-09-2025,Prime Packaging,Payment,V366,,"85,996.67",Bill 0925
+13-09-2025,Kaveri Foods Pvt Ltd,Receipt,V367,"7,63,800.00",,INV 1085
+14-09-2025,Swift Logistics,Payment,V368,,"74,363.80",Freight 0925
+20-09-2025,GST Payable,Payment,V369,,"2,36,196.07",GST challan 0925
+28-09-2025,Bank Charges,Payment,V370,,271.98,SMS alert
+01-10-2025,Annapurna Traders,Receipt,V371,"7,46,700.00",,INV 1086
+01-10-2025,Staff Salary,Payment,V372,,"6,76,651.23",Salary 1025
+02-10-2025,Global Spice Imports LLC,Receipt,V373,"24,26,440.00",,INV 1087
+02-10-2025,Sunrise Estates,Payment,V374,,"1,10,000.00",Rent 1025
+05-10-2025,State Bank of India,Payment,V375,,"50,020.73",Interest 1025
+06-10-2025,State Bank of India,Payment,V376,,"1,50,000.00",Principal 1025
+09-10-2025,Shakti Chemicals Pvt Ltd,Payment,V377,,"12,85,107.46",INV 7710
+11-10-2025,Prime Packaging,Payment,V378,,"92,970.91",Bill 1025
+14-10-2025,Swift Logistics,Payment,V379,,"76,352.37",Freight 1025
+16-10-2025,Kaveri Foods Pvt Ltd,Receipt,V380,"8,61,810.00",,INV 1088
+20-10-2025,GST Payable,Payment,V381,,"1,51,305.42",GST challan 1025
+22-10-2025,Annapurna Traders,Receipt,V382,"21,62,130.00",,INV 1089
+28-10-2025,Bank Charges,Payment,V383,,534.40,SMS alert
+01-11-2025,Staff Salary,Payment,V384,,"6,92,483.23",Salary 1125
+02-11-2025,Global Spice Imports LLC,Receipt,V385,"23,67,660.00",,INV 1090
+02-11-2025,Kaveri Foods Pvt Ltd,Receipt,V386,"10,04,290.00",,INV 1091
+02-11-2025,Sunrise Estates,Payment,V387,,"1,10,000.00",Rent 1125
+05-11-2025,State Bank of India,Payment,V388,,"46,926.40",Interest 1125
+06-11-2025,State Bank of India,Payment,V389,,"1,50,000.00",Principal 1125
+09-11-2025,Shakti Chemicals Pvt Ltd,Payment,V390,,"13,91,879.49",INV 7711
+11-11-2025,Prime Packaging,Payment,V391,,"80,450.31",Bill 1125
+14-11-2025,Swift Logistics,Payment,V392,,"73,425.92",Freight 1125
+20-11-2025,GST Payable,Payment,V393,,"2,33,305.76",GST challan 1125
+20-11-2025,Packing Credit A/c,Payment,V394,,"15,00,000.00",PC repayment REF 5625
+26-11-2025,Annapurna Traders,Receipt,V395,"7,89,490.00",,INV 1092
+28-11-2025,Bank Charges,Payment,V396,,565.61,SMS alert
+01-12-2025,Global Spice Imports LLC,Receipt,V397,"11,41,330.00",,INV 1093
+01-12-2025,Staff Salary,Payment,V398,,"6,96,003.14",Salary 1225
+02-12-2025,Sunrise Estates,Payment,V399,,"1,10,000.00",Rent 1225
+05-12-2025,State Bank of India,Payment,V400,,"51,238.16",Interest 1225
+06-12-2025,State Bank of India,Payment,V401,,"1,50,000.00",Principal 1225
+09-12-2025,Shakti Chemicals Pvt Ltd,Payment,V402,,"12,91,037.28",INV 7712
+11-12-2025,Prime Packaging,Payment,V403,,"88,174.53",Bill 1225
+12-12-2025,Kaveri Foods Pvt Ltd,Receipt,V404,"11,40,390.00",,INV 1094
+14-12-2025,Swift Logistics,Payment,V405,,"99,343.49",Freight 1225
+15-12-2025,Sai Agro Industries,Receipt,V406,"4,87,657.33",,REF 7001
+17-12-2025,Annapurna Traders,Receipt,V407,"23,07,320.00",,INV 1095
+20-12-2025,GST Payable,Payment,V408,,"1,51,351.44",GST challan 1225
+25-12-2025,Sai Agro Industries,Payment,V409,,"2,41,546.56",REF 7002
+28-12-2025,Bank Charges,Payment,V410,,429.73,SMS alert
+01-01-2026,Staff Salary,Payment,V411,,"6,95,153.71",Salary 0126
+02-01-2026,Sunrise Estates,Payment,V412,,"1,10,000.00",Rent 0126
+05-01-2026,State Bank of India,Payment,V413,,"29,901.77",Interest 0126
+06-01-2026,Kaveri Foods Pvt Ltd,Receipt,V414,"16,84,410.00",,INV 1097
+06-01-2026,State Bank of India,Payment,V415,,"1,50,000.00",Principal 0126
+09-01-2026,Shakti Chemicals Pvt Ltd,Payment,V416,,"11,93,500.03",INV 7701
+11-01-2026,Prime Packaging,Payment,V417,,"83,756.01",Bill 0126
+14-01-2026,Swift Logistics,Payment,V418,,"76,813.21",Freight 0126
+17-01-2026,Annapurna Traders,Receipt,V419,"19,09,360.00",,INV 1098
+18-01-2026,Global Spice Imports LLC,Receipt,V420,"5,64,300.00",,INV 1096
+20-01-2026,GST Payable,Payment,V421,,"2,27,175.00",GST challan 0126
+28-01-2026,Bank Charges,Payment,V422,,859.54,SMS alert
+01-02-2026,Kaveri Foods Pvt Ltd,Receipt,V423,"11,06,640.00",,INV 1100
+01-02-2026,Staff Salary,Payment,V424,,"6,81,633.89",Salary 0226
+02-02-2026,Sunrise Estates,Payment,V425,,"1,10,000.00",Rent 0226
+05-02-2026,State Bank of India,Payment,V426,,"39,407.50",Interest 0226
+06-02-2026,State Bank of India,Payment,V427,,"1,50,000.00",Principal 0226
+09-02-2026,Shakti Chemicals Pvt Ltd,Payment,V428,,"9,57,890.88",INV 7702
+11-02-2026,Prime Packaging,Payment,V429,,"1,30,652.28",Bill 0226
+13-02-2026,Global Spice Imports LLC,Receipt,V430,"8,40,280.00",,INV 1099
+14-02-2026,Swift Logistics,Payment,V431,,"63,480.30",Freight 0226
+20-02-2026,GST Payable,Payment,V432,,"1,68,612.30",GST challan 0226
+28-02-2026,Bank Charges,Payment,V433,,281.07,SMS alert
+01-03-2026,Staff Salary,Payment,V434,,"7,07,453.25",Salary 0326
+02-03-2026,Sunrise Estates,Payment,V435,,"1,10,000.00",Rent 0326
+04-03-2026,Annapurna Traders,Receipt,V436,"7,90,100.00",,INV 1101
+05-03-2026,State Bank of India,Payment,V437,,"45,157.15",Interest 0326
+06-03-2026,State Bank of India,Payment,V438,,"1,50,000.00",Principal 0326
+09-03-2026,(as per details),Payment,V439,,"11,77,239.53",
+09-03-2026,Prime Packaging,Payment,V439,,"1,21,429.98",Bill 0326
+09-03-2026,Shakti Chemicals Pvt Ltd,Payment,V439,,"10,55,809.55",INV 7703
+13-03-2026,Global Spice Imports LLC,Receipt,V440,"4,24,650.00",,INV 1102
+14-03-2026,Kaveri Foods Pvt Ltd,Receipt,V441,"4,87,350.00",,INV 1103
+14-03-2026,Swift Logistics,Payment,V442,,"1,01,788.77",Freight 0326
+20-03-2026,GST Payable,Payment,V443,,"2,28,716.41",GST challan 0326
+28-03-2026,Bank Charges,Payment,V444,,372.63,SMS alert
+31-03-2026,Annapurna Traders,Receipt,V445,"11,70,930.00",,INV 1104
+01-04-2026,Staff Salary,Payment,V446,,"6,77,344.06",Salary 0426
+02-04-2026,Sunrise Estates,Payment,V447,,"1,10,000.00",Rent 0426
+04-04-2026,Global Spice Imports LLC,Receipt,V448,"4,87,350.00",,INV 1105
+05-04-2026,State Bank of India,Payment,V449,,"36,330.67",Interest 0426
+06-04-2026,State Bank of India,Payment,V450,,"1,50,000.00",Principal 0426
+09-04-2026,Shakti Chemicals Pvt Ltd,Payment,V451,,"10,59,005.51",INV 7704
+11-04-2026,Prime Packaging,Payment,V452,,"1,22,408.91",Bill 0426
+12-04-2026,Kaveri Foods Pvt Ltd,Receipt,V453,"10,00,860.00",,INV 1106
+14-04-2026,Swift Logistics,Payment,V454,,"70,848.39",Freight 0426
+20-04-2026,GST Payable,Payment,V455,,"2,03,897.75",GST challan 0426
+28-04-2026,Bank Charges,Payment,V456,,388.61,SMS alert
+29-04-2026,Annapurna Traders,Receipt,V457,"20,34,330.00",,INV 1107
+01-05-2026,Staff Salary,Payment,V458,,"6,60,364.29",Salary 0526
+02-05-2026,Kaveri Foods Pvt Ltd,Receipt,V459,"8,52,150.00",,INV 1109
+02-05-2026,Sunrise Estates,Payment,V460,,"1,10,000.00",Rent 0526
+03-05-2026,Global Spice Imports LLC,Receipt,V461,"20,48,880.00",,INV 1108
+05-05-2026,State Bank of India,Payment,V462,,"37,581.49",Interest 0526
+06-05-2026,State Bank of India,Payment,V463,,"1,50,000.00",Principal 0526
+09-05-2026,Shakti Chemicals Pvt Ltd,Payment,V464,,"10,47,729.72",INV 7705
+10-05-2026,Packing Credit A/c,Receipt,V465,"15,00,000.00",,PC drawdown REF 5526
+11-05-2026,Prime Packaging,Payment,V466,,"1,28,489.27",Bill 0526
+14-05-2026,Swift Logistics,Payment,V467,,"90,110.53",Freight 0526
+20-05-2026,GST Payable,Payment,V468,,"2,55,333.27",GST challan 0526
+26-05-2026,Annapurna Traders,Receipt,V469,"4,81,650.00",,INV 1110
+28-05-2026,Bank Charges,Payment,V470,,288.07,SMS alert
+01-06-2026,Staff Salary,Payment,V471,,"6,88,104.99",Salary 0626
+02-06-2026,Sunrise Estates,Payment,V472,,"1,10,000.00",Rent 0626
+05-06-2026,State Bank of India,Payment,V473,,"28,005.50",Interest 0626
+06-06-2026,State Bank of India,Payment,V474,,"1,50,000.00",Principal 0626
+09-06-2026,Shakti Chemicals Pvt Ltd,Payment,V475,,"12,10,210.10",INV 7706
+11-06-2026,Prime Packaging,Payment,V476,,"1,37,870.87",Bill 0626
+13-06-2026,Kaveri Foods Pvt Ltd,Receipt,V477,"27,46,650.00",,INV 1112
+14-06-2026,Swift Logistics,Payment,V478,,"80,033.19",Freight 0626
+15-06-2026,Global Spice Imports LLC,Receipt,V479,"4,21,800.00",,INV 1111
+15-06-2026,Sai Agro Industries,Receipt,V480,"5,81,407.32",,REF 7001
+20-06-2026,GST Payable,Payment,V481,,"2,54,761.31",GST challan 0626
+21-06-2026,Annapurna Traders,Receipt,V482,"4,98,750.00",,INV 1113
+25-06-2026,Sai Agro Industries,Payment,V483,,"4,99,967.07",REF 7002
+28-06-2026,Bank Charges,Payment,V484,,171.79,SMS alert
+,Closing Balance,,,"4,59,85,623.82",,

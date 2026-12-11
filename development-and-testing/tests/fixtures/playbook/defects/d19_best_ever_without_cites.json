@@ -1,0 +1,11 @@
+{
+ "id": "d19_best_ever_without_cites",
+ "what": "\"best ever\" (not in the word list) with no proving figures.",
+ "patches": [
+  {
+   "section": "s7",
+   "old": "We looked at which customers buy again.",
+   "new": "This was the best ever year for customers buying again."
+  }
+ ]
+}

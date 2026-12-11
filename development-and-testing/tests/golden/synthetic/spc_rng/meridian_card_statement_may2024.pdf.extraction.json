@@ -1,0 +1,2951 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "meridian_card_statement_may2024",
+ "file_sha256": "61c50efcf0647d6ff7ae2c53f4bb2ff0f9a2341c6a110ff6acc42bc1af3fb199",
+ "doc": "meridian_card_statement_may2024.pdf",
+ "status": "extracted",
+ "doc_type": "credit_card_statement",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:pdfminer",
+  "engine_version": "20260107",
+  "recipe": "R-syn-card-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/03",
+    "date": "05/03",
+    "description": "PAYMENT - THANK YOU",
+    "reference": "2588",
+    "card_last4": "4417",
+    "amount": "-3,215.80"
+   },
+   "cells": {
+    "transaction_date": "C000098",
+    "date": "C000099",
+    "description": "C000100",
+    "reference": "C000101",
+    "card_last4": "C000102",
+    "amount": "C000103"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-03",
+   "date": "2024-05-03",
+   "description": "PAYMENT - THANK YOU",
+   "reference": "2588",
+   "card_last4": "4417",
+   "amount": "-3215.80",
+   "group": "payments_and_other_credits",
+   "inventory_ids": [
+    "C000098",
+    "C000099",
+    "C000100",
+    "C000101",
+    "C000102",
+    "C000103"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/17",
+    "date": "05/17",
+    "description": "PAYMENT - THANK YOU",
+    "reference": "4386",
+    "card_last4": "4417",
+    "amount": "-1,000.00"
+   },
+   "cells": {
+    "transaction_date": "C000104",
+    "date": "C000105",
+    "description": "C000106",
+    "reference": "C000107",
+    "card_last4": "C000108",
+    "amount": "C000109"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-17",
+   "date": "2024-05-17",
+   "description": "PAYMENT - THANK YOU",
+   "reference": "4386",
+   "card_last4": "4417",
+   "amount": "-1000.00",
+   "group": "payments_and_other_credits",
+   "inventory_ids": [
+    "C000104",
+    "C000105",
+    "C000106",
+    "C000107",
+    "C000108",
+    "C000109"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/20",
+    "date": "04/23",
+    "description": "CASCO FUEL STOP #112 PORTLAND ME",
+    "reference": "5001",
+    "card_last4": "4417",
+    "amount": "52.88"
+   },
+   "cells": {
+    "transaction_date": "C000123",
+    "date": "C000124",
+    "description": "C000125",
+    "reference": "C000126",
+    "card_last4": "C000127",
+    "amount": "C000128"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-20",
+   "date": "2024-04-23",
+   "description": "CASCO FUEL STOP #112 PORTLAND ME",
+   "reference": "5001",
+   "card_last4": "4417",
+   "amount": "52.88",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000123",
+    "C000124",
+    "C000125",
+    "C000126",
+    "C000127",
+    "C000128"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 16,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/21",
+    "date": "04/23",
+    "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+    "reference": "4550",
+    "card_last4": "2291",
+    "amount": "54.57"
+   },
+   "cells": {
+    "transaction_date": "C000129",
+    "date": "C000130",
+    "description": "C000131",
+    "reference": "C000132",
+    "card_last4": "C000133",
+    "amount": "C000134"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-21",
+   "date": "2024-04-23",
+   "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+   "reference": "4550",
+   "card_last4": "2291",
+   "amount": "54.57",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000129",
+    "C000130",
+    "C000131",
+    "C000132",
+    "C000133",
+    "C000134"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/22",
+    "date": "04/24",
+    "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+    "reference": "4875",
+    "card_last4": "4417",
+    "amount": "46.99"
+   },
+   "cells": {
+    "transaction_date": "C000135",
+    "date": "C000136",
+    "description": "C000137",
+    "reference": "C000138",
+    "card_last4": "C000139",
+    "amount": "C000140"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-22",
+   "date": "2024-04-24",
+   "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+   "reference": "4875",
+   "card_last4": "4417",
+   "amount": "46.99",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000135",
+    "C000136",
+    "C000137",
+    "C000138",
+    "C000139",
+    "C000140"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 18,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/23",
+    "date": "04/24",
+    "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+    "reference": "2885",
+    "card_last4": "4417",
+    "amount": "230.13"
+   },
+   "cells": {
+    "transaction_date": "C000141",
+    "date": "C000142",
+    "description": "C000143",
+    "reference": "C000144",
+    "card_last4": "C000145",
+    "amount": "C000146"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-23",
+   "date": "2024-04-24",
+   "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+   "reference": "2885",
+   "card_last4": "4417",
+   "amount": "230.13",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000141",
+    "C000142",
+    "C000143",
+    "C000144",
+    "C000145",
+    "C000146"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 19,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/25",
+    "date": "04/26",
+    "description": "PINE TREE TOLLWAY EZPASS ME",
+    "reference": "8952",
+    "card_last4": "4417",
+    "amount": "26.08"
+   },
+   "cells": {
+    "transaction_date": "C000147",
+    "date": "C000148",
+    "description": "C000149",
+    "reference": "C000150",
+    "card_last4": "C000151",
+    "amount": "C000152"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-25",
+   "date": "2024-04-26",
+   "description": "PINE TREE TOLLWAY EZPASS ME",
+   "reference": "8952",
+   "card_last4": "4417",
+   "amount": "26.08",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000147",
+    "C000148",
+    "C000149",
+    "C000150",
+    "C000151",
+    "C000152"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 20,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/27",
+    "date": "04/28",
+    "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+    "reference": "6022",
+    "card_last4": "4417",
+    "amount": "268.04"
+   },
+   "cells": {
+    "transaction_date": "C000153",
+    "date": "C000154",
+    "description": "C000155",
+    "reference": "C000156",
+    "card_last4": "C000157",
+    "amount": "C000158"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-27",
+   "date": "2024-04-28",
+   "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+   "reference": "6022",
+   "card_last4": "4417",
+   "amount": "268.04",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000153",
+    "C000154",
+    "C000155",
+    "C000156",
+    "C000157",
+    "C000158"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 21,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/27",
+    "date": "04/28",
+    "description": "CASCO FUEL STOP #112 PORTLAND ME",
+    "reference": "8125",
+    "card_last4": "4417",
+    "amount": "38.34"
+   },
+   "cells": {
+    "transaction_date": "C000159",
+    "date": "C000160",
+    "description": "C000161",
+    "reference": "C000162",
+    "card_last4": "C000163",
+    "amount": "C000164"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-27",
+   "date": "2024-04-28",
+   "description": "CASCO FUEL STOP #112 PORTLAND ME",
+   "reference": "8125",
+   "card_last4": "4417",
+   "amount": "38.34",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000159",
+    "C000160",
+    "C000161",
+    "C000162",
+    "C000163",
+    "C000164"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/27",
+    "date": "04/30",
+    "description": "SHIPRIGHT POSTAGE ONLINE 800-555-0144 CA",
+    "reference": "3873",
+    "card_last4": "4417",
+    "amount": "77.68"
+   },
+   "cells": {
+    "transaction_date": "C000165",
+    "date": "C000166",
+    "description": "C000167",
+    "reference": "C000168",
+    "card_last4": "C000169",
+    "amount": "C000170"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-27",
+   "date": "2024-04-30",
+   "description": "SHIPRIGHT POSTAGE ONLINE 800-555-0144 CA",
+   "reference": "3873",
+   "card_last4": "4417",
+   "amount": "77.68",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000165",
+    "C000166",
+    "C000167",
+    "C000168",
+    "C000169",
+    "C000170"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 23,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "04/29",
+    "date": "04/30",
+    "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+    "reference": "1339",
+    "card_last4": "4417",
+    "amount": "471.21"
+   },
+   "cells": {
+    "transaction_date": "C000171",
+    "date": "C000172",
+    "description": "C000173",
+    "reference": "C000174",
+    "card_last4": "C000175",
+    "amount": "C000176"
+   },
+   "flags": [],
+   "transaction_date": "2024-04-29",
+   "date": "2024-04-30",
+   "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+   "reference": "1339",
+   "card_last4": "4417",
+   "amount": "471.21",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000171",
+    "C000172",
+    "C000173",
+    "C000174",
+    "C000175",
+    "C000176"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/01",
+    "date": "05/01",
+    "description": "COMMERCIAL ST DINER PORTLAND ME",
+    "reference": "7728",
+    "card_last4": "2291",
+    "amount": "49.67"
+   },
+   "cells": {
+    "transaction_date": "C000177",
+    "date": "C000178",
+    "description": "C000179",
+    "reference": "C000180",
+    "card_last4": "C000181",
+    "amount": "C000182"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-01",
+   "date": "2024-05-01",
+   "description": "COMMERCIAL ST DINER PORTLAND ME",
+   "reference": "7728",
+   "card_last4": "2291",
+   "amount": "49.67",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000177",
+    "C000178",
+    "C000179",
+    "C000180",
+    "C000181",
+    "C000182"
+   ]
+  },
+  {
+   "record_id": "R-0013",
+   "seq": 13,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/01",
+    "date": "05/01",
+    "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+    "reference": "1984",
+    "card_last4": "4417",
+    "amount": "247.94"
+   },
+   "cells": {
+    "transaction_date": "C000183",
+    "date": "C000184",
+    "description": "C000185",
+    "reference": "C000186",
+    "card_last4": "C000187",
+    "amount": "C000188"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-01",
+   "date": "2024-05-01",
+   "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+   "reference": "1984",
+   "card_last4": "4417",
+   "amount": "247.94",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000183",
+    "C000184",
+    "C000185",
+    "C000186",
+    "C000187",
+    "C000188"
+   ]
+  },
+  {
+   "record_id": "R-0014",
+   "seq": 14,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 26,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/01",
+    "date": "05/02",
+    "description": "CLOUDLEDGER SOFTWARE 888-555-0190 WA",
+    "reference": "8293",
+    "card_last4": "4417",
+    "amount": "90.00"
+   },
+   "cells": {
+    "transaction_date": "C000189",
+    "date": "C000190",
+    "description": "C000191",
+    "reference": "C000192",
+    "card_last4": "C000193",
+    "amount": "C000194"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-01",
+   "date": "2024-05-02",
+   "description": "CLOUDLEDGER SOFTWARE 888-555-0190 WA",
+   "reference": "8293",
+   "card_last4": "4417",
+   "amount": "90.00",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000189",
+    "C000190",
+    "C000191",
+    "C000192",
+    "C000193",
+    "C000194"
+   ]
+  },
+  {
+   "record_id": "R-0015",
+   "seq": 15,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/01",
+    "date": "05/02",
+    "description": "MAINE FARMERS COOP WINDHAM ME",
+    "reference": "7566",
+    "card_last4": "2291",
+    "amount": "298.42"
+   },
+   "cells": {
+    "transaction_date": "C000195",
+    "date": "C000196",
+    "description": "C000197",
+    "reference": "C000198",
+    "card_last4": "C000199",
+    "amount": "C000200"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-01",
+   "date": "2024-05-02",
+   "description": "MAINE FARMERS COOP WINDHAM ME",
+   "reference": "7566",
+   "card_last4": "2291",
+   "amount": "298.42",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000195",
+    "C000196",
+    "C000197",
+    "C000198",
+    "C000199",
+    "C000200"
+   ]
+  },
+  {
+   "record_id": "R-0016",
+   "seq": 16,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 28,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/02",
+    "date": "05/03",
+    "description": "ATLANTIC WEB HOSTING 877-555-0123 TX",
+    "reference": "3393",
+    "card_last4": "4417",
+    "amount": "24.99"
+   },
+   "cells": {
+    "transaction_date": "C000201",
+    "date": "C000202",
+    "description": "C000203",
+    "reference": "C000204",
+    "card_last4": "C000205",
+    "amount": "C000206"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-02",
+   "date": "2024-05-03",
+   "description": "ATLANTIC WEB HOSTING 877-555-0123 TX",
+   "reference": "3393",
+   "card_last4": "4417",
+   "amount": "24.99",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000201",
+    "C000202",
+    "C000203",
+    "C000204",
+    "C000205",
+    "C000206"
+   ]
+  },
+  {
+   "record_id": "R-0017",
+   "seq": 17,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 29,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/04",
+    "date": "05/04",
+    "description": "TRADESHOW EXPO BOOTH SVCS BOSTON MA",
+    "reference": "6191",
+    "card_last4": "4417",
+    "amount": "620.38"
+   },
+   "cells": {
+    "transaction_date": "C000207",
+    "date": "C000208",
+    "description": "C000209",
+    "reference": "C000210",
+    "card_last4": "C000211",
+    "amount": "C000212"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-04",
+   "date": "2024-05-04",
+   "description": "TRADESHOW EXPO BOOTH SVCS BOSTON MA",
+   "reference": "6191",
+   "card_last4": "4417",
+   "amount": "620.38",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000207",
+    "C000208",
+    "C000209",
+    "C000210",
+    "C000211",
+    "C000212"
+   ]
+  },
+  {
+   "record_id": "R-0018",
+   "seq": 18,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/02",
+    "date": "05/05",
+    "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+    "reference": "1376",
+    "card_last4": "4417",
+    "amount": "284.78"
+   },
+   "cells": {
+    "transaction_date": "C000213",
+    "date": "C000214",
+    "description": "C000215",
+    "reference": "C000216",
+    "card_last4": "C000217",
+    "amount": "C000218"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-02",
+   "date": "2024-05-05",
+   "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+   "reference": "1376",
+   "card_last4": "4417",
+   "amount": "284.78",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000213",
+    "C000214",
+    "C000215",
+    "C000216",
+    "C000217",
+    "C000218"
+   ]
+  },
+  {
+   "record_id": "R-0019",
+   "seq": 19,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 31,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/04",
+    "date": "05/05",
+    "description": "MAINE FARMERS COOP WINDHAM ME",
+    "reference": "4354",
+    "card_last4": "2291",
+    "amount": "89.88"
+   },
+   "cells": {
+    "transaction_date": "C000219",
+    "date": "C000220",
+    "description": "C000221",
+    "reference": "C000222",
+    "card_last4": "C000223",
+    "amount": "C000224"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-04",
+   "date": "2024-05-05",
+   "description": "MAINE FARMERS COOP WINDHAM ME",
+   "reference": "4354",
+   "card_last4": "2291",
+   "amount": "89.88",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000219",
+    "C000220",
+    "C000221",
+    "C000222",
+    "C000223",
+    "C000224"
+   ]
+  },
+  {
+   "record_id": "R-0020",
+   "seq": 20,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/05",
+    "date": "05/05",
+    "description": "HARBORLINE MOBILE WIRELESS 866-555-0170",
+    "reference": "2926",
+    "card_last4": "4417",
+    "amount": "184.35"
+   },
+   "cells": {
+    "transaction_date": "C000225",
+    "date": "C000226",
+    "description": "C000227",
+    "reference": "C000228",
+    "card_last4": "C000229",
+    "amount": "C000230"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-05",
+   "date": "2024-05-05",
+   "description": "HARBORLINE MOBILE WIRELESS 866-555-0170",
+   "reference": "2926",
+   "card_last4": "4417",
+   "amount": "184.35",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000225",
+    "C000226",
+    "C000227",
+    "C000228",
+    "C000229",
+    "C000230"
+   ]
+  },
+  {
+   "record_id": "R-0021",
+   "seq": 21,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 33,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/05",
+    "date": "05/05",
+    "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+    "reference": "6876",
+    "card_last4": "4417",
+    "amount": "209.66"
+   },
+   "cells": {
+    "transaction_date": "C000231",
+    "date": "C000232",
+    "description": "C000233",
+    "reference": "C000234",
+    "card_last4": "C000235",
+    "amount": "C000236"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-05",
+   "date": "2024-05-05",
+   "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+   "reference": "6876",
+   "card_last4": "4417",
+   "amount": "209.66",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000231",
+    "C000232",
+    "C000233",
+    "C000234",
+    "C000235",
+    "C000236"
+   ]
+  },
+  {
+   "record_id": "R-0022",
+   "seq": 22,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/03",
+    "date": "05/06",
+    "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+    "reference": "5127",
+    "card_last4": "2291",
+    "amount": "189.84"
+   },
+   "cells": {
+    "transaction_date": "C000237",
+    "date": "C000238",
+    "description": "C000239",
+    "reference": "C000240",
+    "card_last4": "C000241",
+    "amount": "C000242"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-03",
+   "date": "2024-05-06",
+   "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+   "reference": "5127",
+   "card_last4": "2291",
+   "amount": "189.84",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000237",
+    "C000238",
+    "C000239",
+    "C000240",
+    "C000241",
+    "C000242"
+   ]
+  },
+  {
+   "record_id": "R-0023",
+   "seq": 23,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 35,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/05",
+    "date": "05/06",
+    "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+    "reference": "9113",
+    "card_last4": "2291",
+    "amount": "82.96"
+   },
+   "cells": {
+    "transaction_date": "C000243",
+    "date": "C000244",
+    "description": "C000245",
+    "reference": "C000246",
+    "card_last4": "C000247",
+    "amount": "C000248"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-05",
+   "date": "2024-05-06",
+   "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+   "reference": "9113",
+   "card_last4": "2291",
+   "amount": "82.96",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000243",
+    "C000244",
+    "C000245",
+    "C000246",
+    "C000247",
+    "C000248"
+   ]
+  },
+  {
+   "record_id": "R-0024",
+   "seq": 24,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/04",
+    "date": "05/07",
+    "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+    "reference": "2376",
+    "card_last4": "4417",
+    "amount": "213.21"
+   },
+   "cells": {
+    "transaction_date": "C000249",
+    "date": "C000250",
+    "description": "C000251",
+    "reference": "C000252",
+    "card_last4": "C000253",
+    "amount": "C000254"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-04",
+   "date": "2024-05-07",
+   "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+   "reference": "2376",
+   "card_last4": "4417",
+   "amount": "213.21",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000249",
+    "C000250",
+    "C000251",
+    "C000252",
+    "C000253",
+    "C000254"
+   ]
+  },
+  {
+   "record_id": "R-0025",
+   "seq": 25,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/06",
+    "date": "05/07",
+    "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+    "reference": "2239",
+    "card_last4": "4417",
+    "amount": "552.54"
+   },
+   "cells": {
+    "transaction_date": "C000255",
+    "date": "C000256",
+    "description": "C000257",
+    "reference": "C000258",
+    "card_last4": "C000259",
+    "amount": "C000260"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-06",
+   "date": "2024-05-07",
+   "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+   "reference": "2239",
+   "card_last4": "4417",
+   "amount": "552.54",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000255",
+    "C000256",
+    "C000257",
+    "C000258",
+    "C000259",
+    "C000260"
+   ]
+  },
+  {
+   "record_id": "R-0026",
+   "seq": 26,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 38,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/06",
+    "date": "05/08",
+    "description": "COMMERCIAL ST DINER PORTLAND ME",
+    "reference": "9578",
+    "card_last4": "2291",
+    "amount": "17.19"
+   },
+   "cells": {
+    "transaction_date": "C000261",
+    "date": "C000262",
+    "description": "C000263",
+    "reference": "C000264",
+    "card_last4": "C000265",
+    "amount": "C000266"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-06",
+   "date": "2024-05-08",
+   "description": "COMMERCIAL ST DINER PORTLAND ME",
+   "reference": "9578",
+   "card_last4": "2291",
+   "amount": "17.19",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000261",
+    "C000262",
+    "C000263",
+    "C000264",
+    "C000265",
+    "C000266"
+   ]
+  },
+  {
+   "record_id": "R-0027",
+   "seq": 27,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 39,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/07",
+    "date": "05/08",
+    "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+    "reference": "6060",
+    "card_last4": "4417",
+    "amount": "371.50"
+   },
+   "cells": {
+    "transaction_date": "C000267",
+    "date": "C000268",
+    "description": "C000269",
+    "reference": "C000270",
+    "card_last4": "C000271",
+    "amount": "C000272"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-07",
+   "date": "2024-05-08",
+   "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+   "reference": "6060",
+   "card_last4": "4417",
+   "amount": "371.50",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000267",
+    "C000268",
+    "C000269",
+    "C000270",
+    "C000271",
+    "C000272"
+   ]
+  },
+  {
+   "record_id": "R-0028",
+   "seq": 28,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/07",
+    "date": "05/09",
+    "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+    "reference": "6476",
+    "card_last4": "4417",
+    "amount": "249.03"
+   },
+   "cells": {
+    "transaction_date": "C000273",
+    "date": "C000274",
+    "description": "C000275",
+    "reference": "C000276",
+    "card_last4": "C000277",
+    "amount": "C000278"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-07",
+   "date": "2024-05-09",
+   "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+   "reference": "6476",
+   "card_last4": "4417",
+   "amount": "249.03",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000273",
+    "C000274",
+    "C000275",
+    "C000276",
+    "C000277",
+    "C000278"
+   ]
+  },
+  {
+   "record_id": "R-0029",
+   "seq": 29,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 41,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/07",
+    "date": "05/09",
+    "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+    "reference": "7628",
+    "card_last4": "4417",
+    "amount": "108.86"
+   },
+   "cells": {
+    "transaction_date": "C000279",
+    "date": "C000280",
+    "description": "C000281",
+    "reference": "C000282",
+    "card_last4": "C000283",
+    "amount": "C000284"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-07",
+   "date": "2024-05-09",
+   "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+   "reference": "7628",
+   "card_last4": "4417",
+   "amount": "108.86",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000279",
+    "C000280",
+    "C000281",
+    "C000282",
+    "C000283",
+    "C000284"
+   ]
+  },
+  {
+   "record_id": "R-0030",
+   "seq": 30,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/08",
+    "date": "05/09",
+    "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+    "reference": "5400",
+    "card_last4": "4417",
+    "amount": "55.04"
+   },
+   "cells": {
+    "transaction_date": "C000285",
+    "date": "C000286",
+    "description": "C000287",
+    "reference": "C000288",
+    "card_last4": "C000289",
+    "amount": "C000290"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-08",
+   "date": "2024-05-09",
+   "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+   "reference": "5400",
+   "card_last4": "4417",
+   "amount": "55.04",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000285",
+    "C000286",
+    "C000287",
+    "C000288",
+    "C000289",
+    "C000290"
+   ]
+  },
+  {
+   "record_id": "R-0031",
+   "seq": 31,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/08",
+    "date": "05/09",
+    "description": "CASCO FUEL STOP #112 PORTLAND ME",
+    "reference": "7824",
+    "card_last4": "4417",
+    "amount": "59.86"
+   },
+   "cells": {
+    "transaction_date": "C000291",
+    "date": "C000292",
+    "description": "C000293",
+    "reference": "C000294",
+    "card_last4": "C000295",
+    "amount": "C000296"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-08",
+   "date": "2024-05-09",
+   "description": "CASCO FUEL STOP #112 PORTLAND ME",
+   "reference": "7824",
+   "card_last4": "4417",
+   "amount": "59.86",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000291",
+    "C000292",
+    "C000293",
+    "C000294",
+    "C000295",
+    "C000296"
+   ]
+  },
+  {
+   "record_id": "R-0032",
+   "seq": 32,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/08",
+    "date": "05/09",
+    "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+    "reference": "3541",
+    "card_last4": "4417",
+    "amount": "233.85"
+   },
+   "cells": {
+    "transaction_date": "C000297",
+    "date": "C000298",
+    "description": "C000299",
+    "reference": "C000300",
+    "card_last4": "C000301",
+    "amount": "C000302"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-08",
+   "date": "2024-05-09",
+   "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+   "reference": "3541",
+   "card_last4": "4417",
+   "amount": "233.85",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000297",
+    "C000298",
+    "C000299",
+    "C000300",
+    "C000301",
+    "C000302"
+   ]
+  },
+  {
+   "record_id": "R-0033",
+   "seq": 33,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 45,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/08",
+    "date": "05/10",
+    "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+    "reference": "7407",
+    "card_last4": "4417",
+    "amount": "232.99"
+   },
+   "cells": {
+    "transaction_date": "C000303",
+    "date": "C000304",
+    "description": "C000305",
+    "reference": "C000306",
+    "card_last4": "C000307",
+    "amount": "C000308"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-08",
+   "date": "2024-05-10",
+   "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+   "reference": "7407",
+   "card_last4": "4417",
+   "amount": "232.99",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000303",
+    "C000304",
+    "C000305",
+    "C000306",
+    "C000307",
+    "C000308"
+   ]
+  },
+  {
+   "record_id": "R-0034",
+   "seq": 34,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 46,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/09",
+    "date": "05/10",
+    "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+    "reference": "7530",
+    "card_last4": "4417",
+    "amount": "243.39"
+   },
+   "cells": {
+    "transaction_date": "C000309",
+    "date": "C000310",
+    "description": "C000311",
+    "reference": "C000312",
+    "card_last4": "C000313",
+    "amount": "C000314"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-09",
+   "date": "2024-05-10",
+   "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+   "reference": "7530",
+   "card_last4": "4417",
+   "amount": "243.39",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000309",
+    "C000310",
+    "C000311",
+    "C000312",
+    "C000313",
+    "C000314"
+   ]
+  },
+  {
+   "record_id": "R-0035",
+   "seq": 35,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/09",
+    "date": "05/10",
+    "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN",
+    "reference": "1517",
+    "card_last4": "4417",
+    "amount": "-212.40"
+   },
+   "cells": {
+    "transaction_date": "C000315",
+    "date": "C000316",
+    "description": "C000317",
+    "reference": "C000318",
+    "card_last4": "C000319",
+    "amount": "C000320"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-09",
+   "date": "2024-05-10",
+   "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN",
+   "reference": "1517",
+   "card_last4": "4417",
+   "amount": "-212.40",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000315",
+    "C000316",
+    "C000317",
+    "C000318",
+    "C000319",
+    "C000320"
+   ]
+  },
+  {
+   "record_id": "R-0036",
+   "seq": 36,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 48,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/12",
+    "date": "05/12",
+    "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+    "reference": "6742",
+    "card_last4": "4417",
+    "amount": "248.49"
+   },
+   "cells": {
+    "transaction_date": "C000321",
+    "date": "C000322",
+    "description": "C000323",
+    "reference": "C000324",
+    "card_last4": "C000325",
+    "amount": "C000326"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-12",
+   "date": "2024-05-12",
+   "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+   "reference": "6742",
+   "card_last4": "4417",
+   "amount": "248.49",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000321",
+    "C000322",
+    "C000323",
+    "C000324",
+    "C000325",
+    "C000326"
+   ]
+  },
+  {
+   "record_id": "R-0037",
+   "seq": 37,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 49,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/12",
+    "date": "05/13",
+    "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+    "reference": "6869",
+    "card_last4": "2291",
+    "amount": "149.90"
+   },
+   "cells": {
+    "transaction_date": "C000327",
+    "date": "C000328",
+    "description": "C000329",
+    "reference": "C000330",
+    "card_last4": "C000331",
+    "amount": "C000332"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-12",
+   "date": "2024-05-13",
+   "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+   "reference": "6869",
+   "card_last4": "2291",
+   "amount": "149.90",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000327",
+    "C000328",
+    "C000329",
+    "C000330",
+    "C000331",
+    "C000332"
+   ]
+  },
+  {
+   "record_id": "R-0038",
+   "seq": 38,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/13",
+    "date": "05/13",
+    "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+    "reference": "1646",
+    "card_last4": "4417",
+    "amount": "107.89"
+   },
+   "cells": {
+    "transaction_date": "C000333",
+    "date": "C000334",
+    "description": "C000335",
+    "reference": "C000336",
+    "card_last4": "C000337",
+    "amount": "C000338"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-13",
+   "date": "2024-05-13",
+   "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+   "reference": "1646",
+   "card_last4": "4417",
+   "amount": "107.89",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000333",
+    "C000334",
+    "C000335",
+    "C000336",
+    "C000337",
+    "C000338"
+   ]
+  },
+  {
+   "record_id": "R-0039",
+   "seq": 39,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 51,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/13",
+    "date": "05/15",
+    "description": "FORE RIVER HARDWARE PORTLAND ME",
+    "reference": "1953",
+    "card_last4": "2291",
+    "amount": "82.55"
+   },
+   "cells": {
+    "transaction_date": "C000339",
+    "date": "C000340",
+    "description": "C000341",
+    "reference": "C000342",
+    "card_last4": "C000343",
+    "amount": "C000344"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-13",
+   "date": "2024-05-15",
+   "description": "FORE RIVER HARDWARE PORTLAND ME",
+   "reference": "1953",
+   "card_last4": "2291",
+   "amount": "82.55",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000339",
+    "C000340",
+    "C000341",
+    "C000342",
+    "C000343",
+    "C000344"
+   ]
+  },
+  {
+   "record_id": "R-0040",
+   "seq": 40,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 7,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/13",
+    "date": "05/16",
+    "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+    "reference": "1486",
+    "card_last4": "2291",
+    "amount": "56.13"
+   },
+   "cells": {
+    "transaction_date": "C000361",
+    "date": "C000362",
+    "description": "C000363",
+    "reference": "C000364",
+    "card_last4": "C000365",
+    "amount": "C000366"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-13",
+   "date": "2024-05-16",
+   "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+   "reference": "1486",
+   "card_last4": "2291",
+   "amount": "56.13",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000361",
+    "C000362",
+    "C000363",
+    "C000364",
+    "C000365",
+    "C000366"
+   ]
+  },
+  {
+   "record_id": "R-0041",
+   "seq": 41,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/14",
+    "date": "05/17",
+    "description": "PINE TREE TOLLWAY EZPASS ME",
+    "reference": "7359",
+    "card_last4": "4417",
+    "amount": "47.17"
+   },
+   "cells": {
+    "transaction_date": "C000367",
+    "date": "C000368",
+    "description": "C000369",
+    "reference": "C000370",
+    "card_last4": "C000371",
+    "amount": "C000372"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-14",
+   "date": "2024-05-17",
+   "description": "PINE TREE TOLLWAY EZPASS ME",
+   "reference": "7359",
+   "card_last4": "4417",
+   "amount": "47.17",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000367",
+    "C000368",
+    "C000369",
+    "C000370",
+    "C000371",
+    "C000372"
+   ]
+  },
+  {
+   "record_id": "R-0042",
+   "seq": 42,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/17",
+    "date": "05/17",
+    "description": "FORE RIVER HARDWARE PORTLAND ME",
+    "reference": "7379",
+    "card_last4": "2291",
+    "amount": "74.69"
+   },
+   "cells": {
+    "transaction_date": "C000373",
+    "date": "C000374",
+    "description": "C000375",
+    "reference": "C000376",
+    "card_last4": "C000377",
+    "amount": "C000378"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-17",
+   "date": "2024-05-17",
+   "description": "FORE RIVER HARDWARE PORTLAND ME",
+   "reference": "7379",
+   "card_last4": "2291",
+   "amount": "74.69",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000373",
+    "C000374",
+    "C000375",
+    "C000376",
+    "C000377",
+    "C000378"
+   ]
+  },
+  {
+   "record_id": "R-0043",
+   "seq": 43,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 10,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/17",
+    "date": "05/18",
+    "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+    "reference": "2191",
+    "card_last4": "4417",
+    "amount": "155.27"
+   },
+   "cells": {
+    "transaction_date": "C000379",
+    "date": "C000380",
+    "description": "C000381",
+    "reference": "C000382",
+    "card_last4": "C000383",
+    "amount": "C000384"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-17",
+   "date": "2024-05-18",
+   "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+   "reference": "2191",
+   "card_last4": "4417",
+   "amount": "155.27",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000379",
+    "C000380",
+    "C000381",
+    "C000382",
+    "C000383",
+    "C000384"
+   ]
+  },
+  {
+   "record_id": "R-0044",
+   "seq": 44,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/19",
+    "date": "05/19",
+    "description": "BAYVIEW PARKING GARAGE PORTLAND ME",
+    "reference": "5570",
+    "card_last4": "2291",
+    "amount": "25.00"
+   },
+   "cells": {
+    "transaction_date": "C000385",
+    "date": "C000386",
+    "description": "C000387",
+    "reference": "C000388",
+    "card_last4": "C000389",
+    "amount": "C000390"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-19",
+   "date": "2024-05-19",
+   "description": "BAYVIEW PARKING GARAGE PORTLAND ME",
+   "reference": "5570",
+   "card_last4": "2291",
+   "amount": "25.00",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000385",
+    "C000386",
+    "C000387",
+    "C000388",
+    "C000389",
+    "C000390"
+   ]
+  },
+  {
+   "record_id": "R-0045",
+   "seq": 45,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 12,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/20",
+    "date": "05/20",
+    "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+    "reference": "3699",
+    "card_last4": "2291",
+    "amount": "65.09"
+   },
+   "cells": {
+    "transaction_date": "C000391",
+    "date": "C000392",
+    "description": "C000393",
+    "reference": "C000394",
+    "card_last4": "C000395",
+    "amount": "C000396"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-20",
+   "date": "2024-05-20",
+   "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+   "reference": "3699",
+   "card_last4": "2291",
+   "amount": "65.09",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000391",
+    "C000392",
+    "C000393",
+    "C000394",
+    "C000395",
+    "C000396"
+   ]
+  },
+  {
+   "record_id": "R-0046",
+   "seq": 46,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/18",
+    "date": "05/21",
+    "description": "CASCO FUEL STOP #112 PORTLAND ME",
+    "reference": "5212",
+    "card_last4": "4417",
+    "amount": "71.22"
+   },
+   "cells": {
+    "transaction_date": "C000397",
+    "date": "C000398",
+    "description": "C000399",
+    "reference": "C000400",
+    "card_last4": "C000401",
+    "amount": "C000402"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-18",
+   "date": "2024-05-21",
+   "description": "CASCO FUEL STOP #112 PORTLAND ME",
+   "reference": "5212",
+   "card_last4": "4417",
+   "amount": "71.22",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000397",
+    "C000398",
+    "C000399",
+    "C000400",
+    "C000401",
+    "C000402"
+   ]
+  },
+  {
+   "record_id": "R-0047",
+   "seq": 47,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 14,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/20",
+    "date": "05/21",
+    "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+    "reference": "9433",
+    "card_last4": "4417",
+    "amount": "245.65"
+   },
+   "cells": {
+    "transaction_date": "C000403",
+    "date": "C000404",
+    "description": "C000405",
+    "reference": "C000406",
+    "card_last4": "C000407",
+    "amount": "C000408"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-20",
+   "date": "2024-05-21",
+   "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+   "reference": "9433",
+   "card_last4": "4417",
+   "amount": "245.65",
+   "group": "purchases_and_adjustments",
+   "inventory_ids": [
+    "C000403",
+    "C000404",
+    "C000405",
+    "C000406",
+    "C000407",
+    "C000408"
+   ]
+  },
+  {
+   "record_id": "R-0048",
+   "seq": 48,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 20,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/01",
+    "date": "05/01",
+    "description": "ANNUAL MEMBERSHIP FEE",
+    "card_last4": "4417",
+    "amount": "95.00"
+   },
+   "cells": {
+    "transaction_date": "C000422",
+    "date": "C000423",
+    "description": "C000424",
+    "card_last4": "C000425",
+    "amount": "C000426"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-01",
+   "date": "2024-05-01",
+   "description": "ANNUAL MEMBERSHIP FEE",
+   "reference": null,
+   "card_last4": "4417",
+   "amount": "95.00",
+   "group": "fees_charged",
+   "inventory_ids": [
+    "C000422",
+    "C000423",
+    "C000424",
+    "C000425",
+    "C000426"
+   ]
+  },
+  {
+   "record_id": "R-0049",
+   "seq": 49,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 26,
+    "field": 1
+   },
+   "printed": {
+    "transaction_date": "05/22",
+    "date": "05/22",
+    "description": "INTEREST CHARGED ON PURCHASES",
+    "card_last4": "4417",
+    "amount": "41.37"
+   },
+   "cells": {
+    "transaction_date": "C000440",
+    "date": "C000441",
+    "description": "C000442",
+    "card_last4": "C000443",
+    "amount": "C000444"
+   },
+   "flags": [],
+   "transaction_date": "2024-05-22",
+   "date": "2024-05-22",
+   "description": "INTEREST CHARGED ON PURCHASES",
+   "reference": null,
+   "card_last4": "4417",
+   "amount": "41.37",
+   "group": "interest_charged",
+   "inventory_ids": [
+    "C000440",
+    "C000441",
+    "C000442",
+    "C000443",
+    "C000444"
+   ]
+  }
+ ],
+ "controls": {
+  "previous_balance": "3215.80",
+  "new_balance": "6229.27",
+  "group_totals": {
+   "payments_and_other_credits": "-4215.80",
+   "purchases_and_adjustments": "7092.90",
+   "fees_charged": "95.00",
+   "interest_charged": "41.37"
+  },
+  "printed_totals": [
+   {
+    "label": "TOTAL PAYMENTS AND OTHER CREDITS FOR THIS PERIOD",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 10,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "payments_and_other_credits",
+    "records_before": 2,
+    "fields": {
+     "amount": "-4215.80"
+    },
+    "covers": [
+     "R-0001",
+     "R-0002"
+    ]
+   },
+   {
+    "label": "TOTAL PURCHASES AND ADJUSTMENTS FOR THIS PERIOD",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 15,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "purchases_and_adjustments",
+    "records_before": 47,
+    "fields": {
+     "amount": "7092.90"
+    },
+    "covers": [
+     "R-0003",
+     "R-0004",
+     "R-0005",
+     "R-0006",
+     "R-0007",
+     "R-0008",
+     "R-0009",
+     "R-0010",
+     "R-0011",
+     "R-0012",
+     "R-0013",
+     "R-0014",
+     "R-0015",
+     "R-0016",
+     "R-0017",
+     "R-0018",
+     "R-0019",
+     "R-0020",
+     "R-0021",
+     "R-0022",
+     "R-0023",
+     "R-0024",
+     "R-0025",
+     "R-0026",
+     "R-0027",
+     "R-0028",
+     "R-0029",
+     "R-0030",
+     "R-0031",
+     "R-0032",
+     "R-0033",
+     "R-0034",
+     "R-0035",
+     "R-0036",
+     "R-0037",
+     "R-0038",
+     "R-0039",
+     "R-0040",
+     "R-0041",
+     "R-0042",
+     "R-0043",
+     "R-0044",
+     "R-0045",
+     "R-0046",
+     "R-0047"
+    ]
+   },
+   {
+    "label": "TOTAL FEES CHARGED FOR THIS PERIOD",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 21,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "fees_charged",
+    "records_before": 48,
+    "fields": {
+     "amount": "95.00"
+    },
+    "covers": [
+     "R-0048"
+    ]
+   },
+   {
+    "label": "TOTAL INTEREST CHARGED FOR THIS PERIOD",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 27,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "interest_charged",
+    "records_before": 49,
+    "fields": {
+     "amount": "41.37"
+    },
+    "covers": [
+     "R-0049"
+    ]
+   }
+  ],
+  "_period": [
+   "2024-04-23",
+   "2024-05-22"
+  ],
+  "_cells": {
+   "previous_balance": "C000012",
+   "new_balance": "C000014",
+   "group_totals.payments_and_other_credits.total": "C000111",
+   "group_totals.purchases_and_adjustments.total": "C000410",
+   "group_totals.fees_charged.total": "C000428",
+   "group_totals.interest_charged.total": "C000446"
+  }
+ },
+ "coverage": {
+  "tables_found": 4,
+  "tables_assigned": 4,
+  "money_tokens": 173,
+  "money_tokens_assigned": 173,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 8,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 9,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 12,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 15,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 17,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 19,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 20,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 21,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 22,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 23,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 24,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 25,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 26,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 27,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 28,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 29,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 30,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 31,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 32,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 33,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 34,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 35,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 36,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 37,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 38,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 12,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 52,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 15,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 17,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 19,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 21,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 22,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 23,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 24,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 25,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 27,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 28,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 29,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 30,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 31,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 32,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 33,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 34,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 35,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 36,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 37,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 38,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 39,
+     "field": 1
+    },
+    "reason": "title"
+   }
+  ]
+ },
+ "flags": [
+  {
+   "code": "hidden_text",
+   "detail": "page 1: 115 characters in the text layer are not printed (invisible, white, covered, tiny or off the page): 'MERIDIANBANKMeridianBusinessRewardsVisaSignatureAccountSumma'"
+  },
+  {
+   "code": "hidden_text",
+   "detail": "page 2: 48 characters in the text layer are not printed (invisible, white, covered, tiny or off the page): 'MERIDIANBANKMeridianBusinessRewardsVisaSignature'"
+  },
+  {
+   "code": "hidden_text",
+   "detail": "page 3: 95 characters in the text layer are not printed (invisible, white, covered, tiny or off the page): 'MERIDIANBANKMeridianBusinessRewardsVisaSignature2024TotalsYe'"
+  }
+ ]
+}

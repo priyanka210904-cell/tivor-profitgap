@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task pickup in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-pickup">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc, ME = PG.me.id;
+  var T = function (id) { return PG.tasks.filter(function (t) { return t.id === id; })[0]; };
+  var KT = PG.taskKindText;
+
+  /* Server-side eligibility, as pg_tasks_list would compute it for a session with vendor tag v. */
+  function check(t, v, st) {
+    if (st && st.claimed && st.claimed.id === t.id) return { ok: false, why: 'Claimed by this session.' };
+    if (st && st.claimed && t.mustDifferFrom === st.claimed.id) return { ok: false, why: 'Must be a different person and vendor from ' + st.claimed.id + ', which you just claimed.' };
+    if (t.vendorRequired !== 'any' && t.vendorRequired !== v) return { ok: false, why: 'Lane is ' + (t.vendorRequired === 'claude' ? 'Claude' : 'ChatGPT') + '; this session is ' + (v === 'claude' ? 'Claude' : 'ChatGPT') + '.' };
+    if (t.mustDifferFrom) {
+      var m = T(t.mustDifferFrom);
+      if (m && m.claimedBy && m.claimedBy.user === ME) return { ok: false, why: 'Must be a different person from ' + m.id + ' (' + KT[m.kind] + '), which you did.' };
+      if (m && m.claimedBy && m.claimedBy.vendor === v) return { ok: false, why: 'Must be a different vendor from ' + m.id + ', which ran in ' + (v === 'claude' ? 'Claude' : 'ChatGPT') + '.' };
+    }
+    if (t.kind === 'tester') {
+      var s4 = PG.job(t.jobId).steps[4];
+      if (s4.worker.who === ME || s4.tester.who === ME) return { ok: false, why: 'You were ' + (s4.worker.who === ME ? 'reader A' : 'reader B') + ' on ' + t.jobId + '; the tester must be a different person from both readers.' };
+    }
+    return { ok: true };
+  }
+  function queue(v, st) {
+    var q = PG.tasks.filter(function (t) { return t.status === 'queued'; }).sort(function (a, b) { return b.ageMin - a.ageMin; });
+    return { ok: q.filter(function (t) { return check(t, v, st).ok; }), no: q.filter(function (t) { return !check(t, v, st).ok; }) };
+  }
+  function laneTxt(t) { return t.vendorRequired === 'any' ? 'any vendor (set when claimed)' : (t.vendorRequired === 'claude' ? 'Claude' : 'ChatGPT') + ' only'; }
+
+  /* What each task's work looks like once claimed (doc 74 §2.7, §4.3, §4.4). */
+  var WORK = {
+    'T-4097': { tools: ['pg_task_brief task=T-4097', 'pg_task_inputs slice=xlsx sheet="Day Book" rows=30-70', 'pg_task_inputs slice=page_images pages=3-4', 'pg_task_heartbeat', 'pg_submit_test_findings'],
+      route: 'Reader B read the PDF text layer, so this test must use another route: the XLSX twin plus page images.',
+      result: 'Checklist complete (7 of 7). Payment 9: the page prints 11-Apr-2025 at p.3 line 18. Payment 12: the page prints 18-Apr-2025 at p.4 line 6. Both submitted as blocking findings with locators; code read both spots and confirmed them.',
+      routing: [['Reader A', 'claude', 'Kavya Nair → re-run by Priya Raman (T-4096)'], ['Reader B', 'chatgpt', 'Daniel Okafor'], ['Tester (this task)', 'chatgpt', 'you, by XLSX + page images']] },
+    'T-4105': { tools: ['pg_task_brief task=T-4105', 'pg_task_inputs slice=frozen_figures', 'pg_verify query=margin_by_month', 'pg_task_heartbeat', 'pg_submit_analysis'],
+      route: 'Analyst work reads the frozen figures only (after step 6). Areas touched by the 3 open questions wait.',
+      result: 'Submitted an analysis tree with 6 findings, each citing figure IDs. The server checked the schema and accepted it. The blind analyst task T-4106 is now locked to the other vendor and a different person; code compares the two trees.',
+      routing: [['Analyst (this task)', 'self', 'you'], ['Blind analyst', 'other', 'T-4106 · someone else'], ['Tester', 'code', 'code compares the trees']] },
+    'T-4106': { tools: ['pg_task_brief task=T-4106', 'pg_task_inputs slice=frozen_figures', 'pg_submit_analysis'], route: 'Blind: you do not see the first analyst’s tree.', result: 'Submitted a blind analysis tree; code compares it with T-4105.', routing: [['Analyst', 'other', 'T-4105'], ['Blind analyst (this task)', 'self', 'you'], ['Tester', 'code', 'code compares the trees']] }
+  };
+
+  function cardBody(c, st) {
+    var q = queue(c.h.k, st), t = q.ok[st.i % Math.max(1, q.ok.length)];
+    if (st.claimed) {
+      var w = WORK[st.claimed.id];
+      return '<div class="pn-row" style="justify-content:space-between"><div><b class="mono">' + st.claimed.id + '</b> · ' + KT[st.claimed.kind] + ' · ' + st.claimed.jobId + ' step ' + st.claimed.step + '</div>' + U.chip(st.done ? 'done' : 'claimed', st.done ? 'Submitted' : 'Claimed by this session') + '</div>' +
+        '<p class="pn-muted" style="margin-top:6px">' + (st.done ? 'Lease closed on submit.' : 'Lease 15 min, renewed by heartbeat. Session ' + c.h.k + '·AS·1.') + ' ' + E(w.route) + '</p>' +
+        (st.done ? '' : '<div class="pn-actions"><button type="button" class="btn btn--secondary" data-act="release">Release task</button><a class="btn btn--secondary" href="../job.html?job=' + st.claimed.jobId + '#step-' + st.claimed.step + '">Open job</a></div>');
+    }
+    if (!t) return '<p><b>Nothing you can take in this lane right now.</b></p><p class="pn-muted">' + q.no.length + ' queued tasks need another vendor or another person. They stay in the queue for them.</p>';
+    var m = t.mustDifferFrom ? T(t.mustDifferFrom) : null;
+    return '<dl class="pn-kv"><dt>Task</dt><dd><b class="mono">' + t.id + '</b> · ' + KT[t.kind] + '</dd><dt>Job</dt><dd><span class="mono">' + t.jobId + '</span> · step ' + t.step + ' ' + E(PG.steps[t.step].name) + ' · ' + E(PG.client(PG.job(t.jobId).clientId).name) + '</dd>' +
+      '<dt>Lane</dt><dd>' + laneTxt(t) + '</dd><dt>Must differ</dt><dd>' + (m ? m.id + ' (' + KT[m.kind] + (m.claimedBy ? ', ' + E(PG.userName(m.claimedBy.user)) + ' in ' + (m.claimedBy.vendor === 'claude' ? 'Claude' : 'ChatGPT') : ', not claimed yet') + ')' : '—') + '</dd>' +
+      '<dt>Waiting</dt><dd>' + t.ageMin + ' min' + (t.note ? ' · ' + E(t.note) : '') + '</dd></dl>' +
+      '<div class="pn-actions"><button type="button" class="btn btn--primary" data-act="claim" data-t="' + t.id + '">Claim and start</button><button type="button" class="btn btn--secondary" data-act="skip">Skip</button></div>' +
+      '<p class="pn-muted" style="margin-top:8px">' + (q.ok.length > 1 ? (st.i % q.ok.length + 1) + ' of ' + q.ok.length + ' tasks you can take here.' : 'The only task you can take here.') + ' ' + q.no.length + ' others need a different vendor or person.</p>';
+  }
+  function queueTable(c) {
+    var st = c.st, q = queue(c.h.k, st);
+    return '<div class="table-wrap"><table class="table table--dense"><thead><tr><th>Task</th><th>Kind</th><th>Job · step</th><th>Lane</th><th>This session</th></tr></thead><tbody>' +
+      q.ok.concat(q.no).map(function (t) { var k = check(t, c.h.k, st); return '<tr><td class="mono nowrap">' + t.id + '</td><td>' + KT[t.kind] + '</td><td class="mono nowrap">' + t.jobId + ' · ' + t.step + '</td><td>' + U.vendor(t.vendorRequired) + '</td><td>' + (k.ok ? U.chip('pass', 'Can claim', { sm: true }) : U.chip('na', 'Not for you', { sm: true }) + '<div class="pn-muted">' + E(k.why) + '</div>') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function routing(c, t) {
+    var w = WORK[t.id];
+    var vname = function (v) { return v === 'self' ? c.h.name : v === 'other' ? c.h.otherName : v === 'code' ? 'Code' : v === 'claude' ? 'Claude' : 'ChatGPT'; };
+    return '<div class="pn-route">' + w.routing.map(function (r) { return '<div class="' + (r[2].indexOf('you') === 0 ? 'is-you' : '') + '"><b>' + E(r[0]) + '</b><br>' + E(vname(r[1])) + '<br><span class="pn-muted">' + E(r[2]) + '</span></div>'; }).join('') + '</div><p class="pn-muted" style="margin-top:8px">Independence comes from vendor and person. The server enforces it from the OAuth client that holds your token, not from anything the AI says.</p>';
+  }
+
+  CHAT.page({
+    key: 'pick-up-task', title: 'Pick up a reader or tester task, in chat', doc: 'doc 74 §4.3–4.4 · panels P8 + P2 · tools #54–#71',
+    lede: 'Workers say “pick up my next Tivor task” in whichever app they have open. The server offers only tasks this session may take: the lane comes from the app’s vendor, and must-differ rules keep reader B and the tester on another vendor and another person. The same request gives different tasks in each app.',
+    web: { href: '../connect-ai.html', label: 'connect-ai.html (My task queue)' },
+    facts: {
+      claude: [['v', 'Claude Desktop and web: the connector stays on for the conversation and Claude picks the tools [Verified C7].'], ['v', 'Each tool call has up to 240 s; long reads return a handle and continue [Verified C8].']],
+      chatgpt: [['v', 'With the workspace plugin installed, ChatGPT uses Tivor when relevant, without an @mention [Verified O5].'], ['v', 'Codex: task work can run with approval_mode=auto for our server only [Verified O7].']]
+    },
+    suggest: ['Show my whole queue', 'Can I also take T-4102?', 'Can I take the re-test T-4097?'],
+    say: {
+      'queue': function (c) { c.ai({ tools: ['pg_tasks_list'], text: '<p>Everything queued, and whether this ' + c.h.name + ' session may take it:</p>', panel: c.panel({ id: 'P8', name: 'Task queue', expand: true, direct: true, web: { href: '../connect-ai.html', label: 'connect-ai.html' }, body: queueTable(c), text: queue(c.h.k).ok.map(function (t) { return t.id + ' ' + KT[t.kind] + ' ' + t.jobId + ' can claim'; }).join('\n') }) }); },
+      't-4102': function (c) {
+        var k = check(T('T-4102'), c.h.k, c.st);
+        c.refuse({ tool: 'pg_task_claim task=T-4102', title: c.h.k === 'claude' ? 'wrong lane' : 'same person as a must-differ task', text: E(k.why) + ' Reader B for J-2026-032 must be a different vendor and a different person from reader A (T-4101), which you ran in Claude.', audit: 'Task claim refused · T-4102 · ' + c.h.k, after: 'It stays queued for a ChatGPT session belonging to someone else.' });
+      },
+      't-4097': function (c) {
+        var k = check(T('T-4097'), c.h.k, c.st);
+        c.refuse({ tool: 'pg_task_claim task=T-4097', title: c.h.k === 'claude' ? 'wrong lane' : 'same person as a reader', text: E(k.why), audit: 'Task claim refused · T-4097 · ' + c.h.k, after: 'The re-test stays queued for a ChatGPT session of someone who did not read this file.' });
+      },
+      'next': function (c) { c.ai({ tools: ['pg_tasks_list'], text: '<p>The task card above is current.</p>' }); }
+    },
+    script: function (c) {
+      var st = c.st = { i: 0, claimed: null, done: false };
+      c.user('Pick up my next Tivor task.');
+      c.ai({ tools: ['pg_tasks_list'], text: '<p>Here’s the next task this ' + c.h.name + ' session may take.</p>',
+        panel: c.panel({ id: 'P8', name: 'Task pickup', direct: true, web: { href: '../connect-ai.html', label: 'connect-ai.html' }, body: '<div class="tk">' + cardBody(c, st) + '</div>', foot: 'Inline card · refreshes every 10 s while visible.',
+          text: (function () { var t = queue(c.h.k).ok[0]; return t ? 'Next task: ' + t.id + ' ' + KT[t.kind] + ' · ' + t.jobId + ' step ' + t.step + ' · lane ' + laneTxt(t) + (t.note ? '\n' + t.note : '') + '\nReply "claim" to take it.' : 'No task for this lane.'; })() }) });
+      function redraw(b) { var pn = b.closest('.pn') || c.$('.tk').closest('.pn'); pn.querySelector('.tk').innerHTML = cardBody(c, st); }
+      c.on('skip', function (b) { st.i++; redraw(b); c.toast('Skipped. It stays in the queue for others.', 'info'); });
+      c.on('claim', function (b) {
+        var t = T(b.getAttribute('data-t')), w = WORK[t.id];
+        st.claimed = t; redraw(b);
+        c.ai({ tools: ['pg_task_claim task=' + t.id], text: '<p>Claimed <b>' + t.id + '</b>. Lease 15 minutes. ' + E(w.route) + '</p>',
+          panel: c.panel({ id: 'P2', name: 'Vendor routing · ' + t.jobId + ' step ' + t.step, body: routing(c, t), text: w.routing.map(function (r) { return r[0] + ': ' + r[2]; }).join('\n') }) });
+        c.ai({ tools: w.tools, text: '<p>' + E(w.result) + '</p>' });
+        c.after(function () { st.done = true; var el = c.$('.tk'); if (el) el.innerHTML = cardBody(c, st); });
+        c.ai({ text: '<p>Want the next one? I can also show the whole queue with reasons for anything you can’t take here.</p>' });
+      });
+      c.on('release', function (b) {
+        var t = st.claimed; st.claimed = null; st.done = false; redraw(b);
+        c.ai({ tools: ['pg_task_release task=' + t.id + ' reason=other'], text: '<p>Released <b>' + t.id + '</b>. It went back to the queue in the same lane; nothing I submitted was kept.</p>' });
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

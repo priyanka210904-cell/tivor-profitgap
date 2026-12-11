@@ -1,0 +1,11 @@
+Ledger,Packing Credit A/c
+Date,Particulars,Vch Type,Vch No.,Debit,Credit,Narration
+,Opening Balance,,,,0.00,
+10-05-2023,Current account - bank,Receipt,V1,,"15,00,000.00",PC drawdown REF 5523
+20-11-2023,Current account - bank,Payment,V2,"15,00,000.00",,PC repayment REF 5623
+10-05-2024,Current account - bank,Receipt,V3,,"15,00,000.00",PC drawdown REF 5524
+20-11-2024,Current account - bank,Payment,V4,"15,00,000.00",,PC repayment REF 5624
+10-05-2025,Current account - bank,Receipt,V5,,"15,00,000.00",PC drawdown REF 5525
+20-11-2025,Current account - bank,Payment,V6,"15,00,000.00",,PC repayment REF 5625
+10-05-2026,Current account - bank,Receipt,V7,,"15,00,000.00",PC drawdown REF 5526
+,Closing Balance,,,,"15,00,000.00",

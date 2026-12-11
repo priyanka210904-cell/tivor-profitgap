@@ -1,0 +1,82 @@
+# The New job screen's confidence statements, one per data type (01 §3.2; 06 U-CONF-04; R-011).
+#
+# The cards say only what this file says. Each statement names what backs it:
+#   design_result  a design-phase result document under documentation/reference/; `quote` must appear in it word
+#                  for word (owner, 2026-12-02, Q1 option a: these count until this build's runners replace them)
+#   test_result    a result file of this build's runners (06 §2.4 shape); it counts only with "passed": true
+# A statement with no backing must be its "Not yet tested" text. When any backing is missing or failing, the card
+# shows `not_yet_tested` instead. `shown` is which text the card shows; the check in CI
+# (tests/core/test_source_confidence.py) fails when it does not match the backing, and
+# `development-and-testing/scripts/confidence_check.py --write` updates it. The server reads only this file.
+version: 1
+sources:
+  - key: direct
+    statement:
+      short: "Connect their accounting software: only if the client allows. Not yet tested by us."
+      why: "This data comes straight from their system, so we expect it to be the most accurate. We haven't measured it yet. It goes through the same checks and must match their trial balance and bank closing balances."
+    not_yet_tested:
+      short: "Connect their accounting software: only if the client allows. Not yet tested by us."
+      why: "This data comes straight from their system, so we expect it to be the most accurate. We haven't measured it yet. It goes through the same checks and must match their trial balance and bank closing balances."
+    backing: []
+    shown: not_yet_tested
+
+  - key: bankfeed
+    statement:
+      short: "Connect their bank: only if the client allows. Coming later. Not yet tested by us."
+      why: "Bank data comes straight from the bank, so we expect it to be very accurate. We haven't measured it yet. Each month's opening balance plus its transactions must equal the closing balance."
+    not_yet_tested:
+      short: "Connect their bank: only if the client allows. Coming later. Not yet tested by us."
+      why: "Bank data comes straight from the bank, so we expect it to be very accurate. We haven't measured it yet. Each month's opening balance plus its transactions must equal the closing balance."
+    backing: []
+    shown: not_yet_tested
+
+  - key: export
+    statement:
+      short: "Excel, CSV and other export files: our strongest. No wrong values in our tests."
+      why: "Excel and CSV gave 0 wrong values in every test, and company filings (XBRL) 150 of 150. Tally XML and bank OFX/QFX files were only tested on made-up files so far; we test real ones before launch."
+    not_yet_tested:
+      short: "Excel, CSV and other export files: not yet tested by us."
+      why: "We have no current test result for these files. They go through every check: totals must add up and two separate readings must agree."
+    backing:
+      - kind: design_result
+        path: documentation/reference/72-exact-extraction.md
+        quote: "CSV and Excel have produced **0 wrong numbers** in every test."
+      - kind: design_result
+        path: documentation/reference/72-exact-extraction.md
+        quote: "150/150 keyed exact"
+      - kind: design_result
+        path: documentation/reference/72-exact-extraction.md
+        quote: "| OFX, Tally XML | Medium (synthetic only) |"
+    shown: statement
+
+  - key: document
+    statement:
+      short: "Word: strong. PDF: the hardest to read. Send a second version if you can."
+      why: "Word: 1,987 of 1,987 entries were right, and one broken value was only caught by comparing with the PDF copy. PDF is the weakest type we can read: it has never accepted a wrong number in our tests, but more lines come to a person to check. Old .doc files: read directly from the original file, with two separate readers that must agree. Not yet tested on real old Word files, so send a PDF or Excel copy too."
+    not_yet_tested:
+      short: "Word and PDF: not yet tested by us. Send a second version if you can."
+      why: "We have no current test result for these files. They go through every check: totals must add up and two separate readings must agree."
+    backing:
+      - kind: design_result
+        path: documentation/reference/72-exact-extraction.md
+        quote: "docxexact 1,987/1,987"
+      - kind: design_result
+        path: documentation/reference/63-real-file-test-us.md
+        quote: "A ≠ B and Word ≠ PDF both caught it"
+      - kind: design_result
+        path: documentation/reference/72-exact-extraction.md
+        quote: "PDF is unfinished. It has never auto-accepted a wrong number in a measured slot."
+    shown: statement
+
+  - key: scan
+    statement:
+      short: "Scans and photos: we keep them, but can't read them yet. Please also send a digital version."
+      why: "We can't read scans reliably yet, so we don't guess. We store the file with the job and ask for a digital version."
+    not_yet_tested:
+      short: "Scans and photos: we keep them, but can't read them yet. Not yet tested by us. Please also send a digital version."
+      why: "We can't read scans yet, so we don't guess. We store the file with the job and ask for a digital version."
+    backing:
+      - kind: design_result
+        path: documentation/reference/61-stress-test-results.md
+        quote: "**Both readers refused it** (\"cannot_extract\"). No numbers were guessed."
+    shown: statement

@@ -1,0 +1,480 @@
+{
+  "doc": "sales_register_2023.xlsx",
+  "status": "extracted",
+  "doc_type": "sales_register",
+  "records": [
+    {
+      "invoice_no": "1001",
+      "date": "2023-01-03",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 1076130
+    },
+    {
+      "invoice_no": "1002",
+      "date": "2023-01-09",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 226440
+    },
+    {
+      "invoice_no": "1003",
+      "date": "2023-01-10",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 919440
+    },
+    {
+      "invoice_no": "1004",
+      "date": "2023-01-12",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 597550
+    },
+    {
+      "invoice_no": "1005",
+      "date": "2023-01-19",
+      "customer": "Pine State Catering",
+      "amount_cents": 967365
+    },
+    {
+      "invoice_no": "1006",
+      "date": "2023-01-24",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 1183415
+    },
+    {
+      "invoice_no": "1007",
+      "date": "2023-02-03",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 951530
+    },
+    {
+      "invoice_no": "1008",
+      "date": "2023-02-09",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 1693740
+    },
+    {
+      "invoice_no": "1009",
+      "date": "2023-02-10",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 410460
+    },
+    {
+      "invoice_no": "1010",
+      "date": "2023-02-14",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 449500
+    },
+    {
+      "invoice_no": "1011",
+      "date": "2023-02-23",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 1283280
+    },
+    {
+      "invoice_no": "1012",
+      "date": null,
+      "customer": "Bayside Bistro",
+      "amount_cents": 1073100
+    },
+    {
+      "invoice_no": "1013",
+      "date": "2023-03-10",
+      "customer": "Pine State Catering",
+      "amount_cents": 1441380
+    },
+    {
+      "invoice_no": "1014",
+      "date": "2023-03-14",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 842640
+    },
+    {
+      "invoice_no": "1015",
+      "date": "2023-03-15",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 1580985
+    },
+    {
+      "invoice_no": "1016",
+      "date": "2023-03-16",
+      "customer": "Bayside Bistro",
+      "amount_cents": 557750
+    },
+    {
+      "invoice_no": "1017",
+      "date": "2023-03-24",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 773800
+    },
+    {
+      "invoice_no": "1018",
+      "date": "2023-03-27",
+      "customer": "Falmouth Farm Stand",
+      "amount_cents": 1667700
+    },
+    {
+      "invoice_no": "1019",
+      "date": "2023-04-06",
+      "customer": "Fore Street Market",
+      "amount_cents": 1017840
+    },
+    {
+      "invoice_no": "1020",
+      "date": "2023-04-07",
+      "customer": "Falmouth Farm Stand",
+      "amount_cents": 1047120
+    },
+    {
+      "invoice_no": "1021",
+      "date": "2023-04-11",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 929400
+    },
+    {
+      "invoice_no": "1022",
+      "date": "2023-04-12",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 1138500
+    },
+    {
+      "invoice_no": "1023",
+      "date": "2023-04-25",
+      "customer": "Bayside Bistro",
+      "amount_cents": 1161220
+    },
+    {
+      "invoice_no": "1024",
+      "date": "2023-04-26",
+      "customer": "Bayside Bistro",
+      "amount_cents": 669900
+    },
+    {
+      "invoice_no": "1025",
+      "date": "2023-05-04",
+      "customer": "Bayside Bistro",
+      "amount_cents": 317750
+    },
+    {
+      "invoice_no": "1026",
+      "date": "2023-05-05",
+      "customer": "Commercial St Smokehouse",
+      "amount_cents": 709145
+    },
+    {
+      "invoice_no": "1027",
+      "date": "2023-05-11",
+      "customer": "Bayside Bistro",
+      "amount_cents": 1111595
+    },
+    {
+      "invoice_no": "1028",
+      "date": "2023-05-16",
+      "customer": "Pine State Catering",
+      "amount_cents": 1146760
+    },
+    {
+      "invoice_no": "1029",
+      "date": "2023-05-24",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 567060
+    },
+    {
+      "invoice_no": "1030",
+      "date": "2023-05-25",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 754405
+    },
+    {
+      "invoice_no": "1031",
+      "date": "2023-06-05",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 841270
+    },
+    {
+      "invoice_no": "1032",
+      "date": "2023-06-06",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 1453200
+    },
+    {
+      "invoice_no": "1033",
+      "date": "2023-06-12",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 1291690
+    },
+    {
+      "invoice_no": "CM-1050",
+      "date": "2023-06-14",
+      "customer": "Bayside Bistro",
+      "amount_cents": -45000
+    },
+    {
+      "invoice_no": "1034",
+      "date": "2023-06-16",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 1390480
+    },
+    {
+      "invoice_no": "1035",
+      "date": "2023-06-22",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 869900
+    },
+    {
+      "invoice_no": "1036",
+      "date": "2023-06-30",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 974520
+    },
+    {
+      "invoice_no": "1037",
+      "date": "2023-07-04",
+      "customer": "Falmouth Farm Stand",
+      "amount_cents": 1391400
+    },
+    {
+      "invoice_no": "1038",
+      "date": "2023-07-06",
+      "customer": "Deering Oaks Cafe",
+      "amount_cents": 1350175
+    },
+    {
+      "invoice_no": "1039",
+      "date": "2023-07-07",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 283250
+    },
+    {
+      "invoice_no": "1040",
+      "date": "2023-07-13",
+      "customer": "Pine State Catering",
+      "amount_cents": 909250
+    },
+    {
+      "invoice_no": "1041",
+      "date": "2023-07-20",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 978325
+    },
+    {
+      "invoice_no": "1042",
+      "date": "2023-07-27",
+      "customer": "Pine State Catering",
+      "amount_cents": 1204020
+    },
+    {
+      "invoice_no": "1043",
+      "date": "2023-08-02",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 1232675
+    },
+    {
+      "invoice_no": "1044",
+      "date": "2023-08-04",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 1353120
+    },
+    {
+      "invoice_no": "1045",
+      "date": "2023-08-08",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 317750
+    },
+    {
+      "invoice_no": "1046",
+      "date": "2023-08-11",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 1093285
+    },
+    {
+      "invoice_no": "1047",
+      "date": "2023-08-23",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 1036150
+    },
+    {
+      "invoice_no": "1048",
+      "date": "2023-08-24",
+      "customer": "Falmouth Farm Stand",
+      "amount_cents": 539550
+    },
+    {
+      "invoice_no": "1049",
+      "date": "2023-09-04",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 837600
+    },
+    {
+      "invoice_no": "1050",
+      "date": "2023-09-08",
+      "customer": "Fore Street Market",
+      "amount_cents": 1322100
+    },
+    {
+      "invoice_no": "1051",
+      "date": "2023-09-12",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 1136485
+    },
+    {
+      "invoice_no": "1052",
+      "date": "2023-09-14",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 807000
+    },
+    {
+      "invoice_no": "1053",
+      "date": "2023-09-21",
+      "customer": "Deering Oaks Cafe",
+      "amount_cents": 601000
+    },
+    {
+      "invoice_no": "1054",
+      "date": "2023-09-29",
+      "customer": "Fore Street Market",
+      "amount_cents": 762850
+    },
+    {
+      "invoice_no": "1055",
+      "date": "2023-10-18",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 1329650
+    },
+    {
+      "invoice_no": "1056",
+      "date": "2023-10-20",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 1248095
+    },
+    {
+      "invoice_no": "1057",
+      "date": "2023-10-23",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 1166400
+    },
+    {
+      "invoice_no": "1058",
+      "date": "2023-10-26",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 1588770
+    },
+    {
+      "invoice_no": "1059",
+      "date": "2023-10-27",
+      "customer": "Deering Oaks Cafe",
+      "amount_cents": 286200
+    },
+    {
+      "invoice_no": "1060",
+      "date": "2023-10-30",
+      "customer": "Commercial St Smokehouse",
+      "amount_cents": 1174920
+    },
+    {
+      "invoice_no": "1061",
+      "date": "2023-11-01",
+      "customer": "Munjoy Hill Deli",
+      "amount_cents": 1125840
+    },
+    {
+      "invoice_no": "1062",
+      "date": "2023-11-10",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 437875
+    },
+    {
+      "invoice_no": "1063",
+      "date": "2023-11-20",
+      "customer": "Deering Oaks Cafe",
+      "amount_cents": 1182240
+    },
+    {
+      "invoice_no": "1064",
+      "date": "2023-11-24",
+      "customer": "Harbor Fish Market LLC",
+      "amount_cents": 418500
+    },
+    {
+      "invoice_no": "1065",
+      "date": "2023-11-27",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 675120
+    },
+    {
+      "invoice_no": "1066",
+      "date": "2023-11-29",
+      "customer": "Deering Oaks Cafe",
+      "amount_cents": 1138120
+    },
+    {
+      "invoice_no": "1067",
+      "date": "2023-12-01",
+      "customer": "Commercial St Smokehouse",
+      "amount_cents": 1325135
+    },
+    {
+      "invoice_no": "1068",
+      "date": "2023-12-05",
+      "customer": "Commercial St Smokehouse",
+      "amount_cents": 462000
+    },
+    {
+      "invoice_no": "1069",
+      "date": "2023-12-07",
+      "customer": "Eastern Prom Provisions",
+      "amount_cents": 875160
+    },
+    {
+      "invoice_no": "1070",
+      "date": "2023-12-26",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 741400
+    },
+    {
+      "invoice_no": "1071",
+      "date": "2023-12-28",
+      "customer": "Back Cove Kitchen",
+      "amount_cents": 1219375
+    },
+    {
+      "invoice_no": "1072",
+      "date": "2023-12-29",
+      "customer": "Old Port Oyster House",
+      "amount_cents": 564625
+    }
+  ],
+  "controls": {
+    "printed_grand_total_cents": 69817170,
+    "period_totals": {
+      "2023-01": 4970340,
+      "2023-02": 5861610,
+      "2023-03": 6864255,
+      "2023-04": 5963980,
+      "2023-05": 4606715,
+      "2023-06": 6776060,
+      "2023-07": 6116420,
+      "2023-08": 5572530,
+      "2023-09": 5467035,
+      "2023-10": 6794035,
+      "2023-11": 4977695,
+      "2023-12": 5187695
+    }
+  },
+  "flags": [
+    {
+      "code": "invalid_date",
+      "detail": "row 30 cell B30: '2/30/2023' is not a real calendar date; set null (listed in (2023, 2) section)"
+    },
+    {
+      "code": "date_corrected",
+      "detail": "row 164 cell B164: printed '11/10/2203' (year 2203) is outside FY2023 and sits in the November 2023 section; corrected to 2023-11-10"
+    },
+    {
+      "code": "orphan_amount_line",
+      "detail": "row 187 cell G187: amount 6588 has no invoice no, item, qty or rate; sits after invoice 1072's lines. EXCLUDED from invoice 1072 (record = sum of its item lines). Same amount appears as a full item line at row(s) [147] - possible stray/duplicated line"
+    },
+    {
+      "code": "grand_total_mismatch",
+      "detail": "printed GRAND TOTAL 69817170 vs sum of records 69158370, diff 658800 cents; sum of printed monthly totals 69158370 and of printed quarter totals 69158370 both differ from GRAND TOTAL by 658800. Excluded orphan amount(s) total 658800: the printed GRAND TOTAL appears to include the orphan row while the December/Q4 totals do not. Not forced."
+    }
+  ]
+}

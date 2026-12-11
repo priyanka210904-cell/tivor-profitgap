@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* signoff page-local layout. Colours come only from tokens.css variables. */
+  .jobpick { display: flex; align-items: center; gap: 8px; }
+  .jobpick .select { min-width: 0; max-width: 340px; }
+  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+  .meta > div { padding: 12px 16px; border-right: 1px solid var(--line); min-width: 0; }
+  .meta > div:last-child { border-right: 0; }
+  .meta .v { margin-top: 4px; font-weight: 600; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+  .stepwrap { margin-top: 16px; max-width: 100%; overflow-x: auto; }
+  .so-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; margin-top: 24px; }
+  .so-side { position: sticky; top: calc(var(--topbar-h) + 16px); display: flex; flex-direction: column; gap: 16px; }
+  .look-group + .look-group { border-top: 1px solid var(--line); }
+  .look-group__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--surface-2); }
+  .look-group__head h3 { font: 600 13px/18px var(--font-sans); display: flex; gap: 8px; align-items: center; }
+  .look-group__head p { font-size: 12px; color: var(--ink-2); }
+  .look { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 20px; border-top: 1px solid var(--line); }
+  .look input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); }
+  .look input[type=checkbox]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .look__t { font-size: 13px; line-height: 20px; }
+  .look__t b { font-weight: 600; }
+  .look__w { display: block; font: 400 11px/16px var(--font-mono); color: var(--ink-2); margin-top: 2px; overflow-wrap: anywhere; }
+  .look.is-done .look__t { color: var(--ink-2); }
+  .look-none { padding: 12px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+  .progress { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+  .progress .bar { flex: 1 1 auto; min-width: 80px; }
+  .otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .otp .input { text-align: center; padding: 0; font: 600 18px/1 var(--font-mono); height: 44px; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .rule:last-child { border-bottom: 0; }
+  #files-t td .sub { font-family: var(--font-mono); }
+  .layers { display: flex; gap: 4px; flex-wrap: wrap; }
+  .done-state { text-align: left; }
+
+  @media (max-width: 1200px) {
+    .so-grid { grid-template-columns: minmax(0, 1fr); }
+    .so-side { position: static; }
+  }
+  @media (max-width: 720px) {
+    .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meta > div:nth-child(2) { border-right: 0; }
+    .meta > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .look { padding: 12px 16px; grid-template-columns: 22px minmax(0, 1fr); }
+    .look > .chip, .look > .btn { grid-column: 2; justify-self: start; }
+    .look-group__head { padding: 12px 16px; flex-wrap: wrap; }
+    .jobpick { width: 100%; }
+    .jobpick .select { flex: 1 1 auto; max-width: none; }
+    #files-t thead { display: none; }
+    #files-t, #files-t tbody, #files-t tr, #files-t td { display: block; width: 100%; }
+    #files-t tr { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    #files-t td { padding: 2px 0; border: 0; }
+  }
+</style>
+</head>
+<body data-page="signoff">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Step 14 · Your sign-off</span>
+          <h1 id="h-title">Sign-off</h1>
+          <p>Read the dashboard and the playbook, then look at every item on the list below. Your approval covers that list. Only a person can unlock shipping; no AI connection has a tool for it.</p>
+        </div>
+        <div class="page-head__actions">
+          <div class="jobpick"><label class="sr-only" for="job-sel">Job</label><select class="select" id="job-sel"></select></div>
+        </div>
+      </header>
+
+      <div class="meta" id="meta"></div>
+      <div class="stepwrap" id="stepper"></div>
+
+      <div class="so-grid">
+        <div class="stack stack--24">
+          <section class="card card--flush" aria-labelledby="h-look">
+            <div class="card__head"><div><h2 id="h-look">What to look at</h2><p>Built by the server from the gates. Tick each item once you have looked at it.</p></div><div class="progress" id="prog" style="min-width:180px"></div></div>
+            <div id="look"></div>
+          </section>
+
+          <section class="card card--flush" aria-labelledby="h-files">
+            <div class="card__head"><div><h2 id="h-files">Files and gate layers</h2><p>Which of the four extraction-gate layers passed for each file. a = code checks · b = reader A vs B · c = twin compare · d = different-route tester. Dashed = no twin. No percentages.</p></div></div>
+            <div class="table-wrap"><table class="table" id="files-t"><thead><tr><th>File</th><th>Layers</th><th>Confidence</th></tr></thead><tbody></tbody></table></div>
+          </section>
+
+          <section class="card" aria-labelledby="h-read">
+            <div class="card__head"><div><h2 id="h-read">Read before approving</h2><p>Rendered with numbers filled in by code.</p></div></div>
+            <div class="card__body btn-row">
+              <button type="button" class="btn btn--secondary" data-open="dashboard">Open dashboard</button>
+              <button type="button" class="btn btn--secondary" data-open="playbook">Open playbook (PDF)</button>
+              <a class="btn btn--ghost" id="gate-link" href="gate.html">Extraction gate</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="so-side" aria-label="Approval">
+          <div id="mc"></div>
+          <section class="card" id="approve-card" aria-labelledby="h-ap">
+            <div class="card__head"><div><h2 id="h-ap">Approve</h2><p>Password and a one-time code, every time.</p></div></div>
+            <div class="card__body stack stack--16" id="ap-body"></div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  var P = window.PG2 || {}, UI = window.UI || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var jobs = P.jobs || [], users = P.users || [], clients = P.clients || [], steps = P.steps || [];
+  var VN = { claude: 'Claude', chatgpt: 'ChatGPT' };
+  function uname(id) { var u = users.find(function (x) { return x.id === id; }); return u ? u.name : (id || '—'); }
+  function chip(s, t) { return UI.chip ? UI.chip(s, t) : '<span class="chip">' + esc(t) + '</span>'; }
+  function client(j) { return clients.find(function (c) { return c.id === j.clientId; }) || {}; }
+  function stepName(n) { var s = steps.find(function (x) { return x.n === n; }); return s ? s.name : 'Step ' + n; }
+  function isUnproven(c) { return /unproven/i.test(String(c || '')); }
+
+  var qid = UI.param ? UI.param('job') : null;
+  var atSign = jobs.find(function (j) { return j.currentStep === 14 && j.status !== 'shipped'; });
+  var job = jobs.find(function (j) { return j.id === qid; }) || atSign || jobs[0];
+  var state = {}; // per job: {ticks:{}, decided:null|'approved'|'sent_back'}
+
+  $('#job-sel').innerHTML = jobs.map(function (j) {
+    return '<option value="' + esc(j.id) + '"' + (j === job ? ' selected' : '') + '>' + esc(j.id) + ' · ' + esc(client(j).name || '') + (j.currentStep === 14 ? ' (at sign-off)' : '') + '</option>';
+  }).join('');
+  $('#job-sel').addEventListener('change', function (e) {
+    job = jobs.find(function (j) { return j.id === e.target.value; });
+    try { history.replaceState(null, '', '?job=' + encodeURIComponent(job.id)); } catch (x) {}
+    render();
+  });
+
+  /* ---------- the "what to look at" list, computed from the job ---------- */
+  /* Groups from PG2.lookAt (server-built list) plus same-vendor checks (doc 64, step 14). */
+  var GROUPS = [
+    ['unproven', 'Unproven areas', 'blocked', 'Shipped marked UNPROVEN in the playbook, never plugged.'],
+    ['assumption', 'Assumptions', 'waiting', 'Questions nobody answered. Labelled "assumption" wherever they are used.'],
+    ['override', 'Points a person overrode', 'fail', 'Decisions taken by a person instead of a gate.'],
+    ['unconfirmed', 'Unconfirmed tester findings', 'pending', 'A tester raised it; nobody has confirmed or ruled it out.'],
+    ['single_source', 'Single-source files', 'na', 'No second format to compare against: the tester used a different route.'],
+    ['same_vendor', 'Same-vendor checks', 'na', 'Independence was weaker here: one vendor checked its own work.']
+  ];
+  function lookItems(j) {
+    var raw = (P.lookAt ? P.lookAt(j) : []).slice();
+    (j.steps || []).forEach(function (s) {
+      var wv = (s.worker || {}).vendor, tv = (s.tester || {}).vendor;
+      if (wv && tv && wv === tv && (wv === 'claude' || wv === 'chatgpt')) raw.push({ kind: 'same_vendor', text: 'Step ' + s.n + ' · ' + stepName(s.n) + ': worker and tester both ran on ' + (VN[wv] || wv), where: (s.tester || {}).route || '' });
+    });
+    return GROUPS.map(function (g) {
+      return { k: g[0], title: g[1], icon: g[2], why: g[3], items: raw.filter(function (x) { return x.kind === g[0]; }).map(function (x) {
+        var href = null;
+        if (g[0] === 'assumption') href = 'questions.html?job=' + encodeURIComponent(j.id);
+        else if (g[0] === 'unproven' || g[0] === 'unconfirmed' || g[0] === 'single_source') href = 'gate.html?job=' + encodeURIComponent(j.id);
+        else if (g[0] === 'override') href = 'job.html?job=' + encodeURIComponent(j.id);
+        return { t: esc(x.text), w: x.where, href: href };
+      }) };
+    });
+  }
+
+  function layerChips(f) {
+    if (UI.layers) return UI.layers(f);
+    var L = f.layers || {}, out = [];
+    function c(name, v) { out.push(chip(v === true ? 'pass' : v === false ? 'fail' : 'na', name)); }
+    c('Code', (L.code || {}).pass);
+    c('A = B', (L.aVsB || {}).pass);
+    c('Twin', (L.twin || {}).pass == null ? null : L.twin.pass);
+    c('Tester', (L.tester || {}).pass);
+    return '<div class="layers">' + out.join('') + '</div>';
+  }
+  function testerNote(f) {
+    var T = (f.layers || {}).tester || {};
+    var u = (T.findings || []).filter(function (x) { return x.severity === 'blocking' && !x.confirmed; }).length;
+    return (T.route ? '<span class="sub">Tester route: ' + esc(T.route) + '</span>' : '') + (u ? '<span class="sub">' + u + ' unconfirmed blocking finding' + (u > 1 ? 's' : '') + ' open</span>' : '');
+  }
+  function conf(c) { return UI.confidence ? UI.confidence(c) : '<span class="chip chip--label">' + esc(c) + '</span>'; }
+
+  function st() { return state[job.id] || (state[job.id] = { ticks: {}, decided: null }); }
+
+  /* ---------- render ---------- */
+  function render() {
+    var me = P.me || {}, cl = client(job), s = st();
+    $('#h-title').textContent = 'Sign-off · ' + job.id;
+    $('#gate-link').href = 'gate.html?job=' + encodeURIComponent(job.id);
+    $('#meta').innerHTML =
+      '<div><span class="eyebrow">Client</span><div class="v">' + esc(cl.name || '—') + '</div></div>' +
+      '<div><span class="eyebrow">Ran by (owner)</span><div class="v">' + esc(uname(job.owner)) + '</div></div>' +
+      '<div><span class="eyebrow">Reviewer</span><div class="v">' + esc(uname(job.reviewer)) + '</div></div>' +
+      '<div><span class="eyebrow">Confidence</span><div class="v">' + conf(job.confidence) + '</div></div>';
+    $('#stepper').innerHTML = UI.stepper ? UI.stepper(job) : '';
+
+    var groups = lookItems(job), total = 0, n = 0;
+    $('#look').innerHTML = groups.map(function (g) {
+      total += g.items.length;
+      return '<div class="look-group"><div class="look-group__head"><div><h3>' + chip(g.items.length ? g.icon : 'na', String(g.items.length)) + esc(g.title) + '</h3><p>' + esc(g.why) + '</p></div></div>' +
+        (g.items.length ? g.items.map(function (it, i) {
+          var id = g.k + '-' + i, on = !!s.ticks[id]; if (on) n++;
+          return '<div class="look' + (on ? ' is-done' : '') + '"><input type="checkbox" id="lk-' + id + '" data-tick="' + id + '"' + (on ? ' checked' : '') + (s.decided ? ' disabled' : '') + '>' +
+            '<label class="look__t" for="lk-' + id + '">' + it.t + '<span class="look__w">' + esc(it.w || '') + '</span></label>' +
+            (it.href ? '<a class="btn btn--ghost btn--sm" href="' + it.href + '">Open</a>' : '<span></span>') + '</div>';
+        }).join('') : '<div class="look-none">None for this job.</div>') + '</div>';
+    }).join('');
+    $('#prog').innerHTML = '<span class="mono">' + n + '/' + total + '</span><div class="bar"><i style="--w:' + (total ? Math.round(100 * n / total) : 100) + '%"></i></div><span>looked at</span>';
+
+    var files = job.files || [];
+    $('#files-t tbody').innerHTML = files.length ? files.map(function (f) {
+      return '<tr><td><b>' + esc(f.name) + '</b><span class="sub">' + esc(f.format || '') + (f.twinFileId ? ' · twin of ' + esc(f.twinFileId) : '') + '</span></td><td>' + layerChips(f) + testerNote(f) + '</td><td>' + conf(f.confidence) + '</td></tr>';
+    }).join('') : '<tr><td colspan="3" class="muted">No files.</td></tr>';
+
+    /* maker–checker */
+    var reasons = [];
+    if (me.id === job.owner) reasons.push('You ran this job. The person who ran a job cannot sign it off. Ask ' + esc(uname(job.reviewer)) + ' (the named reviewer) to approve it.');
+    if (me.role === 'analyst') reasons.push('Your role is analyst. Only a reviewer or an admin can sign off.');
+    var notReady = job.status === 'shipped' ? 'This job has already shipped.' : (job.currentStep !== 14 ? 'This job is at step ' + job.currentStep + ' · ' + esc(stepName(job.currentStep)) + ', not at sign-off yet.' : '');
+    $('#mc').innerHTML = reasons.length
+      ? '<div class="alert alert--block" role="alert"><div class="alert__body"><span class="alert__title">REFUSED · maker–checker</span>' + reasons.map(function (r) { return '<p>' + r + '</p>'; }).join('') + '<p class="small">Signed in as ' + esc(me.name) + ' (' + esc(me.role) + '). Any attempt is logged.</p></div></div>'
+      : '<div class="alert alert--ok"><div class="alert__body"><span class="alert__title">Maker–checker: OK</span><p>' + esc(uname(job.owner)) + ' ran this job; you (' + esc(me.name) + ', ' + esc(me.role) + ') are a different person.</p></div></div>';
+
+    var blocked = reasons.length > 0 || !!notReady;
+    if (s.decided) {
+      $('#ap-body').innerHTML = '<div class="done-state stack stack--8">' + (s.decided === 'approved'
+        ? '<div class="alert alert--verdict"><div class="alert__body"><span class="alert__title">Approved by ' + esc(me.name) + '</span><p>Shipping (step 15) is unlocked. The deploy, the playbook export and the client email draft run next.</p></div></div>'
+        : '<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">Sent back to step ' + esc(s.backTo) + '</span><p>' + esc(s.reason) + '</p></div></div>') +
+        '<button type="button" class="btn btn--ghost" id="undo">Reset this mockup</button></div>';
+      $('#undo').addEventListener('click', function () { state[job.id] = { ticks: {}, decided: null }; render(); });
+      return;
+    }
+    var allTicked = n === total;
+    $('#ap-body').innerHTML =
+      (notReady ? '<div class="alert alert--note"><div class="alert__body"><span class="alert__title">Not at sign-off</span><p>' + notReady + '</p></div></div>' : '') +
+      '<div>' +
+        '<div class="rule"><span>Every item on the list looked at</span>' + chip(allTicked ? 'pass' : 'pending', allTicked ? 'Yes' : (total - n) + ' left') + '</div>' +
+        '<div class="rule"><span>Different person from the owner</span>' + chip(me.id === job.owner ? 'fail' : 'pass', me.id === job.owner ? 'No' : 'Yes') + '</div>' +
+        '<div class="rule"><span>Reviewer or admin role</span>' + chip(me.role === 'analyst' ? 'fail' : 'pass', me.role === 'analyst' ? 'No' : 'Yes') + '</div>' +
+      '</div>' +
+      '<div class="field"><label for="pw">Password</label><input class="input" type="password" id="pw" autocomplete="current-password"' + (blocked ? ' disabled' : '') + '><span class="field__err">Enter your password.</span></div>' +
+      '<div class="field"><span class="label" id="otp-l">One-time code</span><div class="otp" role="group" aria-labelledby="otp-l">' +
+        [0, 1, 2, 3, 4, 5].map(function (i) { return '<input class="input" inputmode="numeric" maxlength="1" aria-label="Digit ' + (i + 1) + '" data-otp="' + i + '"' + (blocked ? ' disabled' : '') + '>'; }).join('') +
+      '</div><span class="field__hint">From your authenticator app. Mockup: any 6 digits.</span><span class="field__err">Enter all 6 digits.</span></div>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn btn--primary btn--lg' + (blocked || !allTicked ? ' btn--gated' : '') + '" id="approve"' + (blocked || !allTicked ? ' aria-disabled="true"' : '') + '>Approve and unlock shipping</button>' +
+        '<button type="button" class="btn btn--secondary" id="sendback"' + (blocked && reasons.length ? ' aria-disabled="true"' : '') + '>Send back with a reason</button>' +
+      '</div>';
+    wireApprove(reasons, notReady, allTicked, total - n);
+  }
+
+  function me0() { return P.me || {}; }
+  function logAudit(action, detail, outcome) {
+    var row = { time: (P.today || '') + ' ' + new Date().toTimeString().slice(0, 5), user: (P.me || {}).id, action: action, entity: job.id, detail: detail, outcome: outcome };
+    if (Array.isArray(P.audit)) P.audit.unshift(row);
+  }
+
+  function wireApprove(reasons, notReady, allTicked, left) {
+    var otps = $$('[data-otp]');
+    otps.forEach(function (inp, i) {
+      inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 1); if (inp.value && otps[i + 1]) otps[i + 1].focus(); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !inp.value && otps[i - 1]) otps[i - 1].focus(); });
+      inp.addEventListener('paste', function (e) {
+        var t = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 6);
+        if (t) { e.preventDefault(); t.split('').forEach(function (d, k) { if (otps[k]) otps[k].value = d; }); }
+      });
+    });
+    $('#approve').addEventListener('click', function () {
+      if (reasons.length) { logAudit('Sign-off attempted', 'Refused: ' + (me0().id === job.owner ? 'you ran this job. Maker–checker: the owner cannot sign off.' : 'analyst role cannot sign off.'), 'refused'); UI.toast('REFUSED: maker–checker. The attempt was logged.'); return; }
+      if (notReady) { UI.toast(notReady); return; }
+      if (!allTicked) { UI.toast(left + ' item(s) on "What to look at" not ticked yet.'); var first = $('[data-tick]:not(:checked)'); if (first) first.focus(); return; }
+      var pw = $('#pw'), code = otps.map(function (o) { return o.value; }).join('');
+      pw.closest('.field').classList.toggle('is-error', !pw.value);
+      otps[0].closest('.field').classList.toggle('is-error', code.length !== 6);
+      if (!pw.value) { pw.focus(); return; }
+      if (code.length !== 6) { (otps.find(function (o) { return !o.value; }) || otps[0]).focus(); return; }
+      var groups = lookItems(job), sum = groups.filter(function (g) { return g.items.length; }).map(function (g) { return g.items.length + ' ' + g.title.toLowerCase(); }).join(', ');
+      UI.modal('<div class="modal__panel"><div class="modal__head"><h2 class="modal__title">Approve ' + esc(job.id) + '?</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+        '<div class="modal__body"><p>Your approval covers: ' + esc(sum || 'no flagged items') + '. Confidence: ' + conf(job.confidence) + '</p><p>Shipping deploys the dashboard behind a login, exports the playbook, and prepares the client email draft for you to send.</p></div>' +
+        '<div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" id="ap-go">Approve</button></div></div>');
+      setTimeout(function () {
+        var go = document.getElementById('ap-go'); if (!go) return;
+        go.addEventListener('click', function () { st().decided = 'approved'; logAudit('Signed off', 'Password + one-time code. Reviewer is not the owner.', 'ok'); UI.closeModal(); render(); UI.toast('Approved. Shipping unlocked for ' + job.id + '.'); });
+      }, 0);
+    });
+    $('#sendback').addEventListener('click', function () {
+      if (reasons.length) { UI.toast('REFUSED: only the reviewer can send this back.'); return; }
+      var opts = (job.steps || []).filter(function (s) { return s.n >= 5 && s.n <= 13; }).map(function (s) { return '<option value="' + s.n + '">' + s.n + ' · ' + esc(stepName(s.n)) + '</option>'; }).join('') ||
+        [5, 9, 10, 11, 12, 13].map(function (n) { return '<option value="' + n + '">' + n + ' · ' + esc(stepName(n)) + '</option>'; }).join('');
+      UI.modal('<div class="modal__panel"><div class="modal__head"><h2 class="modal__title">Send back with a reason</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+        '<div class="modal__body"><div class="field"><label for="sb-step">Return to step</label><select class="select" id="sb-step">' + opts + '</select></div>' +
+        '<div class="field"><label for="sb-why">Reason <span class="field__req">required</span></label><textarea class="textarea" id="sb-why" placeholder="What must change before you approve?"></textarea><span class="field__err">Write at least 10 characters.</span></div></div>' +
+        '<div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" id="sb-go">Send back</button></div></div>');
+      setTimeout(function () {
+        var go = document.getElementById('sb-go'); if (!go) return;
+        go.addEventListener('click', function () {
+          var why = document.getElementById('sb-why');
+          if (why.value.trim().length < 10) { why.closest('.field').classList.add('is-error'); why.focus(); return; }
+          var s = st(); s.decided = 'sent_back'; s.backTo = document.getElementById('sb-step').value; s.reason = why.value.trim();
+          logAudit('Sent back', 'To step ' + s.backTo + ': ' + s.reason, 'ok');
+          UI.closeModal(); render(); UI.toast('Sent back to step ' + s.backTo + '. ' + uname(job.owner) + ' is notified.');
+        });
+      }, 0);
+    });
+  }
+
+  document.addEventListener('change', function (e) {
+    var t = e.target.closest && e.target.closest('[data-tick]');
+    if (!t) return;
+    st().ticks[t.getAttribute('data-tick')] = t.checked;
+    var id = t.id; render();
+    var again = document.getElementById(id); if (again) again.focus();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open]');
+    if (b) UI.toast('Opens the rendered ' + b.getAttribute('data-open') + ' for ' + job.id + ' (mockup).');
+  });
+  document.addEventListener('ui:role', render);
+  render();
+});
+</script>
+</body>
+</html>

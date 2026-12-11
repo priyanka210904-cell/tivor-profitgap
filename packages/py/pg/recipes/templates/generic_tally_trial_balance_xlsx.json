@@ -1,0 +1,145 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-trial-balance-xlsx-A",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "trial_balance",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime Trial Balance exported to Excel, condensed (each group or ledger listed once, never a group and its ledgers both): title lines, then Particulars | Debit | Credit (or Particulars | Closing Balance above a Debit | Credit line), the lines, and a Grand Total line that gives the total debit and credit (synthetic samples only, not yet checked against a real export)",
+   "doc_type": "trial_balance",
+   "header_regex": "(?i)^(particulars)?,debit,credit$"
+  },
+  "sign": {
+   "convention": "dr_cr_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "account": {
+    "col": {
+     "header_regex": "(?i)^(particulars)?$",
+     "nth": "1"
+    }
+   },
+   "debit": {
+    "col": {
+     "header_regex": "(?i)^debit$"
+    }
+   },
+   "credit": {
+    "col": {
+     "header_regex": "(?i)^credit$"
+    }
+   }
+  },
+  "control_rows": [
+   {
+    "name": "grand_total",
+    "when": {
+     "account_regex": "(?i)^grand total$"
+    },
+    "fields": {
+     "total_debit": "debit",
+     "total_credit": "credit"
+    },
+    "foots": "all"
+   }
+  ],
+  "row_classes": [
+   {
+    "class": "header",
+    "when": {
+     "all": [
+      {
+       "field": "debit",
+       "op": "empty"
+      },
+      {
+       "field": "credit",
+       "op": "empty"
+      }
+     ]
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ]
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-trial-balance-xlsx-B",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "trial_balance",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime Trial Balance exported to Excel, condensed (reader B)",
+   "doc_type": "trial_balance",
+   "header_regex": "(?i)debit\\s*,\\s*credit\\s*$"
+  },
+  "sign": {
+   "convention": "dr_cr_columns",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "account": {
+    "col": 1
+   },
+   "debit": {
+    "col": {
+     "header_regex": "(?i)^\\s*debit\\b"
+    }
+   },
+   "credit": {
+    "col": {
+     "header_regex": "(?i)^\\s*credit\\b"
+    }
+   }
+  },
+  "control_rows": [
+   {
+    "name": "totals",
+    "when": {
+     "row_text_regex": "(?i)^\\s*grand\\s+total\\s*,"
+    },
+    "fields": {
+     "total_debit": "debit",
+     "total_credit": "credit"
+    },
+    "foots": "rollup"
+   }
+  ],
+  "row_classes": [
+   {
+    "class": "header",
+    "when": {
+     "all": [
+      {
+       "field": "credit",
+       "op": "empty"
+      },
+      {
+       "field": "debit",
+       "op": "empty"
+      }
+     ]
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ]
+ }
+}

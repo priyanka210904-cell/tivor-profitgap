@@ -1,0 +1,12 @@
+{
+  "doc": "fx_general_ledger.xlsx",
+  "checks": [
+    "account_totals",
+    "account_beginning_plus_sum_eq_ending",
+    "running_balance_chain"
+  ],
+  "crosscheck": [
+    "pl_vs_gl_by_month"
+  ],
+  "exact": false
+}

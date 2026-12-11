@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/js/*"
+allowBuilds:
+  esbuild: false
+# Panel C20 (owner, 2026-12-01): packages published less than two weeks before the install are pinned to their
+# previous release.
+overrides:
+  jose: 6.2.17
+  cross-spawn: 7.0.6
+  pkce-challenge: 5.0.1

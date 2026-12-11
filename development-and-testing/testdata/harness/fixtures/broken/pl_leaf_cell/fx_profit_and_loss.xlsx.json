@@ -1,0 +1,76 @@
+{
+  "doc": "fx_profit_and_loss.xlsx",
+  "status": "extracted",
+  "doc_type": "profit_and_loss",
+  "records": [
+    {
+      "section": "income",
+      "label": "4000 Sales",
+      "period_cents": [
+        211050,
+        41178
+      ],
+      "total_cents": 252128
+    },
+    {
+      "section": "cogs",
+      "label": "5000 Cost of Goods Sold",
+      "period_cents": [
+        60000,
+        25000
+      ],
+      "total_cents": 85000
+    },
+    {
+      "section": "expenses",
+      "label": "6120 Wages",
+      "period_cents": [
+        300000,
+        310000
+      ],
+      "total_cents": 610000
+    },
+    {
+      "section": "expenses",
+      "label": "6320 Water",
+      "period_cents": [
+        0,
+        1899
+      ],
+      "total_cents": 1899
+    },
+    {
+      "section": "other_expenses",
+      "label": "7000 Interest Expense",
+      "period_cents": [
+        2750,
+        0
+      ],
+      "total_cents": 2750
+    }
+  ],
+  "controls": {
+    "periods": [
+      "Jan 2023",
+      "Feb 2023"
+    ],
+    "net_income_period_cents": [
+      -151800,
+      -295721
+    ],
+    "net_income_total_cents": -447521,
+    "section_totals": {
+      "income": 252128,
+      "cogs": 85000,
+      "expenses": 611899,
+      "other_expenses": 2750
+    }
+  },
+  "flags": [
+    {
+      "code": "text_cells",
+      "detail": "Net Other Income cells stored as text; converted"
+    }
+  ],
+  "expected_flags": []
+}

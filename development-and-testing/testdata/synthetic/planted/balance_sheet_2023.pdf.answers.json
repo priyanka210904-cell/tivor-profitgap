@@ -1,0 +1,136 @@
+{
+  "doc": "balance_sheet_2023.pdf",
+  "doc_type": "balance_sheet",
+  "submission_file": "balance_sheet_2023.pdf.submission.json",
+  "control_doc": false,
+  "n_errors": 4,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M10",
+      "description": "decimal slip x10 or /10",
+      "record_indices": [
+        7
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 34302,
+      "after": 3430,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "section_liabilities",
+        "bs_vs_gl_ending"
+      ],
+      "record_keys_submission": [
+        [
+          "2100",
+          3430
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2100",
+          34302
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M3",
+      "description": "transpose two digits of an amount",
+      "record_indices": [
+        8
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 4000000,
+      "after": 400000,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "section_liabilities",
+        "bs_vs_gl_ending"
+      ],
+      "record_keys_submission": [
+        [
+          "2300",
+          400000
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2300",
+          4000000
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        2
+      ],
+      "field": [
+        "label",
+        null
+      ],
+      "before": "1200 Accounts Receivable (A/R)",
+      "after": "1200 Misc Accounts Receivable (A/R)",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "1200",
+          6384165
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "1200",
+          6384165
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        5
+      ],
+      "field": [
+        "label",
+        null
+      ],
+      "before": "1510 Accumulated Depreciation",
+      "after": "1510 Misc Accumulated Depreciation",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "1510",
+          -3400004
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "1510",
+          -3400004
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "section_liabilities",
+    "bs_vs_gl_ending"
+  ]
+}

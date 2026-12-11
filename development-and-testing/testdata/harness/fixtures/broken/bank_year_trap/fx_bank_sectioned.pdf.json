@@ -1,0 +1,110 @@
+{
+  "doc": "fx_bank_sectioned.pdf",
+  "status": "extracted",
+  "doc_type": "bank_statement",
+  "records": [
+    {
+      "date": "2023-12-28",
+      "description": "Deposit Orig CO Name:Square Inc Trace#:021000021",
+      "amount_cents": 152000,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-28",
+      "description": "Card Purchase 12/27 Restaurant Depot 207-883-3300 ME Card 4417",
+      "amount_cents": -23455,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-29",
+      "description": "Check",
+      "amount_cents": -100000,
+      "group": "checks_paid",
+      "check_number": "1042",
+      "balance_cents": null
+    },
+    {
+      "date": "2023-12-29",
+      "description": "12/29 Online Payment 11223344556 To Central Maine Power",
+      "amount_cents": -81234,
+      "group": "electronic_withdrawals",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-02",
+      "description": "Deposit Orig CO Name:Square Inc",
+      "amount_cents": 99999,
+      "group": "deposits_and_additions",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2023-01-03",
+      "description": "Check",
+      "amount_cents": -45000,
+      "group": "checks_paid",
+      "check_number": "1044",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-03",
+      "description": "Monthly Service Fee",
+      "amount_cents": -1500,
+      "group": "fees",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-01-05",
+      "description": "Wire Fee",
+      "amount_cents": -2500,
+      "group": "fees",
+      "check_number": null,
+      "balance_cents": null
+    }
+  ],
+  "controls": {
+    "opening_balance_cents": 500000,
+    "closing_balance_cents": 498310,
+    "group_totals": {
+      "deposits_and_additions": 251999,
+      "electronic_withdrawals": -104689,
+      "checks_paid": -145000,
+      "fees": -4000
+    },
+    "daily_balances": [
+      {
+        "date": "2023-12-28",
+        "balance_cents": 628545
+      },
+      {
+        "date": "2023-12-29",
+        "balance_cents": 447311
+      },
+      {
+        "date": "2024-01-02",
+        "balance_cents": 547310
+      },
+      {
+        "date": "2024-01-03",
+        "balance_cents": 500810
+      },
+      {
+        "date": "2024-01-05",
+        "balance_cents": 498310
+      }
+    ]
+  },
+  "flags": [
+    {
+      "code": "check_gap",
+      "detail": "check 1043 not on statement (gap marked *)"
+    }
+  ],
+  "expected_flags": []
+}

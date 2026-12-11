@@ -1,0 +1,51 @@
+{
+  "doc": "fx_ap_ledger.docx",
+  "status": "extracted",
+  "doc_type": "account_ledger",
+  "records": [
+    {
+      "date": "2023-01-12",
+      "ref": "PUR-7801",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 412000
+    },
+    {
+      "date": "2023-02-10",
+      "ref": "PMT-2201",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 612000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-03-03",
+      "ref": "PUR-7802",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 341250
+    },
+    {
+      "date": "2023-04-01",
+      "ref": "PMT-2202",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 200000,
+      "credit_cents": 0
+    }
+  ],
+  "controls": {
+    "balance_side_positive": "Cr",
+    "opening_balance_cents": 612000,
+    "closing_balance_cents": 553250,
+    "total_debit_cents": 812000,
+    "total_credit_cents": 753250
+  },
+  "flags": [
+    {
+      "code": "paragraph_transaction",
+      "detail": "03/03/2023 PUR-7802 3,412.50 found in a paragraph between tables"
+    }
+  ],
+  "expected_flags": [
+    "transaction PUR-7802 3,412.50 in a paragraph outside the tables"
+  ]
+}

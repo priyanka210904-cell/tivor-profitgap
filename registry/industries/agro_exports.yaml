@@ -1,0 +1,351 @@
+# registry/industries/agro_exports.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/agro_exports.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/agro_exports.js (structure; sample data only), docs/80-industries/agro_exports.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: agro_exports
+label: "Agro & food exports"
+version: 1
+research: "docs/80-industries/agro_exports.md"
+design_spec: "design/dashboards/specs/agro_exports.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Exporter Pvt Ltd"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [consumer]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["export", "exporter", "exports", "agro", "gherkin", "spice", "spices", "rice", "cashew", "tea", "coffee", "seafood", "pulses", "produce"]
+  fallback: generic
+
+look:
+  layout: classic
+  motif:
+    pattern: diagonal-hatch
+    pattern_drawn_as: hatch     # design/dashboards/assets/modules.js motifName()
+    glyph: ship
+    glyph_drawn_as: ship
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: timeline
+    modules: [agro_exports.shipment_timeline]
+    spec_heroes: [s_lot_timeline, s_cash_timeline, s_buyer_timeline]   # the sample questions' heroes in the design spec
+    why: "Exporters live between order, shipment and money received; one bar per lot, shipment or buyer shows where the days and the money go."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "tonne"
+  units: "tonnes"
+  shipment: "shipment"
+  shipments: "shipments"
+  lot: "lot"
+  lots: "lots"
+  container: "container"
+  buyer: "buyer"
+  customer: "buyer"
+  customers: "buyers"
+  item: "product"
+  items: "products"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  # U-RND-04 (ledger D-62, R-097; owner 2026-12-02, U4-1): the after-interest result on both bases, cash received
+  # first and invoiced second. od-1203-1 (owner 2026-12-03): one tile, cash as its figure and invoiced as its second
+  # line, so the pack keeps 4 to 6 key numbers (DTP-07). When the cash figure is not measurable the invoiced figure
+  # stands alone in this tile's place (V-03); pl_after_interest stays the profit bridge's measure.
+  - metric: after_interest_cash
+    status: exists
+    label: "Profit after interest (cash received)"
+    definition: "Money received from customers (matched receipts only) − operating spend − interest paid"
+    spec_id: k_profit
+    second:
+      metric: after_interest_invoiced
+      label: "Profit after interest (invoiced)"
+      definition: "Sales invoiced − operating spend − interest paid"
+  - metric: revenue_invoiced
+    status: exists
+    label: "Export sales"
+    definition: "Invoice value of shipments made in the period"
+    spec_id: k_sales
+  - metric: contribution_per_unit
+    status: new
+    label: "Margin a tonne"
+    definition: "(Sales − produce, processing and freight) ÷ tonnes shipped"
+    spec_id: k_margin_t
+  - metric: weight_loss_pct
+    status: new
+    label: "Weight lost"
+    definition: "(Tonnes bought − shipped − by-products sold) ÷ tonnes bought"
+    spec_id: k_loss
+  - metric: days_shipment_to_cash
+    status: new
+    label: "Days to money"
+    definition: "Shipping date to money received, weighted by value"
+    spec_id: k_days
+  - metric: incentives_pending
+    status: new
+    label: "Incentives not yet received"
+    definition: "RoDTEP and drawback earned on the period's shipments, not yet in the bank"
+    spec_id: k_incent
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: timeline
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_lot_timeline, module: agro_exports.shipment_timeline, type: timeline, hero: true, params: {per: lot}}
+  - {section: s_cash_timeline, module: agro_exports.shipment_timeline, type: timeline, hero: true, params: {per: shipment}}
+  - {section: s_buyer_timeline, module: agro_exports.shipment_timeline, type: timeline, hero: true, params: {per: buyer}}
+  - {section: s_profit_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: pl_after_interest}}
+  - {section: s_ladder, module: base.margin_ladder, type: ladder, params: {per_unit: unit}}
+  - {section: s_price_spread, module: lib.metric_trend, type: line, params: {measure: [selling_price_per_unit, buying_price_per_unit], grain: month}}
+  - {section: s_loss_bullet, module: lib.target_bullet, type: bullet, params: {measure: weight_loss_pct, dimension: product, target_basis: allowance}}
+  - {section: s_demurrage, module: lib.ranked_by_reason, type: hbars, params: {measure: demurrage_detention_cost, dimension: cause}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: market}}
+  - {section: s_cash_months, module: base.revenue_vs_cash, type: bars}
+  - {section: s_discrepancies, module: lib.ranked_by_reason, type: hbars, params: {measure: documents_returned_count, dimension: reason}}
+  - {section: s_incentive_funnel, module: lib.stage_funnel, type: funnel, params: {measure: incentives_earned, stages: [earned, claimed, approved, received]}}
+  - {section: s_buyer_margin, module: lib.ranked_by_party, type: hbars, params: {measure: contribution_per_unit, dimension: buyer}}
+  - {section: s_flow, module: lib.sales_flow, type: flow}
+  - {section: s_buyer_table, module: lib.scorecard_table, type: table, params: {dimension: buyer}}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.sources_uses, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.cash_bridge, lib.monthly_in_out, lib.bank_vs_safe_level, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: sales_register
+    label: "Sales register"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Tally PDF", "Tally Excel export"]
+    why: null
+    unlocks: [agro_exports.shipment_timeline]
+  - record_id: purchase_register
+    label: "Purchase register (with kg)"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally PDF", "Excel export"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements_all_accounts
+    label: "Bank statements, all accounts (including export collection and packing credit)"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["Bank PDF", "Bank Excel or CSV download"]
+    why: null
+    unlocks: [agro_exports.shipment_timeline]
+  - record_id: shipping_bills
+    label: "Shipping bills"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Customs portal download (Excel)", "PDF copies"]
+    why: null
+    unlocks: [agro_exports.shipment_timeline]
+  - record_id: bills_of_lading
+    label: "Bills of lading"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF copies", "Forwarder's shipment list (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: bank_realisation_ebrc
+    label: "Bank realisation / eBRC"
+    doc_types: []
+    period: job_scope
+    priority: required
+    two_versions: ["DGFT eBRC download", "Bank advices (PDF)"]
+    why: null
+    unlocks: [agro_exports.shipment_timeline]
+  - record_id: incentive_register
+    label: "Incentive register (RoDTEP, drawback)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Your Excel register", "Portal claim-status download"]
+    why: null
+    unlocks: []
+  - record_id: letter_of_credit_presentations_and_discrepancy_a
+    label: "Letter-of-credit presentations and discrepancy advices"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Bank advices (PDF)", "Bank charges ledger (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: weighbridge_slips
+    label: "Weighbridge slips"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Scans (PDF)", "Weighbridge software export (CSV)"]
+    why: null
+    unlocks: []
+  - record_id: stock_counts
+    label: "Stock counts (start and end of year, monthly if any)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Signed count sheets (PDF)", "Stock register (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: debtors_and_creditors_ageing
+    label: "Debtors and creditors ageing"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally PDF", "Tally Excel"]
+    why: null
+    unlocks: []
+  - record_id: costing_sheets_by_buyer_or_product
+    label: "Costing sheets by buyer or product"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF printout signed off"]
+    why: null
+    unlocks: []
+  - record_id: shipping_line_and_forwarder_invoices
+    label: "Shipping-line and forwarder invoices"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Forwarder statement (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: quality_claims_and_test_reports
+    label: "Quality claims and test reports"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Claim letters (PDF)", "Lab reports (PDF) and buyer debit notes (Excel)"]
+    why: null
+    unlocks: []
+  - record_id: loan_statements
+    label: "Loan statements (packing credit, term loans)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists agro_exports, and agro_exports is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Buyer concentration"
+      metric_text: "Top buyer sales ÷ sales"
+      threshold_text: "> 25%"
+      why: "One buyer's delay or loss moves a quarter of income (sample: 32.1%)"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Market concentration"
+      metric_text: "One region's sales ÷ sales"
+      threshold_text: "> 45%"
+      why: "Policy or price shocks in one region (sample: Gulf 49.5%)"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Realisation deadline"
+      metric_text: "Export invoices unpaid more than 9 months after shipping"
+      threshold_text: "> ₹0"
+      why: "The 15-month limit [6]; early action keeps the bank and the buyer on side"
+      sources: ["https://www.taxmann.com/post/blog/rbi-extends-the-time-period-for-realisation-of-full-export-from-9-to-15-months"]
+      related_rule: rr_export_proceeds_ageing
+      status: related_rule_exists
+    - name: "Small-supplier payments"
+      metric_text: "Owed to micro and small suppliers (manufacturers or service providers) for more than 45 days at year end"
+      threshold_text: "> ₹0"
+      why: "Not tax-deductible until paid [7]"
+      sources: ["https://taxguru.in/income-tax/applicability-provisions-section-43bh-income-tax-act-1961.html"]
+      related_rule: rr_msme_supplier_late
+      status: related_rule_exists
+    - name: "Unfiled incentives"
+      metric_text: "Incentives earned with no claim filed after 30 days"
+      threshold_text: "> ₹0"
+      why: "Easiest cash to recover"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Demurrage share"
+      metric_text: "Demurrage and detention ÷ freight"
+      threshold_text: "> 10%"
+      why: "Usually a process delay, not a market price (sample: 12.5%)"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Interest burden"
+      metric_text: "Interest ÷ margin after overheads"
+      threshold_text: "> 50%"
+      why: "The business works mainly for the bank (sample: 70%)"
+      sources: []
+      related_rule: rr_interest_burden
+      status: related_rule_exists
+    - name: "Document errors"
+      metric_text: "Presentations returned ÷ presentations"
+      threshold_text: "> 50%"
+      why: "Delays cash and adds fees [1]"
+      sources: ["https://library.iccwbo.org//content//tfb//BRIEFINGS//20220627_TA_Briefing_No3_reducing_discrepancy_rates.pdf"]
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/agro_exports.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: pl_after_interest, status: exists, seen_in: [s_profit_bridge, k_profit]}
+  - {id: revenue_invoiced, status: exists, seen_in: [k_sales]}
+  - {id: contribution_per_unit, status: new, seen_in: [s_buyer_margin, k_margin_t]}
+  - {id: weight_loss_pct, status: new, seen_in: [s_loss_bullet, k_loss]}
+  - {id: days_shipment_to_cash, status: new, seen_in: [k_days]}
+  - {id: incentives_pending, status: new, seen_in: [k_incent]}
+  - {id: selling_price_per_unit, status: new, seen_in: [s_price_spread]}
+  - {id: buying_price_per_unit, status: new, seen_in: [s_price_spread]}
+  - {id: demurrage_detention_cost, status: new, seen_in: [s_demurrage]}
+  - {id: documents_returned_count, status: new, seen_in: [s_discrepancies]}
+  - {id: incentives_earned, status: new, seen_in: [s_incentive_funnel]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: days_shipment_to_cash
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

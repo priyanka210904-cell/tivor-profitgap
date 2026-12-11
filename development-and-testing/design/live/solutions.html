@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions · Tivor Live</title>
+<meta name="description" content="Tivor Live Solutions: Build with Tivor. Confirmed ways to fix a recurring problem for good, explained gently in eight parts, with an interactive projection and realised versus projected results for built ones.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="../dashboards/assets/dashboards.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+<!-- The projection widget is shared with the dashboards (design/dashboards/assets/projection.js: safe calculator, no eval). -->
+<script src="../dashboards/assets/projection.js"></script>
+<!-- The solution stories come from the same dashboard spec files. They register with PGD.add; this page only collects them. -->
+<script>window.PGD = window.PGD || {}; window.PGD.specs = window.PGD.specs || {}; if (!window.PGD.add) { window.PGD.add = function (s) { if (s && s.id) { window.PGD.specs[s.id] = s; } }; }</script>
+<script src="../dashboards/specs/manufacturing.js"></script>
+<script src="../dashboards/specs/wholesale.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the solutions</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var KIND = { software: 'Software', ai_assistant: 'AI assistant', automation: 'Automation', hardware: 'Sensor / hardware', sensor: 'Sensor / hardware', connection: 'Connection to your systems', integration: 'Connection to your systems' };
+  var CHOICE = {};
+  var PJ = null;
+
+  function spec(d) { return (window.PGD && window.PGD.specs && window.PGD.specs[d.pack.spec]) || null; }
+  function solution(d) {
+    var s = spec(d);
+    var sol = s && s.solutions ? s.solutions[d.solutions.newSpecId] : null;
+    if (!sol) { return null; }
+    var c = JSON.parse(JSON.stringify(sol));
+    if (c.projection) {
+      c.projection.note = 'Projection, not a promise. Worked out from your verified ' + s.period.current + ' numbers, as checked on ' + d.asOf.split(',')[0] + ', and the assumptions listed. Move the sliders to test your own view.';
+    }
+    return c;
+  }
+  function part(n, title, body) {
+    return '<section class="so-part" aria-labelledby="sp-' + n + '"><span class="so-part__n" aria-hidden="true">' + n + '</span><div class="so-part__b"><h3 class="so-part__h" id="sp-' + n + '">' + esc(title) + '</h3>' + body + '</div></section>';
+  }
+  function proofList(list) { return LV.proof((list || []).map(function (p) { return { fig: p.figure, where: p.where }; })); }
+
+  function story(d, sol) {
+    var S = d.solutions, b = sol.build || {};
+    var ch = CHOICE[d.id];
+    return '<article class="lv-card lv-card--strong" aria-labelledby="sol-h">' +
+      '<p class="lv-eyebrow">The problem first</p>' +
+      '<h2 class="lv-h2" id="sol-h">' + esc(sol.problem) + '</h2>' +
+      '<div class="lv-card lv-card--sunken"><p class="lv-h3">Why you are seeing this now</p><ul class="lv-ticks">' +
+        '<li>The problem has been on your screens since ' + esc(S.newVisibleSince) + ' (' + esc(S.newDays) + ').</li>' +
+        '<li>The fix without software is in your plan: ' + esc(S.newManual) + '.</li>' +
+        '<li>A separate check, done a different way, confirmed the story follows your numbers and is told in order.</li>' +
+        '<li>Tivor engineering confirmed they can build it on ' + esc(b.confirmed_on) + '.</li></ul></div>' +
+      '<div class="so-story">' +
+      part(1, 'Why this keeps happening', '<p>' + esc(sol.why_it_keeps_happening.text) + '</p>' + proofList(sol.why_it_keeps_happening.proof)) +
+      part(2, 'What waiting costs', '<p>' + esc(sol.cost_of_waiting.text) + '</p><p class="lv-h3">' + LV.fig(sol.cost_of_waiting.figure, sol.cost_of_waiting.tag) + ' <span class="lv-small lv-ink2">over the next 12 months</span></p><p class="lv-small lv-ink2">Worked out by code: ' + esc(sol.cost_of_waiting.basis) + '.</p>') +
+      part(3, 'What you can do without any software', '<ul class="lv-bul">' + sol.without_software.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="lv-small lv-ink2">The plan works without us. These steps are already in your Plan.</p>') +
+      part(4, 'How software and AI would handle it', '<p class="lv-h3">' + esc(sol.name) + '</p><div class="so-kinds">' + sol.kinds.map(function (k) { return '<span class="lv-pill">' + esc(KIND[k] || k) + '</span>'; }).join('') + '</div>' +
+        '<ul class="lv-bul">' + sol.what_it_does.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<div class="so-ba"><div>' + esc(sol.before) + '</div><div>' + esc(sol.after) + '</div></div>') +
+      part(5, 'See the difference for your business', '<div class="so-proj"><div class="pgd-proj" id="so-proj"></div></div>') +
+      part(6, 'We can build this', '<p>' + LV.st('ok', 'Confirmed by ' + (b.confirmed_by || 'Tivor engineering') + ' on ' + b.confirmed_on) + '</p>' +
+        '<ul class="lv-lines"><li><span>Time to go live</span><span>' + esc(b.weeks) + '</span></li></ul><p class="lv-small lv-ink2">Tivor engineering has checked this and can build it. The price comes with your quote.</p>' +
+        '<p class="lv-small"><b>What is included:</b></p><ul class="lv-bul">' + (b.includes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<p class="lv-small lv-ink2">If built, it arrives as an update to this site in your maintenance window. Any new data it collects passes the same checks before any screen uses it.</p>') +
+      part(7, 'A fair note', '<p>' + esc(sol.fair_note || 'Tivor builds this. The plan above works without it. Software makes the fixes stick and saves staff time. You’re free to use any provider.') + '</p>') +
+      part(8, 'Next step', ch ? '<p>' + LV.st(ch[0], ch[1]) + '</p><p class="lv-small lv-ink2">' + esc(ch[2]) + '</p>' :
+        '<div class="lv-actions-row">' + LV.big('Request a quote', 'interest') + '<button type="button" class="lv-link" data-act="notnow">Not now</button></div>' +
+        '<p class="lv-small lv-ink2">This records your interest. The note to Tivor leaves this site only after your site admin approves it, field by field.</p>') +
+      '</div></article>';
+  }
+
+  function liveBlock(d) {
+    var L = d.solutions.live;
+    if (!L) {
+      return '<section class="lv-sec" aria-labelledby="live-h"><h2 class="lv-h2" id="live-h">Built and running</h2><p class="lv-card lv-card--sunken">Nothing built by Tivor is running at this site yet. When something is, this shows what was projected next to what your numbers measure, every month.</p></section>';
+    }
+    return '<section class="lv-sec" aria-labelledby="live-h"><div class="lv-sec__head"><h2 class="lv-h2" id="live-h">Built and running: projected vs measured</h2><span class="lv-small lv-ink2">Since ' + esc(L.golive) + '</span></div>' +
+      '<article class="lv-card"><h3 class="lv-h3">' + esc(L.name) + '</h3><div class="so-kinds">' + L.kinds.map(function (k) { return '<span class="lv-pill lv-pill--soft">' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '<p class="lv-small"><b>The problem:</b> ' + esc(L.problem) + '</p><p class="lv-small lv-ink2">' + esc(L.built) + '. Compared with the ' + esc(L.scenario) + ' view of its projection.</p>' +
+      '<div class="so-rv">' + L.cards.map(function (c) {
+        return '<div><p class="lv-small lv-ink2">' + esc(c.label) + '</p><p class="lv-small">Projected ' + LV.fig(c.projected, 'A') + '</p><p>Measured so far ' + (c.tag ? LV.fig(c.measured, c.tag) : '<b>' + esc(c.measured) + '</b>') + '</p><p class="lv-xs lv-ink2">' + esc(c.note) + '</p></div>';
+      }).join('') + '</div>' +
+      '<div class="so-rvchart" id="rv-chart"></div>' +
+      '<p class="lv-key"><span><i></i>Measured (checked figures)</span><span><i class="d"></i>Projected, ' + esc(L.scenario) + '</span><span><i class="b"></i>Before go-live</span></p>' +
+      '<p class="lv-note"><span class="lv-note__i" aria-hidden="true">!</span><span>Measured change, not proof of cause: other things also changed. We never replace a measured figure with a projected one.</span></p>' +
+      '</article></section>';
+  }
+
+  function render(d) {
+    var sol = solution(d);
+    var main = sol ? story(d, sol)
+      : '<div class="lv-fallback"><b>The solution story could not be loaded.</b> It comes from the shared dashboard files in <code>design/dashboards/specs/</code>. Nothing else on this page depends on it.</div>';
+    return LV.head({ eyebrow: 'Solutions · Build with Tivor', title: 'Ways to fix a problem for good',
+        lede: 'Only for problems that keep coming back while people work on them. Each one starts with the problem and what you can do without software. Only ideas Tivor engineering has confirmed it can build appear here.' }) +
+      main + liveBlock(d) +
+      '<p class="lv-small lv-ink2">At most one new idea a month. An idea you mark “Not now” stays away for 90 days unless the problem gets worse.</p>';
+  }
+
+  function after(d) {
+    var el = document.getElementById('so-proj');
+    var sol = solution(d), s = spec(d);
+    if (el && sol) {
+      if (window.PGDProjection && window.PGDProjection.mount) {
+        try {
+          PJ = window.PGDProjection.mount(el, sol, { currency: s.client.currency, locale: s.client.locale, period: s.period.current });
+        } catch (e) {
+          el.innerHTML = '<p class="lv-fallback">The interactive projection could not start: ' + esc(e.message) + '</p>';
+        }
+      } else {
+        el.innerHTML = '<p class="lv-fallback">The interactive projection is not available here. It uses the shared calculator in <code>design/dashboards/assets/projection.js</code>.</p>';
+      }
+    }
+    drawRv(d);
+  }
+  function drawRv(d) {
+    var L = d.solutions.live, host = document.getElementById('rv-chart');
+    if (!L || !host) { return; }
+    host.innerHTML = LV.lineChart({ width: host.clientWidth, height: 230, labels: L.months, unit: '%', baseline: L.baselinePct, baselineLabel: 'Before: ' + L.baselinePct.toFixed(1) + '%',
+      title: 'Scrap and rework as a share of sales, measured and projected', desc: 'Measured June to September; projected for the next 12 months.',
+      series: [ { name: 'Projected', values: L.projectedPct, style: 'dashed' }, { name: 'Measured', values: L.measuredPct, style: 'solid' } ] });
+  }
+
+  LV.on('interest', function () {
+    var d = LV.data(), sol = solution(d);
+    LV.modal({ title: 'Request a quote', body: '<p><b>' + esc(sol.name) + '</b></p><p>We record your interest. Then a short note for Tivor is prepared. It holds the problem in plain words and what the software would do, and no names of customers, suppliers or staff.</p>' +
+      '<p class="lv-happens"><b>Then:</b> <span>Your site admin sees exactly what will leave this site and approves it with a one-time code. One click; you type nothing. Nothing is bought by pressing this. Tivor replies with a quote at its standard price. Or email info@tivor.us.</span></p>',
+      ok: 'Record my interest', onOk: function () { CHOICE[d.id] = ['ok', 'Interest recorded by ' + d.me.name, 'The note to Tivor is waiting for site admin approval in Admin → What we send to Tivor.']; LV.rerender(); LV.toast('Interest recorded.'); } });
+  });
+  LV.on('notnow', function () {
+    var d = LV.data();
+    LV.reason({ title: 'Not now', label: 'Anything we should know?', ok: 'Not now', onOk: function () { CHOICE[d.id] = ['off', 'Not now', 'We will not show this again for 90 days, unless the problem gets worse than the point recorded with it.']; LV.rerender(); } });
+  });
+  LV.page('solutions', render, { title: 'Solutions', after: after, onResize: function (d) { drawRv(d); if (PJ && PJ.resize) { try { PJ.resize(); } catch (e) { /* ignore */ } } } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "tb_vs_gl_ending": {
+    "pass": true,
+    "detail": "all TB leaves = GL endings",
+    "docs": [
+      "trial_balance_2023.xlsx",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "bs_vs_gl_ending": {
+    "pass": true,
+    "detail": "all BS leaves = GL endings",
+    "docs": [
+      "balance_sheet_2023.pdf",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "bs_net_income_vs_gl": {
+    "pass": true,
+    "detail": "BS net income 102,120.34 vs GL-derived 102,120.34",
+    "docs": [
+      "balance_sheet_2023.pdf",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "bs_net_income_vs_pl": {
+    "pass": true,
+    "detail": "BS net income 102,120.34 vs P&L 102,120.34",
+    "docs": [
+      "balance_sheet_2023.pdf",
+      "profit_and_loss_by_month_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "pl_vs_gl_by_month": {
+    "pass": true,
+    "detail": "all P&L cells = GL monthly activity",
+    "docs": [
+      "profit_and_loss_by_month_2023.xlsx",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "sales_vs_gl_total": {
+    "pass": false,
+    "detail": "\u03a3 register 698,171.70 vs -(GL 4000 activity) 691,583.70",
+    "docs": [
+      "sales_register_2023.xlsx",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "sales_vs_gl_invoices": {
+    "pass": false,
+    "detail": "invoice 1072: register 12,234.25 vs GL 5,646.25",
+    "docs": [
+      "sales_register_2023.xlsx",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  },
+  "sales_vs_gl_dates": {
+    "pass": true,
+    "detail": "dates match GL",
+    "docs": [
+      "sales_register_2023.xlsx",
+      "qb_general_ledger_2023.xlsx"
+    ],
+    "layer": "L3"
+  }
+}

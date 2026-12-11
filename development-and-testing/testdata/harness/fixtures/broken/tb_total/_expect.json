@@ -1,0 +1,9 @@
+{
+  "doc": "fx_trial_balance.xlsx",
+  "checks": [
+    "sum_debit_eq_printed",
+    "debits_eq_credits"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

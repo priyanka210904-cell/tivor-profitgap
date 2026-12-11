@@ -1,0 +1,110 @@
+{
+  "doc": "credit_union_statement_feb2024.docx",
+  "doc_type": "bank_statement",
+  "submission_file": "credit_union_statement_feb2024.docx.submission.json",
+  "control_doc": false,
+  "n_errors": 3,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M6",
+      "description": "shift a date 1-5 days within the period",
+      "record_indices": [
+        10
+      ],
+      "field": [
+        "date",
+        null
+      ],
+      "before": "2024-02-09",
+      "after": "2024-02-07",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-02-07",
+          271400,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-02-09",
+          271400,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M4",
+      "description": "flip a sign",
+      "record_indices": [
+        35
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 212500,
+      "after": -212500,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "opening_plus_sum_eq_closing",
+        "row_balance_chain"
+      ],
+      "record_keys_submission": [
+        [
+          "2024-02-29",
+          -212500,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-02-29",
+          212500,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        25
+      ],
+      "field": [
+        "description",
+        null
+      ],
+      "before": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+      "after": "SHARE DRAFT DRAFT #1043",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-02-22",
+          116734,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-02-22",
+          116734,
+          null
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "opening_plus_sum_eq_closing",
+    "row_balance_chain"
+  ]
+}

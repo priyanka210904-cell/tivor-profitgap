@@ -1,0 +1,648 @@
+Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total
+INV-1001,01/05/2022,Northwind Grocers LLC,Pasta 20x500g,107,case,16.50,"1,765.50","4,159.50"
+INV-1001,01/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,114,case,21.00,"2,394.00",
+INV-1003,01/05/2022,Bluebird Market,Rice 10kg,64,bag,19.00,"1,216.00","8,146.00"
+INV-1003,01/05/2022,Bluebird Market,Olive oil 6x1L,112,case,48.00,"5,376.00",
+INV-1003,01/05/2022,Bluebird Market,Canned tomatoes 24x400g,74,case,21.00,"1,554.00",
+INV-1005,01/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,97,case,16.50,"1,600.50","2,923.50"
+INV-1005,01/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,63,case,21.00,"1,323.00",
+INV-1007,01/05/2022,Maple Street Cafe,Rice 10kg,88,bag,19.00,"1,672.00","7,501.00"
+INV-1007,01/05/2022,Maple Street Cafe,Olive oil 6x1L,62,case,48.00,"2,976.00",
+INV-1007,01/05/2022,Maple Street Cafe,Pasta 20x500g,94,case,16.50,"1,551.00",
+INV-1007,01/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,62,case,21.00,"1,302.00",
+INV-1002,01/20/2022,Northwind Grocers LLC,Rice 10kg,49,bag,19.00,931.00,"5,716.00"
+INV-1002,01/20/2022,Northwind Grocers LLC,Olive oil 6x1L,57,case,48.00,"2,736.00",
+INV-1002,01/20/2022,Northwind Grocers LLC,Pasta 20x500g,44,case,16.50,726.00,
+INV-1002,01/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,63,case,21.00,"1,323.00",
+INV-1004,01/20/2022,Bluebird Market,Rice 10kg,43,bag,19.00,817.00,"6,439.00"
+INV-1004,01/20/2022,Bluebird Market,Olive oil 6x1L,69,case,48.00,"3,312.00",
+INV-1004,01/20/2022,Bluebird Market,Canned tomatoes 24x400g,110,case,21.00,"2,310.00",
+INV-1006,01/20/2022,Cedar Lane Foods Inc,Rice 10kg,97,bag,19.00,"1,843.00","8,831.50"
+INV-1006,01/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,89,case,16.50,"1,468.50",
+INV-1006,01/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,115,case,48.00,"5,520.00",
+INV-1008,01/20/2022,Maple Street Cafe,Pasta 20x500g,42,case,16.50,693.00,"9,363.00"
+INV-1008,01/20/2022,Maple Street Cafe,Olive oil 6x1L,112,case,48.00,"5,376.00",
+INV-1008,01/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,70,case,21.00,"1,470.00",
+INV-1008,01/20/2022,Maple Street Cafe,Rice 10kg,96,bag,19.00,"1,824.00",
+INV-1009,02/05/2022,Northwind Grocers LLC,Rice 10kg,114,bag,19.00,"2,166.00","7,762.50"
+INV-1009,02/05/2022,Northwind Grocers LLC,Olive oil 6x1L,68,case,48.00,"3,264.00",
+INV-1009,02/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,71,case,21.00,"1,491.00",
+INV-1009,02/05/2022,Northwind Grocers LLC,Pasta 20x500g,51,case,16.50,841.50,
+INV-1011,02/05/2022,Bluebird Market,Canned tomatoes 24x400g,87,case,21.00,"1,827.00","8,723.00"
+INV-1011,02/05/2022,Bluebird Market,Rice 10kg,80,bag,19.00,"1,520.00",
+INV-1011,02/05/2022,Bluebird Market,Olive oil 6x1L,112,case,48.00,"5,376.00",
+INV-1013,02/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,96,case,21.00,"2,016.00","6,105.00"
+INV-1013,02/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,46,case,48.00,"2,208.00",
+INV-1013,02/05/2022,Cedar Lane Foods Inc,Rice 10kg,99,bag,19.00,"1,881.00",
+INV-1015,02/05/2022,Maple Street Cafe,Rice 10kg,69,bag,19.00,"1,311.00","5,985.00"
+INV-1015,02/05/2022,Maple Street Cafe,Olive oil 6x1L,63,case,48.00,"3,024.00",
+INV-1015,02/05/2022,Maple Street Cafe,Pasta 20x500g,100,case,16.50,"1,650.00",
+INV-1010,02/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,46,case,21.00,966.00,"6,342.00"
+INV-1010,02/20/2022,Northwind Grocers LLC,Olive oil 6x1L,112,case,48.00,"5,376.00",
+INV-1012,02/20/2022,Bluebird Market,Olive oil 6x1L,102,case,48.00,"4,896.00","10,436.50"
+INV-1012,02/20/2022,Bluebird Market,Rice 10kg,106,bag,19.00,"2,014.00",
+INV-1012,02/20/2022,Bluebird Market,Canned tomatoes 24x400g,87,case,21.00,"1,827.00",
+INV-1012,02/20/2022,Bluebird Market,Pasta 20x500g,103,case,16.50,"1,699.50",
+INV-1014,02/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,47,case,21.00,987.00,"2,719.50"
+INV-1014,02/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,105,case,16.50,"1,732.50",
+INV-1016,02/20/2022,Maple Street Cafe,Pasta 20x500g,106,case,16.50,"1,749.00","9,899.00"
+INV-1016,02/20/2022,Maple Street Cafe,Olive oil 6x1L,85,case,48.00,"4,080.00",
+INV-1016,02/20/2022,Maple Street Cafe,Rice 10kg,86,bag,19.00,"1,634.00",
+INV-1016,02/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,116,case,21.00,"2,436.00",
+INV-1017,03/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,60,case,21.00,"1,260.00","8,722.00"
+INV-1017,03/05/2022,Northwind Grocers LLC,Pasta 20x500g,52,case,16.50,858.00,
+INV-1017,03/05/2022,Northwind Grocers LLC,Olive oil 6x1L,98,case,48.00,"4,704.00",
+INV-1017,03/05/2022,Northwind Grocers LLC,Rice 10kg,100,bag,19.00,"1,900.00",
+INV-1019,03/05/2022,Bluebird Market,Pasta 20x500g,72,case,16.50,"1,188.00","2,112.00"
+INV-1019,03/05/2022,Bluebird Market,Canned tomatoes 24x400g,44,case,21.00,924.00,
+INV-1021,03/05/2022,Cedar Lane Foods Inc,Rice 10kg,109,bag,19.00,"2,071.00","6,823.00"
+INV-1021,03/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,99,case,48.00,"4,752.00",
+INV-1023,03/05/2022,Maple Street Cafe,Rice 10kg,71,bag,19.00,"1,349.00","6,173.00"
+INV-1023,03/05/2022,Maple Street Cafe,Olive oil 6x1L,83,case,48.00,"3,984.00",
+INV-1023,03/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,40,case,21.00,840.00,
+INV-1018,03/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,62,case,21.00,"1,302.00","3,232.50"
+INV-1018,03/20/2022,Northwind Grocers LLC,Pasta 20x500g,117,case,16.50,"1,930.50",
+INV-1020,03/20/2022,Bluebird Market,Canned tomatoes 24x400g,45,case,21.00,945.00,"8,132.00"
+INV-1020,03/20/2022,Bluebird Market,Olive oil 6x1L,67,case,48.00,"3,216.00",
+INV-1020,03/20/2022,Bluebird Market,Pasta 20x500g,114,case,16.50,"1,881.00",
+INV-1020,03/20/2022,Bluebird Market,Rice 10kg,110,bag,19.00,"2,090.00",
+INV-1022,03/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,98,case,16.50,"1,617.00","3,213.00"
+INV-1022,03/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,76,case,21.00,"1,596.00",
+INV-1024,03/20/2022,Maple Street Cafe,Pasta 20x500g,120,case,16.50,"1,980.00","10,816.00"
+INV-1024,03/20/2022,Maple Street Cafe,Olive oil 6x1L,93,case,48.00,"4,464.00",
+INV-1024,03/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,115,case,21.00,"2,415.00",
+INV-1024,03/20/2022,Maple Street Cafe,Rice 10kg,103,bag,19.00,"1,957.00",
+INV-1025,04/05/2022,Northwind Grocers LLC,Pasta 20x500g,113,case,16.50,"1,864.50","3,040.50"
+INV-1025,04/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,56,case,21.00,"1,176.00",
+INV-1027,04/05/2022,Bluebird Market,Rice 10kg,117,bag,19.00,"2,223.00","3,196.50"
+INV-1027,04/05/2022,Bluebird Market,Pasta 20x500g,59,case,16.50,973.50,
+INV-1029,04/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,116,case,21.00,"2,436.00","7,284.00"
+INV-1029,04/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,101,case,48.00,"4,848.00",
+INV-1031,04/05/2022,Maple Street Cafe,Pasta 20x500g,42,case,16.50,693.00,"6,083.00"
+INV-1031,04/05/2022,Maple Street Cafe,Olive oil 6x1L,64,case,48.00,"3,072.00",
+INV-1031,04/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,57,case,21.00,"1,197.00",
+INV-1031,04/05/2022,Maple Street Cafe,Rice 10kg,59,bag,19.00,"1,121.00",
+INV-1026,04/20/2022,Northwind Grocers LLC,Pasta 20x500g,115,case,16.50,"1,897.50","3,157.50"
+INV-1026,04/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,60,case,21.00,"1,260.00",
+INV-1028,04/20/2022,Bluebird Market,Canned tomatoes 24x400g,72,case,21.00,"1,512.00","3,336.00"
+INV-1028,04/20/2022,Bluebird Market,Rice 10kg,96,bag,19.00,"1,824.00",
+INV-1030,04/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,83,case,48.00,"3,984.00","7,798.00"
+INV-1030,04/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,72,case,16.50,"1,188.00",
+INV-1030,04/20/2022,Cedar Lane Foods Inc,Rice 10kg,94,bag,19.00,"1,786.00",
+INV-1030,04/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,40,case,21.00,840.00,
+INV-1032,04/20/2022,Maple Street Cafe,Pasta 20x500g,61,case,16.50,"1,006.50","3,801.50"
+INV-1032,04/20/2022,Maple Street Cafe,Rice 10kg,41,bag,19.00,779.00,
+INV-1032,04/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,96,case,21.00,"2,016.00",
+INV-1033,05/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,118,case,21.00,"2,478.00","6,407.50"
+INV-1033,05/05/2022,Northwind Grocers LLC,Olive oil 6x1L,42,case,48.00,"2,016.00",
+INV-1033,05/05/2022,Northwind Grocers LLC,Pasta 20x500g,63,case,16.50,"1,039.50",
+INV-1033,05/05/2022,Northwind Grocers LLC,Rice 10kg,46,bag,19.00,874.00,
+INV-1035,05/05/2022,Bluebird Market,Canned tomatoes 24x400g,53,case,21.00,"1,113.00","7,918.00"
+INV-1035,05/05/2022,Bluebird Market,Olive oil 6x1L,103,case,48.00,"4,944.00",
+INV-1035,05/05/2022,Bluebird Market,Pasta 20x500g,46,case,16.50,759.00,
+INV-1035,05/05/2022,Bluebird Market,Rice 10kg,58,bag,19.00,"1,102.00",
+INV-1037,05/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,78,case,16.50,"1,287.00","4,719.00"
+INV-1037,05/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,120,case,21.00,"2,520.00",
+INV-1037,05/05/2022,Cedar Lane Foods Inc,Rice 10kg,48,bag,19.00,912.00,
+INV-1039,05/05/2022,Maple Street Cafe,Rice 10kg,50,bag,19.00,950.00,"5,931.50"
+INV-1039,05/05/2022,Maple Street Cafe,Pasta 20x500g,75,case,16.50,"1,237.50",
+INV-1039,05/05/2022,Maple Street Cafe,Olive oil 6x1L,78,case,48.00,"3,744.00",
+INV-1034,05/20/2022,Northwind Grocers LLC,Rice 10kg,120,bag,19.00,"2,280.00","8,017.50"
+INV-1034,05/20/2022,Northwind Grocers LLC,Pasta 20x500g,115,case,16.50,"1,897.50",
+INV-1034,05/20/2022,Northwind Grocers LLC,Olive oil 6x1L,80,case,48.00,"3,840.00",
+INV-1036,05/20/2022,Bluebird Market,Olive oil 6x1L,92,case,48.00,"4,416.00","9,181.50"
+INV-1036,05/20/2022,Bluebird Market,Pasta 20x500g,97,case,16.50,"1,600.50",
+INV-1036,05/20/2022,Bluebird Market,Canned tomatoes 24x400g,91,case,21.00,"1,911.00",
+INV-1036,05/20/2022,Bluebird Market,Rice 10kg,66,bag,19.00,"1,254.00",
+INV-1038,05/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,91,case,16.50,"1,501.50","2,527.50"
+INV-1038,05/20/2022,Cedar Lane Foods Inc,Rice 10kg,54,bag,19.00,"1,026.00",
+INV-1040,05/20/2022,Maple Street Cafe,Rice 10kg,41,bag,19.00,779.00,"6,395.00"
+INV-1040,05/20/2022,Maple Street Cafe,Olive oil 6x1L,117,case,48.00,"5,616.00",
+INV-1041,06/05/2022,Northwind Grocers LLC,Rice 10kg,114,bag,19.00,"2,166.00","3,849.00"
+INV-1041,06/05/2022,Northwind Grocers LLC,Pasta 20x500g,102,case,16.50,"1,683.00",
+INV-1043,06/05/2022,Bluebird Market,Canned tomatoes 24x400g,49,case,21.00,"1,029.00","7,820.00"
+INV-1043,06/05/2022,Bluebird Market,Rice 10kg,77,bag,19.00,"1,463.00",
+INV-1043,06/05/2022,Bluebird Market,Olive oil 6x1L,111,case,48.00,"5,328.00",
+INV-1045,06/05/2022,Cedar Lane Foods Inc,Rice 10kg,75,bag,19.00,"1,425.00","4,557.00"
+INV-1045,06/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,56,case,16.50,924.00,
+INV-1045,06/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,46,case,48.00,"2,208.00",
+INV-1047,06/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,115,case,21.00,"2,415.00","6,057.00"
+INV-1047,06/05/2022,Maple Street Cafe,Rice 10kg,117,bag,19.00,"2,223.00",
+INV-1047,06/05/2022,Maple Street Cafe,Pasta 20x500g,86,case,16.50,"1,419.00",
+INV-1042,06/20/2022,Northwind Grocers LLC,Olive oil 6x1L,114,case,48.00,"5,472.00","6,841.50"
+INV-1042,06/20/2022,Northwind Grocers LLC,Pasta 20x500g,83,case,16.50,"1,369.50",
+INV-1044,06/20/2022,Bluebird Market,Olive oil 6x1L,84,case,48.00,"4,032.00","8,206.00"
+INV-1044,06/20/2022,Bluebird Market,Canned tomatoes 24x400g,90,case,21.00,"1,890.00",
+INV-1044,06/20/2022,Bluebird Market,Rice 10kg,49,bag,19.00,931.00,
+INV-1044,06/20/2022,Bluebird Market,Pasta 20x500g,82,case,16.50,"1,353.00",
+INV-1046,06/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,60,case,16.50,990.00,"5,181.00"
+INV-1046,06/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,65,case,48.00,"3,120.00",
+INV-1046,06/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,51,case,21.00,"1,071.00",
+INV-1048,06/20/2022,Maple Street Cafe,Pasta 20x500g,48,case,16.50,792.00,"2,920.00"
+INV-1048,06/20/2022,Maple Street Cafe,Rice 10kg,112,bag,19.00,"2,128.00",
+INV-1049,07/05/2022,Northwind Grocers LLC,Pasta 20x500g,84,case,16.50,"1,386.00","7,021.00"
+INV-1049,07/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,85,case,21.00,"1,785.00",
+INV-1049,07/05/2022,Northwind Grocers LLC,Rice 10kg,94,bag,19.00,"1,786.00",
+INV-1049,07/05/2022,Northwind Grocers LLC,Olive oil 6x1L,43,case,48.00,"2,064.00",
+INV-1051,07/05/2022,Bluebird Market,Pasta 20x500g,99,case,16.50,"1,633.50","4,273.50"
+INV-1051,07/05/2022,Bluebird Market,Olive oil 6x1L,55,case,48.00,"2,640.00",
+INV-1053,07/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,68,case,48.00,"3,264.00","6,012.00"
+INV-1053,07/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,46,case,21.00,966.00,
+INV-1053,07/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,108,case,16.50,"1,782.00",
+INV-1055,07/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,44,case,21.00,924.00,"1,817.00"
+INV-1055,07/05/2022,Maple Street Cafe,Rice 10kg,47,bag,19.00,893.00,
+INV-1050,07/20/2022,Northwind Grocers LLC,Pasta 20x500g,99,case,16.50,"1,633.50","2,893.50"
+INV-1050,07/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,60,case,21.00,"1,260.00",
+INV-1052,07/20/2022,Bluebird Market,Olive oil 6x1L,111,case,48.00,"5,328.00","8,179.50"
+INV-1052,07/20/2022,Bluebird Market,Pasta 20x500g,85,case,16.50,"1,402.50",
+INV-1052,07/20/2022,Bluebird Market,Canned tomatoes 24x400g,69,case,21.00,"1,449.00",
+INV-1054,07/20/2022,Cedar Lane Foods Inc,Rice 10kg,119,bag,19.00,"2,261.00","4,059.50"
+INV-1054,07/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,109,case,16.50,"1,798.50",
+INV-1056,07/20/2022,Maple Street Cafe,Olive oil 6x1L,71,case,48.00,"3,408.00","5,193.00"
+INV-1056,07/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,85,case,21.00,"1,785.00",
+INV-1057,08/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,42,case,21.00,882.00,"5,050.50"
+INV-1057,08/05/2022,Northwind Grocers LLC,Pasta 20x500g,81,case,16.50,"1,336.50",
+INV-1057,08/05/2022,Northwind Grocers LLC,Olive oil 6x1L,59,case,48.00,"2,832.00",
+INV-1059,08/05/2022,Bluebird Market,Pasta 20x500g,82,case,16.50,"1,353.00","6,783.00"
+INV-1059,08/05/2022,Bluebird Market,Rice 10kg,114,bag,19.00,"2,166.00",
+INV-1059,08/05/2022,Bluebird Market,Olive oil 6x1L,68,case,48.00,"3,264.00",
+INV-1061,08/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,44,case,48.00,"2,112.00","7,510.00"
+INV-1061,08/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,114,case,21.00,"2,394.00",
+INV-1061,08/05/2022,Cedar Lane Foods Inc,Rice 10kg,106,bag,19.00,"2,014.00",
+INV-1061,08/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,60,case,16.50,990.00,
+INV-1063,08/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,113,case,21.00,"2,373.00","6,409.50"
+INV-1063,08/05/2022,Maple Street Cafe,Olive oil 6x1L,59,case,48.00,"2,832.00",
+INV-1063,08/05/2022,Maple Street Cafe,Pasta 20x500g,73,case,16.50,"1,204.50",
+INV-1058,08/20/2022,Northwind Grocers LLC,Rice 10kg,92,bag,19.00,"1,748.00","3,995.00"
+INV-1058,08/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,107,case,21.00,"2,247.00",
+INV-1060,08/20/2022,Bluebird Market,Rice 10kg,50,bag,19.00,950.00,"3,087.50"
+INV-1060,08/20/2022,Bluebird Market,Canned tomatoes 24x400g,57,case,21.00,"1,197.00",
+INV-1060,08/20/2022,Bluebird Market,Pasta 20x500g,57,case,16.50,940.50,
+INV-1062,08/20/2022,Cedar Lane Foods Inc,Rice 10kg,101,bag,19.00,"1,919.00","8,048.00"
+INV-1062,08/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,62,case,16.50,"1,023.00",
+INV-1062,08/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,81,case,48.00,"3,888.00",
+INV-1062,08/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,58,case,21.00,"1,218.00",
+INV-1064,08/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,76,case,21.00,"1,596.00","4,091.50"
+INV-1064,08/20/2022,Maple Street Cafe,Rice 10kg,94,bag,19.00,"1,786.00",
+INV-1064,08/20/2022,Maple Street Cafe,Pasta 20x500g,43,case,16.50,709.50,
+INV-1065,09/05/2022,Northwind Grocers LLC,Rice 10kg,97,bag,19.00,"1,843.00","9,079.00"
+INV-1065,09/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,84,case,21.00,"1,764.00",
+INV-1065,09/05/2022,Northwind Grocers LLC,Olive oil 6x1L,114,case,48.00,"5,472.00",
+INV-1067,09/05/2022,Bluebird Market,Canned tomatoes 24x400g,81,case,21.00,"1,701.00","7,257.50"
+INV-1067,09/05/2022,Bluebird Market,Pasta 20x500g,87,case,16.50,"1,435.50",
+INV-1067,09/05/2022,Bluebird Market,Olive oil 6x1L,53,case,48.00,"2,544.00",
+INV-1067,09/05/2022,Bluebird Market,Rice 10kg,83,bag,19.00,"1,577.00",
+INV-1069,09/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,50,case,48.00,"2,400.00","6,802.50"
+INV-1069,09/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,64,case,21.00,"1,344.00",
+INV-1069,09/05/2022,Cedar Lane Foods Inc,Rice 10kg,108,bag,19.00,"2,052.00",
+INV-1069,09/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,61,case,16.50,"1,006.50",
+INV-1071,09/05/2022,Maple Street Cafe,Rice 10kg,105,bag,19.00,"1,995.00","9,225.00"
+INV-1071,09/05/2022,Maple Street Cafe,Olive oil 6x1L,89,case,48.00,"4,272.00",
+INV-1071,09/05/2022,Maple Street Cafe,Pasta 20x500g,80,case,16.50,"1,320.00",
+INV-1071,09/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,78,case,21.00,"1,638.00",
+INV-1066,09/20/2022,Northwind Grocers LLC,Olive oil 6x1L,100,case,48.00,"4,800.00","6,529.00"
+INV-1066,09/20/2022,Northwind Grocers LLC,Rice 10kg,91,bag,19.00,"1,729.00",
+INV-1068,09/20/2022,Bluebird Market,Pasta 20x500g,83,case,16.50,"1,369.50","5,825.50"
+INV-1068,09/20/2022,Bluebird Market,Rice 10kg,40,bag,19.00,760.00,
+INV-1068,09/20/2022,Bluebird Market,Olive oil 6x1L,77,case,48.00,"3,696.00",
+INV-1070,09/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,104,case,48.00,"4,992.00","9,688.00"
+INV-1070,09/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,73,case,21.00,"1,533.00",
+INV-1070,09/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,118,case,16.50,"1,947.00",
+INV-1070,09/20/2022,Cedar Lane Foods Inc,Rice 10kg,64,bag,19.00,"1,216.00",
+INV-1072,09/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,77,case,21.00,"1,617.00","7,654.50"
+INV-1072,09/20/2022,Maple Street Cafe,Olive oil 6x1L,57,case,48.00,"2,736.00",
+INV-1072,09/20/2022,Maple Street Cafe,Pasta 20x500g,93,case,16.50,"1,534.50",
+INV-1072,09/20/2022,Maple Street Cafe,Rice 10kg,93,bag,19.00,"1,767.00",
+INV-1073,10/05/2022,Northwind Grocers LLC,Olive oil 6x1L,114,case,48.00,"5,472.00","7,987.50"
+INV-1073,10/05/2022,Northwind Grocers LLC,Pasta 20x500g,71,case,16.50,"1,171.50",
+INV-1073,10/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,64,case,21.00,"1,344.00",
+INV-1075,10/05/2022,Bluebird Market,Pasta 20x500g,74,case,16.50,"1,221.00","10,745.00"
+INV-1075,10/05/2022,Bluebird Market,Rice 10kg,119,bag,19.00,"2,261.00",
+INV-1075,10/05/2022,Bluebird Market,Canned tomatoes 24x400g,99,case,21.00,"2,079.00",
+INV-1075,10/05/2022,Bluebird Market,Olive oil 6x1L,108,case,48.00,"5,184.00",
+INV-1077,10/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,73,case,48.00,"3,504.00","7,871.00"
+INV-1077,10/05/2022,Cedar Lane Foods Inc,Rice 10kg,116,bag,19.00,"2,204.00",
+INV-1077,10/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,103,case,21.00,"2,163.00",
+INV-1079,10/05/2022,Maple Street Cafe,Olive oil 6x1L,106,case,48.00,"5,088.00","7,335.00"
+INV-1079,10/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,107,case,21.00,"2,247.00",
+INV-1074,10/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,74,case,21.00,"1,554.00","7,570.50"
+INV-1074,10/20/2022,Northwind Grocers LLC,Pasta 20x500g,65,case,16.50,"1,072.50",
+INV-1074,10/20/2022,Northwind Grocers LLC,Olive oil 6x1L,103,case,48.00,"4,944.00",
+INV-1076,10/20/2022,Bluebird Market,Olive oil 6x1L,67,case,48.00,"3,216.00","6,639.00"
+INV-1076,10/20/2022,Bluebird Market,Canned tomatoes 24x400g,119,case,21.00,"2,499.00",
+INV-1076,10/20/2022,Bluebird Market,Pasta 20x500g,56,case,16.50,924.00,
+INV-1078,10/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,40,case,48.00,"1,920.00","3,212.00"
+INV-1078,10/20/2022,Cedar Lane Foods Inc,Rice 10kg,68,bag,19.00,"1,292.00",
+INV-1080,10/20/2022,Maple Street Cafe,Pasta 20x500g,93,case,16.50,"1,534.50","2,370.50"
+INV-1080,10/20/2022,Maple Street Cafe,Rice 10kg,44,bag,19.00,836.00,
+INV-1081,11/05/2022,Northwind Grocers LLC,Pasta 20x500g,120,case,16.50,"1,980.00","7,689.00"
+INV-1081,11/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,57,case,21.00,"1,197.00",
+INV-1081,11/05/2022,Northwind Grocers LLC,Olive oil 6x1L,94,case,48.00,"4,512.00",
+INV-1083,11/05/2022,Bluebird Market,Pasta 20x500g,48,case,16.50,792.00,"4,574.00"
+INV-1083,11/05/2022,Bluebird Market,Rice 10kg,98,bag,19.00,"1,862.00",
+INV-1083,11/05/2022,Bluebird Market,Olive oil 6x1L,40,case,48.00,"1,920.00",
+INV-1085,11/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,87,case,48.00,"4,176.00","8,167.00"
+INV-1085,11/05/2022,Cedar Lane Foods Inc,Pasta 20x500g,54,case,16.50,891.00,
+INV-1085,11/05/2022,Cedar Lane Foods Inc,Rice 10kg,67,bag,19.00,"1,273.00",
+INV-1085,11/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,87,case,21.00,"1,827.00",
+INV-1087,11/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,97,case,21.00,"2,037.00","5,635.00"
+INV-1087,11/05/2022,Maple Street Cafe,Olive oil 6x1L,52,case,48.00,"2,496.00",
+INV-1087,11/05/2022,Maple Street Cafe,Rice 10kg,58,bag,19.00,"1,102.00",
+INV-1082,11/20/2022,Northwind Grocers LLC,Pasta 20x500g,49,case,16.50,808.50,"5,383.50"
+INV-1082,11/20/2022,Northwind Grocers LLC,Olive oil 6x1L,66,case,48.00,"3,168.00",
+INV-1082,11/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,67,case,21.00,"1,407.00",
+INV-1084,11/20/2022,Bluebird Market,Rice 10kg,97,bag,19.00,"1,843.00","8,222.50"
+INV-1084,11/20/2022,Bluebird Market,Olive oil 6x1L,53,case,48.00,"2,544.00",
+INV-1084,11/20/2022,Bluebird Market,Canned tomatoes 24x400g,119,case,21.00,"2,499.00",
+INV-1084,11/20/2022,Bluebird Market,Pasta 20x500g,81,case,16.50,"1,336.50",
+INV-1086,11/20/2022,Cedar Lane Foods Inc,Olive oil 6x1L,112,case,48.00,"5,376.00","9,401.50"
+INV-1086,11/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,95,case,21.00,"1,995.00",
+INV-1086,11/20/2022,Cedar Lane Foods Inc,Rice 10kg,40,bag,19.00,760.00,
+INV-1086,11/20/2022,Cedar Lane Foods Inc,Pasta 20x500g,77,case,16.50,"1,270.50",
+INV-1088,11/20/2022,Maple Street Cafe,Olive oil 6x1L,83,case,48.00,"3,984.00","8,634.00"
+INV-1088,11/20/2022,Maple Street Cafe,Pasta 20x500g,90,case,16.50,"1,485.00",
+INV-1088,11/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,53,case,21.00,"1,113.00",
+INV-1088,11/20/2022,Maple Street Cafe,Rice 10kg,108,bag,19.00,"2,052.00",
+INV-1089,12/05/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,119,case,21.00,"2,499.00","4,198.50"
+INV-1089,12/05/2022,Northwind Grocers LLC,Pasta 20x500g,103,case,16.50,"1,699.50",
+INV-1091,12/05/2022,Bluebird Market,Rice 10kg,40,bag,19.00,760.00,"5,794.00"
+INV-1091,12/05/2022,Bluebird Market,Canned tomatoes 24x400g,61,case,21.00,"1,281.00",
+INV-1091,12/05/2022,Bluebird Market,Pasta 20x500g,82,case,16.50,"1,353.00",
+INV-1091,12/05/2022,Bluebird Market,Olive oil 6x1L,50,case,48.00,"2,400.00",
+INV-1093,12/05/2022,Cedar Lane Foods Inc,Olive oil 6x1L,120,case,48.00,"5,760.00","8,154.00"
+INV-1093,12/05/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,114,case,21.00,"2,394.00",
+INV-1095,12/05/2022,Maple Street Cafe,Olive oil 6x1L,63,case,48.00,"3,024.00","7,989.00"
+INV-1095,12/05/2022,Maple Street Cafe,Canned tomatoes 24x400g,77,case,21.00,"1,617.00",
+INV-1095,12/05/2022,Maple Street Cafe,Pasta 20x500g,82,case,16.50,"1,353.00",
+INV-1095,12/05/2022,Maple Street Cafe,Rice 10kg,105,bag,19.00,"1,995.00",
+INV-1090,12/20/2022,Northwind Grocers LLC,Rice 10kg,88,bag,19.00,"1,672.00","9,127.00"
+INV-1090,12/20/2022,Northwind Grocers LLC,Olive oil 6x1L,119,case,48.00,"5,712.00",
+INV-1090,12/20/2022,Northwind Grocers LLC,Canned tomatoes 24x400g,83,case,21.00,"1,743.00",
+INV-1092,12/20/2022,Bluebird Market,Pasta 20x500g,86,case,16.50,"1,419.00","6,123.00"
+INV-1092,12/20/2022,Bluebird Market,Olive oil 6x1L,98,case,48.00,"4,704.00",
+INV-1094,12/20/2022,Cedar Lane Foods Inc,Canned tomatoes 24x400g,109,case,21.00,"2,289.00","3,220.00"
+INV-1094,12/20/2022,Cedar Lane Foods Inc,Rice 10kg,49,bag,19.00,931.00,
+INV-1096,12/20/2022,Maple Street Cafe,Olive oil 6x1L,95,case,48.00,"4,560.00","8,875.50"
+INV-1096,12/20/2022,Maple Street Cafe,Canned tomatoes 24x400g,112,case,21.00,"2,352.00",
+INV-1096,12/20/2022,Maple Street Cafe,Pasta 20x500g,119,case,16.50,"1,963.50",
+INV-1097,01/05/2023,Northwind Grocers LLC,Rice 10kg,61,bag,19.50,"1,189.50","2,053.50"
+INV-1097,01/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,40,case,21.60,864.00,
+INV-1099,01/05/2023,Bluebird Market,Canned tomatoes 24x400g,50,case,21.60,"1,080.00","6,076.50"
+INV-1099,01/05/2023,Bluebird Market,Rice 10kg,76,bag,19.50,"1,482.00",
+INV-1099,01/05/2023,Bluebird Market,Olive oil 6x1L,71,case,49.50,"3,514.50",
+INV-1101,01/05/2023,Cedar Lane Foods Inc,Rice 10kg,84,bag,19.50,"1,638.00","5,292.60"
+INV-1101,01/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,96,case,21.60,"2,073.60",
+INV-1101,01/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,93,case,17.00,"1,581.00",
+INV-1103,01/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,75,case,21.60,"1,620.00","2,538.00"
+INV-1103,01/05/2023,Maple Street Cafe,Pasta 20x500g,54,case,17.00,918.00,
+INV-1098,01/20/2023,Northwind Grocers LLC,Pasta 20x500g,77,case,17.00,"1,309.00","6,237.40"
+INV-1098,01/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,54,case,21.60,"1,166.40",
+INV-1098,01/20/2023,Northwind Grocers LLC,Olive oil 6x1L,76,case,49.50,"3,762.00",
+INV-1100,01/20/2023,Bluebird Market,Rice 10kg,60,bag,19.50,"1,170.00","8,926.30"
+INV-1100,01/20/2023,Bluebird Market,Pasta 20x500g,53,case,17.00,901.00,
+INV-1100,01/20/2023,Bluebird Market,Olive oil 6x1L,87,case,49.50,"4,306.50",
+INV-1100,01/20/2023,Bluebird Market,Canned tomatoes 24x400g,118,case,21.60,"2,548.80",
+INV-1102,01/20/2023,Cedar Lane Foods Inc,Rice 10kg,115,bag,19.50,"2,242.50","6,471.00"
+INV-1102,01/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,42,case,17.00,714.00,
+INV-1102,01/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,71,case,49.50,"3,514.50",
+INV-1104,01/20/2023,Maple Street Cafe,Olive oil 6x1L,100,case,49.50,"4,950.00","10,392.80"
+INV-1104,01/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,113,case,21.60,"2,440.80",
+INV-1104,01/20/2023,Maple Street Cafe,Rice 10kg,106,bag,19.50,"2,067.00",
+INV-1104,01/20/2023,Maple Street Cafe,Pasta 20x500g,55,case,17.00,935.00,
+INV-1105,02/05/2023,Northwind Grocers LLC,Olive oil 6x1L,58,case,49.50,"2,871.00","5,074.20"
+INV-1105,02/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,102,case,21.60,"2,203.20",
+INV-1107,02/05/2023,Bluebird Market,Rice 10kg,70,bag,19.50,"1,365.00","2,293.80"
+INV-1107,02/05/2023,Bluebird Market,Canned tomatoes 24x400g,43,case,21.60,928.80,
+INV-1109,02/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,97,case,49.50,"4,801.50","9,397.90"
+INV-1109,02/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,86,case,17.00,"1,462.00",
+INV-1109,02/05/2023,Cedar Lane Foods Inc,Rice 10kg,40,bag,19.50,780.00,
+INV-1109,02/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,109,case,21.60,"2,354.40",
+INV-1111,02/05/2023,Maple Street Cafe,Olive oil 6x1L,90,case,49.50,"4,455.00","7,151.40"
+INV-1111,02/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,54,case,21.60,"1,166.40",
+INV-1111,02/05/2023,Maple Street Cafe,Pasta 20x500g,90,case,17.00,"1,530.00",
+INV-1113,02/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,80,case,21.60,"1,728.00","5,193.00"
+INV-1113,02/05/2023,Harbor Deli Co,Olive oil 6x1L,70,case,49.50,"3,465.00",
+INV-1106,02/20/2023,Northwind Grocers LLC,Olive oil 6x1L,117,case,49.50,"5,791.50","10,990.80"
+INV-1106,02/20/2023,Northwind Grocers LLC,Rice 10kg,93,bag,19.50,"1,813.50",
+INV-1106,02/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,93,case,21.60,"2,008.80",
+INV-1106,02/20/2023,Northwind Grocers LLC,Pasta 20x500g,81,case,17.00,"1,377.00",
+INV-1108,02/20/2023,Bluebird Market,Pasta 20x500g,101,case,17.00,"1,717.00","2,555.50"
+INV-1108,02/20/2023,Bluebird Market,Rice 10kg,43,bag,19.50,838.50,
+INV-1110,02/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,106,case,17.00,"1,802.00","8,547.50"
+INV-1110,02/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,59,case,49.50,"2,920.50",
+INV-1110,02/20/2023,Cedar Lane Foods Inc,Rice 10kg,102,bag,19.50,"1,989.00",
+INV-1110,02/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,85,case,21.60,"1,836.00",
+INV-1112,02/20/2023,Maple Street Cafe,Olive oil 6x1L,113,case,49.50,"5,593.50","9,364.20"
+INV-1112,02/20/2023,Maple Street Cafe,Rice 10kg,97,bag,19.50,"1,891.50",
+INV-1112,02/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,87,case,21.60,"1,879.20",
+INV-1114,02/20/2023,Harbor Deli Co,Pasta 20x500g,70,case,17.00,"1,190.00","6,905.00"
+INV-1114,02/20/2023,Harbor Deli Co,Rice 10kg,57,bag,19.50,"1,111.50",
+INV-1114,02/20/2023,Harbor Deli Co,Olive oil 6x1L,93,case,49.50,"4,603.50",
+INV-1115,03/05/2023,Northwind Grocers LLC,Pasta 20x500g,40,case,17.00,680.00,"8,493.80"
+INV-1115,03/05/2023,Northwind Grocers LLC,Rice 10kg,78,bag,19.50,"1,521.00",
+INV-1115,03/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,108,case,21.60,"2,332.80",
+INV-1115,03/05/2023,Northwind Grocers LLC,Olive oil 6x1L,80,case,49.50,"3,960.00",
+INV-1117,03/05/2023,Bluebird Market,Pasta 20x500g,66,case,17.00,"1,122.00","6,666.00"
+INV-1117,03/05/2023,Bluebird Market,Olive oil 6x1L,112,case,49.50,"5,544.00",
+INV-1119,03/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,58,case,17.00,986.00,"3,513.20"
+INV-1119,03/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,117,case,21.60,"2,527.20",
+INV-1121,03/05/2023,Maple Street Cafe,Rice 10kg,77,bag,19.50,"1,501.50","8,886.50"
+INV-1121,03/05/2023,Maple Street Cafe,Pasta 20x500g,67,case,17.00,"1,139.00",
+INV-1121,03/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,115,case,21.60,"2,484.00",
+INV-1121,03/05/2023,Maple Street Cafe,Olive oil 6x1L,76,case,49.50,"3,762.00",
+INV-1123,03/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,60,case,21.60,"1,296.00","6,936.50"
+INV-1123,03/05/2023,Harbor Deli Co,Olive oil 6x1L,93,case,49.50,"4,603.50",
+INV-1123,03/05/2023,Harbor Deli Co,Pasta 20x500g,61,case,17.00,"1,037.00",
+INV-1116,03/20/2023,Northwind Grocers LLC,Rice 10kg,68,bag,19.50,"1,326.00","10,180.40"
+INV-1116,03/20/2023,Northwind Grocers LLC,Olive oil 6x1L,102,case,49.50,"5,049.00",
+INV-1116,03/20/2023,Northwind Grocers LLC,Pasta 20x500g,79,case,17.00,"1,343.00",
+INV-1116,03/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,114,case,21.60,"2,462.40",
+INV-1118,03/20/2023,Bluebird Market,Canned tomatoes 24x400g,48,case,21.60,"1,036.80","2,481.80"
+INV-1118,03/20/2023,Bluebird Market,Pasta 20x500g,85,case,17.00,"1,445.00",
+INV-1120,03/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,87,case,17.00,"1,479.00","3,389.10"
+INV-1120,03/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,46,case,21.60,993.60,
+INV-1120,03/20/2023,Cedar Lane Foods Inc,Rice 10kg,47,bag,19.50,916.50,
+INV-1122,03/20/2023,Maple Street Cafe,Olive oil 6x1L,119,case,49.50,"5,890.50","6,826.50"
+INV-1122,03/20/2023,Maple Street Cafe,Rice 10kg,48,bag,19.50,936.00,
+INV-1124,03/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,78,case,21.60,"1,684.80","10,352.30"
+INV-1124,03/20/2023,Harbor Deli Co,Pasta 20x500g,100,case,17.00,"1,700.00",
+INV-1124,03/20/2023,Harbor Deli Co,Rice 10kg,106,bag,19.50,"2,067.00",
+INV-1124,03/20/2023,Harbor Deli Co,Olive oil 6x1L,99,case,49.50,"4,900.50",
+INV-1125,04/05/2023,Northwind Grocers LLC,Pasta 20x500g,113,case,17.00,"1,921.00","3,087.40"
+INV-1125,04/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,54,case,21.60,"1,166.40",
+INV-1127,04/05/2023,Bluebird Market,Olive oil 6x1L,73,case,49.50,"3,613.50","5,330.50"
+INV-1127,04/05/2023,Bluebird Market,Pasta 20x500g,101,case,17.00,"1,717.00",
+INV-1129,04/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,52,case,17.00,884.00,"8,381.90"
+INV-1129,04/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,79,case,21.60,"1,706.40",
+INV-1129,04/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,117,case,49.50,"5,791.50",
+INV-1131,04/05/2023,Maple Street Cafe,Pasta 20x500g,74,case,17.00,"1,258.00","7,293.10"
+INV-1131,04/05/2023,Maple Street Cafe,Rice 10kg,58,bag,19.50,"1,131.00",
+INV-1131,04/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,46,case,21.60,993.60,
+INV-1131,04/05/2023,Maple Street Cafe,Olive oil 6x1L,79,case,49.50,"3,910.50",
+INV-1133,04/05/2023,Harbor Deli Co,Rice 10kg,120,bag,19.50,"2,340.00","5,757.50"
+INV-1133,04/05/2023,Harbor Deli Co,Olive oil 6x1L,45,case,49.50,"2,227.50",
+INV-1133,04/05/2023,Harbor Deli Co,Pasta 20x500g,70,case,17.00,"1,190.00",
+INV-1126,04/20/2023,Northwind Grocers LLC,Rice 10kg,65,bag,19.50,"1,267.50","2,984.50"
+INV-1126,04/20/2023,Northwind Grocers LLC,Pasta 20x500g,101,case,17.00,"1,717.00",
+INV-1128,04/20/2023,Bluebird Market,Canned tomatoes 24x400g,118,case,21.60,"2,548.80","4,362.30"
+INV-1128,04/20/2023,Bluebird Market,Rice 10kg,93,bag,19.50,"1,813.50",
+INV-1130,04/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,76,case,21.60,"1,641.60","3,405.60"
+INV-1130,04/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,51,case,17.00,867.00,
+INV-1130,04/20/2023,Cedar Lane Foods Inc,Rice 10kg,46,bag,19.50,897.00,
+INV-1132,04/20/2023,Maple Street Cafe,Rice 10kg,93,bag,19.50,"1,813.50","8,872.10"
+INV-1132,04/20/2023,Maple Street Cafe,Olive oil 6x1L,86,case,49.50,"4,257.00",
+INV-1132,04/20/2023,Maple Street Cafe,Pasta 20x500g,100,case,17.00,"1,700.00",
+INV-1132,04/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,51,case,21.60,"1,101.60",
+INV-1134,04/20/2023,Harbor Deli Co,Pasta 20x500g,87,case,17.00,"1,479.00","3,508.50"
+INV-1134,04/20/2023,Harbor Deli Co,Olive oil 6x1L,41,case,49.50,"2,029.50",
+INV-1135,05/05/2023,Northwind Grocers LLC,Rice 10kg,116,bag,19.50,"2,262.00","10,507.20"
+INV-1135,05/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,72,case,21.60,"1,555.20",
+INV-1135,05/05/2023,Northwind Grocers LLC,Olive oil 6x1L,96,case,49.50,"4,752.00",
+INV-1135,05/05/2023,Northwind Grocers LLC,Pasta 20x500g,114,case,17.00,"1,938.00",
+INV-1137,05/05/2023,Bluebird Market,Rice 10kg,69,bag,19.50,"1,345.50","8,836.70"
+INV-1137,05/05/2023,Bluebird Market,Canned tomatoes 24x400g,62,case,21.60,"1,339.20",
+INV-1137,05/05/2023,Bluebird Market,Olive oil 6x1L,92,case,49.50,"4,554.00",
+INV-1137,05/05/2023,Bluebird Market,Pasta 20x500g,94,case,17.00,"1,598.00",
+INV-1139,05/05/2023,Cedar Lane Foods Inc,Rice 10kg,116,bag,19.50,"2,262.00","3,860.40"
+INV-1139,05/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,74,case,21.60,"1,598.40",
+INV-1141,05/05/2023,Maple Street Cafe,Olive oil 6x1L,78,case,49.50,"3,861.00","7,479.00"
+INV-1141,05/05/2023,Maple Street Cafe,Rice 10kg,108,bag,19.50,"2,106.00",
+INV-1141,05/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,70,case,21.60,"1,512.00",
+INV-1143,05/05/2023,Harbor Deli Co,Olive oil 6x1L,81,case,49.50,"4,009.50","7,915.90"
+INV-1143,05/05/2023,Harbor Deli Co,Pasta 20x500g,104,case,17.00,"1,768.00",
+INV-1143,05/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,99,case,21.60,"2,138.40",
+INV-1136,05/20/2023,Northwind Grocers LLC,Rice 10kg,85,bag,19.50,"1,657.50","7,053.00"
+INV-1136,05/20/2023,Northwind Grocers LLC,Olive oil 6x1L,109,case,49.50,"5,395.50",
+INV-1138,05/20/2023,Bluebird Market,Rice 10kg,81,bag,19.50,"1,579.50","4,995.00"
+INV-1138,05/20/2023,Bluebird Market,Olive oil 6x1L,69,case,49.50,"3,415.50",
+INV-1140,05/20/2023,Cedar Lane Foods Inc,Rice 10kg,86,bag,19.50,"1,677.00","2,951.40"
+INV-1140,05/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,59,case,21.60,"1,274.40",
+INV-1142,05/20/2023,Maple Street Cafe,Olive oil 6x1L,93,case,49.50,"4,603.50","8,494.50"
+INV-1142,05/20/2023,Maple Street Cafe,Pasta 20x500g,105,case,17.00,"1,785.00",
+INV-1142,05/20/2023,Maple Street Cafe,Rice 10kg,108,bag,19.50,"2,106.00",
+INV-1144,05/20/2023,Harbor Deli Co,Rice 10kg,102,bag,19.50,"1,989.00","8,435.90"
+INV-1144,05/20/2023,Harbor Deli Co,Olive oil 6x1L,45,case,49.50,"2,227.50",
+INV-1144,05/20/2023,Harbor Deli Co,Pasta 20x500g,97,case,17.00,"1,649.00",
+INV-1144,05/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,119,case,21.60,"2,570.40",
+INV-1145,06/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,87,case,21.60,"1,879.20","5,174.20"
+INV-1145,06/05/2023,Northwind Grocers LLC,Rice 10kg,94,bag,19.50,"1,833.00",
+INV-1145,06/05/2023,Northwind Grocers LLC,Pasta 20x500g,86,case,17.00,"1,462.00",
+INV-1147,06/05/2023,Bluebird Market,Rice 10kg,62,bag,19.50,"1,209.00","4,332.00"
+INV-1147,06/05/2023,Bluebird Market,Canned tomatoes 24x400g,95,case,21.60,"2,052.00",
+INV-1147,06/05/2023,Bluebird Market,Pasta 20x500g,63,case,17.00,"1,071.00",
+INV-1149,06/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,66,case,21.60,"1,425.60","9,684.60"
+INV-1149,06/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,81,case,17.00,"1,377.00",
+INV-1149,06/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,115,case,49.50,"5,692.50",
+INV-1149,06/05/2023,Cedar Lane Foods Inc,Rice 10kg,61,bag,19.50,"1,189.50",
+INV-1151,06/05/2023,Maple Street Cafe,Olive oil 6x1L,117,case,49.50,"5,791.50","7,217.10"
+INV-1151,06/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,66,case,21.60,"1,425.60",
+INV-1153,06/05/2023,Harbor Deli Co,Olive oil 6x1L,43,case,49.50,"2,128.50","5,184.30"
+INV-1153,06/05/2023,Harbor Deli Co,Rice 10kg,98,bag,19.50,"1,911.00",
+INV-1153,06/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,53,case,21.60,"1,144.80",
+CN-0001,06/14/2023,Bluebird Market,Pasta 20x500g (return),-5,case,17.00,-85.00,-85.00
+INV-1146,06/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,47,case,21.60,"1,015.20","8,396.70"
+INV-1146,06/20/2023,Northwind Grocers LLC,Rice 10kg,112,bag,19.50,"2,184.00",
+INV-1146,06/20/2023,Northwind Grocers LLC,Olive oil 6x1L,105,case,49.50,"5,197.50",
+INV-1148,06/20/2023,Bluebird Market,Olive oil 6x1L,95,case,49.50,"4,702.50","8,118.40"
+INV-1148,06/20/2023,Bluebird Market,Canned tomatoes 24x400g,74,case,21.60,"1,598.40",
+INV-1148,06/20/2023,Bluebird Market,Rice 10kg,47,bag,19.50,916.50,
+INV-1148,06/20/2023,Bluebird Market,Pasta 20x500g,53,case,17.00,901.00,
+INV-1150,06/20/2023,Cedar Lane Foods Inc,Rice 10kg,115,bag,19.50,"2,242.50","3,619.50"
+INV-1150,06/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,81,case,17.00,"1,377.00",
+INV-1152,06/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,60,case,21.60,"1,296.00","8,420.50"
+INV-1152,06/20/2023,Maple Street Cafe,Rice 10kg,79,bag,19.50,"1,540.50",
+INV-1152,06/20/2023,Maple Street Cafe,Pasta 20x500g,113,case,17.00,"1,921.00",
+INV-1152,06/20/2023,Maple Street Cafe,Olive oil 6x1L,74,case,49.50,"3,663.00",
+INV-1154,06/20/2023,Harbor Deli Co,Rice 10kg,116,bag,19.50,"2,262.00","3,601.20"
+INV-1154,06/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,62,case,21.60,"1,339.20",
+INV-1155,07/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,93,case,21.60,"2,008.80","6,043.80"
+INV-1155,07/05/2023,Northwind Grocers LLC,Rice 10kg,118,bag,19.50,"2,301.00",
+INV-1155,07/05/2023,Northwind Grocers LLC,Pasta 20x500g,102,case,17.00,"1,734.00",
+INV-1157,07/05/2023,Bluebird Market,Rice 10kg,97,bag,19.50,"1,891.50","9,007.10"
+INV-1157,07/05/2023,Bluebird Market,Olive oil 6x1L,108,case,49.50,"5,346.00",
+INV-1157,07/05/2023,Bluebird Market,Pasta 20x500g,52,case,17.00,884.00,
+INV-1157,07/05/2023,Bluebird Market,Canned tomatoes 24x400g,41,case,21.60,885.60,
+INV-1159,07/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,113,case,21.60,"2,440.80","5,608.80"
+INV-1159,07/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,64,case,49.50,"3,168.00",
+INV-1161,07/05/2023,Maple Street Cafe,Pasta 20x500g,82,case,17.00,"1,394.00","6,960.50"
+INV-1161,07/05/2023,Maple Street Cafe,Olive oil 6x1L,71,case,49.50,"3,514.50",
+INV-1161,07/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,95,case,21.60,"2,052.00",
+INV-1163,07/05/2023,Harbor Deli Co,Rice 10kg,103,bag,19.50,"2,008.50","7,437.30"
+INV-1163,07/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,43,case,21.60,928.80,
+INV-1163,07/05/2023,Harbor Deli Co,Pasta 20x500g,90,case,17.00,"1,530.00",
+INV-1163,07/05/2023,Harbor Deli Co,Olive oil 6x1L,60,case,49.50,"2,970.00",
+INV-1156,07/20/2023,Northwind Grocers LLC,Olive oil 6x1L,66,case,49.50,"3,267.00","6,267.70"
+INV-1156,07/20/2023,Northwind Grocers LLC,Rice 10kg,69,bag,19.50,"1,345.50",
+INV-1156,07/20/2023,Northwind Grocers LLC,Pasta 20x500g,44,case,17.00,748.00,
+INV-1156,07/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,42,case,21.60,907.20,
+INV-1158,07/20/2023,Bluebird Market,Olive oil 6x1L,44,case,49.50,"2,178.00","6,175.40"
+INV-1158,07/20/2023,Bluebird Market,Pasta 20x500g,73,case,17.00,"1,241.00",
+INV-1158,07/20/2023,Bluebird Market,Rice 10kg,76,bag,19.50,"1,482.00",
+INV-1158,07/20/2023,Bluebird Market,Canned tomatoes 24x400g,59,case,21.60,"1,274.40",
+INV-1160,07/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,79,case,49.50,"3,910.50","7,164.00"
+INV-1160,07/20/2023,Cedar Lane Foods Inc,Rice 10kg,117,bag,19.50,"2,281.50",
+INV-1160,07/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,45,case,21.60,972.00,
+INV-1162,07/20/2023,Maple Street Cafe,Olive oil 6x1L,74,case,49.50,"3,663.00","4,937.40"
+INV-1162,07/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,59,case,21.60,"1,274.40",
+INV-1164,07/20/2023,Harbor Deli Co,Pasta 20x500g,54,case,17.00,918.00,"7,598.10"
+INV-1164,07/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,56,case,21.60,"1,209.60",
+INV-1164,07/20/2023,Harbor Deli Co,Rice 10kg,113,bag,19.50,"2,203.50",
+INV-1164,07/20/2023,Harbor Deli Co,Olive oil 6x1L,66,case,49.50,"3,267.00",
+INV-1165,08/05/2023,Northwind Grocers LLC,Olive oil 6x1L,51,case,49.50,"2,524.50","6,725.10"
+INV-1165,08/05/2023,Northwind Grocers LLC,Rice 10kg,98,bag,19.50,"1,911.00",
+INV-1165,08/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,106,case,21.60,"2,289.60",
+INV-1167,08/05/2023,Bluebird Market,Canned tomatoes 24x400g,113,case,21.60,"2,440.80","9,736.30"
+INV-1167,08/05/2023,Bluebird Market,Olive oil 6x1L,106,case,49.50,"5,247.00",
+INV-1167,08/05/2023,Bluebird Market,Pasta 20x500g,62,case,17.00,"1,054.00",
+INV-1167,08/05/2023,Bluebird Market,Rice 10kg,51,bag,19.50,994.50,
+INV-1169,08/05/2023,Cedar Lane Foods Inc,Rice 10kg,72,bag,19.50,"1,404.00","8,084.00"
+INV-1169,08/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,61,case,17.00,"1,037.00",
+INV-1169,08/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,114,case,49.50,"5,643.00",
+INV-1171,08/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,106,case,21.60,"2,289.60","9,868.10"
+INV-1171,08/05/2023,Maple Street Cafe,Rice 10kg,112,bag,19.50,"2,184.00",
+INV-1171,08/05/2023,Maple Street Cafe,Olive oil 6x1L,87,case,49.50,"4,306.50",
+INV-1171,08/05/2023,Maple Street Cafe,Pasta 20x500g,64,case,17.00,"1,088.00",
+INV-1173,08/05/2023,Harbor Deli Co,Pasta 20x500g,47,case,17.00,799.00,"2,779.00"
+INV-1173,08/05/2023,Harbor Deli Co,Olive oil 6x1L,40,case,49.50,"1,980.00",
+INV-1166,08/20/2023,Northwind Grocers LLC,Olive oil 6x1L,43,case,49.50,"2,128.50","4,310.10"
+INV-1166,08/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,101,case,21.60,"2,181.60",
+INV-1168,08/20/2023,Bluebird Market,Pasta 20x500g,76,case,17.00,"1,292.00","2,998.40"
+INV-1168,08/20/2023,Bluebird Market,Canned tomatoes 24x400g,79,case,21.60,"1,706.40",
+INV-1170,08/20/2023,Cedar Lane Foods Inc,Rice 10kg,60,bag,19.50,"1,170.00","4,221.00"
+INV-1170,08/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,40,case,49.50,"1,980.00",
+INV-1170,08/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,63,case,17.00,"1,071.00",
+INV-1172,08/20/2023,Maple Street Cafe,Olive oil 6x1L,63,case,49.50,"3,118.50","5,386.50"
+INV-1172,08/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,105,case,21.60,"2,268.00",
+INV-1174,08/20/2023,Harbor Deli Co,Olive oil 6x1L,87,case,49.50,"4,306.50","7,498.00"
+INV-1174,08/20/2023,Harbor Deli Co,Pasta 20x500g,65,case,17.00,"1,105.00",
+INV-1174,08/20/2023,Harbor Deli Co,Rice 10kg,107,bag,19.50,"2,086.50",
+INV-1175,09/05/2023,Northwind Grocers LLC,Rice 10kg,77,bag,19.50,"1,501.50","8,227.10"
+INV-1175,09/05/2023,Northwind Grocers LLC,Pasta 20x500g,100,case,17.00,"1,700.00",
+INV-1175,09/05/2023,Northwind Grocers LLC,Olive oil 6x1L,64,case,49.50,"3,168.00",
+INV-1175,09/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,86,case,21.60,"1,857.60",
+INV-1177,09/05/2023,Bluebird Market,Canned tomatoes 24x400g,63,case,21.60,"1,360.80","9,327.30"
+INV-1177,09/05/2023,Bluebird Market,Rice 10kg,105,bag,19.50,"2,047.50",
+INV-1177,09/05/2023,Bluebird Market,Olive oil 6x1L,100,case,49.50,"4,950.00",
+INV-1177,09/05/2023,Bluebird Market,Pasta 20x500g,57,case,17.00,969.00,
+INV-1179,09/05/2023,Cedar Lane Foods Inc,Pasta 20x500g,59,case,17.00,"1,003.00","7,028.80"
+INV-1179,09/05/2023,Cedar Lane Foods Inc,Rice 10kg,83,bag,19.50,"1,618.50",
+INV-1179,09/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,55,case,49.50,"2,722.50",
+INV-1179,09/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,78,case,21.60,"1,684.80",
+INV-1181,09/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,106,case,21.60,"2,289.60","4,100.10"
+INV-1181,09/05/2023,Maple Street Cafe,Pasta 20x500g,48,case,17.00,816.00,
+INV-1181,09/05/2023,Maple Street Cafe,Rice 10kg,51,bag,19.50,994.50,
+INV-1183,09/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,81,case,21.60,"1,749.60","7,321.10"
+INV-1183,09/05/2023,Harbor Deli Co,Pasta 20x500g,118,case,17.00,"2,006.00",
+INV-1183,09/05/2023,Harbor Deli Co,Rice 10kg,61,bag,19.50,"1,189.50",
+INV-1183,09/05/2023,Harbor Deli Co,Olive oil 6x1L,48,case,49.50,"2,376.00",
+INV-1176,09/20/2023,Northwind Grocers LLC,Pasta 20x500g,96,case,17.00,"1,632.00","8,140.20"
+INV-1176,09/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,87,case,21.60,"1,879.20",
+INV-1176,09/20/2023,Northwind Grocers LLC,Olive oil 6x1L,75,case,49.50,"3,712.50",
+INV-1176,09/20/2023,Northwind Grocers LLC,Rice 10kg,47,bag,19.50,916.50,
+INV-1178,09/20/2023,Bluebird Market,Canned tomatoes 24x400g,46,case,21.60,993.60,"2,880.60"
+INV-1178,09/20/2023,Bluebird Market,Pasta 20x500g,111,case,17.00,"1,887.00",
+INV-1180,09/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,107,case,21.60,"2,311.20","8,470.70"
+INV-1180,09/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,87,case,49.50,"4,306.50",
+INV-1180,09/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,109,case,17.00,"1,853.00",
+INV-1182,09/20/2023,Maple Street Cafe,Pasta 20x500g,84,case,17.00,"1,428.00","8,137.50"
+INV-1182,09/20/2023,Maple Street Cafe,Rice 10kg,42,bag,19.50,819.00,
+INV-1182,09/20/2023,Maple Street Cafe,Olive oil 6x1L,119,case,49.50,"5,890.50",
+INV-1184,09/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,59,case,21.60,"1,274.40","2,175.40"
+INV-1184,09/20/2023,Harbor Deli Co,Pasta 20x500g,53,case,17.00,901.00,
+INV-1185,10/05/2023,Northwind Grocers LLC,Rice 10kg,73,bag,19.50,"1,423.50","5,016.00"
+INV-1185,10/05/2023,Northwind Grocers LLC,Olive oil 6x1L,53,case,49.50,"2,623.50",
+INV-1185,10/05/2023,Northwind Grocers LLC,Pasta 20x500g,57,case,17.00,969.00,
+INV-1187,10/05/2023,Bluebird Market,Olive oil 6x1L,113,case,49.50,"5,593.50","6,851.50"
+INV-1187,10/05/2023,Bluebird Market,Pasta 20x500g,74,case,17.00,"1,258.00",
+INV-1189,10/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,91,case,49.50,"4,504.50","6,825.60"
+INV-1189,10/05/2023,Cedar Lane Foods Inc,Rice 10kg,57,bag,19.50,"1,111.50",
+INV-1189,10/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,56,case,21.60,"1,209.60",
+INV-1191,10/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,118,case,21.60,"2,548.80","9,612.80"
+INV-1191,10/05/2023,Maple Street Cafe,Olive oil 6x1L,65,case,49.50,"3,217.50",
+INV-1191,10/05/2023,Maple Street Cafe,Pasta 20x500g,115,case,17.00,"1,955.00",
+INV-1191,10/05/2023,Maple Street Cafe,Rice 10kg,97,bag,19.50,"1,891.50",
+INV-1193,10/05/2023,Harbor Deli Co,Olive oil 6x1L,83,case,49.50,"4,108.50","7,109.80"
+INV-1193,10/05/2023,Harbor Deli Co,Rice 10kg,65,bag,19.50,"1,267.50",
+INV-1193,10/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,48,case,21.60,"1,036.80",
+INV-1193,10/05/2023,Harbor Deli Co,Pasta 20x500g,41,case,17.00,697.00,
+INV-1186,10/20/2023,Northwind Grocers LLC,Rice 10kg,55,bag,19.50,"1,072.50","6,944.70"
+INV-1186,10/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,77,case,21.60,"1,663.20",
+INV-1186,10/20/2023,Northwind Grocers LLC,Pasta 20x500g,102,case,17.00,"1,734.00",
+INV-1186,10/20/2023,Northwind Grocers LLC,Olive oil 6x1L,50,case,49.50,"2,475.00",
+INV-1188,10/20/2023,Bluebird Market,Rice 10kg,92,bag,19.50,"1,794.00","4,130.60"
+INV-1188,10/20/2023,Bluebird Market,Pasta 20x500g,79,case,17.00,"1,343.00",
+INV-1188,10/20/2023,Bluebird Market,Canned tomatoes 24x400g,46,case,21.60,993.60,
+INV-1190,10/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,67,case,17.00,"1,139.00","8,688.50"
+INV-1190,10/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,75,case,49.50,"3,712.50",
+INV-1190,10/20/2023,Cedar Lane Foods Inc,Rice 10kg,86,bag,19.50,"1,677.00",
+INV-1190,10/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,100,case,21.60,"2,160.00",
+INV-1192,10/20/2023,Maple Street Cafe,Rice 10kg,93,bag,19.50,"1,813.50","8,200.80"
+INV-1192,10/20/2023,Maple Street Cafe,Olive oil 6x1L,95,case,49.50,"4,702.50",
+INV-1192,10/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,78,case,21.60,"1,684.80",
+INV-1194,10/20/2023,Harbor Deli Co,Pasta 20x500g,43,case,17.00,731.00,"1,919.00"
+INV-1194,10/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,55,case,21.60,"1,188.00",
+INV-1195,11/05/2023,Northwind Grocers LLC,Pasta 20x500g,87,case,17.00,"1,479.00","4,700.70"
+INV-1195,11/05/2023,Northwind Grocers LLC,Rice 10kg,91,bag,19.50,"1,774.50",
+INV-1195,11/05/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,67,case,21.60,"1,447.20",
+INV-1197,11/05/2023,Bluebird Market,Olive oil 6x1L,67,case,49.50,"3,316.50","7,766.00"
+INV-1197,11/05/2023,Bluebird Market,Rice 10kg,75,bag,19.50,"1,462.50",
+INV-1197,11/05/2023,Bluebird Market,Pasta 20x500g,55,case,17.00,935.00,
+INV-1197,11/05/2023,Bluebird Market,Canned tomatoes 24x400g,95,case,21.60,"2,052.00",
+INV-1199,11/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,82,case,49.50,"4,059.00","7,912.80"
+INV-1199,11/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,108,case,21.60,"2,332.80",
+INV-1199,11/05/2023,Cedar Lane Foods Inc,Rice 10kg,78,bag,19.50,"1,521.00",
+INV-1201,11/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,52,case,21.60,"1,123.20","5,774.70"
+INV-1201,11/05/2023,Maple Street Cafe,Olive oil 6x1L,66,case,49.50,"3,267.00",
+INV-1201,11/05/2023,Maple Street Cafe,Rice 10kg,71,bag,19.50,"1,384.50",
+INV-1203,11/05/2023,Harbor Deli Co,Olive oil 6x1L,54,case,49.50,"2,673.00","5,444.00"
+INV-1203,11/05/2023,Harbor Deli Co,Pasta 20x500g,55,case,17.00,935.00,
+INV-1203,11/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,85,case,21.60,"1,836.00",
+INV-1196,11/20/2023,Northwind Grocers LLC,Canned tomatoes 24x400g,86,case,21.60,"1,857.60","7,277.10"
+INV-1196,11/20/2023,Northwind Grocers LLC,Pasta 20x500g,81,case,17.00,"1,377.00",
+INV-1196,11/20/2023,Northwind Grocers LLC,Rice 10kg,88,bag,19.50,"1,716.00",
+INV-1196,11/20/2023,Northwind Grocers LLC,Olive oil 6x1L,47,case,49.50,"2,326.50",
+INV-1198,11/20/2023,Bluebird Market,Pasta 20x500g,85,case,17.00,"1,445.00","7,057.70"
+INV-1198,11/20/2023,Bluebird Market,Canned tomatoes 24x400g,47,case,21.60,"1,015.20",
+INV-1198,11/20/2023,Bluebird Market,Olive oil 6x1L,59,case,49.50,"2,920.50",
+INV-1198,11/20/2023,Bluebird Market,Rice 10kg,86,bag,19.50,"1,677.00",
+INV-1200,11/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,45,case,21.60,972.00,"1,958.00"
+INV-1200,11/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,58,case,17.00,986.00,
+INV-1202,11/20/2023,Maple Street Cafe,Pasta 20x500g,86,case,17.00,"1,462.00","7,034.50"
+INV-1202,11/20/2023,Maple Street Cafe,Rice 10kg,82,bag,19.50,"1,599.00",
+INV-1202,11/20/2023,Maple Street Cafe,Olive oil 6x1L,41,case,49.50,"2,029.50",
+INV-1202,11/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,90,case,21.60,"1,944.00",
+INV-1204,11/20/2023,Harbor Deli Co,Rice 10kg,77,bag,19.50,"1,501.50","8,942.80"
+INV-1204,11/20/2023,Harbor Deli Co,Olive oil 6x1L,77,case,49.50,"3,811.50",
+INV-1204,11/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,98,case,21.60,"2,116.80",
+INV-1204,11/20/2023,Harbor Deli Co,Pasta 20x500g,89,case,17.00,"1,513.00",
+INV-1205,12/05/2023,Northwind Grocers LLC,Pasta 20x500g,105,case,17.00,"1,785.00","3,969.00"
+INV-1205,12/05/2023,Northwind Grocers LLC,Rice 10kg,112,bag,19.50,"2,184.00",
+INV-1207,12/05/2023,Bluebird Market,Canned tomatoes 24x400g,76,case,21.60,"1,641.60","4,925.10"
+INV-1207,12/05/2023,Bluebird Market,Pasta 20x500g,114,case,17.00,"1,938.00",
+INV-1207,12/05/2023,Bluebird Market,Rice 10kg,69,bag,19.50,"1,345.50",
+INV-1209,12/05/2023,Cedar Lane Foods Inc,Olive oil 6x1L,77,case,49.50,"3,811.50","6,858.30"
+INV-1209,12/05/2023,Cedar Lane Foods Inc,Rice 10kg,92,bag,19.50,"1,794.00",
+INV-1209,12/05/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,58,case,21.60,"1,252.80",
+INV-1211,12/05/2023,Maple Street Cafe,Rice 10kg,110,bag,19.50,"2,145.00","5,551.40"
+INV-1211,12/05/2023,Maple Street Cafe,Canned tomatoes 24x400g,79,case,21.60,"1,706.40",
+INV-1211,12/05/2023,Maple Street Cafe,Pasta 20x500g,100,case,17.00,"1,700.00",
+INV-1213,12/05/2023,Harbor Deli Co,Canned tomatoes 24x400g,72,case,21.60,"1,555.20","5,168.70"
+INV-1213,12/05/2023,Harbor Deli Co,Olive oil 6x1L,73,case,49.50,"3,613.50",
+INV-1206,12/20/2023,Northwind Grocers LLC,Pasta 20x500g,69,case,17.00,"1,173.00","4,060.50"
+INV-1206,12/20/2023,Northwind Grocers LLC,Rice 10kg,44,bag,19.50,858.00,
+INV-1206,12/20/2023,Northwind Grocers LLC,Olive oil 6x1L,41,case,49.50,"2,029.50",
+INV-1208,12/20/2023,Bluebird Market,Canned tomatoes 24x400g,71,case,21.60,"1,533.60","3,581.10"
+INV-1208,12/20/2023,Bluebird Market,Rice 10kg,105,bag,19.50,"2,047.50",
+INV-1210,12/20/2023,Cedar Lane Foods Inc,Rice 10kg,103,bag,19.50,"2,008.50","10,960.40"
+INV-1210,12/20/2023,Cedar Lane Foods Inc,Pasta 20x500g,85,case,17.00,"1,445.00",
+INV-1210,12/20/2023,Cedar Lane Foods Inc,Olive oil 6x1L,115,case,49.50,"5,692.50",
+INV-1210,12/20/2023,Cedar Lane Foods Inc,Canned tomatoes 24x400g,84,case,21.60,"1,814.40",
+INV-1212,12/20/2023,Maple Street Cafe,Olive oil 6x1L,49,case,49.50,"2,425.50","8,290.50"
+INV-1212,12/20/2023,Maple Street Cafe,Canned tomatoes 24x400g,105,case,21.60,"2,268.00",
+INV-1212,12/20/2023,Maple Street Cafe,Pasta 20x500g,90,case,17.00,"1,530.00",
+INV-1212,12/20/2023,Maple Street Cafe,Rice 10kg,106,bag,19.50,"2,067.00",
+INV-1214,12/20/2023,Harbor Deli Co,Rice 10kg,101,bag,19.50,"1,969.50","8,590.90"
+INV-1214,12/20/2023,Harbor Deli Co,Pasta 20x500g,71,case,17.00,"1,207.00",
+INV-1214,12/20/2023,Harbor Deli Co,Olive oil 6x1L,88,case,49.50,"4,356.00",
+INV-1214,12/20/2023,Harbor Deli Co,Canned tomatoes 24x400g,49,case,21.60,"1,058.40",
+GRAND TOTAL,,,,,,,,"1,362,006.80"

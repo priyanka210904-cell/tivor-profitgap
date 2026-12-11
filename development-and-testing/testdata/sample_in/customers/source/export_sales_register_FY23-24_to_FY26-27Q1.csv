@@ -1,0 +1,148 @@
+Invoice No,Invoice Date,Customer Name,Description,Value USD,INR
+EX/2001,04-04-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,680.00",
+EX/2002,05-04-2023,Coastal Retail LLP,Turmeric powder 25kg,,"3,90,226.00"
+EX/2003,07-04-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"9,476.00",
+EX/2004,14-04-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,78,496.00"
+EX/2005,23-05-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,646.00",
+EX/2006,24-05-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"9,625.00",
+EX/2007,24-05-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,44,410.00"
+EX/2008,06-06-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,95,015.00"
+EX/2009,12-06-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"8,283.00",
+EX/2010,23-06-2023,Coastal Retail LLP,Turmeric powder 25kg,,"2,61,543.00"
+EX/2011,24-06-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,422.00",
+EX/2012,05-07-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,51,976.00"
+EX/2013,13-07-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"10,396.00",
+EX/2014,15-07-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,542.00",
+EX/2015,03-08-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,18,945.00"
+EX/2016,09-08-2023,Coastal Retail LLP,Turmeric powder 25kg,,"3,03,707.00"
+EX/2017,19-08-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"10,277.00",
+EX/2018,22-08-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,970.00",
+EX/2019,08-09-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,134.00",
+EX/2020,09-09-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,52,452.00"
+EX/2021,13-09-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"9,521.00",
+EX/2022,05-10-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,529.00",
+EX/2023,12-10-2023,Coastal Retail LLP,Turmeric powder 25kg,,"2,72,037.00"
+EX/2024,14-10-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"11,638.00",
+EX/2025,21-10-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,84,361.00"
+EX/2026,05-11-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,278.00",
+EX/2027,21-11-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"10,284.00",
+EX/2028,24-11-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,71,681.00"
+CN/2001,27-11-2023,Pacific Grocers Ltd,Credit note: goods returned,-264.00,
+EX/2029,04-12-2023,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,92,355.00"
+EX/2030,07-12-2023,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,581.00",
+EX/2031,14-12-2023,Coastal Retail LLP,Turmeric powder 25kg,,"2,14,060.00"
+EX/2032,20-12-2023,Harbor Foods Inc,Turmeric powder 25kg (export),"10,680.00",
+EX/2033,16-01-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,86,138.00"
+EX/2034,20-01-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"11,968.00",
+EX/2035,20-01-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,415.00",
+EX/2036,08-02-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"12,816.00",
+EX/2037,16-02-2024,Coastal Retail LLP,Turmeric powder 25kg,,"2,60,765.00"
+EX/2038,19-02-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,306.00",
+EX/2039,24-02-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,27,049.00"
+CN/2002,26-02-2024,Coastal Retail LLP,Credit note: goods returned,,"-32,559.00"
+EX/2040,03-03-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"12,458.00",
+EX/2041,05-03-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,488.00",
+EX/2042,15-03-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,25,057.00"
+EX/2043,11-04-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,433.00",
+EX/2044,13-04-2024,Coastal Retail LLP,Turmeric powder 25kg,,"3,66,817.00"
+EX/2045,22-04-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"12,728.00",
+EX/2046,22-04-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,21,001.00"
+EX/2047,09-05-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"12,385.00",
+EX/2048,09-05-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,48,026.00"
+EX/2049,19-05-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,588.00",
+EX/2050,03-06-2024,Coastal Retail LLP,Turmeric powder 25kg,,"3,13,246.00"
+EX/2051,04-06-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"13,089.00",
+EX/2052,07-06-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,749.00",
+EX/2053,10-06-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,94,924.00"
+EX/2054,10-07-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,28,804.00"
+EX/2055,11-07-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"13,439.00",
+EX/2056,25-07-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,568.00",
+EX/2057,16-08-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"15,184.00",
+EX/2058,16-08-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,403.00",
+EX/2059,17-08-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,30,824.00"
+EX/2060,23-08-2024,Coastal Retail LLP,Turmeric powder 25kg,,"2,95,796.00"
+EX/2061,05-09-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,824.00",
+EX/2062,18-09-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"14,990.00",
+EX/2063,18-09-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,47,412.00"
+EX/2064,12-10-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"16,408.00",
+EX/2065,13-10-2024,Coastal Retail LLP,Turmeric powder 25kg,,"3,12,305.00"
+EX/2066,20-10-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,00,885.00"
+EX/2067,24-10-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,858.00",
+EX/2068,13-11-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,76,582.00"
+EX/2069,17-11-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,173.00",
+EX/2070,21-11-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"14,684.00",
+CN/2003,27-11-2024,Pacific Grocers Ltd,Credit note: goods returned,-351.00,
+EX/2071,05-12-2024,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,25,309.00"
+EX/2072,14-12-2024,Coastal Retail LLP,Turmeric powder 25kg,,"3,39,257.00"
+EX/2073,18-12-2024,Harbor Foods Inc,Turmeric powder 25kg (export),"16,910.00",
+EX/2074,19-12-2024,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,647.00",
+EX/2075,07-01-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"17,546.00",
+EX/2076,09-01-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,947.00",
+EX/2077,22-01-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,92,110.00"
+EX/2078,07-02-2025,Coastal Retail LLP,Turmeric powder 25kg,,"2,70,900.00"
+EX/2079,09-02-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"16,269.00",
+EX/2080,12-02-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,667.00",
+EX/2081,19-02-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,81,737.00"
+CN/2004,26-02-2025,Coastal Retail LLP,Credit note: goods returned,,"-50,039.00"
+EX/2082,09-03-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,441.00",
+EX/2083,21-03-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"16,458.00",
+EX/2084,24-03-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,54,705.00"
+EX/2085,05-04-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,32,547.00"
+EX/2086,09-04-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,657.00",
+EX/2087,17-04-2025,Coastal Retail LLP,Turmeric powder 25kg,,"2,52,003.00"
+EX/2088,18-04-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"18,002.00",
+EX/2089,03-05-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"18,504.00",
+EX/2090,10-05-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,083.00",
+EX/2091,23-05-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,49,137.00"
+EX/2092,16-06-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,961.00",
+EX/2093,18-06-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"18,557.00",
+EX/2094,21-06-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,08,603.00"
+EX/2095,25-06-2025,Coastal Retail LLP,Turmeric powder 25kg,,"3,87,508.00"
+EX/2096,10-07-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,42,168.00"
+EX/2097,11-07-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"21,551.00",
+EX/2098,16-07-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,902.00",
+EX/2099,04-08-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,692.00",
+EX/2100,10-08-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,46,787.00"
+EX/2101,15-08-2025,Coastal Retail LLP,Turmeric powder 25kg,,"2,87,553.00"
+EX/2102,15-08-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"21,989.00",
+EX/2103,18-09-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,66,989.00"
+EX/2104,20-09-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"20,802.00",
+EX/2105,20-09-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,715.00",
+EX/2106,03-10-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"23,222.00",
+EX/2107,08-10-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,161.00",
+EX/2108,13-10-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,01,528.00"
+EX/2109,14-10-2025,Coastal Retail LLP,Turmeric powder 25kg,,"2,25,267.00"
+EX/2110,09-11-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,37,318.00"
+EX/2111,12-11-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"22,210.00",
+EX/2112,25-11-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,342.00",
+CN/2005,27-11-2025,Pacific Grocers Ltd,Credit note: goods returned,-371.00,
+EX/2113,03-12-2025,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,96,086.00"
+EX/2114,04-12-2025,Harbor Foods Inc,Turmeric powder 25kg (export),"22,262.00",
+EX/2115,16-12-2025,Coastal Retail LLP,Turmeric powder 25kg,,"2,30,626.00"
+EX/2116,23-12-2025,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,614.00",
+EX/2117,04-01-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"27,710.00",
+EX/2118,15-01-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,204.00",
+EX/2119,23-01-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,88,528.00"
+EX/2120,11-02-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"5,759.00",
+EX/2121,12-02-2026,Coastal Retail LLP,Turmeric powder 25kg,,"3,37,541.00"
+EX/2122,21-02-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,02,039.00"
+EX/2123,22-02-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"26,389.00",
+CN/2006,26-02-2026,Coastal Retail LLP,Credit note: goods returned,,"-43,293.00"
+EX/2124,10-03-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,307.00",
+EX/2125,14-03-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,02,122.00"
+EX/2126,18-03-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"24,348.00",
+EX/2127,08-04-2026,Coastal Retail LLP,Turmeric powder 25kg,,"3,66,544.00"
+EX/2128,11-04-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,990.00",
+EX/2129,19-04-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"4,94,232.00"
+EX/2130,25-04-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"29,085.00",
+EX/2131,11-05-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,16,873.00"
+EX/2132,12-05-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,324.00",
+EX/2133,23-05-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"27,682.00",
+CN/2007,28-05-2026,Pacific Grocers Ltd,Credit note: goods returned,"-3,200.00",
+EX/2134,10-06-2026,Coastal Retail LLP,Turmeric powder 25kg,,"3,23,627.00"
+EX/2135,10-06-2026,Pacific Grocers Ltd,Chilli flakes 10kg (export),"4,549.00",
+EX/2136,12-06-2026,Harbor Foods Inc,Turmeric powder 25kg (export),"27,548.00",
+EX/2137,23-06-2026,Nilgiri Hotels Pvt Ltd,Cumin seed 25kg,,"3,51,206.00"
+,,,TOTAL,"8,43,736.00","2,16,51,854.00"
+,,,VALUE IN INR (USD @ 83.25),"7,02,41,022.00","2,16,51,854.00"
+,,,TOTAL VALUE IN RS.,,"9,18,92,876.00"

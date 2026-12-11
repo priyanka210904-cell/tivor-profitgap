@@ -1,0 +1,141 @@
+{
+  "ap_ledger_coastal_packaging_2023.docx": {
+    "agree": false,
+    "matched": 43,
+    "only_a": [
+      {
+        "index": 18,
+        "key": [
+          "2023-06-05",
+          "PUR-7840",
+          276100,
+          276100
+        ]
+      }
+    ],
+    "only_b": [
+      {
+        "index": 18,
+        "key": [
+          "2023-06-05",
+          "PUR-7840",
+          0,
+          276100
+        ]
+      }
+    ],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "balance_sheet_2023.pdf": {
+    "agree": true,
+    "matched": 12,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "credit_union_statement_feb2024.docx": {
+    "agree": true,
+    "matched": 40,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "meridian_card_statement_may2024.pdf": {
+    "agree": false,
+    "matched": 49,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": [
+      {
+        "path": "summary_lines_cents.payments_and_other_credits",
+        "a": -421580,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.balance_transfer_activity",
+        "a": 0,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.cash_advance_activity",
+        "a": 0,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.purchases_and_adjustments",
+        "a": 709290,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.fees_charged",
+        "a": 9500,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.interest_charged",
+        "a": 4137,
+        "b": null
+      }
+    ]
+  },
+  "pacific_business_checking_apr2024.pdf": {
+    "agree": true,
+    "matched": 109,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "profit_and_loss_by_month_2023.xlsx": {
+    "agree": true,
+    "matched": 10,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "qb_general_ledger_2023.xlsx": {
+    "agree": true,
+    "matched": 684,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "sales_register_2023.xlsx": {
+    "agree": true,
+    "matched": 73,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "scanned_statement_apr2024.pdf": {
+    "agree": true,
+    "matched": 0,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "summit_checking_statement_dec2023.pdf": {
+    "agree": true,
+    "matched": 86,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "trial_balance_2023.xlsx": {
+    "agree": true,
+    "matched": 21,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  }
+}

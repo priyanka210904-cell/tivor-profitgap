@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivor in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<style>
+  .ov-hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; margin-bottom: 24px; }
+  .ov-hero h1 { font: 700 30px/38px var(--font-sans); letter-spacing: -.02em; }
+  .ov-hero .lede { color: var(--ink-2); margin-top: 8px; max-width: 80ch; }
+  .ov-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ov-strip > div { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 12px; background: var(--surface); font-size: 13px; line-height: 19px; }
+  .ov-strip b { display: block; margin-bottom: 4px; }
+  .ov-strip .n { font: 700 11px/16px var(--font-mono); color: var(--ink-2); }
+  .ov-cls { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+  .ov-diff th:first-child { width: 22%; }
+  @media (max-width: 1000px) { .ov-hero { grid-template-columns: minmax(0, 1fr); } .ov-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .ov-strip { grid-template-columns: minmax(0, 1fr); } .ov-hero h1 { font-size: 24px; line-height: 30px; } }
+</style>
+</head>
+<body data-page="chat-index" class="cx">
+<header class="cx-top">
+  <a class="cx-top__brand" href="index.html"><span class="cx-top__mark" aria-hidden="true">PG</span><span>Tivor in chat</span></a>
+  <nav class="cx-top__nav" aria-label="Chat mockup pages">
+    <a href="index.html" aria-current="page">Overview</a><a href="start-job.html">Start a job</a><a href="pick-up-task.html">Pick up a task</a><a href="gate.html">Gate + disagreement</a><a href="questions.html">Questions</a><a href="explore.html">Explore + reconcile</a><a href="signoff-handoff.html">Sign-off hand-off</a><a href="team.html">Team + admin</a>
+  </nav>
+  <a class="cx-top__web" href="../index.html">Web app mockups ↗</a>
+</header>
+<main class="cx-page" id="cx-main">
+  <section class="ov-hero">
+    <div>
+      <div class="eyebrow">Chat interface · doc 74 · mockups, nothing built or pilot-tested yet</div>
+      <h1>Tivor inside your own Claude and ChatGPT</h1>
+      <p class="lede">Two first-class interfaces, both at full strength: the <a href="../index.html">web app</a> and the chat. In chat, Claude and ChatGPT are equals. Start a job, upload, pick up tasks, resolve the gate, answer questions, explore and run the team from either one, first or only. The one safety exception: sign-off approval finishes on Tivor’s secure page with password plus one-time code.</p>
+    </div>
+    <div class="card card--pad">
+      <div class="pn-h">How to read these mockups</div>
+      <ul class="small" style="display:flex;flex-direction:column;gap:6px">
+        <li>Every page shows the same conversation in <b>both</b> apps, side by side on wide screens. Switch with the buttons at the top of each page.</li>
+        <li>Each frame has its own surfaces: web/desktop, mobile, and the text-only client (Claude Code, Codex).</li>
+        <li>Frames are neutral and unbranded. Panels are Tivor’s own, built from the web app’s components.</li>
+        <li>Facts carry labels: <span class="cx-tagv">Verified</span> <span class="cx-tagv cx-tagv--d">Derived</span> <span class="cx-tagv cx-tagv--a">Assumption</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ov-two" aria-label="The two chat apps">
+    <article class="card ov-host">
+      <h2><span class="cx-frame__letter" aria-hidden="true">C</span>Claude (your subscription)</h2>
+      <ul class="ov-facts">
+        <li><span class="cx-tagv">Verified</span><span>Panels (MCP Apps) render on web, Desktop, <b>iOS and Android</b>, on all plans, including our self-hosted custom connector.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Setup: a Team owner adds the connector once; each person connects their own account. The server’s live tool list is used, with no publishing step.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Each tool can be Always allow, Needs approval or Blocked; prepare tools are set to Needs approval.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Links from custom connectors always show an “Open external link” check.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Claude Code: no panels, but elicitation forms the person fills in. Limits: about 150,000 characters per result, 240 s per call.</span></li>
+        <li><span class="cx-tagv cx-tagv--a">Assumption</span><span>Whether Claude enforces model-hidden tools (visibility “app”) is not documented. Pilot test T1.</span></li>
+      </ul>
+      <div class="pn-actions"><a class="btn btn--primary btn--go" href="start-job.html?host=claude">Start in Claude</a><a class="btn btn--secondary" href="pick-up-task.html?host=claude">Pick up a task in Claude</a></div>
+    </article>
+    <article class="card ov-host">
+      <h2><span class="cx-frame__letter" aria-hidden="true" style="border-radius:8px">G</span>ChatGPT (your subscription)</h2>
+      <ul class="ov-facts">
+        <li><span class="cx-tagv">Verified</span><span>ChatGPT implements MCP Apps: inline, fullscreen and picture-in-picture panels, plus a sidebar app that opens Tivor fullscreen.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Setup: saving or changing data needs a <b>Business or Enterprise</b> workspace; only admins publish. Shipped as a workspace plugin, used automatically when relevant.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Write actions ask for confirmation by default. Result _meta reaches only the panel, so the commit nonce stays out of the model.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Links open with openExternal. The widget file picker stores files in ChatGPT, so Tivor does not use it.</span></li>
+        <li><span class="cx-tagv">Verified</span><span>Codex: no panels, but elicitation forms and URL mode.</span></li>
+        <li><span class="cx-tagv cx-tagv--a">Assumption</span><span>Mobile is unconfirmed (OpenAI pages disagree), pilot test T7. A published Business app is frozen; updating via plugin versions is still to test.</span></li>
+      </ul>
+      <div class="pn-actions"><a class="btn btn--primary btn--go" href="start-job.html?host=chatgpt">Start in ChatGPT</a><a class="btn btn--secondary" href="pick-up-task.html?host=chatgpt">Pick up a task in ChatGPT</a></div>
+    </article>
+  </section>
+
+  <section class="ov-sec">
+    <h2>The flows</h2>
+    <div class="ov-flows" id="ov-flows"></div>
+  </section>
+
+  <section class="ov-sec">
+    <h2>How a human decision is made in chat, in both apps</h2>
+    <div class="ov-strip">
+      <div><span class="n">1 · AI</span><b>Prepares</b>A model-callable <span class="mono">*_prepare</span> tool checks the request and creates a pending intent. Nothing changes.</div>
+      <div><span class="n">2 · Host</span><b>Asks you</b>Claude: “Needs approval” (Allow once / Always allow). ChatGPT: write confirmation, rememberable per chat.</div>
+      <div><span class="n">3 · Tivor</span><b>Shows a confirm card</b>Exactly what will change, “requested in this chat by the AI”, 10-minute expiry.</div>
+      <div><span class="n">4 · You</span><b>Click Confirm</b>The panel calls the commit tool, hidden from the model, with a one-time nonce. It is logged and listed on the sign-off list as “decided in chat”.</div>
+    </div>
+    <p class="small" style="margin-top:10px;color:var(--ink-2)">Text-only clients (Claude Code, Codex) use an elicitation form at step 3–4. Sign-off has no commit tool at all: chat starts it, Tivor’s page finishes it.</p>
+    <div class="ov-cls" style="margin-top:12px" aria-label="Tool classes">
+      <span class="cx-tool"><b>R</b>read</span><span class="cx-tool"><b>W</b>work submit (needs a task lease)</span><span class="cx-tool"><b>P</b>prepare (changes nothing)</span><span class="cx-tool cx-tool--h"><b>H</b>human commit, hidden from the model</span><span class="cx-tool"><b>L</b>secure link on Tivor’s domain</span>
+    </div>
+  </section>
+
+  <section class="ov-sec">
+    <h2>Where the two apps differ, and how the design absorbs it</h2>
+    <div class="table-wrap"><table class="table ov-diff"><thead><tr><th>Topic</th><th>Claude</th><th>ChatGPT</th><th>Design response</th></tr></thead><tbody id="ov-diff"></tbody></table></div>
+  </section>
+
+  <section class="ov-sec">
+    <h2>Still to test before go-live</h2>
+    <ul class="ov-facts card card--pad" id="ov-tests"></ul>
+  </section>
+</main>
+<script>
+document.addEventListener('ui:ready', function () {
+  var E = window.UI.esc;
+  var flows = [
+    ['start-job', 'Start a job and add data', 'New-job form with the 5 equal source cards, reviewer pick without you, confirm card, then a secure upload link that needs your code.', 'new-job.html'],
+    ['pick-up-task', 'Pick up a task', 'Same request, different tasks per app: the lane comes from the app’s vendor; must-differ rules refuse what you cannot take.', 'connect-ai.html'],
+    ['gate', 'Gate and disagreement', 'All 4 layers per file in the panel. Resolve by a third method against the source. No accept-anyway for money.', 'gate.html'],
+    ['questions', 'Answer questions', 'One question per inline card; fullscreen adds Labels and Judgment calls tabs. Saved only after Confirm.', 'questions.html'],
+    ['explore', 'Explore and reconcile', 'Locked ledger and provenance load straight from Tivor; ledger vs bank and sales vs GST with every unmatched item.', 'explore.html'],
+    ['signoff-handoff', 'Sign-off hand-off', 'Chat starts sign-off and shows the list. Approval needs password + code on Tivor’s page. Maker–checker refusal shown.', 'signoff.html'],
+    ['team', 'Team and admin', 'Connections per app, roles, invites, return a stuck task, audit with REFUSED rows, a settings change.', 'team.html']
+  ];
+  document.getElementById('ov-flows').innerHTML = flows.map(function (f) {
+    return '<div class="card ov-flow"><a href="' + f[0] + '.html" style="font-weight:700">' + E(f[1]) + '</a><p>' + E(f[2]) + '</p><div class="ov-links"><a href="' + f[0] + '.html?host=claude">In Claude</a><a href="' + f[0] + '.html?host=chatgpt">In ChatGPT</a><a href="' + f[0] + '.html?host=both">Side by side</a><a href="../' + f[3] + '">Web app ↗</a></div></div>';
+  }).join('');
+  var diff = [
+    ['Plans', 'All plans render panels; custom connectors on paid plans', 'Writes need Business or Enterprise', 'Business or Enterprise seats for ChatGPT; Claude Team, Max or Pro'],
+    ['Setup', 'Team owner adds once; members connect', 'Admins create and publish; members use the plugin', 'Admin setup checklist for both on connect-ai'],
+    ['Updating tools', 'Live tool list', 'Published Business app is frozen; plugins take new versions', 'Add-only tool names; versioned panels; drift alarm'],
+    ['Mobile', 'iOS and Android render panels', 'Unconfirmed (T7)', 'Every flow also works with links alone; panels from 320px'],
+    ['Confirmations', 'Per-tool Always allow / Needs approval / Blocked', 'Writes confirmed by default, rememberable', 'Prepare tools ask; commit tools are not model-visible at all'],
+    ['External links', 'Always an “Open external link” check', 'openExternal to vetted domains', 'Panels say where the link goes; one stable domain'],
+    ['Files', 'No picker in the standard', 'Picker stores files in ChatGPT', 'Tivor upload link for both; drop zone after T3'],
+    ['Extras', 'Fullscreen keeps the message box visible', 'Sidebar app, modals, picture-in-picture', 'Confirm card inline in both; sidebar shortcut to the job board']
+  ];
+  document.getElementById('ov-diff').innerHTML = diff.map(function (r) { return '<tr><th scope="row">' + E(r[0]) + '</th><td>' + E(r[1]) + '</td><td>' + E(r[2]) + '</td><td>' + E(r[3]) + '</td></tr>'; }).join('');
+  var tests = [
+    ['T1', 'Does Claude enforce model-hidden tools, and keep result _meta from the model? Fallback: nonce fetched by the panel directly.'],
+    ['T3', 'Does file drag-drop work inside the panels in both apps and on mobile? Until then, uploads use the secure link.'],
+    ['T7', 'Do ChatGPT custom apps render on mobile? Links-only works either way.'],
+    ['—', 'How to update tools after publishing to a ChatGPT Business workspace (plugin version upload).'],
+    ['§9', 'Doc 74 §9 lists all 10 pilot tests.']
+  ];
+  document.getElementById('ov-tests').innerHTML = tests.map(function (t) { return '<li><span class="cx-tagv cx-tagv--a">' + t[0] + '</span><span>' + E(t[1]) + '</span></li>'; }).join('');
+});
+</script>
+</body>
+</html>

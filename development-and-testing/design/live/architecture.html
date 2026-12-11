@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it is built · Tivor Live</title>
+<meta name="description" content="Tivor Live architecture: one site per client in the client's cloud account or office, the parts inside it, and the only three things that cross its edge.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the diagram</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page lv-page--wide" tabindex="-1"><noscript><p>This page needs JavaScript to draw the diagram.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  // Source: build/12-LIVE-EDITION.md §3. Plain labels; build names in .lv-tech (shown with "Show technical names").
+  function box(x, y, w, h, title, sub, tech, cls) {
+    return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" class="' + (cls || 'bx') + '"/>' +
+      '<text x="' + (x + 12) + '" y="' + (y + 22) + '" class="t-m t-b">' + esc(title) + '</text>' +
+      (sub ? (Array.isArray(sub) ? sub : [sub]).map(function (s, i) { return '<text x="' + (x + 12) + '" y="' + (y + 40 + i * 16) + '" class="t-s">' + esc(s) + '</text>'; }).join('') : '') +
+      (tech ? '<text x="' + (x + w - 10) + '" y="' + (y + h - 9) + '" text-anchor="end" class="t-mono lv-tech" data-technical>' + esc(tech) + '</text>' : '') + '</g>';
+  }
+  function arrow(x1, y1, x2, y2, dash, label, lx, ly, anchor) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ln' + (dash ? ' ln--dash' : '') + '" marker-end="url(#ar-ah)"/>' +
+      (label ? '<text x="' + lx + '" y="' + ly + '" class="t-s"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(label) + '</text>' : '');
+  }
+  function poly(pts, dash) { return '<polyline points="' + pts + '" class="ln' + (dash ? ' ln--dash' : '') + '" marker-end="url(#ar-ah)"/>'; }
+  var DEFS = '<defs><marker id="ar-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>' +
+    '<pattern id="lv-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch-ln"/></pattern></defs>';
+
+  function wide() {
+    var o = '';
+    // left: client systems
+    o += '<text x="20" y="44" class="t-m t-b">Your systems</text>';
+    [['Books', 'QuickBooks, Xero, Zoho, Tally'], ['Bank', 'statements or a bank feed'], ['Tills and online store', 'sales as they happen'], ['Jobs, stock, warehouse', 'read-only feeds'], ['Machines and sensors', 'when added later']].forEach(function (s, i) {
+      o += box(20, 64 + i * 82, 200, 62, s[0], s[1], null, 'bx--soft');
+      o += '<line x1="220" y1="' + (95 + i * 82) + '" x2="242" y2="' + (95 + i * 82) + '" class="ln"/>';
+    });
+    o += '<line x1="242" y1="95" x2="242" y2="423" class="ln"/>' + arrow(242, 100, 288, 100) + '<text x="120" y="500" class="t-s" text-anchor="middle">all read-only</text>';
+    o += box(20, 520, 200, 62, 'Draft in your books', 'only after a person approves', null, 'bx--dash');
+    // the site
+    o += '<rect x="262" y="20" width="620" height="770" rx="14" class="bx--strong"/>' +
+      '<text x="282" y="46" class="t-m t-b">Your site: your cloud account or an office server</text><text x="862" y="46" text-anchor="end" class="t-s">one copy per client</text>';
+    o += box(290, 72, 170, 60, 'Reading updates', 'on change, or every 15 min', 'live_sync');
+    o += box(490, 72, 170, 60, 'The four checks', 'or that update is held back', 'checks');
+    o += box(690, 72, 170, 60, 'Checked snapshots', 'one per update', 'fact store');
+    o += arrow(460, 102, 488, 102) + arrow(660, 102, 688, 102);
+    o += box(490, 170, 170, 60, 'Measures', 'worked out twice', 'compute ×2');
+    o += box(690, 170, 170, 60, 'Business map', 'things and how they link', 'bmap');
+    o += poly('775,132 775,150 575,150 575,168') + arrow(775, 132, 775, 168);
+    o += box(290, 280, 270, 96, 'Apps', ['Briefing · Ask · Explore', 'Alerts · Actions · Plan', 'Solutions · Sources · Admin'], 'live_web + live_api');
+    o += box(590, 280, 270, 96, 'AI helpers (8)', ['watcher · explainer · forecaster', 'simulator · advisor · operator', 'solution scout · briefing writer'], 'live_helpers');
+    o += arrow(575, 230, 470, 278) + arrow(775, 230, 725, 278) + '<text x="602" y="258" class="t-s">code fills every number</text>';
+    o += arrow(590, 323, 562, 323);
+    o += box(290, 396, 270, 60, 'Front door', 'secure address, your sign-in', 'live_gateway + live_auth');
+    o += box(590, 396, 270, 60, 'Chat door', 'for your staff’s own AI apps', 'live_mcp (pl_ tools)');
+    o += box(290, 486, 270, 74, 'Writing approved drafts', ['separate access, off until needed', 'drafts only, never payments'], 'live_writeback', 'bx--dash');
+    o += box(590, 486, 270, 60, 'Activity log', 'rows can be added, never changed', 'audit chain');
+    o += poly('290,523 250,523 250,551 222,551', true);
+    o += box(290, 590, 570, 60, 'Database, files and your two keys', 'all inside the site; the keys belong to you', 'Postgres 17 · object storage · client KMS (data + signing)', 'bx--soft');
+    o += box(290, 690, 270, 64, 'Updater', 'installs signed updates in your window', 'live_updater');
+    o += box(590, 690, 270, 64, 'Tivor link', 'outbound only; nothing can call in', 'live_link (mTLS)');
+    o += arrow(590, 722, 562, 722) + '<text x="575" y="774" text-anchor="middle" class="t-s">signed updates arrive through the link</text>';
+    // right: outside
+    o += '<text x="910" y="44" class="t-m t-b">Outside your site</text>';
+    o += box(910, 280, 230, 96, 'Your cloud AI account', ['Claude on Amazon Bedrock or', 'Google, under your contract;', 'gets data, sends words back'], null, 'bx');
+    o += arrow(860, 312, 908, 312) + arrow(908, 340, 862, 340);
+    o += box(910, 396, 230, 72, 'Your staff’s AI apps', ['Claude or ChatGPT business', 'plans only; a person confirms'], null, 'bx');
+    o += arrow(908, 426, 862, 426);
+    o += box(910, 486, 230, 60, 'Locked storage', 'an hourly fingerprint of the log', null, 'bx--soft');
+    o += arrow(860, 516, 908, 516);
+    o += box(910, 690, 230, 64, 'Tivor hub', ['updates, health counts,', 'approved notes, answers'], null, 'bx');
+    o += arrow(860, 722, 908, 722);
+    return '<svg class="lv-svg" viewBox="0 0 1160 810" role="img" aria-labelledby="ar-t ar-d"><title id="ar-t">How Tivor Live is built</title>' +
+      '<desc id="ar-d">Your systems feed a site that runs in your cloud account or office. Inside: reading updates, the four checks, checked snapshots, measures worked out twice, the business map, the apps, nine AI helpers, the front door, a chat door, writing approved drafts, the activity log, storage, an updater and an outbound-only link to Tivor. Outside: your cloud AI account, your staff’s own AI apps, locked storage, and the Tivor hub.</desc>' + DEFS + o + '</svg>';
+  }
+
+  function tall() {
+    var rows = [
+      ['Your systems', 'books, bank, tills, jobs and stock, sensors', null, 'bx--soft', 'read-only'],
+      ['Reading updates', 'on change or every 15 min, full re-read nightly', 'live_sync', 'bx', null],
+      ['The four checks', 'a failing update is held back', 'checks', 'bx', null],
+      ['Checked snapshots', 'one per update, locked', 'fact store', 'bx', null],
+      ['Measures and the business map', 'measures worked out twice, must match', 'compute ×2 · bmap', 'bx', 'code fills every number'],
+      ['Apps and AI helpers', 'ten apps; nine helpers that act on their own only within the limits your site admin sets per role', 'live_web · live_helpers', 'bx', null],
+      ['Actions approved by a person', 'then written to your books as drafts only', 'live_writeback', 'bx--dash', null]
+    ];
+    var o = '<rect x="6" y="104" width="348" height="' + ((rows.length - 1) * 92 + 26) + '" rx="12" class="bx--strong"/>' +
+      '<text x="18" y="124" class="t-s t-b">Your site (your cloud or office)</text>';
+    rows.forEach(function (r, i) {
+      var y = 20 + i * 92 + (i ? 40 : 0);
+      var ny = 20 + (i + 1) * 92 + 40;
+      o += box(26, y, 308, 62, r[0], r[1], r[2], r[3]);
+      if (i < rows.length - 1) { o += arrow(180, y + 62, 180, ny - 2) + (r[4] ? '<text x="190" y="' + (y + 62 + (ny - y - 62) / 2 + 4) + '" class="t-s">' + esc(r[4]) + '</text>' : ''); }
+    });
+    var y0 = 20 + rows.length * 92 + 40 + 14;
+    o += '<text x="12" y="' + y0 + '" class="t-m t-b">Only these cross the edge</text>';
+    [['Your cloud AI account', 'questions wrapped as data; words back'], ['Your staff’s AI apps', 'any Claude or ChatGPT account; changes become drafts'], ['Tivor hub', ['outbound only: updates come in;', 'health counts and approved notes go out']]].forEach(function (r, i) {
+      o += box(12, y0 + 14 + i * 74, 336, Array.isArray(r[1]) ? 66 : 60, r[0], r[1], null, 'bx');
+    });
+    var h = y0 + 14 + 3 * 74 + 10;
+    return '<svg class="lv-svg" viewBox="0 0 360 ' + h + '" role="img" aria-labelledby="ar-t2"><title id="ar-t2">How Tivor Live is built (phone view)</title>' + DEFS + o + '</svg>';
+  }
+
+  var PARTS = [
+    ['Getting the numbers right', [
+      ['Reading updates', 'Wakes on a change (cloud) or looks every 15 minutes (office server), fetches what changed, and re-reads everything every night.', 'live_sync'],
+      ['The four checks', 'The same checks as an uploaded file. A failing update from one system is held back on its own until a person decides.', 'checks · compare · verify'],
+      ['Checked snapshots', 'Each passed update becomes a new locked version.', 'fact store · Merkle root'],
+      ['Measures, worked out twice', 'Two separate calculations that must match exactly.', 'compute_py ║ compute_sql'],
+      ['Business map', 'Your things and links, added back up to your books.', 'bmap · tie-outs']
+    ]],
+    ['People and AI', [
+      ['Apps', 'Briefing, What’s coming, Ask, Explore, Alerts, Actions, Plan, Solutions, Sources, Admin.', 'live_web · live_api'],
+      ['AI helpers', 'Nine helpers on your own AI account, inside daily budgets.', 'live_helpers'],
+      ['Chat door', 'Your staff can use Live from their own Claude or ChatGPT business apps.', 'live_mcp · pl_ tools'],
+      ['Writing approved drafts', 'Separate access, off by default, drafts only.', 'live_writeback'],
+      ['Front door', 'Secure address and your company’s own sign-in.', 'live_gateway · live_auth'],
+      ['Notices', 'Tells people something needs them: in the app, or by email or chat with no figures and no names.', 'live_notify']
+    ]],
+    ['Keeping it safe', [
+      ['Activity log', 'Every action and AI run; rows are only ever added. Its fingerprint is stored every hour in locked storage.', 'audit hash chain · hourly anchor'],
+      ['Your keys', 'Two keys that belong to you: one locks your data, one signs every approval.', 'client KMS · data key + signing key'],
+      ['One way out', 'Every call leaving the site passes one checkpoint that allows only listed places and kinds of call.', 'live_egress'],
+      ['Updater', 'Installs signed updates in your window and goes back if a check fails.', 'live_updater'],
+      ['Tivor link', 'Outbound only. Tivor can never call into your site.', 'live_link · mTLS'],
+      ['Backups', 'A running copy (at most about 5 minutes lost) and a nightly copy, kept up to 35 days, with a copy in a second region or off site. Restore drill monthly.', 'WAL archive · nightly · cross-Region or off-site copy']
+    ]]
+  ];
+  var SHAPES = [
+    ['Your AWS account', 'The default for cloud sites. Build first.', 'A1 · Terraform + Helm / k3s'],
+    ['A small server in your office', 'For firms with books on an office server (for example Tally). Build second.', 'C · appliance, single-node k3s'],
+    ['Your Azure or Google account', 'Later.', 'A2 / A3'],
+    ['Tivor’s cloud, one copy just for you', 'Only by written exception: your data would leave your own cloud.', 'B · owner decision O-01'],
+    ['No internet at all', 'Not at launch with AI helpers; figures and checks only, on request.', 'D · air-gapped']
+  ];
+
+  function render() {
+    return LV.head({ eyebrow: 'Tivor Live · design', title: 'How it is built',
+        lede: 'Each client gets one site: a complete copy of Live inside the client’s own cloud account or on one office server. The site pulls updates from Tivor; Tivor never pushes in. Your data stays inside. Every way it can leave, or be seen by someone outside your company, is listed and needs your say.',
+        action: '<a class="btn btn--primary lv-big" href="workflow.html">See the start-to-end workflow</a>' }) +
+      '<p class="lv-links">' + LV.techBtn() + '<span class="lv-small lv-ink2">Adds the build names for developers.</span></p>' +
+      '<figure class="ar-diagram" id="ar-fig"></figure>' +
+      '<section class="lv-sec" aria-labelledby="edge-h"><h2 class="lv-h2" id="edge-h">What crosses the edge (the full list is in the engagement letter)</h2><div class="lv-grid3">' +
+        '<div class="lv-card"><p class="lv-h3">Requests to your own AI account</p><p class="lv-small">Only the AI helpers send them, wrapped as data, with no long-lived keys. Claude on Amazon Bedrock (default) or on Google, in your account. Where each request was served is recorded.</p><p class="lv-tech" data-technical>LX-1: only services/live_helpers may import the cloud AI SDK</p></div>' +
+        '<div class="lv-card"><p class="lv-h3">Health counts to Tivor</p><p class="lv-small">Version, health and counts only. Never names, figures or text. You can read every message and switch it off.</p><p class="lv-tech" data-technical>telemetry_messages · registry/live/telemetry.yaml</p></div>' +
+        '<div class="lv-card"><p class="lv-h3">Notes you approve</p><p class="lv-small">A question for Tivor engineering, an interest note, or a support bundle. Checked for names first, then approved by your site admin, field by field.</p><p class="lv-tech" data-technical>outbound_packet.v1 · live.outbound.release (web only)</p></div>' +
+      '</div></section>' +
+      '<section class="lv-sec" aria-labelledby="parts-h"><h2 class="lv-h2" id="parts-h">The parts</h2><div class="ar-list">' + PARTS.map(function (g) {
+        return '<div><h3>' + esc(g[0]) + '</h3><ul>' + g[1].map(function (p) { return '<li><b>' + esc(p[0]) + '</b>' + esc(p[1]) + ' <span class="lv-tech" data-technical>' + esc(p[2]) + '</span></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div></section>' +
+      '<section class="lv-sec" aria-labelledby="upd-h"><h2 class="lv-h2" id="upd-h">How an update installs</h2><ol class="ar-steps">' +
+        '<li>Tivor signs the update. Once promoted, it never changes.</li><li>Your site fetches it over the outbound link and checks the signature.</li><li>Your site admin approves it with a one-time code. Security fixes install in your next window as you chose when the site was set up (you may postpone one by up to 7 days).</li><li>In your maintenance window: backup first, then install.</li><li>The same checks run again, plus a test run on the last update. Figures the update does not change must match exactly; any it is meant to change are listed for you to confirm.</li><li>If anything fails, the site goes back to the last good version by itself, and you are told.</li></ol></section>' +
+      '<section class="lv-sec" aria-labelledby="shp-h"><h2 class="lv-h2" id="shp-h">Where a site can run</h2><div class="lv-rows">' + SHAPES.map(function (s) {
+        return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(s[0]) + '</b><span class="lv-small lv-ink2">' + esc(s[1]) + '</span></div><div class="lv-row__side"><span class="lv-tech" data-technical>' + esc(s[2]) + '</span></div></div>';
+      }).join('') + '</div><p class="lv-small lv-ink2">Sizes are estimates until a test site is measured: small sites (up to 3 systems, 25 people) about 8 processors and 32 GB of memory. Nothing here has been built or run yet. Source: build/12-LIVE-EDITION.md, section 3.</p></section>';
+  }
+  function draw() { var f = LV.$('#ar-fig'); if (f) { f.innerHTML = f.clientWidth < 700 ? tall() : wide(); } }
+  LV.page('architecture', render, { title: 'How it is built', noSite: true, after: draw, onResize: draw });
+})();
+</script>
+</body>
+</html>

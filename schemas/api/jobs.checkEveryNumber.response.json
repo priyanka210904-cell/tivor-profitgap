@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.checkEveryNumber.response.json",
+  "description": "jobs.checkEveryNumber response.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job"
+  ],
+  "properties": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "checkEveryNumber",
+        "message"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "checkEveryNumber": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

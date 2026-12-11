@@ -1,0 +1,21 @@
+{
+  "doc": "scanned_statement_apr2024.pdf",
+  "status": "cannot_extract",
+  "doc_type": "bank_statement",
+  "records": [],
+  "controls": {},
+  "flags": [
+    {
+      "code": "no_text_layer",
+      "detail": "PDF has 1 page(s), 0 extractable text characters (pymupdf and pdfplumber). Content is a raster scan only (page 1: 1 image(s) [(1275, 1650, 'ICCBased', 'DCTDecode')]; producer 'ScanSnap Manager'). No OCR engine is available and hand-typing values is not permitted, so no records/controls were produced."
+    },
+    {
+      "code": "doc_type_from_visual_inspection",
+      "detail": "Rendered page 1 visually shows a business checking account statement (account summary, transaction history with Deposits/Credits, Withdrawals/Debits and Ending daily balance columns), so doc_type is bank_statement. No values were taken from the image."
+    },
+    {
+      "code": "incomplete_document",
+      "detail": "The scanned page header reads 'Page 1 of 5' (visual inspection), but the file contains only 1 page(s); pages 2-5, including the rest of the transaction history and any closing summary, are missing. Even OCR of this file would not give the full April 2024 transaction list."
+    }
+  ]
+}

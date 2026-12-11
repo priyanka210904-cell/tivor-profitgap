@@ -1,0 +1,332 @@
+# registry/industries/manufacturing.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/manufacturing.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/manufacturing.js (structure; sample data only), docs/80-industries/manufacturing.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: manufacturing
+label: "Manufacturing & engineering"
+version: 1
+research: "docs/80-industries/manufacturing.md"
+design_spec: "design/dashboards/specs/manufacturing.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Precision Parts Inc."
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [advanced_industries, energy_materials]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["manufacturing", "manufacturer", "machining", "cnc", "precision", "engineering", "fabrication", "factory", "plant", "components", "parts"]
+  fallback: generic
+
+look:
+  layout: cockpit
+  layout_options: {stack: 3}   # compact modules beside the hero (SPEC §2 cockpit)
+  motif:
+    pattern: dots-dense
+    pattern_drawn_as: dots-dense     # design/dashboards/assets/modules.js motifName()
+    glyph: gear
+    glyph_drawn_as: gear
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: bullet
+    modules: [lib.target_bullet]
+    spec_heroes: [s_bullet_cost, s_bullet_cash, s_bullet_lines]   # the sample questions' heroes in the design spec
+    why: "A factory is judged against targets; bullet bars show cost, machine effectiveness and cash days against their marks on one screen."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "part"
+  units: "parts"
+  line: "line"
+  lines: "lines"
+  job: "job"
+  jobs: "jobs"
+  hour: "good machine hour"
+  hours: "good machine hours"
+  customer: "customer"
+  customers: "customers"
+  item: "part family"
+  items: "part families"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: oee_pct
+    status: new
+    label: "Machine effectiveness (OEE), all lines"
+    definition: "Good machine hours ÷ scheduled machine hours (uptime × speed × good parts)"
+    spec_id: oee
+  - metric: factory_gross_margin_pct
+    status: new
+    label: "Gross margin"
+    definition: "(Sales − materials − direct labour − factory overhead) ÷ sales"
+    spec_id: gross_margin
+  - metric: cost_per_good_hour
+    status: new
+    label: "Factory cost per good machine hour"
+    definition: "Cost of goods made ÷ good machine hours"
+    spec_id: cost_per_hour
+  - metric: scrap_rework_pct
+    status: new
+    label: "Scrap and rework cost"
+    definition: "Scrapped material + rework labour ÷ sales"
+    spec_id: scrap
+  - metric: on_time_delivery_pct
+    status: new
+    label: "On-time delivery"
+    definition: "Order lines shipped on or before the promised date ÷ all order lines shipped"
+    spec_id: otd
+  - metric: cash_conversion_days
+    status: new
+    label: "Cash conversion cycle"
+    definition: "Days customers take to pay + days stock is held − days we take to pay suppliers"
+    spec_id: ccc
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: bullet
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_bullet_cost, module: lib.target_bullet, type: bullet, hero: true, params: {measure: cost_per_unit, dimension: "part family", target_basis: efm_target}}
+  - {section: s_bullet_lines, module: lib.target_bullet, type: bullet, hero: true, params: {measure: oee_pct, dimension: line, target_basis: own_best_period}}
+  - {section: s_bullet_cash, module: lib.target_bullet, type: bullet, hero: true, params: {measure: cash_conversion_days, dimension: "cash day component", target_basis: own_best_period}}
+  - {section: s_gp_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: gross_profit}}
+  - {section: s_family_margin, module: lib.ranked_by_item, type: hbars, params: {measure: gross_profit, dimension: "part family"}}
+  - {section: s_overtime, module: lib.period_bars, type: bars, params: {measure: [overtime_hours], grain: month}}
+  - {section: s_scrap_lines, module: lib.ranked_by_item, type: hbars, params: {measure: scrap_rework_cost, dimension: line}}
+  - {section: s_material, module: lib.metric_trend, type: line, params: {measure: [rm_pct_of_sales], grain: quarter}}
+  - {section: s_opex, module: lib.finding_note, type: finding}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_inventory, module: lib.mix_stacked, type: stacked_bar, params: {axis: period, measure: stock_value, dimension: "stock type"}}
+  - {section: s_wip_age, module: lib.ranked_by_item, type: hbars, params: {measure: wip_value, dimension: "age band"}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "age only"}}
+  - {section: s_days_trend, module: lib.metric_trend, type: line, params: {measure: [cash_conversion_days], grain: quarter}}
+  - {section: s_ontime, module: lib.metric_trend, type: line, params: {measure: [on_time_delivery_pct], grain: month}}
+  - {section: s_hours_5axis, module: manufacturing.hours_bridge, type: waterfall}
+  - {section: s_downtime_heat, module: lib.grid_heatmap, type: heatmap, params: {measure: stop_hours, rows: weekday, cols: shift}}
+  - {section: s_options, module: lib.options_table, type: table}
+  - {section: s_backlog, module: lib.period_bars, type: bars, params: {measure: [open_order_hours], grain: month}}
+  - {section: s_customers, module: base.top_customers, type: hbars}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.margin_ladder, base.monthly_revenue_spend, base.expense_categories, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.monthly_in_out, lib.bank_vs_safe_level]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: bank_statements
+    label: "Bank statements (all accounts, 3 years)"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "CSV / Excel download (or OFX)"]
+    why: null
+    unlocks: [lib.target_bullet]
+  - record_id: profit_and_loss_balance_sheet
+    label: "Profit and loss, balance sheet"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the accountant", "Excel / QuickBooks or Tally export"]
+    why: null
+    unlocks: []
+  - record_id: sales_register_by_customer_and_part_number
+    label: "Sales register by customer and part number"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel export", "PDF report from the ERP"]
+    why: null
+    unlocks: [lib.target_bullet]
+  - record_id: job_cost_report
+    label: "Job cost report (closed jobs)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel / CSV export from the ERP", "PDF job cost summaries"]
+    why: null
+    unlocks: [lib.target_bullet]
+  - record_id: quote_log
+    label: "Quote log"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF quotes for the top part families"]
+    why: null
+    unlocks: []
+  - record_id: production_or_machine_log
+    label: "Production or machine log (run, stop, scrap per machine)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV export", "Excel summary or PDF shift reports"]
+    why: null
+    unlocks: [lib.target_bullet]
+  - record_id: scrap_log
+    label: "Scrap log"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF scrap or quality reports"]
+    why: null
+    unlocks: []
+  - record_id: payroll_summaries
+    label: "Payroll summaries (with overtime)"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF from the payroll provider", "Excel / CSV export"]
+    why: null
+    unlocks: []
+  - record_id: inventory_valuation
+    label: "Inventory valuation (raw / WIP / finished, year ends)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF signed stock sheet"]
+    why: null
+    unlocks: []
+  - record_id: receivables_and_payables_ageing
+    label: "Receivables and payables ageing (year ends)"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel / CSV", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: open_order_export_with_planned_hours
+    label: "Open-order export with planned hours"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV", "PDF order book"]
+    why: null
+    unlocks: []
+  - record_id: shipping_log_with_promise_dates
+    label: "Shipping log with promise dates"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: fixed_asset_register_and_loan_statements
+    label: "Fixed asset register and loan statements"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["Excel", "PDF lender statements"]
+    why: null
+    unlocks: []
+  - record_id: time_clock_export
+    label: "Time-clock export (indirect codes)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV", "PDF summary"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists manufacturing, and manufacturing is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Customer concentration"
+      metric_text: "Top customer share of sales"
+      threshold_text: "≥ 25% (sample shows 31.0%)"
+      why: "One loss or price review hits a third of sales; also concentrates receivables"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Old work in progress"
+      metric_text: "WIP older than 8 weeks"
+      threshold_text: "≥ 10% of WIP value (sample $147,000 of $958,000)"
+      why: "Hides scrap or cancelled orders; ties up cash"
+      sources: []
+      related_rule: rr_stock_ageing
+      status: related_rule_exists
+    - name: "Loan service vs cash"
+      metric_text: "Yearly principal + interest ÷ month-end cash"
+      threshold_text: "Cash covers < 18 months of loan payments (forecast, A)"
+      why: "Early warning before a covenant or overdraft squeeze"
+      sources: []
+      related_rule: rr_loan_service_gap
+      status: related_rule_exists
+    - name: "Overtime vs lost hours"
+      metric_text: "Overtime hours growth vs OEE change"
+      threshold_text: "Overtime up > 50% while OEE falls"
+      why: "Overtime is paying for lost time, not extra output"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Slower collections"
+      metric_text: "DSO change year on year"
+      threshold_text: "+4 days or more"
+      why: "A longer cash cycle before new borrowing"
+      sources: []
+      related_rule: rr_dso_drift
+      status: related_rule_exists
+    - name: "Big customer overdue"
+      metric_text: "Share of over-60-day receivables with one customer"
+      threshold_text: "≥ 30%"
+      why: "One late payer can stall cash"
+      sources: []
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/manufacturing.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: oee_pct, status: new, seen_in: [s_bullet_lines, oee]}
+  - {id: factory_gross_margin_pct, status: new, seen_in: [gross_margin]}
+  - {id: cost_per_good_hour, status: new, seen_in: [cost_per_hour]}
+  - {id: scrap_rework_pct, status: new, seen_in: [scrap]}
+  - {id: on_time_delivery_pct, status: new, seen_in: [s_ontime, otd]}
+  - {id: cash_conversion_days, status: new, seen_in: [s_bullet_cash, s_days_trend, ccc]}
+  - {id: cost_per_unit, status: new, seen_in: [s_bullet_cost]}
+  - {id: gross_profit, status: new, seen_in: [s_gp_bridge, s_family_margin]}
+  - {id: overtime_hours, status: new, seen_in: [s_overtime]}
+  - {id: scrap_rework_cost, status: new, seen_in: [s_scrap_lines]}
+  - {id: rm_pct_of_sales, status: exists, seen_in: [s_material]}
+  - {id: operating_profit, status: new, seen_in: [s_cash_bridge]}
+  - {id: stock_value, status: new, seen_in: [s_inventory]}
+  - {id: wip_value, status: new, seen_in: [s_wip_age]}
+  - {id: stop_hours, status: new, seen_in: [s_downtime_heat]}
+  - {id: open_order_hours, status: new, seen_in: [s_backlog]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: oee_pct
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

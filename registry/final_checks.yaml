@@ -1,0 +1,36 @@
+# Step 13 final checks: the R-096 rules on the rendered playbook and the metric registry (Task G2, 2026-11-21;
+# 04 §15 "R-096 checks", §10.2 net_borrowing_flow / operating_net, §19.2; ledger R-096).
+# DEFAULTS, OWNER CAN CHANGE: the word lists and the metric and category lists below are the build's reading of
+# R-096 ("rising debt shown as good; owner transfers labelled profit; an Op. Net that subtracts loan repayments; a
+# zero shown where data exists"). Code (pg.render.crosscheck.r096) reads only this file for them.
+status: approved        # owner, 2026-11-23 (PROGRESS §6.5: approved as drafted, operating_net_ids included)
+version: "0.1"
+
+# Debt metrics and how "the debt grew" is read from their values in one sentence:
+#   flow    the figure itself is positive (more drawn than repaid in the period)
+#   level   the last-cited period's value is above the first-cited period's value
+# Each must carry polarity up_bad in metrics.yaml (checked: a debt metric with another polarity fails R-096).
+debt_metrics:
+  net_borrowing_flow: flow
+  debt_outstanding: level
+
+# Words that call a change good. A sentence that cites a debt metric that grew may not use any of them.
+good_words: [good, better, best, improved, improvement, improving, healthy, healthier, strong, stronger, positive,
+             encouraging, welcome, favourable, favorable]
+
+# Record categories that are money moving to or from the owners or related parties (labels.yaml). A metric that
+# adds any of them (directly, or through metric(...) with a plus sign) is an owner-transfer metric: its display name
+# and every sentence citing it may not use a profit word.
+owner_transfer_categories: [related_party_in, related_party_out, owner_drawings, own_transfer_in, own_transfer_out]
+profit_words: [profit, profits, profitable, profitability]
+
+# Record categories that are loan repayments. A metric that adds one (directly or through metric(...) with a plus
+# sign) is a loan-repayment metric; net_borrowing_flow counts too (it is drawn minus repaid).
+loan_repayment_categories: [loan_principal_repaid]
+loan_repayment_metrics: [net_borrowing_flow]
+
+# What an "operating net" is called. A metric or a table column (metrics.yaml `tables`) with one of these ids or
+# display names, or a sentence using one of these names, may not subtract (or add) a loan-repayment metric.
+# operating_margin is the registry's "Sales invoiced minus operating spend": the 04 §10.2 operating net.
+operating_net_ids: [operating_net, operating_margin]
+operating_net_names: ["operating net", "op. net", "op net"]

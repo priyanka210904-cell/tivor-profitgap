@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · Tivor Live</title>
+<meta name="description" content="Tivor Live Explore: the business map. Your customers, orders, invoices, products, shipments, staff, machines and loans, and how they link, with checked figures.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the business map</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page lv-page--wide" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var SEL = 'customer';   // selected kind
+  var OBJ = null;         // selected object id
+  var QUERY = '';
+
+  // links between kinds (12-LIVE-EDITION §4.3); dashed = industry-pack extra
+  var EDGES = [
+    ['customer', 'order', 'placed'], ['order', 'invoice', 'billed as'], ['invoice', 'payment', 'settled by'], ['payment', 'bank', 'paid from'],
+    ['order', 'product', 'contains'], ['order', 'shipment', 'shipped as'], ['product', 'supplier', 'supplied by'],
+    ['staff', 'machine', 'runs'], ['staff', 'site', 'works at'], ['machine', 'site', 'located at'], ['loan', 'bank', 'paid from'],
+    ['job', 'order', 'makes', true], ['job', 'machine', 'runs on', true]
+  ];
+  var WIDE = { w: 960, h: 570, bw: 164, bh: 58, fs: 13, cw: 7, nf: 16, cf: 14, pos: {
+    customer: [95, 70], order: [355, 70], invoice: [615, 70], payment: [875, 70],
+    shipment: [95, 230], product: [355, 230], job: [615, 230], bank: [875, 230],
+    supplier: [355, 390], machine: [615, 390], loan: [875, 390],
+    staff: [355, 530], site: [615, 530] } };
+  var TALL = { w: 360, h: 650, bw: 140, bh: 50, fs: 11, cw: 6, nf: 13.5, cf: 12, pos: {
+    customer: [80, 40], order: [280, 40], shipment: [80, 135], invoice: [280, 135], product: [80, 230], payment: [280, 230],
+    supplier: [80, 325], bank: [280, 325], job: [80, 420], loan: [280, 420], machine: [80, 515], staff: [80, 610], site: [280, 610] } };
+
+  function kinds(d) { var o = {}; d.map.kinds.forEach(function (k) { o[k.id] = k; }); return o; }
+  function allObjects(d) {
+    var list = [];
+    Object.keys(d.map.objects).forEach(function (k) { (d.map.objects[k] || []).forEach(function (o) { list.push({ kind: k, o: o }); }); });
+    return list;
+  }
+  function findObj(d, id) { var r = null; allObjects(d).forEach(function (x) { if (x.o.id === id) { r = x; } }); return r; }
+
+  function graph(d, L) {
+    var d0 = d;
+    var K = kinds(d);
+    var on = {}; EDGES.forEach(function (e) { if (e[0] === SEL || e[1] === SEL) { on[e[0]] = on[e[1]] = 1; } });
+    var edges = EDGES.map(function (e) {
+      var a = L.pos[e[0]], b = L.pos[e[1]];
+      if (!a || !b || !K[e[0]] || !K[e[1]]) { return ''; }
+      var lab = (d.map.edgeLabels && d.map.edgeLabels[e[0] + '-' + e[1]]) || e[2];
+      var hot = e[0] === SEL || e[1] === SEL;
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="edge' + (hot ? ' is-on' : '') + '"' + (e[3] ? ' stroke-dasharray="5 4"' : '') + '/>' +
+        '<rect x="' + (mx - lab.length * L.cw / 2 - 5) + '" y="' + (my - L.fs / 2 - 3) + '" width="' + (lab.length * L.cw + 10) + '" height="' + (L.fs + 6) + '" rx="3" class="elbg"/>' +
+        '<text x="' + mx + '" y="' + (my + L.fs * 0.36) + '" text-anchor="middle" class="elabel' + (hot ? ' is-on' : '') + '" style="font-size:' + L.fs + 'px">' + esc(lab) + '</text>';
+    }).join('');
+    var nodes = Object.keys(L.pos).map(function (id) {
+      var k = K[id]; if (!k) { return ''; }
+      var p = L.pos[id], x = p[0] - L.bw / 2, y = p[1] - L.bh / 2;
+      var cls = 'node' + (k.extra ? ' is-extra' : '') + (id === SEL ? ' is-sel' : '') + (SEL && !on[id] && id !== SEL ? ' is-dim' : '');
+      return '<g class="' + cls + '" tabindex="0" role="button" data-act="kind" data-kind="' + id + '" aria-pressed="' + (id === SEL) + '" aria-label="' + esc(k.label + ': ' + k.n) + '">' +
+        '<rect x="' + x + '" y="' + y + '" width="' + L.bw + '" height="' + L.bh + '" rx="8"/>' +
+        '<text x="' + p[0] + '" y="' + (p[1] - 3) + '" text-anchor="middle" class="nlabel" style="font-size:' + L.nf + 'px">' + esc(k.label) + '</text>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + L.cf + 2) + '" text-anchor="middle" class="ncount" style="font-size:' + L.cf + 'px">' + esc(k.n) + '</text></g>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + L.w + ' ' + L.h + '" role="group" aria-label="Business map: the kinds of things in your business and how they link">' +
+      '<title>Business map</title>' + edges + nodes + '</svg>';
+  }
+
+  function detail(d, x) {
+    var o = x.o;
+    return '<div class="lv-card lv-sec" id="obj" tabindex="-1" aria-labelledby="obj-h"><p class="lv-eyebrow">' + esc(kinds(d)[x.kind].label) + '</p><h2 class="lv-h2" id="obj-h">' + esc(o.name) + '</h2>' +
+      '<ul class="ex-props">' + o.props.map(function (p) { return '<li><span>' + esc(p[0]) + '</span><span>' + (p[2] === null ? '<span class="lv-small lv-ink2">' + esc(p[1]) + '</span>' : LV.fig(p[1], p[2])) + '</span></li>'; }).join('') + '</ul>' +
+      '<h3 class="lv-h3">Links</h3><ul class="ex-props">' + o.links.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><span>' + esc(l[1]) + '</span></li>'; }).join('') + '</ul>' +
+      (o.events.length ? '<h3 class="lv-h3">Recent</h3><ul class="lv-ticks lv-ticks--dot">' + o.events.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
+      (o.alerts.length ? '<h3 class="lv-h3">Related alerts</h3><p>' + o.alerts.map(function (a) { return '<a href="alerts.html">' + esc(a) + '</a>'; }).join('<br>') + '</p>' : '') +
+      '<p class="lv-xs lv-ink2">Every money figure is read from a checked record (' + LV.tag('V') + ') or worked out by code from them (' + LV.tag('D') + '). The map never holds an assumption.</p>' +
+      '<div class="lv-links"><button type="button" class="lv-link lv-link--sm" data-act="where" data-fig="' + esc(o.props[0][1]) + '" data-where="' + esc(o.name + ' · ' + o.props[0][0]) + '">Where these numbers came from</button><button type="button" class="lv-link lv-link--sm" data-act="back">Back to the list</button></div></div>';
+  }
+
+  function side(d) {
+    var K = kinds(d);
+    if (OBJ) {
+      var x = findObj(d, OBJ);
+      if (x) { return detail(d, x); }
+      return '<div class="lv-card lv-sec"><h2 class="lv-h3">Not in this sample</h2><p>This mockup shows only a few things in full. In the real product every customer, order, invoice and machine has its own page.</p><button type="button" class="lv-link" data-act="back">Back to the list</button></div>';
+    }
+    var list;
+    if (QUERY) {
+      var q = QUERY.toLowerCase();
+      list = allObjects(d).filter(function (x) { return x.o.name.toLowerCase().indexOf(q) >= 0 || x.o.sub.toLowerCase().indexOf(q) >= 0; });
+    } else {
+      list = (d.map.objects[SEL] || []).map(function (o) { return { kind: SEL, o: o }; });
+    }
+    var k = K[SEL];
+    return '<div class="lv-card lv-sec"><div class="lv-sec__head"><h2 class="lv-h3">' + (QUERY ? 'Matches for “' + esc(QUERY) + '”' : esc(k.label) + ' · ' + esc(k.n)) + '</h2>' +
+      (k.extra && !QUERY ? '<span class="lv-pill lv-pill--q">From your industry</span>' : '') + '</div>' +
+      (list.length ? '<ul class="ex-results">' + list.map(function (x) { return '<li><button type="button" data-act="obj" data-id="' + esc(x.o.id) + '"><span><b>' + esc(x.o.name) + '</b><br><span class="lv-small lv-ink2">' + esc(x.o.sub) + '</span></span><span aria-hidden="true">→</span></button></li>'; }).join('') + '</ul>'
+        : '<p class="lv-ink2">' + (QUERY ? 'Nothing in this sample matches.' : 'This sample does not show these one by one. Search to find one.') + '</p>') +
+      (QUERY ? '<button type="button" class="lv-link lv-link--sm" data-act="clearq">Clear the search</button>' : '') +
+      '</div>';
+  }
+
+  function render(d) {
+    var K = kinds(d);
+    if (!K[SEL]) { SEL = 'customer'; }
+    var M = d.map;
+    return LV.head({ eyebrow: 'Explore', title: 'Your business map',
+        lede: 'The things in your business and how they link, built by code from your checked records. Choose a kind of thing, or search for one.' }) +
+      '<form class="ak-form" data-form="search" role="search"><label class="sr-only" for="ex-q">Search the business map</label>' +
+        '<input id="ex-q" class="lv-input" type="search" placeholder="Search customers, invoices, machines…" value="' + esc(QUERY) + '">' +
+        '<button type="submit" class="btn btn--primary lv-big">Search</button></form>' +
+      '<div class="ex-kinds" role="group" aria-label="Kinds of things">' + M.kinds.map(function (k) { return '<button type="button" data-act="kind" data-kind="' + k.id + '" aria-pressed="' + (k.id === SEL && !QUERY) + '">' + esc(k.label) + ' <span class="lv-muted">' + esc(k.n) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="ex-layout"><div class="ex-graph" id="ex-graph"></div><div id="ex-side">' + side(d) + '</div></div>' +
+      '<p class="lv-key"><span><i></i>Link</span><span><i class="d"></i>Link added by your industry (' + esc(d.pack.label) + ')</span><span>Highlighted: links of the kind you chose</span></p>' +
+      '<section class="lv-sec" aria-labelledby="mp-h"><h2 class="lv-h2" id="mp-h">How we know the map is right</h2>' +
+        '<p class="lv-ink2">' + esc(M.version) + '</p>' +
+        '<ul class="su-checks">' + M.tieouts.map(function (t) { return '<li><span>' + (t[1] ? '✓' : '!') + '</span><span><b>' + esc(t[0]) + '</b></span><span class="su-checks__why">' + (t[1] ? 'Adds up exactly, for every month.' : 'Differs: shown as a gap, never forced to match.') + '</span></li>'; }).join('') + '</ul>' +
+        '<p class="lv-small">' + esc(M.unmapped) + '</p>' +
+        '<p class="lv-small lv-ink2">Payroll and personal details are marked. People without the right flag see “Restricted”, and so do the AI helpers working for them.</p></section>';
+  }
+
+  function drawGraph() {
+    var host = LV.$('#ex-graph'); if (!host) { return; }
+    host.innerHTML = graph(LV.data(), host.clientWidth < 560 ? TALL : WIDE);
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.getAttribute('data-form') === 'search') { e.preventDefault(); QUERY = LV.$('#ex-q').value.trim(); OBJ = null; LV.rerender(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var g = e.target.closest && e.target.closest('g.node');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  });
+  LV.on('kind', function (el) { SEL = el.getAttribute('data-kind'); OBJ = null; QUERY = ''; LV.rerender(); var n = LV.$('g.node[data-kind="' + SEL + '"]'); if (n && el.tagName.toLowerCase() === 'g') { n.focus(); } });
+  LV.on('obj', function (el) { OBJ = el.getAttribute('data-id'); var x = findObj(LV.data(), OBJ); if (x) { SEL = x.kind; } LV.rerender(); var o = LV.$('#obj'); if (o) { o.focus(); } });
+  LV.on('back', function () { OBJ = null; LV.rerender(); });
+  LV.on('clearq', function () { QUERY = ''; LV.rerender(); });
+  LV.page('explore', render, {
+    title: 'Explore',
+    after: function (d) {
+      var o = LV.param('o');
+      if (o && OBJ === null && !drawGraph._done) { drawGraph._done = 1; OBJ = o; var x = findObj(d, o); if (x) { SEL = x.kind; } LV.rerender(); return; }
+      drawGraph();
+    },
+    onResize: drawGraph
+  });
+})();
+</script>
+</body>
+</html>

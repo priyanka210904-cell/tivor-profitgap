@@ -1,0 +1,13 @@
+{
+ "task_kind": "person_vote_3",
+ "note": "Recorded person votes for this synthetic sample (part 4.6, owner-approved 2026-10-24), keyed by the payee's printed name; every payee not listed is answered 'no'. Synthetic names only.",
+ "submission": {
+  "by_name": {
+   "JORDAN RIVERS": "yes"
+  },
+  "default": "no",
+  "basis": "The payee names as printed.",
+  "model_self_report": "recorded-replay",
+  "canaries_seen": []
+ }
+}

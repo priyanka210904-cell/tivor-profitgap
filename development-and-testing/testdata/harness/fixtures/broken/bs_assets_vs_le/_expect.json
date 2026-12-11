@@ -1,0 +1,9 @@
+{
+  "doc": "fx_balance_sheet.pdf",
+  "checks": [
+    "section_assets",
+    "assets_eq_liabilities_and_equity"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

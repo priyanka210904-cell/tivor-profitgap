@@ -1,0 +1,11 @@
+{
+ "id": "d08_unredacted_account_number",
+ "what": "A bank account number copied from the records into the caveats (the quote is in the job's quote corpus, so it is a real copied string, not an AI-typed number).",
+ "patches": [
+  {
+   "section": "s11",
+   "old": "rests on a single file.\n",
+   "new": "rests on a single file. A receipt reads \"NEFT to account 004512345678\".\n"
+  }
+ ]
+}

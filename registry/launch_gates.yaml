@@ -1,0 +1,22 @@
+# Launch gates (owner decision 2026-11-23). Production refuses real client jobs while any gate below is open
+# (pg.core.launch_gate, called by the production preflight of the web and chat job start). Synthetic clients and
+# non-production environments are not affected.
+#
+# Only the owner closes a gate: set `closed: true` and write the evidence. A gate closed without evidence stays open.
+# `stored_payloads_encrypted` also needs the code to agree (services.mcp.submit.STORED_PAYLOADS_ENCRYPTED), so this
+# file cannot open it before the work is built.
+gates:
+  - id: stored_payloads_encrypted
+    what: >-
+      Playbook sections and every other stored AI submission are encrypted with the client's key
+      (PROGRESS D4; build/reports/step12-gap-audit.md O-5). Built in code since fd7bcbcf (2026-11-28):
+      services.mcp.submit stores them sealed with the client's key (STORED_PAYLOADS_ENCRYPTED). The gate stays open
+      until the owner closes it with the evidence (text corrected on owner answer G5, 2026-12-02).
+    closed: false
+    evidence: ""        # the commit that builds it and its tests
+  - id: playbook_docs_ci
+    what: >-
+      CI's playbook-docs job has passed on the branch that ships (Word and PDF made and checked in the server image;
+      PROGRESS Task D).
+    closed: false
+    evidence: ""        # the CI run link and its commit

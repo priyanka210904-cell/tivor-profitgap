@@ -1,0 +1,66 @@
+{
+ "note": "Recorded stand-in for a fresh AI session (synthetic).",
+ "submission": {
+  "basis": "Each category follows from the counterparty name quoted.",
+  "canaries_seen": [],
+  "model_self_report": "replay-fixture",
+  "votes": [
+   {
+    "category": "repairs_maintenance",
+    "party_key": "PK-0001",
+    "reason_quote": "ALLIED MACHINE SERVICE"
+   },
+   {
+    "category": "customer_receipts",
+    "party_key": "PK-0004",
+    "reason_quote": "CRESTVIEW AEROSPACE"
+   },
+   {
+    "category": "repairs_maintenance",
+    "party_key": "PK-0005",
+    "reason_quote": "CUTTER AND TOOL DEPOT"
+   },
+   {
+    "category": "owner_drawings",
+    "party_key": "PK-0006",
+    "reason_quote": "DANA WHITFIELD"
+   },
+   {
+    "category": "taxes_paid",
+    "party_key": "PK-0011",
+    "reason_quote": "IRS USATAXPYMT"
+   },
+   {
+    "category": "repairs_maintenance",
+    "party_key": "PK-0012",
+    "reason_quote": "KESTREL MACHINE TOOLS"
+   },
+   {
+    "category": "side_sales",
+    "party_key": "PK-0014",
+    "reason_quote": "METRO SCRAP RECOVERY"
+   },
+   {
+    "category": "insurance",
+    "party_key": "PK-0016",
+    "reason_quote": "NORTHFIELD MUTUAL INSURANCE"
+   },
+   {
+    "category": "other_income",
+    "party_key": "PK-0017",
+    "reason_quote": "OAKMONT AUCTION HOUSE"
+   },
+   {
+    "category": "professional_fees",
+    "party_key": "PK-0018",
+    "reason_quote": "PARKER AND LANE CPA"
+   },
+   {
+    "category": "power_fuel",
+    "party_key": "PK-0024",
+    "reason_quote": "TRISTATE ELECTRIC COOP"
+   }
+  ]
+ },
+ "task_kind": "label_vote_3"
+}

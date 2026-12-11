@@ -1,0 +1,478 @@
+# registry/followup_rules.yaml  (DRAFT, change G of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/11-PROACTIVE.md (sections 2.3, 6 and 7). Copied to registry/followup_rules.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Domain content: drafted by Claude Code, approved by the owner (04 §12.4 pattern; CLAUDE.md §9.2 item 101).
+# Production refuses real client jobs while `status` is draft.
+#
+# CONVENTIONS (checked by the registry lint, test PR-38):
+#  - Every decimal is a quoted string; integers only for counts and day offsets. No floats.
+#  - Follow-ups are reminders for the Tivor team. Nothing here is ever sent to a client.
+#  - Dates are computed by code from `due`; no AI ever types a date (followup_plan.v1 has no date field).
+#  - Text (title, what_to_check, data_needed, next_step) uses placeholders only: no digit and no number word
+#    outside placeholders (04 §14.3), no banned word (05-UI §3.2). The team reads it on Home and in chat.
+#  - Text slots: $figure (the anchor's figure placeholder), $forecast (the anchor's forecast id),
+#    $solution_name (plain text), $action_metric (the anchor action's first proof metric ref) are replaced
+#    by code before the text is served or stored.
+#  - Statutory calendar entries are used only when verified: true, with source_url and accessed filled in.
+#  - NN-10 (no selling) binds AI-written text. `opportunity_nudge` follow-ups are code's fixed text,
+#    internal only, made only for solutions a builder confirmed and the client already saw in block 7.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/11-PROACTIVE.md"
+drafted_on: "2026-10-02"
+
+kinds:
+  plan_kinds: [checkin, action_due, forecast_near, recheck_data, radar_recheck]   # the followup_plan task plans these (followup_plan.v1)
+  code_kinds: [statutory_deadline, opportunity_nudge]                             # made by code only, never by the AI
+skipped_reasons: [no_date, no_number, duplicate, not_applicable]                   # followup_plan.v1 skipped[].reason
+owner_roles: [owner, admin]                                                        # owner = the job owner
+
+delivery:
+  scheduler: followups.tick
+  scheduler_every_minutes: 15
+  in_app: always
+  email: daily_digest_only                 # never one email per item
+  digest_at: start_of_working_hours        # users.working_hours (CLAUDE.md §9.2 item 11)
+  notification_kinds:
+    followup_due: {email_default: true}
+    heads_up:     {email_default: false}
+  renotify_after_days: [3, 7]            # counted from the due day
+  max_notifies_per_followup: 3             # then it stays in the list marked overdue, silently
+  quiet_hours: users.working_hours
+  quiet_days_setting: quiet_days           # default [] (02 §5.6 row in 11-PROACTIVE §9.4)
+  email_never_contains: [client_figures, account_numbers]
+
+snooze:
+  options_days: [7, 14, 30, 60, 90]
+  max_snoozes: 3                           # the fourth is refused: SNOOZE_LIMIT
+  note_required_from_snooze: 2
+
+done:
+  results: [completed, not_needed, client_declined]
+  note_required_for: [not_needed, client_declined]
+  radar_mute_days_on_not_needed: 365       # mirrors radar_rules.yaml defaults.mute_days_after_not_needed
+
+caps:
+  open_per_job: 12                         # extra action_due follow-ups merge into the next check-in
+  merge_window_days: 7                     # due within this many days of a check-in -> a line inside it
+  statutory_reminders_per_job: 3
+  statutory_window_after_delivery_days: 90
+  opportunity_nudges_per_solution: 2
+  opportunity_nudge_gap_days: 30
+  recheck_data_at_most_every_days: 30
+  forecast_lead_days: 21           # 15 §11.3 (setting forecast_lead_days; was 30 before owner feature C3)
+  forecast_recheck_lead_days: 35   # 15 §11.3 (setting forecast_recheck_lead_days)
+
+plan_task:
+  wait_hours_setting: followup_plan_wait_hours   # default 24
+  tries: 3
+  on_failure: default_plan                       # code uses each rule's default_text; Job page says so
+
+next_step_ranking:                         # 11-PROACTIVE §6.3; all integers; defaults, owner can change
+  kind_weight:
+    answer_questions: 50
+    confirm_scope: 50
+    decide_escalation: 50
+    review_signoff: 45
+    connect_ai: 45
+    open_ai_helper: 40
+    send_records: 35
+    build_check_waiting: 35
+    send_second_version: 30
+    action_due: 30
+    forecast_near: 30
+    send_client_email: 30
+    statutory_deadline: 25
+    remind_reviewer: 25
+    recheck_data: 20
+    radar_recheck: 15
+    checkin: 15
+    opportunity_nudge: 10
+    team_heads_up: 10
+  due_points: {overdue: 20, due_today: 15, due_within_7_days: 5}
+  clock_points: {per_minutes_past_estimate: 15, max: 20}   # only for items that hold up a running job
+  money_points:
+    severity: {high: 15, medium: 8, low: 0}
+    action_strength: {strong: 10, moderate: 5, weak: 0}
+  someone_waiting_points: 10
+  ties: [due_on_asc, created_at_asc, job_code_asc]
+  why_first_keys:
+    holding_up_job: "It's holding up the job"
+    overdue: "It's overdue"
+    due_today: "It's due today"
+    due_this_week: "It's due this week"
+    money_at_stake: "A lot of money depends on it"
+    someone_waiting: "Someone is waiting on you"
+    waiting_on_you: "It's yours to do"
+
+statutory_calendar:
+  # Verified entries carry the source and access date. Unverified entries stay unusable (rules using them are off).
+  - id: us_estimated_tax_individual
+    country: US
+    tax_kind: income_tax_estimated
+    applies_to: "people who pay estimated tax as individuals (the IRS page covers individuals)"
+    due_rule: "Q1 (Jan 1-Mar 31) due Apr 15; Q2 (Apr 1-May 31) due Jun 15; Q3 (Jun 1-Aug 31) due Sep 15; Q4 (Sep 1-Dec 31) due Jan 15 of the next year"
+    due_dates: [{covers: "01-01..03-31", due: "04-15"}, {covers: "04-01..05-31", due: "06-15"}, {covers: "06-01..08-31", due: "09-15"}, {covers: "09-01..12-31", due: "01-15", next_year: true}]
+    roll: next_business_day          # the source says so
+    verified: true
+    source_url: "https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2"
+    accessed: "2026-10-02"
+    used_by: [fu_statutory_deadline]
+  - id: us_employment_tax_deposit_monthly
+    country: US
+    tax_kind: payroll_tax_deposit
+    applies_to: "employers whose fact payroll_deposit_schedule = monthly"
+    due_rule: "employment taxes on payments made during a month are deposited by the 15th day of the following month"
+    due_dates: [{covers: "each month", due: "15th of the next month"}]
+    roll: conservative               # the source text read does not say; a payment on the next business day is never counted late
+    verified: true
+    source_url: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"
+    accessed: "2026-10-02"
+    used_by: [rr_tax_paid_after_due, fu_statutory_deadline]
+  - id: us_employment_tax_deposit_semiweekly
+    country: US
+    tax_kind: payroll_tax_deposit
+    applies_to: "employers whose fact payroll_deposit_schedule = semiweekly"
+    due_rule: "payments made Wednesday to Friday: deposit by the following Wednesday; Saturday to Tuesday: by the following Friday"
+    roll: conservative
+    verified: true
+    source_url: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"
+    accessed: "2026-10-02"
+    used_by: []                      # not used in v1: matching each deposit to its pay date needs payroll records
+  - id: us_form_941
+    country: US
+    tax_kind: payroll_tax_return
+    applies_to: "employers filing Form 941 (a return, not a payment)"
+    due_rule: "by the last day of the month that follows the end of the quarter; 10 more days if every deposit was made on time"
+    due_dates: [{covers: "Q1", due: "04-30"}, {covers: "Q2", due: "07-31"}, {covers: "Q3", due: "10-31"}, {covers: "Q4", due: "01-31", next_year: true}]
+    roll: conservative
+    verified: true
+    source_url: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"
+    accessed: "2026-10-02"
+    used_by: [fu_statutory_deadline]
+  - id: us_estimated_tax_corporation
+    country: US
+    tax_kind: income_tax_estimated_corporate
+    due_rule: null
+    verified: false
+    source_url: null
+    accessed: null
+    note: "NOT verified in this session. Fill from the official IRS source before use."
+    used_by: []
+  - id: in_gst_monthly_payment
+    country: IN
+    tax_kind: gst
+    due_rule: null
+    verified: false
+    source_url: null
+    accessed: null
+    note: "NOT verified in this session (official pages refused automated access). Fill from the GST portal or the CBIC notification, including quarterly-filer variants, before use."
+    used_by: []
+  - id: in_tds_deposit
+    country: IN
+    tax_kind: tds
+    due_rule: null
+    verified: false
+    source_url: null
+    accessed: null
+    note: "NOT verified in this session. Fill from the Income Tax Department's official source before use."
+    used_by: []
+  - id: in_advance_tax
+    country: IN
+    tax_kind: income_tax_advance
+    due_rule: null
+    verified: false
+    source_url: null
+    accessed: null
+    note: "NOT verified in this session. Fill from the Income Tax Department's official source before use."
+    used_by: []
+
+rules:
+
+  # ── Check-ins (plan kind: checkin). Setting followup_cadence.checkins_days picks which are served. ──
+  - id: fu_checkin_30
+    version: 1
+    enabled: true
+    kind: checkin
+    made_by: plan
+    source: job
+    owner_role: owner
+    due: {from: delivered_on, plus_days: 30}
+    metric_refs_from: top_actions_proof        # code uses the proof metrics of the top playbook actions when the plan gives none
+    proof_from: top_actions                    # the actions' recommendation evidence, re-confirmed on the delivered EFM version
+    strength_from: top_action
+    default_text:
+      title: "Check-in: have the first actions started?"
+      what_to_check: "Ask the client which of the first actions have started, and what has changed since the dashboard."
+      data_needed: "Ask for the bank statements for the months since the last records, as PDF and as Excel."
+      next_step: "Call the client and note the answers here."
+    reasoning: "A month after delivery is when the first actions should be visible."
+    counter_evidence: "Some actions take longer to start; the dates in the plan say when each is due."
+    would_change_if: "The client says the plan has changed."
+  - id: fu_checkin_60
+    version: 1
+    enabled: true
+    kind: checkin
+    made_by: plan
+    source: job
+    owner_role: owner
+    due: {from: delivered_on, plus_days: 60}
+    metric_refs_from: top_actions_proof
+    proof_from: top_actions
+    strength_from: top_action
+    default_text:
+      title: "Check-in: are the numbers moving?"
+      what_to_check: "Ask whether the actions are on track and whether the figures they target have started to move."
+      data_needed: "Ask for the records of the months since delivery, as PDF and as Excel."
+      next_step: "If new records are in, suggest a re-check."
+    reasoning: "By now some actions should show in the client's numbers."
+    counter_evidence: "Seasonal businesses may not show a change yet."
+    would_change_if: "The client reports a change in the business since delivery."
+  - id: fu_checkin_90
+    version: 1
+    enabled: true
+    kind: checkin
+    made_by: plan
+    source: job
+    owner_role: owner
+    due: {from: delivered_on, plus_days: 90}
+    metric_refs_from: top_actions_proof
+    proof_from: top_actions
+    strength_from: top_action
+    default_text:
+      title: "Check-in: time to re-check"
+      what_to_check: "A full quarter has passed since delivery. Look at which actions are done and which are late."
+      data_needed: "Ask for the latest quarter's records, as PDF and as Excel."
+      next_step: "Offer a re-check job with the new records."
+    reasoning: "Records for the full quarter since delivery are enough to see whether the plan worked."
+    counter_evidence: "Records for the latest quarter may not be ready yet."
+    would_change_if: "The client's accountant has not closed the quarter."
+  - id: fu_checkin_120
+    version: 1
+    enabled: false                 # served only when the owner adds 120 to followup_cadence.checkins_days
+    kind: checkin
+    made_by: plan
+    source: job
+    owner_role: owner
+    due: {from: delivered_on, plus_days: 120}
+    metric_refs_from: top_actions_proof
+    proof_from: top_actions
+    strength_from: top_action
+    default_text:
+      title: "Check-in: progress on the plan"
+      what_to_check: "Look at which actions are done and which are late."
+      data_needed: "Ask for the records since the last check-in, as PDF and as Excel."
+      next_step: "Offer a re-check job if new records are in."
+    reasoning: "A regular check keeps the plan alive."
+    counter_evidence: "The client may have finished the plan already."
+    would_change_if: "The client says the plan is complete."
+  - id: fu_checkin_180
+    version: 1
+    enabled: false                 # served only when the owner adds 180 to followup_cadence.checkins_days
+    kind: checkin
+    made_by: plan
+    source: job
+    owner_role: owner
+    due: {from: delivered_on, plus_days: 180}
+    metric_refs_from: top_actions_proof
+    proof_from: top_actions
+    strength_from: top_action
+    default_text:
+      title: "Check-in: review the whole plan"
+      what_to_check: "Look back at the plan with the client and agree what comes next."
+      data_needed: "Ask for the records since delivery, as PDF and as Excel."
+      next_step: "Offer a re-check job with the new records."
+    reasoning: "This is a natural point to review the whole plan with the client."
+    counter_evidence: "The client may already have a newer job with us."
+    would_change_if: "A re-check job was delivered since."
+
+  # ── Action date passed (plan kind: action_due) ──
+  - id: fu_action_due
+    version: 1
+    enabled: true
+    kind: action_due
+    made_by: plan
+    source: action
+    owner_role: owner
+    due: {from: target_by, plus_days: 1, if_on_or_before_delivery: {from: delivered_on, plus_days: 7}}
+    metric_refs_from: action_proof
+    proof_from: action
+    strength_from: action
+    default_text:
+      title: "An action's date has passed"
+      what_to_check: "Ask the client whether this action happened. The figure it should change was {{m:$action_metric}} at delivery."
+      data_needed: null
+      next_step: "Mark it done, or snooze it with a note on the new date."
+    reasoning: "Each action in the plan has an owner and a date; this action's date has passed."
+    counter_evidence: "The client may have done it without telling us."
+    would_change_if: "The client gives a new date or drops the action."
+
+  # ── Forecast date near (plan kind: forecast_near) ──
+  - id: fu_forecast_near
+    version: 1
+    enabled: true
+    kind: forecast_near
+    made_by: plan
+    owner_role: owner
+    # Owner feature C3 (15 §11.3): the source is a shown forecast impact of block 5b (source_ref forecast_impact:<id>).
+    # Due 21 days before the impact's earliest period (setting forecast_lead_days, default 21; owner can change).
+    # The older radar forecasts (fc_cash_runway, fc_loan_service_gap, fc_covenant_crossing[*]) are covered by the same
+    # impacts, so their due rows are kept only as the fallback when a job has no block 5b (forecast_on = false).
+    source: forecast_impact
+    source_ref: "forecast_impact:$impact"
+    due:
+      forecast_impact: {from: impact_earliest_period_start, minus_days_setting: forecast_lead_days, not_before: {from: delivered_on, plus_days: 1}}
+      fc_cash_runway: {from: forecast_crossing_earliest_month_start, minus_days_setting: forecast_lead_days, not_before: {from: delivered_on, plus_days: 1}}
+      "fc_covenant_crossing[*]": {from: forecast_crossing_earliest_month_start, minus_days_setting: forecast_lead_days, not_before: {from: delivered_on, plus_days: 1}}
+      fc_loan_service_gap: {from: first_scheduled_repayment_month_start, minus_days_setting: forecast_lead_days, not_before: {from: delivered_on, plus_days: 1}}
+    applies_to_forecasts: ["forecast_impact[*]", fc_cash_runway, fc_loan_service_gap, "fc_covenant_crossing[*]"]
+    metric_refs_from: forecast_inputs
+    proof_from: impact_rec
+    strength_from: impact_rec
+    default_text:
+      title: "A forecast date is near"
+      what_to_check: "Check with the client whether the actions now for {{fi:$impact.title}} are under way; at delivery we forecast {{fi:$impact.likelihood_word}} for {{fi:$impact.when}}."
+      data_needed: "Ask for the latest bank statements, as PDF and as Excel, so a re-check can use fresh numbers."
+      next_step: "Tell the client the date is near and suggest a re-check."
+    reasoning: "The impact's earliest date is close, and the numbers have not been re-checked since delivery."
+    counter_evidence: "The forecast assumed the pattern of the basis months would continue; it may have changed."
+    would_change_if: "New bank statements show a different pattern."
+
+  # ── Re-check before the window (plan kind: recheck_data; owner feature C3, 15 §11.3) ──
+  - id: fu_recheck_before_window
+    version: 1
+    enabled: true
+    kind: recheck_data
+    made_by: plan
+    source: forecast_impact
+    source_ref: "forecast_impact:$impact"
+    owner_role: owner
+    due:
+      forecast_impact: {from: impact_earliest_period_start, minus_days_setting: forecast_recheck_lead_days, not_before: {from: delivered_on, plus_days: 1}}
+    applies_to_forecasts: ["forecast_impact[*]"]
+    metric_refs_from: forecast_inputs
+    proof_from: impact_rec
+    strength_from: impact_rec
+    default_text:
+      title: "Re-check before a forecast window"
+      what_to_check: "Ask for the latest bank statements and registers so a re-check can run before {{fi:$impact.earliest}}."
+      data_needed: "Bank statements and the sales and purchase registers since delivery, as PDF and as Excel."
+      next_step: "Offer the client a re-check job; it compares what we forecast with what happened."
+    reasoning: "A re-check needs fresh records and about five weeks to run before the window the impact points to."
+    counter_evidence: "The client may already have acted; the re-check then measures the effect instead."
+    would_change_if: "The client sends records early, or the impact is withdrawn by a re-run."
+
+  # ── New records should exist (plan kind: recheck_data) ──
+  - id: fu_recheck_data
+    version: 1
+    enabled: true
+    kind: recheck_data
+    made_by: plan
+    source: job
+    owner_role: owner
+    due:
+      connected: {from: connector_pull_with_new_full_month, plus_days: 0}
+      not_connected: {from: quarter_end_after_last_period, plus_days_setting: followup_cadence.recheck_after_quarter_end_days, not_before: {from: delivered_on, plus_days: 60}}
+    metric_refs_from: top_actions_proof
+    proof_from: top_actions
+    strength_from: top_action
+    default_text:
+      title: "New records should be ready"
+      what_to_check: "Records for a new quarter should now exist for this client."
+      data_needed: "Ask for the new months' records, each as PDF and as Excel."
+      next_step: "Start a re-check when the records are in."
+    reasoning: "Fresh records show whether the plan is working and keep the forecasts honest."
+    counter_evidence: "The client's accountant may not have closed the quarter yet."
+    would_change_if: "The client says the records will come later."
+
+  # ── Quarterly re-check (kind recheck_data, made by code; change request 2026-11-22 A-3/A-4, add-on F-11 §5) ──
+  - id: fu_rediagnosis_quarter
+    version: 1
+    enabled: true
+    kind: recheck_data
+    made_by: code                  # pg/rediagnosis/plans.py; never an AI (W8)
+    source: job
+    owner_role: owner
+    repeat: true                   # every new delivery moves the next due date
+    due: {from: fiscal_period_end_on_or_after_latest_delivery, period_months_setting: rediag_months,
+          plus_days_setting: rediag_close_days, time_zone: assignee}   # owner 2026-12-02: after the quarter closes
+    nudges: {after_due_days_setting: rediag_nudge_days, channel: in_app}
+    lapse: {after_due_days_setting: rediag_lapse_days, tell: admins}
+    prepares: [new_job_draft, records_list_year_to_date, client_email_draft]   # a person sends the email (W11)
+    metric_refs_from: fixed_all_figures
+    default_text:
+      title: "Quarterly re-check due"
+      what_to_check: "The client's quarter has closed. Ask the client for this year's records so far."
+      data_needed: "Every record from the start of the financial year to the end of the new quarter, each as PDF and as Excel."
+      next_step: "Send the prepared email, then start the re-check job when the records are in."
+    reasoning: "Each quarter the client should see what changed since last time and whether the fixes worked."
+    counter_evidence: "The client's accountant may not have closed the quarter yet."
+    would_change_if: "The client asks to pause the quarterly re-check."
+
+  # ── Look again at a radar item (plan kind: radar_recheck) ──
+  - id: fu_radar_recheck
+    version: 1
+    enabled: true
+    kind: radar_recheck
+    made_by: plan                  # code also makes it for every must-show candidate that was held back (11-PROACTIVE §3.8 C-R3)
+    source: radar
+    owner_role: owner
+    due: {from: delivered_on, plus_days_by_severity: {high: 30, medium: 60, low: 90}}
+    metric_refs_from: radar_item_figure_and_proof
+    proof_from: radar_item
+    strength_from: radar_item
+    default_text:
+      title: "Look again at a point we raised"
+      what_to_check: "At delivery we pointed out: {{$figure}}. Ask whether the suggested step was taken."
+      data_needed: "Ask for the records that would show the change, as PDF and as Excel."
+      next_step: "Mark it done, or not needed with a note."
+    reasoning: "We raised this point because its number crossed one of our rules."
+    counter_evidence: "The client may have had a good reason for the number that we did not know."
+    would_change_if: "New records show the number back inside the rule."
+
+  # ── Tax due date coming up (code kind: statutory_deadline) ──
+  - id: fu_statutory_deadline
+    version: 1
+    enabled: true
+    kind: statutory_deadline
+    made_by: code
+    source: calendar
+    owner_role: owner
+    due: {from: calendar_due_date, minus_days: 7}
+    when: "rr_tax_paid_after_due was shown or held back for this client and tax kind, and the calendar entry is verified"
+    metric_refs_from: ["statutory_payments_after_due_count@$fy"]
+    proof_from: radar_item
+    strength_from: radar_item
+    default_text:
+      title: "A tax due date is coming up"
+      what_to_check: "This client paid this tax after its due date {{m:statutory_payments_after_due_count@$fy}} times in the latest full year."
+      data_needed: null
+      next_step: "Remind the client a week before the due date."
+    reasoning: "This client has paid this tax late before; a reminder is cheap."
+    counter_evidence: "The client may now pay through an automatic schedule."
+    would_change_if: "The client confirms an automatic payment is set up."
+
+  # ── Opportunity nudge (code kind: opportunity_nudge) ──
+  - id: fu_opportunity_nudge
+    version: 1
+    enabled: true
+    kind: opportunity_nudge
+    made_by: code
+    source: solution
+    owner_role: admin
+    due: {from: solution_shown_on, plus_days_setting: followup_cadence.opportunity_nudge_days, second_after_days: 30}
+    when: "the solution was shown to the client (build check yes or partner) and its opportunity stage is still proposed"
+    stop_when: [stage_changed, solution_withdrawn, closed_client_declined, max_nudges_reached]
+    metric_refs_from: solution_problem_metric      # the problem's V or D metric, never a projection figure
+    proof_from: solution_problem_evidence
+    strength_from: fixed_weak
+    default_text:
+      title: "Ask about a solution the client saw"
+      what_to_check: "The client saw $solution_name on their dashboard and has not said whether they want to talk about it."
+      data_needed: null
+      next_step: "If it fits your next conversation, ask whether they want to talk about it. Then update the opportunity's stage."
+    reasoning: "The client saw the option and the problem it addresses is still in their numbers."
+    counter_evidence: "The client may have chosen to fix it without software, which the plan allows."
+    would_change_if: "The client says they are not interested."

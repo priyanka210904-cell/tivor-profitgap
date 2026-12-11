@@ -1,0 +1,17 @@
+{
+ "note": "Recorded stand-in (synthetic). Only the lender needs a vote here.",
+ "submission": {
+  "basis": "The repayment lines go to the lender named.",
+  "canaries_seen": [],
+  "model_self_report": "replay-fixture",
+  "votes": [
+   {
+    "category": "loan_principal_repaid",
+    "party_key": "PK-0006",
+    "party_name": "Packing Credit A/c",
+    "reason_quote": "Packing Credit A/c"
+   }
+  ]
+ },
+ "task_kind": "label_vote_2"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.filesComplete.request.json",
+  "description": "jobs.filesComplete request: \"That's all the files\" (item 28). Generated from the pydantic model in services/api/routes; unknown fields are refused (422 SCHEMA).",
+  "additionalProperties": false,
+  "properties": {
+    "accept_gaps": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "type": "object"
+}

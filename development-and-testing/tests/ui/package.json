@@ -1,0 +1,10 @@
+{
+  "name": "@tivor/ui-tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static and rendered checks for apps/web (05 §13, 06 §13). Run: node --test development-and-testing/tests/ui/",
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

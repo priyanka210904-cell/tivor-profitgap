@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit log · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-13 page-local layout only. Every colour comes from tokens.css variables. */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .stats .stat__n { font-size: 28px; line-height: 36px; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .toolbar .pills { flex: 1 1 auto; }
+  .toolbar__right { display: flex; align-items: center; gap: 8px; flex: none; }
+  .pill .count { margin-left: 2px; background: transparent; color: inherit; border: 1px solid currentColor; height: 18px; min-width: 20px; }
+  .pill[aria-pressed="true"] .count { border-color: var(--on-action); }
+  .pill--refused { border: 2px solid var(--ink); font-weight: 700; padding: 5px 13px; }
+  .searchbox { position: relative; width: 260px; }
+  .searchbox .input { height: 32px; padding-left: 32px; font-size: 13px; }
+  .searchbox svg { position: absolute; left: 10px; top: 8px; width: 16px; height: 16px; color: var(--ink-muted); pointer-events: none; }
+
+  .log th, .log td { vertical-align: top; }
+  .log td { padding-top: 12px; padding-bottom: 12px; }
+  .log .t { font: 400 12px/18px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
+  .log .t b { display: block; font-weight: 500; color: var(--ink); }
+  .log .actor { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .log .actor .id { font-size: 12px; }
+  .log .act { font-weight: 600; }
+  .log .ent { font: 400 12px/18px var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .log .det { color: var(--ink-2); max-width: 62ch; }
+  .log tr.is-refused td { background: var(--surface-sunken); }
+  .log tr.is-refused td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .log tr.is-refused .act { font-weight: 700; }
+  .log tr.is-refused .det { color: var(--ink); }
+  .log tr.is-clickable { cursor: pointer; }
+  .log .more td { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 14px 16px 16px 16px; }
+  .log tr.is-open td { background: var(--surface-sunken); }
+  .log tr.more:hover td { background: var(--surface-2); }
+  .hashes { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; font: 400 12px/18px var(--font-mono); }
+  .hashes dt { color: var(--ink-2); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-top: 1px; }
+  .hashes dd { margin: 0; overflow-wrap: anywhere; }
+  .log .exp { display: inline-block; width: 14px; font: 600 13px/18px var(--font-mono); color: var(--ink-muted); }
+  .log-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .searchbox { width: 100%; }
+    .toolbar__right { width: 100%; }
+    .toolbar__right .searchbox { flex: 1 1 auto; }
+    .hashes { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .hashes dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body data-page="op-13">
+<div class="app">
+  <aside id="pg-sidebar" class="sidebar" aria-label="Primary"></aside>
+  <div class="app__main">
+    <header id="pg-topbar" class="topbar"></header>
+    <main class="page" id="pg-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Accountability</span>
+          <h1>Audit log</h1>
+          <p>Every operator action, agent action and system event, in time order. Entries are append-only: nobody can edit or delete a row, and each row carries the hash of the row before it.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--secondary" id="csv" type="button">
+            <svg class="btn__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="stack stack--24">
+
+        <section class="stats" aria-label="Summary of entries in view" id="stats"></section>
+
+        <div class="toolbar">
+          <div class="pills" id="filters" role="group" aria-label="Filter audit entries"></div>
+          <div class="toolbar__right">
+            <div class="searchbox">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <label class="sr-only" for="q">Search the audit log</label>
+              <input class="input" id="q" type="search" placeholder="Search action, entity or detail" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <section class="card card--flush" aria-label="Audit entries">
+          <div class="table-wrap">
+            <table class="table log" id="log">
+              <thead>
+                <tr>
+                  <th scope="col" class="w-min">Time</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Entity</th>
+                  <th scope="col">Detail</th>
+                  <th scope="col" class="w-min">Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="card__foot log-foot">
+            <span id="foot-count" aria-live="polite"></span>
+            <span>Append-only · hash-chained · exported files carry the chain head</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  /* ---- normalise entries ---------------------------------------------------- */
+  var raw = (PG.audit || []).slice();
+  function fmtTime(t) {
+    var s = String(t == null ? '' : t).trim();
+    var m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)/.exec(s);
+    return m ? { d: m[1], t: m[2].length === 5 ? m[2] + ':00' : m[2] } : { d: '', t: s };
+  }
+  function kindOf(a) { return /^op:/.test(a) ? 'operator' : (/^agent:/.test(a) ? 'agent' : 'system'); }
+  var GATE = /gate|override|reconcil|flag|dismiss|fork|control|sign-?off|unlock|re-?extract|balanc|plug|line item|anti-plug/i;
+  var DEPLOY = /deploy|vercel|purge|take ?down|protection|secret scan|publish|promote/i;
+  var entries = raw.map(function (e, i) {
+    var hay = [e.action, e.entity, e.detail].join(' ');
+    var ft = fmtTime(e.time);
+    return {
+      i: i, time: e.time, d: ft.d, t: ft.t,
+      actor: e.actor, kind: kindOf(String(e.actor || '')),
+      action: e.action, entity: e.entity, detail: e.detail, outcome: e.outcome || 'ok',
+      gate: e.cat ? (e.cat === 'gate' || e.cat === 'fork' || /override/i.test(e.action)) : GATE.test(hay), deploy: e.cat ? e.cat === 'deploy' : DEPLOY.test(hay), hay: hay
+    };
+  }).sort(function (a, b) { return String(b.time).localeCompare(String(a.time)) || b.i - a.i; });
+
+  // Chain hashes: deterministic, presentation only. Each row shows the previous row's hash.
+  function h32(str) {
+    var h = 2166136261 >>> 0;
+    for (var k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+  var asc = entries.slice().reverse(), prev = '00000000';
+  asc.forEach(function (e) {
+    e.prev = prev;
+    e.hash = h32(prev + '|' + e.time + '|' + e.actor + '|' + e.action + '|' + e.entity + '|' + e.outcome);
+    prev = e.hash;
+  });
+  var head = entries.length ? entries[0].hash : '00000000';
+
+  /* ---- filters ------------------------------------------------------------------ */
+  var FILTERS = [
+    { id: 'all', label: 'All', test: function () { return true; } },
+    { id: 'operator', label: 'Operators', test: function (e) { return e.kind === 'operator'; } },
+    { id: 'agent', label: 'Agents', test: function (e) { return e.kind === 'agent'; } },
+    { id: 'system', label: 'System', test: function (e) { return e.kind === 'system'; } },
+    { id: 'gate', label: 'Gate & overrides', test: function (e) { return e.gate; } },
+    { id: 'deploy', label: 'Deploys', test: function (e) { return e.deploy; } },
+    { id: 'refused', label: 'Refused actions', test: function (e) { return e.outcome === 'refused'; }, cls: 'pill--refused' }
+  ];
+  var cur = 'all', query = '', open = {};
+  var hashFilter = (location.hash || '').replace('#', '');
+  if (FILTERS.some(function (f) { return f.id === hashFilter; })) cur = hashFilter;
+
+  function counts() { var o = {}; FILTERS.forEach(function (f) { o[f.id] = entries.filter(f.test).length; }); return o; }
+  function renderFilters() {
+    var c = counts();
+    $('#filters').innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="pill ' + (f.cls || '') + '" data-f="' + f.id + '" aria-pressed="' + (cur === f.id) + '">' +
+        esc(f.label) + ' <span class="count count--outline">' + c[f.id] + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (b) {
+      b.addEventListener('click', function () { cur = b.getAttribute('data-f'); try { history.replaceState(null, '', cur === 'all' ? location.pathname : '#' + cur); } catch (e) {} renderFilters(); renderRows(); });
+    });
+  }
+
+  /* ---- rows ----------------------------------------------------------------------- */
+  function outcomeChip(o) {
+    if (o === 'refused') return PGUI.chip('fail', 'Refused');
+    if (o === 'pending') return PGUI.chip('pending', 'Pending');
+    return PGUI.chip('pass', 'OK');
+  }
+  var KIND_LABEL = { operator: 'Operator', agent: 'Agent', system: 'System' };
+  function visible() {
+    var f = FILTERS.filter(function (x) { return x.id === cur; })[0];
+    var q = query.trim().toLowerCase();
+    return entries.filter(function (e) { return f.test(e) && (!q || (e.hay + ' ' + e.actor).toLowerCase().indexOf(q) > -1); });
+  }
+  function renderRows() {
+    var list = visible(), body = $('#rows');
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="6"><div class="empty empty--sm"><span class="empty__glyph" aria-hidden="true">∅</span><span class="empty__title">No entries match</span><span class="empty__text">Try another filter or clear the search. The log itself is never filtered on the server.</span></div></td></tr>';
+    } else {
+      body.innerHTML = list.map(function (e) {
+        var refused = e.outcome === 'refused', isOpen = !!open[e.i];
+        var row = '<tr class="is-clickable' + (refused ? ' is-refused' : '') + (isOpen ? ' is-open' : '') + '" data-i="' + e.i + '" tabindex="0" aria-expanded="' + isOpen + '" aria-controls="more-' + e.i + '">' +
+          '<td class="t"><b>' + esc(e.t) + '</b>' + esc(e.d) + '</td>' +
+          '<td><div class="actor"><span class="chip chip--label chip--sm">' + KIND_LABEL[e.kind] + '</span><span class="id">' + esc(e.actor) + '</span></div></td>' +
+          '<td class="act"><span class="exp" aria-hidden="true">' + (isOpen ? '−' : '+') + '</span>' + esc(e.action) + '</td>' +
+          '<td class="ent">' + esc(e.entity) + '</td>' +
+          '<td class="det">' + esc(e.detail) + '</td>' +
+          '<td class="w-min">' + outcomeChip(e.outcome) + '</td></tr>';
+        if (isOpen) {
+          row += '<tr class="more" id="more-' + e.i + '"><td colspan="6"><dl class="hashes">' +
+            '<dt>Entry hash</dt><dd>' + e.hash + '</dd><dt>Previous hash</dt><dd>' + e.prev + '</dd>' +
+            '<dt>Recorded</dt><dd>' + esc(e.d + ' ' + e.t) + '</dd>' +
+            (refused ? '<dt>Why refused</dt><dd style="font-family:var(--font-sans);font-size:13px;line-height:20px">' + esc(refusedWhy(e)) + '</dd>' : '') +
+            '</dl></td></tr>';
+        }
+        return row;
+      }).join('');
+    }
+    Array.prototype.forEach.call(body.querySelectorAll('tr[data-i]'), function (tr) {
+      var tog = function () { var i = tr.getAttribute('data-i'); if (open[i]) delete open[i]; else open[i] = true; renderRows(); var again = document.querySelector('tr[data-i="' + i + '"]'); if (again) again.focus(); };
+      tr.addEventListener('click', tog);
+      tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(); } });
+    });
+    $('#foot-count').innerHTML = 'Showing <b class="mono">' + list.length + '</b> of <span class="mono">' + entries.length + '</span> entries';
+    renderStats(list);
+  }
+  function refusedWhy(e) {
+    if (/dismiss|flag/i.test(e.hay)) return 'A reconciliation flag can be cleared only by re-extraction or by a logged operator decision. An analysis agent has no such authority.';
+    if (/line item|plug|balanc/i.test(e.hay)) return 'A line item must be backed by source records. The anti-plug static check found none, so the write was rejected.';
+    if (/deploy/i.test(e.hay)) return 'A deploy needs a passed output-validation gate and a fresh operator sign-in. Deploys run from code, never from an agent, so nothing was uploaded.';
+    if (/gmail|send|email/i.test(e.hay)) return 'Agents can create drafts only. An operator reads the draft and sends it, so nothing left the building.';
+    return 'The action is outside what this actor is allowed to do. It was blocked before any data changed.';
+  }
+
+  function renderStats(list) {
+    var refused = entries.filter(function (e) { return e.outcome === 'refused'; }).length;
+    var pending = entries.filter(function (e) { return e.outcome === 'pending'; }).length;
+    var byKind = function (k) { return entries.filter(function (e) { return e.kind === k; }).length; };
+    var span = entries.length ? entries[entries.length - 1].d + ' to ' + entries[0].d : 'no entries';
+    var html = [
+      '<div class="stat"><div class="stat__n">' + list.length + '</div><div class="stat__l">Entries in view</div><div class="stat__s">Of <span class="mono">' + entries.length + '</span> total, ' + esc(span) + '.</div></div>',
+      '<div class="stat stat--frame"><div class="stat__n">' + refused + '</div><div class="stat__l">Refused actions</div><div class="stat__s">Blocked before any data changed. Each one needs a human look.</div></div>',
+      '<div class="stat"><div class="stat__n">' + byKind('operator') + ' / ' + byKind('agent') + '</div><div class="stat__l">Operator / agent actions</div><div class="stat__s"><span class="mono">' + byKind('system') + '</span> system events.</div></div>',
+      '<div class="stat' + (pending ? ' stat--dashed' : '') + '"><div class="stat__n">' + pending + '</div><div class="stat__l">Pending</div><div class="stat__s">' + (pending ? 'Waiting on an operator decision.' : 'Nothing is waiting.') + '</div></div>'
+    ].join('');
+    $('#stats').innerHTML = html;
+  }
+
+  /* ---- search + export ---------------------------------------------------------------- */
+  $('#q').addEventListener('input', function () { query = this.value; renderRows(); });
+
+  function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  $('#csv').addEventListener('click', function () {
+    var list = visible();
+    var lines = ['time,actor,action,entity,detail,outcome,entry_hash,previous_hash'];
+    list.forEach(function (e) { lines.push([e.time, e.actor, e.action, e.entity, e.detail, e.outcome, e.hash, e.prev].map(csvCell).join(',')); });
+    lines.push('# chain head ' + head + ' · ' + list.length + ' rows · filter ' + cur);
+    try {
+      var blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'profitgap-audit-' + PG.company.asOf + '-' + cur + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      PGUI.toast('Exported ' + list.length + ' rows to CSV. The chain head is on the last line.', 'ok');
+    } catch (err) { PGUI.toast('Export is not available in this preview.', 'fail'); }
+  });
+
+  renderFilters();
+  renderRows();
+});
+</script>
+</body>
+</html>

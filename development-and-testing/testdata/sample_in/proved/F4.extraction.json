@@ -1,0 +1,249 @@
+{
+ "controls": {
+  "balance_side_positive": "Cr",
+  "closing_balance": "1500000.00",
+  "ledger_name": {
+   "locator": {
+    "field": 2,
+    "kind": "csv",
+    "line": 1
+   },
+   "printed": "Packing Credit A/c"
+  },
+  "opening_balance": "0.00",
+  "total_credit": "6000000.00",
+  "total_debit": "4500000.00"
+ },
+ "coverage": {
+  "money_tokens": 7,
+  "money_tokens_assigned": 7,
+  "skipped": [],
+  "tables_assigned": 1,
+  "tables_found": 1
+ },
+ "currency": "INR",
+ "doc": "ledger_packing_credit_FY23-24_to_FY26-27Q1.csv",
+ "doc_type": "account_ledger",
+ "file_id": "F4",
+ "file_sha256": "1d23c830c8a5629f598bb86498b35bc0de0b812b5b348a1f8bb1546e2197d0b3",
+ "flags": [],
+ "job_id": "00000000-0000-4000-8000-0000000000a2",
+ "locale_used": {
+  "country": "IN",
+  "date_order": "DMY",
+  "decimal": ".",
+  "fy_start": "04-01",
+  "grouping": "3-2"
+ },
+ "minor_per_major": 100,
+ "reader": {
+  "engine": "sample-in-standin",
+  "engine_version": "1",
+  "model_self_report": null,
+  "recipe": null,
+  "role": "A",
+  "route": "cells",
+  "session_ref": null
+ },
+ "records": [
+  {
+   "credit": "1500000.00",
+   "date": "2023-05-10",
+   "debit": null,
+   "description": "PC drawdown REF 5523",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 4
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "15,00,000.00",
+    "date": "10-05-2023",
+    "description": "PC drawdown REF 5523",
+    "party": "Current account - bank",
+    "voucher_no": "V1",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F4-R0001",
+   "ref": null,
+   "seq": 1,
+   "voucher_no": "V1",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2023-11-20",
+   "debit": "1500000.00",
+   "description": "PC repayment REF 5623",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 5
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "20-11-2023",
+    "debit": "15,00,000.00",
+    "description": "PC repayment REF 5623",
+    "party": "Current account - bank",
+    "voucher_no": "V2",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F4-R0002",
+   "ref": null,
+   "seq": 2,
+   "voucher_no": "V2",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "1500000.00",
+   "date": "2024-05-10",
+   "debit": null,
+   "description": "PC drawdown REF 5524",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 6
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "15,00,000.00",
+    "date": "10-05-2024",
+    "description": "PC drawdown REF 5524",
+    "party": "Current account - bank",
+    "voucher_no": "V3",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F4-R0003",
+   "ref": null,
+   "seq": 3,
+   "voucher_no": "V3",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2024-11-20",
+   "debit": "1500000.00",
+   "description": "PC repayment REF 5624",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 7
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "20-11-2024",
+    "debit": "15,00,000.00",
+    "description": "PC repayment REF 5624",
+    "party": "Current account - bank",
+    "voucher_no": "V4",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F4-R0004",
+   "ref": null,
+   "seq": 4,
+   "voucher_no": "V4",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "1500000.00",
+   "date": "2025-05-10",
+   "debit": null,
+   "description": "PC drawdown REF 5525",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 8
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "15,00,000.00",
+    "date": "10-05-2025",
+    "description": "PC drawdown REF 5525",
+    "party": "Current account - bank",
+    "voucher_no": "V5",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F4-R0005",
+   "ref": null,
+   "seq": 5,
+   "voucher_no": "V5",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2025-11-20",
+   "debit": "1500000.00",
+   "description": "PC repayment REF 5625",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 9
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "20-11-2025",
+    "debit": "15,00,000.00",
+    "description": "PC repayment REF 5625",
+    "party": "Current account - bank",
+    "voucher_no": "V6",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F4-R0006",
+   "ref": null,
+   "seq": 6,
+   "voucher_no": "V6",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "1500000.00",
+   "date": "2026-05-10",
+   "debit": null,
+   "description": "PC drawdown REF 5526",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 10
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "15,00,000.00",
+    "date": "10-05-2026",
+    "description": "PC drawdown REF 5526",
+    "party": "Current account - bank",
+    "voucher_no": "V7",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F4-R0007",
+   "ref": null,
+   "seq": 7,
+   "voucher_no": "V7",
+   "voucher_type": "Receipt"
+  }
+ ],
+ "scale_printed": "units",
+ "schema": "pg.extraction.v1",
+ "status": "extracted"
+}

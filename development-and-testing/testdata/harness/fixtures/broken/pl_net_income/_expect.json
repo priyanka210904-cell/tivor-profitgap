@@ -1,0 +1,10 @@
+{
+  "doc": "fx_profit_and_loss.xlsx",
+  "checks": [
+    "net_income_total"
+  ],
+  "crosscheck": [
+    "bs_net_income_vs_pl"
+  ],
+  "exact": true
+}

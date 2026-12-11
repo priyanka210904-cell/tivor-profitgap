@@ -1,0 +1,55 @@
+baseline: truth passes every hard check and every cross-check
+
+AGGREGATE detection rate (cumulative layers)
+M    mutation                                       applied     L1     L2     L3     L4
+M1   drop a record                                      400   100%   100%   100%   100%
+M2   duplicate a record                                 400   100%   100%   100%   100%
+M3   transpose two digits of an amount                  400   100%   100%   100%   100%
+M4   flip a sign                                        400   100%   100%   100%   100%
+M5   swap amounts of two records (sum-preserving)       400    10%    49%    79%   100%
+M6   shift a date 1-5 days within the period            280     2%    30%    46%   100%
+M7   move a record to another group/account             280   100%   100%   100%   100%
+M8   change a control value                             400    84%   100%   100%   100%
+M9   move x cents between two records (sum-preserving)     400    10%    49%    79%   100%
+M10  decimal slip x10 or /10                            400   100%   100%   100%   100%
+M11  change a text field only                           400     0%     0%     0%   100%
+
+PER DOC (cumulative L1/L2/L3/L4 %)
+ap_ledger_coastal_packaging_2023.docx [account_ledger]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/0/0/100 | M6 0/0/0/100 | M7 n/a | M8 100/100/100/100 | M9 0/0/0/100 | M10 100/100/100/100 | M11 0/0/0/100
+balance_sheet_2023.pdf [balance_sheet]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/0/100/100 | M6 n/a | M7 100/100/100/100 | M8 100/100/100/100 | M9 0/0/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+credit_union_statement_feb2024.docx [bank_statement]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/100/100/100 | M6 0/0/0/100 | M7 n/a | M8 100/100/100/100 | M9 0/100/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+meridian_card_statement_may2024.pdf [credit_card_statement]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/0/0/100 | M6 0/0/0/100 | M7 100/100/100/100 | M8 100/100/100/100 | M9 0/0/0/100 | M10 100/100/100/100 | M11 0/0/0/100
+pacific_business_checking_apr2024.pdf [bank_statement]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/95/95/100 | M6 0/100/100/100 | M7 100/100/100/100 | M8 20/100/100/100 | M9 0/95/95/100 | M10 100/100/100/100 | M11 0/0/0/100
+profit_and_loss_by_month_2023.xlsx [profit_and_loss]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 100/100/100/100 | M6 n/a | M7 100/100/100/100 | M8 100/100/100/100 | M9 100/100/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+qb_general_ledger_2023.xlsx [general_ledger]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/100/100/100 | M6 0/0/22/100 | M7 100/100/100/100 | M8 100/100/100/100 | M9 0/100/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+sales_register_2023.xlsx [sales_register]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/0/100/100 | M6 12/12/100/100 | M7 n/a | M8 100/100/100/100 | M9 0/0/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+summit_checking_statement_dec2023.pdf [bank_statement]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/98/98/100 | M6 0/100/100/100 | M7 100/100/100/100 | M8 18/100/100/100 | M9 0/95/95/100 | M10 100/100/100/100 | M11 0/0/0/100
+trial_balance_2023.xlsx [trial_balance]
+   M1 100/100/100/100 | M2 100/100/100/100 | M3 100/100/100/100 | M4 100/100/100/100 | M5 0/0/100/100 | M6 n/a | M7 100/100/100/100 | M8 100/100/100/100 | M9 0/0/100/100 | M10 100/100/100/100 | M11 0/0/0/100
+
+INVISIBLE to every code layer (L1-L3), all docs: ['M11']
+INVISIBLE even with A-vs-B agreement (L4): none
+Per doc, mutation types never caught by code (L3 = 0%):
+   ap_ledger_coastal_packaging_2023.docx: ['M5', 'M6', 'M9', 'M11']
+   balance_sheet_2023.pdf: ['M11']
+   credit_union_statement_feb2024.docx: ['M6', 'M11']
+   meridian_card_statement_may2024.pdf: ['M5', 'M6', 'M9', 'M11']
+   pacific_business_checking_apr2024.pdf: ['M11']
+   profit_and_loss_by_month_2023.xlsx: ['M11']
+   qb_general_ledger_2023.xlsx: ['M11']
+   sales_register_2023.xlsx: ['M11']
+   summit_checking_statement_dec2023.pdf: ['M11']
+   trial_balance_2023.xlsx: ['M11']
+Per doc, partially missed by code (miss rate):
+   pacific_business_checking_apr2024.pdf: {'M5': 0.05, 'M9': 0.05}
+   qb_general_ledger_2023.xlsx: {'M6': 0.775}
+   summit_checking_statement_dec2023.pdf: {'M5': 0.025, 'M9': 0.05}

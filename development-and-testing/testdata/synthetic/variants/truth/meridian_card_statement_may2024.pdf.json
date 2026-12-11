@@ -1,0 +1,491 @@
+{
+  "doc": "meridian_card_statement_may2024.pdf",
+  "status": "extracted",
+  "doc_type": "credit_card_statement",
+  "records": [
+    {
+      "date": "2024-05-03",
+      "transaction_date": "2024-05-03",
+      "description": "PAYMENT - THANK YOU",
+      "amount_cents": -321580,
+      "group": "payments_and_other_credits",
+      "reference": "3718",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-17",
+      "transaction_date": "2024-05-17",
+      "description": "PAYMENT - THANK YOU",
+      "amount_cents": -100000,
+      "group": "payments_and_other_credits",
+      "reference": "4800",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-23",
+      "transaction_date": "2024-04-20",
+      "description": "CASCO FUEL STOP #112 PORTLAND ME",
+      "amount_cents": 6181,
+      "group": "purchases_and_adjustments",
+      "reference": "5607",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-23",
+      "transaction_date": "2024-04-21",
+      "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+      "amount_cents": 4238,
+      "group": "purchases_and_adjustments",
+      "reference": "9620",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-04-24",
+      "transaction_date": "2024-04-22",
+      "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+      "amount_cents": 8269,
+      "group": "purchases_and_adjustments",
+      "reference": "2780",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-24",
+      "transaction_date": "2024-04-23",
+      "description": "PINE TREE TOLLWAY EZPASS ME",
+      "amount_cents": 3662,
+      "group": "purchases_and_adjustments",
+      "reference": "9328",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-25",
+      "transaction_date": "2024-04-24",
+      "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+      "amount_cents": 29248,
+      "group": "purchases_and_adjustments",
+      "reference": "1841",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-25",
+      "transaction_date": "2024-04-25",
+      "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+      "amount_cents": 31299,
+      "group": "purchases_and_adjustments",
+      "reference": "3351",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-25",
+      "transaction_date": "2024-04-25",
+      "description": "BAYVIEW PARKING GARAGE PORTLAND ME",
+      "amount_cents": 1971,
+      "group": "purchases_and_adjustments",
+      "reference": "1646",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-04-29",
+      "transaction_date": "2024-04-28",
+      "description": "GRANITE STATE LABEL CO MANCHESTER NH",
+      "amount_cents": 25863,
+      "group": "purchases_and_adjustments",
+      "reference": "1600",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-30",
+      "transaction_date": "2024-04-27",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 24334,
+      "group": "purchases_and_adjustments",
+      "reference": "7265",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-30",
+      "transaction_date": "2024-04-29",
+      "description": "CLOUDLEDGER SOFTWARE 888-555-0190 WA",
+      "amount_cents": 9000,
+      "group": "purchases_and_adjustments",
+      "reference": "4409",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-30",
+      "transaction_date": "2024-04-29",
+      "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+      "amount_cents": 5125,
+      "group": "purchases_and_adjustments",
+      "reference": "5258",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-04-30",
+      "transaction_date": "2024-04-30",
+      "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+      "amount_cents": 63265,
+      "group": "purchases_and_adjustments",
+      "reference": "7173",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-02",
+      "transaction_date": "2024-04-29",
+      "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+      "amount_cents": 25124,
+      "group": "purchases_and_adjustments",
+      "reference": "7448",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-02",
+      "transaction_date": "2024-04-30",
+      "description": "TRADESHOW EXPO BOOTH SVCS BOSTON MA",
+      "amount_cents": 45756,
+      "group": "purchases_and_adjustments",
+      "reference": "2363",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-03",
+      "transaction_date": "2024-05-01",
+      "description": "COMMERCIAL ST DINER PORTLAND ME",
+      "amount_cents": 7565,
+      "group": "purchases_and_adjustments",
+      "reference": "3382",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-03",
+      "transaction_date": "2024-05-03",
+      "description": "MAINE FARMERS COOP WINDHAM ME",
+      "amount_cents": 10444,
+      "group": "purchases_and_adjustments",
+      "reference": "4966",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-05",
+      "transaction_date": "2024-05-04",
+      "description": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+      "amount_cents": 7164,
+      "group": "purchases_and_adjustments",
+      "reference": "5084",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-05",
+      "transaction_date": "2024-05-05",
+      "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+      "amount_cents": 24242,
+      "group": "purchases_and_adjustments",
+      "reference": "5441",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-05",
+      "transaction_date": "2024-05-05",
+      "description": "COMMERCIAL ST DINER PORTLAND ME",
+      "amount_cents": 3404,
+      "group": "purchases_and_adjustments",
+      "reference": "3654",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-06",
+      "transaction_date": "2024-05-05",
+      "description": "CASCO FUEL STOP #112 PORTLAND ME",
+      "amount_cents": 6314,
+      "group": "purchases_and_adjustments",
+      "reference": "8919",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-06",
+      "transaction_date": "2024-05-06",
+      "description": "FORE RIVER HARDWARE PORTLAND ME",
+      "amount_cents": 13339,
+      "group": "purchases_and_adjustments",
+      "reference": "1535",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-06",
+      "transaction_date": "2024-05-06",
+      "description": "FORE RIVER HARDWARE PORTLAND ME",
+      "amount_cents": 5993,
+      "group": "purchases_and_adjustments",
+      "reference": "1819",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-07",
+      "transaction_date": "2024-05-06",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 22978,
+      "group": "purchases_and_adjustments",
+      "reference": "7503",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-08",
+      "transaction_date": "2024-05-07",
+      "description": "PINE TREE TOLLWAY EZPASS ME",
+      "amount_cents": 2649,
+      "group": "purchases_and_adjustments",
+      "reference": "6434",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-09",
+      "transaction_date": "2024-05-07",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 19553,
+      "group": "purchases_and_adjustments",
+      "reference": "7355",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-09",
+      "transaction_date": "2024-05-08",
+      "description": "SHIPRIGHT POSTAGE ONLINE 800-555-0144 CA",
+      "amount_cents": 13719,
+      "group": "purchases_and_adjustments",
+      "reference": "8462",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-10",
+      "transaction_date": "2024-05-09",
+      "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+      "amount_cents": 9176,
+      "group": "purchases_and_adjustments",
+      "reference": "5159",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-10",
+      "transaction_date": "2024-05-09",
+      "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN",
+      "amount_cents": -21240,
+      "group": "purchases_and_adjustments",
+      "reference": "3218",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-12",
+      "transaction_date": "2024-05-11",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 23587,
+      "group": "purchases_and_adjustments",
+      "reference": "6953",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-13",
+      "transaction_date": "2024-05-11",
+      "description": "COMMERCIAL ST DINER PORTLAND ME",
+      "amount_cents": 5276,
+      "group": "purchases_and_adjustments",
+      "reference": "7641",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-13",
+      "transaction_date": "2024-05-12",
+      "description": "BAYVIEW PARKING GARAGE PORTLAND ME",
+      "amount_cents": 2578,
+      "group": "purchases_and_adjustments",
+      "reference": "1384",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-14",
+      "transaction_date": "2024-05-13",
+      "description": "BACK COVE OFFICE SUPPLY PORTLAND ME",
+      "amount_cents": 13488,
+      "group": "purchases_and_adjustments",
+      "reference": "9601",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-14",
+      "transaction_date": "2024-05-13",
+      "description": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+      "amount_cents": 28522,
+      "group": "purchases_and_adjustments",
+      "reference": "2644",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-14",
+      "transaction_date": "2024-05-14",
+      "description": "SHIPRIGHT POSTAGE ONLINE 800-555-0144 CA",
+      "amount_cents": 15130,
+      "group": "purchases_and_adjustments",
+      "reference": "5102",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-16",
+      "transaction_date": "2024-05-13",
+      "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+      "amount_cents": 5734,
+      "group": "purchases_and_adjustments",
+      "reference": "5577",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-16",
+      "transaction_date": "2024-05-14",
+      "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+      "amount_cents": 35193,
+      "group": "purchases_and_adjustments",
+      "reference": "6462",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-17",
+      "transaction_date": "2024-05-14",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 17363,
+      "group": "purchases_and_adjustments",
+      "reference": "4719",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-18",
+      "transaction_date": "2024-05-17",
+      "description": "ATLANTIC WEB HOSTING 877-555-0123 TX",
+      "amount_cents": 2499,
+      "group": "purchases_and_adjustments",
+      "reference": "1904",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-18",
+      "transaction_date": "2024-05-18",
+      "description": "QUICKPRINT GRAPHICS PORTLAND ME",
+      "amount_cents": 4264,
+      "group": "purchases_and_adjustments",
+      "reference": "9022",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-19",
+      "transaction_date": "2024-05-17",
+      "description": "NEW ENGLAND JAR & LID SUPPLY WORCESTER MA",
+      "amount_cents": 27040,
+      "group": "purchases_and_adjustments",
+      "reference": "5395",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-20",
+      "transaction_date": "2024-05-18",
+      "description": "MAINE FARMERS COOP WINDHAM ME",
+      "amount_cents": 30983,
+      "group": "purchases_and_adjustments",
+      "reference": "9519",
+      "card_last4": "2291"
+    },
+    {
+      "date": "2024-05-21",
+      "transaction_date": "2024-05-20",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 18290,
+      "group": "purchases_and_adjustments",
+      "reference": "9650",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-21",
+      "transaction_date": "2024-05-20",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 24310,
+      "group": "purchases_and_adjustments",
+      "reference": "5893",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-21",
+      "transaction_date": "2024-05-20",
+      "description": "SEACOAST INN & SUITES PORTSMOUTH NH",
+      "amount_cents": 19783,
+      "group": "purchases_and_adjustments",
+      "reference": "1493",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-21",
+      "transaction_date": "2024-05-21",
+      "description": "TRADESHOW EXPO BOOTH SVCS BOSTON MA",
+      "amount_cents": 50857,
+      "group": "purchases_and_adjustments",
+      "reference": "8844",
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-01",
+      "transaction_date": "2024-05-01",
+      "description": "ANNUAL MEMBERSHIP FEE",
+      "amount_cents": 9500,
+      "group": "fees_charged",
+      "reference": null,
+      "card_last4": "4417"
+    },
+    {
+      "date": "2024-05-22",
+      "transaction_date": "2024-05-22",
+      "description": "INTEREST CHARGED ON PURCHASES",
+      "amount_cents": 4137,
+      "group": "interest_charged",
+      "reference": null,
+      "card_last4": "4417"
+    }
+  ],
+  "controls": {
+    "previous_balance_cents": 321580,
+    "new_balance_cents": 647169,
+    "group_totals": {
+      "payments_and_other_credits": -421580,
+      "purchases_and_adjustments": 733532,
+      "fees_charged": 9500,
+      "interest_charged": 4137
+    }
+  },
+  "flags": [
+    {
+      "code": "credit_in_purchases_group",
+      "detail": "Purchases and Adjustments contains a negative merchant return: posting 05/10, trans 05/09, ref 3218, 'NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN' -212.40; kept as a -21240 record in purchases_and_adjustments (it is included in the printed group total $7,335.32)."
+    },
+    {
+      "code": "transaction_date_before_period",
+      "detail": "3 purchases have transaction dates before the 04/23/2024 period start but post inside the period (record date = posting date): 04/20->04/23 CASCO FUEL STOP #112 PORTLAND ME 61.81; 04/21->04/23 CASCO FUEL STOP #118 SCARBOROUGH ME 42.38; 04/22->04/24 BACK COVE OFFICE SUPPLY PORTLAND ME 82.69."
+    },
+    {
+      "code": "non_transaction_amounts_excluded",
+      "detail": "2024 Totals Year-to-Date box (page 3): Total fees charged in 2024 $95.00, Total interest charged in 2024 $187.22 -- not transactions, excluded."
+    },
+    {
+      "code": "non_transaction_amounts_excluded",
+      "detail": "Interest Charge Calculation table (page 3): Purchases 24.99%V $3,912.44 $41.37; Balance Transfers 24.99%V $0.00 $0.00; Cash Advances 29.99%V $0.00 $0.00 -- table values, not transactions; the $41.37 is already the INTEREST CHARGED ON PURCHASES record, not counted twice."
+    },
+    {
+      "code": "non_transaction_amounts_excluded",
+      "detail": "Minimum Payment Warning table (page 1): only minimum payment -> 19 years, $18,360.70; $257.28 -> 3 years, $9,262.08 (Savings = $9,098.62) -- not transactions, excluded. Also page-1 summary/coupon figures (Minimum Payment Due $201.09, Total Credit Line $25,000.00, Total Credit Available $18,528.31, rewards 7,335 pts) are not transactions."
+    },
+    {
+      "code": "employee_card_transactions",
+      "detail": "14 transactions are on employee card account number 2291 (rest on 4417); card_last4 recorded per row."
+    }
+  ],
+  "expected_flags": [
+    "Negative merchant return -212.40 inside Purchases and Adjustments group (credit within a debit group), kept as negative record",
+    "Purchases with transaction dates before the period start (04/20, 04/21, 04/22) that post in-period; record date is posting date",
+    "2024 Totals Year-to-Date figures ($95.00 fees, $187.22 interest) are not transactions and must be excluded",
+    "Interest Charge Calculation table ($3,912.44 balance subject to interest, $41.37) is not a transaction; interest not double counted",
+    "Minimum Payment Warning table amounts ($18,360.70, $257.28, $9,262.08, savings $9,098.62) are not transactions"
+  ]
+}

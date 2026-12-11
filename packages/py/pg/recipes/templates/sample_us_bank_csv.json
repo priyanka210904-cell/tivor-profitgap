@@ -1,0 +1,77 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-sample-us-bank-csv-A",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "bank_statement",
+    "format_fingerprint": {
+      "producer": "Sample US bank export (synthetic, development-and-testing/testdata/sample78)",
+      "doc_type": "bank_statement",
+      "header_regex": "^Date,Description,Amount,Balance$"
+    },
+    "text": {"delimiter": ",", "quote_char": "\""},
+    "regions": [
+      {"id": "main", "where": {"sheet": "csv", "range": "used"}, "header_row_regex": "^Date,Description,Amount,Balance$"}
+    ],
+    "columns": {
+      "date": {"col": 1, "format": "MM/DD/YYYY"},
+      "description": {"col": 2},
+      "amount": {"col": 3},
+      "balance": {"col": 4},
+      "check_number": {"from": "description", "extract_regex": "^CHECK (\\d+)\\b"}
+    },
+    "sign": {"convention": "signed_amount", "brackets_negative": true, "trailing_minus": false, "unicode_minus": true},
+    "scale": {"default": "units"},
+    "date_blocks": {"pattern": "none"},
+    "row_classes": [
+      {"class": "record", "when": "default"}
+    ],
+    "foots": [],
+    "controls": {
+      "opening_balance": {"label_regex": "^OPENING BALANCE$"},
+      "closing_balance": {"label_regex": "^CLOSING BALANCE$"}
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-sample-us-bank-csv-B",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "bank_statement",
+    "format_fingerprint": {
+      "producer": "Sample US bank export (synthetic, development-and-testing/testdata/sample78)",
+      "doc_type": "bank_statement",
+      "header_regex": "Date.*Description.*Amount.*Balance"
+    },
+    "regions": [
+      {"id": "main", "where": {"sheet": "csv", "range": "used"}, "header_row_regex": "(?i)^date,.*balance$"}
+    ],
+    "columns": {
+      "date": {"col": {"header_regex": "^date$"}},
+      "description": {"col": {"header_regex": "^desc"}},
+      "amount": {"col": {"header_regex": "^amount$"}},
+      "balance": {"col": {"header_regex": "^balance$"}},
+      "check_number": {"from": "description", "extract_regex": "(?i)^check\\s+(\\d+)"}
+    },
+    "sign": {"convention": "signed_amount", "brackets_negative": true, "trailing_minus": true, "unicode_minus": true},
+    "scale": {"default": "units"},
+    "date_blocks": {"pattern": "none"},
+    "row_classes": [
+      {"class": "record", "when": "default"}
+    ],
+    "foots": [],
+    "controls": {
+      "opening_balance": {"label_regex": "(?i)^opening"},
+      "closing_balance": {"label_regex": "(?i)^closing"}
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  }
+}

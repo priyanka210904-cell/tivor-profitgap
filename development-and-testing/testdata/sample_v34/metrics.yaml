@@ -1,0 +1,92 @@
+# Test registry for contract v34 (the six new record types). Not the product registry: a small set of formulas over
+# the new rows, each with a hand-worked answer in key.json. Every formula uses the 04 §10.2a grammar.
+status: draft
+version: "test-v34"
+approved_by: null
+approved_at: null
+metrics:
+  - {id: bank_in, display_name: "Bank in", definition: "Bank receipts.", includes: "bank rows in", excludes: "all else",
+     sources_required: [bank_statement], if_missing: "No bank.", polarity: up_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = bank and direction = in)"}
+  - {id: any_in, display_name: "Every row in", definition: "Every row in the period with direction in (gov and sefa rows never count; ageing lists left out: never added across lists, v35).",
+     includes: "every formula row", excludes: "gov and sefa rows", sources_required: [bank_statement], if_missing: "No bank.",
+     polarity: neutral, type: money, display: money_short, formula: "sum(records where direction = in and doc_type != pl and doc_type != bs and doc_type != ageing)"}
+  - {id: payments_out, display_name: "Payments (register)", definition: "Payment register rows that feed.",
+     includes: "payment rows", excludes: "feeds = no", sources_required: [payment_register], if_missing: "No register.",
+     polarity: neutral, type: money, display: money_short, formula: "sum(records where doc_type = payment and direction = out)"}
+  - {id: pay_gross, display_name: "Gross pay", definition: "Payroll gross by pay date.", includes: "payroll rows",
+     excludes: "all else", sources_required: [payroll_register], if_missing: "No payroll.", polarity: neutral,
+     type: money, display: money_short, formula: "sum(records where doc_type = payroll)"}
+  - {id: pay_count, display_name: "Payroll lines", definition: "Payroll rows.", includes: "payroll rows",
+     excludes: "all else", sources_required: [payroll_register], if_missing: "No payroll.", polarity: neutral,
+     type: count, display: count, formula: "count(records where doc_type = payroll)"}
+  - {id: fs_cash_in, display_name: "Statement cash in", definition: "Cash-flow lines in.", includes: "cash flow in",
+     excludes: "all else", sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral,
+     type: money, display: money_short, formula: "sum(records where doc_type = fs and section = cash_flow and direction = in)"}
+  - {id: fs_cash_out, display_name: "Statement cash out", definition: "Cash-flow lines out.", includes: "cash flow out",
+     excludes: "all else", sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral,
+     type: money, display: money_short, formula: "sum(records where doc_type = fs and section = cash_flow and direction = out)"}
+  - {id: fs_cash_net, display_name: "Statement net cash", definition: "In minus out.", includes: "cash flow",
+     excludes: "all else", sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral,
+     type: money, display: money_short, formula: "metric(fs_cash_in) - metric(fs_cash_out)"}
+  - {id: fs_income_in, display_name: "Statement income lines in", definition: "Income-statement lines in.",
+     includes: "income statement in", excludes: "all else", sources_required: [financial_statements],
+     if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "sum(records where doc_type = fs and section = income_statement and direction = in)"}
+  - {id: ar_open, display_name: "Receivables open", definition: "Receivable ageing.", includes: "receivable rows",
+     excludes: "all else", sources_required: [ageing], if_missing: "No ageing.", polarity: down_good, type: money,
+     display: money_short, formula: "sum(records where doc_type = ageing and account_class = receivables)"}
+  - {id: ar_over_90, display_name: "Receivables over 90", definition: "Receivable ageing over 90 days.",
+     includes: "over-90 band", excludes: "all else", sources_required: [ageing], if_missing: "No ageing.",
+     polarity: down_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = ageing and account_class = receivables and age_band = 'over-90')"}
+  - {id: ap_over_90, display_name: "Payables over 90", definition: "Payable ageing over 90 days.",
+     includes: "over-90 band", excludes: "all else", sources_required: [ageing], if_missing: "No ageing.",
+     polarity: down_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = ageing and account_class = payables and age_band = 'over-90')"}
+  # contract v35 (2026-11-14): overtime, pay runs, ageing as at the period's last day, more than one list, past terms
+  - {id: ot_sum, display_name: "Overtime", definition: "Payroll overtime.", includes: "payroll rows", excludes: "all else",
+     sources_required: [payroll_register], if_missing: "No payroll.", polarity: neutral, type: money, display: money_short,
+     formula: "sum_of(overtime)(records where doc_type = payroll)"}
+  - {id: ot_share, display_name: "Overtime share", definition: "Overtime over gross pay.", includes: "payroll rows",
+     excludes: "all else", sources_required: [payroll_register], if_missing: "No payroll.", polarity: down_good,
+     type: ratio, display: pct, base: pay_gross,
+     formula: "ratio(sum_of(overtime)(records where doc_type = payroll), metric(pay_gross))"}
+  - {id: pay_runs, display_name: "Pay runs", definition: "Distinct pay dates.", includes: "payroll rows",
+     excludes: "all else", sources_required: [payroll_register], if_missing: "No payroll.", polarity: neutral,
+     type: count, display: count, formula: "count_distinct(date)(records where doc_type = payroll)"}
+  - {id: ap_open, display_name: "Payables open", definition: "Payable ageing.", includes: "payable rows",
+     excludes: "all else", sources_required: [ageing], if_missing: "No ageing.", polarity: down_good, type: money,
+     display: money_short, formula: "sum(records where doc_type = ageing and account_class = payables)"}
+  - {id: ar_export, display_name: "Export receivables", definition: "Receivable ageing, export parties.",
+     includes: "export rows", excludes: "all else", sources_required: [ageing], if_missing: "No ageing.",
+     polarity: down_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = ageing and account_class = receivables and segment = export)"}
+  - {id: ar_export_overdue, display_name: "Export receivables past terms", definition: "Export receivables past terms.",
+     includes: "export rows past terms", excludes: "all else", sources_required: [ageing], if_missing: "No ageing.",
+     polarity: down_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = ageing and account_class = receivables and segment = export and past_terms = yes)"}
+  - {id: ar_past_all, display_name: "Receivables past terms", definition: "Receivables past terms, every party.",
+     includes: "rows past terms", excludes: "all else", sources_required: [ageing], if_missing: "No ageing.",
+     polarity: down_good, type: money, display: money_short,
+     formula: "sum(records where doc_type = ageing and account_class = receivables and past_terms = yes)"}
+  # contract v36 (2026-11-14): printed totals of audited statements
+  - {id: pt_revenue, display_name: "pt_revenue", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(revenue)"}
+  - {id: pt_assets, display_name: "pt_assets", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(total_assets)"}
+  - {id: pt_liab, display_name: "pt_liab", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(total_liabilities)"}
+  - {id: pt_equity, display_name: "pt_equity", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(total_equity)"}
+  - {id: pt_ncf_ex_borrowing, display_name: "pt_ncf_ex_borrowing", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(cash_ending) - printed_total(cash_beginning) - printed_total(net_cash_financing)"}
+  - {id: pt_mix, display_name: "pt_mix", definition: "A printed statement total.", includes: "the printed total", excludes: "all else",
+     sources_required: [financial_statements], if_missing: "No statements.", polarity: neutral, type: money, display: money_short,
+     formula: "printed_total(net_cash_operating) + printed_total(total_assets)"}
+tables: []

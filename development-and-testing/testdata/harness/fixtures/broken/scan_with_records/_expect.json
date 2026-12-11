@@ -1,0 +1,8 @@
+{
+  "doc": "fx_scan.pdf",
+  "checks": [
+    "cannot_extract_is_empty"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

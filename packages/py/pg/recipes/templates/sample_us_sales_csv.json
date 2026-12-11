@@ -1,0 +1,93 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-sample-us-sales-csv-A",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "sales_register",
+    "format_fingerprint": {
+      "producer": "Sample US sales register export (synthetic, development-and-testing/testdata/sample78)",
+      "doc_type": "sales_register",
+      "header_regex": "^Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total$"
+    },
+    "text": {"delimiter": ",", "quote_char": "\""},
+    "regions": [
+      {"id": "main", "where": {"sheet": "csv", "range": "used"}, "header_row_regex": "^Invoice No,Date,Customer,"}
+    ],
+    "columns": {
+      "invoice_no": {"col": 1},
+      "date": {"col": 2},
+      "customer": {"col": 3},
+      "description": {"col": 4, "line": true},
+      "qty": {"col": 5, "line": true},
+      "unit": {"col": 6, "line": true},
+      "rate": {"col": 7, "line": true},
+      "value": {"col": 8, "line": true},
+      "amount": {"col": 9}
+    },
+    "continuation": {
+      "when": {"all": [{"field": "invoice_no", "op": "nonempty"}, {"field": "amount", "op": "empty"}]}
+    },
+    "control_rows": [
+      {"name": "grand_total", "when": {"row_text_regex": "^GRAND TOTAL,"}, "fields": {"printed_grand_total": "amount"},
+       "foots": "rollup"}
+    ],
+    "sign": {"convention": "signed_amount", "brackets_negative": true, "trailing_minus": false, "unicode_minus": true},
+    "scale": {"default": "units"},
+    "date_blocks": {"pattern": "none"},
+    "row_classes": [
+      {"class": "record", "when": "default"}
+    ],
+    "foots": [],
+    "controls": {},
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-sample-us-sales-csv-B",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "sales_register",
+    "format_fingerprint": {
+      "producer": "Sample US sales register export (synthetic, development-and-testing/testdata/sample78)",
+      "doc_type": "sales_register",
+      "header_regex": "Invoice No.*Line Amount.*Invoice Total"
+    },
+    "regions": [
+      {"id": "main", "where": {"sheet": "csv", "range": "used"}, "header_row_regex": "(?i)^invoice no,"}
+    ],
+    "columns": {
+      "invoice_no": {"col": {"header_regex": "^invoice no$"}},
+      "date": {"col": {"header_regex": "^date$"}},
+      "customer": {"col": {"header_regex": "^customer$"}},
+      "description": {"col": {"header_regex": "^description$"}, "line": true},
+      "qty": {"col": {"header_regex": "^qty$"}, "line": true},
+      "unit": {"col": {"header_regex": "^unit$"}, "line": true},
+      "rate": {"col": {"header_regex": "^rate$"}, "line": true},
+      "value": {"col": {"header_regex": "^line amount$"}, "line": true},
+      "amount": {"col": {"header_regex": "^invoice total$"}}
+    },
+    "continuation": {
+      "when": {"all": [{"field": "invoice_no", "op": "nonempty"}, {"field": "amount", "op": "empty"}]}
+    },
+    "control_rows": [
+      {"name": "grand_total", "when": {"row_text_regex": "(?i)^grand total,"}, "fields": {"printed_grand_total": "amount"},
+       "foots": "rollup"}
+    ],
+    "sign": {"convention": "signed_amount", "brackets_negative": true, "trailing_minus": true, "unicode_minus": true},
+    "scale": {"default": "units"},
+    "date_blocks": {"pattern": "none"},
+    "row_classes": [
+      {"class": "record", "when": "default"}
+    ],
+    "foots": [],
+    "controls": {},
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  }
+}

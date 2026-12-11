@@ -1,0 +1,36 @@
+{
+ "basis": "Checked every item against the page images.",
+ "checklist": {
+  "coverage": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "date_format": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "informational_tables": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "not_records": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "scale": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "sign": {
+   "note": "",
+   "verdict": "ok"
+  },
+  "totals": {
+   "note": "",
+   "verdict": "ok"
+  }
+ },
+ "findings": [],
+ "verdict": "pass",
+ "verifications": []
+}

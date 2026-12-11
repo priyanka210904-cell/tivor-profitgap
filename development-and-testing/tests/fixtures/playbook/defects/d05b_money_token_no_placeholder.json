@@ -1,0 +1,13 @@
+{
+ "id": "d05b_money_token_no_placeholder",
+ "what": "A money-shaped token in the DOCX copy that maps to no placeholder occurrence.",
+ "stage": "rendered",
+ "artefact_patches": [
+  {
+   "artefact": "docx",
+   "op": "append",
+   "after": "## Money",
+   "text": "\n\nOther income came to $4,250."
+  }
+ ]
+}

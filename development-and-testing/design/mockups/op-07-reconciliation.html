@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation gate · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-07 page-local layout only. Every colour comes from tokens.css variables. */
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .section { margin-top: 32px; }
+  .section:first-of-type { margin-top: 24px; }
+
+  /* Head action: tooltip opens downwards and inwards so it never leaves the viewport. */
+  .page-head__actions .btn[data-reason]::after {
+    left: auto; right: 0; top: calc(100% + 8px); bottom: auto; transform: translateY(-4px);
+  }
+  .page-head__actions .btn[data-reason]:hover::after,
+  .page-head__actions .btn[data-reason]:focus-visible::after { transform: none; }
+
+  .gate .alert__body p { max-width: 78ch; }
+  .gate .alert__title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .gate .alert__title span.t { font-size: 15px; line-height: 22px; }
+
+  .xtiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 16px; }
+  .xtiles .stat { display: flex; flex-direction: column; min-width: 0; }
+  .xtiles .stat__l { min-height: 32px; }
+  .xtiles .stat__s { margin-top: 6px; }
+
+  .ctl-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .ctl-meta b { color: var(--ink); font-weight: 600; }
+  .ctl-meta .sep { width: 1px; height: 14px; background: var(--line-mid); }
+  .card--flush > .table-wrap { max-height: 640px; }
+  #ctl-table td.delta { font-weight: 400; }
+  #ctl-table tr.is-fail td.delta { font-weight: 700; }
+  #ctl-table .na { color: var(--ink-muted); font-family: var(--font-sans); font-style: normal; }
+  #ctl-table td .sub { font-family: var(--font-mono); font-size: 11px; }
+  #ctl-table th.res, #ctl-table td.res { width: 1%; white-space: nowrap; }
+  #ctl-table tr.is-clickable:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  #ctl-table .pick { font: 500 11px/16px var(--font-sans); color: var(--ink-muted); }
+
+  .dx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .dx-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .dx-summary > div { padding: 14px 20px; border-right: 1px solid var(--line); min-width: 0; }
+  .dx-summary > div:last-child { border-right: 0; }
+  .dx-summary .v { font: 500 18px/26px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
+  .dx-summary .v.strong { font-weight: 700; }
+  .dx-pick { padding: 12px 20px 0; }
+  .dx-pick .tabs--pill .tab { height: 30px; font-size: 12px; }
+  .dx-pick .tabs--pill .tab .id { font-size: 11px; }
+  ol.dx { margin: 0; padding: 8px 20px 4px; }
+  ol.dx > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ol.dx > li:last-child { border-bottom: 0; }
+  ol.dx .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-mid); font: 500 12px/1 var(--font-mono); color: var(--ink-2); background: var(--surface); }
+  ol.dx .name { font-weight: 500; color: var(--ink-2); }
+  ol.dx .detail { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  ol.dx > li.is-found .n { border: 2px solid var(--ink); background: var(--ink); color: var(--surface); font-weight: 700; }
+  ol.dx > li.is-found .name { font-weight: 700; color: var(--ink); }
+  ol.dx > li.is-found .detail { color: var(--ink); }
+  ol.dx > li.is-found { box-shadow: inset 3px 0 0 var(--ink); padding-left: 11px; margin-left: -11px; margin-right: -11px; padding-right: 11px; background: var(--surface-2); }
+  ol.dx > li.is-pending .n { border-style: dashed; color: var(--ink-muted); }
+  ol.dx > li.is-pending .name, ol.dx > li.is-pending .detail { color: var(--ink-muted); }
+  .dx-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--surface-2); align-items: center; }
+  .dx-actions .lbl { flex: 1 0 100%; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  .dx-note { margin: 0; padding: 14px 20px 18px; }
+  .xtiles__more { margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .xtiles__more b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+  #ctl-table tr.group td { padding-top: 8px; padding-bottom: 8px; }
+  #ctl-table tr.group .gl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #ctl-table tr.group .gl .n { margin-left: auto; font: 500 11px/16px var(--font-mono); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+  .dx-summary-text { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+  .dx-missing { padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 20px; }
+  .dx-missing h4 { font: 600 15px/22px var(--font-sans); }
+  .dx-missing ul { margin: 0; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 6px; }
+  .dx-empty { padding: 32px 20px; }
+  .dx-reported { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+
+  .rules { margin: 0; }
+  .rules li { grid-template-columns: 28px minmax(0, 1fr); font-size: 13px; line-height: 20px; }
+  .rules li b { font-weight: 700; }
+  .foot-gate { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; padding: 16px 20px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface-2); }
+  .foot-gate p { font-size: 13px; color: var(--ink-2); max-width: 70ch; }
+  .foot-gate .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .foot-gate .btn[data-reason]:hover::after, .foot-gate .btn[data-reason]:focus-visible::after { transform: none; }
+
+  @media (max-width: 1200px) { .dx-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .dx-summary { grid-template-columns: minmax(0, 1fr); }
+    .dx-summary > div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .dx-summary > div:last-child { border-bottom: 0; }
+    ol.dx > li { grid-template-columns: 28px minmax(0, 1fr); }
+    ol.dx > li > .chip { grid-column: 2; justify-self: start; }
+    .gate .alert { grid-template-columns: 22px minmax(0, 1fr); }
+    /* Control table becomes stacked cards so Expected, Actual and Δ are never off-screen. */
+    #ctl-table thead { display: none; }
+    #ctl-table, #ctl-table tbody, #ctl-table tr, #ctl-table td { display: block; width: 100%; }
+    #ctl-table tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    #ctl-table tr.group { padding: 0; }
+    #ctl-table tr.is-fail { box-shadow: inset 3px 0 0 var(--ink); }
+    #ctl-table td, #ctl-table tr.group td { padding: 3px 0; border: 0; text-align: left; }
+    #ctl-table tr.group td { padding: 8px 16px; }
+    #ctl-table td.id { font-weight: 600; }
+    #ctl-table td.res, #ctl-table th.res { width: 100%; white-space: normal; padding-top: 6px; }
+    #ctl-table td[data-l] { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #ctl-table td[data-l]::before { content: attr(data-l); flex: none; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+    .gate .alert__actions { grid-column: 2; margin-top: 12px; }
+  }
+</style>
+</head>
+<body data-page="op-07">
+<div class="app">
+  <aside id="pg-sidebar"></aside>
+  <div class="app__main">
+    <header id="pg-topbar"></header>
+    <main class="page" id="pg-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stages 6–7 · Extraction &amp; reconciliation</span>
+          <h1>Reconciliation gate</h1>
+          <p>Every number is rebuilt from the source records and compared with the totals the client's own system printed. Analysis does not start until they agree.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions"></div>
+      </header>
+
+      <div class="gate" id="gate" role="status" aria-live="polite"></div>
+
+      <section class="section" aria-labelledby="h-ext">
+        <div class="sec-head">
+          <h2 id="h-ext">What the extractor did</h2>
+          <p id="ext-sub"></p>
+        </div>
+        <div class="xtiles" id="xtiles"></div>
+        <p class="xtiles__more" id="xmore"></p>
+      </section>
+
+      <section class="section" aria-labelledby="h-ctl">
+        <div class="sec-head">
+          <h2 id="h-ctl">Control table</h2>
+          <p>Expected = printed by the client's system · Actual = Σ of extracted records</p>
+        </div>
+        <div class="card card--flush">
+          <div class="ctl-meta" id="ctl-meta"></div>
+          <div class="table-wrap">
+            <table class="table" id="ctl-table">
+              <thead>
+                <tr>
+                  <th class="w-min">ID</th>
+                  <th>Check</th>
+                  <th class="num">Expected (printed)</th>
+                  <th class="num">Actual (Σ records)</th>
+                  <th class="num">Δ (Actual − Expected)</th>
+                  <th class="res">Result</th>
+                </tr>
+              </thead>
+              <tbody id="ctl-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-dx">
+        <div class="sec-head">
+          <h2 id="h-dx">Discrepancy diagnosis</h2>
+          <p>Seven checks, always in this order. Each is recorded as FOUND or CHECKED.</p>
+        </div>
+        <div class="dx-grid">
+          <div class="card card--flush" id="dx-card"></div>
+          <aside class="card" aria-labelledby="h-rules">
+            <div class="card__head"><h3 id="h-rules">Gate rules</h3></div>
+            <div class="card__body">
+              <ol class="notes-list rules">
+                <li><span><b>A missing printed total is a FAIL,</b> not a pass. The control page has to be requested from the client.</span></li>
+                <li><span><b>Tolerance is zero: Δ must be exactly ₹0.00.</b> Only a rounding rule declared by the source itself may widen it, and that rule is printed in the row. Never widened to make a check pass.</span></li>
+                <li><span><b>There is no balancing-entry action anywhere in Tivor.</b> A difference is explained, forked, or reported as unexplained.</span></li>
+                <li><span><b>A flag is cleared only by re-extraction or a logged operator decision.</b> An analysis agent cannot dismiss it; the attempt is refused and audited.</span></li>
+                <li><span><b>Start analysis unlocks when every control passes.</b> PARTIAL mode is chosen at stage 5, never as an override here.</span></li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="foot-gate" id="foot-gate"></div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', () => {
+  const PG = window.PG, UI = window.PGUI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => Number(n).toLocaleString('en-IN');
+  const CORE = ['pass', 'fail', 'blocked', 'running', 'pending', 'na', 'input'];
+  const chip = (state, text) => CORE.includes(state) ? UI.chip(state, text)
+    : `<span class="chip chip--${state}">${esc(text)}</span>`;
+
+  const controls = PG.controls || [];
+  /* Every control figure opens the provenance drawer: register one record per printed total and per extracted sum. */
+  const docOf = n => (PG.documents || []).find(d => d.name === n) || {};
+  controls.forEach(c => ['E', 'A'].forEach(k => {
+    if (!UI.registerProv || (k === 'E' && !(typeof c.expected === 'number'))) return;
+    UI.registerProv('P-CTL-' + c.id + '-' + k, {
+      file: c.doc, sheet: null, cell: null, voucher: null, page: null, sha: docOf(c.doc).sha || '', rule: null, records: docOf(c.doc).rows || 0,
+      note: k === 'E' ? 'The total printed by the client\u2019s own system on this export. It is the control the extracted records must equal.' : 'Sum of the extracted records for this check, rebuilt by code from the source file.',
+      metric: 'control_' + c.id + (k === 'E' ? '.printed' : '.extracted') + '@' + c.period, fn: 'reconcile_control@' + (PG.company.factModelVersion || '').replace(/^fm-/, ''),
+      control: c.id, inputs: [], largest: null, caveat: c.note || null });
+  }));
+  const discs = PG.discrepancies || [];
+  const ex = PG.extraction || {};
+  const isNum = v => typeof v === 'number' && isFinite(v);
+
+  /* ---- derived gate state (never hard-coded) ------------------------------ */
+  const isCount = c => c.kind === 'sr-count' || /\b(count|records?|vouchers?)\b/i.test(c.check || '');
+  const missing = c => c.result === 'missing' || !isNum(c.expected);
+  const delta = c => (PG.controlDelta ? PG.controlDelta(c) : (missing(c) ? null : c.actual - c.expected));
+    const money = (n, count) => count ? N(n) + ' invoices' : PG.fmtINR(n);
+  const signed = (n, count) => n === 0 ? money(0, count) : (n > 0 ? '+' : '') + money(n, count);
+  const perLabel = p => (PG.fy[p] && PG.fy[p].label) || p;
+  const isPartial = p => !!(PG.fy[p] && PG.fy[p].partial);
+  const failing = controls.filter(c => c.result !== 'pass');
+  const nFail = controls.filter(c => c.result === 'fail').length;
+  const nMiss = controls.filter(c => c.result === 'missing').length;
+  const nPass = controls.length - failing.length;
+  const blocked = failing.length > 0;
+  const partials = (PG.periods || []).filter(isPartial).map(perLabel);
+  const reasonText = blocked
+    ? `Blocked by the gate: ${failing.length} of ${controls.length} controls do not reconcile. Resolve or report each one first.`
+    : 'All controls reconcile. Analysis can start.';
+
+  let sel = (failing[0] || {}).id || null;      // control selected for diagnosis
+  const reported = new Set();                    // controls reported as unexplained (this session)
+
+  /* ---- gate banner --------------------------------------------------------- */
+  function renderGate() {
+    const el = $('#gate');
+    if (blocked) {
+      const bits = [];
+      if (nFail) bits.push(`${nFail} control${nFail > 1 ? 's differ' : ' differs'} from the printed total`);
+      if (nMiss) bits.push(`${nMiss} ${nMiss > 1 ? 'have' : 'has'} no printed total to compare against`);
+      el.innerHTML = `
+        <div class="alert alert--block">
+          <div class="alert__body">
+            <span class="alert__title"><span class="t">Gate blocked · ${failing.length} of ${controls.length} controls do not reconcile</span> ${chip('blocked', 'Blocked')}</span>
+            <p>Nothing downstream may run on unverified numbers. ${bits.join(', and ')}.</p>
+            <p>PARTIAL mode means analysing only the documents whose controls all pass. Anything that depends on a failing control is left out and labelled as not provided, never estimated. It is chosen at stage 5 with “I don't have this”, not as an override of a failing control.${partials.length ? ` ${partials.join(', ')} ${partials.length > 1 ? 'are' : 'is'} a partial period and stays out of the consolidated totals either way.` : ''}</p>
+          </div>
+          <div class="alert__actions"><a class="btn btn--secondary btn--sm" href="#h-dx">Go to diagnosis</a></div>
+        </div>`;
+    } else {
+      el.innerHTML = `
+        <div class="alert alert--ok">
+          <div class="alert__body">
+            <span class="alert__title"><span class="t">Gate open · all ${controls.length} controls reconcile</span> ${chip('pass', 'Pass')}</span>
+            <p>Every printed total matches the sum of extracted records exactly. Analysis can start.</p>
+          </div>
+        </div>`;
+    }
+  }
+
+  /* ---- start-analysis button (disabled by the gate) ------------------------ */
+  function startBtn(idAttr) {
+    return blocked
+      ? `<button type="button" class="btn btn--gated" ${idAttr} aria-disabled="true" data-reason="${esc(reasonText)}">Start analysis</button>`
+      : `<a class="btn btn--primary btn--go" ${idAttr} href="op-08-analysis.html">Start analysis</a>`;
+  }
+  function renderActions() {
+    $('#head-actions').innerHTML = `
+      <a class="btn btn--secondary" href="op-06-documents.html">Documents</a>
+      <button type="button" class="btn btn--secondary" id="rerun">Re-run extraction</button>
+      ${startBtn('id="start-top"')}`;
+    $('#foot-gate').innerHTML = `
+      <p>${blocked
+        ? `<b>${failing.length} open ${failing.length > 1 ? 'flags' : 'flag'}.</b> Analysis stays locked until each is cleared by re-extraction or a logged operator decision.`
+        : '<b>No open flags.</b> Analysis is unlocked.'}</p>
+      ${startBtn('id="start-bot"')}`;
+    document.querySelectorAll('.btn--gated').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();
+      UI.toast(reasonText, 'fail');
+    }));
+    $('#rerun').addEventListener('click', () => UI.toast('Re-extraction queued. Records are rebuilt from the original files; nothing is edited by hand.', 'info'));
+  }
+
+  /* ---- extraction tiles ---------------------------------------------------- */
+  function renderTiles() {
+    const defs = [
+      ['records', 'Records extracted', 'One record per ledger line or invoice row.'],
+      ['paragraphRecords', 'Paragraph records', 'Transactions found in paragraphs outside any table.'],
+      ['asPerDetailsExpanded', '“As per details” expanded', 'Composite rows replaced by their sub-lines.'],
+      ['bfcoExcluded', 'B/F · C/O excluded', 'Brought-forward and carried-over rows are cumulative; never summed.'],
+      ['mergedRowsSplit', 'Merged rows split', 'Rows that held two transactions, now two records.'],
+      ['drCrDedup', 'Dr = Cr duplicates removed', 'Same amount printed in both columns, counted once.']
+    ];
+    const extra = [['gluedVoucherFixed', 'glued voucher numbers separated from amounts'], ['strayRowsFlagged', 'stray row flagged, not swept into a total'], ['dateTyposFlagged', 'date typo flagged, not corrected']]
+      .filter(([k]) => isNum(ex[k]));
+    $('#xtiles').innerHTML = defs.map(([k, l, s], i) => `
+      <div class="stat${i === 0 ? ' stat--sunken' : ''}">
+        <div class="stat__n num">${isNum(ex[k]) ? N(ex[k]) : '—'}</div>
+        <div class="stat__l">${l}</div>
+        <div class="stat__s">${s}</div>
+      </div>`).join('');
+    $('#xmore').innerHTML = extra.length ? 'Also caught: ' + extra.map(([k, t]) => `<b>${N(ex[k])}</b> ${t}`).join(' · ') + '.' : '';
+    $('#ext-sub').textContent = `${N(ex.records || 0)} records in total · every trap is counted, not hidden`;
+  }
+
+  /* ---- control table (grouped by period) ------------------------------------ */
+  function renderTable() {
+    $('#ctl-meta').innerHTML = `
+      <span><b class="num">${controls.length}</b> controls</span><span class="sep"></span>
+      <span><b class="num">${nPass}</b> pass</span><span class="sep"></span>
+      <span><b class="num">${nFail}</b> fail</span><span class="sep"></span>
+      <span><b class="num">${nMiss}</b> control document missing</span><span class="sep"></span>
+      <span>Tolerance <b class="num">zero</b> · exact to the paisa</span>`;
+    const periods = (PG.periods || []).filter(p => controls.some(c => c.period === p));
+    const other = controls.filter(c => !periods.includes(c.period));
+    const row = c => {
+      const cnt = isCount(c), d = delta(c), bad = c.result !== 'pass';
+      const cf = (v, tag, k) => {
+        const o = { label: c.id + (k === 'E' ? ' · printed total' : ' · sum of extracted records'), period: perLabel(c.period) };
+        const f = { v, tag, prov: 'P-CTL-' + c.id + '-' + k };
+        return cnt ? UI.fig(f, 'num', Object.assign({ tag: false }, o)) + ' invoices ' + UI.tag(tag) : UI.fig(f, 'INR', o);
+      };
+      const exp = missing(c) ? `<span class="na">Not printed</span>` : cf(c.expected, 'V', 'E');
+      const act = isNum(c.actual) ? cf(c.actual, 'D', 'A') : '—';
+      const dl = d === null ? `<span class="na">—</span>` : signed(d, cnt);
+      const res = c.result === 'pass' ? chip('pass', 'Pass') : c.result === 'missing' ? chip('fail', 'Fail · control missing') : chip('fail', 'Fail');
+      return `<tr class="${bad ? 'is-fail is-clickable' : ''}${bad && c.id === sel ? ' is-selected' : ''}" ${bad ? `data-id="${esc(c.id)}" tabindex="0" aria-label="Show diagnosis for ${esc(c.id)}"` : ''}>
+        <td class="id">${esc(c.id)}</td>
+        <td>${esc(c.check)}<span class="sub">${esc(c.doc)}</span></td>
+        <td class="num" data-l="Expected (printed)">${exp}</td>
+        <td class="num" data-l="Actual (Σ records)">${act}</td>
+        <td class="num delta${bad ? ' is-fail' : ''}" data-l="Δ (Actual − Expected)">${dl}</td>
+        <td class="res">${res}</td>
+      </tr>`;
+    };
+    const grp = (p, list) => {
+      const np = list.filter(c => c.result === 'pass').length;
+      return `<tr class="group"><td colspan="6"><div class="gl"><span>${esc(perLabel(p))}</span>${isPartial(p) ? chip('label', 'Partial year') : ''}<span class="n">${np} of ${list.length} pass</span></div></td></tr>` + list.map(row).join('');
+    };
+    $('#ctl-body').innerHTML = periods.map(p => grp(p, controls.filter(c => c.period === p))).join('') + (other.length ? other.map(row).join('') : '');
+    document.querySelectorAll('#ctl-body tr[data-id]').forEach(tr => {
+      const go = () => { sel = tr.dataset.id; renderTable(); renderDx(); };
+      tr.addEventListener('click', e => { if (!e.target.closest('[data-prov]')) go(); });
+      tr.addEventListener('keydown', e => { if (e.target.closest('[data-prov]')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+
+  /* ---- 7-step diagnosis ---------------------------------------------------- */
+  const STEP_NAMES = [
+    'Totals row or subtotal included in the sum', 'Duplicate record (same value, no metadata)', 'Records outside table structures',
+    'Formula range error in the source workbook', 'Page-boundary cumulative rows', 'Rounding or FX conversion', 'Genuinely unexplained: report it, never plug'
+  ];
+  const stateChip = s => s === 'found' ? chip('found', 'Found') : s === 'checked' ? chip('checked', 'Checked') : chip('pending', 'Not reached');
+
+  function renderDx() {
+    const card = $('#dx-card');
+    if (!failing.length) {
+      card.innerHTML = `<div class="empty dx-empty" style="border:0"><div class="empty__glyph" aria-hidden="true">✓</div><div class="empty__title">Nothing to diagnose</div><p class="empty__text">Every control reconciles. The seven-step diagnosis runs only when a control fails.</p></div>`;
+      return;
+    }
+    const c = controls.find(x => x.id === sel) || failing[0];
+    const cnt = isCount(c), d = delta(c), miss = missing(c);
+    const disc = discs.find(x => x.controlId === c.id);
+    const steps = ((disc && disc.steps) || []).slice().sort((a, b) => a.n - b.n);
+    const found = steps.some(s => s.state === 'found');
+    const isRep = reported.has(c.id);
+    const acts = (disc && disc.actions) || [];
+    const actOf = id => acts.find(a => a.id === id) || {};
+
+    const picker = failing.length > 1 ? `
+      <div class="dx-pick"><div class="tabs tabs--pill" role="tablist" aria-label="Failing control">
+        ${failing.map(f => `<button type="button" class="tab" role="tab" data-id="${esc(f.id)}" aria-selected="${f.id === c.id}"><span class="id">${esc(f.id)}</span> · ${esc(perLabel(f.period))}</button>`).join('')}
+      </div></div>` : '';
+
+    const body = miss ? `
+      <div class="dx-missing">
+        <h4>There is no printed total to compare against</h4>
+        <p>${esc(c.note || 'The control page was not supplied.')}</p>
+        <ul>
+          <li>The records were extracted and add up to <b class="mono">${isNum(c.actual) ? money(c.actual, cnt) : '—'}</b>, but a sum with nothing to check it against is not verification.</li>
+          <li>The seven-step diagnosis needs a printed figure to explain a gap. Without one the control is a FAIL, not a pass.</li>
+          <li>Ask the client for the page that carries the printed totals, or exclude ${esc(perLabel(c.period))} from the analysis.</li>
+        </ul>
+      </div>` : `
+      ${disc && disc.summary ? `<div class="dx-summary-text">${esc(disc.summary)}</div>` : ''}
+      <ol class="dx" aria-label="Seven-step diagnosis for ${esc(c.id)}">
+        ${(steps.length ? steps : STEP_NAMES.map((name, i) => ({ n: i + 1, name, state: 'pending', detail: 'Not run yet.' }))).map(s => `
+          <li class="is-${esc(s.state)}">
+            <span class="n">${s.n}</span>
+            <div><span class="name">${esc(s.name || STEP_NAMES[s.n - 1])}</span><span class="detail">${esc(s.detail || '')}</span></div>
+            ${stateChip(s.state)}
+          </li>`).join('')}
+      </ol>`;
+
+    const fork = actOf('fork'), req = actOf('request'), unx = actOf('unexplained');
+    const unxGated = found && !miss;
+    card.innerHTML = `
+      <div class="card__head">
+        <div><h3>${esc(c.id)} · ${esc(c.check)}</h3><p>${esc(c.doc)} · ${esc(perLabel(c.period))}</p></div>
+        ${isRep ? chip('unexplained', 'Reported unexplained') : miss ? chip('fail', 'Control missing') : found ? chip('found', 'Cause found') : chip('unexplained', 'Unexplained so far')}
+      </div>
+      ${picker}
+      <div class="dx-summary" style="${failing.length > 1 ? 'margin-top:12px;border-top:1px solid var(--line)' : ''}">
+        <div><div class="label">Expected (printed)</div><div class="v">${miss ? '<span style="font-family:var(--font-sans);color:var(--ink-muted);font-size:14px">Not printed</span>' : money(c.expected, cnt)}</div></div>
+        <div><div class="label">Actual (Σ records)</div><div class="v">${isNum(c.actual) ? money(c.actual, cnt) : '—'}</div></div>
+        <div><div class="label">Δ (Actual − Expected)</div><div class="v strong">${d === null ? '—' : signed(d, cnt)}</div></div>
+      </div>
+      ${body}
+      <div class="dx-actions">
+        <span class="lbl">What you can do</span>
+        ${miss ? '' : `<a class="btn btn--secondary" href="op-09-forks.html#${esc((fork.label || '').replace(/^.*\b(F-\d+)\b.*$/, '$1') || 'F-03')}" ${fork.detail ? `data-tip="${esc(fork.detail)}"` : ''}>${esc(fork.label || 'Send to judgment fork')}</a>`}
+        <button type="button" class="btn ${miss ? 'btn--primary' : 'btn--secondary'}" id="a-req" ${req.detail ? `data-tip="${esc(req.detail)}"` : ''}>${esc(miss ? 'Request control page from client' : (req.label || 'Request control page from client'))}</button>
+        ${isRep ? `<button type="button" class="btn btn--secondary" disabled>Reported as unexplained</button>`
+          : unxGated ? `<button type="button" class="btn btn--gated" id="a-rep-g" aria-disabled="true" data-reason="${esc(unx.detail || 'The cause is found, so nothing is unexplained.')}">${esc(unx.label || 'Report as unexplained finding')}</button>`
+          : `<button type="button" class="btn btn--secondary" id="a-rep">Report as unexplained finding</button>`}
+      </div>
+      <div class="dx-note"><div class="note"><b>There is no “add balancing entry” action.</b> A difference is never plugged with an invented line. It is explained by a step above, decided in a fork, or reported as unexplained with its Δ shown on the dashboard.</div></div>`;
+
+    card.querySelectorAll('.tab[data-id]').forEach(t => t.addEventListener('click', () => { sel = t.dataset.id; renderTable(); renderDx(); }));
+    $('#a-req').addEventListener('click', () => UI.toast(`Request for the printed control page of “${c.doc}” added to the client message draft.`, 'info'));
+    const g = $('#a-rep-g'); if (g) g.addEventListener('click', e => { e.preventDefault(); UI.toast(g.dataset.reason, 'info'); });
+    const rep = $('#a-rep');
+    if (rep) rep.addEventListener('click', () => {
+      reported.add(c.id);
+      renderDx();
+      UI.toast(`${c.id} logged as an unexplained finding. No line was added; Δ stays visible.`, 'info');
+    });
+  }
+
+  renderGate(); renderActions(); renderTiles(); renderTable(); renderDx();
+});
+</script>
+</body>
+</html>

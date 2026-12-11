@@ -1,0 +1,118 @@
+# --- tools and environments ---
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.venv-*/
+node_modules/
+*.log
+
+# --- local development (never commit .env) ---
+.env
+# --- keys and credentials (never commit; CLAUDE.md S1) ---
+# .devdata/ holds the dev fake-KMS key file (python -m pg.crypto.fake_kms create .devdata/fake-kms.key).
+.devdata/
+*.key
+*.pem
+id_rsa*
+credentials*.json
+.env.ci
+data/
+dist/
+.work/
+CLAUDE.local.md
+
+# --- generated outputs ---
+# Scratch files from AI sessions and local test runs: never repository content.
+Claude outputs/
+full-suite.txt
+suite-*.txt
+*.tgz
+# The build-pack PDF (rebuild with development-and-testing/tools/make_pdf.sh; attach to a release when final).
+build/ProfitGap-Build-Pack.pdf
+# Test results (06 §2.4), under development-and-testing/ and at the old root place. Attended-run evidence
+# (CLAUDE.md §9.2 item 68) stays trackable.
+**/test-results/*
+!**/test-results/attended/
+
+# --- client data: Sri Durga (SDAE) files stay OUT of this repo ---
+# Owner rule: SDAE data lives only in a separate private repo, after written consent (CLAUDE.md §9.2 item 8).
+# "**/" matches the path under development-and-testing/ and at its old place at the root (copies left on a laptop
+# from before the 2026-10-28 move stay ignored).
+testdata-private/
+**/testdata/sdae/
+**/testdata/tester-trial/out/
+**/testdata/tester-trial/submissions/
+**/prototypes/exact/word/out/
+# prototype files that contain SDAE-derived values
+**/prototypes/exact/csv-xml/FINDINGS.md
+**/prototypes/exact/csv-xml/fixtures/01_bank_in_utf8bom_indian.csv
+**/prototypes/exact/csv-xml/fixtures/02_utf16le_tab.txt
+**/prototypes/exact/csv-xml/fixtures/06_dup_headers_repeats_totals.csv
+**/prototypes/exact/csv-xml/fixtures/11_mojibake.csv
+**/prototypes/exact/csv-xml/fixtures/12_headerless_junk_row.csv
+**/prototypes/exact/csv-xml/fixtures/14_excel_serial_dates.csv
+**/prototypes/exact/csv-xml/fixtures/20_tally_daybook_utf16.xml
+**/prototypes/exact/csv-xml/fixtures/21_tally_utf8_rawctrl.xml
+**/prototypes/exact/csv-xml/fixtures_key/01_bank_in_utf8bom_indian.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/02_utf16le_tab.txt.json
+**/prototypes/exact/csv-xml/fixtures_key/03_eu_semicolon_cp1252.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/06_dup_headers_repeats_totals.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/11_mojibake.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/12_headerless_junk_row.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/14_excel_serial_dates.csv.json
+**/prototypes/exact/csv-xml/fixtures_key/20_tally_daybook_utf16.xml.json
+**/prototypes/exact/csv-xml/fixtures_key/21_tally_utf8_rawctrl.xml.json
+**/prototypes/exact/csv-xml/gen_fixtures.py
+**/prototypes/exact/csv-xml/measure_excel_csv.py
+**/prototypes/exact/csv-xml/measure_real.py
+**/prototypes/exact/csv-xml/real_excel_csv/sdae1_csv.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae1_csvmac.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae1_csvwin.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae1_tab.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae2_csv.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae2_csvmac.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae2_csvwin.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae2_tab.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae3_csv.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae3_csvmac.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae3_csvwin.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae3_tab.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae4_csv.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae4_csvmac.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae4_csvwin.csv
+**/prototypes/exact/csv-xml/real_excel_csv/sdae4_tab.csv
+**/prototypes/exact/csv-xml/real_values_csv/sdae_sales_in_cp1252_rs.csv
+**/prototypes/exact/csv-xml/real_values_csv/sdae_sales_in_utf16_tab.csv
+**/prototypes/exact/csv-xml/real_values_csv/sdae_sales_in_utf8bom_comma.csv
+**/prototypes/exact/csv-xml/real_values_csv/sdae_sales_us_plain.csv
+**/prototypes/exact/excel/FINDINGS.md
+**/prototypes/exact/excel/make_fixtures.py
+**/prototypes/exact/pdf/FINDINGS.md
+**/prototypes/exact/pdf/results/audit_silent.log
+**/prototypes/exact/pdf/results/cells_sdae/2023-24 Bank statement.pdf.json
+**/prototypes/exact/pdf/results/cells_sdae/2024-25 Bsnk Statement.pdf.json
+**/prototypes/exact/pdf/results/cells_sdae/2025-26 Bank Statement.pdf.json
+**/prototypes/exact/pdf/results/cells_sdae/April to June Month bank statement.pdf.json
+**/prototypes/exact/pdf/results/docling/2023-24 Bank statement.pdf.md
+**/prototypes/exact/pdf/results/docling/2024-25 Bsnk Statement.pdf.md
+**/prototypes/exact/pdf/results/docling/2025-26 Bank Statement.pdf.md
+**/prototypes/exact/pdf/results/docling/April to June Month bank statement.pdf.md
+**/prototypes/exact/pdf/results/first_blind_run/score_sdae.log
+**/prototypes/exact/pdf/results/marker/2023-24 Bank statement.pdf.md
+**/prototypes/exact/pdf/results/score_sdae.log
+**/prototypes/exact/word/FINDINGS.md
+**/prototypes/exact/word/docxexact.py
+**/prototypes/exact/word/make_fixtures.py
+**/prototypes/exact/word/posthoc_real.py
+**/prototypes/exact/word/realrun.py
+
+# The Tivor reference.docx is built in the server image (pg.render.docx_reference; Task D), never kept in git.
+packages/py/pg/render/assets/reference.docx
+
+# Local report PDFs in the repo root and the local samples/ folder: kept out of git (owner's standing rule).
+/Daily-Report-*.pdf
+/Steps-7-8-*.pdf
+/Tasks-7-8-*.pdf
+/samples/

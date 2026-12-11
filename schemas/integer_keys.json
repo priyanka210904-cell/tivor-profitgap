@@ -1,0 +1,4 @@
+{
+  "$comment": "CLAUDE.md §9.2 item 97, 04 §6.7: the only keys on which a schema may use \"type\": \"integer\" (minimum 0). Every other number, and every value read from a document, is a string. The schema lint (tests/mcp/test_schemas.py, 02 §11.1) reads this file.",
+  "keys": ["seq", "page", "line", "row", "col", "field", "table_index", "version", "column_count", "pages", "skip_rows", "header_row"]
+}

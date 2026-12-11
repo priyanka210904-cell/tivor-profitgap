@@ -1,0 +1,331 @@
+[
+ {
+  "about": "R1 145.00 pays A 100.00 and B 50.00 less the credit note C 5.00",
+  "bank": [
+   [
+    10,
+    "P1",
+    14500,
+    "customer_receipts"
+   ]
+  ],
+  "facts": [],
+  "id": "bundle_with_credit_note",
+  "invoices": [
+   [
+    0,
+    "P1",
+    10000
+   ],
+   [
+    1,
+    "P1",
+    5000
+   ],
+   [
+    2,
+    "P1",
+    -500
+   ]
+  ],
+  "key": {
+   "collections_delta_cents": 14500,
+   "open_after_cents": {
+    "F2-R0001": 0,
+    "F2-R0002": 0
+   },
+   "receipt": "F1-R0001"
+  },
+  "proposal": {
+   "allocation": "all_full",
+   "deductions": [
+    [
+     "F2-R0003",
+     "credit_note"
+    ]
+   ],
+   "invoices": [
+    "F2-R0001",
+    "F2-R0002"
+   ],
+   "link": null,
+   "receipt": "F1-R0001"
+  },
+  "test": "MATCH-T01"
+ },
+ {
+  "about": "R1 900.00 pays A 600.00 and B 400.00; the customer withheld 100.00 tax, a credit in its ledger",
+  "bank": [
+   [
+    10,
+    "P1",
+    90000,
+    "customer_receipts"
+   ]
+  ],
+  "facts": [],
+  "id": "tds_withheld_from_a_ledger_row",
+  "invoices": [
+   [
+    0,
+    "P1",
+    60000
+   ],
+   [
+    1,
+    "P1",
+    40000
+   ]
+  ],
+  "key": {
+   "collections_delta_cents": 90000,
+   "open_after_cents": {
+    "F2-R0001": 0,
+    "F2-R0002": 0
+   },
+   "receipt": "F1-R0001"
+  },
+  "ledger": {
+   "party": "P1",
+   "rows": [
+    [
+     0,
+     60000,
+     null,
+     "Sales A"
+    ],
+    [
+     1,
+     40000,
+     null,
+     "Sales B"
+    ],
+    [
+     10,
+     null,
+     90000,
+     "Received"
+    ],
+    [
+     10,
+     null,
+     10000,
+     "TDS deducted"
+    ]
+   ]
+  },
+  "proposal": {
+   "allocation": "all_full",
+   "deductions": [
+    [
+     "F3-R0004",
+     "tds_withheld"
+    ]
+   ],
+   "invoices": [
+    "F2-R0001",
+    "F2-R0002"
+   ],
+   "link": null,
+   "receipt": "F1-R0001"
+  },
+  "test": "MATCH-T02"
+ },
+ {
+  "about": "R1 144.00 pays A 100.00 in full and part of E 79.00",
+  "bank": [
+   [
+    11,
+    "P1",
+    14400,
+    "customer_receipts"
+   ]
+  ],
+  "facts": [],
+  "id": "last_partial",
+  "invoices": [
+   [
+    0,
+    "P1",
+    10000
+   ],
+   [
+    3,
+    "P1",
+    7900
+   ]
+  ],
+  "key": {
+   "collections_delta_cents": 14400,
+   "open_after_cents": {
+    "F2-R0001": 0,
+    "F2-R0002": 3500
+   },
+   "receipt": "F1-R0001"
+  },
+  "proposal": {
+   "allocation": "last_partial",
+   "deductions": [],
+   "invoices": [
+    "F2-R0001",
+    "F2-R0002"
+   ],
+   "link": null,
+   "receipt": "F1-R0001"
+  },
+  "test": "MATCH-T03"
+ },
+ {
+  "about": "R1 150.00 from Unrelated Co pays F 150.00 of Pacific Foods Holdings LLC; a confirmed alias links them",
+  "bank": [
+   [
+    13,
+    "P3",
+    15000,
+    "customer_receipts"
+   ]
+  ],
+  "facts": [
+   {
+    "fact_id": "F-0901",
+    "kind": "alias",
+    "recorded_by": "00000000-0000-4000-8000-000000000002",
+    "status": "active",
+    "subject": "Unrelated Co",
+    "value": {
+     "type": "text",
+     "v": "Pacific Foods Holdings LLC"
+    }
+   }
+  ],
+  "id": "routed_through_alias",
+  "invoices": [
+   [
+    4,
+    "P2",
+    15000
+   ]
+  ],
+  "key": {
+   "collections_delta_cents": 15000,
+   "open_after_cents": {
+    "F2-R0001": 0
+   },
+   "receipt": "F1-R0001"
+  },
+  "proposal": {
+   "allocation": "all_full",
+   "deductions": [],
+   "invoices": [
+    "F2-R0001"
+   ],
+   "link": "F-0901",
+   "receipt": "F1-R0001"
+  },
+  "test": "MATCH-T04"
+ },
+ {
+  "about": "fourteen open invoices; R1 777.77 is paid exactly by the two latest (333.33 + 444.44), which the 12-invoice limit cut off",
+  "bank": [
+   [
+    20,
+    "P1",
+    77777,
+    "customer_receipts"
+   ]
+  ],
+  "facts": [],
+  "id": "capped_exact_set_beyond_the_cut",
+  "invoices": [
+   [
+    0,
+    "P1",
+    100
+   ],
+   [
+    1,
+    "P1",
+    100
+   ],
+   [
+    2,
+    "P1",
+    100
+   ],
+   [
+    3,
+    "P1",
+    100
+   ],
+   [
+    4,
+    "P1",
+    100
+   ],
+   [
+    5,
+    "P1",
+    100
+   ],
+   [
+    6,
+    "P1",
+    100
+   ],
+   [
+    7,
+    "P1",
+    100
+   ],
+   [
+    8,
+    "P1",
+    100
+   ],
+   [
+    9,
+    "P1",
+    100
+   ],
+   [
+    10,
+    "P1",
+    100
+   ],
+   [
+    11,
+    "P1",
+    100
+   ],
+   [
+    12,
+    "P1",
+    33333
+   ],
+   [
+    13,
+    "P1",
+    44444
+   ]
+  ],
+  "key": {
+   "collections_delta_cents": 77777,
+   "open_after_cents": {
+    "F2-R0013": 0,
+    "F2-R0014": 0
+   },
+   "receipt": "F1-R0001"
+  },
+  "proposal": {
+   "allocation": "all_full",
+   "deductions": [],
+   "invoices": [
+    "F2-R0013",
+    "F2-R0014"
+   ],
+   "link": null,
+   "receipt": "F1-R0001"
+  },
+  "test": "MATCH-T05"
+ }
+]

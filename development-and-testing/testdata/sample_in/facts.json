@@ -1,0 +1,219 @@
+[
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0101",
+  "job_id": null,
+  "kind": "related_party",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Sai Agro Industries is the owner's sister company.",
+  "status": "active",
+  "subject": "related_party",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Sai Agro Industries"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0102",
+  "job_id": null,
+  "kind": "routing",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The term loan is with State Bank of India; drawdowns, principal and interest go through the current account.",
+  "status": "active",
+  "subject": "lender",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "State Bank of India"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0103",
+  "job_id": null,
+  "kind": "rate",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The term loan charges 10.5% a year (sanction letter).",
+  "status": "active",
+  "subject": "term_loan_rate",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "0.105"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0104",
+  "job_id": null,
+  "kind": "routing",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The packing-credit loan from State Bank of India is booked to the ledger Packing Credit A/c; drawdowns and repayments go through the current account.",
+  "status": "active",
+  "subject": "lender",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Packing Credit A/c"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0105",
+  "job_id": null,
+  "kind": "classification",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Current account - bank is the company's current account.",
+  "status": "active",
+  "subject": "Current account - bank",
+  "supersedes": null,
+  "value": {
+   "type": "enum",
+   "v": "bank"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0106",
+  "job_id": null,
+  "kind": "classification",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Sai Agro Industries is the sister company's running account.",
+  "status": "active",
+  "subject": "Sai Agro Industries",
+  "supersedes": null,
+  "value": {
+   "type": "enum",
+   "v": "other_liabilities"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c2",
+  "confidence": "owner_stated",
+  "fact_id": "F-0107",
+  "job_id": null,
+  "kind": "classification",
+  "recorded_at": "2026-10-14T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY23-24",
+    "FY24-25",
+    "FY25-26",
+    "FY26-27"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-14",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Packing Credit A/c is the export packing-credit loan.",
+  "status": "active",
+  "subject": "Packing Credit A/c",
+  "supersedes": null,
+  "value": {
+   "type": "enum",
+   "v": "packing_credit_loan"
+  }
+ }
+]

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraction gate · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* gate.html page-local layout. Colours come only from tokens.css variables. */
+  .gh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .gh h1 { font: 700 26px/34px var(--font-sans); letter-spacing: -.01em; margin-top: 4px; }
+  .gh p { color: var(--ink-2); margin-top: 6px; max-width: 80ch; }
+  .gh__side { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .gh__side .select { width: 320px; }
+  .section { margin-top: 32px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; flex-wrap: wrap; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+  .ltiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .ltile { border: 1px solid var(--line); border-radius: var(--r-2); padding: 14px 16px; background: var(--surface); min-width: 0; }
+  .ltile.is-fail { border: 2px solid var(--line-strong); }
+  .ltile__k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .ltile__v { font: 500 24px/32px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .ltile__s { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 4px; }
+
+  /* matrix */
+  #mx td .sub { margin-top: 4px; }
+  #mx tr.is-clickable:focus-visible td { outline: 2px solid var(--ink); outline-offset: -2px; }
+  #mx td.fname { font-weight: 600; min-width: 220px; }
+  #mx td.fname .sub { font-weight: 400; }
+
+  /* per-file */
+  .fcard { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); scroll-margin-top: 72px; }
+  .fcard + .fcard { margin-top: 12px; }
+  .fcard.is-fail { border: 2px solid var(--line-strong); }
+  .fcard > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; }
+  .fcard > summary::-webkit-details-marker { display: none; }
+  .fcard > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .fcard[open] > summary { border-bottom: 1px solid var(--line); }
+  .fcard__ico { width: 40px; height: 40px; border: 1px solid var(--line-mid); border-radius: 6px; display: grid; place-items: center; font: 600 10px/1 var(--font-mono); text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); }
+  .fcard.is-fail .fcard__ico { border: 2px solid var(--ink); color: var(--ink); background-image: repeating-linear-gradient(135deg, var(--hatch-soft) 0 1.5px, transparent 1.5px 5px); }
+  .fcard__name { font-weight: 700; overflow-wrap: anywhere; }
+  .fcard__meta { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .fcard__st { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .col { padding: 16px; border-right: 1px solid var(--line); min-width: 0; }
+  .col:last-child { border-right: 0; }
+  .col.is-fail { background-image: linear-gradient(var(--surface-2), var(--surface-2)); box-shadow: inset 0 3px 0 var(--ink); }
+  .col__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .col__h h4 { font: 600 13px/18px var(--font-sans); }
+  .col__h h4 small { display: block; font: 500 11px/16px var(--font-sans); color: var(--ink-2); }
+  .ck { display: flex; flex-direction: column; }
+  .ck li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 18px; align-items: start; }
+  .ck li:last-child { border-bottom: 0; }
+  .ck .d { grid-column: 1 / -1; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .ck li.is-fail > span:first-child { font-weight: 700; }
+  .diffl li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 19px; }
+  .diffl li:last-child { border-bottom: 0; }
+  .ab { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; font-family: var(--font-mono); font-size: 12px; margin-top: 4px; }
+  .ab .k { color: var(--ink-2); font-family: var(--font-sans); font-weight: 600; }
+  .readers { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .readers .row { --gap: 6px; flex-wrap: wrap; }
+  .fnd { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 19px; }
+  .fnd:last-child { border-bottom: 0; }
+  .fnd .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .fnd .where { display: block; font: 400 11px/16px var(--font-mono); color: var(--ink-2); margin-top: 2px; }
+  .muted-note { font-size: 12px; line-height: 17px; color: var(--ink-2); }
+
+  /* resolution */
+  .res { border-top: 2px solid var(--line-strong); padding: 16px; background: var(--surface); }
+  .res h3 { font: 700 15px/22px var(--font-sans); }
+  .res > p { font-size: 13px; color: var(--ink-2); margin-top: 4px; max-width: 80ch; }
+  .dis { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); border: 1px solid var(--line-mid); border-radius: var(--r-2); margin-top: 12px; overflow: hidden; }
+  .dis > div { padding: 12px 14px; border-right: 1px solid var(--line); min-width: 0; }
+  .dis > div:last-child { border-right: 0; }
+  .dis .k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); display: block; }
+  .dis .v { font: 600 18px/26px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 4px; display: block; }
+  .dis .s { font-size: 12px; line-height: 17px; color: var(--ink-2); display: block; margin-top: 2px; }
+  .dis .src { background: var(--surface-2); }
+  .dis .src.is-done { box-shadow: inset 0 3px 0 var(--ink); background: var(--surface); }
+  .dis__ctl { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px !important; border-top: 1px solid var(--line); border-right: 0 !important; background: var(--surface-2); }
+  .dis__ctl .lbl { font: 600 12px/16px var(--font-sans); }
+  .no-accept { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 14px; border: 1.5px dashed var(--ink); border-radius: var(--r-1); font-size: 13px; line-height: 20px; }
+  .no-accept b { font-weight: 700; }
+  .no-accept::before { content: "\2298"; font: 700 16px/20px var(--font-glyph); }
+  .fcard__foot { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface-2); border-radius: 0 0 var(--r-2) var(--r-2); align-items: center; }
+  .fcard__foot .spacer { flex: 1 1 auto; }
+
+  .rules li { font-size: 13px; line-height: 20px; }
+  .foot-gate { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; padding: 16px 20px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface-2); }
+  .foot-gate p { font-size: 13px; color: var(--ink-2); max-width: 72ch; }
+  .foot-gate .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .foot-gate .btn[data-reason]:hover::after, .foot-gate .btn[data-reason]:focus-visible::after { transform: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rules-card .notes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .ck-more { margin-top: 6px; font-size: 12px; }
+  .ck-more > summary { cursor: pointer; color: var(--ink-2); font-weight: 600; padding: 4px 0; }
+  .ck-more > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (max-width: 1280px) {
+    .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col:nth-child(2) { border-right: 0; }
+    .col:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .two { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .gh { grid-template-columns: minmax(0, 1fr); }
+    .gh__side { align-items: flex-start; }
+    .gh__side .select { width: 100%; }
+    .ltiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .dis > div:nth-child(2) { border-right: 0; }
+    .dis > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .gh h1 { font-size: 22px; line-height: 30px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .col { border-right: 0; border-bottom: 1px solid var(--line); }
+    .col:last-child { border-bottom: 0; }
+    .fcard > summary { grid-template-columns: 40px minmax(0, 1fr); }
+    .fcard__st { grid-column: 2; justify-content: flex-start; }
+    .dis { grid-template-columns: minmax(0, 1fr); }
+    .dis > div { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    /* matrix becomes stacked cards */
+    #mx thead { display: none; }
+    #mx, #mx tbody, #mx tr, #mx td { display: block; width: 100%; }
+    #mx tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    #mx td { padding: 3px 0; border: 0; }
+    #mx td.fname { min-width: 0; padding-bottom: 6px; }
+    #mx tr.is-fail { background: var(--surface-sunken); box-shadow: inset 3px 0 0 var(--ink); }
+    #mx tr td, #mx tr:hover td { background: transparent !important; box-shadow: none !important; }
+    #mx td[data-l] { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    #mx td[data-l]::before { content: attr(data-l); font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+    #mx td[data-l] .sub { display: none; }
+  }
+</style>
+</head>
+<body data-page="gate">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="gh" id="gh"></header>
+
+      <div id="verdict" role="status" aria-live="polite"></div>
+      <div class="ltiles" id="ltiles"></div>
+
+      <section class="section" aria-labelledby="h-mx">
+        <div class="sec-head">
+          <h2 id="h-mx">Files × layers</h2>
+          <p>All four layers must pass for every file. Zero tolerance on money. Select a row to jump to the file.</p>
+        </div>
+        <div class="card card--flush">
+          <div class="table-wrap">
+            <table class="table" id="mx">
+              <thead><tr><th>File</th><th>(a) Code checks</th><th>(b) Reader A vs B</th><th>(c) Twin compare</th><th>(d) Tester</th><th>File confidence</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-files">
+        <div class="two">
+          <div>
+            <div class="sec-head">
+              <h2 id="h-files">Per file: the four layers</h2>
+              <p>Code checks · two readers on different vendors · twin formats · a different-route tester</p>
+            </div>
+            <div id="fcards"></div>
+          </div>
+          <aside class="card rules-card" aria-labelledby="h-rules">
+            <div class="card__head"><h2 id="h-rules">Gate rules</h2></div>
+            <div class="card__body">
+              <ol class="notes-list rules">
+                <li><span><b>All four layers must pass.</b> On real files no single check caught everything: totals missed wrong dates, A = B missed a shared scale error, and a same-route tester missed real date errors.</span></li>
+                <li><span><b>A disagreement is never settled by picking a side.</b> Reader A vs B, or twin vs twin, is resolved against the source by a third method: the page image, the twin cell, or the printed date block.</span></li>
+                <li><span><b>There is no "accept anyway" for money.</b> A value, date, direction or scale difference blocks until the source settles it.</span></li>
+                <li><span><b>A tester finding blocks only once code confirms it</b> at the cited page/line or sheet/cell. Unconfirmed findings go to the sign-off list.</span></li>
+                <li><span><b>After 3 tries</b> you decide: exclude the file, or ship that area marked UNPROVEN. Nothing is plugged.</span></li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="foot-gate" id="foot"></div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG2 = window.PG2 || {}, UI = window.UI || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const M = (h) => UI.modal('<div class="modal__panel" tabindex="-1">' + h + '</div>');
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const jobs = (PG2.jobs || []).filter(j => (j.files || []).length);
+  if (!jobs.length) { $('#ui-main').innerHTML = '<div class="empty"><p class="empty__title">No jobs with files</p></div>'; return; }
+
+  const LK = ['code', 'aVsB', 'twin', 'tester'];
+  const isBad = (f) => { const L = f.layers || {}; return LK.some(k => L[k] && L[k].pass === false); };
+  const qp = new URLSearchParams(location.search);
+  const job = jobs.find(j => j.id === (qp.get('job') || qp.get('id'))) || jobs.find(j => (j.files || []).some(isBad)) || jobs[0];
+  const client = (PG2.clients || []).find(c => c.id === job.clientId) || { name: job.clientId };
+  const users = PG2.users || [];
+  const userName = (u) => { if (u && typeof u === 'string' && PG2.userName) return PG2.userName(u); if (!u) return '—'; if (typeof u === 'object') return u.name || u.id; const x = users.find(v => v.id === u || v.name === u); return x ? x.name : u; };
+  const srcType = (k) => (PG2.sourceTypes || []).find(s => s.key === k) || { key: k, name: k };
+  const vend = (v) => !v || v === 'code' || v === 'server' ? '' : (['claude', 'chatgpt'].includes(v) && UI.vendor ? UI.vendor(v) : '<span class="chip chip--label chip--sm">' + esc(v) + '</span>');
+  const vname = (v) => v === 'claude' ? 'Claude' : v === 'chatgpt' ? 'ChatGPT' : (v || '—');
+  const files = job.files || [];
+  const money = (n) => (job.currency === 'USD' ? (UI.fmtUSD ? UI.fmtUSD(n) : '$' + n) : (UI.fmtINR ? UI.fmtINR(n) : '₹' + n));
+  const step5 = (job.steps || []).find(s => s.n === 5) || {};
+  const tries = step5.tries || 1;
+  const LIM = (PG2.settings || {}).retryLimit || 3;
+  // AI tasks already working on step 5 for a file (a retry in progress), from PG2.tasks
+  const inFlight = (fid) => (PG2.tasks || []).filter(t => t.jobId === job.id && t.step === 5 && (t.status === 'queued' || t.status === 'claimed') && (!fid || (t.fileIds || []).includes(fid)));
+  const CODE_NAMES = ['Line footing', 'Voucher sequence', 'Dates inside date blocks', 'Fiscal-year date range', 'Coverage', 'Flags and controls'];
+
+  // local state for resolutions (mockup only)
+  const resolved = {}; // key -> {method, value}
+
+  /* ---------- header ---------- */
+  $('#gh').innerHTML = `
+    <div>
+      <span class="eyebrow">Step 5 · ${esc(client.name)} · <span class="mono">${esc(job.id)}</span></span>
+      <h1>Extraction gate</h1>
+      <p>The reading is proved before anything uses it. Each file passes four layers: (a) hard code checks, (b) reader A equals reader B, (c) twin format equals twin format, and (d) a tester on a different route. Step 6 Freeze stays locked until every file passes all four.</p>
+    </div>
+    <div class="gh__side">
+      <label class="sr-only" for="jobpick">Switch job</label>
+      <select class="select" id="jobpick">${jobs.map(j => `<option value="${esc(j.id)}" ${j.id === job.id ? 'selected' : ''}>${esc(j.id)} · ${esc(((PG2.clients || []).find(c => c.id === j.clientId) || {}).name || '')}${(j.files || []).some(isBad) ? ' · gate failing' : ''}</option>`).join('')}</select>
+      <div class="btn-row"><a class="btn btn--secondary btn--sm" href="job.html?job=${encodeURIComponent(job.id)}#step-5">Back to job</a><span class="chip chip--label">Try ${esc(tries)} of ${LIM}</span>${step5.status === 'failed' && inFlight().length ? UI.chip('running', 'Try ' + (tries + 1) + ' in progress') : ''}</div>
+    </div>`;
+  $('#jobpick').addEventListener('change', (e) => { location.href = 'gate.html?job=' + encodeURIComponent(e.target.value); });
+
+  /* ---------- helpers ---------- */
+  const diffItems = (f) => {
+    const L = (f.layers || {}).aVsB || {};
+    const arr = L.items || L.list || L.diffList || L.details || (Array.isArray(L.diffs) ? L.diffs : null) || [];
+    return arr.map((d, i) => ({
+      key: f.id + ':' + i,
+      record: d.record || d.ref || d.key || d.id || ('Record ' + (i + 1)),
+      field: d.field || 'value',
+      a: d.a != null ? d.a : d.readerA, b: d.b != null ? d.b : d.readerB,
+      twin: d.twin != null ? d.twin : null,
+      where: d.where || d.source || '',
+      amount: d.amount,
+    }));
+  };
+  // Third-method evidence that exists in the data: the twin file's cell, or the printed date block code read.
+  const evidence = (f, d, m) => {
+    if (m === 'twin') {
+      const tw = twinOf(f); if (!tw) return null;
+      const it = (((f.layers || {}).twin || {}).list || []).find(x => x.record === d.record);
+      const k = String(tw.format || '').toLowerCase();
+      if (it && it[k] != null && !/\(reader/i.test(it[k])) return { value: it[k], where: it.where || tw.name };
+      return null;
+    }
+    if (m === 'block') {
+      const c = (((f.layers || {}).code || {}).checks || []).find(x => /date block/i.test(x.name) && x.detail && x.detail.includes(d.record));
+      const mm = c && c.detail.match(/under the (\S+) date block(?: on (.+?))?\.?$/i);
+      if (mm) return { value: mm[1], where: mm[2] || d.where };
+      return null;
+    }
+    return null;
+  };
+  const nDiff = (f) => { const L = (f.layers || {}).aVsB || {}; return typeof L.diffs === 'number' ? L.diffs : diffItems(f).length; };
+  const twinOf = (f) => f.twinFileId ? files.find(x => x.id === f.twinFileId) : null;
+  const layerChip = (L, k, f) => {
+    if (f && f.excluded) return UI.chip('na', 'Excluded');
+    if (k === 'twin' && f && !f.twinFileId) return UI.chip('na', 'No twin');
+    if (!L) return UI.chip('pending', 'Not run');
+    return L.pass === true ? UI.chip('pass', 'Pass') : L.pass === false ? UI.chip('fail', 'Fail') : UI.chip('pending', 'Not run');
+  };
+
+  /* ---------- verdict + tiles ---------- */
+  const bad = files.filter(isBad);
+  const count = (k) => {
+    const rel = (k === 'twin' ? files.filter(f => f.twinFileId) : files).filter(f => !f.excluded);
+    return { pass: rel.filter(f => f.layers && f.layers[k] && f.layers[k].pass === true).length, fail: rel.filter(f => f.layers && f.layers[k] && f.layers[k].pass === false).length, n: rel.length };
+  };
+  const renderVerdict = () => {
+    const openDiffs = files.reduce((s, f) => s + diffItems(f).filter(d => !resolved[d.key]).length, 0);
+    if (bad.length) {
+      const what = bad.map(f => {
+        const L = f.layers || {};
+        const ls = [L.code && L.code.pass === false ? '(a) code checks' : '', L.aVsB && L.aVsB.pass === false ? '(b) reader A ≠ B on ' + nDiff(f) + ' value' + (nDiff(f) === 1 ? '' : 's') : '', L.twin && L.twin.pass === false ? '(c) twin ≠ twin' : '', L.tester && L.tester.pass === false ? '(d) tester' : ''].filter(Boolean).join(', ');
+        return `<b>${esc(f.name)}</b>: ${esc(ls)}`;
+      }).join('<br>');
+      $('#verdict').innerHTML = `<div class="alert alert--block"><div class="alert__body"><span class="alert__title">Gate closed: ${bad.length} of ${files.length} file${files.length === 1 ? '' : 's'} failing</span><p>${what}</p><p>${openDiffs ? openDiffs + ' disagreement' + (openDiffs === 1 ? '' : 's') + ' still open. Each is settled against the source by a third method, never by picking a reader.' : 'Every disagreement has a third-method answer. The readers now fix their recipes and re-run; the gate re-checks all four layers.'}</p></div><div class="alert__actions"><a class="btn btn--primary btn--sm" href="#file-${encodeURIComponent(bad[0].id)}">Resolve</a></div></div>`;
+    } else {
+      $('#verdict').innerHTML = `<div class="alert alert--ok"><div class="alert__body"><span class="alert__title">Gate open: all ${files.length} files pass every layer that applies</span><p>Files without a twin are marked single source. Step 6 Freeze can lock and hash the data.</p></div></div>`;
+    }
+  };
+  const tile = (k, label, sub) => {
+    const c = count(k);
+    return `<div class="ltile ${c.fail ? 'is-fail' : ''}"><div class="ltile__k">${label}</div><div class="ltile__v">${c.pass}<span class="muted">/${c.n}</span></div><div class="ltile__s">${c.fail ? '<b>' + c.fail + ' failing.</b> ' : ''}${sub}</div></div>`;
+  };
+  $('#ltiles').innerHTML = tile('code', '(a) Code checks pass', 'Footing, vouchers, date blocks, fiscal year, coverage, flags.') + tile('aVsB', '(b) Reader A = B', 'Every amount, date, direction and key.') + tile('twin', '(c) Twins agree', files.filter(f => !f.twinFileId && !f.excluded).length + ' file(s) single source, no twin.' + (files.some(f => f.excluded) ? ' ' + files.filter(f => f.excluded).length + ' excluded.' : '')) + tile('tester', '(d) Tester clear', 'Only confirmed blocking findings stop the gate.');
+
+  /* ---------- matrix ---------- */
+  $('#mx tbody').innerHTML = files.map(f => {
+    const L = f.layers || {}, tw = twinOf(f);
+    const codeChecks = (L.code && L.code.checks) || [];
+    const tf = (L.tester && L.tester.findings) || [];
+    const size = f.pages != null ? f.pages + (f.pages === 1 ? ' page' : ' pages') : f.rows != null ? f.rows + ' rows' : '';
+    return `<tr class="is-clickable ${isBad(f) ? 'is-fail' : ''}" tabindex="0" data-go="${esc(f.id)}">
+      <td class="fname">${esc(f.name)}<span class="sub">${esc(f.format)} · ${esc(srcType(f.sourceType).name)} · ${esc(size)}</span></td>
+      <td data-l="(a) Code">${layerChip(L.code, 'code', f)}<span class="sub">${f.excluded ? '' : codeChecks.length ? codeChecks.filter(c => c.pass === true).length + ' of ' + codeChecks.length + ' checks' : ''}</span></td>
+      <td data-l="(b) A vs B">${layerChip(L.aVsB, 'aVsB', f)}<span class="sub">${L.aVsB && !f.excluded ? nDiff(f) + ' differences' : ''}</span></td>
+      <td data-l="(c) Twin">${layerChip(L.twin, 'twin', f)}<span class="sub">${f.excluded ? '' : tw ? 'vs ' + esc(tw.format) : 'Single source'}</span></td>
+      <td data-l="(d) Tester">${layerChip(L.tester, 'tester', f)}<span class="sub">${f.excluded ? '' : tf.length + ' finding' + (tf.length === 1 ? '' : 's')}</span></td>
+      <td data-l="Confidence">${UI.confidence(f.confidence)}</td>
+    </tr>`;
+  }).join('');
+  const go = (id) => { const d = document.getElementById('file-' + id); if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); const s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true }); } };
+  $('#mx').addEventListener('click', (e) => { const r = e.target.closest('[data-go]'); if (r) go(r.dataset.go); });
+  $('#mx').addEventListener('keydown', (e) => { const r = e.target.closest('[data-go]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(r.dataset.go); } });
+
+  /* ---------- per-file cards ---------- */
+  const t5 = step5.tester || {};
+  const disHTML = (f, d) => {
+    const r = resolved[d.key];
+    const tw = twinOf(f);
+    return `<div class="dis" data-dkey="${esc(d.key)}">
+      <div><span class="k">Record</span><span class="v" style="font-size:15px">${esc(d.record)}</span><span class="s">Field: ${esc(d.field)}${d.amount != null ? ' · amount ' + esc(money(d.amount)) : ''}${d.where ? ' · ' + esc(d.where) : ''}</span></div>
+      <div><span class="k">Reader A · ${esc(vname((f.readerA || {}).vendor))}</span><span class="v">${esc(d.a)}</span><span class="s">${r ? (String(r.value) === String(d.a) ? 'Matches source' : 'Does not match source') : 'Unproved'}</span></div>
+      <div><span class="k">Reader B · ${esc(vname((f.readerB || {}).vendor))}</span><span class="v">${esc(d.b)}</span><span class="s">${r ? (String(r.value) === String(d.b) ? 'Matches source' : 'Does not match source') : 'Unproved'}</span></div>
+      <div class="src ${r ? 'is-done' : ''}"><span class="k">Source, by third method</span>${r ? `<span class="v">${esc(r.value)}</span><span class="s">${esc(r.method)}</span>` : `<span class="v" aria-label="not yet read">—</span><span class="s">Not read yet</span>`}</div>
+      <div class="dis__ctl">
+        <span class="lbl" id="lbl-${esc(d.key)}">Third method</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-${esc(d.key)}">
+          <label><input type="radio" name="m-${esc(d.key)}" value="image" checked><span>Page image</span></label>
+          ${tw ? `<label><input type="radio" name="m-${esc(d.key)}" value="twin"><span>Twin cell</span></label>` : ''}
+          <label><input type="radio" name="m-${esc(d.key)}" value="block"><span>Printed date block</span></label>
+        </div>
+        <span class="spacer"></span>
+        ${r ? UI.chip('pass', 'Settled by source') : `<button class="btn btn--primary btn--sm" type="button" data-resolve="${esc(d.key)}">Resolve against source</button>`}
+      </div>
+    </div>`;
+  };
+  const fileCard = (f, i) => {
+    const L = f.layers || {}, tw = twinOf(f), rA = f.readerA || {}, rB = f.readerB || {};
+    const codeChecks = (L.code && L.code.checks && L.code.checks.length) ? L.code.checks : CODE_NAMES.map(n => ({ name: n, pass: null, detail: '' }));
+    const diffs = diffItems(f);
+    const tf = (L.tester && L.tester.findings) || [];
+    const size = f.pages != null ? f.pages + (f.pages === 1 ? ' page' : ' pages') : f.rows != null ? f.rows + ' rows' : '';
+    const failing = isBad(f);
+    const colA = `<div class="col ${L.code && L.code.pass === false ? 'is-fail' : ''}">
+      <div class="col__h"><h4>(a) Code checks<small>Run by code, seconds</small></h4>${layerChip(L.code, 'code', f)}</div>
+      ${(() => {
+        const li = (c) => `<li class="${c.pass === false ? 'is-fail' : ''}"><span>${esc(c.name)}</span>${c.pass === true ? UI.chip('pass', 'Pass') : c.pass === false ? UI.chip('fail', 'Fail') : UI.chip('pending', 'Not run')}${c.detail && c.detail !== 'Passed' ? `<span class="d">${esc(c.detail)}</span>` : ''}</li>`;
+        const fails = codeChecks.filter(c => c.pass === false), rest = codeChecks.filter(c => c.pass !== false);
+        const np = codeChecks.filter(c => c.pass === true).length;
+        return `<p class="muted-note"><b>${np} of ${codeChecks.length}</b> checks pass.</p>${fails.length ? `<ul class="ck mt-2">${fails.map(li).join('')}</ul>` : ''}<details class="ck-more"><summary>${fails.length ? 'The other ' + rest.length + ' checks' : 'All ' + rest.length + ' checks'}</summary><ul class="ck">${rest.map(li).join('')}</ul></details>`;
+      })()}
+    </div>`;
+    const colB = `<div class="col ${L.aVsB && L.aVsB.pass === false ? 'is-fail' : ''}">
+      <div class="col__h"><h4>(b) Reader A vs B<small>Independent readers, different vendors</small></h4>${layerChip(L.aVsB, 'aVsB', f)}</div>
+      <div class="readers">
+        <div class="row"><b>A</b> ${vend(rA.vendor)} <span class="mono">${rA.records != null ? esc(rA.records) + ' records' : ''}</span> ${esc(rA.status || '')}</div>
+        <div class="row"><b>B</b> ${vend(rB.vendor)} <span class="mono">${rB.records != null ? esc(rB.records) + ' records' : ''}</span> ${esc(rB.status || '')}</div>
+        ${rA.vendor && rB.vendor && rA.vendor === rB.vendor ? '<span>' + UI.chip('label', 'Same vendor') + ' Labelled on the sign-off list.</span>' : ''}
+      </div>
+      ${L.aVsB ? (diffs.length ? `<ul class="diffl">${diffs.map(d => `<li><b>${esc(d.record)}</b> · ${esc(d.field)}<div class="ab"><span class="k">A</span><span>${esc(d.a)}</span><span class="k">B</span><span>${esc(d.b)}</span></div>${resolved[d.key] ? '<div class="mt-1">' + UI.chip('pass', 'Source: ' + resolved[d.key].value) + '</div>' : ''}</li>`).join('')}</ul>` : `<p class="muted-note">${nDiff(f) ? nDiff(f) + ' differences (list not in sample data).' : 'No differences: every amount, date, direction and key matches.'}</p>`) : '<p class="muted-note">Readers have not finished.</p>'}
+    </div>`;
+    const colC = `<div class="col ${L.twin && L.twin.pass === false ? 'is-fail' : ''}">
+      <div class="col__h"><h4>(c) Twin compare<small>${tw ? esc(f.format) + ' vs ' + esc(tw.format) : 'Second format of the same data'}</small></h4>${layerChip(L.twin, 'twin', f)}</div>
+      ${tw ? `<p class="muted-note">Twin: <b>${esc(tw.name)}</b>. Each format is read on its own, then compared.</p>${L.twin && L.twin.pass != null ? ((L.twin.list || []).length ? `<ul class="diffl mt-2">${L.twin.list.map(d => `<li><b>${esc(d.record)}</b> · ${esc(d.field || '')}<div class="ab">${Object.keys(d).filter(k => !['record', 'field', 'where'].includes(k)).map(k => `<span class="k">${esc(k.toUpperCase())}</span><span>${esc(d[k])}</span>`).join('')}</div>${d.where ? `<span class="where mono small muted">${esc(d.where)}</span>` : ''}</li>`).join('')}</ul>` : (L.twin.diffs ? `<p class="muted-note mt-2"><b>${esc(L.twin.diffs)}</b> difference${L.twin.diffs === 1 ? '' : 's'} with ${esc(tw.format)}. The list is on the ${esc(tw.format)} file's card.</p>` : '<p class="muted-note mt-2"><b>0</b> differences.</p>')) : '<p class="muted-note mt-2">Not compared yet.</p>'}`
+        : `<p class="muted-note"><b>Single source.</b> No twin format was sent, so this layer does not apply. The tester must use the visual route or a different method instead.</p><p class="muted-note mt-2">Ask the client for a second format to raise this file to "PROVED, two formats".</p>`}
+    </div>`;
+    const colD = `<div class="col ${L.tester && L.tester.pass === false ? 'is-fail' : ''}">
+      <div class="col__h"><h4>(d) Tester<small>${t5.who ? esc(userName(t5.who)) + ' · ' : ''}${esc((L.tester && L.tester.route) || t5.route || 'Different route from the readers')}</small></h4>${layerChip(L.tester, 'tester', f)}</div>
+      ${tf.length ? tf.map(x => `<div class="fnd"><div class="tags">${x.severity === 'blocking' ? UI.chip('fail', 'Blocking') : UI.chip('label', 'Cosmetic')}${x.confirmed ? UI.chip('pass', 'Confirmed by code') : UI.chip('waiting', 'Unconfirmed')}</div>${esc(x.text)}${x.where ? `<span class="where">${esc(x.where)}</span>` : ''}${x.severity === 'blocking' && !x.confirmed ? '<span class="muted-note">Does not block. Shown on the sign-off list.</span>' : ''}</div>`).join('') : '<p class="muted-note">No findings on the 7-item checklist: dates, scale, direction, fake records, missing records, swaps, text.</p>'}
+    </div>`;
+    const res = diffs.length ? `<div class="res">
+      <h3>Disagreements: resolve against the source by a third method</h3>
+      <p>Neither reader wins by default. A third method reads the printed source at the cited spot, and the readers then fix their recipes and re-run. The gate re-checks all four layers.</p>
+      ${diffs.map(d => disHTML(f, d)).join('')}
+      <div class="no-accept"><span><b>No "accept anyway" for money.</b> Dates, amounts, direction and scale cannot be waved through. After 3 tries you may only exclude the file, or ship this area marked UNPROVEN.</span></div>
+    </div>` : '';
+    const ft = f.tries || tries;
+    const out = ft >= LIM && failing;
+    const foot = failing ? `<div class="fcard__foot">
+      ${inFlight(f.id).length ? UI.chip('running', 'Try ' + Math.min(ft + 1, LIM) + ' of ' + LIM + ' in progress') + `<span class="muted-note">${inFlight(f.id).map(t => esc(t.id) + ' ' + esc((PG2.taskKindText || {})[t.kind] || t.kind) + ' (' + esc(t.status) + ')').join(' · ')}</span>` : `<button class="btn btn--secondary btn--sm" type="button" data-rerun="${esc(f.id)}">Send back to readers (try ${Math.min(ft + 1, LIM)} of ${LIM})</button>`}
+      <span class="spacer"></span>
+      <button class="btn btn--sm ${out ? 'btn--secondary' : ''}" type="button" ${out ? `data-decide="${esc(f.id)}"` : `aria-disabled="true" data-reason="Unlocks after ${LIM} failed tries. This file is on try ${ft}."`}>Exclude file or mark UNPROVEN</button>
+    </div>` : '';
+    return `<details class="fcard ${failing ? 'is-fail' : ''}" id="file-${esc(f.id)}" ${failing || location.hash === '#file-' + f.id ? 'open' : ''}>
+      <summary>
+        <span class="fcard__ico">${esc(f.format)}</span>
+        <span style="min-width:0"><span class="fcard__name">${esc(f.name)}</span><span class="fcard__meta" style="display:block">${esc(srcType(f.sourceType).name)} · ${esc(size)}${f.period ? ' · ' + esc(f.period) : ''}${f.units ? ' · ' + esc(f.units) : ''} · ${tw ? 'twin: ' + esc(tw.format) : 'single source'}</span></span>
+        <span class="fcard__st">${UI.confidence(f.confidence)}</span>
+      </summary>
+      ${f.excluded || f.note ? `<div class="note${f.excluded ? ' note--dashed' : ''}" style="margin:16px 16px 0">${f.excluded ? '<b>Excluded from this job.</b> ' : ''}${esc(f.note || '')}</div>` : ''}
+      <div class="cols">${colA}${colB}${colC}${colD}</div>
+      ${res}${foot}
+    </details>`;
+  };
+  const renderFiles = () => {
+    const openIds = $$('#fcards details[open]').map(d => d.id);
+    $('#fcards').innerHTML = files.slice().sort((a, b) => isBad(b) - isBad(a)).map(fileCard).join('');
+    openIds.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+  };
+  renderFiles();
+  renderVerdict();
+
+  /* ---------- footer ---------- */
+  $('#foot').innerHTML = bad.length
+    ? `<p><b>Step 6 Freeze is locked.</b> It unlocks when every file passes all four layers. Nothing is plugged and no model can write a pass verdict.</p><button class="btn btn--lg" type="button" aria-disabled="true" data-reason="${bad.length} file(s) still fail a layer. Resolve against the source first.">Freeze and hash data</button>`
+    : `<p><b>All layers pass.</b> Freezing locks and hashes the proved data. Every later number traces back to it.</p><button class="btn btn--primary btn--lg btn--go" type="button" id="freeze">Freeze and hash data</button>`;
+
+  /* ---------- actions ---------- */
+  const METHOD = { image: 'Read from the page image (visual route), not the text layer', twin: 'Read from the twin file at the matching cell', block: 'Read from the printed date block the record sits under' };
+  document.addEventListener('click', (e) => {
+    const rb = e.target.closest('[data-resolve]');
+    if (rb) {
+      const key = rb.dataset.resolve;
+      const f = files.find(x => key.startsWith(x.id + ':'));
+      const d = diffItems(f).find(x => x.key === key);
+      const m = (document.querySelector(`input[name="m-${CSS.escape(key)}"]:checked`) || {}).value || 'image';
+      const tA = (f.readerA || {}).vendor, tB = (f.readerB || {}).vendor;
+      const ev = evidence(f, d, m);
+      if (ev) {
+        M(`<div class="modal__head"><h2 class="modal__title">Source read: ${esc(d.record)}</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+          <div class="modal__body"><p><b>Method:</b> ${esc(METHOD[m])}.</p><p><b>Printed value:</b> <span class="mono">${esc(ev.value)}</span>${ev.where ? ' at ' + esc(ev.where) : ''}.</p>
+          <p>${String(ev.value) === String(d.a) ? 'Reader A matches the source. Reader B must fix its recipe and re-run.' : String(ev.value) === String(d.b) ? 'Reader B matches the source. Reader A must fix its recipe and re-run.' : 'Neither reader matches the source. Both re-run.'}</p>
+          <p class="small">This settles the value; it does not pass the gate. The gate re-checks all four layers after the re-run.</p></div>
+          <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-settle="${esc(key)}" data-m="${esc(m)}">Record and send back</button></div>`);
+      } else {
+        M(`<div class="modal__head"><h2 class="modal__title">Queue a third-method read: ${esc(d.record)}</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+          <div class="modal__body"><p><b>Method:</b> ${esc(METHOD[m])}.</p><p>${m === 'image' ? 'Reading a page image needs a model.' : 'Code found no printed value for this record by this method.'} A task goes to the queue. It must run on a session that is not the route either reader used (readers: ${esc(vname(tA))}, ${esc(vname(tB))}). Code then checks the printed spot.</p></div>
+          <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-queue="${esc(key)}">Queue task</button></div>`);
+      }
+      return;
+    }
+    const st = e.target.closest('.modal [data-settle]');
+    if (st) {
+      const key = st.dataset.settle; const f = files.find(x => key.startsWith(x.id + ':')); const d = diffItems(f).find(x => x.key === key);
+      const ev = evidence(f, d, st.dataset.m);
+      resolved[key] = { value: ev.value, method: METHOD[st.dataset.m] + (ev.where ? ' (' + ev.where + ')' : '') };
+      UI.closeModal(); renderFiles(); renderVerdict();
+      UI.toast('Recorded. The reader that missed it re-runs; the gate re-checks all four layers.');
+      return;
+    }
+    if (e.target.closest('.modal [data-queue]')) { UI.closeModal(); UI.toast('Third-method task queued. A connected session will pick it up.'); return; }
+    if (e.target.closest('.modal [data-decision]')) { const v = (document.querySelector('.modal input[name="dec"]:checked') || {}).value; UI.closeModal(); UI.toast(v === 'unproven' ? 'Recorded: this area ships marked UNPROVEN. It is on the sign-off list.' : 'Recorded: file excluded. It is on the sign-off list.'); return; }
+    const rr = e.target.closest('[data-rerun]');
+    if (rr) {
+      const f = files.find(x => x.id === rr.dataset.rerun);
+      const open = diffItems(f).filter(d => !resolved[d.key]).length;
+      if (open) { UI.toast(open + ' disagreement' + (open === 1 ? '' : 's') + ' still open. Resolve against the source first, so the readers know what to fix.'); return; }
+      UI.toast('Sent back. Reader tasks re-queued with the source evidence attached.');
+      return;
+    }
+    const dc = e.target.closest('[data-decide]');
+    if (dc) {
+      M(`<div class="modal__head"><h2 class="modal__title">Decide on this file</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div><div class="modal__body"><p>Three tries are used. Choose one. Nothing is plugged either way, and your choice goes on the sign-off list.</p>
+        <div class="seg seg--full"><label><input type="radio" name="dec" value="exclude" checked><span>Exclude the file</span></label><label><input type="radio" name="dec" value="unproven"><span>Ship area as UNPROVEN</span></label></div></div>
+        <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-decision>Record decision</button></div>`);
+      return;
+    }
+    if (e.target.closest('#freeze')) { UI.toast('Freeze started. Data will be locked and hashed.'); }
+    const gated = e.target.closest('.btn[aria-disabled="true"]');
+    if (gated) { UI.toast(gated.dataset.reason || 'Locked by the gate.'); }
+  });
+
+  if (location.hash && location.hash.startsWith('#file-')) setTimeout(() => go(decodeURIComponent(location.hash.slice(6))), 60);
+});
+</script>
+</body>
+</html>

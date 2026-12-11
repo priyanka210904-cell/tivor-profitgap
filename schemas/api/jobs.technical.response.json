@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.technical.response.json",
+  "description": "jobs.technical response: the 16 steps (Technical details page, 05 \u00a76.4.7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "code",
+    "steps"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "aiWaitMin": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "AI-wait minutes on the job clock (02 \u00a79.3; shown as 'Waiting for AI: N min' in How we checked this, 05 \u00a75)."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "fileId",
+          "area",
+          "status",
+          "tries",
+          "maxTries",
+          "startedAt",
+          "finishedAt",
+          "skipReason",
+          "waitingFor"
+        ],
+        "properties": {
+          "step": {
+            "type": "string",
+            "pattern": "^[0-9]{1,2}[abc]?$"
+          },
+          "fileId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "tries": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "maxTries": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "startedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finishedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "skipReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "waitingFor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "current": {
+      "type": "string",
+      "description": "The step the job is in (the first step not passed or skipped, in the engine's order), or 'done'. Progress page."
+    },
+    "progress": {
+      "type": "array",
+      "description": "Every step and sub-step in the engine's order with its status, tries, waiting note, latest gate checks, AI work by status, the data it produced and its per-file rows (services/api/progress.py). Progress page.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "stage",
+          "status"
+        ]
+      }
+    },
+    "files": {
+      "type": "array",
+      "description": "The job's files as step 1 identified them (kind, period, currency, trust, twin). Progress page.",
+      "items": {
+        "type": "object",
+        "required": [
+          "fileId",
+          "file",
+          "status"
+        ]
+      }
+    }
+  }
+}

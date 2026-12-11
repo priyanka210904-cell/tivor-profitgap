@@ -1,0 +1,332 @@
+# registry/industries/services.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/services.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/services.js (structure; sample data only), docs/80-industries/services.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: services
+label: "Professional services & agencies"
+version: 1
+research: "docs/80-industries/services.md"
+design_spec: "design/dashboards/specs/services.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Copperleaf Sample Studio"
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [tmt, financial_services, insurance, private_equity]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["agency", "studio", "consulting", "consultancy", "professional services", "accounting firm", "law firm", "architects", "design firm", "marketing agency", "it services"]
+  fallback: generic
+
+look:
+  layout: classic
+  motif:
+    pattern: checker
+    pattern_drawn_as: checker     # design/dashboards/assets/modules.js motifName()
+    glyph: briefcase
+    glyph_drawn_as: briefcase
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: hbars
+    modules: [lib.ranked_by_party]
+    spec_heroes: [s_clients, s_client_cash]   # the sample questions' heroes in the design spec
+    why: "A services firm sells hours to clients; profit or loss per client, drawn left for losses, shows which relationships pay for the rest."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "billable hour"
+  units: "billable hours"
+  client: "client"
+  clients: "clients"
+  project: "project"
+  projects: "projects"
+  team: "team"
+  customer: "client"
+  customers: "clients"
+  item: "project"
+  items: "projects"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: billable_utilization_pct
+    status: new
+    label: "Billable utilization"
+    definition: "Billable hours logged ÷ available hours"
+    spec_id: utilization
+  - metric: realization_pct
+    status: new
+    label: "Realization"
+    definition: "Fees invoiced ÷ value of billable hours at rate card"
+    spec_id: realization
+  - metric: effective_billable_rate
+    status: new
+    label: "Fee per billable hour"
+    definition: "Fees invoiced ÷ billable hours logged"
+    spec_id: effective_rate
+  - metric: delivery_margin_pct
+    status: new
+    label: "Delivery margin"
+    definition: "Fees minus delivery staff pay, freelancers and direct project costs, ÷ fees"
+    spec_id: delivery_margin
+  - metric: operating_profit
+    status: new
+    label: "Operating profit"
+    definition: "Fees minus all delivery costs and overheads, before interest"
+    spec_id: operating_profit
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days to get paid"
+    definition: "Money owed by clients at period end ÷ fees per day. Money owed may include tax; sales do not, so the days can read high"
+    spec_id: dso
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: hbars
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_clients, module: lib.ranked_by_party, type: hbars, hero: true, params: {measure: client_profit, dimension: client}}
+  - {section: s_client_cash, module: lib.ranked_by_party, type: hbars, hero: true, params: {measure: client_net_cash, dimension: client}}
+  - {section: s_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_drop, module: lib.scenario_bridge, type: waterfall}
+  - {section: s_util_heat, module: lib.grid_heatmap, type: heatmap, params: {measure: billable_utilization_pct, rows: team, cols: month}}
+  - {section: s_realization, module: lib.category_bars, type: bars, params: {measure: [realization_pct], dimension: "contract type"}}
+  - {section: s_scope, module: lib.category_bars, type: bars, params: {measure: [hours_sold, hours_used], dimension: project}}
+  - {section: s_ladder, module: base.margin_ladder, type: ladder, params: {per_unit: unit}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: client}}
+  - {section: s_dso, module: lib.metric_trend, type: line, params: {measure: [days_sales_outstanding], grain: month}}
+  - {section: s_bank, module: lib.bank_vs_safe_level, type: line, params: {safe_level: one_payroll}}
+  - {section: s_billing_lag, module: lib.lag_timeline, type: timeline, params: {from_event: "milestone done"}}
+  - {section: s_rate_bullet, module: lib.target_bullet, type: bullet, params: {measure: effective_billable_rate, dimension: client, target_basis: efm_target}}
+  - {section: s_table, module: lib.scorecard_table, type: table, params: {dimension: client}}
+  - {section: s_concentration, module: lib.finding_note, type: finding}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.monthly_in_out]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: profit_and_loss_balance_sheet_trial_balance
+    label: "Profit and loss, balance sheet, trial balance (3 years)"
+    doc_types: [profit_and_loss, balance_sheet, trial_balance]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF printed from the accounting system", "Excel export (QuickBooks, Xero, Zoho Books or Tally)"]
+    why: null
+    unlocks: []
+  - record_id: general_ledger
+    label: "General ledger"
+    doc_types: [general_ledger]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel or CSV export", "PDF ledger report"]
+    why: null
+    unlocks: []
+  - record_id: invoice_register_with_client_and_contract_type
+    label: "Invoice (sales) register with client and contract type"
+    doc_types: [sales_register]
+    period: latest
+    priority: required
+    two_versions: ["Excel export", "PDF report"]
+    why: null
+    unlocks: [lib.ranked_by_party]
+  - record_id: accounts_receivable_ageing_at_each_year_end
+    label: "Accounts receivable ageing at each year end"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF report", "Excel export"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements_all_accounts
+    label: "Bank statements, all accounts"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "CSV, Excel or OFX/QFX download"]
+    why: null
+    unlocks: [lib.ranked_by_party]
+  - record_id: timesheet_export_by_person_client_project_billab
+    label: "Timesheet export by person, client, project, billable flag"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV export from the timesheet tool", "PDF summary report from the same tool"]
+    why: null
+    unlocks: [lib.ranked_by_party]
+  - record_id: rate_card_and_signed_estimates_or_sows
+    label: "Rate card and signed estimates or SOWs"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF", "Excel (rate card) or the estimate spreadsheet"]
+    why: null
+    unlocks: []
+  - record_id: payroll_summary_and_headcount_by_role
+    label: "Payroll summary and headcount by role"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel export", "PDF payroll summary"]
+    why: null
+    unlocks: []
+  - record_id: credit_line_and_loan_statements
+    label: "Credit line and loan statements"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF statement", "CSV or Excel download"]
+    why: null
+    unlocks: []
+  - record_id: in_gst_returns
+    label: "India: GST returns (GSTR-1, GSTR-3B)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel or JSON download"]
+    why: null
+    unlocks: []
+  - record_id: in_form_26as_ais
+    label: "India: Form 26AS / AIS (TDS)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel download"]
+    why: null
+    unlocks: []
+  - record_id: in_tally_books
+    label: "India: Tally books"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF reports", "Tally XML export"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists services, and services is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Credit line headroom"
+      metric_text: "Credit line balance ÷ limit"
+      threshold_text: "> 75% used, or headroom < one payroll run"
+      why: "One slow month of collections could miss payroll"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Client concentration"
+      metric_text: "Top client fees ÷ total fees; top 3 ÷ total"
+      threshold_text: "> 15% for one client, or > 40% for top 3"
+      why: "Losing one client can wipe out the year's profit"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Hidden loss-makers"
+      metric_text: "Profit after delivery cost per client"
+      threshold_text: "Any client below zero"
+      why: "Averages hide clients that cost more than they pay"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Collections slipping"
+      metric_text: "Days to get paid"
+      threshold_text: "Up > 10 days year on year, or > 60 days"
+      why: "Cash gap grows faster than profit"
+      sources: []
+      related_rule: rr_dso_drift
+      status: related_rule_exists
+    - name: "Drawings above profit"
+      metric_text: "Owner distributions ÷ profit before tax"
+      threshold_text: "> 100%"
+      why: "The business borrows to pay its owners"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Idle team"
+      metric_text: "Utilization by team"
+      threshold_text: "< 65% for 3 months in a row"
+      why: "Payroll is being carried without fees"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Freelancer creep"
+      metric_text: "Freelancer spend growth while utilization is low"
+      threshold_text: "Freelancers up > 20% and utilization < 70%"
+      why: "Paying twice for the same capacity"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Revenue per billable person"
+      metric_text: "Fees ÷ billable headcount vs loaded cost"
+      threshold_text: "< 2× fully loaded cost per person"
+      why: "SPI rule of thumb quoted in [1]"
+      sources: ["https://www.deltek.com/en/resources/articles/5-kpis-from-the-spi-professional-services-maturity-benchmark-report-every-pso-must-track-for-sustainable-growth"]
+      related_rule: null
+      status: proposed
+    - name: "India: TDS receivable"
+      metric_text: "TDS deducted not yet refunded"
+      threshold_text: "> one month of fees"
+      why: "Cash locked with the tax department [12]"
+      sources: ["https://cleartax.in/s/section-194j"]
+      related_rule: null
+      status: proposed
+    - name: "India: MSME dues"
+      metric_text: "Payables to registered micro/small suppliers"
+      threshold_text: "Any older than 45 days"
+      why: "Deduction can be disallowed under 43B(h) [11]"
+      sources: ["https://blog.ipleaders.in/finance-bill-2023-paving-a-self-reliant-trajectory-for-msmes/"]
+      related_rule: rr_msme_supplier_late
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/services.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: billable_utilization_pct, status: new, seen_in: [s_util_heat, utilization]}
+  - {id: realization_pct, status: new, seen_in: [s_realization, realization]}
+  - {id: effective_billable_rate, status: new, seen_in: [s_rate_bullet, effective_rate]}
+  - {id: delivery_margin_pct, status: new, seen_in: [delivery_margin]}
+  - {id: operating_profit, status: new, seen_in: [s_bridge, s_cash_bridge, operating_profit]}
+  - {id: days_sales_outstanding, status: new, seen_in: [s_dso, dso]}
+  - {id: client_profit, status: new, seen_in: [s_clients]}
+  - {id: client_net_cash, status: new, seen_in: [s_client_cash]}
+  - {id: hours_sold, status: new, seen_in: [s_scope]}
+  - {id: hours_used, status: new, seen_in: [s_scope]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: realization_pct
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

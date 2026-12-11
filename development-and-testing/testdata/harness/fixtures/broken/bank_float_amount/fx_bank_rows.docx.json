@@ -1,0 +1,66 @@
+{
+  "doc": "fx_bank_rows.docx",
+  "status": "extracted",
+  "doc_type": "bank_statement",
+  "records": [
+    {
+      "date": "2024-02-01",
+      "description": "ACH DEBIT INTUIT QUICKBOOKS ONLINE",
+      "amount_cents": -90.0,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1236018
+    },
+    {
+      "date": "2024-02-02",
+      "description": "DEPOSIT SHARED BRANCH",
+      "amount_cents": 125000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1361018
+    },
+    {
+      "date": "2024-02-05",
+      "description": "SHARE DRAFT 1189",
+      "amount_cents": -40050,
+      "group": null,
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-02-09",
+      "description": "ACH CREDIT SQUARE INC",
+      "amount_cents": 33312,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1354280
+    },
+    {
+      "date": "2024-02-12",
+      "description": "POS WD HANNAFORD",
+      "amount_cents": -6789,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1347491
+    }
+  ],
+  "controls": {
+    "opening_balance_cents": 1245018,
+    "closing_balance_cents": 1347491,
+    "group_totals": {},
+    "daily_balances": []
+  },
+  "flags": [
+    {
+      "code": "blank_balance",
+      "detail": "row 3 (02/05 SHARE DRAFT 1189) has a blank Balance cell"
+    },
+    {
+      "code": "non_transaction_value",
+      "detail": "Dividends Paid YTD $3.41 is not a transaction"
+    }
+  ],
+  "expected_flags": [
+    "blank balance cell on 02/05 row"
+  ]
+}

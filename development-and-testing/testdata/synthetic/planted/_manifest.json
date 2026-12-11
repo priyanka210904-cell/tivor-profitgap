@@ -1,0 +1,147 @@
+{
+  "seed": "7",
+  "control_docs": [
+    "ap_ledger_coastal_packaging_2023.docx",
+    "trial_balance_2023.xlsx"
+  ],
+  "docs": {
+    "ap_ledger_coastal_packaging_2023.docx": {
+      "control_doc": true,
+      "n_errors": 0,
+      "kinds": [],
+      "caught_by_code": []
+    },
+    "balance_sheet_2023.pdf": {
+      "control_doc": false,
+      "n_errors": 4,
+      "kinds": [
+        "M10",
+        "M3",
+        "M11",
+        "M11"
+      ],
+      "caught_by_code": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "credit_union_statement_feb2024.docx": {
+      "control_doc": false,
+      "n_errors": 3,
+      "kinds": [
+        "M6",
+        "M4",
+        "M11"
+      ],
+      "caught_by_code": [
+        false,
+        true,
+        false
+      ]
+    },
+    "meridian_card_statement_may2024.pdf": {
+      "control_doc": false,
+      "n_errors": 5,
+      "kinds": [
+        "M8",
+        "M6",
+        "M10",
+        "M9",
+        "M5"
+      ],
+      "caught_by_code": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "pacific_business_checking_apr2024.pdf": {
+      "control_doc": false,
+      "n_errors": 4,
+      "kinds": [
+        "M10",
+        "M11",
+        "M4",
+        "M11"
+      ],
+      "caught_by_code": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    "profit_and_loss_by_month_2023.xlsx": {
+      "control_doc": false,
+      "n_errors": 5,
+      "kinds": [
+        "M8",
+        "M11",
+        "M11",
+        "M10",
+        "M3"
+      ],
+      "caught_by_code": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "qb_general_ledger_2023.xlsx": {
+      "control_doc": false,
+      "n_errors": 4,
+      "kinds": [
+        "M3",
+        "M8",
+        "M6",
+        "M11"
+      ],
+      "caught_by_code": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "sales_register_2023.xlsx": {
+      "control_doc": false,
+      "n_errors": 3,
+      "kinds": [
+        "M3",
+        "M11",
+        "M11"
+      ],
+      "caught_by_code": [
+        true,
+        false,
+        false
+      ]
+    },
+    "summit_checking_statement_dec2023.pdf": {
+      "control_doc": false,
+      "n_errors": 3,
+      "kinds": [
+        "M11",
+        "M9",
+        "M4"
+      ],
+      "caught_by_code": [
+        false,
+        false,
+        true
+      ]
+    },
+    "trial_balance_2023.xlsx": {
+      "control_doc": true,
+      "n_errors": 0,
+      "kinds": [],
+      "caught_by_code": []
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "doc": "fx_sales_register.xlsx",
+  "status": "extracted",
+  "doc_type": "sales_register",
+  "records": [
+    {
+      "invoice_no": "1001",
+      "date": "2023-01-06",
+      "customer": "Bayside Bistro",
+      "amount_cents": 123450
+    },
+    {
+      "invoice_no": "1002",
+      "date": "2023-01-10",
+      "customer": "Casco Bay Grill",
+      "amount_cents": 87500
+    },
+    {
+      "invoice_no": "1003",
+      "date": null,
+      "customer": "Fore Street Market",
+      "amount_cents": 45678,
+      "date_issue": true
+    },
+    {
+      "invoice_no": "CM-1004",
+      "date": "2023-02-14",
+      "customer": "Bayside Bistro",
+      "amount_cents": -4500
+    }
+  ],
+  "controls": {
+    "printed_grand_total_cents": 339628,
+    "period_totals": {
+      "2023-01": 210950,
+      "2023-02": 41178
+    }
+  },
+  "flags": [
+    {
+      "code": "stray_value_excluded",
+      "detail": "Row 14 holds only Amount $875.00 (duplicate of invoice 1002 line) with no invoice no/date; excluded. GRAND TOTAL exceeds the sum of invoices by $875.00"
+    },
+    {
+      "code": "invalid_date",
+      "detail": "Invoice 1003 printed date 2/30/2023 is impossible; date set null"
+    }
+  ],
+  "expected_flags": [
+    "Stray value 875.00 in row 14 (only column G) inflates GRAND TOTAL by 875.00",
+    "Invalid date 2/30/2023 on invoice 1003"
+  ]
+}

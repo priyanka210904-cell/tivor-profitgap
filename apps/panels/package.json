@@ -1,0 +1,22 @@
+{
+  "name": "@tivor/panels",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "In-chat panels (MCP Apps): one HTML document per panel, served by the MCP server as ui://pg/<panel>@<n> (03 §9.6).",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "zod": "4.6.7",
+    "@tivor/tokens": "workspace:*",
+    "@tivor/ui-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

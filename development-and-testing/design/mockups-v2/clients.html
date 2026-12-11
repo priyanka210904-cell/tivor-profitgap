@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients · Tivor Technology</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* source-mix glyphs: five boxes, one per source type, status shown by fill/stroke pattern (no colour) */
+  .mix { display: inline-flex; gap: 4px; flex-wrap: nowrap; }
+  .mix__b { width: 30px; height: 22px; display: inline-grid; place-items: center; border-radius: 4px; font: 600 10px/1 var(--font-mono); letter-spacing: .02em; border: 1px dotted var(--line-mid); color: var(--ink-muted); background: var(--surface); }
+  .mix__b.is-connected { background: var(--action); color: var(--on-action); border: 1px solid var(--action); }
+  .mix__b.is-uploaded { border: 1.5px solid var(--ink); color: var(--ink); }
+  .mix__b.is-requested { border: 1.5px dashed var(--ink); color: var(--ink); }
+  .mix__b.is-not_allowed { border: 1px solid var(--ink); color: var(--ink); background-color: var(--surface); background-image: repeating-linear-gradient(135deg, var(--hatch-soft) 0 1.5px, transparent 1.5px 5px); }
+  .mix-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .mix-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+  .mix-legend .mix__b { width: 22px; height: 16px; font-size: 0; }
+  .sys { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cl-name { font-weight: 600; }
+  .cl-jobs { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .cl-jobs a { font: 500 12px/18px var(--font-mono); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .toolbar .input-group { flex: 1 1 260px; min-width: 0; max-width: 420px; }
+  .mcard { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); text-align: left; width: 100%; color: var(--ink); font: inherit; cursor: pointer; }
+  .mcard:hover { border-color: var(--ink); }
+  .mcard:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .mcard + .mcard { margin-top: 8px; }
+  .srcgroup { border: 1px solid var(--line); border-radius: var(--r-2); }
+  .srcgroup + .srcgroup { margin-top: 8px; }
+  .srcgroup__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: var(--r-2) var(--r-2) 0 0; flex-wrap: wrap; }
+  .srcgroup__b { padding: 10px 14px; font-size: 13px; line-height: 20px; }
+  .srcgroup__b .row + .row { margin-top: 6px; }
+  .srcgroup__conf { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 6px; }
+  .jobmini { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-2); }
+  .jobmini + .jobmini { margin-top: 8px; }
+  .jobmini .stepper-wrap { margin-top: 8px; overflow-x: auto; }
+  tr.is-clickable:focus-visible td { outline: 2px solid var(--ink); outline-offset: -2px; }
+</style>
+</head>
+<body data-page="clients">
+<div class="app"><aside id="ui-sidebar"></aside><div class="app__main"><header id="ui-topbar"></header>
+<main class="page" id="ui-main">
+  <div class="page-head">
+    <div class="page-head__text">
+      <span class="eyebrow">Workspace</span>
+      <h1>Clients</h1>
+      <p>Every client, the systems they use, and which of the five data sources we have for them. No source is required first: books, bank feed, export, document or scan are all accepted as they come.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--secondary" type="button" id="btn-add">Add client</button>
+      <a class="btn btn--primary btn--go" href="new-job.html">New job</a>
+    </div>
+  </div>
+
+  <div class="grid--4 keep" id="stats" style="margin-bottom:24px"></div>
+
+  <div class="card">
+    <div class="card__head">
+      <div class="toolbar" style="width:100%">
+        <div class="input-group">
+          <svg class="input-group__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <label class="sr-only" for="q">Search clients</label>
+          <input class="input" id="q" type="search" placeholder="Search client, industry or system">
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Country">
+          <label><input type="radio" name="cty" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="cty" value="IN"><span>India</span></label>
+          <label><input type="radio" name="cty" value="US"><span>US</span></label>
+        </div>
+        <label class="sr-only" for="srcf">Filter by source</label>
+        <select class="select" id="srcf" style="width:auto;max-width:100%"></select>
+      </div>
+    </div>
+    <div class="card__body" style="padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)">
+      <div class="mix-legend" id="legend" aria-label="Source mix legend"></div>
+    </div>
+    <div class="hide-mobile">
+      <div class="table-wrap">
+        <table class="table" id="tbl">
+          <thead><tr><th>Client</th><th>Country</th><th>Systems</th><th>Source mix <span class="sub" style="display:inline;text-transform:none;letter-spacing:0">BK BF EX DC SC</span></th><th>Jobs</th><th class="r"><span class="sr-only">Open</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="show-mobile" style="padding:12px"><div id="mlist"></div></div>
+    <div class="card__foot" id="foot"></div>
+  </div>
+</main></div></div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG = window.PG2, UI = window.UI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const TYPES = PG.sourceTypes;
+  const ABBR = { direct: 'BK', bankfeed: 'BF', export: 'EX', document: 'DC', scan: 'SC' };
+  const RANK = { connected: 4, uploaded: 3, requested: 2, not_allowed: 1 };
+  const STATUS_TXT = Object.assign({ connected: 'Connected', uploaded: 'Uploaded', requested: 'Requested', not_allowed: 'Not allowed yet', none: 'Not used' }, PG.sourceStatusText || {});
+  const jobById = id => (PG.jobs || []).find(j => j.id === id);
+  const userName = id => { const u = (PG.users || []).find(x => x.id === id || x.name === id); return u ? u.name : (id || '—'); };
+  const ctyName = c => c === 'IN' ? 'India' : c === 'US' ? 'United States' : c;
+
+  function bestStatus(client, key) {
+    const s = (client.sources || []).filter(x => x.type === key);
+    if (!s.length) return 'none';
+    return s.reduce((a, b) => (RANK[b.status] || 0) > (RANK[a] || 0) ? b.status : a, s[0].status);
+  }
+  function mix(client) {
+    return '<span class="mix" role="img" aria-label="' + esc(TYPES.map(t => t.name + ': ' + STATUS_TXT[bestStatus(client, t.key)]).join('; ')) + '">' +
+      TYPES.map(t => { const st = bestStatus(client, t.key);
+        return '<span class="mix__b is-' + st + '" title="' + esc(t.name + ': ' + STATUS_TXT[st]) + '">' + ABBR[t.key] + '</span>'; }).join('') + '</span>';
+  }
+
+  // legend
+  $('#legend').innerHTML = TYPES.map(t => '<span><b class="mono" style="color:var(--ink)">' + ABBR[t.key] + '</b>' + esc(t.name) + '</span>').join('') +
+    '<span style="flex-basis:100%;height:0"></span>' +
+    ['connected', 'uploaded', 'requested', 'not_allowed', 'none'].map(s => '<span><i class="mix__b is-' + s + '" aria-hidden="true">x</i>' + STATUS_TXT[s] + '</span>').join('');
+
+  // source filter options
+  $('#srcf').innerHTML = '<option value="">Any source</option>' + TYPES.map(t => '<option value="' + t.key + '">Has ' + esc(t.name.toLowerCase()) + '</option>').join('') +
+    '<option value="na:direct">Books not allowed yet</option>';
+
+  // stats (computed from PG2)
+  const clients = PG.clients || [];
+  const allSrc = clients.flatMap(c => c.sources || []);
+  const nJobs = clients.reduce((n, c) => n + (c.jobs || []).length, 0);
+  const booksConnected = clients.filter(c => bestStatus(c, 'direct') === 'connected').length;
+  const booksBlocked = clients.filter(c => bestStatus(c, 'direct') === 'not_allowed').length;
+  const requested = allSrc.filter(s => s.status === 'requested').length;
+  const stat = (n, l, s) => '<div class="stat"><div class="stat__n">' + n + '</div><div class="stat__l">' + l + '</div>' + (s ? '<div class="stat__s">' + s + '</div>' : '') + '</div>';
+  $('#stats').innerHTML =
+    stat(clients.length, 'Clients', clients.filter(c => c.country === 'IN').length + ' India · ' + clients.filter(c => c.country === 'US').length + ' US') +
+    stat(nJobs, 'Jobs', 'across all clients') +
+    stat(booksConnected + ' / ' + clients.length, 'Books connected', booksBlocked + ' not allowed yet; uploads used instead') +
+    stat(requested, 'Sources requested', 'waiting on the client');
+
+  function filtered() {
+    const q = $('#q').value.trim().toLowerCase();
+    const cty = (document.querySelector('input[name=cty]:checked') || {}).value || 'all';
+    const sf = $('#srcf').value;
+    return clients.filter(c => {
+      if (cty !== 'all' && c.country !== cty) return false;
+      if (q && ![c.name, c.industry, ...(c.systems || [])].join(' ').toLowerCase().includes(q)) return false;
+      if (sf.startsWith('na:')) return bestStatus(c, sf.slice(3)) === 'not_allowed';
+      if (sf) { const st = bestStatus(c, sf); return st === 'connected' || st === 'uploaded'; }
+      return true;
+    });
+  }
+
+  function render() {
+    const list = filtered();
+    $('#tbl tbody').innerHTML = list.map(c =>
+      '<tr class="is-clickable" tabindex="0" data-id="' + esc(c.id) + '">' +
+      '<td><span class="cl-name">' + esc(c.name) + '</span><span class="sub">' + esc(c.industry || '') + '</span></td>' +
+      '<td class="nowrap">' + esc(c.country) + '</td>' +
+      '<td><div class="sys">' + (c.systems || []).map(s => '<span class="chip chip--label chip--sm">' + esc(s) + '</span>').join('') + '</div></td>' +
+      '<td>' + mix(c) + '</td>' +
+      '<td><div class="cl-jobs">' + ((c.jobs || []).length ? (c.jobs || []).map(j => '<a href="job.html?job=' + encodeURIComponent(j) + '" data-stop>' + esc(j) + '</a>').join('') : '<span class="muted small">No jobs</span>') + '</div></td>' +
+      '<td class="r w-min"><button class="btn btn--sm btn--secondary" type="button" data-open="' + esc(c.id) + '">Open</button></td></tr>'
+    ).join('') || '<tr><td colspan="6"><div class="empty empty--sm"><div class="empty__title">No clients match</div><div class="empty__text">Clear the search or filters.</div></div></td></tr>';
+
+    $('#mlist').innerHTML = list.map(c =>
+      '<button class="mcard" type="button" data-open="' + esc(c.id) + '">' +
+      '<div class="row row--between row--top"><div style="min-width:0"><div class="cl-name">' + esc(c.name) + '</div><div class="small muted">' + esc(c.industry || '') + ' · ' + esc(c.country) + '</div></div>' +
+      '<span class="small mono nowrap">' + (c.jobs || []).length + ' job' + ((c.jobs || []).length === 1 ? '' : 's') + '</span></div>' +
+      '<div style="margin-top:10px">' + mix(c) + '</div>' +
+      '<div class="small muted" style="margin-top:8px">' + esc((c.systems || []).join(' · ')) + '</div></button>'
+    ).join('') || '<div class="empty empty--sm"><div class="empty__title">No clients match</div></div>';
+
+    $('#foot').textContent = 'Showing ' + list.length + ' of ' + clients.length + ' clients. Source mix shows the best status per source type.';
+  }
+
+  // checklist (two formats per record) built from systems
+  function twoFormats(sys) {
+    const s = sys.toLowerCase();
+    if (/tally/.test(s)) return ['Tally PDF (Day Book / Ledger)', 'Same report as Excel or Word'];
+    if (/quickbooks|xero|netsuite|zoho/.test(s)) return [sys + ' report as PDF', 'Same report as Excel or CSV'];
+    if (/bank|card|chase|hdfc|icici|sbi|canara|axis|wells|amex|credit union/.test(s)) return ['Statement PDF', 'Same statement as CSV or OFX'];
+    if (/gst|sales tax/.test(s)) return ['Return PDF', 'Same return as Excel or JSON export'];
+    return ['PDF', 'Same data as Excel or CSV'];
+  }
+  function checklistHtml(c) {
+    return '<p>Built by code from the client\'s systems. Every line asks for <b>two formats of the same data</b> so the extraction gate can compare twins. Native exports are preferred over scans.</p>' +
+      '<div class="table-wrap"><table class="table table--dense"><thead><tr><th>System or account</th><th>Format 1</th><th>Format 2 (twin)</th></tr></thead><tbody>' +
+      (c.systems || []).map(s => { const f = twoFormats(s); return '<tr><td>' + esc(s) + '</td><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><div class="note">Gate: every named system has a line asking for two formats. The email has no figures and no client data beyond the client\'s name.</div>';
+  }
+
+  function openClient(id) {
+    const c = clients.find(x => x.id === id); if (!c) return;
+    const groups = TYPES.map(t => {
+      const src = (c.sources || []).filter(s => s.type === t.key);
+      const st = bestStatus(c, t.key);
+      let body = src.length ? src.map(s =>
+        '<div class="row row--between row--wrap"><span>' + esc(s.label) + (s.twinOf ? ' <span class="small muted">· twin of ' + esc((PG.sourceType && PG.sourceType(s.twinOf) || {}).short || s.twinOf) + '</span>' : '') + '</span>' + UI.chip(s.status, STATUS_TXT[s.status] || s.status) + '</div>' + (s.note ? '<div class="small muted">' + esc(s.note) + '</div>' : '')).join('')
+        : '<div class="muted">Nothing yet.</div>';
+      let act = '';
+      if (t.key === 'direct') act = '<button class="btn btn--sm btn--secondary" type="button" data-connect="direct">' + (st === 'connected' ? 'Manage' : 'Connect when the client allows') + '</button>';
+      else if (t.key === 'bankfeed') act = '<button class="btn btn--sm btn--secondary" type="button" data-connect="bankfeed">' + (st === 'connected' ? 'Manage' : 'Connect (only if the client allows)') + '</button>';
+      else if (t.key === 'scan') act = '<span class="chip chip--label chip--sm">Not supported yet</span>';
+      else act = '<a class="btn btn--sm btn--secondary" href="new-job.html?client=' + encodeURIComponent(c.id) + '#add-data">Upload in a job</a>';
+      return '<div class="srcgroup"><div class="srcgroup__h"><span><b>' + esc(t.name) + '</b> <span class="mono small muted">' + ABBR[t.key] + '</span></span>' + act + '</div>' +
+        '<div class="srcgroup__b">' + body + '<div class="srcgroup__conf"><b>Confidence:</b> ' + esc(t.confidence) + '</div></div></div>';
+    }).join('');
+    const jobs = (c.jobs || []).map(jobById).filter(Boolean).map(j =>
+      '<div class="jobmini"><div class="row row--between row--wrap"><a href="job.html?job=' + encodeURIComponent(j.id) + '"><b class="mono">' + esc(j.id) + '</b></a>' + UI.confidence(j.confidence) + '</div>' +
+      '<div class="small" style="margin-top:4px">' + esc(j.title || j.problem || '') + '</div>' +
+      '<div class="small muted">Owner ' + esc(userName(j.owner)) + ' · Reviewer ' + esc(userName(j.reviewer)) + ' · Step ' + esc(j.currentStep) + ' of 15</div>' +
+      '<div class="stepper-wrap">' + UI.stepper(j) + '</div></div>').join('') || '<div class="empty empty--sm"><div class="empty__title">No jobs yet</div></div>';
+
+    UI.drawer(
+      '<div class="drawer__head"><div style="min-width:0"><div class="eyebrow">' + esc(ctyName(c.country)) + ' · ' + esc(c.industry || '') + '</div><h2 class="drawer__title">' + esc(c.name) + '</h2></div>' +
+      '<button class="btn btn--ghost btn--icon" type="button" data-close aria-label="Close">✕</button></div>' +
+      '<div class="drawer__body">' +
+      '<div class="drawer__sec"><span class="label">Systems</span><div class="sys">' + (c.systems || []).map(s => '<span class="chip chip--label">' + esc(s) + '</span>').join('') + '</div></div>' +
+      '<div class="drawer__sec"><span class="label">Data sources (all five accepted)</span>' + mix(c) + '<div style="margin-top:12px">' + groups + '</div></div>' +
+      '<div class="drawer__sec"><span class="label">Jobs</span>' + jobs + '</div></div>' +
+      '<div class="drawer__foot"><a class="btn btn--primary btn--go" href="new-job.html?client=' + encodeURIComponent(c.id) + '">New job for this client</a>' +
+      '<button class="btn btn--secondary" type="button" data-checklist="' + esc(c.id) + '">Client checklist</button></div>'
+    );
+  }
+
+  function connectModal(kind) {
+    const isBank = kind === 'bankfeed';
+    const t = TYPES.find(x => x.key === kind);
+    UI.modal({ title: isBank ? 'Bank feed' : 'Direct connection to the books', body:
+      '<p><b>Only if the client allows.</b> Nothing is connected without the client signing in on their own provider\'s page. Uploads keep working either way.</p>' +
+      '<p>Access is <b>read-only</b>. The client can revoke it at any time from their ' + (isBank ? 'bank or consent manager' : 'accounting system') + '.</p>' +
+      '<div class="note"><b>Confidence:</b> ' + esc(t ? t.confidence : '') + '</div>' +
+      '<p class="small">See <a href="sources.html">Sources</a> for scopes and what each connector gives.</p>', foot:
+      '<button class="btn btn--secondary" type="button" data-close>Cancel</button>' +
+      '<button class="btn btn--primary" type="button" data-sendlink="' + kind + '">Send authorisation link to client</button>' });
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open],[data-connect],[data-checklist],[data-sendlink],tr.is-clickable');
+    if (!t) return;
+    if (e.target.closest('[data-stop]')) return;
+    if (t.matches('[data-open]')) { e.stopPropagation(); openClient(t.dataset.open); return; }
+    if (t.matches('tr.is-clickable')) { openClient(t.dataset.id); return; }
+    if (t.matches('[data-connect]')) { connectModal(t.dataset.connect); return; }
+    if (t.matches('[data-checklist]')) {
+      const c = clients.find(x => x.id === t.dataset.checklist);
+      UI.modal({ wide: true, title: 'Client checklist · ' + esc(c.name), body: checklistHtml(c),
+        foot: '<button class="btn btn--secondary" type="button" data-close>Close</button><button class="btn btn--primary" type="button" data-draft>Create email draft</button>' });
+      return;
+    }
+    if (t.matches('[data-sendlink]')) { UI.closeModal(); UI.toast('Authorisation link drafted for the client. Status: requested. Uploads stay open meanwhile.'); return; }
+  });
+  document.addEventListener('click', e => { if (e.target.closest('[data-draft]')) { UI.closeModal(); UI.toast('Checklist email saved as a draft. You send it.'); } });
+  $('#tbl').addEventListener('keydown', e => { const tr = e.target.closest('tr.is-clickable'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openClient(tr.dataset.id); } });
+
+  $('#btn-add').addEventListener('click', () => {
+    UI.modal({ title: 'Add client', body:
+      '<div class="field"><label for="nc-name">Client name</label><input class="input" id="nc-name" placeholder="e.g. Sample Trading Co"></div>' +
+      '<div class="field"><label for="nc-cty">Country</label><select class="select" id="nc-cty"><option value="IN">India</option><option value="US">United States</option></select></div>' +
+      '<div class="field"><label for="nc-sys">Systems and banks</label><input class="input" id="nc-sys" placeholder="Tally, Canara Bank, GST portal"><span class="field__hint">Used to build the two-format checklist. Books connection is optional.</span></div>', foot:
+      '<button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" id="nc-save">Add client</button>' });
+    const save = document.getElementById('nc-save');
+    if (save) save.addEventListener('click', () => { UI.closeModal(); UI.toast('Client added (mockup). Next: start a job and send the checklist.'); });
+  });
+
+  $('#q').addEventListener('input', render);
+  $('#srcf').addEventListener('change', render);
+  document.querySelectorAll('input[name=cty]').forEach(r => r.addEventListener('change', render));
+  render();
+  const pre = new URLSearchParams(location.search).get('id'); if (pre) openClient(pre);
+});
+</script>
+</body>
+</html>

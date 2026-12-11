@@ -1,0 +1,8 @@
+{
+  "doc": "fx_general_ledger.xlsx",
+  "checks": [
+    "account_totals"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

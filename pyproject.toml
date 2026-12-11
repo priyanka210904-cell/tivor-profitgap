@@ -1,0 +1,44 @@
+# Tool settings only (pytest, ruff, mypy, the editor's Python checker): Tivor is not an installable package (requirements*.txt list the libraries). Run the quality checks with `python app.py lint` and `python app.py typecheck`
+# (or `make lint`, `make typecheck`). Both are REPORT-ONLY for now (audit P2-11): CI prints them, nothing fails on
+# them yet. No automatic formatting is configured on purpose; one formatting pass happens when no branch is open.
+
+[tool.pytest.ini_options]
+# Same import roots as app.py: `services` from the repo root, `pg` from packages/py, `scripts` and `tests` from
+# development-and-testing/.
+pythonpath = [".", "packages/py", "development-and-testing"]
+testpaths = ["development-and-testing/tests"]
+# Long runs are marked `slow` and left out of the normal run; `-m slow` runs them (06 U-CMPT-01's 200 generated
+# ledgers; owner 2026-10-27).
+# Whole jobs (G-US, the Crown Crafts rehearsal) are marked `whole_job` and left out the same way (owner answer G9,
+# 2026-12-02: no whole-job runs for now); `-m whole_job` runs them.
+markers = ["slow: long property runs, left out of the normal run (run them with -m slow)",
+           "whole_job: runs a whole job from step 0, left out of the normal run (run them with -m whole_job)"]
+addopts = '-m "not slow and not whole_job"'
+
+[tool.pyright]
+# The editor (VS Code Pylance) finds our code where Python does: `pg` in packages/py, `scripts` and `tests` in
+# development-and-testing/, `services` at the root.
+extraPaths = ["packages/py", "development-and-testing"]
+# Use the project's own environment (python app.py setup makes .venv), where every library is installed.
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["build", "documentation", "development-and-testing/prototypes", "development-and-testing/testdata", "development-and-testing/design", "testdata-private",
+                  "private-files", "data", "node_modules", "apps", "packages/js"]
+
+[tool.ruff.lint]
+# ruff's default set: pyflakes (F: unused names, undefined names, shadowing) and the pycodestyle error rules
+# that are not about layout (E4, E7, E9). Widen it only together with the fixes it asks for.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["packages/py/pg", "services", "development-and-testing/scripts", "app.py"]
+mypy_path = "packages/py:development-and-testing"
+explicit_package_bases = true
+ignore_missing_imports = true          # several libraries ship no type information
+check_untyped_defs = false             # report-only: start with what the code already declares
+warn_unused_ignores = false

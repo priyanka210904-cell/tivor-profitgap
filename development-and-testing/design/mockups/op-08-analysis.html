@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis and red-team · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-08 page-local layout only. Every colour comes from tokens.css variables. */
+  .section { margin-top: 24px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+  .problem { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 18px 22px; }
+  .problem__q { font: 600 18px/28px var(--font-sans); letter-spacing: -.005em; max-width: 90ch; }
+  .problem .eyebrow { align-self: start; padding-top: 6px; white-space: nowrap; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+  .two--b { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+
+  .tree-wrap { padding: 16px 20px 20px; overflow-x: auto; }
+  .tree > ul { margin-left: 0; padding-left: 0; border-left: 0; }
+  .tree > ul > li::before { display: none; }
+  .tree ul ul { margin-left: 14px; padding-left: 20px; }
+  .tree ul ul > li::before { left: -20px; width: 16px; top: 23px; }
+  .tree__node { min-height: 44px; row-gap: 6px; }
+  .tg { flex: none; width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font-mono); display: inline-grid; place-items: center; padding: 0; }
+  .tg:hover { background: var(--surface-sunken); }
+  .tg--none { border-color: transparent; background: none; }
+  .tree__node .id { font-size: 11px; color: var(--ink-2); flex: none; }
+  .tree__node .txt { flex: 1 1 120px; min-width: 0; line-height: 20px; }
+  .tree__node .meta { display: flex; align-items: center; gap: 8px; flex: none; }
+  .tree__node .money { margin-left: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+  .tree__node--root .txt { font-weight: 600; }
+  .tree__node.is-fail { border: 2px solid var(--line-strong); }
+  .tree-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--surface-2); font-size: 12px; color: var(--ink-2); border-radius: 0 0 var(--r-2) var(--r-2); }
+
+  .rt-top { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .rt-vendors { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+  .rt-vendors .v { padding: 8px 12px; border: 1px solid var(--line-mid); border-radius: var(--r-1); min-width: 0; }
+  .rt-vendors .v .label { display: block; }
+  .rt-vendors .v b { font-weight: 600; overflow-wrap: anywhere; }
+  .rt-vendors .neq { font: 700 16px/1 var(--font-mono); }
+  .rt-loop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .rt-runs { width: 100%; }
+  .rt-list { padding: 4px 20px 8px; }
+  .rt-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 19px; }
+  .rt-list li:last-child { border-bottom: 0; }
+  .rt-list .r { font: 600 12px/1 var(--font-mono); color: var(--ink-2); }
+  .rt-list li.is-open { font-weight: 700; }
+  .rt-list li.is-open .r { color: var(--ink); }
+  .rt-issues { padding: 16px 20px 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); border-radius: 0 0 var(--r-2) var(--r-2); }
+  .rt-issue { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--line-mid); border-radius: var(--r-1); background: var(--surface); font-size: 13px; line-height: 19px; }
+  .rt-issue.is-open { border: 2px solid var(--line-strong); }
+  .rt-issue .id { font-size: 12px; color: var(--ink-2); padding-top: 1px; }
+  .rt-issue .sub { grid-column: 2; color: var(--ink-2); font-size: 12px; }
+
+  .hyp .test { color: var(--ink-2); }
+  .hyp .sub { margin-top: 2px; }
+  .hyp .ev { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .hyp td.h { font-weight: 600; }
+  .hyp code { font-size: 11px; white-space: nowrap; }
+
+  .filt { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .filt .pill { min-height: 28px; padding: 3px 12px; font-size: 12px; }
+  .filt .pill .count { margin-left: 2px; }
+  .filt .pill[aria-pressed="true"] .count { background: var(--on-action); color: var(--action); }
+  #find-body td.t { max-width: 520px; min-width: 240px; }
+  .hyp td.h { min-width: 180px; } .hyp td.test { min-width: 240px; } .hyp td.ev { min-width: 170px; }
+
+  .xm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .xm-item { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); font-size: 13px; line-height: 20px; }
+  .xm-item.is-bad { border: 2px solid var(--line-strong); padding: 15px 17px; }
+  .xm-item.is-dashed { border: 1.5px dashed var(--ink); }
+  .xm-item__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .xm-item__top h3 { font: 600 14px/20px var(--font-sans); flex: 1 1 240px; }
+  .xm-item .act { padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .xm-item .act b { color: var(--ink); }
+  @media (max-width: 900px) { .xm-grid { grid-template-columns: minmax(0, 1fr); } }
+  .xm { display: flex; flex-direction: column; gap: 14px; }
+  .xm dl { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+  .xm .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-1); }
+  .xm .pair .k { grid-column: 1 / -1; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  .xm .pair .a { font: 400 13px/20px var(--font-mono); color: var(--ink-2); }
+  .xm .pair .b { font: 600 14px/20px var(--font-mono); text-align: right; }
+  .arrow { font-family: var(--font-glyph); margin: 0 4px; color: var(--ink-muted); }
+  .xm .arrow { font-family: var(--font-glyph); margin: 0 4px; color: var(--ink-muted); }
+  .xm p { font-size: 13px; line-height: 20px; }
+
+  @media (max-width: 1200px) { .two, .two--b { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .problem { grid-template-columns: minmax(0, 1fr); }
+    .tree-wrap { padding: 12px; }
+    .rt-vendors { grid-template-columns: 1fr; }
+    .rt-vendors .neq { text-align: center; }
+    /* Findings rows stack so severity, source and status are visible without sideways scrolling. */
+    #find-table thead { display: none; }
+    #find-table, #find-table tbody { display: block; width: 100%; }
+    #find-table tr { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 8px 10px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    #find-table td { display: block; padding: 0; border: 0; min-width: 0 !important; max-width: none !important; width: auto; }
+    #find-table td:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+    #find-table td:nth-child(6) { grid-column: 3 / -1; grid-row: 1; justify-self: end; }
+    #find-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    #find-table td:nth-child(3) { grid-column: 1; grid-row: 3; }
+    #find-table td:nth-child(4) { grid-column: 2; grid-row: 3; }
+    #find-table td:nth-child(5) { grid-column: 3; grid-row: 3; }
+    #find-table td[colspan] { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body data-page="op-08">
+<div class="app">
+  <aside id="pg-sidebar"></aside>
+  <div class="app__main">
+    <header id="pg-topbar"></header>
+    <main class="page" id="pg-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stages 8–9 · Analysis &amp; red-team</span>
+          <h1>Analysis &amp; red-team</h1>
+          <p>The problem is broken into parts that do not overlap and leave nothing out. Then a different vendor's model tries to break the result.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions"></div>
+      </header>
+
+      <div id="gate-note"></div>
+
+      <section class="section" aria-labelledby="h-prob">
+        <div class="card card--frame problem">
+          <span class="eyebrow" id="h-prob">Confirmed problem</span>
+          <p class="problem__q" id="problem-q"></p>
+          <span id="problem-chip"></span>
+        </div>
+      </section>
+
+      <div class="section two">
+        <section aria-labelledby="h-tree">
+          <div class="sec-head"><h2 id="h-tree">Issue tree</h2><p>Each parent must equal the sum of its children</p></div>
+          <div class="card card--flush">
+            <div class="tree-wrap"><div class="tree" id="tree"></div></div>
+            <div class="tree-legend" id="tree-legend"></div>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-rt">
+          <div class="sec-head"><h2 id="h-rt">Red-team panel</h2><p id="rt-sub"></p></div>
+          <div class="card card--flush" id="rt-card"></div>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="h-hyp">
+        <div class="sec-head"><h2 id="h-hyp">Hypotheses and the test that would disprove each</h2><p>Every test runs as code on the frozen fact model</p></div>
+        <div class="card card--flush">
+          <div class="table-wrap">
+            <table class="table hyp" id="hyp-table">
+              <thead><tr><th class="w-min">ID</th><th>Hypothesis</th><th>Disproved if</th><th>Evidence</th><th class="w-min">Tag</th><th class="w-min">Result</th></tr></thead>
+              <tbody id="hyp-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-find">
+        <div class="sec-head"><h2 id="h-find">Findings</h2><p>Each carries a V / D / A tag</p></div>
+        <div class="card card--flush">
+          <div class="filt" role="group" aria-label="Filter findings by source" id="find-filt"></div>
+          <div class="table-wrap">
+            <table class="table" id="find-table">
+              <thead><tr><th class="w-min">ID</th><th>Finding</th><th class="w-min">Tag</th><th class="w-min">Severity</th><th class="w-min">Source</th><th class="w-min">Status</th></tr></thead>
+              <tbody id="find-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-xm">
+        <div class="sec-head"><h2 id="h-xm">Cross-metric consistency</h2><p>Every pair of metrics that should move together is tested</p></div>
+        <div class="xm-grid" id="xm"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', () => {
+  const PG = window.PG, UI = window.PGUI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CORE = ['pass', 'fail', 'blocked', 'running', 'pending', 'na', 'input'];
+  const chip = (state, text) => CORE.includes(state) ? UI.chip(state, text)
+    : `<span class="chip chip--${state}">${esc(text)}</span>`;
+  const isFig = f => f && typeof f === 'object' && typeof f.v === 'number';
+  const norm = s => String(s || '').toLowerCase();
+  const cap = s => String(s || '').replace(/^./, c => c.toUpperCase()).replace(/_/g, ' ');
+
+  /* ---- gate note ------------------------------------------------------------- */
+  const failingCtl = (PG.controls || []).filter(c => c.result !== 'pass');
+  $('#gate-note').innerHTML = failingCtl.length
+    ? `<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">Preview only · reconciliation gate is blocked</span><p>${failingCtl.length} of ${PG.controls.length} controls do not reconcile, so nothing on this screen is final. <a href="op-07-reconciliation.html">Open the gate</a>.</p></div></div>`
+    : `<div class="alert alert--ok"><div class="alert__body"><span class="alert__title">Built on reconciled numbers</span><p>All ${(PG.controls || []).length} controls pass. Every figure below reads from the frozen fact model ${esc(PG.company.factModelVersion)}.</p></div></div>`;
+
+  /* ---- head ------------------------------------------------------------------ */
+  const openForks = (PG.forks || []).filter(f => f.answer == null).length;
+  $('#head-actions').innerHTML = `<a class="btn btn--secondary" href="op-07-reconciliation.html">Reconciliation</a>
+    <a class="btn btn--primary btn--go" href="op-09-forks.html">Judgment forks (${openForks} open)</a>`;
+
+  /* ---- problem strip ---------------------------------------------------------- */
+  $('#problem-q').textContent = (PG.scoping && PG.scoping.restatedProblem) || '';
+  $('#problem-chip').innerHTML = chip('pass', 'Confirmed');
+
+  /* ---- status mapping --------------------------------------------------------- */
+  const isGood = s => /^(pass|verif|confirm|support|clos|resolv|ok|done|fixed|clear)/.test(norm(s));
+  const isBad = s => /^(fail|open|issue|reject|disprov|unresolv)/.test(norm(s));
+  const isRun = s => /^(run|test|progress)/.test(norm(s));
+  const statusChip = s => isGood(s) ? chip('pass', cap(s)) : isBad(s) ? chip('fail', cap(s)) : isRun(s) ? chip('running', cap(s)) : chip('pending', cap(s || 'Pending'));
+
+  /* ---- issue tree ------------------------------------------------------------- */
+  function mece(n) {
+    const k = n.children || [];
+    if (!k.length) return null;
+    if (n.mece && typeof n.mece === 'object') return n.mece.ok ? { ok: true, t: 'Σ = parent' } : { ok: false, t: n.mece.reason || 'Not MECE' };
+    if (n.meceSum) return n.meceSum.ok ? { ok: true, t: 'Σ = parent' } : { ok: false, t: 'Σ ≠ parent' };
+    return null;
+  }
+  const treeNode = (n, depth) => {
+    const kids = n.children || [];
+    const m = mece(n);
+    const bad = isBad(n.status) || (m && !m.ok);
+    const open = depth < 2;
+    const fig = isFig(n.fig) ? `<span class="money">${UI.fig(n.fig, 'L')}</span>` : '';
+    const tg = kids.length ? `<button type="button" class="tg" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(n.text)}"><span aria-hidden="true">${open ? '−' : '+'}</span></button>` : `<span class="tg tg--none" aria-hidden="true"></span>`;
+    return `<li>
+      <div class="tree__node${depth === 0 ? ' tree__node--root' : ''}${bad ? ' is-fail' : ''}">
+        ${tg}
+        <span class="id">${esc(n.id)}</span>
+        <span class="txt">${esc(n.text)}${kids.length ? ` <span class="muted" style="font-size:12px">· ${kids.length} parts</span>` : ''}</span>
+        <span class="meta">${fig}${m ? chip(m.ok ? 'pass' : 'fail', m.t) : ''}${n.status && !isGood(n.status) ? statusChip(n.status) : ''}</span>
+      </div>
+      ${kids.length ? `<ul${open ? '' : ' hidden'}>${kids.map(c => treeNode(c, depth + 1)).join('')}</ul>` : ''}
+    </li>`;
+  };
+  function renderTree() {
+    const t = PG.issueTree;
+    $('#tree').innerHTML = t ? `<ul>${treeNode(t, 0)}</ul>` : '';
+    $('#tree').addEventListener('click', e => {
+      const b = e.target.closest('.tg'); if (!b || !b.matches('button')) return;
+      const ul = b.closest('li').querySelector(':scope > ul'); if (!ul) return;
+      const open = ul.hidden; ul.hidden = !open; b.setAttribute('aria-expanded', open);
+      b.firstChild.textContent = open ? '−' : '+';
+    });
+    $('#tree-legend').innerHTML = `
+      <span>${UI.tag('V')} tied to a control total</span>
+      <span>${UI.tag('D')} computed in code from verified figures</span>
+      <span>${UI.tag('A')} depends on an assumption</span>
+      <span>${chip('pass', 'Σ = parent')} children add up</span>
+      <span>${chip('fail', 'OTHER > 5%')} a catch-all bucket is too big</span>`;
+  }
+
+  /* ---- red-team ---------------------------------------------------------------- */
+  const findings = PG.findings || [];
+  const closedF = f => isGood(f.status);
+  function renderRT() {
+    const rt = PG.redteam || { runs: [], checklist: [] };
+    const runs = rt.runs || [], list = rt.checklist || [];
+    const MAX = rt.maxLoops || 3, loop = rt.currentLoop || (runs[runs.length - 1] || {}).loop || 0;
+    const differ = rt.analystVendor ? norm(rt.analystVendor).split(/[\s·(]/)[0] !== norm(rt.vendor).split(/[\s·(]/)[0] : null;
+    const openIssues = list.filter(r => r.result === 'fail');
+    $('#rt-sub').textContent = `Loop ${loop} of ${MAX}`;
+
+    const rows = list.map(r => {
+      const open = r.result === 'fail';
+      return `<li class="${open ? 'is-open' : ''}"><span class="r">${esc(r.id)}</span><span>${esc(r.check)}${open && r.issue ? ` <span class="id" style="font-weight:500;color:var(--ink-2)">· ${esc(r.issue)}</span>` : ''}</span>${open ? chip('fail', 'Issue') : chip('pass', 'Pass')}</li>`;
+    }).join('');
+    const issues = openIssues.length ? `
+      <div class="rt-issues"><span class="label">Issues returned, still open</span>
+        ${openIssues.map(r => { const f = findings.find(x => x.id === r.issue) || {}; return `<div class="rt-issue is-open"><span class="id">${esc(r.issue || '')} · ${esc(r.id)}</span><span>${esc(f.text || r.check)}</span>${f.severity ? `<span class="sub">Severity ${esc(f.severity)}</span>` : ''}</div>`; }).join('')}
+      </div>` : '';
+
+    $('#rt-card').innerHTML = `
+      <div class="rt-top">
+        <div class="rt-vendors">
+          <div class="v"><span class="label">Analyst</span><b>${esc(rt.analystVendor || 'Set in routing')}</b></div>
+          <span class="neq" aria-label="not the same as">≠</span>
+          <div class="v"><span class="label">Red-team</span><b>${esc(rt.vendor || '—')}</b></div>
+        </div>
+        <div class="rt-loop">
+          ${differ === false ? chip('fail', 'Same vendor') : chip('pass', 'Different vendors')}
+          ${rt.status === 'clear' ? chip('pass', 'Clear') : chip('blocked', openIssues.length + ' open ' + (openIssues.length === 1 ? 'issue' : 'issues'))}
+          <span class="muted">${esc(rt.receives || 'The red-team sees data and claims only.')}</span>
+        </div>
+        ${runs.length ? `<div class="table-wrap rt-runs"><table class="table table--dense">
+          <thead><tr><th>Loop</th><th class="num">Issues raised</th><th class="num">Closed</th><th class="num">Open</th></tr></thead>
+          <tbody>${runs.map(r => `<tr><td class="num" style="text-align:left">${esc(r.loop)} of ${MAX}</td><td class="num">${r.issues}</td><td class="num">${r.closed}</td><td class="num"${r.issues - r.closed > 0 ? ' style="font-weight:700"' : ''}>${Math.max(0, r.issues - r.closed)}</td></tr>`).join('')}</tbody>
+        </table></div>` : ''}
+      </div>
+      <ul class="rt-list" aria-label="Red-team checklist">${rows}</ul>
+      ${issues}`;
+  }
+
+  /* ---- hypotheses (computed in data.js from the fact model) --------------------- */
+  const resChip = r => r === 'supported' ? chip('pass', 'Not disproved') : r === 'rejected' ? chip('fail', 'Disproved') : r === 'blocked' ? chip('blocked', 'Blocked by fork') : chip('pending', cap(r));
+  function renderHyp() {
+    $('#hyp-body').innerHTML = (PG.hypotheses || []).map(h => `<tr>
+      <td class="id">${esc(h.id)}</td>
+      <td class="h">${esc(h.text)}</td>
+      <td class="test">${esc(h.test)}</td>
+      <td class="ev">${esc(h.evidence)}</td>
+      <td>${UI.tag(h.tag)}</td>
+      <td>${resChip(h.result)}</td>
+    </tr>`).join('');
+  }
+
+  /* ---- findings table with filter ----------------------------------------------- */
+  let filt = 'all';
+  const sevChip = s => /major|high|critical/i.test(s) ? chip('fail', cap(s)) : chip('label', cap(s));
+  function renderFindings() {
+    const n = k => k === 'all' ? findings.length : findings.filter(f => f.source === k).length;
+    $('#find-filt').innerHTML = [['all', 'All'], ['analyst', 'Analyst'], ['redteam', 'Red-team']].map(([k, t]) =>
+      `<button type="button" class="pill" data-f="${k}" aria-pressed="${filt === k}">${t}<span class="count count--outline">${n(k)}</span></button>`).join('');
+    const list = findings.filter(f => filt === 'all' || f.source === filt);
+    $('#find-body').innerHTML = list.length ? list.map(f => `<tr>
+      <td class="id">${esc(f.id)}</td>
+      <td class="t">${esc(f.text)}${f.loop ? `<span class="sub">Raised in red-team loop ${esc(f.loop)}</span>` : ''}</td>
+      <td>${UI.tag(f.tag)}</td>
+      <td>${sevChip(f.severity)}</td>
+      <td>${f.source === 'redteam' ? chip('ink', 'Red-team') : chip('label', 'Analyst')}</td>
+      <td>${closedF(f) ? chip('pass', 'Closed') : chip('fail', 'Open')}</td>
+    </tr>`).join('') : `<tr><td colspan="6"><div class="empty empty--sm" style="border:0"><p class="empty__text">No findings from this source.</p></div></td></tr>`;
+    document.querySelectorAll('#find-filt .pill').forEach(b => b.addEventListener('click', () => { filt = b.dataset.f; renderFindings(); const x = $(`#find-filt [data-f="${filt}"]`); if (x) x.focus(); }));
+  }
+
+  /* ---- cross-metric consistency (from PG.consistency) ----------------------------- */
+  function renderXM() {
+    const list = PG.consistency || [];
+    const chipFor = s => s === 'pass' ? chip('pass', 'Pass') : s === 'unexplained' ? chip('unexplained', 'Unexplained') : s === 'assumption' ? `<span class="chip chip--input">Assumption</span>` : chip('pending', cap(s));
+    $('#xm').innerHTML = list.map(x => `
+      <article class="xm-item${x.status === 'unexplained' ? ' is-bad' : x.status === 'assumption' ? ' is-dashed' : ''}">
+        <div class="xm-item__top"><span class="id">${esc(x.id)}</span><h3>${esc(x.title)}</h3>${x.tag ? UI.tag(x.tag) : ''}${chipFor(x.status)}</div>
+        <p>${esc(x.detail)}</p>
+        ${x.action ? `<p class="act"><b>What we did.</b> ${esc(x.action)}</p>` : ''}
+      </article>`).join('') || '<p class="muted">No consistency tests recorded.</p>';
+  }
+
+  renderTree(); renderRT(); renderHyp(); renderFindings(); renderXM();
+});
+</script>
+</body>
+</html>

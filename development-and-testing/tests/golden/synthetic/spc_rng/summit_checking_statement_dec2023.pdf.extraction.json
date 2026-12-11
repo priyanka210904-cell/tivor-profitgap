@@ -1,0 +1,3869 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "summit_checking_statement_dec2023",
+ "file_sha256": "eb0f73ea17dec3242e7614450d4738821e5b0591ad2862cdef2feef8b5193a8a",
+ "doc": "summit_checking_statement_dec2023.pdf",
+ "status": "extracted",
+ "doc_type": "bank_statement",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:pdfminer",
+  "engine_version": "20260107",
+  "recipe": "R-syn-sectioned-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231214 CO Entry Descr:Sq231214Sec:CCD",
+    "amount": "978.06",
+    "description#2": "Trace#:399482331069159 Eed:231215 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "2331069159Tc"
+   },
+   "cells": {
+    "date": "C000047",
+    "description": "C000048",
+    "amount": "C000049",
+    "description#2": "C000050",
+    "description#3": "C000051"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231214 CO Entry Descr:Sq231214Sec:CCD Trace#:399482331069159 Eed:231215 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 2331069159Tc",
+   "amount": "978.06",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000047",
+    "C000048",
+    "C000049",
+    "C000050",
+    "C000051"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:231215 CO Entry Descr:Ach Pmt",
+    "amount": "4,313.94",
+    "description#2": "Sec:CCD Trace#:474591612352378 Eed:231215 Ind ID:Inv23563 Ind Name:Harbor and Pine Provisi Trn:",
+    "description#3": "1612352378Tc"
+   },
+   "cells": {
+    "date": "C000052",
+    "description": "C000053",
+    "amount": "C000054",
+    "description#2": "C000055",
+    "description#3": "C000056"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:231215 CO Entry Descr:Ach Pmt Sec:CCD Trace#:474591612352378 Eed:231215 Ind ID:Inv23563 Ind Name:Harbor and Pine Provisi Trn: 1612352378Tc",
+   "amount": "4313.94",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000052",
+    "C000053",
+    "C000054",
+    "C000055",
+    "C000056"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 33,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Remote Online Deposit 5",
+    "amount": "484.90"
+   },
+   "cells": {
+    "date": "C000057",
+    "description": "C000058",
+    "amount": "C000059"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Remote Online Deposit 5",
+   "amount": "484.90",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000057",
+    "C000058",
+    "C000059"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/18",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231215 CO Entry Descr:Sq231215Sec:CCD",
+    "amount": "1,746.04",
+    "description#2": "Trace#:883627840294212 Eed:231218 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "7840294212Tc"
+   },
+   "cells": {
+    "date": "C000060",
+    "description": "C000061",
+    "amount": "C000062",
+    "description#2": "C000063",
+    "description#3": "C000064"
+   },
+   "flags": [],
+   "date": "2023-12-18",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231215 CO Entry Descr:Sq231215Sec:CCD Trace#:883627840294212 Eed:231218 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7840294212Tc",
+   "amount": "1746.04",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000060",
+    "C000061",
+    "C000062",
+    "C000063",
+    "C000064"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/19",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231218 CO Entry Descr:Sq231218Sec:CCD",
+    "amount": "1,685.24",
+    "description#2": "Trace#:615030916103746 Eed:231219 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "0916103746Tc"
+   },
+   "cells": {
+    "date": "C000065",
+    "description": "C000066",
+    "amount": "C000067",
+    "description#2": "C000068",
+    "description#3": "C000069"
+   },
+   "flags": [],
+   "date": "2023-12-19",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231218 CO Entry Descr:Sq231218Sec:CCD Trace#:615030916103746 Eed:231219 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0916103746Tc",
+   "amount": "1685.24",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000065",
+    "C000066",
+    "C000067",
+    "C000068",
+    "C000069"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/20",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231219 CO Entry Descr:Sq231219Sec:CCD",
+    "amount": "553.91",
+    "description#2": "Trace#:421374483703997 Eed:231220 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "4483703997Tc"
+   },
+   "cells": {
+    "date": "C000070",
+    "description": "C000071",
+    "amount": "C000072",
+    "description#2": "C000073",
+    "description#3": "C000074"
+   },
+   "flags": [],
+   "date": "2023-12-20",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231219 CO Entry Descr:Sq231219Sec:CCD Trace#:421374483703997 Eed:231220 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 4483703997Tc",
+   "amount": "553.91",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000070",
+    "C000071",
+    "C000072",
+    "C000073",
+    "C000074"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/20",
+    "description": "Remote Online Deposit 3",
+    "amount": "857.43"
+   },
+   "cells": {
+    "date": "C000075",
+    "description": "C000076",
+    "amount": "C000077"
+   },
+   "flags": [],
+   "date": "2023-12-20",
+   "description": "Remote Online Deposit 3",
+   "amount": "857.43",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000075",
+    "C000076",
+    "C000077"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/21",
+    "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:231221 CO Entry Descr:Ach",
+    "amount": "3,787.10",
+    "description#2": "Pmt Sec:CCD Trace#:859968682022101 Eed:231221 Ind ID:Inv23953 Ind Name:Harbor and Pine Provisi",
+    "description#3": "Trn: 8682022101Tc"
+   },
+   "cells": {
+    "date": "C000078",
+    "description": "C000079",
+    "amount": "C000080",
+    "description#2": "C000081",
+    "description#3": "C000082"
+   },
+   "flags": [],
+   "date": "2023-12-21",
+   "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:231221 CO Entry Descr:Ach Pmt Sec:CCD Trace#:859968682022101 Eed:231221 Ind ID:Inv23953 Ind Name:Harbor and Pine Provisi Trn: 8682022101Tc",
+   "amount": "3787.10",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000078",
+    "C000079",
+    "C000080",
+    "C000081",
+    "C000082"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/22",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231221 CO Entry Descr:Sq231221Sec:CCD",
+    "amount": "850.66",
+    "description#2": "Trace#:330550725227939 Eed:231222 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "0725227939Tc"
+   },
+   "cells": {
+    "date": "C000083",
+    "description": "C000084",
+    "amount": "C000085",
+    "description#2": "C000086",
+    "description#3": "C000087"
+   },
+   "flags": [],
+   "date": "2023-12-22",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231221 CO Entry Descr:Sq231221Sec:CCD Trace#:330550725227939 Eed:231222 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0725227939Tc",
+   "amount": "850.66",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000083",
+    "C000084",
+    "C000085",
+    "C000086",
+    "C000087"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/27",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231226 CO Entry Descr:Sq231226Sec:CCD",
+    "amount": "2,401.71",
+    "description#2": "Trace#:637599754097156 Eed:231227 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "9754097156Tc"
+   },
+   "cells": {
+    "date": "C000088",
+    "description": "C000089",
+    "amount": "C000090",
+    "description#2": "C000091",
+    "description#3": "C000092"
+   },
+   "flags": [],
+   "date": "2023-12-27",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231226 CO Entry Descr:Sq231226Sec:CCD Trace#:637599754097156 Eed:231227 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 9754097156Tc",
+   "amount": "2401.71",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000088",
+    "C000089",
+    "C000090",
+    "C000091",
+    "C000092"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 53,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/28",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231227 CO Entry Descr:Sq231227Sec:CCD",
+    "amount": "2,239.03",
+    "description#2": "Trace#:173413266476486 Eed:231228 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "3266476486Tc"
+   },
+   "cells": {
+    "date": "C000093",
+    "description": "C000094",
+    "amount": "C000095",
+    "description#2": "C000096",
+    "description#3": "C000097"
+   },
+   "flags": [],
+   "date": "2023-12-28",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231227 CO Entry Descr:Sq231227Sec:CCD Trace#:173413266476486 Eed:231228 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3266476486Tc",
+   "amount": "2239.03",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000093",
+    "C000094",
+    "C000095",
+    "C000096",
+    "C000097"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 56,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/28",
+    "description": "Fedwire Credit Via: Northeast Coastal Bank/011302591 B/O: Lobster Shack Restaurant Group Portland",
+    "amount": "8,750.00",
+    "description#2": "ME 04101 Ref: Summit Nyc/Ctr/Bnf=Harbor & Pine Provisions LLC Portland ME Imad:",
+    "description#3": "1228Mmqfmp2N004417 Trn: 2208771362Ff"
+   },
+   "cells": {
+    "date": "C000098",
+    "description": "C000099",
+    "amount": "C000100",
+    "description#2": "C000101",
+    "description#3": "C000102"
+   },
+   "flags": [],
+   "date": "2023-12-28",
+   "description": "Fedwire Credit Via: Northeast Coastal Bank/011302591 B/O: Lobster Shack Restaurant Group Portland ME 04101 Ref: Summit Nyc/Ctr/Bnf=Harbor & Pine Provisions LLC Portland ME Imad: 1228Mmqfmp2N004417 Trn: 2208771362Ff",
+   "amount": "8750.00",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000098",
+    "C000099",
+    "C000100",
+    "C000101",
+    "C000102"
+   ]
+  },
+  {
+   "record_id": "R-0013",
+   "seq": 13,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/29",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231228 CO Entry Descr:Sq231228Sec:CCD",
+    "amount": "2,008.96",
+    "description#2": "Trace#:635603720609401 Eed:231229 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "3720609401Tc"
+   },
+   "cells": {
+    "date": "C000114",
+    "description": "C000115",
+    "amount": "C000116",
+    "description#2": "C000117",
+    "description#3": "C000118"
+   },
+   "flags": [],
+   "date": "2023-12-29",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:231228 CO Entry Descr:Sq231228Sec:CCD Trace#:635603720609401 Eed:231229 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3720609401Tc",
+   "amount": "2008.96",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000114",
+    "C000115",
+    "C000116",
+    "C000117",
+    "C000118"
+   ]
+  },
+  {
+   "record_id": "R-0014",
+   "seq": 14,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240101 CO Entry Descr:Sq240101Sec:CCD",
+    "amount": "977.24",
+    "description#2": "Trace#:291716339097156 Eed:240102 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "6339097156Tc"
+   },
+   "cells": {
+    "date": "C000119",
+    "description": "C000120",
+    "amount": "C000121",
+    "description#2": "C000122",
+    "description#3": "C000123"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240101 CO Entry Descr:Sq240101Sec:CCD Trace#:291716339097156 Eed:240102 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 6339097156Tc",
+   "amount": "977.24",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000119",
+    "C000120",
+    "C000121",
+    "C000122",
+    "C000123"
+   ]
+  },
+  {
+   "record_id": "R-0015",
+   "seq": 15,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 14,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240102 CO Entry Descr:Ach",
+    "amount": "2,076.00",
+    "description#2": "Pmt Sec:CCD Trace#:043628823522342 Eed:240102 Ind ID:Inv23984 Ind Name:Harbor and Pine Provisi",
+    "description#3": "Trn: 8823522342Tc"
+   },
+   "cells": {
+    "date": "C000124",
+    "description": "C000125",
+    "amount": "C000126",
+    "description#2": "C000127",
+    "description#3": "C000128"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240102 CO Entry Descr:Ach Pmt Sec:CCD Trace#:043628823522342 Eed:240102 Ind ID:Inv23984 Ind Name:Harbor and Pine Provisi Trn: 8823522342Tc",
+   "amount": "2076.00",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000124",
+    "C000125",
+    "C000126",
+    "C000127",
+    "C000128"
+   ]
+  },
+  {
+   "record_id": "R-0016",
+   "seq": 16,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Remote Online Deposit 1",
+    "amount": "1,649.97"
+   },
+   "cells": {
+    "date": "C000129",
+    "description": "C000130",
+    "amount": "C000131"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Remote Online Deposit 1",
+   "amount": "1649.97",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000129",
+    "C000130",
+    "C000131"
+   ]
+  },
+  {
+   "record_id": "R-0017",
+   "seq": 17,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 18,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/03",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240102 CO Entry Descr:Sq240102Sec:CCD",
+    "amount": "960.97",
+    "description#2": "Trace#:445150879175486 Eed:240103 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "0879175486Tc"
+   },
+   "cells": {
+    "date": "C000132",
+    "description": "C000133",
+    "amount": "C000134",
+    "description#2": "C000135",
+    "description#3": "C000136"
+   },
+   "flags": [],
+   "date": "2024-01-03",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240102 CO Entry Descr:Sq240102Sec:CCD Trace#:445150879175486 Eed:240103 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 0879175486Tc",
+   "amount": "960.97",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000132",
+    "C000133",
+    "C000134",
+    "C000135",
+    "C000136"
+   ]
+  },
+  {
+   "record_id": "R-0018",
+   "seq": 18,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 21,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/03",
+    "description": "Orig CO Name:Kennebec Natural Foods Orig ID:3301958824 Desc Date:240103 CO Entry Descr:Ach Pmt",
+    "amount": "4,187.28",
+    "description#2": "Sec:CCD Trace#:758511097416613 Eed:240103 Ind ID:Inv23622 Ind Name:Harbor and Pine Provisi Trn:",
+    "description#3": "1097416613Tc"
+   },
+   "cells": {
+    "date": "C000137",
+    "description": "C000138",
+    "amount": "C000139",
+    "description#2": "C000140",
+    "description#3": "C000141"
+   },
+   "flags": [],
+   "date": "2024-01-03",
+   "description": "Orig CO Name:Kennebec Natural Foods Orig ID:3301958824 Desc Date:240103 CO Entry Descr:Ach Pmt Sec:CCD Trace#:758511097416613 Eed:240103 Ind ID:Inv23622 Ind Name:Harbor and Pine Provisi Trn: 1097416613Tc",
+   "amount": "4187.28",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000137",
+    "C000138",
+    "C000139",
+    "C000140",
+    "C000141"
+   ]
+  },
+  {
+   "record_id": "R-0019",
+   "seq": 19,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/04",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240103 CO Entry Descr:Sq240103Sec:CCD",
+    "amount": "2,269.07",
+    "description#2": "Trace#:955875950659310 Eed:240104 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "5950659310Tc"
+   },
+   "cells": {
+    "date": "C000142",
+    "description": "C000143",
+    "amount": "C000144",
+    "description#2": "C000145",
+    "description#3": "C000146"
+   },
+   "flags": [],
+   "date": "2024-01-04",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240103 CO Entry Descr:Sq240103Sec:CCD Trace#:955875950659310 Eed:240104 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 5950659310Tc",
+   "amount": "2269.07",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000142",
+    "C000143",
+    "C000144",
+    "C000145",
+    "C000146"
+   ]
+  },
+  {
+   "record_id": "R-0020",
+   "seq": 20,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/05",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240104 CO Entry Descr:Sq240104Sec:CCD",
+    "amount": "2,210.73",
+    "description#2": "Trace#:930377942100644 Eed:240105 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "7942100644Tc"
+   },
+   "cells": {
+    "date": "C000147",
+    "description": "C000148",
+    "amount": "C000149",
+    "description#2": "C000150",
+    "description#3": "C000151"
+   },
+   "flags": [],
+   "date": "2024-01-05",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240104 CO Entry Descr:Sq240104Sec:CCD Trace#:930377942100644 Eed:240105 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7942100644Tc",
+   "amount": "2210.73",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000147",
+    "C000148",
+    "C000149",
+    "C000150",
+    "C000151"
+   ]
+  },
+  {
+   "record_id": "R-0021",
+   "seq": 21,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/05",
+    "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240105 CO Entry Descr:Ach",
+    "amount": "5,087.98",
+    "description#2": "Pmt Sec:CCD Trace#:644027544677867 Eed:240105 Ind ID:Inv23845 Ind Name:Harbor and Pine Provisi",
+    "description#3": "Trn: 7544677867Tc"
+   },
+   "cells": {
+    "date": "C000152",
+    "description": "C000153",
+    "amount": "C000154",
+    "description#2": "C000155",
+    "description#3": "C000156"
+   },
+   "flags": [],
+   "date": "2024-01-05",
+   "description": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240105 CO Entry Descr:Ach Pmt Sec:CCD Trace#:644027544677867 Eed:240105 Ind ID:Inv23845 Ind Name:Harbor and Pine Provisi Trn: 7544677867Tc",
+   "amount": "5087.98",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000152",
+    "C000153",
+    "C000154",
+    "C000155",
+    "C000156"
+   ]
+  },
+  {
+   "record_id": "R-0022",
+   "seq": 22,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 33,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/08",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240105 CO Entry Descr:Sq240105Sec:CCD",
+    "amount": "998.36",
+    "description#2": "Trace#:562365286112851 Eed:240108 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "5286112851Tc"
+   },
+   "cells": {
+    "date": "C000157",
+    "description": "C000158",
+    "amount": "C000159",
+    "description#2": "C000160",
+    "description#3": "C000161"
+   },
+   "flags": [],
+   "date": "2024-01-08",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240105 CO Entry Descr:Sq240105Sec:CCD Trace#:562365286112851 Eed:240108 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 5286112851Tc",
+   "amount": "998.36",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000157",
+    "C000158",
+    "C000159",
+    "C000160",
+    "C000161"
+   ]
+  },
+  {
+   "record_id": "R-0023",
+   "seq": 23,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240108 CO Entry Descr:Sq240108Sec:CCD",
+    "amount": "386.91",
+    "description#2": "Trace#:997747721590181 Eed:240109 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "7721590181Tc"
+   },
+   "cells": {
+    "date": "C000162",
+    "description": "C000163",
+    "amount": "C000164",
+    "description#2": "C000165",
+    "description#3": "C000166"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240108 CO Entry Descr:Sq240108Sec:CCD Trace#:997747721590181 Eed:240109 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7721590181Tc",
+   "amount": "386.91",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000162",
+    "C000163",
+    "C000164",
+    "C000165",
+    "C000166"
+   ]
+  },
+  {
+   "record_id": "R-0024",
+   "seq": 24,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 39,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:240109 CO Entry Descr:Ach Pmt",
+    "amount": "4,745.60",
+    "description#2": "Sec:CCD Trace#:875439407288048 Eed:240109 Ind ID:Inv23801 Ind Name:Harbor and Pine Provisi Trn:",
+    "description#3": "9407288048Tc"
+   },
+   "cells": {
+    "date": "C000167",
+    "description": "C000168",
+    "amount": "C000169",
+    "description#2": "C000170",
+    "description#3": "C000171"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:240109 CO Entry Descr:Ach Pmt Sec:CCD Trace#:875439407288048 Eed:240109 Ind ID:Inv23801 Ind Name:Harbor and Pine Provisi Trn: 9407288048Tc",
+   "amount": "4745.60",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000167",
+    "C000168",
+    "C000169",
+    "C000170",
+    "C000171"
+   ]
+  },
+  {
+   "record_id": "R-0025",
+   "seq": 25,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/10",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240109 CO Entry Descr:Sq240109Sec:CCD",
+    "amount": "771.86",
+    "description#2": "Trace#:512291169251740 Eed:240110 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "1169251740Tc"
+   },
+   "cells": {
+    "date": "C000172",
+    "description": "C000173",
+    "amount": "C000174",
+    "description#2": "C000175",
+    "description#3": "C000176"
+   },
+   "flags": [],
+   "date": "2024-01-10",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240109 CO Entry Descr:Sq240109Sec:CCD Trace#:512291169251740 Eed:240110 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 1169251740Tc",
+   "amount": "771.86",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000172",
+    "C000173",
+    "C000174",
+    "C000175",
+    "C000176"
+   ]
+  },
+  {
+   "record_id": "R-0026",
+   "seq": 26,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 45,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/11",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240110 CO Entry Descr:Sq240110Sec:CCD",
+    "amount": "1,947.75",
+    "description#2": "Trace#:732876248308266 Eed:240111 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "6248308266Tc"
+   },
+   "cells": {
+    "date": "C000177",
+    "description": "C000178",
+    "amount": "C000179",
+    "description#2": "C000180",
+    "description#3": "C000181"
+   },
+   "flags": [],
+   "date": "2024-01-11",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240110 CO Entry Descr:Sq240110Sec:CCD Trace#:732876248308266 Eed:240111 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 6248308266Tc",
+   "amount": "1947.75",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000177",
+    "C000178",
+    "C000179",
+    "C000180",
+    "C000181"
+   ]
+  },
+  {
+   "record_id": "R-0027",
+   "seq": 27,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 48,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/12",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240111 CO Entry Descr:Sq240111Sec:CCD",
+    "amount": "1,436.82",
+    "description#2": "Trace#:805049133072299 Eed:240112 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "9133072299Tc"
+   },
+   "cells": {
+    "date": "C000182",
+    "description": "C000183",
+    "amount": "C000184",
+    "description#2": "C000185",
+    "description#3": "C000186"
+   },
+   "flags": [],
+   "date": "2024-01-12",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240111 CO Entry Descr:Sq240111Sec:CCD Trace#:805049133072299 Eed:240112 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 9133072299Tc",
+   "amount": "1436.82",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000182",
+    "C000183",
+    "C000184",
+    "C000185",
+    "C000186"
+   ]
+  },
+  {
+   "record_id": "R-0028",
+   "seq": 28,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 51,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/16",
+    "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240115 CO Entry Descr:Sq240115Sec:CCD",
+    "amount": "1,692.50",
+    "description#2": "Trace#:088733056233538 Eed:240116 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "3056233538Tc"
+   },
+   "cells": {
+    "date": "C000187",
+    "description": "C000188",
+    "amount": "C000189",
+    "description#2": "C000190",
+    "description#3": "C000191"
+   },
+   "flags": [],
+   "date": "2024-01-16",
+   "description": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240115 CO Entry Descr:Sq240115Sec:CCD Trace#:088733056233538 Eed:240116 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 3056233538Tc",
+   "amount": "1692.50",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000187",
+    "C000188",
+    "C000189",
+    "C000190",
+    "C000191"
+   ]
+  },
+  {
+   "record_id": "R-0029",
+   "seq": 29,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 54,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/16",
+    "description": "Orig CO Name:Granite State Market LLC Orig ID:2026441190 Desc Date:240116 CO Entry Descr:Ach",
+    "amount": "5,372.88",
+    "description#2": "Pmt Sec:CCD Trace#:225749223476515 Eed:240116 Ind ID:Inv23644 Ind Name:Harbor and Pine Provisi",
+    "description#3": "Trn: 9223476515Tc"
+   },
+   "cells": {
+    "date": "C000192",
+    "description": "C000193",
+    "amount": "C000194",
+    "description#2": "C000195",
+    "description#3": "C000196"
+   },
+   "flags": [],
+   "date": "2024-01-16",
+   "description": "Orig CO Name:Granite State Market LLC Orig ID:2026441190 Desc Date:240116 CO Entry Descr:Ach Pmt Sec:CCD Trace#:225749223476515 Eed:240116 Ind ID:Inv23644 Ind Name:Harbor and Pine Provisi Trn: 9223476515Tc",
+   "amount": "5372.88",
+   "group": "deposits_and_additions",
+   "inventory_ids": [
+    "C000192",
+    "C000193",
+    "C000194",
+    "C000195",
+    "C000196"
+   ]
+  },
+  {
+   "record_id": "R-0030",
+   "seq": 30,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 60,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1042 ^",
+    "date": "01/10",
+    "amount": "2,594.40"
+   },
+   "cells": {
+    "check_number": "C000204",
+    "date": "C000205",
+    "amount": "C000206"
+   },
+   "flags": [],
+   "check_number": "1042",
+   "description": null,
+   "date": "2024-01-10",
+   "amount": "-2594.40",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000204",
+    "C000205",
+    "C000206"
+   ]
+  },
+  {
+   "record_id": "R-0031",
+   "seq": 31,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 61,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1044 * ^",
+    "date": "01/10",
+    "amount": "681.59"
+   },
+   "cells": {
+    "check_number": "C000207",
+    "date": "C000208",
+    "amount": "C000209"
+   },
+   "flags": [],
+   "check_number": "1044",
+   "description": null,
+   "date": "2024-01-10",
+   "amount": "-681.59",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000207",
+    "C000208",
+    "C000209"
+   ]
+  },
+  {
+   "record_id": "R-0032",
+   "seq": 32,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 62,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1045 ^",
+    "date": "01/09",
+    "amount": "2,270.02"
+   },
+   "cells": {
+    "check_number": "C000210",
+    "date": "C000211",
+    "amount": "C000212"
+   },
+   "flags": [],
+   "check_number": "1045",
+   "description": null,
+   "date": "2024-01-09",
+   "amount": "-2270.02",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000210",
+    "C000211",
+    "C000212"
+   ]
+  },
+  {
+   "record_id": "R-0033",
+   "seq": 33,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 63,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1046 ^",
+    "date": "12/28",
+    "amount": "386.87"
+   },
+   "cells": {
+    "check_number": "C000213",
+    "date": "C000214",
+    "amount": "C000215"
+   },
+   "flags": [],
+   "check_number": "1046",
+   "description": null,
+   "date": "2023-12-28",
+   "amount": "-386.87",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000213",
+    "C000214",
+    "C000215"
+   ]
+  },
+  {
+   "record_id": "R-0034",
+   "seq": 34,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1047 ^",
+    "date": "01/10",
+    "amount": "2,071.83"
+   },
+   "cells": {
+    "check_number": "C000228",
+    "date": "C000229",
+    "amount": "C000230"
+   },
+   "flags": [],
+   "check_number": "1047",
+   "description": null,
+   "date": "2024-01-10",
+   "amount": "-2071.83",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000228",
+    "C000229",
+    "C000230"
+   ]
+  },
+  {
+   "record_id": "R-0035",
+   "seq": 35,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1048 ^",
+    "date": "01/09",
+    "amount": "966.40"
+   },
+   "cells": {
+    "check_number": "C000231",
+    "date": "C000232",
+    "amount": "C000233"
+   },
+   "flags": [],
+   "check_number": "1048",
+   "description": null,
+   "date": "2024-01-09",
+   "amount": "-966.40",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000231",
+    "C000232",
+    "C000233"
+   ]
+  },
+  {
+   "record_id": "R-0036",
+   "seq": 36,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 10,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1051 * ^",
+    "date": "12/28",
+    "amount": "3,739.66"
+   },
+   "cells": {
+    "check_number": "C000234",
+    "date": "C000235",
+    "amount": "C000236"
+   },
+   "flags": [],
+   "check_number": "1051",
+   "description": null,
+   "date": "2023-12-28",
+   "amount": "-3739.66",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000234",
+    "C000235",
+    "C000236"
+   ]
+  },
+  {
+   "record_id": "R-0037",
+   "seq": 37,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1052 ^",
+    "date": "12/20",
+    "amount": "3,122.97"
+   },
+   "cells": {
+    "check_number": "C000237",
+    "date": "C000238",
+    "amount": "C000239"
+   },
+   "flags": [],
+   "check_number": "1052",
+   "description": null,
+   "date": "2023-12-20",
+   "amount": "-3122.97",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000237",
+    "C000238",
+    "C000239"
+   ]
+  },
+  {
+   "record_id": "R-0038",
+   "seq": 38,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 12,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1053 ^",
+    "date": "01/09",
+    "amount": "604.67"
+   },
+   "cells": {
+    "check_number": "C000240",
+    "date": "C000241",
+    "amount": "C000242"
+   },
+   "flags": [],
+   "check_number": "1053",
+   "description": null,
+   "date": "2024-01-09",
+   "amount": "-604.67",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000240",
+    "C000241",
+    "C000242"
+   ]
+  },
+  {
+   "record_id": "R-0039",
+   "seq": 39,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1054 ^",
+    "date": "01/16",
+    "amount": "3,602.53"
+   },
+   "cells": {
+    "check_number": "C000243",
+    "date": "C000244",
+    "amount": "C000245"
+   },
+   "flags": [],
+   "check_number": "1054",
+   "description": null,
+   "date": "2024-01-16",
+   "amount": "-3602.53",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000243",
+    "C000244",
+    "C000245"
+   ]
+  },
+  {
+   "record_id": "R-0040",
+   "seq": 40,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 14,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1057 * ^",
+    "date": "01/03",
+    "amount": "214.40"
+   },
+   "cells": {
+    "check_number": "C000246",
+    "date": "C000247",
+    "amount": "C000248"
+   },
+   "flags": [],
+   "check_number": "1057",
+   "description": null,
+   "date": "2024-01-03",
+   "amount": "-214.40",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000246",
+    "C000247",
+    "C000248"
+   ]
+  },
+  {
+   "record_id": "R-0041",
+   "seq": 41,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1060 * ^",
+    "date": "12/22",
+    "amount": "797.51"
+   },
+   "cells": {
+    "check_number": "C000249",
+    "date": "C000250",
+    "amount": "C000251"
+   },
+   "flags": [],
+   "check_number": "1060",
+   "description": null,
+   "date": "2023-12-22",
+   "amount": "-797.51",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000249",
+    "C000250",
+    "C000251"
+   ]
+  },
+  {
+   "record_id": "R-0042",
+   "seq": 42,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 16,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1062 * ^",
+    "date": "01/08",
+    "amount": "2,534.22"
+   },
+   "cells": {
+    "check_number": "C000252",
+    "date": "C000253",
+    "amount": "C000254"
+   },
+   "flags": [],
+   "check_number": "1062",
+   "description": null,
+   "date": "2024-01-08",
+   "amount": "-2534.22",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000252",
+    "C000253",
+    "C000254"
+   ]
+  },
+  {
+   "record_id": "R-0043",
+   "seq": 43,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "check_number": "1063 ^",
+    "date": "01/04",
+    "amount": "3,438.08"
+   },
+   "cells": {
+    "check_number": "C000255",
+    "date": "C000256",
+    "amount": "C000257"
+   },
+   "flags": [],
+   "check_number": "1063",
+   "description": null,
+   "date": "2024-01-04",
+   "amount": "-3438.08",
+   "group": "checks_paid",
+   "inventory_ids": [
+    "C000255",
+    "C000256",
+    "C000257"
+   ]
+  },
+  {
+   "record_id": "R-0044",
+   "seq": 44,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 23,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Card Purchase 12/14 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+    "amount": "274.30"
+   },
+   "cells": {
+    "date": "C000266",
+    "description": "C000267",
+    "amount": "C000268"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Card Purchase 12/14 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+   "amount": "-274.30",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000266",
+    "C000267",
+    "C000268"
+   ]
+  },
+  {
+   "record_id": "R-0045",
+   "seq": 45,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Card Purchase 12/13 Restaurant Depot 207-883-3300 ME Card 4417",
+    "amount": "220.68"
+   },
+   "cells": {
+    "date": "C000269",
+    "description": "C000270",
+    "amount": "C000271"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Card Purchase 12/13 Restaurant Depot 207-883-3300 ME Card 4417",
+   "amount": "-220.68",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000269",
+    "C000270",
+    "C000271"
+   ]
+  },
+  {
+   "record_id": "R-0046",
+   "seq": 46,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/15",
+    "description": "Card Purchase 12/13 Sunoco 0412 3301 Falmouth ME Card 4417",
+    "amount": "518.13"
+   },
+   "cells": {
+    "date": "C000272",
+    "description": "C000273",
+    "amount": "C000274"
+   },
+   "flags": [],
+   "date": "2023-12-15",
+   "description": "Card Purchase 12/13 Sunoco 0412 3301 Falmouth ME Card 4417",
+   "amount": "-518.13",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000272",
+    "C000273",
+    "C000274"
+   ]
+  },
+  {
+   "record_id": "R-0047",
+   "seq": 47,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 26,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/18",
+    "description": "Card Purchase 12/17 Sunoco 0412 3301 Falmouth ME Card 4417",
+    "amount": "250.19"
+   },
+   "cells": {
+    "date": "C000275",
+    "description": "C000276",
+    "amount": "C000277"
+   },
+   "flags": [],
+   "date": "2023-12-18",
+   "description": "Card Purchase 12/17 Sunoco 0412 3301 Falmouth ME Card 4417",
+   "amount": "-250.19",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000275",
+    "C000276",
+    "C000277"
+   ]
+  },
+  {
+   "record_id": "R-0048",
+   "seq": 48,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/18",
+    "description": "Card Purchase 12/15 Usps PO 2246800101 Portland ME Card 4417",
+    "amount": "234.55"
+   },
+   "cells": {
+    "date": "C000278",
+    "description": "C000279",
+    "amount": "C000280"
+   },
+   "flags": [],
+   "date": "2023-12-18",
+   "description": "Card Purchase 12/15 Usps PO 2246800101 Portland ME Card 4417",
+   "amount": "-234.55",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000278",
+    "C000279",
+    "C000280"
+   ]
+  },
+  {
+   "record_id": "R-0049",
+   "seq": 49,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 28,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/18",
+    "description": "Orig CO Name:Acadia Mutual Ins Orig ID:3041287760 Desc Date:231218 CO Entry Descr:Premium",
+    "amount": "642.12",
+    "description#2": "Sec:PPD Trace#:930752222346668 Eed:231218 Ind ID:Pol88213 Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "2222346668Tc"
+   },
+   "cells": {
+    "date": "C000281",
+    "description": "C000282",
+    "amount": "C000283",
+    "description#2": "C000284",
+    "description#3": "C000285"
+   },
+   "flags": [],
+   "date": "2023-12-18",
+   "description": "Orig CO Name:Acadia Mutual Ins Orig ID:3041287760 Desc Date:231218 CO Entry Descr:Premium Sec:PPD Trace#:930752222346668 Eed:231218 Ind ID:Pol88213 Ind Name:Harbor & Pine Provisions Trn: 2222346668Tc",
+   "amount": "-642.12",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000281",
+    "C000282",
+    "C000283",
+    "C000284",
+    "C000285"
+   ]
+  },
+  {
+   "record_id": "R-0050",
+   "seq": 50,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 31,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/19",
+    "description": "Card Purchase 12/16 Home Depot #2402 Portland ME Card 4417",
+    "amount": "324.15"
+   },
+   "cells": {
+    "date": "C000286",
+    "description": "C000287",
+    "amount": "C000288"
+   },
+   "flags": [],
+   "date": "2023-12-19",
+   "description": "Card Purchase 12/16 Home Depot #2402 Portland ME Card 4417",
+   "amount": "-324.15",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000286",
+    "C000287",
+    "C000288"
+   ]
+  },
+  {
+   "record_id": "R-0051",
+   "seq": 51,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/19",
+    "description": "12/19 Online Payment 11223344556 To Central Maine Power",
+    "amount": "488.17"
+   },
+   "cells": {
+    "date": "C000289",
+    "description": "C000290",
+    "amount": "C000291"
+   },
+   "flags": [],
+   "date": "2023-12-19",
+   "description": "12/19 Online Payment 11223344556 To Central Maine Power",
+   "amount": "-488.17",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000289",
+    "C000290",
+    "C000291"
+   ]
+  },
+  {
+   "record_id": "R-0052",
+   "seq": 52,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 33,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/21",
+    "description": "Card Purchase 12/18 Webstaurantstore 717-392-7472 PA Card 4417",
+    "amount": "617.53"
+   },
+   "cells": {
+    "date": "C000292",
+    "description": "C000293",
+    "amount": "C000294"
+   },
+   "flags": [],
+   "date": "2023-12-21",
+   "description": "Card Purchase 12/18 Webstaurantstore 717-392-7472 PA Card 4417",
+   "amount": "-617.53",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000292",
+    "C000293",
+    "C000294"
+   ]
+  },
+  {
+   "record_id": "R-0053",
+   "seq": 53,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/21",
+    "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:231221 CO Entry Descr:Net Pay Sec:CCD",
+    "amount": "8,227.77",
+    "description#2": "Trace#:951542309338623 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "2309338623Tc"
+   },
+   "cells": {
+    "date": "C000295",
+    "description": "C000296",
+    "amount": "C000297",
+    "description#2": "C000298",
+    "description#3": "C000299"
+   },
+   "flags": [],
+   "date": "2023-12-21",
+   "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:231221 CO Entry Descr:Net Pay Sec:CCD Trace#:951542309338623 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 2309338623Tc",
+   "amount": "-8227.77",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000295",
+    "C000296",
+    "C000297",
+    "C000298",
+    "C000299"
+   ]
+  },
+  {
+   "record_id": "R-0054",
+   "seq": 54,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/21",
+    "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:231221 CO Entry Descr:Tax 551029 Sec:CCD",
+    "amount": "2,615.78",
+    "description#2": "Trace#:387606788406945 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "6788406945Tc"
+   },
+   "cells": {
+    "date": "C000300",
+    "description": "C000301",
+    "amount": "C000302",
+    "description#2": "C000303",
+    "description#3": "C000304"
+   },
+   "flags": [],
+   "date": "2023-12-21",
+   "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:231221 CO Entry Descr:Tax 551029 Sec:CCD Trace#:387606788406945 Eed:231221 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 6788406945Tc",
+   "amount": "-2615.78",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000300",
+    "C000301",
+    "C000302",
+    "C000303",
+    "C000304"
+   ]
+  },
+  {
+   "record_id": "R-0055",
+   "seq": 55,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/26",
+    "description": "Card Purchase 12/25 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+    "amount": "198.99"
+   },
+   "cells": {
+    "date": "C000305",
+    "description": "C000306",
+    "amount": "C000307"
+   },
+   "flags": [],
+   "date": "2023-12-26",
+   "description": "Card Purchase 12/25 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+   "amount": "-198.99",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000305",
+    "C000306",
+    "C000307"
+   ]
+  },
+  {
+   "record_id": "R-0056",
+   "seq": 56,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 41,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/26",
+    "description": "Card Purchase 12/23 Ups*1Z8842Rw03 800-742-5877 GA Card 4417",
+    "amount": "118.58"
+   },
+   "cells": {
+    "date": "C000308",
+    "description": "C000309",
+    "amount": "C000310"
+   },
+   "flags": [],
+   "date": "2023-12-26",
+   "description": "Card Purchase 12/23 Ups*1Z8842Rw03 800-742-5877 GA Card 4417",
+   "amount": "-118.58",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000308",
+    "C000309",
+    "C000310"
+   ]
+  },
+  {
+   "record_id": "R-0057",
+   "seq": 57,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/27",
+    "description": "Card Purchase 12/27 Coastal Spice Traders 207-761-4420 ME Card 4417",
+    "amount": "252.43"
+   },
+   "cells": {
+    "date": "C000311",
+    "description": "C000312",
+    "amount": "C000313"
+   },
+   "flags": [],
+   "date": "2023-12-27",
+   "description": "Card Purchase 12/27 Coastal Spice Traders 207-761-4420 ME Card 4417",
+   "amount": "-252.43",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000311",
+    "C000312",
+    "C000313"
+   ]
+  },
+  {
+   "record_id": "R-0058",
+   "seq": 58,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/27",
+    "description": "12/27 Online Payment 11223347310 To Unitil Gas Maine",
+    "amount": "372.05"
+   },
+   "cells": {
+    "date": "C000314",
+    "description": "C000315",
+    "amount": "C000316"
+   },
+   "flags": [],
+   "date": "2023-12-27",
+   "description": "12/27 Online Payment 11223347310 To Unitil Gas Maine",
+   "amount": "-372.05",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000314",
+    "C000315",
+    "C000316"
+   ]
+  },
+  {
+   "record_id": "R-0059",
+   "seq": 59,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/28",
+    "description": "Card Purchase 12/28 Usps PO 2246800101 Portland ME Card 4417",
+    "amount": "504.84"
+   },
+   "cells": {
+    "date": "C000317",
+    "description": "C000318",
+    "amount": "C000319"
+   },
+   "flags": [],
+   "date": "2023-12-28",
+   "description": "Card Purchase 12/28 Usps PO 2246800101 Portland ME Card 4417",
+   "amount": "-504.84",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000317",
+    "C000318",
+    "C000319"
+   ]
+  },
+  {
+   "record_id": "R-0060",
+   "seq": 60,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 45,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/29",
+    "description": "Card Purchase 12/26 Coastal Spice Traders 207-761-4420 ME Card 4417",
+    "amount": "788.20"
+   },
+   "cells": {
+    "date": "C000320",
+    "description": "C000321",
+    "amount": "C000322"
+   },
+   "flags": [],
+   "date": "2023-12-29",
+   "description": "Card Purchase 12/26 Coastal Spice Traders 207-761-4420 ME Card 4417",
+   "amount": "-788.20",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000320",
+    "C000321",
+    "C000322"
+   ]
+  },
+  {
+   "record_id": "R-0061",
+   "seq": 61,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 46,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/29",
+    "description": "Online Transfer To Sav ...4410 Transaction#: 19283746501 12/29",
+    "amount": "2,500.00"
+   },
+   "cells": {
+    "date": "C000323",
+    "description": "C000324",
+    "amount": "C000325"
+   },
+   "flags": [],
+   "date": "2023-12-29",
+   "description": "Online Transfer To Sav ...4410 Transaction#: 19283746501 12/29",
+   "amount": "-2500.00",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000323",
+    "C000324",
+    "C000325"
+   ]
+  },
+  {
+   "record_id": "R-0062",
+   "seq": 62,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Card Purchase 01/01 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+    "amount": "685.87"
+   },
+   "cells": {
+    "date": "C000326",
+    "description": "C000327",
+    "amount": "C000328"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Card Purchase 01/01 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+   "amount": "-685.87",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000326",
+    "C000327",
+    "C000328"
+   ]
+  },
+  {
+   "record_id": "R-0063",
+   "seq": 63,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 48,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Card Purchase 12/30 Restaurant Depot 207-883-3300 ME Card 4417",
+    "amount": "612.48"
+   },
+   "cells": {
+    "date": "C000329",
+    "description": "C000330",
+    "amount": "C000331"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Card Purchase 12/30 Restaurant Depot 207-883-3300 ME Card 4417",
+   "amount": "-612.48",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000329",
+    "C000330",
+    "C000331"
+   ]
+  },
+  {
+   "record_id": "R-0064",
+   "seq": 64,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 49,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Card Purchase 12/31 Sunoco 0412 3301 Falmouth ME Card 4417",
+    "amount": "68.37"
+   },
+   "cells": {
+    "date": "C000332",
+    "description": "C000333",
+    "amount": "C000334"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Card Purchase 12/31 Sunoco 0412 3301 Falmouth ME Card 4417",
+   "amount": "-68.37",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000332",
+    "C000333",
+    "C000334"
+   ]
+  },
+  {
+   "record_id": "R-0065",
+   "seq": 65,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/02",
+    "description": "Orig CO Name:Wharf Street Holdings Orig ID:1462209915 Desc Date:240101 CO Entry Descr:Rent",
+    "amount": "3,450.00",
+    "description#2": "Sec:PPD Trace#:783612566787589 Eed:240102 Ind ID:Unit 3B Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "2566787589Tc"
+   },
+   "cells": {
+    "date": "C000335",
+    "description": "C000336",
+    "amount": "C000337",
+    "description#2": "C000338",
+    "description#3": "C000339"
+   },
+   "flags": [],
+   "date": "2024-01-02",
+   "description": "Orig CO Name:Wharf Street Holdings Orig ID:1462209915 Desc Date:240101 CO Entry Descr:Rent Sec:PPD Trace#:783612566787589 Eed:240102 Ind ID:Unit 3B Ind Name:Harbor & Pine Provisions Trn: 2566787589Tc",
+   "amount": "-3450.00",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000335",
+    "C000336",
+    "C000337",
+    "C000338",
+    "C000339"
+   ]
+  },
+  {
+   "record_id": "R-0066",
+   "seq": 66,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 53,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/03",
+    "description": "Card Purchase 01/02 Restaurant Depot 207-883-3300 ME Card 4417",
+    "amount": "354.22"
+   },
+   "cells": {
+    "date": "C000340",
+    "description": "C000341",
+    "amount": "C000342"
+   },
+   "flags": [],
+   "date": "2024-01-03",
+   "description": "Card Purchase 01/02 Restaurant Depot 207-883-3300 ME Card 4417",
+   "amount": "-354.22",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000340",
+    "C000341",
+    "C000342"
+   ]
+  },
+  {
+   "record_id": "R-0067",
+   "seq": 67,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 54,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/03",
+    "description": "01/03 Online Payment 11223349021 To Portland Water District",
+    "amount": "214.60"
+   },
+   "cells": {
+    "date": "C000343",
+    "description": "C000344",
+    "amount": "C000345"
+   },
+   "flags": [],
+   "date": "2024-01-03",
+   "description": "01/03 Online Payment 11223349021 To Portland Water District",
+   "amount": "-214.60",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000343",
+    "C000344",
+    "C000345"
+   ]
+  },
+  {
+   "record_id": "R-0068",
+   "seq": 68,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 55,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/04",
+    "description": "Card Purchase 01/03 Staples 00117 South Portland ME Card 4417",
+    "amount": "686.12"
+   },
+   "cells": {
+    "date": "C000346",
+    "description": "C000347",
+    "amount": "C000348"
+   },
+   "flags": [],
+   "date": "2024-01-04",
+   "description": "Card Purchase 01/03 Staples 00117 South Portland ME Card 4417",
+   "amount": "-686.12",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000346",
+    "C000347",
+    "C000348"
+   ]
+  },
+  {
+   "record_id": "R-0069",
+   "seq": 69,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 56,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/04",
+    "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:240104 CO Entry Descr:Net Pay Sec:CCD",
+    "amount": "8,107.16",
+    "description#2": "Trace#:978794571912675 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "4571912675Tc"
+   },
+   "cells": {
+    "date": "C000349",
+    "description": "C000350",
+    "amount": "C000351",
+    "description#2": "C000352",
+    "description#3": "C000353"
+   },
+   "flags": [],
+   "date": "2024-01-04",
+   "description": "Orig CO Name:Gusto Orig ID:9138864001 Desc Date:240104 CO Entry Descr:Net Pay Sec:CCD Trace#:978794571912675 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 4571912675Tc",
+   "amount": "-8107.16",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000349",
+    "C000350",
+    "C000351",
+    "C000352",
+    "C000353"
+   ]
+  },
+  {
+   "record_id": "R-0070",
+   "seq": 70,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/04",
+    "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:240104 CO Entry Descr:Tax 551029 Sec:CCD",
+    "amount": "2,865.29",
+    "description#2": "Trace#:332936568126489 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn:",
+    "description#3": "6568126489Tc"
+   },
+   "cells": {
+    "date": "C000365",
+    "description": "C000366",
+    "amount": "C000367",
+    "description#2": "C000368",
+    "description#3": "C000369"
+   },
+   "flags": [],
+   "date": "2024-01-04",
+   "description": "Orig CO Name:Gusto Orig ID:9138864002 Desc Date:240104 CO Entry Descr:Tax 551029 Sec:CCD Trace#:332936568126489 Eed:240104 Ind ID:7Hx2K1Pq Ind Name:Harbor & Pine Provisions Trn: 6568126489Tc",
+   "amount": "-2865.29",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000365",
+    "C000366",
+    "C000367",
+    "C000368",
+    "C000369"
+   ]
+  },
+  {
+   "record_id": "R-0071",
+   "seq": 71,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/05",
+    "description": "Card Purchase 01/03 Home Depot #2402 Portland ME Card 4417",
+    "amount": "21.09"
+   },
+   "cells": {
+    "date": "C000370",
+    "description": "C000371",
+    "amount": "C000372"
+   },
+   "flags": [],
+   "date": "2024-01-05",
+   "description": "Card Purchase 01/03 Home Depot #2402 Portland ME Card 4417",
+   "amount": "-21.09",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000370",
+    "C000371",
+    "C000372"
+   ]
+  },
+  {
+   "record_id": "R-0072",
+   "seq": 72,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 12,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/05",
+    "description": "Card Purchase 01/03 Usps PO 2246800101 Portland ME Card 4417",
+    "amount": "87.50"
+   },
+   "cells": {
+    "date": "C000373",
+    "description": "C000374",
+    "amount": "C000375"
+   },
+   "flags": [],
+   "date": "2024-01-05",
+   "description": "Card Purchase 01/03 Usps PO 2246800101 Portland ME Card 4417",
+   "amount": "-87.50",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000373",
+    "C000374",
+    "C000375"
+   ]
+  },
+  {
+   "record_id": "R-0073",
+   "seq": 73,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/08",
+    "description": "Card Purchase 01/08 Usps PO 2246800101 Portland ME Card 4417",
+    "amount": "40.66"
+   },
+   "cells": {
+    "date": "C000376",
+    "description": "C000377",
+    "amount": "C000378"
+   },
+   "flags": [],
+   "date": "2024-01-08",
+   "description": "Card Purchase 01/08 Usps PO 2246800101 Portland ME Card 4417",
+   "amount": "-40.66",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000376",
+    "C000377",
+    "C000378"
+   ]
+  },
+  {
+   "record_id": "R-0074",
+   "seq": 74,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 14,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Card Purchase 01/08 Coastal Spice Traders 207-761-4420 ME Card 4417",
+    "amount": "205.57"
+   },
+   "cells": {
+    "date": "C000379",
+    "description": "C000380",
+    "amount": "C000381"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Card Purchase 01/08 Coastal Spice Traders 207-761-4420 ME Card 4417",
+   "amount": "-205.57",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000379",
+    "C000380",
+    "C000381"
+   ]
+  },
+  {
+   "record_id": "R-0075",
+   "seq": 75,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Card Purchase 01/06 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+    "amount": "203.60"
+   },
+   "cells": {
+    "date": "C000382",
+    "description": "C000383",
+    "amount": "C000384"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Card Purchase 01/06 Paypal *Mainejarco 402-935-7733 CA Card 4417",
+   "amount": "-203.60",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000382",
+    "C000383",
+    "C000384"
+   ]
+  },
+  {
+   "record_id": "R-0076",
+   "seq": 76,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 16,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Card Purchase 01/08 Staples 00117 South Portland ME Card 4417",
+    "amount": "82.31"
+   },
+   "cells": {
+    "date": "C000385",
+    "description": "C000386",
+    "amount": "C000387"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Card Purchase 01/08 Staples 00117 South Portland ME Card 4417",
+   "amount": "-82.31",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000385",
+    "C000386",
+    "C000387"
+   ]
+  },
+  {
+   "record_id": "R-0077",
+   "seq": 77,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Card Purchase 01/08 Home Depot #2402 Portland ME Card 4417",
+    "amount": "74.26"
+   },
+   "cells": {
+    "date": "C000388",
+    "description": "C000389",
+    "amount": "C000390"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Card Purchase 01/08 Home Depot #2402 Portland ME Card 4417",
+   "amount": "-74.26",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000388",
+    "C000389",
+    "C000390"
+   ]
+  },
+  {
+   "record_id": "R-0078",
+   "seq": 78,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 18,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/09",
+    "description": "Online Domestic Wire Transfer Via: Pinecrest Bk Nyc/026014471 A/C: Midcoast Glass Container Co",
+    "amount": "3,283.05",
+    "description#2": "Biddeford ME 04005 Ref: Inv 7781 Jar Lids Imad: 0109B1Qgc06C011284 Trn: 3319004009Es"
+   },
+   "cells": {
+    "date": "C000391",
+    "description": "C000392",
+    "amount": "C000393",
+    "description#2": "C000394"
+   },
+   "flags": [],
+   "date": "2024-01-09",
+   "description": "Online Domestic Wire Transfer Via: Pinecrest Bk Nyc/026014471 A/C: Midcoast Glass Container Co Biddeford ME 04005 Ref: Inv 7781 Jar Lids Imad: 0109B1Qgc06C011284 Trn: 3319004009Es",
+   "amount": "-3283.05",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000391",
+    "C000392",
+    "C000393",
+    "C000394"
+   ]
+  },
+  {
+   "record_id": "R-0079",
+   "seq": 79,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 20,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/10",
+    "description": "Card Purchase 01/09 Amzn Mktp US*R72Hk1 Amzn.Com/Bill WA Card 4417",
+    "amount": "289.45"
+   },
+   "cells": {
+    "date": "C000395",
+    "description": "C000396",
+    "amount": "C000397"
+   },
+   "flags": [],
+   "date": "2024-01-10",
+   "description": "Card Purchase 01/09 Amzn Mktp US*R72Hk1 Amzn.Com/Bill WA Card 4417",
+   "amount": "-289.45",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000395",
+    "C000396",
+    "C000397"
+   ]
+  },
+  {
+   "record_id": "R-0080",
+   "seq": 80,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 21,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/10",
+    "description": "01/10 Online Payment 11223351187 To Consolidated Communications",
+    "amount": "189.99"
+   },
+   "cells": {
+    "date": "C000398",
+    "description": "C000399",
+    "amount": "C000400"
+   },
+   "flags": [],
+   "date": "2024-01-10",
+   "description": "01/10 Online Payment 11223351187 To Consolidated Communications",
+   "amount": "-189.99",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000398",
+    "C000399",
+    "C000400"
+   ]
+  },
+  {
+   "record_id": "R-0081",
+   "seq": 81,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/11",
+    "description": "Card Purchase 01/09 Uline *Shipping Supply 800-295-5510 WI Card 4417",
+    "amount": "98.11"
+   },
+   "cells": {
+    "date": "C000401",
+    "description": "C000402",
+    "amount": "C000403"
+   },
+   "flags": [],
+   "date": "2024-01-11",
+   "description": "Card Purchase 01/09 Uline *Shipping Supply 800-295-5510 WI Card 4417",
+   "amount": "-98.11",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000401",
+    "C000402",
+    "C000403"
+   ]
+  },
+  {
+   "record_id": "R-0082",
+   "seq": 82,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 23,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/11",
+    "description": "Card Purchase 01/10 Sunoco 0412 3301 Falmouth ME Card 4417",
+    "amount": "90.37"
+   },
+   "cells": {
+    "date": "C000404",
+    "description": "C000405",
+    "amount": "C000406"
+   },
+   "flags": [],
+   "date": "2024-01-11",
+   "description": "Card Purchase 01/10 Sunoco 0412 3301 Falmouth ME Card 4417",
+   "amount": "-90.37",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000404",
+    "C000405",
+    "C000406"
+   ]
+  },
+  {
+   "record_id": "R-0083",
+   "seq": 83,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/12",
+    "description": "Online Transfer To Chk ...7726 Transaction#: 19402266718 01/12",
+    "amount": "1,200.00"
+   },
+   "cells": {
+    "date": "C000407",
+    "description": "C000408",
+    "amount": "C000409"
+   },
+   "flags": [],
+   "date": "2024-01-12",
+   "description": "Online Transfer To Chk ...7726 Transaction#: 19402266718 01/12",
+   "amount": "-1200.00",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000407",
+    "C000408",
+    "C000409"
+   ]
+  },
+  {
+   "record_id": "R-0084",
+   "seq": 84,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/16",
+    "description": "Orig CO Name:Me Revenue Svcs Orig ID:1016000081 Desc Date:240116 CO Entry Descr:Sales Tax",
+    "amount": "2,122.35",
+    "description#2": "Sec:CCD Trace#:378206687150805 Eed:240116 Ind ID:22781146 Ind Name:Harbor and Pine Provisions",
+    "description#3": "Trn: 6687150805Tc"
+   },
+   "cells": {
+    "date": "C000410",
+    "description": "C000411",
+    "amount": "C000412",
+    "description#2": "C000413",
+    "description#3": "C000414"
+   },
+   "flags": [],
+   "date": "2024-01-16",
+   "description": "Orig CO Name:Me Revenue Svcs Orig ID:1016000081 Desc Date:240116 CO Entry Descr:Sales Tax Sec:CCD Trace#:378206687150805 Eed:240116 Ind ID:22781146 Ind Name:Harbor and Pine Provisions Trn: 6687150805Tc",
+   "amount": "-2122.35",
+   "group": "electronic_withdrawals",
+   "inventory_ids": [
+    "C000410",
+    "C000411",
+    "C000412",
+    "C000413",
+    "C000414"
+   ]
+  },
+  {
+   "record_id": "R-0085",
+   "seq": 85,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 31,
+    "field": 1
+   },
+   "printed": {
+    "date": "12/28",
+    "description": "Domestic Incoming Wire Fee",
+    "amount": "15.00"
+   },
+   "cells": {
+    "date": "C000421",
+    "description": "C000422",
+    "amount": "C000423"
+   },
+   "flags": [],
+   "date": "2023-12-28",
+   "description": "Domestic Incoming Wire Fee",
+   "amount": "-15.00",
+   "group": "fees",
+   "inventory_ids": [
+    "C000421",
+    "C000422",
+    "C000423"
+   ]
+  },
+  {
+   "record_id": "R-0086",
+   "seq": 86,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "01/16",
+    "description": "Monthly Service Fee",
+    "amount": "15.00"
+   },
+   "cells": {
+    "date": "C000424",
+    "description": "C000425",
+    "amount": "C000426"
+   },
+   "flags": [],
+   "date": "2024-01-16",
+   "description": "Monthly Service Fee",
+   "amount": "-15.00",
+   "group": "fees",
+   "inventory_ids": [
+    "C000424",
+    "C000425",
+    "C000426"
+   ]
+  }
+ ],
+ "controls": {
+  "opening_balance": "8313.09",
+  "closing_balance": "4505.96",
+  "group_totals": {
+   "deposits_and_additions": "67428.90",
+   "checks_paid": "-27025.15",
+   "electronic_withdrawals": "-44180.88",
+   "fees": "-30.00"
+  },
+  "daily_balances": [
+   {
+    "date": "2023-12-15",
+    "balance": "13076.88"
+   },
+   {
+    "date": "2023-12-18",
+    "balance": "13696.06"
+   },
+   {
+    "date": "2023-12-19",
+    "balance": "14568.98"
+   },
+   {
+    "date": "2023-12-20",
+    "balance": "12857.35"
+   },
+   {
+    "date": "2023-12-21",
+    "balance": "5183.37"
+   },
+   {
+    "date": "2023-12-22",
+    "balance": "5236.52"
+   },
+   {
+    "date": "2023-12-26",
+    "balance": "4918.95"
+   },
+   {
+    "date": "2023-12-27",
+    "balance": "6696.18"
+   },
+   {
+    "date": "2023-12-28",
+    "balance": "13038.84"
+   },
+   {
+    "date": "2023-12-29",
+    "balance": "11759.60"
+   },
+   {
+    "date": "2024-01-02",
+    "balance": "11646.09"
+   },
+   {
+    "date": "2024-01-03",
+    "balance": "16011.12"
+   },
+   {
+    "date": "2024-01-04",
+    "balance": "3183.54"
+   },
+   {
+    "date": "2024-01-05",
+    "balance": "10373.66"
+   },
+   {
+    "date": "2024-01-08",
+    "balance": "8797.14"
+   },
+   {
+    "date": "2024-01-09",
+    "balance": "6239.77"
+   },
+   {
+    "date": "2024-01-10",
+    "balance": "1184.37"
+   },
+   {
+    "date": "2024-01-11",
+    "balance": "2943.64"
+   },
+   {
+    "date": "2024-01-12",
+    "balance": "3180.46"
+   },
+   {
+    "date": "2024-01-16",
+    "balance": "4505.96"
+   }
+  ],
+  "printed_totals": [
+   {
+    "label": "Total Deposits and Additions",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 57,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "deposits_and_additions",
+    "records_before": 29,
+    "fields": {
+     "amount": "67428.90"
+    },
+    "covers": [
+     "R-0001",
+     "R-0002",
+     "R-0003",
+     "R-0004",
+     "R-0005",
+     "R-0006",
+     "R-0007",
+     "R-0008",
+     "R-0009",
+     "R-0010",
+     "R-0011",
+     "R-0012",
+     "R-0013",
+     "R-0014",
+     "R-0015",
+     "R-0016",
+     "R-0017",
+     "R-0018",
+     "R-0019",
+     "R-0020",
+     "R-0021",
+     "R-0022",
+     "R-0023",
+     "R-0024",
+     "R-0025",
+     "R-0026",
+     "R-0027",
+     "R-0028",
+     "R-0029"
+    ]
+   },
+   {
+    "label": "Total Checks Paid,$27,025.15",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 18,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "checks_paid",
+    "records_before": 43,
+    "fields": {
+     "amount": "-27025.15"
+    },
+    "covers": [
+     "R-0030",
+     "R-0031",
+     "R-0032",
+     "R-0033",
+     "R-0034",
+     "R-0035",
+     "R-0036",
+     "R-0037",
+     "R-0038",
+     "R-0039",
+     "R-0040",
+     "R-0041",
+     "R-0042",
+     "R-0043"
+    ]
+   },
+   {
+    "label": "Total Electronic Withdrawals",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 28,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "electronic_withdrawals",
+    "records_before": 84,
+    "fields": {
+     "amount": "-44180.88"
+    },
+    "covers": [
+     "R-0044",
+     "R-0045",
+     "R-0046",
+     "R-0047",
+     "R-0048",
+     "R-0049",
+     "R-0050",
+     "R-0051",
+     "R-0052",
+     "R-0053",
+     "R-0054",
+     "R-0055",
+     "R-0056",
+     "R-0057",
+     "R-0058",
+     "R-0059",
+     "R-0060",
+     "R-0061",
+     "R-0062",
+     "R-0063",
+     "R-0064",
+     "R-0065",
+     "R-0066",
+     "R-0067",
+     "R-0068",
+     "R-0069",
+     "R-0070",
+     "R-0071",
+     "R-0072",
+     "R-0073",
+     "R-0074",
+     "R-0075",
+     "R-0076",
+     "R-0077",
+     "R-0078",
+     "R-0079",
+     "R-0080",
+     "R-0081",
+     "R-0082",
+     "R-0083",
+     "R-0084"
+    ]
+   },
+   {
+    "label": "Total Fees,$30.00",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 33,
+     "field": 1
+    },
+    "sums": "region",
+    "key": "fees",
+    "records_before": 86,
+    "fields": {
+     "amount": "-30.00"
+    },
+    "covers": [
+     "R-0085",
+     "R-0086"
+    ]
+   }
+  ],
+  "_period_months": [
+   "2023-12",
+   "2024-01"
+  ],
+  "_period": [
+   "2023-12-15",
+   "2024-01-16"
+  ],
+  "_cells": {
+   "opening_balance": "C000025",
+   "closing_balance": "C000040",
+   "group_totals.deposits_and_additions.total": "C000198",
+   "group_totals.checks_paid.total": "C000259",
+   "group_totals.electronic_withdrawals.total": "C000416",
+   "group_totals.fees.total": "C000428",
+   "daily_balances.0": "C000437",
+   "daily_balances.1": "C000439",
+   "daily_balances.2": "C000441",
+   "daily_balances.3": "C000443",
+   "daily_balances.4": "C000445",
+   "daily_balances.5": "C000447",
+   "daily_balances.6": "C000449",
+   "daily_balances.7": "C000451",
+   "daily_balances.8": "C000453",
+   "daily_balances.9": "C000455",
+   "daily_balances.10": "C000457",
+   "daily_balances.11": "C000459",
+   "daily_balances.12": "C000461",
+   "daily_balances.13": "C000463",
+   "daily_balances.14": "C000465",
+   "daily_balances.15": "C000467",
+   "daily_balances.16": "C000469",
+   "daily_balances.17": "C000471",
+   "daily_balances.18": "C000473",
+   "daily_balances.19": "C000475"
+  }
+ },
+ "coverage": {
+  "tables_found": 5,
+  "tables_assigned": 5,
+  "money_tokens": 129,
+  "money_tokens_assigned": 129,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 8,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 9,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 12,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 15,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 17,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 19,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 20,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 21,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 22,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 23,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 24,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 25,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 26,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 59,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 57,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 58,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 59,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 64,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 19,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 20,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 21,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 22,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 59,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 28,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 29,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 30,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 33,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 34,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 35,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 36,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 37,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 38,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 39,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 40,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 41,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 42,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 43,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 44,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 45,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 46,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 47,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 48,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 49,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 50,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 51,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 52,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 53,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 54,
+     "field": 1
+    },
+    "reason": "title"
+   }
+  ]
+ },
+ "flags": []
+}

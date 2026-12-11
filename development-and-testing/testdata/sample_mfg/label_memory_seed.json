@@ -1,0 +1,45 @@
+{
+ "client": [
+  {
+   "category": "customer_receipts",
+   "name": "SUMMIT AUTO PARTS"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "LAKESHORE ROBOTICS"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "IRONWOOD TRACTOR"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "BAY MEDICAL DEVICES"
+  },
+  {
+   "category": "raw_material",
+   "name": "MIDWEST METALS SUPPLY"
+  },
+  {
+   "category": "labour_wages",
+   "name": "BRIGHTWAGE PAYROLL"
+  }
+ ],
+ "cross_client": [
+  {
+   "category": "freight_out",
+   "contributing_clients": [
+    "client-other-03",
+    "client-other-04"
+   ],
+   "name": "ROADWAY FREIGHT LINES"
+  },
+  {
+   "category": "power_fuel",
+   "contributing_clients": [
+    "client-other-03"
+   ],
+   "name": "TRISTATE ELECTRIC COOP"
+  }
+ ]
+}

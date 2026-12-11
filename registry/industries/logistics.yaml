@@ -1,0 +1,338 @@
+# registry/industries/logistics.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/logistics.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/logistics.js (structure; sample data only), docs/80-industries/logistics.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: logistics
+label: "Logistics & transport"
+version: 1
+research: "docs/80-industries/logistics.md"
+design_spec: "design/dashboards/specs/logistics.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Freight Lines"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [travel_logistics_infrastructure]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["logistics", "transport", "transporter", "trucking", "freight", "fleet", "haulage", "courier", "cargo", "carrier"]
+  fallback: generic
+
+look:
+  layout: cockpit
+  layout_options: {stack: 3}   # compact modules beside the hero (SPEC §2 cockpit)
+  motif:
+    pattern: dashes
+    pattern_drawn_as: dashes     # design/dashboards/assets/modules.js motifName()
+    glyph: truck
+    glyph_drawn_as: truck
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: scatter
+    modules: [lib.scatter_points]
+    spec_heroes: [s_corridors, s_custdays, s_trucks]   # the sample questions' heroes in the design spec
+    why: "Freight is won or lost per kilometre; a scatter of revenue against cost per km, with the break-even line, shows which corridors and trucks lose money."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "trip"
+  units: "trips"
+  vehicle: "truck"
+  vehicles: "trucks"
+  corridor: "corridor"
+  corridors: "corridors"
+  distance: "km"
+  hired: "market truck"
+  hired_plural: "market trucks"
+  customer: "customer"
+  customers: "customers"
+  item: "corridor"
+  items: "corridors"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: revenue_per_km
+    status: new
+    label: "Revenue per km"
+    definition: "Own-truck freight ÷ all km run, loaded and empty"
+    spec_id: rev_per_km
+  - metric: running_cost_per_km
+    status: new
+    label: "Running cost per km"
+    definition: "Diesel, tolls, drivers, tyres, repairs, insurance and permits ÷ all km run"
+    spec_id: cost_per_km
+  - metric: empty_km_share
+    status: new
+    label: "Empty km"
+    definition: "Km run with no load ÷ all km run (GPS trip log)"
+    spec_id: empty_share
+  - metric: km_per_litre
+    status: new
+    label: "Fuel mileage"
+    definition: "All km run ÷ litres of diesel bought (fuel cards and pump bills)"
+    spec_id: mileage
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days to collect"
+    definition: "Money owed by customers at period end ÷ revenue × days in the period. Money owed may include tax; sales do not, so the days can read high"
+    spec_id: dso
+    spec_metric: days_to_collect       # renamed, chapter 09 §4.3
+  - metric: revenue_per_truck_month
+    status: new
+    label: "Revenue per truck per month"
+    definition: "Own-truck freight ÷ trucks in the fleet ÷ months in the period"
+    spec_id: rev_per_truck
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: scatter
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_corridors, module: lib.scatter_points, type: scatter, hero: true, params: {x: running_cost_per_km, y: revenue_per_km, dimension: corridor, line: break_even}}
+  - {section: s_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: pl_after_interest}}
+  - {section: s_empty, module: lib.metric_trend, type: line, params: {measure: [empty_km_share], grain: month}}
+  - {section: s_fuel, module: lib.target_bullet, type: bullet, params: {measure: km_per_litre, dimension: "truck group", target_basis: own_best_period}}
+  - {section: s_costkm, module: lib.mix_stacked, type: stacked_bar, params: {axis: period, measure: running_cost_per_km, dimension: "cost line"}}
+  - {section: s_monthly, module: base.monthly_revenue_spend, type: bars}
+  - {section: s_custdays, module: lib.scatter_points, type: scatter, hero: true, params: {x: receivables_open, y: days_sales_outstanding, dimension: customer, line: none}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: customer}}
+  - {section: s_pod, module: lib.lag_timeline, type: timeline, params: {from_event: delivery}}
+  - {section: s_customers, module: base.top_customers, type: hbars}
+  - {section: s_bank, module: lib.bank_vs_safe_level, type: line, params: {safe_level: one_month_payments}}
+  - {section: s_cash_note, module: lib.finding_note, type: finding}
+  - {section: s_trucks, module: lib.scatter_points, type: scatter, hero: true, params: {x: km_per_truck_month, y: cost_per_loaded_km, dimension: truck, line: break_even}}
+  - {section: s_hirecost, module: lib.category_bars, type: bars, params: {measure: [cost_per_loaded_km, hired_cost_per_km], dimension: corridor}}
+  - {section: s_util, module: lib.metric_trend, type: line, params: {measure: [km_per_truck_month, loaded_km_per_truck_month], grain: month}}
+  - {section: s_buy_table, module: lib.options_table, type: table}
+  - {section: s_buy_note, module: lib.finding_note, type: finding}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.margin_ladder, base.expense_categories, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.cash_bridge, lib.monthly_in_out]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: bank_statements_every_account_full_year
+    label: "Bank statements, every account, full year"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "Excel or CSV download from net banking"]
+    why: null
+    unlocks: [lib.scatter_points]
+  - record_id: ledgers
+    label: "Ledgers (diesel, tolls, drivers, tyres, repairs, insurance, interest, hire)"
+    doc_types: [account_ledger]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally PDF print", "Tally Excel export or Tally XML"]
+    why: null
+    unlocks: []
+  - record_id: profit_and_loss_and_balance_sheet
+    label: "Profit and loss and balance sheet"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF (signed accounts)", "Excel"]
+    why: null
+    unlocks: []
+  - record_id: sales_register
+    label: "Sales register (freight bills)"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: [lib.scatter_points]
+  - record_id: trip_register_lorry_receipt_register_with_delive
+    label: "Trip register / lorry receipt register with delivery and POD dates"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: [lib.scatter_points]
+  - record_id: gps_trip_log
+    label: "GPS trip log (km, loaded/empty, idling)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV export from the GPS portal", "PDF monthly summary from the same portal"]
+    why: null
+    unlocks: [lib.scatter_points]
+  - record_id: fuel_card_statements_and_pump_bills
+    label: "Fuel card statements and pump bills"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF statements", "Excel/CSV download from the fuel card portal"]
+    why: null
+    unlocks: []
+  - record_id: lorry_hire_register
+    label: "Lorry hire register (market trucks)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: debtors_ageing_at_year_end
+    label: "Debtors ageing at year end"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF from Tally"]
+    why: null
+    unlocks: []
+  - record_id: credit_note_register_with_reasons
+    label: "Credit note register with reasons"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: fleet_list_and_lender_statements
+    label: "Fleet list (truck, type, year, loan) and lender statements"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["Excel", "PDF lender statements"]
+    why: null
+    unlocks: []
+  - record_id: customer_contracts
+    label: "Customer contracts (rates, credit terms, diesel clause)"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF (digital, not a scan)", "Word"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists logistics, and logistics is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "One big customer"
+      metric_text: "Largest customer ÷ revenue"
+      threshold_text: "> 20%"
+      why: "Losing it would remove a large share of freight. The sample client is at 25.0%"
+      sources: []
+      related_rule: rr_customer_concentration
+      status: related_rule_exists
+    - name: "Lost-POD money"
+      metric_text: "Credit notes with reason \"POD missing\" ÷ revenue"
+      threshold_text: "> 0.5%"
+      why: "Money lost on loads that were delivered; fixable with photo PODs"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Thin bank balance"
+      metric_text: "Lowest month-end balance ÷ one month of money out"
+      threshold_text: "< 1.0"
+      why: "Diesel and tolls are paid daily, so a thin balance means missed fills or late salaries"
+      sources: []
+      related_rule: rr_cash_runway
+      status: related_rule_exists
+    - name: "Old trucks cost more than hiring"
+      metric_text: "A truck group's cost per loaded km vs the market-truck rate"
+      threshold_text: "> market rate by 15%"
+      why: "Candidate for sale or replacement"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Mileage slipping"
+      metric_text: "A truck group's km per litre vs its own best quarter"
+      threshold_text: "8% or more below"
+      why: "Early sign of fuel loss, poor driving or a mechanical fault"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "High empty running"
+      metric_text: "Empty km ÷ all km"
+      threshold_text: "> 30% (India) or > 20% (US)"
+      why: "Above the levels reported for each market [1][2]"
+      sources: ["https://truckingresearch.org/2024/06/new-atri-research-industry-costs-increased-more-than-6-percent-during-freight-recession/", "https://www.niti.gov.in/sites/default/files/2021-06/FreightReportNationalLevel.pdf"]
+      related_rule: null
+      status: proposed
+    - name: "Slow customer"
+      metric_text: "A customer's days to collect vs agreed terms"
+      threshold_text: "> terms + 15 days"
+      why: "Cash tied up and a risk of bad debt"
+      sources: []
+      related_rule: rr_dso_drift
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks:
+  - metric: empty_km_share
+    reference_value: "0.163"
+    unit: ratio
+    worse_when: above
+    country: US
+    scope: "deadhead miles, US non-tank fleets, 2023 (ATRI)"
+    source: "https://truckingresearch.org/2024/06/new-atri-research-industry-costs-increased-more-than-6-percent-during-freight-recession/"
+    research_ref: "docs/80-industries/logistics.md §9 [1]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+  - metric: empty_km_share
+    reference_value: "0.40"
+    unit: ratio
+    worse_when: above
+    country: IN
+    scope: "share of truck km run empty in India, as quoted in trade press; the original PDF was not opened (HTTP 403)"
+    source: "https://www.niti.gov.in/sites/default/files/2021-06/FreightReportNationalLevel.pdf"
+    research_ref: "docs/80-industries/logistics.md §9 [2]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: revenue_per_km, status: new, seen_in: [s_corridors, rev_per_km]}
+  - {id: running_cost_per_km, status: new, seen_in: [s_corridors, s_costkm, cost_per_km]}
+  - {id: empty_km_share, status: new, seen_in: [s_empty, empty_share]}
+  - {id: km_per_litre, status: new, seen_in: [s_fuel, mileage]}
+  - {id: days_sales_outstanding, status: new, seen_in: [s_custdays, dso]}
+  - {id: revenue_per_truck_month, status: new, seen_in: [rev_per_truck]}
+  - {id: pl_after_interest, status: exists, seen_in: [s_bridge]}
+  - {id: receivables_open, status: new_radar, seen_in: [s_custdays]}
+  - {id: km_per_truck_month, status: new, seen_in: [s_trucks, s_util]}
+  - {id: cost_per_loaded_km, status: new, seen_in: [s_trucks, s_hirecost]}
+  - {id: hired_cost_per_km, status: new, seen_in: [s_hirecost]}
+  - {id: loaded_km_per_truck_month, status: new, seen_in: [s_util]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: running_cost_per_km
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: relative
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

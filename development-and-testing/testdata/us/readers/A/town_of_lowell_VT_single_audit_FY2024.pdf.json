@@ -1,0 +1,65 @@
+{
+ "doc": "town_of_lowell_VT_single_audit_FY2024.pdf",
+ "status": "extracted",
+ "doc_type": "sefa",
+ "scale_printed": "units",
+ "records": [
+  {
+   "aln": "97.036",
+   "program": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+   "federal_agency": "U.S. Department of Homeland Security",
+   "pass_through": "State of Vermont - Department of Public Safety",
+   "pass_through_entity_identifying_number": "02140-84720-081",
+   "passed_to_subrecipients_cents": 0,
+   "amount_cents": 1082400
+  },
+  {
+   "aln": "20.205",
+   "program": "Highway Planning and Construction",
+   "federal_agency": "U.S. Department of Transportation",
+   "pass_through": "State of Vermont - Agency of Transportation",
+   "pass_through_entity_identifying_number": "08100-ER0136",
+   "passed_to_subrecipients_cents": 0,
+   "amount_cents": 69513600
+  },
+  {
+   "aln": "21.019",
+   "program": "COVID 19-Coronavirus Relief Fund",
+   "federal_agency": "U.S. Department of the Treasury",
+   "pass_through": null,
+   "pass_through_entity_identifying_number": null,
+   "passed_to_subrecipients_cents": 0,
+   "amount_cents": 6697100
+  }
+ ],
+ "controls": {
+  "total_federal_expenditures_cents": 77293100,
+  "total_passed_to_subrecipients_cents": 0,
+  "subtotals_cents": {
+   "Total U.S. Department of Homeland Security": 1082400,
+   "Total U.S. Department of Transportation": 69513600,
+   "Total U.S. Department of the Treasury": 6697100
+  },
+  "source_page_index": 36,
+  "identity_checks": {
+   "sum_award_lines_eq_total": true,
+   "agency_lines_eq_Total U.S. Department of Homeland Security": true,
+   "agency_lines_eq_Total U.S. Department of Transportation": true,
+   "agency_lines_eq_Total U.S. Department of the Treasury": true,
+   "sum_agency_subtotals_eq_total": true,
+   "subrecipient_lines_eq_total": true,
+   "major_program_aln_on_sefa": true
+  },
+  "printed_page": "(34)"
+ },
+ "flags": [
+  {
+   "code": "aln_title_doubt",
+   "detail": "Line printed as ALN 21.019 'COVID 19-Coronavirus Relief Fund' (66,971) equals 'ARPA Reserve Expenses (66,971)' in the budgetary schedule; ARPA SLFRF is normally ALN 21.027. Kept as printed."
+  },
+  {
+   "code": "scope",
+   "detail": "Only Schedule 2 (SEFA) extracted per client instruction; 'Pass through to Subrecipients' column kept as an extra field (all 0)."
+  }
+ ]
+}

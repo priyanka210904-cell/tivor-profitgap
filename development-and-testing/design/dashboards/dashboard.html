@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivor dashboard</title>
+<meta name="description" content="Tivor dashboard template: one engine draws every industry from its spec and re-shapes to the question asked.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/dashboards.css">
+<script src="assets/projection.js"></script>
+<script src="assets/modules.js"></script>
+<script src="assets/engine.js"></script>
+<!-- Industry specs (each calls PGD.add). A missing file only logs a load notice; the page still works. -->
+<script src="specs/agro_exports.js"></script>
+<script src="specs/textiles.js"></script>
+<script src="specs/manufacturing.js"></script>
+<script src="specs/wholesale.js"></script>
+<script src="specs/restaurants.js"></script>
+<script src="specs/retail_ecom.js"></script>
+<script src="specs/hospitality.js"></script>
+<script src="specs/healthcare.js"></script>
+<script src="specs/services.js"></script>
+<script src="specs/construction.js"></script>
+<script src="specs/logistics.js"></script>
+<script src="specs/saas.js"></script>
+<script src="specs/generic.js"></script>
+<!-- Development sample: every module type. Not shown in the gallery. -->
+<script src="specs/_dev_sample.js"></script>
+</head>
+<body data-page="dashboard">
+<a class="skip-link" href="#main">Skip to the answer</a>
+<div id="pgd-root"><noscript><p style="padding:24px">This dashboard needs JavaScript to draw its charts.</p></noscript></div>
+<div id="pgd-modal-host"></div>
+<div class="pgd-toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

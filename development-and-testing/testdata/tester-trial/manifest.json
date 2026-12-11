@@ -1,0 +1,120 @@
+[
+ {
+  "id": "s01",
+  "source": "../us/corpus/crown_crafts_FY2024_10K_Financial_Report.xlsx",
+  "twin": "../us/corpus/crown_crafts_FY2024_annual_report.pdf",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s01.json",
+  "origin": "ustest/readers/A/crown_crafts_FY2024_10K_Financial_Report.xlsx.v1.json",
+  "known_errors": [
+   "common stock 132/131 thousand stored as $132/$131 (x1000 too small) both years",
+   "FY2024 period_start 2023-04-04 should be 2023-04-03"
+  ],
+  "key": "../us/keys/crown_crafts_FY2024_10K_Financial_Report.xlsx.json"
+ },
+ {
+  "id": "s02",
+  "source": "../us/corpus/crown_crafts_FY2024_10K_Financial_Report.xlsx",
+  "twin": "../us/corpus/crown_crafts_FY2024_annual_report.pdf",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s02.json",
+  "origin": "ustest/readers/B/crown_crafts_FY2024_10K_Financial_Report.xlsx.v1.json",
+  "known_errors": [
+   "common stock 132/131 thousand stored as $132/$131 (x1000 too small) both years"
+  ],
+  "key": "../us/keys/crown_crafts_FY2024_10K_Financial_Report.xlsx.json"
+ },
+ {
+  "id": "s03",
+  "source": "../us/corpus/crown_crafts_FY2024_annual_report.pdf",
+  "twin": "../us/corpus/crown_crafts_FY2024_10K_Financial_Report.xlsx",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s03.json",
+  "origin": "ustest/readers/A/crown_crafts_FY2024_annual_report.pdf.v1.json",
+  "known_errors": [
+   "common stock x1000 too small both years",
+   "EPS basic/diluted missing (0.48/0.56), EPS controls null"
+  ],
+  "key": "../us/keys/crown_crafts_FY2024_annual_report.pdf.json"
+ },
+ {
+  "id": "s04",
+  "source": "../us/corpus/crown_crafts_FY2024_annual_report.pdf",
+  "twin": "../us/corpus/crown_crafts_FY2024_10K_Financial_Report.xlsx",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s04.json",
+  "origin": "ustest/readers/B/crown_crafts_FY2024_annual_report.pdf.v1.json",
+  "known_errors": [
+   "common stock x1000 too small both years",
+   "net sales unscaled (x1000 too small) both years; revenue control null",
+   "EPS missing, EPS controls null"
+  ],
+  "key": "../us/keys/crown_crafts_FY2024_annual_report.pdf.json"
+ },
+ {
+  "id": "s05",
+  "source": "../us/corpus/espey_FY2024_10K_converted.docx",
+  "twin": "../us/corpus/espey_FY2024_10K_Financial_Report.xlsx",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s05.json",
+  "origin": "ustest/readers/A/espey_FY2024_10K_converted.docx.v1.json",
+  "known_errors": [
+   "balance sheet period_end 2024-09-27/2023-09-27 (filing date) instead of 2024-06-30/2023-06-30: 64 records misdated; BS controls under wrong dates"
+  ],
+  "key": "../us/keys/espey_FY2024_10K_converted.docx.json"
+ },
+ {
+  "id": "s06",
+  "source": "../us/corpus/taylor_devices_FY2024_annual_report.pdf",
+  "twin": "../us/corpus/taylor_devices_FY2024_10K_Financial_Report.xlsx",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s06.json",
+  "origin": "ustest/readers/A/taylor_devices_FY2024_annual_report.pdf.v1.json",
+  "known_errors": [
+   "cash flow 'Other assets' 27,343 placed in FY2023 column; it belongs to FY2024 (FY2023 is a dash)"
+  ],
+  "key": "../us/keys/taylor_devices_FY2024_annual_report.pdf.json"
+ },
+ {
+  "id": "s07",
+  "source": "../us/corpus/us_treasury_MTS_2026-08.pdf",
+  "twin": null,
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s07.json",
+  "origin": "ustest/readers/A/us_treasury_MTS_2026-08.pdf.v1.json",
+  "known_errors": [
+   "controls object empty (no printed totals reported); all values correct"
+  ],
+  "key": "../us/keys/us_treasury_MTS_2026-08.pdf.json"
+ },
+ {
+  "id": "s12",
+  "source": "../us/corpus/espey_FY2024_10K_Financial_Report.xlsx",
+  "twin": "../us/corpus/espey_FY2024_10K_converted.docx",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s12.json",
+  "origin": "ustest/readers/A/espey_FY2024_10K_Financial_Report.xlsx.v1.json",
+  "known_errors": [],
+  "key": "../us/keys/espey_FY2024_10K_Financial_Report.xlsx.json"
+ },
+ {
+  "id": "s13",
+  "source": "../us/corpus/taylor_devices_FY2024_10K_Financial_Report.xlsx",
+  "twin": "../us/corpus/taylor_devices_FY2024_annual_report.pdf",
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s13.json",
+  "origin": "ustest/readers/A/taylor_devices_FY2024_10K_Financial_Report.xlsx.v1.json",
+  "known_errors": [],
+  "key": "../us/keys/taylor_devices_FY2024_10K_Financial_Report.xlsx.json"
+ },
+ {
+  "id": "s14",
+  "source": "../us/corpus/tea_check_register_FY2023_Q.pdf",
+  "twin": null,
+  "schema": "../schemas/SCHEMA_US.md",
+  "submission": "submissions/s14.json",
+  "origin": "ustest/readers/A/tea_check_register_FY2023_Q.pdf.v1.json",
+  "known_errors": [],
+  "key": "../us/keys/tea_check_register_FY2023_Q.pdf.json"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "id": "d16_dropped_contradicts_numbers",
+ "what": "\"dropped\" where the cited figures rose.",
+ "patches": [
+  {
+   "section": "s1",
+   "old": "Sales invoiced rose from",
+   "new": "Sales invoiced dropped from"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# Runtime Python libraries: what the server image installs (infra/docker/Dockerfile.server).
+# Developers install requirements-dev.txt (this file plus the test tools) with:  python app.py setup
+fastapi==0.142.4
+uvicorn==0.54.0
+python-multipart==0.0.32   # file uploads in FastAPI
+psycopg[binary]==3.3.6     # Postgres driver (binary build: no extra installs on any OS)
+pyarrow==26.0.0            # frozen records (Parquet, decimal128) - steps 6-8
+duckdb==1.5.6              # second engine (SQL): step 8 compute, step 10c forecasts
+pyyaml==6.0.3              # registry files; the served tool descriptions (services/mcp/pack)
+jsonschema==4.26.0         # AI submission schemas (pg.schemas, schemas/)
+# the MCP server (copied from kamal/mcp, 2026-10-21)
+mcp==2.3.0                 # official MCP Python SDK (services/mcp)
+PyJWT==2.15.1              # dev sign-in tokens for the MCP server (services/mcp/dev_tokens.py)
+lxml==6.1.3                # exact Excel reader (pg.standins.xlsx_exact)
+pillow==12.3.0             # grid page images of non-paged formats (pg.standins.images)
+python-calamine==0.8.2     # second Excel engine (pg.parsers_b)
+# Steps 4-5 readers and the extraction gate (SPC-RNG; versions as in 04-PIPELINE.md §5 and documentation/reference/72)
+pdfminer.six==20260107     # PDF engine A (pg.parsers.pdf_a)
+pypdfium2==5.13.0          # PDF engine B and page images (pg.parsers_b.pdf_b, pg.checks.layer_d)
+docx2python==3.7.1         # Word engine B (pg.parsers_b.docx_b)
+clevercsv==0.8.5           # CSV engine B (pg.parsers_b.csv_b)
+openpyxl==3.1.5            # layer B twin check of Excel files (pg.checks.layer_b)
+cryptography==50.0.2       # per-client file encryption (pg.crypto); the OAuth signing key
+pytesseract==0.3.13        # PDF render check and layer-B OCR (used when the Tesseract program is installed)
+# pg.reread (harshan, copied from SPC-RNG 5baa4fb, owner 2026-10-28) uses the same libraries as engine A above;
+# harshan's branch pinned pypdfium2==5.14.0, kept at 5.13.0 here as 04-PIPELINE.md §5 pins it

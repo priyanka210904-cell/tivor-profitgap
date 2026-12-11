@@ -1,0 +1,522 @@
+Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total
+PP-5001,07/06/2023,Summit Auto Parts Inc,Steel shaft SS-45,203,pc,42.00,"8,526.00","18,776.00"
+PP-5001,07/06/2023,Summit Auto Parts Inc,Custom housing CH-7,82,pc,125.00,"10,250.00",
+PP-5003,07/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,139,pc,125.00,"17,375.00","23,310.20"
+PP-5003,07/06/2023,Lakeshore Robotics LLC,Brass fitting BF-12,207,pc,9.60,"1,987.20",
+PP-5003,07/06/2023,Lakeshore Robotics LLC,Steel shaft SS-45,94,pc,42.00,"3,948.00",
+PP-5005,07/06/2023,Ironwood Tractor Co,Steel shaft SS-45,125,pc,42.00,"5,250.00","16,873.60"
+PP-5005,07/06/2023,Ironwood Tractor Co,Custom housing CH-7,86,pc,125.00,"10,750.00",
+PP-5005,07/06/2023,Ironwood Tractor Co,Brass fitting BF-12,91,pc,9.60,873.60,
+PP-5007,07/06/2023,Bay Medical Devices,Custom housing CH-7,97,pc,125.00,"12,125.00","16,566.60"
+PP-5007,07/06/2023,Bay Medical Devices,Aluminium bracket AB-200,128,pc,18.50,"2,368.00",
+PP-5007,07/06/2023,Bay Medical Devices,Brass fitting BF-12,216,pc,9.60,"2,073.60",
+PP-5002,07/21/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,129,pc,18.50,"2,386.50","4,440.90"
+PP-5002,07/21/2023,Summit Auto Parts Inc,Brass fitting BF-12,214,pc,9.60,"2,054.40",
+PP-5004,07/21/2023,Lakeshore Robotics LLC,Steel shaft SS-45,149,pc,42.00,"6,258.00","8,052.50"
+PP-5004,07/21/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,97,pc,18.50,"1,794.50",
+PP-5006,07/21/2023,Ironwood Tractor Co,Custom housing CH-7,122,pc,125.00,"15,250.00","18,736.00"
+PP-5006,07/21/2023,Ironwood Tractor Co,Steel shaft SS-45,83,pc,42.00,"3,486.00",
+PP-5008,07/21/2023,Bay Medical Devices,Custom housing CH-7,132,pc,125.00,"16,500.00","18,429.60"
+PP-5008,07/21/2023,Bay Medical Devices,Brass fitting BF-12,201,pc,9.60,"1,929.60",
+PP-5009,08/06/2023,Summit Auto Parts Inc,Custom housing CH-7,127,pc,125.00,"15,875.00","17,305.40"
+PP-5009,08/06/2023,Summit Auto Parts Inc,Brass fitting BF-12,149,pc,9.60,"1,430.40",
+PP-5011,08/06/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,211,pc,18.50,"3,903.50","31,075.50"
+PP-5011,08/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,170,pc,125.00,"21,250.00",
+PP-5011,08/06/2023,Lakeshore Robotics LLC,Steel shaft SS-45,141,pc,42.00,"5,922.00",
+PP-5013,08/06/2023,Ironwood Tractor Co,Steel shaft SS-45,193,pc,42.00,"8,106.00","34,491.00"
+PP-5013,08/06/2023,Ironwood Tractor Co,Aluminium bracket AB-200,210,pc,18.50,"3,885.00",
+PP-5013,08/06/2023,Ironwood Tractor Co,Custom housing CH-7,180,pc,125.00,"22,500.00",
+PP-5015,08/06/2023,Bay Medical Devices,Custom housing CH-7,108,pc,125.00,"13,500.00","18,918.00"
+PP-5015,08/06/2023,Bay Medical Devices,Steel shaft SS-45,129,pc,42.00,"5,418.00",
+PP-5010,08/21/2023,Summit Auto Parts Inc,Custom housing CH-7,114,pc,125.00,"14,250.00","16,192.50"
+PP-5010,08/21/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,105,pc,18.50,"1,942.50",
+PP-5012,08/21/2023,Lakeshore Robotics LLC,Custom housing CH-7,155,pc,125.00,"19,375.00","26,584.00"
+PP-5012,08/21/2023,Lakeshore Robotics LLC,Steel shaft SS-45,132,pc,42.00,"5,544.00",
+PP-5012,08/21/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,90,pc,18.50,"1,665.00",
+PP-5014,08/21/2023,Ironwood Tractor Co,Steel shaft SS-45,187,pc,42.00,"7,854.00","12,128.80"
+PP-5014,08/21/2023,Ironwood Tractor Co,Brass fitting BF-12,83,pc,9.60,796.80,
+PP-5014,08/21/2023,Ironwood Tractor Co,Aluminium bracket AB-200,188,pc,18.50,"3,478.00",
+PP-5016,08/21/2023,Bay Medical Devices,Custom housing CH-7,168,pc,125.00,"21,000.00","24,864.00"
+PP-5016,08/21/2023,Bay Medical Devices,Steel shaft SS-45,92,pc,42.00,"3,864.00",
+PP-5017,09/06/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,103,pc,18.50,"1,905.50","2,721.50"
+PP-5017,09/06/2023,Summit Auto Parts Inc,Brass fitting BF-12,85,pc,9.60,816.00,
+PP-5019,09/06/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,155,pc,18.50,"2,867.50","16,617.50"
+PP-5019,09/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,110,pc,125.00,"13,750.00",
+PP-5021,09/06/2023,Ironwood Tractor Co,Brass fitting BF-12,143,pc,9.60,"1,372.80","18,619.80"
+PP-5021,09/06/2023,Ironwood Tractor Co,Custom housing CH-7,99,pc,125.00,"12,375.00",
+PP-5021,09/06/2023,Ironwood Tractor Co,Steel shaft SS-45,116,pc,42.00,"4,872.00",
+PP-5023,09/06/2023,Bay Medical Devices,Aluminium bracket AB-200,215,pc,18.50,"3,977.50","27,852.50"
+PP-5023,09/06/2023,Bay Medical Devices,Custom housing CH-7,191,pc,125.00,"23,875.00",
+PP-5018,09/21/2023,Summit Auto Parts Inc,Steel shaft SS-45,175,pc,42.00,"7,350.00","27,725.00"
+PP-5018,09/21/2023,Summit Auto Parts Inc,Custom housing CH-7,163,pc,125.00,"20,375.00",
+PP-5020,09/21/2023,Lakeshore Robotics LLC,Brass fitting BF-12,200,pc,9.60,"1,920.00","23,534.00"
+PP-5020,09/21/2023,Lakeshore Robotics LLC,Steel shaft SS-45,92,pc,42.00,"3,864.00",
+PP-5020,09/21/2023,Lakeshore Robotics LLC,Custom housing CH-7,142,pc,125.00,"17,750.00",
+PP-5022,09/21/2023,Ironwood Tractor Co,Steel shaft SS-45,93,pc,42.00,"3,906.00","19,281.00"
+PP-5022,09/21/2023,Ironwood Tractor Co,Custom housing CH-7,123,pc,125.00,"15,375.00",
+PP-5024,09/21/2023,Bay Medical Devices,Brass fitting BF-12,125,pc,9.60,"1,200.00","28,244.00"
+PP-5024,09/21/2023,Bay Medical Devices,Aluminium bracket AB-200,124,pc,18.50,"2,294.00",
+PP-5024,09/21/2023,Bay Medical Devices,Custom housing CH-7,198,pc,125.00,"24,750.00",
+PP-5025,10/06/2023,Summit Auto Parts Inc,Steel shaft SS-45,84,pc,42.00,"3,528.00","27,592.80"
+PP-5025,10/06/2023,Summit Auto Parts Inc,Custom housing CH-7,180,pc,125.00,"22,500.00",
+PP-5025,10/06/2023,Summit Auto Parts Inc,Brass fitting BF-12,163,pc,9.60,"1,564.80",
+PP-5027,10/06/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,211,pc,18.50,"3,903.50","30,355.50"
+PP-5027,10/06/2023,Lakeshore Robotics LLC,Steel shaft SS-45,106,pc,42.00,"4,452.00",
+PP-5027,10/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,176,pc,125.00,"22,000.00",
+PP-5029,10/06/2023,Ironwood Tractor Co,Custom housing CH-7,219,pc,125.00,"27,375.00","30,820.50"
+PP-5029,10/06/2023,Ironwood Tractor Co,Aluminium bracket AB-200,111,pc,18.50,"2,053.50",
+PP-5029,10/06/2023,Ironwood Tractor Co,Brass fitting BF-12,145,pc,9.60,"1,392.00",
+PP-5031,10/06/2023,Bay Medical Devices,Aluminium bracket AB-200,215,pc,18.50,"3,977.50","21,852.50"
+PP-5031,10/06/2023,Bay Medical Devices,Custom housing CH-7,143,pc,125.00,"17,875.00",
+PP-5026,10/21/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,88,pc,18.50,"1,628.00","2,559.20"
+PP-5026,10/21/2023,Summit Auto Parts Inc,Brass fitting BF-12,97,pc,9.60,931.20,
+PP-5028,10/21/2023,Lakeshore Robotics LLC,Steel shaft SS-45,89,pc,42.00,"3,738.00","5,514.00"
+PP-5028,10/21/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,96,pc,18.50,"1,776.00",
+PP-5030,10/21/2023,Ironwood Tractor Co,Steel shaft SS-45,217,pc,42.00,"9,114.00","14,230.60"
+PP-5030,10/21/2023,Ironwood Tractor Co,Aluminium bracket AB-200,206,pc,18.50,"3,811.00",
+PP-5030,10/21/2023,Ironwood Tractor Co,Brass fitting BF-12,136,pc,9.60,"1,305.60",
+PP-5032,10/21/2023,Bay Medical Devices,Brass fitting BF-12,185,pc,9.60,"1,776.00","23,279.00"
+PP-5032,10/21/2023,Bay Medical Devices,Aluminium bracket AB-200,88,pc,18.50,"1,628.00",
+PP-5032,10/21/2023,Bay Medical Devices,Custom housing CH-7,159,pc,125.00,"19,875.00",
+PP-5033,11/06/2023,Summit Auto Parts Inc,Brass fitting BF-12,204,pc,9.60,"1,958.40","4,418.90"
+PP-5033,11/06/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,133,pc,18.50,"2,460.50",
+PP-5035,11/06/2023,Lakeshore Robotics LLC,Brass fitting BF-12,103,pc,9.60,988.80,"31,039.80"
+PP-5035,11/06/2023,Lakeshore Robotics LLC,Steel shaft SS-45,153,pc,42.00,"6,426.00",
+PP-5035,11/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,189,pc,125.00,"23,625.00",
+PP-5037,11/06/2023,Ironwood Tractor Co,Steel shaft SS-45,169,pc,42.00,"7,098.00","11,686.20"
+PP-5037,11/06/2023,Ironwood Tractor Co,Aluminium bracket AB-200,138,pc,18.50,"2,553.00",
+PP-5037,11/06/2023,Ironwood Tractor Co,Brass fitting BF-12,212,pc,9.60,"2,035.20",
+PP-5039,11/06/2023,Bay Medical Devices,Brass fitting BF-12,170,pc,9.60,"1,632.00","4,592.00"
+PP-5039,11/06/2023,Bay Medical Devices,Aluminium bracket AB-200,160,pc,18.50,"2,960.00",
+PP-5034,11/21/2023,Summit Auto Parts Inc,Custom housing CH-7,175,pc,125.00,"21,875.00","25,949.00"
+PP-5034,11/21/2023,Summit Auto Parts Inc,Steel shaft SS-45,97,pc,42.00,"4,074.00",
+PP-5036,11/21/2023,Lakeshore Robotics LLC,Custom housing CH-7,168,pc,125.00,"21,000.00","24,376.70"
+PP-5036,11/21/2023,Lakeshore Robotics LLC,Brass fitting BF-12,107,pc,9.60,"1,027.20",
+PP-5036,11/21/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,127,pc,18.50,"2,349.50",
+PP-5038,11/21/2023,Ironwood Tractor Co,Brass fitting BF-12,127,pc,9.60,"1,219.20","4,974.70"
+PP-5038,11/21/2023,Ironwood Tractor Co,Aluminium bracket AB-200,203,pc,18.50,"3,755.50",
+PP-5040,11/21/2023,Bay Medical Devices,Steel shaft SS-45,122,pc,42.00,"5,124.00","8,509.50"
+PP-5040,11/21/2023,Bay Medical Devices,Aluminium bracket AB-200,183,pc,18.50,"3,385.50",
+PP-5041,12/06/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,171,pc,18.50,"3,163.50","4,862.70"
+PP-5041,12/06/2023,Summit Auto Parts Inc,Brass fitting BF-12,177,pc,9.60,"1,699.20",
+PP-5043,12/06/2023,Lakeshore Robotics LLC,Aluminium bracket AB-200,133,pc,18.50,"2,460.50","26,621.50"
+PP-5043,12/06/2023,Lakeshore Robotics LLC,Custom housing CH-7,157,pc,125.00,"19,625.00",
+PP-5043,12/06/2023,Lakeshore Robotics LLC,Steel shaft SS-45,108,pc,42.00,"4,536.00",
+PP-5045,12/06/2023,Ironwood Tractor Co,Steel shaft SS-45,179,pc,42.00,"7,518.00","23,643.00"
+PP-5045,12/06/2023,Ironwood Tractor Co,Custom housing CH-7,129,pc,125.00,"16,125.00",
+PP-5047,12/06/2023,Bay Medical Devices,Steel shaft SS-45,127,pc,42.00,"5,334.00","6,332.40"
+PP-5047,12/06/2023,Bay Medical Devices,Brass fitting BF-12,104,pc,9.60,998.40,
+PP-5042,12/21/2023,Summit Auto Parts Inc,Steel shaft SS-45,100,pc,42.00,"4,200.00","31,863.00"
+PP-5042,12/21/2023,Summit Auto Parts Inc,Custom housing CH-7,192,pc,125.00,"24,000.00",
+PP-5042,12/21/2023,Summit Auto Parts Inc,Aluminium bracket AB-200,198,pc,18.50,"3,663.00",
+PP-5044,12/21/2023,Lakeshore Robotics LLC,Brass fitting BF-12,194,pc,9.60,"1,862.40","14,487.40"
+PP-5044,12/21/2023,Lakeshore Robotics LLC,Custom housing CH-7,101,pc,125.00,"12,625.00",
+PP-5046,12/21/2023,Ironwood Tractor Co,Steel shaft SS-45,214,pc,42.00,"8,988.00","11,593.80"
+PP-5046,12/21/2023,Ironwood Tractor Co,Brass fitting BF-12,98,pc,9.60,940.80,
+PP-5046,12/21/2023,Ironwood Tractor Co,Aluminium bracket AB-200,90,pc,18.50,"1,665.00",
+PP-5048,12/21/2023,Bay Medical Devices,Aluminium bracket AB-200,215,pc,18.50,"3,977.50","15,581.50"
+PP-5048,12/21/2023,Bay Medical Devices,Custom housing CH-7,84,pc,125.00,"10,500.00",
+PP-5048,12/21/2023,Bay Medical Devices,Brass fitting BF-12,115,pc,9.60,"1,104.00",
+PP-5049,01/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,174,pc,42.00,"7,308.00","25,883.00"
+PP-5049,01/06/2024,Summit Auto Parts Inc,Custom housing CH-7,119,pc,125.00,"14,875.00",
+PP-5049,01/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,200,pc,18.50,"3,700.00",
+PP-5051,01/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,155,pc,42.00,"6,510.00","32,873.50"
+PP-5051,01/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,193,pc,125.00,"24,125.00",
+PP-5051,01/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,121,pc,18.50,"2,238.50",
+PP-5053,01/06/2024,Ironwood Tractor Co,Steel shaft SS-45,123,pc,42.00,"5,166.00","29,482.00"
+PP-5053,01/06/2024,Ironwood Tractor Co,Brass fitting BF-12,85,pc,9.60,816.00,
+PP-5053,01/06/2024,Ironwood Tractor Co,Custom housing CH-7,188,pc,125.00,"23,500.00",
+PP-5055,01/06/2024,Bay Medical Devices,Aluminium bracket AB-200,178,pc,18.50,"3,293.00","13,293.00"
+PP-5055,01/06/2024,Bay Medical Devices,Custom housing CH-7,80,pc,125.00,"10,000.00",
+PP-5050,01/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,131,pc,9.60,"1,257.60","10,926.10"
+PP-5050,01/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,154,pc,42.00,"6,468.00",
+PP-5050,01/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,173,pc,18.50,"3,200.50",
+PP-5052,01/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,176,pc,18.50,"3,256.00","8,614.00"
+PP-5052,01/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,195,pc,9.60,"1,872.00",
+PP-5052,01/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,83,pc,42.00,"3,486.00",
+PP-5054,01/21/2024,Ironwood Tractor Co,Steel shaft SS-45,178,pc,42.00,"7,476.00","35,858.40"
+PP-5054,01/21/2024,Ironwood Tractor Co,Brass fitting BF-12,144,pc,9.60,"1,382.40",
+PP-5054,01/21/2024,Ironwood Tractor Co,Custom housing CH-7,216,pc,125.00,"27,000.00",
+PP-5056,01/21/2024,Bay Medical Devices,Steel shaft SS-45,188,pc,42.00,"7,896.00","8,712.00"
+PP-5056,01/21/2024,Bay Medical Devices,Brass fitting BF-12,85,pc,9.60,816.00,
+PP-5057,02/06/2024,Summit Auto Parts Inc,Custom housing CH-7,209,pc,125.00,"26,125.00","39,164.50"
+PP-5057,02/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,219,pc,18.50,"4,051.50",
+PP-5057,02/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,214,pc,42.00,"8,988.00",
+PP-5059,02/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,214,pc,125.00,"26,750.00","29,229.00"
+PP-5059,02/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,134,pc,18.50,"2,479.00",
+PP-5061,02/06/2024,Ironwood Tractor Co,Steel shaft SS-45,119,pc,42.00,"4,998.00","6,150.00"
+PP-5061,02/06/2024,Ironwood Tractor Co,Brass fitting BF-12,120,pc,9.60,"1,152.00",
+PP-5063,02/06/2024,Bay Medical Devices,Brass fitting BF-12,194,pc,9.60,"1,862.40","30,984.40"
+PP-5063,02/06/2024,Bay Medical Devices,Aluminium bracket AB-200,162,pc,18.50,"2,997.00",
+PP-5063,02/06/2024,Bay Medical Devices,Custom housing CH-7,209,pc,125.00,"26,125.00",
+PP-5058,02/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,161,pc,42.00,"6,762.00","32,012.00"
+PP-5058,02/21/2024,Summit Auto Parts Inc,Custom housing CH-7,202,pc,125.00,"25,250.00",
+PP-5060,02/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,133,pc,9.60,"1,276.80","7,701.80"
+PP-5060,02/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,101,pc,42.00,"4,242.00",
+PP-5060,02/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,118,pc,18.50,"2,183.00",
+PP-5062,02/21/2024,Ironwood Tractor Co,Custom housing CH-7,109,pc,125.00,"13,625.00","17,380.50"
+PP-5062,02/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,203,pc,18.50,"3,755.50",
+PP-5064,02/21/2024,Bay Medical Devices,Steel shaft SS-45,102,pc,42.00,"4,284.00","6,781.50"
+PP-5064,02/21/2024,Bay Medical Devices,Aluminium bracket AB-200,135,pc,18.50,"2,497.50",
+PP-5065,03/06/2024,Summit Auto Parts Inc,Brass fitting BF-12,118,pc,9.60,"1,132.80","3,963.30"
+PP-5065,03/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,153,pc,18.50,"2,830.50",
+PP-5067,03/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,146,pc,18.50,"2,701.00","10,924.60"
+PP-5067,03/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,159,pc,42.00,"6,678.00",
+PP-5067,03/06/2024,Lakeshore Robotics LLC,Brass fitting BF-12,161,pc,9.60,"1,545.60",
+PP-5069,03/06/2024,Ironwood Tractor Co,Custom housing CH-7,192,pc,125.00,"24,000.00","26,997.00"
+PP-5069,03/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,162,pc,18.50,"2,997.00",
+PP-5071,03/06/2024,Bay Medical Devices,Brass fitting BF-12,94,pc,9.60,902.40,"3,658.90"
+PP-5071,03/06/2024,Bay Medical Devices,Aluminium bracket AB-200,149,pc,18.50,"2,756.50",
+PP-5066,03/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,120,pc,18.50,"2,220.00","11,334.00"
+PP-5066,03/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,217,pc,42.00,"9,114.00",
+PP-5068,03/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,147,pc,18.50,"2,719.50","10,069.50"
+PP-5068,03/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,175,pc,42.00,"7,350.00",
+PP-5070,03/21/2024,Ironwood Tractor Co,Brass fitting BF-12,165,pc,9.60,"1,584.00","26,087.00"
+PP-5070,03/21/2024,Ironwood Tractor Co,Custom housing CH-7,183,pc,125.00,"22,875.00",
+PP-5070,03/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,88,pc,18.50,"1,628.00",
+PP-5072,03/21/2024,Bay Medical Devices,Steel shaft SS-45,156,pc,42.00,"6,552.00","31,031.00"
+PP-5072,03/21/2024,Bay Medical Devices,Aluminium bracket AB-200,134,pc,18.50,"2,479.00",
+PP-5072,03/21/2024,Bay Medical Devices,Custom housing CH-7,176,pc,125.00,"22,000.00",
+PP-5073,04/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,182,pc,42.00,"7,644.00","8,959.20"
+PP-5073,04/06/2024,Summit Auto Parts Inc,Brass fitting BF-12,137,pc,9.60,"1,315.20",
+PP-5075,04/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,214,pc,125.00,"26,750.00","35,738.00"
+PP-5075,04/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,214,pc,42.00,"8,988.00",
+PP-5077,04/06/2024,Ironwood Tractor Co,Custom housing CH-7,119,pc,125.00,"14,875.00","22,058.50"
+PP-5077,04/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,159,pc,18.50,"2,941.50",
+PP-5077,04/06/2024,Ironwood Tractor Co,Steel shaft SS-45,101,pc,42.00,"4,242.00",
+PP-5079,04/06/2024,Bay Medical Devices,Custom housing CH-7,108,pc,125.00,"13,500.00","14,392.80"
+PP-5079,04/06/2024,Bay Medical Devices,Brass fitting BF-12,93,pc,9.60,892.80,
+PP-5074,04/21/2024,Summit Auto Parts Inc,Custom housing CH-7,91,pc,125.00,"11,375.00","20,027.00"
+PP-5074,04/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,206,pc,42.00,"8,652.00",
+PP-5076,04/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,181,pc,42.00,"7,602.00","9,109.20"
+PP-5076,04/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,157,pc,9.60,"1,507.20",
+PP-5078,04/21/2024,Ironwood Tractor Co,Brass fitting BF-12,167,pc,9.60,"1,603.20","28,888.70"
+PP-5078,04/21/2024,Ironwood Tractor Co,Custom housing CH-7,206,pc,125.00,"25,750.00",
+PP-5078,04/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,83,pc,18.50,"1,535.50",
+PP-5080,04/21/2024,Bay Medical Devices,Steel shaft SS-45,219,pc,42.00,"9,198.00","29,323.00"
+PP-5080,04/21/2024,Bay Medical Devices,Custom housing CH-7,161,pc,125.00,"20,125.00",
+PP-5081,05/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,127,pc,42.00,"5,334.00","8,997.00"
+PP-5081,05/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,198,pc,18.50,"3,663.00",
+PP-5083,05/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,162,pc,42.00,"6,804.00","12,349.30"
+PP-5083,05/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,197,pc,18.50,"3,644.50",
+PP-5083,05/06/2024,Lakeshore Robotics LLC,Brass fitting BF-12,198,pc,9.60,"1,900.80",
+PP-5085,05/06/2024,Ironwood Tractor Co,Custom housing CH-7,116,pc,125.00,"14,500.00","18,126.00"
+PP-5085,05/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,196,pc,18.50,"3,626.00",
+PP-5087,05/06/2024,Bay Medical Devices,Steel shaft SS-45,176,pc,42.00,"7,392.00","8,332.80"
+PP-5087,05/06/2024,Bay Medical Devices,Brass fitting BF-12,98,pc,9.60,940.80,
+PP-5082,05/21/2024,Summit Auto Parts Inc,Custom housing CH-7,149,pc,125.00,"18,625.00","20,641.00"
+PP-5082,05/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,210,pc,9.60,"2,016.00",
+PP-5084,05/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,101,pc,42.00,"4,242.00","25,367.00"
+PP-5084,05/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,169,pc,125.00,"21,125.00",
+PP-5086,05/21/2024,Ironwood Tractor Co,Brass fitting BF-12,204,pc,9.60,"1,958.40","10,051.90"
+PP-5086,05/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,215,pc,18.50,"3,977.50",
+PP-5086,05/21/2024,Ironwood Tractor Co,Steel shaft SS-45,98,pc,42.00,"4,116.00",
+PP-5088,05/21/2024,Bay Medical Devices,Steel shaft SS-45,217,pc,42.00,"9,114.00","28,989.00"
+PP-5088,05/21/2024,Bay Medical Devices,Custom housing CH-7,159,pc,125.00,"19,875.00",
+PP-5089,06/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,187,pc,42.00,"7,854.00","10,120.50"
+PP-5089,06/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,81,pc,18.50,"1,498.50",
+PP-5089,06/06/2024,Summit Auto Parts Inc,Brass fitting BF-12,80,pc,9.60,768.00,
+PP-5091,06/06/2024,Lakeshore Robotics LLC,Brass fitting BF-12,145,pc,9.60,"1,392.00","4,592.50"
+PP-5091,06/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,173,pc,18.50,"3,200.50",
+PP-5093,06/06/2024,Ironwood Tractor Co,Brass fitting BF-12,215,pc,9.60,"2,064.00","21,064.00"
+PP-5093,06/06/2024,Ironwood Tractor Co,Custom housing CH-7,152,pc,125.00,"19,000.00",
+PP-5095,06/06/2024,Bay Medical Devices,Brass fitting BF-12,171,pc,9.60,"1,641.60","10,115.60"
+PP-5095,06/06/2024,Bay Medical Devices,Steel shaft SS-45,126,pc,42.00,"5,292.00",
+PP-5095,06/06/2024,Bay Medical Devices,Aluminium bracket AB-200,172,pc,18.50,"3,182.00",
+PP-5090,06/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,92,pc,9.60,883.20,"28,550.70"
+PP-5090,06/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,205,pc,18.50,"3,792.50",
+PP-5090,06/21/2024,Summit Auto Parts Inc,Custom housing CH-7,191,pc,125.00,"23,875.00",
+PP-5092,06/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,180,pc,42.00,"7,560.00","34,780.00"
+PP-5092,06/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,200,pc,125.00,"25,000.00",
+PP-5092,06/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,120,pc,18.50,"2,220.00",
+PP-5094,06/21/2024,Ironwood Tractor Co,Custom housing CH-7,197,pc,125.00,"24,625.00","29,273.40"
+PP-5094,06/21/2024,Ironwood Tractor Co,Brass fitting BF-12,199,pc,9.60,"1,910.40",
+PP-5094,06/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,148,pc,18.50,"2,738.00",
+PP-5096,06/21/2024,Bay Medical Devices,Brass fitting BF-12,152,pc,9.60,"1,459.20","22,334.20"
+PP-5096,06/21/2024,Bay Medical Devices,Custom housing CH-7,167,pc,125.00,"20,875.00",
+PP-5097,07/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,150,pc,43.00,"6,450.00","8,340.00"
+PP-5097,07/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,100,pc,18.90,"1,890.00",
+PP-5099,07/06/2024,Lakeshore Robotics LLC,Brass fitting BF-12,141,pc,9.90,"1,395.90","29,408.20"
+PP-5099,07/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,206,pc,128.00,"26,368.00",
+PP-5099,07/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,87,pc,18.90,"1,644.30",
+PP-5101,07/06/2024,Ironwood Tractor Co,Brass fitting BF-12,171,pc,9.90,"1,692.90","5,832.00"
+PP-5101,07/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,219,pc,18.90,"4,139.10",
+PP-5103,07/06/2024,Bay Medical Devices,Brass fitting BF-12,123,pc,9.90,"1,217.70","16,976.40"
+PP-5103,07/06/2024,Bay Medical Devices,Custom housing CH-7,102,pc,128.00,"13,056.00",
+PP-5103,07/06/2024,Bay Medical Devices,Aluminium bracket AB-200,143,pc,18.90,"2,702.70",
+PP-5098,07/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,202,pc,18.90,"3,817.80","19,128.90"
+PP-5098,07/21/2024,Summit Auto Parts Inc,Custom housing CH-7,105,pc,128.00,"13,440.00",
+PP-5098,07/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,189,pc,9.90,"1,871.10",
+PP-5100,07/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,109,pc,9.90,"1,079.10","22,455.10"
+PP-5100,07/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,167,pc,128.00,"21,376.00",
+PP-5102,07/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,103,pc,18.90,"1,946.70","2,956.50"
+PP-5102,07/21/2024,Ironwood Tractor Co,Brass fitting BF-12,102,pc,9.90,"1,009.80",
+PP-5104,07/21/2024,Bay Medical Devices,Steel shaft SS-45,201,pc,43.00,"8,643.00","11,402.40"
+PP-5104,07/21/2024,Bay Medical Devices,Aluminium bracket AB-200,146,pc,18.90,"2,759.40",
+PP-5105,08/06/2024,Summit Auto Parts Inc,Brass fitting BF-12,123,pc,9.90,"1,217.70","7,796.70"
+PP-5105,08/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,153,pc,43.00,"6,579.00",
+PP-5107,08/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,161,pc,128.00,"20,608.00","26,688.40"
+PP-5107,08/06/2024,Lakeshore Robotics LLC,Brass fitting BF-12,219,pc,9.90,"2,168.10",
+PP-5107,08/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,207,pc,18.90,"3,912.30",
+PP-5109,08/06/2024,Ironwood Tractor Co,Brass fitting BF-12,216,pc,9.90,"2,138.40","20,151.40"
+PP-5109,08/06/2024,Ironwood Tractor Co,Custom housing CH-7,90,pc,128.00,"11,520.00",
+PP-5109,08/06/2024,Ironwood Tractor Co,Steel shaft SS-45,151,pc,43.00,"6,493.00",
+PP-5111,08/06/2024,Bay Medical Devices,Brass fitting BF-12,147,pc,9.90,"1,455.30","15,535.30"
+PP-5111,08/06/2024,Bay Medical Devices,Custom housing CH-7,110,pc,128.00,"14,080.00",
+PP-5106,08/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,130,pc,9.90,"1,287.00","8,559.10"
+PP-5106,08/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,130,pc,43.00,"5,590.00",
+PP-5106,08/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,89,pc,18.90,"1,682.10",
+PP-5108,08/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,177,pc,18.90,"3,345.30","25,340.70"
+PP-5108,08/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,159,pc,128.00,"20,352.00",
+PP-5108,08/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,166,pc,9.90,"1,643.40",
+PP-5110,08/21/2024,Ironwood Tractor Co,Brass fitting BF-12,210,pc,9.90,"2,079.00","4,857.30"
+PP-5110,08/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,147,pc,18.90,"2,778.30",
+PP-5112,08/21/2024,Bay Medical Devices,Aluminium bracket AB-200,91,pc,18.90,"1,719.90","3,620.70"
+PP-5112,08/21/2024,Bay Medical Devices,Brass fitting BF-12,192,pc,9.90,"1,900.80",
+PP-5113,09/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,177,pc,43.00,"7,611.00","26,299.00"
+PP-5113,09/06/2024,Summit Auto Parts Inc,Custom housing CH-7,146,pc,128.00,"18,688.00",
+PP-5115,09/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,126,pc,43.00,"5,418.00","8,177.40"
+PP-5115,09/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,146,pc,18.90,"2,759.40",
+PP-5117,09/06/2024,Ironwood Tractor Co,Brass fitting BF-12,208,pc,9.90,"2,059.20","6,028.20"
+PP-5117,09/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,210,pc,18.90,"3,969.00",
+PP-5119,09/06/2024,Bay Medical Devices,Brass fitting BF-12,197,pc,9.90,"1,950.30","4,331.70"
+PP-5119,09/06/2024,Bay Medical Devices,Aluminium bracket AB-200,126,pc,18.90,"2,381.40",
+PP-5121,09/06/2024,Crestview Aerospace Corp,Brass fitting BF-12,219,pc,9.90,"2,168.10","5,248.80"
+PP-5121,09/06/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,163,pc,18.90,"3,080.70",
+PP-5114,09/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,198,pc,9.90,"1,960.20","30,729.20"
+PP-5114,09/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,163,pc,43.00,"7,009.00",
+PP-5114,09/21/2024,Summit Auto Parts Inc,Custom housing CH-7,170,pc,128.00,"21,760.00",
+PP-5116,09/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,146,pc,128.00,"18,688.00","22,241.20"
+PP-5116,09/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,188,pc,18.90,"3,553.20",
+PP-5118,09/21/2024,Ironwood Tractor Co,Custom housing CH-7,107,pc,128.00,"13,696.00","18,598.00"
+PP-5118,09/21/2024,Ironwood Tractor Co,Steel shaft SS-45,114,pc,43.00,"4,902.00",
+PP-5120,09/21/2024,Bay Medical Devices,Brass fitting BF-12,157,pc,9.90,"1,554.30","8,047.30"
+PP-5120,09/21/2024,Bay Medical Devices,Steel shaft SS-45,151,pc,43.00,"6,493.00",
+PP-5122,09/21/2024,Crestview Aerospace Corp,Brass fitting BF-12,129,pc,9.90,"1,277.10","3,242.70"
+PP-5122,09/21/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,104,pc,18.90,"1,965.60",
+PP-5123,10/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,155,pc,43.00,"6,665.00","28,553.00"
+PP-5123,10/06/2024,Summit Auto Parts Inc,Custom housing CH-7,171,pc,128.00,"21,888.00",
+PP-5125,10/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,158,pc,43.00,"6,794.00","17,290.00"
+PP-5125,10/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,82,pc,128.00,"10,496.00",
+PP-5127,10/06/2024,Ironwood Tractor Co,Brass fitting BF-12,103,pc,9.90,"1,019.70","26,945.70"
+PP-5127,10/06/2024,Ironwood Tractor Co,Steel shaft SS-45,82,pc,43.00,"3,526.00",
+PP-5127,10/06/2024,Ironwood Tractor Co,Custom housing CH-7,175,pc,128.00,"22,400.00",
+PP-5129,10/06/2024,Bay Medical Devices,Steel shaft SS-45,90,pc,43.00,"3,870.00","5,919.30"
+PP-5129,10/06/2024,Bay Medical Devices,Brass fitting BF-12,207,pc,9.90,"2,049.30",
+PP-5131,10/06/2024,Crestview Aerospace Corp,Steel shaft SS-45,151,pc,43.00,"6,493.00","8,502.70"
+PP-5131,10/06/2024,Crestview Aerospace Corp,Brass fitting BF-12,203,pc,9.90,"2,009.70",
+PP-5124,10/21/2024,Summit Auto Parts Inc,Custom housing CH-7,170,pc,128.00,"21,760.00","24,840.70"
+PP-5124,10/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,163,pc,18.90,"3,080.70",
+PP-5126,10/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,204,pc,43.00,"8,772.00","11,720.40"
+PP-5126,10/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,156,pc,18.90,"2,948.40",
+PP-5128,10/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,133,pc,18.90,"2,513.70","12,152.90"
+PP-5128,10/21/2024,Ironwood Tractor Co,Steel shaft SS-45,197,pc,43.00,"8,471.00",
+PP-5128,10/21/2024,Ironwood Tractor Co,Brass fitting BF-12,118,pc,9.90,"1,168.20",
+PP-5130,10/21/2024,Bay Medical Devices,Custom housing CH-7,130,pc,128.00,"16,640.00","26,257.00"
+PP-5130,10/21/2024,Bay Medical Devices,Brass fitting BF-12,220,pc,9.90,"2,178.00",
+PP-5130,10/21/2024,Bay Medical Devices,Steel shaft SS-45,173,pc,43.00,"7,439.00",
+PP-5132,10/21/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,194,pc,18.90,"3,666.60","17,234.60"
+PP-5132,10/21/2024,Crestview Aerospace Corp,Custom housing CH-7,106,pc,128.00,"13,568.00",
+PP-5133,11/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,198,pc,18.90,"3,742.20","35,862.20"
+PP-5133,11/06/2024,Summit Auto Parts Inc,Custom housing CH-7,216,pc,128.00,"27,648.00",
+PP-5133,11/06/2024,Summit Auto Parts Inc,Steel shaft SS-45,104,pc,43.00,"4,472.00",
+PP-5135,11/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,142,pc,128.00,"18,176.00","23,422.00"
+PP-5135,11/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,122,pc,43.00,"5,246.00",
+PP-5137,11/06/2024,Ironwood Tractor Co,Steel shaft SS-45,197,pc,43.00,"8,471.00","20,430.80"
+PP-5137,11/06/2024,Ironwood Tractor Co,Custom housing CH-7,84,pc,128.00,"10,752.00",
+PP-5137,11/06/2024,Ironwood Tractor Co,Brass fitting BF-12,122,pc,9.90,"1,207.80",
+PP-5139,11/06/2024,Bay Medical Devices,Custom housing CH-7,220,pc,128.00,"28,160.00","32,399.90"
+PP-5139,11/06/2024,Bay Medical Devices,Aluminium bracket AB-200,173,pc,18.90,"3,269.70",
+PP-5139,11/06/2024,Bay Medical Devices,Brass fitting BF-12,98,pc,9.90,970.20,
+PP-5141,11/06/2024,Crestview Aerospace Corp,Brass fitting BF-12,84,pc,9.90,831.60,"3,231.90"
+PP-5141,11/06/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,127,pc,18.90,"2,400.30",
+PP-5134,11/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,185,pc,18.90,"3,496.50","5,615.10"
+PP-5134,11/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,214,pc,9.90,"2,118.60",
+PP-5136,11/21/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,136,pc,18.90,"2,570.40","13,696.10"
+PP-5136,11/21/2024,Lakeshore Robotics LLC,Brass fitting BF-12,203,pc,9.90,"2,009.70",
+PP-5136,11/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,212,pc,43.00,"9,116.00",
+PP-5138,11/21/2024,Ironwood Tractor Co,Custom housing CH-7,162,pc,128.00,"20,736.00","21,854.70"
+PP-5138,11/21/2024,Ironwood Tractor Co,Brass fitting BF-12,113,pc,9.90,"1,118.70",
+PP-5140,11/21/2024,Bay Medical Devices,Custom housing CH-7,116,pc,128.00,"14,848.00","17,681.20"
+PP-5140,11/21/2024,Bay Medical Devices,Brass fitting BF-12,101,pc,9.90,999.90,
+PP-5140,11/21/2024,Bay Medical Devices,Aluminium bracket AB-200,97,pc,18.90,"1,833.30",
+PP-5142,11/21/2024,Crestview Aerospace Corp,Brass fitting BF-12,152,pc,9.90,"1,504.80","4,169.70"
+PP-5142,11/21/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,141,pc,18.90,"2,664.90",
+PP-5143,12/06/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,181,pc,18.90,"3,420.90","4,262.40"
+PP-5143,12/06/2024,Summit Auto Parts Inc,Brass fitting BF-12,85,pc,9.90,841.50,
+PP-5145,12/06/2024,Lakeshore Robotics LLC,Custom housing CH-7,93,pc,128.00,"11,904.00","19,898.10"
+PP-5145,12/06/2024,Lakeshore Robotics LLC,Steel shaft SS-45,138,pc,43.00,"5,934.00",
+PP-5145,12/06/2024,Lakeshore Robotics LLC,Aluminium bracket AB-200,109,pc,18.90,"2,060.10",
+PP-5147,12/06/2024,Ironwood Tractor Co,Custom housing CH-7,114,pc,128.00,"14,592.00","25,360.20"
+PP-5147,12/06/2024,Ironwood Tractor Co,Aluminium bracket AB-200,208,pc,18.90,"3,931.20",
+PP-5147,12/06/2024,Ironwood Tractor Co,Steel shaft SS-45,159,pc,43.00,"6,837.00",
+PP-5149,12/06/2024,Bay Medical Devices,Brass fitting BF-12,148,pc,9.90,"1,465.20","13,643.00"
+PP-5149,12/06/2024,Bay Medical Devices,Aluminium bracket AB-200,162,pc,18.90,"3,061.80",
+PP-5149,12/06/2024,Bay Medical Devices,Steel shaft SS-45,212,pc,43.00,"9,116.00",
+PP-5151,12/06/2024,Crestview Aerospace Corp,Brass fitting BF-12,99,pc,9.90,980.10,"26,324.20"
+PP-5151,12/06/2024,Crestview Aerospace Corp,Custom housing CH-7,176,pc,128.00,"22,528.00",
+PP-5151,12/06/2024,Crestview Aerospace Corp,Aluminium bracket AB-200,149,pc,18.90,"2,816.10",
+PP-5144,12/21/2024,Summit Auto Parts Inc,Steel shaft SS-45,135,pc,43.00,"5,805.00","9,637.20"
+PP-5144,12/21/2024,Summit Auto Parts Inc,Brass fitting BF-12,116,pc,9.90,"1,148.40",
+PP-5144,12/21/2024,Summit Auto Parts Inc,Aluminium bracket AB-200,142,pc,18.90,"2,683.80",
+PP-5146,12/21/2024,Lakeshore Robotics LLC,Custom housing CH-7,156,pc,128.00,"19,968.00","23,666.00"
+PP-5146,12/21/2024,Lakeshore Robotics LLC,Steel shaft SS-45,86,pc,43.00,"3,698.00",
+PP-5148,12/21/2024,Ironwood Tractor Co,Custom housing CH-7,92,pc,128.00,"11,776.00","16,948.30"
+PP-5148,12/21/2024,Ironwood Tractor Co,Aluminium bracket AB-200,193,pc,18.90,"3,647.70",
+PP-5148,12/21/2024,Ironwood Tractor Co,Brass fitting BF-12,154,pc,9.90,"1,524.60",
+PP-5150,12/21/2024,Bay Medical Devices,Brass fitting BF-12,107,pc,9.90,"1,059.30","19,875.30"
+PP-5150,12/21/2024,Bay Medical Devices,Custom housing CH-7,147,pc,128.00,"18,816.00",
+PP-5152,12/21/2024,Crestview Aerospace Corp,Custom housing CH-7,207,pc,128.00,"26,496.00","36,619.00"
+PP-5152,12/21/2024,Crestview Aerospace Corp,Brass fitting BF-12,80,pc,9.90,792.00,
+PP-5152,12/21/2024,Crestview Aerospace Corp,Steel shaft SS-45,217,pc,43.00,"9,331.00",
+PP-5153,01/06/2025,Summit Auto Parts Inc,Custom housing CH-7,158,pc,128.00,"20,224.00","25,489.00"
+PP-5153,01/06/2025,Summit Auto Parts Inc,Brass fitting BF-12,171,pc,9.90,"1,692.90",
+PP-5153,01/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,189,pc,18.90,"3,572.10",
+PP-5155,01/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,210,pc,128.00,"26,880.00","36,817.70"
+PP-5155,01/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,83,pc,9.90,821.70,
+PP-5155,01/06/2025,Lakeshore Robotics LLC,Steel shaft SS-45,212,pc,43.00,"9,116.00",
+PP-5157,01/06/2025,Ironwood Tractor Co,Brass fitting BF-12,220,pc,9.90,"2,178.00","33,114.60"
+PP-5157,01/06/2025,Ironwood Tractor Co,Aluminium bracket AB-200,174,pc,18.90,"3,288.60",
+PP-5157,01/06/2025,Ironwood Tractor Co,Custom housing CH-7,216,pc,128.00,"27,648.00",
+PP-5159,01/06/2025,Bay Medical Devices,Aluminium bracket AB-200,203,pc,18.90,"3,836.70","34,177.70"
+PP-5159,01/06/2025,Bay Medical Devices,Custom housing CH-7,189,pc,128.00,"24,192.00",
+PP-5159,01/06/2025,Bay Medical Devices,Steel shaft SS-45,143,pc,43.00,"6,149.00",
+PP-5161,01/06/2025,Crestview Aerospace Corp,Brass fitting BF-12,87,pc,9.90,861.30,"4,168.80"
+PP-5161,01/06/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,175,pc,18.90,"3,307.50",
+PP-5154,01/21/2025,Summit Auto Parts Inc,Brass fitting BF-12,186,pc,9.90,"1,841.40","12,337.40"
+PP-5154,01/21/2025,Summit Auto Parts Inc,Custom housing CH-7,82,pc,128.00,"10,496.00",
+PP-5156,01/21/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200,138,pc,18.90,"2,608.20","23,000.20"
+PP-5156,01/21/2025,Lakeshore Robotics LLC,Custom housing CH-7,119,pc,128.00,"15,232.00",
+PP-5156,01/21/2025,Lakeshore Robotics LLC,Steel shaft SS-45,120,pc,43.00,"5,160.00",
+PP-5158,01/21/2025,Ironwood Tractor Co,Brass fitting BF-12,103,pc,9.90,"1,019.70","24,722.10"
+PP-5158,01/21/2025,Ironwood Tractor Co,Aluminium bracket AB-200,96,pc,18.90,"1,814.40",
+PP-5158,01/21/2025,Ironwood Tractor Co,Custom housing CH-7,171,pc,128.00,"21,888.00",
+PP-5160,01/21/2025,Bay Medical Devices,Aluminium bracket AB-200,84,pc,18.90,"1,587.60","26,675.60"
+PP-5160,01/21/2025,Bay Medical Devices,Custom housing CH-7,196,pc,128.00,"25,088.00",
+PP-5162,01/21/2025,Crestview Aerospace Corp,Brass fitting BF-12,138,pc,9.90,"1,366.20","28,505.70"
+PP-5162,01/21/2025,Crestview Aerospace Corp,Custom housing CH-7,198,pc,128.00,"25,344.00",
+PP-5162,01/21/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,95,pc,18.90,"1,795.50",
+PP-5163,02/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,118,pc,18.90,"2,230.20","32,554.20"
+PP-5163,02/06/2025,Summit Auto Parts Inc,Steel shaft SS-45,220,pc,43.00,"9,460.00",
+PP-5163,02/06/2025,Summit Auto Parts Inc,Custom housing CH-7,163,pc,128.00,"20,864.00",
+PP-5165,02/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,150,pc,9.90,"1,485.00","22,666.10"
+PP-5165,02/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,142,pc,128.00,"18,176.00",
+PP-5165,02/06/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200,159,pc,18.90,"3,005.10",
+PP-5167,02/06/2025,Ironwood Tractor Co,Steel shaft SS-45,161,pc,43.00,"6,923.00","11,574.20"
+PP-5167,02/06/2025,Ironwood Tractor Co,Brass fitting BF-12,214,pc,9.90,"2,118.60",
+PP-5167,02/06/2025,Ironwood Tractor Co,Aluminium bracket AB-200,134,pc,18.90,"2,532.60",
+PP-5169,02/06/2025,Bay Medical Devices,Steel shaft SS-45,126,pc,43.00,"5,418.00","6,556.50"
+PP-5169,02/06/2025,Bay Medical Devices,Brass fitting BF-12,115,pc,9.90,"1,138.50",
+PP-5171,02/06/2025,Crestview Aerospace Corp,Steel shaft SS-45,122,pc,43.00,"5,246.00","8,225.00"
+PP-5171,02/06/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,89,pc,18.90,"1,682.10",
+PP-5171,02/06/2025,Crestview Aerospace Corp,Brass fitting BF-12,131,pc,9.90,"1,296.90",
+PP-5164,02/21/2025,Summit Auto Parts Inc,Steel shaft SS-45,120,pc,43.00,"5,160.00","33,828.40"
+PP-5164,02/21/2025,Summit Auto Parts Inc,Custom housing CH-7,215,pc,128.00,"27,520.00",
+PP-5164,02/21/2025,Summit Auto Parts Inc,Brass fitting BF-12,116,pc,9.90,"1,148.40",
+PP-5166,02/21/2025,Lakeshore Robotics LLC,Brass fitting BF-12,219,pc,9.90,"2,168.10","12,425.10"
+PP-5166,02/21/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200,140,pc,18.90,"2,646.00",
+PP-5166,02/21/2025,Lakeshore Robotics LLC,Steel shaft SS-45,177,pc,43.00,"7,611.00",
+PP-5168,02/21/2025,Ironwood Tractor Co,Brass fitting BF-12,206,pc,9.90,"2,039.40","30,199.40"
+PP-5168,02/21/2025,Ironwood Tractor Co,Custom housing CH-7,220,pc,128.00,"28,160.00",
+PP-5170,02/21/2025,Bay Medical Devices,Custom housing CH-7,200,pc,128.00,"25,600.00","26,570.20"
+PP-5170,02/21/2025,Bay Medical Devices,Brass fitting BF-12,98,pc,9.90,970.20,
+PP-5172,02/21/2025,Crestview Aerospace Corp,Brass fitting BF-12,91,pc,9.90,900.90,"8,769.90"
+PP-5172,02/21/2025,Crestview Aerospace Corp,Steel shaft SS-45,183,pc,43.00,"7,869.00",
+PP-5173,03/06/2025,Summit Auto Parts Inc,Custom housing CH-7,156,pc,128.00,"19,968.00","32,251.60"
+PP-5173,03/06/2025,Summit Auto Parts Inc,Steel shaft SS-45,196,pc,43.00,"8,428.00",
+PP-5173,03/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,204,pc,18.90,"3,855.60",
+PP-5175,03/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,136,pc,9.90,"1,346.40","16,578.40"
+PP-5175,03/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,119,pc,128.00,"15,232.00",
+PP-5177,03/06/2025,Ironwood Tractor Co,Brass fitting BF-12,173,pc,9.90,"1,712.70","25,482.70"
+PP-5177,03/06/2025,Ironwood Tractor Co,Steel shaft SS-45,142,pc,43.00,"6,106.00",
+PP-5177,03/06/2025,Ironwood Tractor Co,Custom housing CH-7,138,pc,128.00,"17,664.00",
+PP-5179,03/06/2025,Bay Medical Devices,Custom housing CH-7,141,pc,128.00,"18,048.00","23,595.00"
+PP-5179,03/06/2025,Bay Medical Devices,Steel shaft SS-45,129,pc,43.00,"5,547.00",
+PP-5181,03/06/2025,Crestview Aerospace Corp,Steel shaft SS-45,106,pc,43.00,"4,558.00","6,088.90"
+PP-5181,03/06/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,81,pc,18.90,"1,530.90",
+CR-0001,03/11/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200 (return),-12,pc,18.90,-226.80,-226.80
+PP-5174,03/21/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,183,pc,18.90,"3,458.70","9,427.10"
+PP-5174,03/21/2025,Summit Auto Parts Inc,Steel shaft SS-45,119,pc,43.00,"5,117.00",
+PP-5174,03/21/2025,Summit Auto Parts Inc,Brass fitting BF-12,86,pc,9.90,851.40,
+PP-5176,03/21/2025,Lakeshore Robotics LLC,Steel shaft SS-45,95,pc,43.00,"4,085.00","5,193.80"
+PP-5176,03/21/2025,Lakeshore Robotics LLC,Brass fitting BF-12,112,pc,9.90,"1,108.80",
+PP-5178,03/21/2025,Ironwood Tractor Co,Custom housing CH-7,178,pc,128.00,"22,784.00","31,013.20"
+PP-5178,03/21/2025,Ironwood Tractor Co,Brass fitting BF-12,158,pc,9.90,"1,564.20",
+PP-5178,03/21/2025,Ironwood Tractor Co,Steel shaft SS-45,155,pc,43.00,"6,665.00",
+PP-5180,03/21/2025,Bay Medical Devices,Aluminium bracket AB-200,172,pc,18.90,"3,250.80","7,507.80"
+PP-5180,03/21/2025,Bay Medical Devices,Steel shaft SS-45,99,pc,43.00,"4,257.00",
+PP-5182,03/21/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,203,pc,18.90,"3,836.70","18,130.90"
+PP-5182,03/21/2025,Crestview Aerospace Corp,Brass fitting BF-12,138,pc,9.90,"1,366.20",
+PP-5182,03/21/2025,Crestview Aerospace Corp,Custom housing CH-7,101,pc,128.00,"12,928.00",
+PP-5183,04/06/2025,Summit Auto Parts Inc,Brass fitting BF-12,87,pc,9.90,861.30,"24,474.40"
+PP-5183,04/06/2025,Summit Auto Parts Inc,Custom housing CH-7,161,pc,128.00,"20,608.00",
+PP-5183,04/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,159,pc,18.90,"3,005.10",
+PP-5185,04/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,210,pc,9.90,"2,079.00","22,047.00"
+PP-5185,04/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,156,pc,128.00,"19,968.00",
+PP-5187,04/06/2025,Ironwood Tractor Co,Aluminium bracket AB-200,85,pc,18.90,"1,606.50","28,909.30"
+PP-5187,04/06/2025,Ironwood Tractor Co,Custom housing CH-7,200,pc,128.00,"25,600.00",
+PP-5187,04/06/2025,Ironwood Tractor Co,Brass fitting BF-12,172,pc,9.90,"1,702.80",
+PP-5189,04/06/2025,Bay Medical Devices,Aluminium bracket AB-200,90,pc,18.90,"1,701.00","3,047.40"
+PP-5189,04/06/2025,Bay Medical Devices,Brass fitting BF-12,136,pc,9.90,"1,346.40",
+PP-5191,04/06/2025,Crestview Aerospace Corp,Custom housing CH-7,214,pc,128.00,"27,392.00","28,233.50"
+PP-5191,04/06/2025,Crestview Aerospace Corp,Brass fitting BF-12,85,pc,9.90,841.50,
+PP-5184,04/21/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,100,pc,18.90,"1,890.00","16,226.00"
+PP-5184,04/21/2025,Summit Auto Parts Inc,Custom housing CH-7,112,pc,128.00,"14,336.00",
+PP-5186,04/21/2025,Lakeshore Robotics LLC,Custom housing CH-7,190,pc,128.00,"24,320.00","25,805.00"
+PP-5186,04/21/2025,Lakeshore Robotics LLC,Brass fitting BF-12,150,pc,9.90,"1,485.00",
+PP-5188,04/21/2025,Ironwood Tractor Co,Brass fitting BF-12,207,pc,9.90,"2,049.30","5,532.30"
+PP-5188,04/21/2025,Ironwood Tractor Co,Steel shaft SS-45,81,pc,43.00,"3,483.00",
+PP-5190,04/21/2025,Bay Medical Devices,Aluminium bracket AB-200,141,pc,18.90,"2,664.90","28,136.90"
+PP-5190,04/21/2025,Bay Medical Devices,Custom housing CH-7,199,pc,128.00,"25,472.00",
+PP-5192,04/21/2025,Crestview Aerospace Corp,Steel shaft SS-45,164,pc,43.00,"7,052.00","10,727.60"
+PP-5192,04/21/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,85,pc,18.90,"1,606.50",
+PP-5192,04/21/2025,Crestview Aerospace Corp,Brass fitting BF-12,209,pc,9.90,"2,069.10",
+PP-5193,05/06/2025,Summit Auto Parts Inc,Steel shaft SS-45,163,pc,43.00,"7,009.00","8,691.10"
+PP-5193,05/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,89,pc,18.90,"1,682.10",
+PP-5195,05/06/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200,191,pc,18.90,"3,609.90","19,562.40"
+PP-5195,05/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,108,pc,128.00,"13,824.00",
+PP-5195,05/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,215,pc,9.90,"2,128.50",
+PP-5197,05/06/2025,Ironwood Tractor Co,Aluminium bracket AB-200,116,pc,18.90,"2,192.40","9,029.40"
+PP-5197,05/06/2025,Ironwood Tractor Co,Steel shaft SS-45,159,pc,43.00,"6,837.00",
+PP-5199,05/06/2025,Bay Medical Devices,Aluminium bracket AB-200,93,pc,18.90,"1,757.70","26,830.70"
+PP-5199,05/06/2025,Bay Medical Devices,Steel shaft SS-45,211,pc,43.00,"9,073.00",
+PP-5199,05/06/2025,Bay Medical Devices,Custom housing CH-7,125,pc,128.00,"16,000.00",
+PP-5201,05/06/2025,Crestview Aerospace Corp,Brass fitting BF-12,153,pc,9.90,"1,514.70","5,332.50"
+PP-5201,05/06/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,202,pc,18.90,"3,817.80",
+PP-5194,05/21/2025,Summit Auto Parts Inc,Steel shaft SS-45,172,pc,43.00,"7,396.00","10,023.10"
+PP-5194,05/21/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,139,pc,18.90,"2,627.10",
+PP-5196,05/21/2025,Lakeshore Robotics LLC,Custom housing CH-7,103,pc,128.00,"13,184.00","14,777.90"
+PP-5196,05/21/2025,Lakeshore Robotics LLC,Brass fitting BF-12,161,pc,9.90,"1,593.90",
+PP-5198,05/21/2025,Ironwood Tractor Co,Custom housing CH-7,177,pc,128.00,"22,656.00","30,425.20"
+PP-5198,05/21/2025,Ironwood Tractor Co,Steel shaft SS-45,142,pc,43.00,"6,106.00",
+PP-5198,05/21/2025,Ironwood Tractor Co,Brass fitting BF-12,168,pc,9.90,"1,663.20",
+PP-5200,05/21/2025,Bay Medical Devices,Custom housing CH-7,175,pc,128.00,"22,400.00","33,056.30"
+PP-5200,05/21/2025,Bay Medical Devices,Steel shaft SS-45,192,pc,43.00,"8,256.00",
+PP-5200,05/21/2025,Bay Medical Devices,Aluminium bracket AB-200,127,pc,18.90,"2,400.30",
+PP-5202,05/21/2025,Crestview Aerospace Corp,Custom housing CH-7,216,pc,128.00,"27,648.00","29,034.00"
+PP-5202,05/21/2025,Crestview Aerospace Corp,Brass fitting BF-12,140,pc,9.90,"1,386.00",
+PP-5203,06/06/2025,Summit Auto Parts Inc,Brass fitting BF-12,172,pc,9.90,"1,702.80","16,803.50"
+PP-5203,06/06/2025,Summit Auto Parts Inc,Custom housing CH-7,88,pc,128.00,"11,264.00",
+PP-5203,06/06/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,203,pc,18.90,"3,836.70",
+PP-5205,06/06/2025,Lakeshore Robotics LLC,Aluminium bracket AB-200,97,pc,18.90,"1,833.30","27,382.30"
+PP-5205,06/06/2025,Lakeshore Robotics LLC,Custom housing CH-7,188,pc,128.00,"24,064.00",
+PP-5205,06/06/2025,Lakeshore Robotics LLC,Brass fitting BF-12,150,pc,9.90,"1,485.00",
+PP-5207,06/06/2025,Ironwood Tractor Co,Custom housing CH-7,95,pc,128.00,"12,160.00","15,013.90"
+PP-5207,06/06/2025,Ironwood Tractor Co,Aluminium bracket AB-200,151,pc,18.90,"2,853.90",
+PP-5209,06/06/2025,Bay Medical Devices,Aluminium bracket AB-200,95,pc,18.90,"1,795.50","3,904.20"
+PP-5209,06/06/2025,Bay Medical Devices,Brass fitting BF-12,213,pc,9.90,"2,108.70",
+PP-5211,06/06/2025,Crestview Aerospace Corp,Steel shaft SS-45,110,pc,43.00,"4,730.00","10,379.30"
+PP-5211,06/06/2025,Crestview Aerospace Corp,Brass fitting BF-12,206,pc,9.90,"2,039.40",
+PP-5211,06/06/2025,Crestview Aerospace Corp,Aluminium bracket AB-200,191,pc,18.90,"3,609.90",
+PP-5204,06/21/2025,Summit Auto Parts Inc,Custom housing CH-7,164,pc,128.00,"20,992.00","29,417.90"
+PP-5204,06/21/2025,Summit Auto Parts Inc,Aluminium bracket AB-200,191,pc,18.90,"3,609.90",
+PP-5204,06/21/2025,Summit Auto Parts Inc,Steel shaft SS-45,112,pc,43.00,"4,816.00",
+PP-5206,06/21/2025,Lakeshore Robotics LLC,Brass fitting BF-12,131,pc,9.90,"1,296.90","8,821.90"
+PP-5206,06/21/2025,Lakeshore Robotics LLC,Steel shaft SS-45,175,pc,43.00,"7,525.00",
+PP-5208,06/21/2025,Ironwood Tractor Co,Steel shaft SS-45,103,pc,43.00,"4,429.00","5,230.90"
+PP-5208,06/21/2025,Ironwood Tractor Co,Brass fitting BF-12,81,pc,9.90,801.90,
+PP-5210,06/21/2025,Bay Medical Devices,Brass fitting BF-12,115,pc,9.90,"1,138.50","20,466.50"
+PP-5210,06/21/2025,Bay Medical Devices,Custom housing CH-7,151,pc,128.00,"19,328.00",
+PP-5212,06/21/2025,Crestview Aerospace Corp,Steel shaft SS-45,112,pc,43.00,"4,816.00","21,968.00"
+PP-5212,06/21/2025,Crestview Aerospace Corp,Custom housing CH-7,134,pc,128.00,"17,152.00",
+GRAND TOTAL,,,,,,,,"3,872,085.40"

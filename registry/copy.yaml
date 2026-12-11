@@ -1,0 +1,188 @@
+# Fixed sentences used word for word in more than one place (04 step 0: `registry/copy.yaml` key
+# `best_practice_two_versions`, shared with the web UI). Owner decision 2026-10-02 (CLAUDE.md §9.2 item 106): never
+# reworded. The checklist gate compares the email with this text byte for byte.
+version: "0.1"
+best_practice_two_versions: "Best results: send two versions of the same records, for example the bank statement as PDF and Excel, or Tally as PDF and Excel. We compare the two. In our tests, this comparison caught the errors that survived every other check."
+scans_line: "Scans and photos: we can't read scans yet; please also send a digital version."
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Playbook fixed texts (step 12; 04 §14.2, §17.1, §17.1a; 10 §3.3; 15 §9). Approved by the owner 2026-11-23 (CLAUDE.md §0 item 20):
+# the wording below is the spec's own where the spec gives it; keys marked "draft wording" are proposals because the
+# spec names the line but not its words. Code's fixed text only: never written by an AI. No key holds a digit;
+# ‹…› slots are filled by code. Read by packages/py/pg/render (document.py, placeholders.py).
+playbook_copy_status: approved     # owner, 2026-11-23 (PROGRESS §6.5: "approved as drafted"); proof_place_signoff 2026-11-24
+# Keys still waiting for the owner (CLAUDE.md §9.2 item 101): production refuses real client jobs while this list is
+# not empty (services.api.routes.jobs.draft_registries).
+pending_owner_approval: {}
+# 10 §3.3 (spec wording)
+projection_note: "Projection, not a promise. Worked out from your verified ‹period› numbers and the assumptions listed."
+projection_link: "See and change these numbers on your dashboard"
+build_confirmed: "Confirmed by Tivor engineering on ‹date›."
+build_weeks_line: "Live in ‹weeks_low›–‹weeks_high› weeks."        # draft wording: 10 §3.3 build_estimate_line without the price (C7 #2)
+build_includes_heading: "What's included"
+fair_note: "Tivor builds this. The plan above works without it. Software makes the fixes stick and saves staff time. You're free to use any provider."
+request_quote_button: "Request a quote"
+request_quote_fallback: "or email ‹email›"                          # ‹email› = setting quote_request_to (default info@tivor.us)
+redeploy_or_reduce: "Redeploy or reduce: your choice"
+cash_once_note: "Cash comes in sooner once; it is not counted as profit."
+hours_unknown: "We don't know how many hours this takes today, so we haven't worked this out."
+cannot_compute: "Can't work this out"
+waiting_estimate: "Waits for Tivor engineering's estimate"
+waiting_build_check: "Waiting for Tivor engineering to confirm it can build this."
+block7_none: "The plan above works on its own. We have no software to suggest for these problems right now."
+s12_none: "The plan in this playbook works on its own. We have no software to suggest for these problems right now."   # draft wording (10 §3.3: same meaning as block7_none, worded for the document)
+# 04 §17.1 (spec wording for the first sentence)
+no_evidence_fix: "We did not find evidence on this in the files provided."
+no_evidence_needed: "What would be needed: ‹needed›."                # draft wording
+# 04 §14.2 / §11.4 E2E F3 (spec wording)
+target_and_date: "Target: ‹to› by ‹by› (‹owner›)."                  # draft wording
+action_detail_strength: "How sure we are: ‹strength›."               # {{block:action_detail:X}} (2026-12-09), code prints these lines
+action_detail_why: "Why: ‹text›"
+action_detail_proof: "Proof: ‹proof›."
+action_detail_against: "Against this: ‹text›"
+action_detail_change: "What would change this: ‹text›"
+action_detail_strength_strong: "strong"
+action_detail_strength_moderate: "moderate"
+action_detail_strength_weak: "weak"
+target_unset: "Target and date set by ‹owner› at review"
+turnaround_not_measurable: "We can't work out the turnaround from these records yet."   # draft wording (D183: J-2026-41D95A, 2026-12-08; true whether or not some actions have targets)
+# Disclaimer "not an audit" (04 §17.1 section 11, §17.2 page one; 01 §6). Draft wording: counsel reviews it (14 M13).
+playbook_disclaimer: "This playbook is not an audit. It is based only on the files you sent us, checked as described in the caveats section."
+# 04 §15 O10: strings that only ever appear in previews; any hit in the client's page fails step 13. Owner, 2026-11-25.
+preview_only:
+  - "DESIGN PREVIEW"
+  - "SAMPLE DATA"
+  - "made up"
+  - "sample client"
+# Ordinary phrases O10 lets through (default, owner can change; asked for by the owner 2026-11-25).
+preview_only_exceptions:
+  - "made up of"
+  # the same meaning ("formed"), J-2026-41D95A 2026-12-05: "settlements ... made up nearly all of money in"
+  # (PROGRESS D168, owner to confirm)
+  - "made up nearly all"
+  - "made up almost all"
+  - "made up most"
+  - "made up all"
+  - "made up the bulk"
+# What's coming, section 2a (15 §9; spec wording from pg.prescribe.whats_coming_view)
+section_2a_not_prepared: "What's coming was not prepared for this job."
+section_2a_none_shown: "No forecast is shown in this section: none could be worked out reliably from these records. The reasons, and what would let us forecast each figure, are below."
+# Status notes on figures that are not V (04 §14.2 last bullet; 06 U-RND-11). Draft wording.
+figure_note_derived: "(calculated)"
+figure_note_assumption: "(assumption)"
+not_measurable: "not measurable"
+# {{x:…}} renders as a plain sentence, never as "check X-nn passed" (04 §14.4 PD-12). Draft wording.
+xtest_pass: "These figures agree with each other when we cross-check them."
+xtest_outside_band: "A cross-check of these figures found a difference we explain in the caveats."
+xtest_fail: "A cross-check of these figures does not agree; we explain why in the caveats."
+xtest_other: "We cross-checked these figures; the result is described in the caveats."
+# Section 12 projection table row labels (registry/projections.yaml output labels; draft wording for the problem row)
+projection_row_problem: "The problem, before → after"
+projection_row_gain: "Extra profit per year"
+projection_row_revenue: "Revenue effect per year"
+projection_row_cash_once: "Cash freed once"
+projection_row_hours: "Staff hours freed per month"
+projection_col_cautious: "Cautious"
+projection_col_expected: "Expected"
+projection_col_ambitious: "Ambitious"
+# Foot of the Solution panel (block 1), only when a solution is client-visible (10 §3.3, §3.4; CLAUDE.md §9.2 item 114).
+solutions_quiet_link: "How to make these fixes stick ↓"
+# Playbook section titles (04 §17.1 and §17.1a, spec wording; 15 §9 for 2a). The section numbers and "2-year" are part
+# of the fixed headings as the spec prints them: the one place in this file where a digit appears.
+section_title_s1: "1. Executive summary and action plan"
+section_title_s2: "2. Diagnosis"
+section_title_s1a: "1a. Since the last diagnosis"
+section_title_s2a: "2a. What's coming: the next months"
+section_title_s3: "3. Fix 1 — Pricing"
+section_title_s4: "4. Fix 2 — Buying and cost reduction"
+section_title_s5: "5. Fix 3 — Money: debt, cash and collections"
+section_title_s6: "6. Fix 4 — The operation"
+section_title_s7: "7. Fix 5 — Sales and growth"
+section_title_s8: "8. Fix 6 — People, team and systems"
+section_title_s9: "9. The 2-year roadmap, quarter by quarter"
+section_title_s10: "10. Rules we will never break"
+section_title_s11: "11. Caveats, assumptions and data-quality notes"
+section_title_s12: "12. Making the fixes stick: software, AI and hardware"
+# Section 2a headings and labels (15 §9 outline, spec wording; the table header is draft wording).
+section_2a_lastcheck_heading: "How our last forecast did"
+section_2a_forecasts_heading: "The forecasts"
+section_2a_table_what: "What"
+section_2a_table_range: "Next months"
+section_2a_table_track_record: "Tested on your past"
+section_2a_table_method: "How it is worked out"
+section_2a_impacts_heading: "What's coming"
+section_2a_forecast_word: "Forecast"
+section_2a_when: "When"
+section_2a_how_likely: "How likely"
+section_2a_how_big: "How big"
+section_2a_why: "Why it matters"
+section_2a_proof: "Proof"
+section_2a_assumptions: "Assumptions"
+section_2a_actions: "Actions now"
+section_2a_who: "Who: ‹who›."
+section_2a_by: "By: ‹by›."
+section_2a_recommendation: "Our recommendation: ‹strength›."
+section_2a_cant_heading: "What we could not forecast"
+# The locked model's hash, in the playbook footer and last line (CLAUDE.md §9.2 item 53: "Data fingerprint", never "model").
+data_fingerprint: "Data fingerprint: ‹sha›"
+# The playbook's table of contents (04 §17.2; Task D): its heading, in the Word contents page and the PDF contents page.
+# Draft wording.
+contents_heading: "Contents"
+# Account numbers in rendered output (04 §14.4, §15 S-5; owner's answer 2026-11-20, Task C: last four only). Draft wording.
+account_number_masked: "account ending ‹last4›"
+# Task C3: an account-like number the job does not know, listed on the sign-off "Things to look at" list (04 §16)
+# instead of failing S-5 (writer_rules `account_numbers.unknown_run`). Wording owner-confirmed 2026-11-21.
+account_number_signoff: "‹where› holds a number ending ‹last4› that may be an account number. It is not one of this job's accounts, so it was not hidden. Please check it."
+signoff_place_section: "Section ‹n› of the playbook"
+signoff_place_panel: "The Solution panel"
+# Gap 2 (owner 2026-11-23): file proofs of a recommendation whose place cannot be linked are left out of the writer's
+# inputs and listed here (04 §16). Wording approved by the owner 2026-11-24.
+proof_place_signoff: "Recommendation ‹rec› cites ‹n› ‹places› in the files that we couldn't pin to a page, cell or line, so the writer didn't see those proofs. Check whether the recommendation still stands without them."
+# ‹places› is chosen by code from the count.
+proof_place_signoff_places: {one: place, many: places}
+# The Sources list at the end of the playbook: each {{src:…}} links to its entry (owner's answer 2026-11-20, Task C:
+# in-document anchors). Draft wording.
+sources_heading: "Sources"
+source_entry: "‹file› · ‹place›"
+source_place_cell: "‹sheet›!‹cell›"
+source_place_page_line: "page ‹page›, line ‹line›"
+source_place_page: "page ‹page›"
+source_place_line_field: "line ‹line›, field ‹field›"
+source_place_line: "line ‹line›"
+# Task F: parts of the playbook code prints itself (02 §12.3; 04 §17.1; 11 §3.11). The radar part heading and the
+# empty-state line are the chapter's own words (11 §3.11); the rest is draft wording.
+radar_part_heading: "Also worth your attention (you did not ask about these)"
+radar_empty: "We also checked ‹checked_count› other things you didn't ask about. None needs your attention now."
+radar_forecast_word: "Forecast"
+radar_figure: "The number"
+radar_why: "Why it matters"
+radar_proof: "Proof"
+radar_next: "Suggested next step"
+radar_who: "Who: ‹who›."
+how_checked_heading: "How we checked this"
+how_checked_file_line: "‹file›: ‹summary›"
+how_checked_none: "No file check summaries were recorded for this job."
+decisions_heading: "Decisions that differed from our recommendation"
+decision_line: "‹what›: we recommended ‹recommended›; ‹chosen› was chosen instead. Reason given: ‹reason›"
+decisions_none: "Every decision followed our recommendation."
+forecast_assumptions_heading: "Assumptions behind the forecasts shown"
+radar_empty_no_count: "We also checked other things you didn't ask about. None needs your attention now."
+# Plain words for the decisions list in section 11 (subject kinds of 02 `recommendations`; fixed option keys). Draft.
+decision_subject_question: "The question"
+decision_subject_escalation: "A step that needed a person's decision"
+decision_subject_issue: "A point raised in the final challenge"
+decision_subject_signoff_item: "An item on the sign-off list"
+decision_subject_disagreement: "A difference between the two readings of a file"
+decision_subject_solution: "A way to make a fix stick"
+decision_subject_build_check: "A build check"
+decision_subject_forecast_action: "An action on a forecast"
+decision_option_none: "no option"
+decision_option_ok: "accepting it"
+decision_option_send_back: "sending it back"
+decision_option_note: "adding a note"
+decision_option_source_value: "the value printed in the source"
+decision_option_cannot_settle: "marking it as not settled"
+decision_option_exclude_file: "leaving the file out"
+decision_option_mark_unproven: "marking it \"Couldn't verify\""
+decision_option_yes: "yes, we can build it"
+decision_option_not_now: "not now"

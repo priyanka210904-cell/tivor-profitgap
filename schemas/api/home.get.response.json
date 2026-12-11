@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/home.get.response.json",
+  "description": "home.get response (05 §6.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "me",
+    "canStartJob",
+    "needs",
+    "headsUp",
+    "jobs",
+    "teamToday",
+    "opportunities"
+  ],
+  "properties": {
+    "me": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "roles",
+        "viewAs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "admin",
+              "analyst",
+              "reviewer",
+              "builder"
+            ]
+          }
+        },
+        "viewAs": {
+          "type": "string"
+        }
+      }
+    },
+    "canStartJob": {
+      "type": "boolean"
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "text",
+          "href"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "scope",
+              "files",
+              "digital",
+              "fileinfo",
+              "format",
+              "questions",
+              "sorting",
+              "judgment",
+              "decision",
+              "signoff",
+              "connection",
+              "aiwait",
+              "buildcheck",
+              "talklink",
+              "records",
+              "recheck"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "askFor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "jobCode": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "headsUp": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "jobs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "code",
+              "clientId",
+              "clientName",
+              "problem",
+              "stage",
+              "stageName",
+              "stages",
+              "statusLine",
+              "myPart",
+              "started",
+              "nextStep",
+              "href",
+              "trust",
+              "trustLabel",
+              "trustWhy"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "clientId": {
+                "type": "string"
+              },
+              "clientName": {
+                "type": "string"
+              },
+              "problem": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "stageName": {
+                "type": "string"
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "name",
+                    "state"
+                  ],
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "name": {
+                      "enum": [
+                        "Files",
+                        "Checking",
+                        "Analysing",
+                        "Your review",
+                        "Delivered"
+                      ]
+                    },
+                    "state": {
+                      "enum": [
+                        "done",
+                        "current",
+                        "not_started"
+                      ]
+                    }
+                  }
+                }
+              },
+              "statusLine": {
+                "type": "string"
+              },
+              "myPart": {
+                "enum": [
+                  "owner",
+                  "reviewer",
+                  null
+                ]
+              },
+              "started": {
+                "type": "string"
+              },
+              "nextStep": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "href": {
+                "type": "string"
+              },
+              "trust": {
+                "enum": [
+                  "full",
+                  "single",
+                  "look",
+                  "unverified",
+                  null
+                ]
+              },
+              "trustLabel": {
+                "type": "string"
+              },
+              "trustWhy": {
+                "type": "string"
+              },
+              "runBy": {
+                "type": "string"
+              },
+              "reviewedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "teamToday": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "online",
+        "aiHelpersOpen",
+        "aiWorkWaiting"
+      ],
+      "properties": {
+        "online": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "aiHelpersOpen": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "aiWorkWaiting": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "opportunities": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

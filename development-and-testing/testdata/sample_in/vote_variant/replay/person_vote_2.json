@@ -1,0 +1,11 @@
+{
+ "task_kind": "person_vote_2",
+ "note": "Recorded person votes (synthetic; part B5), keyed by the payee's printed name; every payee not listed is answered 'no'.",
+ "submission": {
+  "by_name": {},
+  "default": "no",
+  "basis": "The payee names as printed.",
+  "model_self_report": "recorded-replay",
+  "canaries_seen": []
+ }
+}

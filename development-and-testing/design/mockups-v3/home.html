@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .p3 { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; font-size: 16px; line-height: 26px; }
+  .p3 h1 { font-size: 32px; line-height: 40px; }
+  .p3__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .p3__lede { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
+  .bigbtn { height: 52px; padding: 0 28px; font-size: 16px; }
+  .sec { margin-top: 48px; }
+  .sec__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sec h2 { font-size: 22px; line-height: 30px; }
+
+  .need { border: 2px solid var(--ink); border-radius: var(--r-2); padding: 24px; background: var(--surface); margin-top: 32px; }
+  .need h2 { font-size: 20px; line-height: 28px; }
+  .need ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .need li a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border-radius: var(--r-1); background: var(--surface-2); color: var(--ink); text-decoration: none; }
+  .need li a:hover { background: var(--surface-sunken); }
+  .need li a b { font-weight: 600; }
+  .need li a small { display: block; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .need li a .go { flex: none; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+  .need__none { margin-top: 8px; color: var(--ink-2); }
+
+  .filter { display: inline-flex; border: 1px solid var(--line-mid); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+  .filter button { border: 0; background: transparent; padding: 8px 16px; border-radius: var(--r-pill); font: 500 15px/20px var(--font-sans); color: var(--ink-2); cursor: pointer; }
+  .filter button[aria-pressed="true"] { background: var(--ink); color: var(--on-action); font-weight: 600; }
+
+  .jobs { display: flex; flex-direction: column; gap: 16px; }
+  .job { display: block; border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 24px; color: var(--ink); text-decoration: none; background: var(--surface); }
+  .job:hover { border-color: var(--ink); }
+  .job__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .job__client { font: 600 18px/26px var(--font-sans); }
+  .job__problem { color: var(--ink-2); margin-top: 2px; }
+  .job__status { margin-top: 12px; font-weight: 500; }
+  .job__stages { margin-top: 16px; }
+  .job__who { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+
+  /* fallback 5-stage bar (used only if the shell helper is missing) */
+  .st5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .st5 li { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+  .st5 li::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--line-mid); margin-bottom: 6px; }
+  .st5 li.done::before, .st5 li.now::before { background: var(--ink); }
+  .st5 li.now { color: var(--ink); font-weight: 700; }
+  .trust3 { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ink); border-radius: var(--r-pill); padding: 2px 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  .more { margin-top: 16px; }
+  .quiet { background: none; border: 0; padding: 4px 0; color: var(--ink); font: 600 15px/22px var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .job__next { margin-top: 6px; }
+  .hu-wrap { margin-top: 24px; }
+  .need__more { margin-top: 12px; font-size: 15px; }
+  .lines3 { margin-top: 32px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--ink-2); }
+  .lines3 a { color: var(--ink); font-weight: 600; }
+  .helpers { margin-top: 48px; font-size: 14px; color: var(--ink-2); }
+  .helpers a { color: var(--ink-2); }
+  .empty3 { padding: 32px; text-align: center; border: 1px dashed var(--line-mid); border-radius: var(--r-2); color: var(--ink-2); }
+  @media (max-width: 600px) {
+    .p3 { padding: 28px 16px 64px; }
+    .p3 h1 { font-size: 26px; line-height: 34px; }
+    .bigbtn { width: 100%; }
+    .need, .job { padding: 18px; }
+    .need li a { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .st5 li { font-size: 11px; line-height: 15px; }
+  }
+</style>
+</head>
+<body data-page="home">
+<main class="p3" id="main">
+  <div class="p3__head">
+    <div>
+      <h1 id="hello">Good day</h1>
+      <p class="p3__lede">Here is what's happening with your jobs.</p>
+    </div>
+    <a class="btn btn--primary bigbtn" href="new-job.html" id="newjob">New job</a>
+  </div>
+
+  <section class="need" aria-labelledby="need-t">
+    <h2 id="need-t">What we need from you</h2>
+    <div id="need-body"></div>
+  </section>
+
+  <div class="hu-wrap" id="hu"></div>
+
+  <section class="sec" aria-labelledby="jobs-t">
+    <div class="sec__head">
+      <h2 id="jobs-t">My jobs</h2>
+      <div class="filter" role="group" aria-label="Show jobs">
+        <button type="button" data-f="mine" aria-pressed="true">My jobs</button>
+        <button type="button" data-f="all" aria-pressed="false">All jobs</button>
+      </div>
+    </div>
+    <div class="jobs" id="jobs"></div>
+    <div class="more" id="more"></div>
+    <div class="lines3" id="lines3"></div>
+  </section>
+
+  <p class="helpers" id="helpers"></p>
+</main>
+
+<script>
+(function () {
+  var STAGES = ['Files', 'Checking', 'Analysing', 'Your review', 'Delivered'];
+  var TRUST = {
+    full: '✓ Fully checked: two sources agree',
+    single: '✓ Checked: one source',
+    look: '! Needs a look',
+    unverified: '✕ Couldn’t verify'
+  };
+  var NEED_GO = { questions: 'Answer', signoff: 'Review and sign off', files: 'Send files', connection: 'Fix it', buildcheck: 'Answer' };
+  var filter = 'mine', showAll = false, LIMIT = 6;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function D() { return window.PG3 || { me: { name: 'there', role: 'analyst' }, ai: {}, clients: [], jobs: [] }; }
+  function client(id) { var c = (D().clients || []).filter(function (x) { return x.id === id; })[0]; return c ? c.name : 'Client'; }
+  function isMine(j) { var me = (D().me || {}).name; return j.owner === me || j.reviewer === me; }
+  function stagesHTML(j) {
+    if (window.UI3 && typeof UI3.stages === 'function') { try { var h = UI3.stages(j, { small: true }); if (h) return h; } catch (e) {} }
+    return '<ol class="st5" aria-label="Progress">' + STAGES.map(function (s, i) {
+      var cls = i < j.stage ? 'done' : (i === j.stage ? 'now' : '');
+      return '<li class="' + cls + '"' + (i === j.stage ? ' aria-current="step"' : '') + '>' + s + '</li>';
+    }).join('') + '</ol>';
+  }
+  function trustHTML(t) {
+    if (window.UI3 && typeof UI3.trust === 'function') { try { var h = UI3.trust(t); if (h) return h; } catch (e) {} }
+    if (!t) return '<span class="trust3">\u2026 Not checked yet</span>';
+    return '<span class="trust3">' + esc(TRUST[t] || '') + '</span>';
+  }
+  function statusLine(j) {
+    if (window.UI3 && typeof UI3.status === 'function') { try { var u = UI3.status(j); if (u) return u; } catch (e) {} }
+    var s = j.stageNote || STAGES[j.stage] || '';
+    if (j.etaMin) s += ' … about ' + j.etaMin + ' min left';
+    return s;
+  }
+
+  // "Suggested next step" for me on this job (server-made text in the real product).
+  function nextLine(j) {
+    var n = window.UI3 && UI3.nextFor ? UI3.nextFor(j) : null;
+    return n ? '<p class="pg3-next job__next"><b>Next:</b> ' + esc(n.text) + '</p>' : '';
+  }
+
+  function greet() {
+    var h = new Date().getHours();
+    var part = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+    var name = (D().me || {}).name || '';
+    document.getElementById('hello').textContent = part + (name ? ', ' + name : '');
+  }
+
+  function role() { return (D().me || {}).role; }
+  function renderNeeds() {
+    var me = (D().me || {}).name;
+    var items = [];
+    // Builders (Tivor engineering) see the "Can we build this?" items, one row per waiting check.
+    if (role() === 'builder') {
+      (D().buildChecks || []).filter(function (b) { return !b.answer; }).forEach(function (b) {
+        items.push({ n: { type: 'buildcheck', text: 'Can we build this? ' + b.name + ' (' + b.industry.split(' ')[0].toLowerCase() + ', ' + b.country + '). Answer by ' + b.answerBy + '.', href: 'build-check.html?id=' + b.id }, j: null });
+      });
+    }
+    (D().jobs || []).forEach(function (j) {
+      (j.needs || []).forEach(function (n) {
+        // sign-off belongs to the reviewer; everything else to the person running the job
+        var forMe = n.type === 'signoff' ? j.reviewer === me : j.owner === me;
+        if (forMe) items.push({ n: n, j: j });
+      });
+    });
+    var box = document.getElementById('need-body');
+    var allLink = role() === 'builder' ? '<p class="need__more"><a href="build-check.html">All build checks</a></p>' : '';
+    if (!items.length) { box.innerHTML = '<p class="need__none">Nothing needed. We’ll tell you when it’s ready.</p>' + allLink; return; }
+    box.innerHTML = '<ul>' + items.slice(0, 7).map(function (x) {
+      var href = x.n.href || ('job.html?id=' + encodeURIComponent(x.j.id));
+      var sub = x.j ? client(x.j.clientId) : 'Tivor engineering · a delivery is waiting for this';
+      return '<li><a href="' + esc(href) + '"><span><b>' + esc(x.n.text) + '</b><small>' + esc(sub) + '</small></span><span class="go">' + esc(NEED_GO[x.n.type] || 'Open') + ' →</span></a></li>';
+    }).join('') + '</ul>' + allLink;
+  }
+
+  function renderHeadsUp() {
+    var el = document.getElementById('hu');
+    if (!window.UI3 || !UI3.headsUpFor) { el.innerHTML = ''; return; }
+    el.innerHTML = UI3.headsUpBox(UI3.headsUpFor());
+  }
+
+  function renderLines() {
+    var el = document.getElementById('lines3');
+    var r = role(), h = '';
+    if (r === 'admin' || r === 'builder') {
+      var opp = D().opportunities || [];
+      var open = opp.filter(function (o) { return o.stage !== 'closed'; }).length;
+      // "moved this week": stage changed on or after Monday 28 Sep 2026 (sample week); new cards are not moves.
+      var moved = opp.filter(function (o) { return o.stage !== 'proposed' && /^(28|29|30) Sep 2026|^[12] Oct 2026/.test(o.changed); }).length;
+      h += '<p>Opportunities: ' + open + ' open · ' + moved + ' moved this week · <a href="opportunities.html">See the board</a></p>';
+    }
+    if (r === 'admin') {
+      var waiting = (D().buildChecks || []).filter(function (b) { return !b.answer; }).length;
+      h += '<p>Can we build this? ' + waiting + ' waiting for Tivor engineering · <a href="build-check.html">See build checks</a></p>';
+    }
+    el.innerHTML = h;
+  }
+
+  function renderJobs() {
+    var list = (D().jobs || []).filter(function (j) { return filter === 'all' || isMine(j); });
+    document.getElementById('jobs-t').textContent = filter === 'all' ? 'All jobs' : 'My jobs';
+    var el = document.getElementById('jobs');
+    if (!list.length) {
+      el.innerHTML = '<div class="empty3">' + (role() === 'builder' ? 'You are not on any jobs. Build checks reach you in the box above.' : 'No jobs here yet. Start one with “New job”.') + '</div>';
+      document.getElementById('more').innerHTML = '';
+      return;
+    }
+    var shown = showAll ? list : list.slice(0, LIMIT);
+    el.innerHTML = shown.map(function (j) {
+      return '<a class="job" href="job.html?id=' + encodeURIComponent(j.id) + '">' +
+        '<div class="job__top"><div><div class="job__client">' + esc(client(j.clientId)) + '</div>' +
+        '<div class="job__problem">' + esc(j.problem) + '</div></div>' + trustHTML(j.trust) + '</div>' +
+        '<div class="job__stages">' + stagesHTML(j) + '</div>' +
+        '<div class="job__status">' + esc(statusLine(j)) + '</div>' +
+        nextLine(j) +
+        (filter === 'all' ? '<div class="job__who">Run by ' + esc(j.owner) + (j.reviewer ? ' · reviewed by ' + esc(j.reviewer) : '') + '</div>' : '') +
+        '</a>';
+    }).join('');
+    var more = document.getElementById('more');
+    more.innerHTML = list.length > LIMIT ? '<button type="button" class="quiet" id="more-btn">' + (showAll ? 'Show fewer' : 'Show ' + (list.length - LIMIT) + ' more') + '</button>' : '';
+    var mb = document.getElementById('more-btn');
+    if (mb) mb.addEventListener('click', function () { showAll = !showAll; renderJobs(); });
+  }
+
+  function renderHelpers() {
+    var ai = D().ai || {};
+    function mark(v) { return v === 'connected' ? '✓' : '✕ not connected'; }
+    document.getElementById('helpers').innerHTML = 'Your AI helpers: Claude ' + mark(ai.claude) + '  ChatGPT ' + mark(ai.chatgpt) + ' · <a href="settings.html#helpers">Manage</a>';
+  }
+
+  document.querySelectorAll('.filter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f'); showAll = false;
+      document.querySelectorAll('.filter button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderJobs();
+    });
+  });
+
+  function all() {
+    greet(); renderNeeds(); renderHeadsUp(); renderJobs(); renderLines(); renderHelpers();
+    // Builders don't start jobs, so they get no "New job" button.
+    var nj = document.getElementById('newjob'); if (nj) nj.style.display = role() === 'builder' ? 'none' : '';
+  }
+  var wired = false;
+  document.addEventListener('ui:ready', function () { if (!wired && window.UI3 && UI3.wireHeadsUp) { wired = true; UI3.wireHeadsUp(document.getElementById('hu'), renderHeadsUp); } });
+  all();
+  document.addEventListener('ui:ready', all);
+})();
+</script>
+</body>
+</html>

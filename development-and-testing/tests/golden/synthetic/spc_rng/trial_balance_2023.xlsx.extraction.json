@@ -1,0 +1,944 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "trial_balance_2023",
+ "file_sha256": "77b5b133ef419ccd6259671d5802a09aef9e731a71e40a535d05fe720ff4b841",
+ "doc": "trial_balance_2023.xlsx",
+ "status": "extracted",
+ "doc_type": "trial_balance",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:xlexact",
+  "engine_version": "1.0",
+  "recipe": "R-syn-tb-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 7,
+    "field": 1,
+    "cell": "A7"
+   },
+   "printed": {
+    "account": "Sales",
+    "code": "4000",
+    "credit": "691,583.70"
+   },
+   "cells": {
+    "account": "C000009",
+    "code": "C000010",
+    "credit": "C000011"
+   },
+   "flags": [],
+   "account": "Sales",
+   "code": "4000",
+   "debit": "0",
+   "credit": "691583.7",
+   "inventory_ids": [
+    "C000009",
+    "C000010",
+    "C000011"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 10,
+    "field": 1,
+    "cell": "A10"
+   },
+   "printed": {
+    "account": "Cost of Goods Sold",
+    "code": "5000",
+    "debit": "248,949.71"
+   },
+   "cells": {
+    "account": "C000013",
+    "code": "C000014",
+    "debit": "C000015"
+   },
+   "flags": [
+    "number_as_text"
+   ],
+   "account": "Cost of Goods Sold",
+   "code": "5000",
+   "debit": "248949.71",
+   "credit": "0",
+   "inventory_ids": [
+    "C000013",
+    "C000014",
+    "C000015"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 13,
+    "field": 1,
+    "cell": "A13"
+   },
+   "printed": {
+    "account": "Bank Fees",
+    "code": "6000",
+    "debit": "335.95"
+   },
+   "cells": {
+    "account": "C000017",
+    "code": "C000018",
+    "debit": "C000019"
+   },
+   "flags": [],
+   "account": "Bank Fees",
+   "code": "6000",
+   "debit": "335.95",
+   "credit": "0",
+   "inventory_ids": [
+    "C000017",
+    "C000018",
+    "C000019"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 14,
+    "field": 1,
+    "cell": "A14"
+   },
+   "printed": {
+    "account": "Depreciation",
+    "code": "6050",
+    "debit": "17,000.04"
+   },
+   "cells": {
+    "account": "C000020",
+    "code": "C000021",
+    "debit": "C000022"
+   },
+   "flags": [],
+   "account": "Depreciation",
+   "code": "6050",
+   "debit": "17000.04",
+   "credit": "0",
+   "inventory_ids": [
+    "C000020",
+    "C000021",
+    "C000022"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 15,
+    "field": 1,
+    "cell": "A15"
+   },
+   "printed": {
+    "account": "Payroll Tax Expense",
+    "code": "6110",
+    "debit": "17,860.59"
+   },
+   "cells": {
+    "account": "C000023",
+    "code": "C000024",
+    "debit": "C000025"
+   },
+   "flags": [],
+   "account": "Payroll Tax Expense",
+   "code": "6110",
+   "debit": "17860.59",
+   "credit": "0",
+   "inventory_ids": [
+    "C000023",
+    "C000024",
+    "C000025"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 16,
+    "field": 1,
+    "cell": "A16"
+   },
+   "printed": {
+    "account": "Wages and Salaries",
+    "code": "6120",
+    "debit": "238,675.58"
+   },
+   "cells": {
+    "account": "C000026",
+    "code": "C000027",
+    "debit": "C000028"
+   },
+   "flags": [],
+   "account": "Wages and Salaries",
+   "code": "6120",
+   "debit": "238675.58",
+   "credit": "0",
+   "inventory_ids": [
+    "C000026",
+    "C000027",
+    "C000028"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 17,
+    "field": 1,
+    "cell": "A17"
+   },
+   "printed": {
+    "account": "Rent",
+    "code": "6200",
+    "debit": "51,000.00"
+   },
+   "cells": {
+    "account": "C000029",
+    "code": "C000030",
+    "debit": "C000031"
+   },
+   "flags": [],
+   "account": "Rent",
+   "code": "6200",
+   "debit": "51000",
+   "credit": "0",
+   "inventory_ids": [
+    "C000029",
+    "C000030",
+    "C000031"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 18,
+    "field": 1,
+    "cell": "A18"
+   },
+   "printed": {
+    "account": "Electricity",
+    "code": "6310",
+    "debit": "10,691.68"
+   },
+   "cells": {
+    "account": "C000032",
+    "code": "C000033",
+    "debit": "C000034"
+   },
+   "flags": [],
+   "account": "Electricity",
+   "code": "6310",
+   "debit": "10691.68",
+   "credit": "0",
+   "inventory_ids": [
+    "C000032",
+    "C000033",
+    "C000034"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 19,
+    "field": 1,
+    "cell": "A19"
+   },
+   "printed": {
+    "account": "Water",
+    "code": "6320",
+    "debit": "1,424.67"
+   },
+   "cells": {
+    "account": "C000035",
+    "code": "C000036",
+    "debit": "C000037"
+   },
+   "flags": [],
+   "account": "Water",
+   "code": "6320",
+   "debit": "1424.67",
+   "credit": "0",
+   "inventory_ids": [
+    "C000035",
+    "C000036",
+    "C000037"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 20,
+    "field": 1,
+    "cell": "A20"
+   },
+   "printed": {
+    "account": "Interest Expense",
+    "code": "7000",
+    "debit": "3,525.14"
+   },
+   "cells": {
+    "account": "C000038",
+    "code": "C000039",
+    "debit": "C000040"
+   },
+   "flags": [
+    "number_as_text"
+   ],
+   "account": "Interest Expense",
+   "code": "7000",
+   "debit": "3525.14",
+   "credit": "0",
+   "inventory_ids": [
+    "C000038",
+    "C000039",
+    "C000040"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 23,
+    "field": 1,
+    "cell": "A23"
+   },
+   "printed": {
+    "account": "Business Checking Account",
+    "code": "1000",
+    "debit": "110,922.57"
+   },
+   "cells": {
+    "account": "C000042",
+    "code": "C000043",
+    "debit": "C000044"
+   },
+   "flags": [],
+   "account": "Business Checking Account",
+   "code": "1000",
+   "debit": "110922.57",
+   "credit": "0",
+   "inventory_ids": [
+    "C000042",
+    "C000043",
+    "C000044"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 24,
+    "field": 1,
+    "cell": "A24"
+   },
+   "printed": {
+    "account": "Business Savings Account",
+    "code": "1010",
+    "debit": "30,000.00"
+   },
+   "cells": {
+    "account": "C000045",
+    "code": "C000046",
+    "debit": "C000047"
+   },
+   "flags": [],
+   "account": "Business Savings Account",
+   "code": "1010",
+   "debit": "30000",
+   "credit": "0",
+   "inventory_ids": [
+    "C000045",
+    "C000046",
+    "C000047"
+   ]
+  },
+  {
+   "record_id": "R-0013",
+   "seq": 13,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 25,
+    "field": 1,
+    "cell": "A25"
+   },
+   "printed": {
+    "account": "Accounts Receivable",
+    "code": "1200",
+    "debit": "63,841.65"
+   },
+   "cells": {
+    "account": "C000048",
+    "code": "C000049",
+    "debit": "C000050"
+   },
+   "flags": [],
+   "account": "Accounts Receivable",
+   "code": "1200",
+   "debit": "63841.65",
+   "credit": "0",
+   "inventory_ids": [
+    "C000048",
+    "C000049",
+    "C000050"
+   ]
+  },
+  {
+   "record_id": "R-0014",
+   "seq": 14,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 26,
+    "field": 1,
+    "cell": "A26"
+   },
+   "printed": {
+    "account": "Inventory",
+    "code": "1300",
+    "debit": "29,207.14"
+   },
+   "cells": {
+    "account": "C000051",
+    "code": "C000052",
+    "debit": "C000053"
+   },
+   "flags": [],
+   "account": "Inventory",
+   "code": "1300",
+   "debit": "29207.14",
+   "credit": "0",
+   "inventory_ids": [
+    "C000051",
+    "C000052",
+    "C000053"
+   ]
+  },
+  {
+   "record_id": "R-0015",
+   "seq": 15,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 27,
+    "field": 1,
+    "cell": "A27"
+   },
+   "printed": {
+    "account": "Plant and Equipment",
+    "code": "1500",
+    "debit": "85,000.00"
+   },
+   "cells": {
+    "account": "C000054",
+    "code": "C000055",
+    "debit": "C000056"
+   },
+   "flags": [],
+   "account": "Plant and Equipment",
+   "code": "1500",
+   "debit": "85000",
+   "credit": "0",
+   "inventory_ids": [
+    "C000054",
+    "C000055",
+    "C000056"
+   ]
+  },
+  {
+   "record_id": "R-0016",
+   "seq": 16,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 28,
+    "field": 1,
+    "cell": "A28"
+   },
+   "printed": {
+    "account": "Less Accumulated Depreciation on Equipment",
+    "code": "1510",
+    "credit": "34,000.04"
+   },
+   "cells": {
+    "account": "C000057",
+    "code": "C000058",
+    "credit": "C000059"
+   },
+   "flags": [
+    "number_as_text"
+   ],
+   "account": "Less Accumulated Depreciation on Equipment",
+   "code": "1510",
+   "debit": "0",
+   "credit": "34000.04",
+   "inventory_ids": [
+    "C000057",
+    "C000058",
+    "C000059"
+   ]
+  },
+  {
+   "record_id": "R-0017",
+   "seq": 17,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 31,
+    "field": 1,
+    "cell": "A31"
+   },
+   "printed": {
+    "account": "Accounts Payable",
+    "code": "2000",
+    "credit": "18,173.08"
+   },
+   "cells": {
+    "account": "C000061",
+    "code": "C000062",
+    "credit": "C000063"
+   },
+   "flags": [],
+   "account": "Accounts Payable",
+   "code": "2000",
+   "debit": "0",
+   "credit": "18173.08",
+   "inventory_ids": [
+    "C000061",
+    "C000062",
+    "C000063"
+   ]
+  },
+  {
+   "record_id": "R-0018",
+   "seq": 18,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 32,
+    "field": 1,
+    "cell": "A32"
+   },
+   "printed": {
+    "account": "Meridian Business Card",
+    "code": "2100",
+    "credit": "343.02"
+   },
+   "cells": {
+    "account": "C000064",
+    "code": "C000065",
+    "credit": "C000066"
+   },
+   "flags": [],
+   "account": "Meridian Business Card",
+   "code": "2100",
+   "debit": "0",
+   "credit": "343.02",
+   "inventory_ids": [
+    "C000064",
+    "C000065",
+    "C000066"
+   ]
+  },
+  {
+   "record_id": "R-0019",
+   "seq": 19,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 33,
+    "field": 1,
+    "cell": "A33"
+   },
+   "printed": {
+    "account": "Line of Credit",
+    "code": "2300",
+    "credit": "40,000.00"
+   },
+   "cells": {
+    "account": "C000067",
+    "code": "C000068",
+    "credit": "C000069"
+   },
+   "flags": [],
+   "account": "Line of Credit",
+   "code": "2300",
+   "debit": "0",
+   "credit": "40000",
+   "inventory_ids": [
+    "C000067",
+    "C000068",
+    "C000069"
+   ]
+  },
+  {
+   "record_id": "R-0020",
+   "seq": 20,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 36,
+    "field": 1,
+    "cell": "A36"
+   },
+   "printed": {
+    "account": "Opening Balance Equity",
+    "code": "3000",
+    "credit": "100,000.00"
+   },
+   "cells": {
+    "account": "C000071",
+    "code": "C000072",
+    "credit": "C000073"
+   },
+   "flags": [],
+   "account": "Opening Balance Equity",
+   "code": "3000",
+   "debit": "0",
+   "credit": "100000",
+   "inventory_ids": [
+    "C000071",
+    "C000072",
+    "C000073"
+   ]
+  },
+  {
+   "record_id": "R-0021",
+   "seq": 21,
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 37,
+    "field": 1,
+    "cell": "A37"
+   },
+   "printed": {
+    "account": "Retained Earnings",
+    "code": "3100",
+    "credit": "24,334.88"
+   },
+   "cells": {
+    "account": "C000074",
+    "code": "C000075",
+    "credit": "C000076"
+   },
+   "flags": [
+    "number_as_text"
+   ],
+   "account": "Retained Earnings",
+   "code": "3100",
+   "debit": "0",
+   "credit": "24334.88",
+   "inventory_ids": [
+    "C000074",
+    "C000075",
+    "C000076"
+   ]
+  }
+ ],
+ "controls": {
+  "total_debit": "908434.72",
+  "total_credit": "908434.72",
+  "printed_totals": [
+   {
+    "label": "Total",
+    "class": "total",
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 39,
+     "field": 1,
+     "cell": "A39"
+    },
+    "sums": "all",
+    "key": null,
+    "records_before": 21,
+    "fields": {
+     "debit": "908434.72",
+     "credit": "908434.72"
+    },
+    "covers": [
+     "R-0001",
+     "R-0002",
+     "R-0003",
+     "R-0004",
+     "R-0005",
+     "R-0006",
+     "R-0007",
+     "R-0008",
+     "R-0009",
+     "R-0010",
+     "R-0011",
+     "R-0012",
+     "R-0013",
+     "R-0014",
+     "R-0015",
+     "R-0016",
+     "R-0017",
+     "R-0018",
+     "R-0019",
+     "R-0020",
+     "R-0021"
+    ]
+   }
+  ],
+  "_cells": {
+   "total_debit": "C000078",
+   "total_credit": "C000079"
+  }
+ },
+ "coverage": {
+  "tables_found": 1,
+  "tables_assigned": 1,
+  "money_tokens": 44,
+  "money_tokens_assigned": 44,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 1,
+     "field": 1,
+     "cell": "A1"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 2,
+     "field": 1,
+     "cell": "A2"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 3,
+     "field": 1,
+     "cell": "A3"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 5,
+     "field": 1,
+     "cell": "A5"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 6,
+     "field": 1,
+     "cell": "A6"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 9,
+     "field": 1,
+     "cell": "A9"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 12,
+     "field": 1,
+     "cell": "A12"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 22,
+     "field": 1,
+     "cell": "A22"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 30,
+     "field": 1,
+     "cell": "A30"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 35,
+     "field": 1,
+     "cell": "A35"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "xlsx",
+     "sheet": "Trial Balance",
+     "line": 39,
+     "field": 1,
+     "cell": "A39"
+    },
+    "reason": "header"
+   }
+  ]
+ },
+ "flags": [
+  {
+   "code": "number_as_text",
+   "detail": "Trial Balance!C10: Text '248,949.71' = 248949.71 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "cell": "C10"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Trial Balance!C20: Text '3,525.14' = 3525.14 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "cell": "C20"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Trial Balance!D28: Text '34,000.04' = 34000.04 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "cell": "D28"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "Trial Balance!D37: Text '24,334.88' = 24334.88 ; SUM() ignores it.",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "cell": "D37"
+   }
+  },
+  {
+   "code": "number_as_text",
+   "detail": "R-0002: number_as_text",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 10,
+    "field": 1,
+    "cell": "A10"
+   },
+   "record_id": "R-0002"
+  },
+  {
+   "code": "number_as_text",
+   "detail": "R-0010: number_as_text",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 20,
+    "field": 1,
+    "cell": "A20"
+   },
+   "record_id": "R-0010"
+  },
+  {
+   "code": "number_as_text",
+   "detail": "R-0016: number_as_text",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 28,
+    "field": 1,
+    "cell": "A28"
+   },
+   "record_id": "R-0016"
+  },
+  {
+   "code": "number_as_text",
+   "detail": "R-0021: number_as_text",
+   "locator": {
+    "kind": "xlsx",
+    "sheet": "Trial Balance",
+    "line": 37,
+    "field": 1,
+    "cell": "A37"
+   },
+   "record_id": "R-0021"
+  }
+ ]
+}

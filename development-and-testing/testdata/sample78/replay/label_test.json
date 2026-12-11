@@ -1,0 +1,22 @@
+{
+ "note": "Recorded stand-in for the label tester session (synthetic).",
+ "submission": {
+  "basis": "Re-judged every sampled name from its raw descriptions.",
+  "canaries_seen": [],
+  "checklist": {
+   "sample_correct": {
+    "note": "Every sampled label fits its descriptions.",
+    "verdict": "ok"
+   },
+   "sensitive_classes": {
+    "note": "Owner drawings, grant and related party are labelled as such.",
+    "verdict": "ok"
+   }
+  },
+  "findings": [],
+  "model_self_report": "replay-fixture",
+  "verdict": "pass",
+  "verifications": []
+ },
+ "task_kind": "label_test"
+}

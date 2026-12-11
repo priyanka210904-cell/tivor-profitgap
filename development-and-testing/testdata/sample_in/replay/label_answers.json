@@ -1,0 +1,12 @@
+{
+ "answers": [
+  {
+   "category": "loan_principal_repaid",
+   "party_key": "PK-0006",
+   "party_name": "Packing Credit A/c",
+   "reason": null
+  }
+ ],
+ "decided_by": "00000000-0000-4000-8000-000000000002",
+ "note": "The person's answer on the lender's unclear lines (synthetic)."
+}

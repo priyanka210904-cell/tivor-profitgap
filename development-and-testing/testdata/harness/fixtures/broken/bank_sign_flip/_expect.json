@@ -1,0 +1,10 @@
+{
+  "doc": "fx_bank_sectioned.pdf",
+  "checks": [
+    "opening_plus_sum_eq_closing",
+    "group_totals",
+    "daily_balances_chain"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

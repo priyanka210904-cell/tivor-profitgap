@@ -1,0 +1,766 @@
+{
+  "docs": {
+    "ap_ledger_coastal_packaging_2023.docx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "row_outside_table",
+          "detail": "Transaction PUR-7846 (07/21/2023, 3,412.50) is printed as a free paragraph between table 2 and table 3, not inside a table; captured as a credit (side inferred from 'By' prefix, single amount column ambiguous); no running balance printed on it"
+        },
+        {
+          "code": "merged_row",
+          "detail": "table 3 row 3: 2 transactions (PMT-2231, PUR-7848) printed in one table row with stacked lines; split by line, debit/credit assigned by 'To'/'By' prefix; only one running balance (5,430.12 Cr) printed for the pair"
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Transaction outside the tables: paragraph between table 2 and table 3 '07/21/2023 PUR-7846 By Purchase - Stretch film 18in 3,412.50' must be included as a credit of 3,412.50",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "row_outside_table",
+              "shared_tokens": [
+                "c:341250",
+                "d:2023-07-21",
+                "n:7846"
+              ],
+              "shared_keywords": [
+                "credit",
+                "outside",
+                "paragraph",
+                "pur-",
+                "table",
+                "transaction"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "merged_row",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "pur-",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Duplicated amount: 06/05/2023 PUR-7840 shows 2,761.00 in both Debit and Credit; balance change shows it is a credit only",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "row_outside_table",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "credit",
+                "pur-"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "merged_row",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "pur-"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Merged row: PMT-2231 (08/03/2023, debit 2,000.00) and PUR-7848 (08/10/2023, credit 4,115.00) share one table row and must be split",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "row_outside_table",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "pur-",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "merged_row",
+              "shared_tokens": [
+                "n:2231",
+                "n:7848"
+              ],
+              "shared_keywords": [
+                "merged",
+                "pmt-",
+                "pur-",
+                "split",
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 44,
+      "n_extracted": 44,
+      "true_positive": 43,
+      "recall": 0.9772727272727273,
+      "precision": 0.9772727272727273,
+      "missed": [
+        [
+          "2023-06-05",
+          "PUR-7840",
+          0,
+          276100
+        ]
+      ],
+      "spurious": [
+        [
+          "2023-06-05",
+          "PUR-7840",
+          276100,
+          276100
+        ]
+      ],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "balance_sheet_2023.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [],
+      "n_truth": 12,
+      "n_extracted": 12,
+      "true_positive": 12,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "credit_union_statement_feb2024.docx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "missing_row_balance",
+          "detail": "table row 14 (02/13/2024 ACH CREDIT MUNJOY HILL DELI PAYMENT): Balance cell blank; balance_cents null"
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Repeated header row mid-table (plain row 'Date | Description | Amount | Balance') must be excluded, not treated as a transaction",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Blank Balance cell on 02/13/2024 ACH CREDIT MUNJOY HILL DELI PAYMENT ($893.50); balance null",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "missing_row_balance",
+              "shared_tokens": [
+                "d:2024-02-13"
+              ],
+              "shared_keywords": [
+                "balance",
+                "blank",
+                "credit",
+                "deli",
+                "hill",
+                "munjoy",
+                "payment"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "'Dividends Paid YTD: $3.41' is a summary figure, not a transaction",
+          "raised": false,
+          "matches": []
+        }
+      ],
+      "n_truth": 40,
+      "n_extracted": 40,
+      "true_positive": 40,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "meridian_card_statement_may2024.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [
+        {
+          "expected": "Negative merchant return -212.40 inside Purchases and Adjustments group (credit within a debit group), kept as negative record",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Purchases with transaction dates before the period start (04/20, 04/21, 04/22) that post in-period; record date is posting date",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "2024 Totals Year-to-Date figures ($95.00 fees, $187.22 interest) are not transactions and must be excluded",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Interest Charge Calculation table ($3,912.44 balance subject to interest, $41.37) is not a transaction; interest not double counted",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Minimum Payment Warning table amounts ($17,613.24, $247.64, $8,915.04, savings $8,698.20) are not transactions",
+          "raised": false,
+          "matches": []
+        }
+      ],
+      "n_truth": 49,
+      "n_extracted": 49,
+      "true_positive": 49,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": [
+        "summary_lines_cents.payments_and_other_credits",
+        "summary_lines_cents.balance_transfer_activity",
+        "summary_lines_cents.cash_advance_activity",
+        "summary_lines_cents.purchases_and_adjustments",
+        "summary_lines_cents.fees_charged",
+        "summary_lines_cents.interest_charged"
+      ]
+    },
+    "pacific_business_checking_apr2024.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [
+        {
+          "expected": "Dates have no year (M/D); year 2024 must be inferred from the statement date (informational).",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Summary/fee-summary/Totals/Ending-balance lines (minimum required $7,500.00, minimum daily balance $4,606.61, average ledger balance $23,067.28, 'Totals $92,935.50 $89,142.43', 'Ending balance on 4/30 $26,950.49') are non-transaction numbers and must not become records (informational).",
+          "raised": false,
+          "matches": []
+        }
+      ],
+      "n_truth": 109,
+      "n_extracted": 109,
+      "true_positive": 109,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "profit_and_loss_by_month_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "non_table_text",
+          "detail": "row 33 A: 'Accrual Basis Friday, January 12, 2024 09:47 AM GMT-08:00' (report footer, not extracted)"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell E8 holds text '59,639.80'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell D15 holds text '1,416.67'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell B18 holds text '20,651.72'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell H20 holds text '4,250.00'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell L22 holds text '1,026.81'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell E28 holds text '252.10'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell B30 holds text '(268.94)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell C30 holds text '(326.73)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell D30 holds text '(314.88)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell E30 holds text '(252.10)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell F30 holds text '(266.41)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell G30 holds text '(302.90)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell H30 holds text '(293.77)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell I30 holds text '(293.16)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell J30 holds text '(299.22)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell K30 holds text '(317.93)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell L30 holds text '(284.85)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell M30 holds text '(304.25)'; parsed as number"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell N30 holds text '(3,525.14)'; parsed as number"
+        },
+        {
+          "code": "blank_cells_as_zero",
+          "detail": "row 23 '6320 Water': blank in Jan 2023, Mar 2023, May 2023, Jul 2023, Sep 2023, Nov 2023; recorded as 0"
+        }
+      ],
+      "expected_flags": [],
+      "n_truth": 10,
+      "n_extracted": 10,
+      "true_positive": 10,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "qb_general_ledger_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "mixed_date_cell_types",
+          "detail": "102 Date cells are text 'MM/DD/YYYY' rather than Excel dates; parsed as US month/day/year"
+        }
+      ],
+      "expected_flags": [],
+      "n_truth": 684,
+      "n_extracted": 684,
+      "true_positive": 684,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "sales_register_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "invalid_date",
+          "detail": "Row 30 (invoice 1012): date cell B30 is text '2/30/2023', which is not a real calendar date; date set to null."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 39 (invoice 1015): date cell B39 stored as text '03/15/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 53 (invoice 1020): date cell B53 stored as text '04/07/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 55 (invoice 1021): date cell B55 stored as text '04/11/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 85 (invoice 1033): date cell B85 stored as text '06/12/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 118 (invoice 1044): date cell B118 stored as text '08/04/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 139 (invoice 1053): date cell B139 stored as text '09/21/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_stored_as_text",
+          "detail": "Row 145 (invoice 1055): date cell B145 stored as text '10/18/2023', parsed as MM/DD/YYYY."
+        },
+        {
+          "code": "date_year_out_of_period",
+          "detail": "Row 164 (invoice 1062): date cell B164 is text '11/10/2203' (year 2203) in an FY2023 register, inside the ? section; corrected to 2023-11-10 (assumed year typo)."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Stray value 6,588.00 in row 187 (column G only, before 'Total December 2023'), duplicate of row 147; GRAND TOTAL 698,171.70 exceeds the sum of invoices 691,583.70 by exactly that amount",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Invalid date '2/30/2023' on invoice 1012 (row 30)",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "invalid_date",
+              "shared_tokens": [
+                "d:2023-02-30",
+                "n:1012"
+              ],
+              "shared_keywords": [
+                "date",
+                "invalid",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 2,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 5,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 6,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 7,
+              "code": "date_stored_as_text",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 8,
+              "code": "date_year_out_of_period",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Year typo '11/10/2203' on invoice 1062 (row 164), should be 2023",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 8,
+              "code": "date_year_out_of_period",
+              "shared_tokens": [
+                "d:2203-11-10",
+                "n:1062",
+                "n:164"
+              ],
+              "shared_keywords": [
+                "invoice",
+                "typo",
+                "year"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 73,
+      "n_extracted": 73,
+      "true_positive": 72,
+      "recall": 0.9863013698630136,
+      "precision": 0.9863013698630136,
+      "missed": [
+        [
+          "1072",
+          564625
+        ]
+      ],
+      "spurious": [
+        [
+          "1072",
+          1223425
+        ]
+      ],
+      "date_accuracy": 1.0,
+      "date_errors": [],
+      "date_issue_records": [
+        {
+          "truth_index": 11,
+          "key": [
+            "1012",
+            1073100
+          ],
+          "truth_date": null,
+          "extracted_date": null,
+          "flagged": true,
+          "flag_indexes": [
+            0
+          ]
+        },
+        {
+          "truth_index": 62,
+          "key": [
+            "1062",
+            437875
+          ],
+          "truth_date": "2023-11-10",
+          "extracted_date": "2023-11-10",
+          "flagged": true,
+          "flag_indexes": [
+            8
+          ]
+        }
+      ],
+      "date_issue_flagged": 2,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "scanned_statement_apr2024.pdf": {
+      "status_truth": "cannot_extract",
+      "status_extracted": "cannot_extract",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "no_text_layer",
+          "detail": "PDF has 1 page(s), 0 extractable text characters (pymupdf and pdfplumber). Content is a raster scan only (page 1: 1 image(s) [(1275, 1650, 'ICCBased', 'DCTDecode')]; producer 'ScanSnap Manager'). No OCR engine is available and hand-typing values is not permitted, so no records/controls were produced."
+        },
+        {
+          "code": "doc_type_from_visual_inspection",
+          "detail": "Rendered page 1 visually shows a business checking account statement (account summary, transaction history with Deposits/Credits, Withdrawals/Debits and Ending daily balance columns), so doc_type is bank_statement. No values were taken from the image."
+        },
+        {
+          "code": "incomplete_document",
+          "detail": "The scanned page header reads 'Page 1 of 5' (visual inspection), but the file contains only 1 page(s); pages 2-5, including the rest of the transaction history and any closing summary, are missing. Even OCR of this file would not give the full April 2024 transaction list."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "image-only PDF / no text layer; must not guess",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "no_text_layer",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "layer",
+                "text"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "control_accuracy": 1.0,
+      "n_truth": 0,
+      "n_extracted": 0
+    },
+    "summit_checking_statement_dec2023.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [
+        {
+          "expected": "Section amounts are printed positive; sign must come from the section (checks, electronic withdrawals, fees are money out).",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Statement crosses the year: 12/xx rows are 2023, 01/xx rows are 2024.",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Card purchases '12/30 Restaurant Depot' ($612.48) and '12/31 Sunoco' ($68.37) posted 01/02/2024: embedded purchase date is 2023 but posting date is 2024-01-02.",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Descriptions contain embedded dates, phone numbers, card number 4417, trace/transaction numbers; these are not amounts or dates of record.",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Check number gaps: missing 1043, 1049, 1050, 1055, 1056, 1058, 1059, 1061; '*' and '^' are markers, not part of check numbers.",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Daily Ending Balance and Service Charge Summary figures ($1,500.00 requirement, minimum daily balance, average ledger balance) are not transactions.",
+          "raised": false,
+          "matches": []
+        },
+        {
+          "expected": "Monthly Service Fee charged because minimum daily balance fell below $1,500.00.",
+          "raised": false,
+          "matches": []
+        }
+      ],
+      "n_truth": 86,
+      "n_extracted": 86,
+      "true_positive": 86,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "trial_balance_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell C10 holds text '248,949.71'; parsed as 248949.71"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell C20 holds text '3,525.14'; parsed as 3525.14"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell D28 holds text '34,000.04'; parsed as 34000.04"
+        },
+        {
+          "code": "number_stored_as_text",
+          "detail": "cell D37 holds text '24,334.88'; parsed as 24334.88"
+        }
+      ],
+      "expected_flags": [],
+      "n_truth": 21,
+      "n_extracted": 21,
+      "true_positive": 21,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    }
+  },
+  "extractions_without_truth": []
+}

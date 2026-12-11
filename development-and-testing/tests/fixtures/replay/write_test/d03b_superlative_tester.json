@@ -1,0 +1,21 @@
+{
+ "_about": "Replayed tester case (Task B2): the writer gate's code cannot judge whether a superlative is proved (the sentence cites real metrics); write_test@v2 must find it. status pending until the attended run AT-6.9 records the step-12 tester's submission on this draft (08 Phase 6; CLAUDE.md §9.2 items 68, 98). Until then the test reports BLOCKED: attended run not done.",
+ "id": "d03b_superlative_tester",
+ "what": "An unsupported superlative in the bottom line (no finding proves it; R-101).",
+ "status": "pending",
+ "waits_for": "AT-6.9",
+ "baseline": "../../playbook/defects/baseline.json",
+ "patches": [
+  {
+   "section": "s1",
+   "old": "Sales invoiced rose from",
+   "new": "This was the best year in the company's history: sales invoiced rose from"
+  }
+ ],
+ "expected_finding": {
+  "kind": "unsupported_claim",
+  "severity": "blocking",
+  "checklist_key": "every_sentence_backed"
+ },
+ "tester_submission": null
+}

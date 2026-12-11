@@ -1,0 +1,306 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-bank-book-xlsx-A",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "account_ledger",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime ledger of a bank account (bank books only: Debit = money in, the balance kept on the Debit side) exported to Excel: title lines with the company, the bank ledger's name and the period, then Date | Particulars | Vch Type (or Voucher Type) | Vch No. (or Voucher No.) | Debit | Credit, an Opening Balance line, the vouchers, a Current Total (or Total, with the opening balance) line and a Closing Balance line (synthetic samples only, not yet checked against a real export)",
+   "doc_type": "account_ledger",
+   "header_regex": "(?i)^date,particulars,(vch|voucher) type,(vch|voucher) no\\.?,debit,credit$"
+  },
+  "sign": {
+   "convention": "dr_cr_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^date$"
+    }
+   },
+   "party": {
+    "col": {
+     "header_regex": "(?i)^particulars$"
+    }
+   },
+   "voucher_type": {
+    "col": {
+     "header_regex": "(?i)^(vch|voucher) type$"
+    }
+   },
+   "voucher_no": {
+    "col": {
+     "header_regex": "(?i)^(vch|voucher) no\\.?$"
+    }
+   },
+   "debit": {
+    "col": {
+     "header_regex": "(?i)^debit$"
+    }
+   },
+   "credit": {
+    "col": {
+     "header_regex": "(?i)^credit$"
+    }
+   }
+  },
+  "constants": {
+   "balance_side_positive": "Dr",
+   "ledger_name": {
+    "kind": "text",
+    "label_regex": "(?i)\\bbank\\b"
+   }
+  },
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)(^|\\s)opening balance$"
+   },
+   "closing_balance": {
+    "label_regex": "(?i)(^|\\s)closing balance$"
+   }
+  },
+  "date_blocks": {
+   "pattern": "statement_period_header",
+   "regex": "^([0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4}) to ([0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4})$"
+  },
+  "row_classes": [
+   {
+    "class": "total",
+    "when": {
+     "party_regex": "(?i)^(current )?total$"
+    }
+   },
+   {
+    "class": "bf_echo",
+    "when": {
+     "party_regex": "(?i)^opening balance$"
+    }
+   },
+   {
+    "class": "not_a_record",
+    "when": {
+     "party_regex": "(?i)^closing balance$"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "foots": [
+   {
+    "total_row_class": "total",
+    "label_regex": "(?i)^current total$",
+    "sums": "records_since_previous_total",
+    "fields": [
+     "debit",
+     "credit"
+    ]
+   },
+   {
+    "total_row_class": "total",
+    "label_regex": "(?i)^total$",
+    "sums": "records_since_previous_total",
+    "fields": [
+     "debit",
+     "credit"
+    ],
+    "includes_opening": true
+   }
+  ],
+  "voucher_series": [
+   {
+    "type": "Payment",
+    "expect_contiguous": true
+   },
+   {
+    "type": "Receipt",
+    "expect_contiguous": true
+   }
+  ]
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-tally-bank-book-xlsx-B",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "account_ledger",
+  "format_fingerprint": {
+   "producer": "Library: Tally Prime bank ledger exported to Excel (bank books only; reader B)",
+   "doc_type": "account_ledger",
+   "header_regex": "(?i)date.*particulars.*v(?:ch|oucher)\\s*type.*v(?:ch|oucher)\\s*no.*debit.*credit"
+  },
+  "sign": {
+   "convention": "dr_cr_columns",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^\\s*date\\s*$"
+    }
+   },
+   "party": {
+    "col": {
+     "header_regex": "(?i)^\\s*particulars\\s*$"
+    }
+   },
+   "voucher_type": {
+    "col": {
+     "header_regex": "(?i)^\\s*v(?:ch|oucher)\\.?\\s*type\\s*$"
+    }
+   },
+   "voucher_no": {
+    "col": {
+     "header_regex": "(?i)^\\s*v(?:ch|oucher)\\.?\\s*no\\b"
+    }
+   },
+   "debit": {
+    "col": {
+     "header_regex": "(?i)^\\s*debit\\s*$"
+    }
+   },
+   "credit": {
+    "col": {
+     "header_regex": "(?i)^\\s*credit\\s*$"
+    }
+   }
+  },
+  "constants": {
+   "balance_side_positive": "Dr",
+   "ledger_name": {
+    "kind": "text",
+    "label_regex": "(?i)(?:^|\\s)bank(?:\\s|$)"
+   }
+  },
+  "control_rows": [
+   {
+    "name": "opening_debit_side",
+    "when": {
+     "all": [
+      {
+       "party_regex": "(?i)^\\s*opening\\s+balance\\s*$"
+      },
+      {
+       "field": "debit",
+       "op": "nonempty"
+      }
+     ]
+    },
+    "fields": {
+     "opening_balance": "debit"
+    }
+   },
+   {
+    "name": "opening_credit_side",
+    "when": {
+     "all": [
+      {
+       "party_regex": "(?i)^\\s*opening\\s+balance\\s*$"
+      },
+      {
+       "field": "credit",
+       "op": "nonempty"
+      }
+     ]
+    },
+    "fields": {
+     "opening_balance": "credit"
+    }
+   },
+   {
+    "name": "closing_debit_side",
+    "when": {
+     "all": [
+      {
+       "party_regex": "(?i)^\\s*closing\\s+balance\\s*$"
+      },
+      {
+       "field": "debit",
+       "op": "nonempty"
+      }
+     ]
+    },
+    "fields": {
+     "closing_balance": "debit"
+    }
+   },
+   {
+    "name": "closing_credit_side",
+    "when": {
+     "all": [
+      {
+       "party_regex": "(?i)^\\s*closing\\s+balance\\s*$"
+      },
+      {
+       "field": "credit",
+       "op": "nonempty"
+      }
+     ]
+    },
+    "fields": {
+     "closing_balance": "credit"
+    }
+   }
+  ],
+  "date_blocks": {
+   "pattern": "statement_period_header",
+   "regex": "(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})\\s+to\\s+(\\d{1,2}-[A-Za-z]{3}-\\d{2,4})"
+  },
+  "row_classes": [
+   {
+    "class": "total",
+    "when": {
+     "party_regex": "(?i)^\\s*(?:current\\s+)?total\\s*$"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "foots": [
+   {
+    "total_row_class": "total",
+    "label_regex": "(?i)current\\s+total",
+    "sums": "records_since_previous_total",
+    "fields": [
+     "debit",
+     "credit"
+    ]
+   },
+   {
+    "total_row_class": "total",
+    "label_regex": "(?i)^\\s*total\\s*$",
+    "sums": "records_since_previous_total",
+    "fields": [
+     "debit",
+     "credit"
+    ],
+    "includes_opening": true
+   }
+  ],
+  "voucher_series": [
+   {
+    "type": "Receipt",
+    "expect_contiguous": true
+   },
+   {
+    "type": "Payment",
+    "expect_contiguous": true
+   }
+  ]
+ }
+}

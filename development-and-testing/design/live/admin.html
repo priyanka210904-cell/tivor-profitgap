@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Tivor Live</title>
+<meta name="description" content="Tivor Live Admin: where the site runs, people and roles, the AI account, rules, updates, what is sent to Tivor, support access requests and the activity log.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to Admin</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var TAB = (location.hash || '#site').slice(1);
+  var DONE = {};
+  var TABS = [['site', 'Site'], ['people', 'People and roles'], ['ai', 'AI account'], ['ways', 'Ways in'], ['rules', 'Rules'], ['updates', 'Updates'], ['send', 'What we send to Tivor'], ['support', 'Support access'], ['log', 'Activity log'], ['data', 'Your data']];
+
+  function kv(rows) { return '<dl class="lv-kv">' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>'; }
+  function sec(title, lede, body, action) {
+    return '<section class="lv-sec" aria-labelledby="ad-h"><div class="lv-sec__head"><h2 class="lv-h2" id="ad-h">' + esc(title) + '</h2>' + (action || '') + '</div>' +
+      (lede ? '<p class="lv-ink2">' + lede + '</p>' : '') + body + '</section>';
+  }
+
+  /* ---------- Ways in (chapter 17 §2.2; replaces "Chat doors"). Three ways into this site: the web app (always on),
+     your own Claude or ChatGPT (any account, C7 #13), and programs through the Live API (drafts only). Sample strings;
+     developer words only inside data-technical folds (05-UI §3.2). The states row previews the screen states 17 §24 lists. */
+  var WAYS = 'off';
+  var WAYS_STATES = [['off', 'All off'], ['ai', 'Your own AI on'], ['programs', 'Programs listed'], ['failing', 'A notice address failing'], ['paused', 'Notices paused with their program'], ['second', 'Second admin waiting'], ['noapprover', 'Nobody else can approve'], ['locked', 'Locked after failed sign-ins']];
+  function waysIn(A) {
+    var st = WAYS;
+    var aiOn = st !== 'off' && st !== 'locked';
+    var progs = ['programs', 'failing', 'paused', 'second', 'noapprover'].indexOf(st) > -1;
+    var states = '<div class="lv-seg" role="group" aria-label="Preview a state">' + WAYS_STATES.map(function (s) {
+      return '<button type="button" data-act="ways" data-state="' + s[0] + '" aria-pressed="' + (s[0] === st ? 'true' : 'false') + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>';
+    var banner = '';
+    if (st === 'locked') { banner = '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>Programs are locked for 30 minutes after 10 failed sign-ins.</b><span class="lv-small">The attempts came from one address and were refused. The web app and your own AI are not affected. Logged.</span></div></div>'; }
+    if (st === 'second') { banner = '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>Waiting for a second site admin.</b><span class="lv-small">Priya Nair asked to switch on the Live API. Another site admin must approve it with a one-time code before anything changes.</span></div></div>'; }
+    if (st === 'noapprover') { banner = '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>Nobody else can approve these drafts.</b><span class="lv-small">The program “Reorder helper” drafts purchase orders, and its owner is the only person with that approval. A program’s owner may never approve its drafts. Add an approver under People and roles.</span></div></div>'; }
+    function row(name, sub, status, ok) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(name) + '</b><span class="lv-small lv-ink2">' + sub + '</span></div><div class="lv-row__side">' + LV.st(ok, status) + '</div></div>'; }
+    var web = '<h3 class="lv-h3">Live web app</h3><div class="lv-rows">' + row('Always on', 'Everyone with a seat signs in here. 14 people, by role: 2 site admins, 4 approvers, 8 members. <a href="admin.html#people">People and roles</a>', 'On', 'ok') + '</div>';
+    var ai = '<h3 class="lv-h3">Your own Claude or ChatGPT</h3><p class="lv-small lv-ink2">Any Claude or ChatGPT account your site admin allows. What Live returns goes into that chat, under your terms with that provider. Chat can read and ask; any change still becomes a draft that a person approves here.</p><div class="lv-rows">' +
+      (A.doors || []).filter(function (r) { return /Claude|ChatGPT/.test(r[0]); }).map(function (r) { return row(r[0], aiOn ? 'On for members and above. 3 people connected now. <button type="button" class="lv-link" data-act="disconnect">Disconnect everyone</button>' : esc(r[2]), aiOn ? 'On' : 'Off', aiOn ? 'ok' : 'off'); }).join('') + '</div>' +
+      (aiOn ? '' : '<p>' + LV.big('Switch on for Claude', 'ways-on') + '</p>');
+    var progRows = progs ? row('Reorder helper', 'Owner: Priya Nair · may read stock and suppliers · may draft purchase orders up to $20,000 · expires 31 Mar 2027 · last used today 06:41 · 212 calls today', 'On', 'ok') +
+      row('Board pack', 'Owner: Arun Menon · may read the monthly figures only · no drafts · expires 31 Dec 2026 · last used 1 Oct', st === 'paused' ? 'Paused' : 'On', st === 'paused' ? 'off' : 'ok') : '<p class="lv-card lv-card--sunken">No programs connected.</p>';
+    var programs = '<h3 class="lv-h3">Programs (the Live API)</h3><p class="lv-small lv-ink2">Your own software can read checked figures and leave drafts for a person to approve. A program can never approve, send, pay or delete. Each one has an owner, a role ceiling, what it may read, what it may draft, an expiry and a daily limit.</p>' +
+      '<div class="lv-rows">' + row('The Live API', progs ? 'On since 12 Sep 2026, approved by two site admins.' : (st === 'locked' ? 'On · locked for 30 minutes' : 'Off. Switching it on needs two site admins.'), progs ? 'On' : (st === 'locked' ? 'Locked' : 'Off'), progs ? 'ok' : 'off') + progRows + '</div>' +
+      (progs ? '<p>' + LV.big('Add a program', 'ways-add') + '</p>' : '');
+    var hooks = '<h3 class="lv-h3">Where we send notices</h3><p class="lv-small lv-ink2">Live can tell your own systems when something happens (a new alert, a draft approved, a forecast warning). Notices carry ids and headlines, never figures or names.</p><div class="lv-rows">' +
+      (progs ? row('erp.example.com/live-notices', 'For: Reorder helper · events: draft approved, alert raised, forecast warning · last delivery today 06:42', st === 'failing' ? 'Failing: 5 tries, last error 503' : st === 'paused' ? 'Paused with its program' : 'Healthy', st === 'failing' || st === 'paused' ? 'off' : 'ok') : '<p class="lv-card lv-card--sunken">None.</p>') + '</div>' +
+      (st === 'failing' ? '<p class="lv-small">We keep trying for 24 hours, then pause this address and tell its owner. <button type="button" class="lv-link" data-act="testhook">Send a test notice</button></p>' : '');
+    var limits = '<h3 class="lv-h3">Limits</h3>' + kv([['Calls per program per minute', '60 (site-wide cap 300)'], ['Rows read per program per day', '50,000'], ['Drafts per program per day', '20'], ['Asks per program per day', '100']]) +
+      '<h3 class="lv-h3">Use this month</h3>' + kv(progs ? [['Reorder helper', '4,120 calls · 11,300 rows · 14 drafts · 0 asks · 3 refused (outside what it may read)'], ['Board pack', '31 calls · 2,900 rows · 0 drafts · 0 asks · 0 refused'], ['Refused with no valid credential', '12 (summarised per address every 5 minutes)']] : [['Programs', 'None'], ['Refused with no valid credential', '0']]);
+    var dev = '<details class="lv-card lv-card--sunken" data-technical><summary>For your developers</summary><div class="lv-small"><p>API base: <code>https://live.example.com/api/v1</code> · OpenAPI document under Sources → For developers · OAuth client credentials or a signed assertion (key hash kept, never the key) · scopes equal what a program may read and draft · IP allow-list per program · webhooks signed with a rotating secret (HMAC) · every refusal carries a reason code.</p></div></details>';
+    return sec('Ways in', 'Three ways into this site: the web app, your own Claude or ChatGPT, and your own programs through the Live API. The web app is always on; the other two are off until a site admin switches them on. Nothing bought, sent, paid or deleted from any of them without a person.',
+      states + banner + web + ai + programs + hooks + limits + dev, '');
+  }
+  LV.on('ways', function (el) { WAYS = el.getAttribute('data-state'); LV.rerender(); });
+  LV.on('ways-on', function () { WAYS = 'ai'; LV.rerender(); LV.toast('Switched on. Members and above may connect their own Claude.'); });
+  LV.on('ways-add', function () { LV.toast('Sample: “Add a program” opens a form for the name, owner, what it may read and draft, expiry and limits. A second site admin approves it.'); });
+  LV.on('disconnect', function () { LV.toast('Everyone disconnected. They can connect again if the way in stays on.'); });
+  LV.on('testhook', function () { LV.toast('Test notice sent. Delivery result appears in the log within a minute.'); });
+
+  function panel(d) {
+    var A = d.admin;
+    switch (TAB) {
+      case 'people':
+        return sec('People and roles', 'Site admins run the site. Approvers approve the kinds of drafts they are named for. Members ask, explore and request drafts. Viewers read. Flags decide who sees payroll and personal details.',
+          '<div class="lv-rows">' + A.people.map(function (p) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(p.name) + '</b><span class="lv-small lv-ink2">' + esc(p.title) + '</span></div><div class="lv-row__side"><span class="lv-small">' + esc(p.roles) + '</span><br><span class="lv-xs lv-ink2">Flags: ' + esc(p.flags) + '</span></div></div>'; }).join('') + '</div>' +
+          '<h3 class="lv-h3">Who approves each kind of draft</h3><div class="lv-rows">' + A.approvers.map(function (r) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(r[0]) + '</b><span class="lv-small lv-ink2">' + esc(r[1]) + '</span></div><div class="lv-row__side"><span class="lv-small">' + esc(r[2]) + '</span></div></div>'; }).join('') + '</div>' +
+          '<p class="lv-small lv-ink2">Sign-in uses your company’s own sign-in with a second step. AI helpers are never approvers.</p>' +
+          '<p class="lv-note"><span class="lv-note__i" aria-hidden="true">2</span><span>Making someone a site admin or an approver, giving a payroll or personal-details flag, or letting Tivor people in needs <b>a second site admin to confirm</b>, with a one-time code.</span></p>',
+          LV.big('Invite a person', 'invite'));
+      case 'ai':
+        return sec('AI account', 'Live’s AI helpers run on your company’s own cloud AI account, so your records stay in your cloud. You pay your cloud provider directly.',
+          kv(A.ai) + '<p class="lv-small lv-ink2">Chatting with Live from your own Claude or ChatGPT, and programs that connect through the Live API, are switched on under <a href="admin.html#ways">Ways in</a>. The AI helpers that run on schedules never use a chat seat.</p>' +
+          '<p><a href="agents.html">See and change the AI helpers</a></p>',
+          LV.big('Open the AI helpers', 'helpers'));
+      case 'ways':
+        return waysIn(A);
+      case 'rules':
+        return sec('Rules', 'Limits that keep Live calm. Code checks each value against allowed ranges. Code never changes a limit by itself; if a rule keeps being closed as “not useful”, you are offered a new limit with the evidence.',
+          kv(A.rules), LV.big('Change a rule', 'rule'));
+      case 'updates':
+        if (!A.update) { return sec('Updates', 'Updates are signed by Tivor, checked here before they install, and install only in your maintenance window. If a check after installing fails, the site goes back to the last good version by itself.', '<p class="lv-card lv-card--sunken">You are on the latest version. Nothing to approve.</p>'); }
+        var u = A.update;
+        return sec('Updates', 'Updates are signed by Tivor, checked here before they install, and install only in your maintenance window. If a check after installing fails, the site goes back to the last good version by itself.',
+          '<div class="lv-card lv-card--strong"><p class="lv-h3">Version ' + esc(u.version) + (u.required ? ' · security fix, required' : '') + '</p><p>' + esc(u.what) + '</p><p class="lv-small">' + esc(u.when) + '</p>' +
+          '<p>' + LV.st(DONE.update ? 'ok' : 'wait', DONE.update ? 'Approved by you for the next window' : u.state) + '</p>' +
+          '<p class="lv-small lv-ink2">Order: backup first, then install, then the same checks and a test run on the last update. Figures the update does not change must match exactly, or it rolls back. Any figure the update is meant to change is listed for you to confirm.</p></div>',
+          DONE.update ? '' : LV.big('Approve the update', 'update'));
+      case 'send':
+        var S = A.send;
+        return sec('What we send to Tivor', 'Apart from requests to your own AI account (and chat, if you turn it on), only these reach Tivor, and you control each one: health counts (if on), packets you approve one by one, and support visits you approve. Notices to your people carry no figures and no names.',
+          '<h3 class="lv-h3">Health counts</h3><p>' + esc(S.telemetry) + '</p>' + (S.lastMsg ? '<p class="lv-small lv-ink2">Last message, exactly as sent:</p><pre data-technical><code>' + esc(S.lastMsg) + '</code></pre>' : '') +
+          (S.packet ? '<h3 class="lv-h3">Waiting for your approval</h3><div class="lv-card lv-card--strong"><p class="lv-h3">' + esc(S.packet.title) + '</p><p class="lv-small lv-ink2">' + esc(S.packet.made) + '</p>' +
+            '<p class="lv-small">This is every field that would leave the site:</p>' + kv(S.packet.fields) +
+            '<p>' + LV.st(DONE.packet ? (DONE.packet === 'sent' ? 'ok' : 'off') : 'wait', DONE.packet === 'sent' ? 'Approved by you and sent' : DONE.packet === 'refused' ? 'Refused: stays inside your site' : S.packet.state) + '</p>' +
+            (DONE.packet ? '' : '<button type="button" class="lv-link" data-act="refuse">Refuse: keep it inside the site</button>') +
+            '<p class="lv-small lv-ink2">Tivor engineering then answers “yes, we can build it” or “not now”. Only a yes ever appears in Solutions.</p></div>'
+            : '<p class="lv-card lv-card--sunken">No packet is waiting.</p>'),
+          S.packet && !DONE.packet ? LV.big('Approve and send', 'packet') : '');
+      case 'support':
+        var P = A.support;
+        return sec('Support access', 'Tivor support can look at your site only when you approve it, for a set time, with a one-time code. They see Live’s own screens through the outbound link, never your cloud keys. Every visit is logged here, in your own activity log. Your offline recovery kit, kept by you, gets you back in if your sign-in system or both site admins are unavailable.',
+          (P.pending ? '<div class="lv-card lv-card--strong"><p class="lv-h3">' + esc(P.pending.who) + ' asks for access</p>' +
+            kv([['What', P.pending.scope], ['For how long', P.pending.hours + ', then it ends by itself'], ['Why', P.pending.reason], ['Asked', P.pending.asked]]) +
+            '<p>' + LV.st(DONE.support ? (DONE.support === 'yes' ? 'ok' : 'off') : 'wait', DONE.support === 'yes' ? 'Approved: ends automatically in 4 hours' : DONE.support === 'no' ? 'Refused' : 'Waiting for you') + '</p>' +
+            (DONE.support ? '' : '<button type="button" class="lv-link" data-act="supno">Refuse</button>') + '</div>'
+            : '<p class="lv-card lv-card--sunken">No request is waiting.</p>') +
+          '<h3 class="lv-h3">Past visits</h3><div class="lv-rows">' + P.past.map(function (r) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(r[1]) + ' · ' + esc(r[2]) + '</b><span class="lv-small lv-ink2">' + esc(r[3]) + '</span></div><div class="lv-row__side lv-small">' + esc(r[0]) + '</div></div>'; }).join('') + '</div>',
+          P.pending && !DONE.support ? LV.big('Approve access', 'supyes') : '');
+      case 'log':
+        return sec('Activity log', 'Every action, every AI helper run, every approval and every support visit. Rows can be added, never changed.',
+          '<p>' + LV.st('ok', A.chain) + '</p><div class="lv-rows">' + A.log.map(function (r) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(r[2]) + '</b><span class="lv-small lv-ink2">' + esc(r[1]) + '</span></div><div class="lv-row__side lv-small lv-fig">' + esc(r[0]) + '</div></div>'; }).join('') + '</div>',
+          LV.big('Download the log', 'logdl'));
+      case 'data':
+        return sec('Your data', 'Your records stay on your site. If you ever leave, you get everything back in your own storage, with a list to check it against, and Tivor’s access ends.',
+          '<ul class="lv-ticks"><li>Checked snapshots of every update, the business map and the activity log.</li><li>Dashboards, playbooks and every file you sent.</li><li>A list of every file with a fingerprint, so your IT team can check nothing is missing.</li><li>Tivor’s copies (build-check notes) deleted within 35 days, with a certificate.</li></ul>',
+          LV.big('Start an export', 'export'));
+      default:
+        TAB = 'site';
+        return sec('Site', 'Your own copy of Tivor Live. Nothing is shared with any other company.',
+          kv(A.site) + '<p class="lv-links"><a href="setup.html">How this site was set up</a><a href="architecture.html">How it is built</a></p>',
+          LV.big('Run the site checks now', 'checks'));
+    }
+  }
+
+  function render(d) {
+    return LV.head({ eyebrow: 'Admin', title: 'Run the site', lede: 'For site admins. Each section has one main thing to do.' }) +
+      '<div class="lv-tabs lv-tabs--wrap" role="tablist" aria-label="Admin sections">' + TABS.map(function (t) {
+        return '<button type="button" role="tab" id="tab-' + t[0] + '" aria-selected="' + (TAB === t[0]) + '" aria-controls="ad-panel" data-act="tab" data-tab="' + t[0] + '">' + esc(t[1]) +
+          (t[0] === 'updates' && d.admin.update && !DONE.update ? ' •' : '') + (t[0] === 'send' && d.admin.send.packet && !DONE.packet ? ' •' : '') + (t[0] === 'support' && d.admin.support.pending && !DONE.support ? ' •' : '') + '</button>';
+      }).join('') + '<a class="lv-tabs__link" href="agents.html">AI helpers</a></div>' +
+      '<div id="ad-panel" role="tabpanel" aria-labelledby="tab-' + TAB + '">' + panel(d) + '</div>' +
+      '<p class="lv-small lv-ink2">• means something is waiting for you.</p>';
+  }
+
+  LV.on('tab', function (el) { TAB = el.getAttribute('data-tab'); try { history.replaceState(null, '', location.pathname.split('/').pop() + location.search + '#' + TAB); } catch (e) { /* ignore */ } LV.rerender(); LV.$('#tab-' + TAB).focus(); });
+  LV.on('update', function () { LV.stepUp({ title: 'Approve the update', because: 'changes the software on your site', body: '<p>Version ' + esc(LV.data().admin.update.version) + ' installs in your next window. You can still choose “install now” later.</p>', ok: 'Approve', onOk: function () { DONE.update = 1; LV.rerender(); } }); });
+  LV.on('packet', function () { LV.stepUp({ title: 'Approve and send to Tivor', because: 'sends information outside your site', body: '<p>Only the fields shown will leave. Code already checked them for company, customer, supplier and staff names, emails and account numbers, and found none.</p>', ok: 'Approve and send', onOk: function () { DONE.packet = 'sent'; LV.rerender(); } }); });
+  LV.on('refuse', function () { LV.reason({ title: 'Keep it inside the site', label: 'Why? (optional)', ok: 'Refuse', onOk: function () { DONE.packet = 'refused'; LV.rerender(); } }); });
+  LV.on('supyes', function () { LV.stepUp({ title: 'Approve support access', because: 'lets someone outside your company see your data', body: '<p>Read-only, for 4 hours. Their access ends by itself and you get a summary of what they looked at.</p>', ok: 'Approve access', onOk: function () { DONE.support = 'yes'; LV.rerender(); } }); });
+  LV.on('supno', function () { LV.reason({ title: 'Refuse support access', label: 'Message for Tivor support', ok: 'Refuse', onOk: function () { DONE.support = 'no'; LV.rerender(); } }); });
+  LV.on('helpers', function () { location.href = LV.$('a[href^="agents.html"]').getAttribute('href'); });
+  ['invite', 'rule', 'logdl', 'export', 'checks'].forEach(function (a) {
+    LV.on(a, function () { LV.toast({ invite: 'Invite form (not part of this mockup).', rule: 'Rule editor (not part of this mockup).', logdl: 'The download includes a check that no row was changed (sample: nothing downloaded).', export: 'Exports need your one-time code (not part of this mockup).', checks: 'Site checks: all passed (sample).' }[a]); });
+  });
+  LV.page('admin', render, { title: 'Admin' });
+})();
+</script>
+</body>
+</html>

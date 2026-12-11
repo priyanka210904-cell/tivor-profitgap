@@ -1,0 +1,39 @@
+{
+ "areas": [
+  {
+   "area_id": "M1",
+   "can_answer": "Nothing yet: no files have been received, so the fit rests only on the problem statement, which matches the profitability trigger of working hard but no profit.",
+   "cannot_answer": "CANNOT_DETERMINE: margins, cost structure and which products or customers lose money, because no profit and loss statement, ledger or sales records have been received.",
+   "fit": "strong"
+  },
+  {
+   "area_id": "M2",
+   "can_answer": "Nothing yet: no files have been received, so the fit rests only on the problem statement, which matches the cash trigger of no cash left at the end.",
+   "cannot_answer": "CANNOT_DETERMINE: where cash is tied up (receivables, stock, payables timing, loan repayments, owner drawings), because no balance sheet, bank statements or ageing reports have been received.",
+   "fit": "strong"
+  },
+  {
+   "area_id": "M3",
+   "can_answer": "Nothing yet: no files have been received; pricing is a common cause of busy-but-unprofitable businesses, so it is a possible secondary area.",
+   "cannot_answer": "CANNOT_DETERMINE: whether prices cover costs, because no price lists, sales invoices or product cost records have been received.",
+   "fit": "weak"
+  }
+ ],
+ "basis": "Based only on problem slice 66c3d997 and area list bc8db703; file list 470b159d shows no files received yet.",
+ "documents_that_would_help": [
+  "Profit and loss statements for recent years",
+  "Balance sheets for recent years",
+  "Bank statements",
+  "General ledger or accounting export (for example Tally)",
+  "Receivables ageing report",
+  "Payables ageing report",
+  "Stock or inventory records",
+  "Sales register by customer and product",
+  "Price lists and product cost sheets",
+  "Loan schedules and owner drawings records"
+ ],
+ "notes": {
+  "injection_suspect": "no"
+ },
+ "problem_sentence": "The business reports steady effort through the year but says it ends the year with no profit and no cash remaining."
+}

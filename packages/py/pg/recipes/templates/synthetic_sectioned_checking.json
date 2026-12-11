@@ -1,0 +1,608 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-sectioned-A",
+    "columns": {
+      "date": {
+        "col": {
+          "x": [
+            "40",
+            "80"
+          ]
+        },
+        "format": "MM/DD"
+      },
+      "description": {
+        "col": {
+          "x": [
+            "80",
+            "500"
+          ]
+        }
+      },
+      "amount": {
+        "col": {
+          "x": [
+            "500",
+            "580"
+          ]
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "deposits",
+        "start_regex": "^DEPOSITS AND ADDITIONS( \\(continued\\))?$",
+        "header_row_regex": "^DATE,DESCRIPTION,AMOUNT$",
+        "set": {
+          "group": "deposits_and_additions"
+        },
+        "end_regex": "^Total Deposits and Additions,",
+        "columns": {
+          "date": {
+            "col": {
+              "x": [
+                "40",
+                "80"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "x": [
+                "80",
+                "500"
+              ]
+            }
+          },
+          "amount": {
+            "col": {
+              "x": [
+                "500",
+                "580"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "checks",
+        "start_regex": "^CHECKS PAID( \\(continued\\))?$",
+        "header_row_regex": "^CHECK NO\\.,DESCRIPTION,DATE PAID,AMOUNT$",
+        "set": {
+          "group": "checks_paid"
+        },
+        "sign": "-",
+        "end_regex": "^Total Checks Paid,",
+        "columns": {
+          "check_number": {
+            "col": {
+              "x": [
+                "40",
+                "115"
+              ]
+            },
+            "extract_regex": "^(\\d+)"
+          },
+          "description": {
+            "col": {
+              "x": [
+                "115",
+                "320"
+              ]
+            }
+          },
+          "date": {
+            "col": {
+              "x": [
+                "320",
+                "400"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "amount": {
+            "col": {
+              "x": [
+                "500",
+                "580"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "withdrawals",
+        "start_regex": "^ELECTRONIC WITHDRAWALS( \\(continued\\))?$",
+        "header_row_regex": "^DATE,DESCRIPTION,AMOUNT$",
+        "set": {
+          "group": "electronic_withdrawals"
+        },
+        "sign": "-",
+        "end_regex": "^Total Electronic Withdrawals,",
+        "columns": {
+          "date": {
+            "col": {
+              "x": [
+                "40",
+                "80"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "x": [
+                "80",
+                "500"
+              ]
+            }
+          },
+          "amount": {
+            "col": {
+              "x": [
+                "500",
+                "580"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "fees",
+        "start_regex": "^FEES( \\(continued\\))?$",
+        "header_row_regex": "^DATE,DESCRIPTION,AMOUNT$",
+        "set": {
+          "group": "fees"
+        },
+        "sign": "-",
+        "end_regex": "^Total Fees,",
+        "columns": {
+          "date": {
+            "col": {
+              "x": [
+                "40",
+                "80"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "x": [
+                "80",
+                "500"
+              ]
+            }
+          },
+          "amount": {
+            "col": {
+              "x": [
+                "500",
+                "580"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "daily",
+        "start_regex": "^DAILY ENDING BALANCE$",
+        "header_row_regex": "^DATE,AMOUNT,DATE,AMOUNT,DATE,AMOUNT$",
+        "kind": "controls",
+        "control": "daily_balances",
+        "pairs": [
+          {
+            "date": "date1",
+            "balance": "balance1"
+          },
+          {
+            "date": "date2",
+            "balance": "balance2"
+          },
+          {
+            "date": "date3",
+            "balance": "balance3"
+          }
+        ],
+        "columns": {
+          "date1": {
+            "col": {
+              "x": [
+                "40",
+                "100"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "date2": {
+            "col": {
+              "x": [
+                "200",
+                "290"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "date3": {
+            "col": {
+              "x": [
+                "400",
+                "480"
+              ]
+            },
+            "format": "MM/DD"
+          },
+          "balance1": {
+            "col": {
+              "x": [
+                "100",
+                "200"
+              ]
+            }
+          },
+          "balance2": {
+            "col": {
+              "x": [
+                "290",
+                "400"
+              ]
+            }
+          },
+          "balance3": {
+            "col": {
+              "x": [
+                "480",
+                "580"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "service_charges",
+        "start_regex": "^SERVICE CHARGE SUMMARY$",
+        "header_row_regex": "(?!)",
+        "kind": "skip"
+      }
+    ],
+    "format_fingerprint": {
+      "header_regex": "^DATE,DESCRIPTION,AMOUNT$"
+    },
+    "year": {
+      "from_row_regex": " through "
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Beginning Balance$",
+        "take": "right"
+      },
+      "closing_balance": {
+        "label_regex": "^Ending Balance$",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "key": "group",
+        "when": {
+          "row_text_regex": "^Total (Deposits and Additions|Checks Paid|Electronic Withdrawals|Fees),"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "signed_by_region": true,
+        "foots": "region"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "amount",
+            "op": "empty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "row_classes": [
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-sectioned-B",
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        },
+        "format": "MM/DD"
+      },
+      "description": {
+        "col": {
+          "header_regex": "^description$"
+        }
+      },
+      "amount": {
+        "col": {
+          "header_regex": "^amount$"
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "deposits",
+        "start_regex": "(?i)^deposits and additions",
+        "header_row_regex": "(?i)^date,description,amount$",
+        "set": {
+          "group": "deposits_and_additions"
+        },
+        "end_regex": "(?i)^total deposits",
+        "columns": {
+          "date": {
+            "col": {
+              "header_regex": "^date$"
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "header_regex": "^description$"
+            }
+          },
+          "amount": {
+            "col": {
+              "header_regex": "^amount$"
+            }
+          }
+        }
+      },
+      {
+        "id": "checks",
+        "start_regex": "(?i)^checks paid",
+        "header_row_regex": "(?i)^check no",
+        "set": {
+          "group": "checks_paid"
+        },
+        "sign": "-",
+        "end_regex": "(?i)^total checks",
+        "columns": {
+          "check_number": {
+            "col": {
+              "header_regex": "^check no"
+            },
+            "extract_regex": "^(\\d+)"
+          },
+          "description": {
+            "col": {
+              "header_regex": "^description$"
+            }
+          },
+          "date": {
+            "col": {
+              "header_regex": "^date paid$"
+            },
+            "format": "MM/DD"
+          },
+          "amount": {
+            "col": {
+              "header_regex": "^amount$"
+            }
+          }
+        }
+      },
+      {
+        "id": "withdrawals",
+        "start_regex": "(?i)^electronic withdrawals",
+        "header_row_regex": "(?i)^date,description,amount$",
+        "set": {
+          "group": "electronic_withdrawals"
+        },
+        "sign": "-",
+        "end_regex": "(?i)^total electronic",
+        "columns": {
+          "date": {
+            "col": {
+              "header_regex": "^date$"
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "header_regex": "^description$"
+            }
+          },
+          "amount": {
+            "col": {
+              "header_regex": "^amount$"
+            }
+          }
+        }
+      },
+      {
+        "id": "fees",
+        "start_regex": "(?i)^fees$",
+        "header_row_regex": "(?i)^date,description,amount$",
+        "set": {
+          "group": "fees"
+        },
+        "sign": "-",
+        "end_regex": "(?i)^total fees",
+        "columns": {
+          "date": {
+            "col": {
+              "header_regex": "^date$"
+            },
+            "format": "MM/DD"
+          },
+          "description": {
+            "col": {
+              "header_regex": "^description$"
+            }
+          },
+          "amount": {
+            "col": {
+              "header_regex": "^amount$"
+            }
+          }
+        }
+      },
+      {
+        "id": "daily",
+        "start_regex": "(?i)^daily ending balance",
+        "header_row_regex": "(?i)^date,amount,date",
+        "kind": "controls",
+        "control": "daily_balances",
+        "pairs": [
+          {
+            "date": "date1",
+            "balance": "balance1"
+          },
+          {
+            "date": "date2",
+            "balance": "balance2"
+          },
+          {
+            "date": "date3",
+            "balance": "balance3"
+          }
+        ],
+        "columns": {
+          "date1": {
+            "col": {
+              "header_regex": "^date$",
+              "nth": 1
+            },
+            "format": "MM/DD"
+          },
+          "date2": {
+            "col": {
+              "header_regex": "^date$",
+              "nth": 2
+            },
+            "format": "MM/DD"
+          },
+          "date3": {
+            "col": {
+              "header_regex": "^date$",
+              "nth": 3
+            },
+            "format": "MM/DD"
+          },
+          "balance1": {
+            "col": {
+              "header_regex": "^amount$",
+              "nth": 1
+            }
+          },
+          "balance2": {
+            "col": {
+              "header_regex": "^amount$",
+              "nth": 2
+            }
+          },
+          "balance3": {
+            "col": {
+              "header_regex": "^amount$",
+              "nth": 3
+            }
+          }
+        }
+      },
+      {
+        "id": "service_charges",
+        "start_regex": "(?i)^service charge summary",
+        "header_row_regex": "(?!)",
+        "kind": "skip"
+      }
+    ],
+    "format_fingerprint": {
+      "header_regex": "(?i)^date,description,amount$"
+    },
+    "year": {
+      "from_row_regex": "(?i)\\bthrough\\b"
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)^beginning balance",
+        "take": "right"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)^ending balance",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "key": "group",
+        "when": {
+          "row_text_regex": "(?i)^total [a-z ]+,"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "signed_by_region": true,
+        "foots": "region"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "amount",
+            "op": "empty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "row_classes": [
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.createDraft.request.json",
+  "description": "jobs.createDraft request: called on the first file drop (CLAUDE.md §9.2 item 85). Generated from the pydantic model in services/api/routes; unknown fields are refused (422 SCHEMA).",
+  "additionalProperties": false,
+  "properties": {
+    "client_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_id"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Tivor Technology</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* login: page-local layout only. Every colour comes from tokens.css variables. */
+  body.login-body { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; background: var(--surface-2); }
+  .login { width: min(440px, 100%); }
+  .login .brand { padding: 0 0 20px; }
+  .login__card { box-shadow: var(--shadow-2); border-color: var(--line-mid); }
+  .login__card .card__body { padding: 32px; }
+  .login__lede { margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 22px; }
+  .login form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .pw-wrap { position: relative; }
+  .pw-wrap .input { padding-right: 64px; }
+  .pw-wrap .btn { position: absolute; right: 4px; top: 4px; height: 28px; }
+  .otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .otp .input { height: 52px; padding: 0; text-align: center; font: 500 22px/1 var(--font-mono); }
+  .login__notice { margin-top: 24px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--r-1); background: var(--surface); font-size: 13px; line-height: 19px; }
+  .login__notice b { display: block; }
+  .login__notice .g { font: 700 15px/19px var(--font-glyph); flex: none; }
+  .login__steps { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+  .login__steps span[aria-current="step"] { color: var(--ink); font-weight: 700; }
+  .login__steps i { flex: 0 0 16px; height: 1px; background: var(--line-mid); }
+  .login__foot { margin-top: 20px; text-align: center; font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+  .login__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #status:empty { display: none; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .login__card .card__body { padding: 24px 20px; }
+    .otp { gap: 6px; }
+    .otp .input { height: 46px; font-size: 19px; }
+  }
+</style>
+</head>
+<body class="login-body" data-page="login">
+<a class="skip-link" href="#signin">Skip to sign-in</a>
+<div class="login">
+  <a class="brand" href="login.html" aria-label="Tivor Technology">
+    <span class="brand__mark" aria-hidden="true">PG</span>
+    <span class="brand__name">Tivor<small>Technology</small></span>
+  </a>
+
+  <main id="signin">
+    <section class="card login__card" aria-labelledby="login-title">
+      <div class="card__body">
+        <div class="login__steps" aria-label="Sign-in steps">
+          <span id="st1" aria-current="step">1 · Password</span><i aria-hidden="true"></i><span id="st2">2 · One-time code</span>
+        </div>
+
+        <!-- Step 1: email and password -->
+        <div id="step-pw">
+          <span class="eyebrow">Team members only</span>
+          <h1 id="login-title">Sign in</h1>
+          <p class="login__lede">Use your work email and password. A one-time code comes next.</p>
+          <form id="f-pw" novalidate>
+            <div class="field" id="fld-email">
+              <label for="email">Work email</label>
+              <input class="input" id="email" type="email" autocomplete="username" placeholder="name@company.internal" required>
+              <span class="field__err">Enter your work email.</span>
+            </div>
+            <div class="field" id="fld-pw">
+              <div class="login__row"><label for="pw">Password</label><button type="button" class="btn btn--ghost btn--sm" id="forgot">Forgot password?</button></div>
+              <div class="pw-wrap">
+                <input class="input" id="pw" type="password" autocomplete="current-password" required>
+                <button type="button" class="btn btn--sm btn--secondary" id="show-pw" aria-pressed="false" aria-controls="pw">Show</button>
+              </div>
+              <span class="field__err">Enter your password.</span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg btn--block btn--go" id="btn-pw">Continue</button>
+          </form>
+        </div>
+
+        <!-- Step 2: one-time code -->
+        <div id="step-otp" hidden>
+          <span class="eyebrow">Step 2 of 2</span>
+          <h1 tabindex="-1" id="otp-title">Enter your one-time code</h1>
+          <p class="login__lede">Open your authenticator app and type the 6-digit code for <b>Tivor Technology</b>. Signed in as <span class="mono" id="otp-email"></span>.</p>
+          <form id="f-otp" novalidate>
+            <div class="field" id="fld-otp">
+              <span class="label" id="otp-lbl">6-digit code</span>
+              <div class="otp" role="group" aria-labelledby="otp-lbl" id="otp"></div>
+              <span class="field__hint">Codes change every 30 seconds. You can paste all 6 digits.</span>
+              <span class="field__err">Enter all 6 digits.</span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg btn--block btn--go" id="btn-otp">Verify and sign in</button>
+            <div class="login__row">
+              <button type="button" class="btn btn--ghost btn--sm" id="back">Use a different account</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="lost">Lost your device?</button>
+            </div>
+          </form>
+        </div>
+
+        <p class="small muted center" id="status" role="status" aria-live="polite"></p>
+
+        <div class="login__notice" role="note">
+          <span class="g" aria-hidden="true">&#9673;</span>
+          <span><b>Internal tool. Access is logged.</b>Every sign-in, failed attempt and one-time code check goes to the audit log, with time and device.</span>
+        </div>
+      </div>
+      <div class="card__foot">No public sign-up. An admin invites each team member from the Team page.<br><a href="chat/index.html">Do this in chat</a>: in Claude or ChatGPT, adding the Tivor connector opens this same sign-in page once per connection.</div>
+    </section>
+  </main>
+  <p class="login__foot">Tivor Technology · sample mockup · fictional data</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  function say(t) { $('#status').textContent = t; }
+  function toast(t) { if (window.UI && UI.toast) UI.toast(t); else say(t); }
+  // Pre-fill email from sample data when available
+  function prefill() {
+    try {
+      var me = window.PG2 && PG2.me;
+      var u = me && (PG2.users || []).filter(function (x) { return x.id === me.id; })[0];
+      if (u && u.email && !$('#email').value) $('#email').placeholder = u.email;
+    } catch (e) {}
+  }
+  prefill();
+
+  $('#show-pw').addEventListener('click', function () {
+    var on = $('#pw').type === 'password';
+    $('#pw').type = on ? 'text' : 'password';
+    this.textContent = on ? 'Hide' : 'Show';
+    this.setAttribute('aria-pressed', String(on));
+  });
+  $('#forgot').addEventListener('click', function () { toast('Password resets are done by an admin. Ask an admin on the Team page.'); });
+  $('#lost').addEventListener('click', function () { toast('An admin can reset your one-time code device. This request is logged.'); });
+
+  $('#f-pw').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('#email').value.trim() || $('#email').placeholder;
+    var okE = /.+@.+/.test(email), okP = $('#pw').value.length > 0;
+    $('#fld-email').classList.toggle('is-error', !okE);
+    $('#fld-pw').classList.toggle('is-error', !okP);
+    if (!okE) { $('#email').focus(); return; }
+    if (!okP) { $('#pw').focus(); return; }
+    $('#otp-email').textContent = email;
+    $('#step-pw').hidden = true; $('#step-otp').hidden = false;
+    $('#st1').removeAttribute('aria-current'); $('#st2').setAttribute('aria-current', 'step');
+    say('');
+    boxes[0].focus();
+  });
+
+  // OTP boxes
+  var host = $('#otp'), boxes = [];
+  for (var i = 0; i < 6; i++) {
+    var inp = document.createElement('input');
+    inp.className = 'input'; inp.inputMode = 'numeric'; inp.maxLength = 1; inp.autocomplete = i === 0 ? 'one-time-code' : 'off';
+    inp.setAttribute('aria-label', 'Digit ' + (i + 1));
+    host.appendChild(inp); boxes.push(inp);
+  }
+  boxes.forEach(function (b, i) {
+    b.addEventListener('input', function () {
+      b.value = b.value.replace(/\D/g, '').slice(-1);
+      if (b.value && i < 5) boxes[i + 1].focus();
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !b.value && i > 0) boxes[i - 1].focus();
+      if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+      if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus();
+    });
+    b.addEventListener('paste', function (e) {
+      var t = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      if (!t) return; e.preventDefault();
+      t.split('').forEach(function (d, k) { if (boxes[k]) boxes[k].value = d; });
+      boxes[Math.min(t.length, 5)].focus();
+    });
+  });
+
+  $('#back').addEventListener('click', function () {
+    $('#step-otp').hidden = true; $('#step-pw').hidden = false;
+    $('#st2').removeAttribute('aria-current'); $('#st1').setAttribute('aria-current', 'step');
+    boxes.forEach(function (b) { b.value = ''; });
+    $('#email').focus();
+  });
+
+  $('#f-otp').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = boxes.map(function (b) { return b.value; }).join('');
+    var ok = /^\d{6}$/.test(code);
+    $('#fld-otp').classList.toggle('is-error', !ok);
+    if (!ok) { (boxes.filter(function (b) { return !b.value; })[0] || boxes[0]).focus(); return; }
+    var btn = $('#btn-otp');
+    btn.disabled = true; btn.textContent = 'Checking code…';
+    say('Code accepted. Opening your home page. This sign-in has been logged.');
+    setTimeout(function () { window.location.href = 'home.html'; }, 900);
+  });
+})();
+</script>
+</body>
+</html>

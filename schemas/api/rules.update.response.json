@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/rules.update.response.json",
+  "description": "rules.update response: which rows changed now (live) and which apply to new jobs (snapshot).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "changed",
+    "live",
+    "snapshot",
+    "message"
+  ],
+  "properties": {
+    "changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "live": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "snapshot": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

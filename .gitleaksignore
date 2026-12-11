@@ -1,0 +1,4 @@
+# Not a secret (owner, 2026-11-25). The flagged text is the name of a file of the made-up test corpus
+# (development-and-testing/testdata/synthetic/corpus): a test held it in a variable whose name ended in "KEY", which
+# the rule generic-api-key reads as an API key. The variable has since been renamed; only this one old line is excepted.
+68e55192724b9b04f9ffc893bd3030ca9419f728:development-and-testing/tests/steps78/test_key_number_drafts.py:generic-api-key:28

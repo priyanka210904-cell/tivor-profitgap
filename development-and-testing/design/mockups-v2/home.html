@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Tivor Technology</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* home: page-local layout only. Every colour comes from tokens.css variables. */
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--gutter); align-items: start; }
+  .home-side { display: flex; flex-direction: column; gap: var(--gutter); min-width: 0; }
+  .jobs { display: flex; flex-direction: column; gap: 12px; }
+  .job { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .job__top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .job__title { font: 600 15px/22px var(--font-sans); }
+  .job__title a { text-decoration: none; }
+  .job__title a:hover { text-decoration: underline; }
+  .job__meta { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 2px; }
+  .job__chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: none; max-width: 50%; }
+  .job__row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; align-items: center; }
+  .job__now { font-size: 13px; line-height: 19px; }
+  .job__now b { font-weight: 600; }
+  .clock { display: flex; flex-direction: column; gap: 6px; }
+  .clock__l { display: flex; justify-content: space-between; font: 400 11px/14px var(--font-mono); color: var(--ink-2); }
+  .clock .meter { margin-top: 10px; }
+  .job .stepper-h { max-width: 100%; }
+  .wait { list-style: none; margin: 0; padding: 0; }
+  .wait li + li { border-top: 1px solid var(--line); }
+  .wait a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; padding: 12px 20px; align-items: start; text-decoration: none; color: var(--ink); }
+  .wait a:hover { background: var(--surface-2); }
+  .wait .g { width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--font-glyph); }
+  .wait .g--q { border-style: dashed; }
+  .wait .g--s { background: var(--action); color: var(--on-action); border-color: var(--action); }
+  .wait .t { font-size: 13px; line-height: 19px; font-weight: 600; }
+  .wait .s { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; }
+  .cap { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cap__row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 13px; }
+  .cap__row .n { font: 500 13px/1 var(--font-mono); text-align: right; }
+  .cap__sub { font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .q-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .q-split .stat { padding: 10px 12px; }
+  .q-split .stat__n { font-size: 20px; line-height: 26px; }
+  .act td { vertical-align: top; }
+  .act .t { font: 400 12px/18px var(--font-mono); white-space: nowrap; color: var(--ink-2); }
+  .act .d { color: var(--ink-2); }
+  .act tr.is-refused td { background: var(--surface-sunken); }
+  .act tr.is-refused td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .tab[aria-selected="true"] .count--outline { color: var(--on-action); border-color: var(--on-action); }
+  .head-ai { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 1180px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .job__top { flex-direction: column; }
+    .job__chips { justify-content: flex-start; max-width: none; }
+    .job__row { grid-template-columns: minmax(0, 1fr); }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kpi-strip .kpi__value { font-size: 24px; line-height: 30px; }
+    .act thead { display: none; }
+    .act, .act tbody, .act tr, .act td { display: block; width: 100%; }
+    .act tr { padding: 10px 16px; border-bottom: 1px solid var(--line); position: relative; }
+    .act td { border: 0; padding: 1px 0; }
+    .act td:last-child { position: absolute; right: 16px; top: 10px; width: auto; }
+    .act td.d { display: block; font-size: 12px; line-height: 17px; }
+    .act tr.is-refused td:first-child { box-shadow: none; }
+    .act tr.is-refused { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-sunken); }
+    .q-split { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body data-page="home">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow" id="hello-eyebrow">Home</span>
+          <h1 id="hello">Your work</h1>
+          <p>Your jobs, what is waiting for you, and how much AI capacity the team has online right now.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" href="connect-ai.html">Connect AI</a>
+          <a class="btn btn--primary" href="new-job.html">New job</a>
+        </div>
+      </div>
+
+      <div class="stack stack--24">
+        <div id="ai-alert"></div>
+        <section class="kpi-strip" id="kpis" aria-label="Summary"></section>
+
+        <div class="home-grid">
+          <section aria-labelledby="jobs-h" class="stack">
+            <div class="row row--between row--wrap" style="gap:12px">
+              <h2 id="jobs-h" class="t-h2">Jobs</h2>
+              <div class="tabs tabs--pill" role="tablist" aria-label="Which jobs" id="job-tabs"></div>
+            </div>
+            <div class="jobs" id="jobs" role="tabpanel" aria-labelledby="jobs-h"></div>
+          </section>
+
+          <div class="home-side">
+            <section class="card" aria-labelledby="wait-h">
+              <div class="card__head"><h2 id="wait-h">Waiting for you</h2><span class="count" id="wait-n">0</span></div>
+              <ul class="wait" id="wait"></ul>
+            </section>
+
+            <section class="card" aria-labelledby="cap-h">
+              <div class="card__head"><h2 id="cap-h">Team AI capacity</h2><a class="btn btn--ghost btn--sm" href="connect-ai.html">My connections</a></div>
+              <div class="cap" id="cap"></div>
+              <div class="card__foot">The platform makes no model calls. Connected Claude and ChatGPT sessions pick up tasks; more sessions online means more jobs at once.</div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card card--flush" aria-labelledby="act-h">
+          <div class="card__head"><h2 id="act-h">Recent activity</h2><a class="btn btn--ghost btn--sm" href="audit.html" id="audit-link">Full audit log</a></div>
+          <div class="card__body">
+            <div class="table-wrap" style="border:0;border-radius:0">
+              <table class="table act">
+                <thead><tr><th scope="col" class="w-min">Time</th><th scope="col">Who</th><th scope="col">What</th><th scope="col" class="hide-sm">Detail</th><th scope="col" class="w-min">Outcome</th></tr></thead>
+                <tbody id="act"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  $('#job-tabs').__tabs = true; /* this page manages its own tabs; app2 initTabs would be lost on re-render */
+  var D = window.PG2 || {};
+  var users = D.users || [], jobs = D.jobs || [], clients = D.clients || [], steps = D.steps || [], tasks = D.tasks || [];
+
+  function user(x) { if (!x) return null; if (typeof x === 'object') x = x.id || x.name; return users.filter(function (u) { return u.id === x || u.name === x; })[0] || null; }
+  function uname(x) { if (D.userName && typeof x === 'string') return D.userName(x); var u = user(x); return u ? u.name : (typeof x === 'object' && x ? (x.name || x.who || '') : String(x || '')); }
+  function isMe(x) { var u = user(x), me = D.me || {}; return !!u && (u.id === me.id); }
+  function client(id) { return clients.filter(function (c) { return c.id === id; })[0] || { name: id }; }
+  function stepName(n) { var s = steps.filter(function (x) { return x.n === n; })[0]; return s ? s.name : 'Step ' + n; }
+  function fmtMin(m) { m = Math.max(0, Math.round(m || 0)); var h = Math.floor(m / 60), r = m % 60; return h ? h + 'h ' + (r < 10 ? '0' : '') + r + 'm' : r + 'm'; }
+  function jobStatusChip(j) {
+    var s = String(j.status || '').toLowerCase();
+    if (s === 'shipped') return UI.chip('pass', 'Shipped');
+    if (s === 'blocked') return UI.chip('blocked', 'Blocked');
+    if (s === 'waiting_ai') return UI.chip('waiting', 'Waiting for AI');
+    if (s === 'waiting_you') return UI.chip('pending', j.currentStep === 14 ? 'At sign-off' : 'Waiting for you');
+    if (s === 'running') return UI.chip('running', 'Running');
+    return UI.chip('pending', j.status || 'Open');
+  }
+  function isShipped(j) { return /ship|done|complete/i.test(j.status || ''); }
+
+  function render() {
+    var me = D.me || {}, meU = user(me.id) || me;
+    $('#hello').textContent = 'Your work, ' + (meU.name || 'there');
+    $('#hello-eyebrow').textContent = 'Home · ' + (me.role || '');
+    var isAdmin = me.role === 'admin';
+    $('#audit-link').hidden = !isAdmin;
+
+    /* ---- my AI connection alert ---- */
+    var ai = (meU && meU.ai) || {};
+    var missing = ['claude', 'chatgpt'].filter(function (v) { return !ai[v] || ai[v].status !== 'connected'; });
+    if (missing.length) {
+      var label = { claude: 'Claude', chatgpt: 'ChatGPT' };
+      var parts = missing.map(function (v) { return label[v] + ' is ' + (ai[v] && ai[v].status === 'expired' ? 'expired' : 'not connected'); });
+      $('#ai-alert').innerHTML = '<div class="alert alert--caution" role="status"><div class="alert__body"><span class="alert__title">' + esc(parts.join(' · ')) +
+        '</span><p>Tasks that need ' + esc(missing.map(function (v) { return label[v]; }).join(' or ')) + ' will go to teammates until you connect. Your subscription stays yours; the platform never stores your login.</p></div>' +
+        '<div class="alert__actions"><a class="btn btn--secondary btn--sm" href="connect-ai.html">Connect now</a></div></div>';
+    } else { $('#ai-alert').innerHTML = ''; }
+
+    /* ---- jobs ---- */
+    var mine = jobs.filter(function (j) { return isMe(j.owner); });
+    var reviewing = jobs.filter(function (j) { return isMe(j.reviewer); });
+    var active = mine.filter(function (j) { return !isShipped(j); });
+
+    /* ---- waiting for you ---- */
+    var waits = [];
+    jobs.forEach(function (j) {
+      var c = client(j.clientId).name;
+      if (isMe(j.owner)) {
+        var open = (j.questions || []).filter(function (q) { return q.answer == null; });
+        if (open.length) waits.push({ g: '?', cls: 'g--q', t: open.length + ' question' + (open.length > 1 ? 's' : '') + ' to answer', s: j.id + ' · ' + c, href: 'questions.html?job=' + encodeURIComponent(j.id), chip: UI.chip('pending', 'Your input') });
+        (j.steps || []).forEach(function (st) {
+          if (st.status === 'waiting_you' && st.n !== 9 && st.n !== 14) waits.push({ g: '!', cls: '', t: 'Escalation at step ' + st.n + ': ' + stepName(st.n), s: j.id + ' · ' + c + (st.tries ? ' · ' + st.tries + ' tries' : ''), href: 'job.html?job=' + encodeURIComponent(j.id) + '#step-' + st.n, chip: UI.chip('blocked', 'Decide') });
+          if (st.status === 'failed') {
+            var out = (st.tries || 0) >= 3;
+            waits.push({ g: '\u2298', cls: '', t: (st.n === 5 ? 'Extraction gate' : 'Step ' + st.n + ' gate') + ' failed' + (out ? ' after 3 tries' : ', try ' + (st.tries || 1) + ' of 3' + (D.tasksFor && D.tasksFor(j.id).some(function (t) { return t.step === st.n && (t.status === 'claimed' || t.status === 'queued'); }) ? ' failed, try ' + ((st.tries || 1) + 1) + ' in progress' : '')), s: j.id + ' · ' + c + (out ? ' · exclude the file or ship the area as unproven' : ' · readers are re-running; see the disagreement'), href: (st.n === 5 ? 'gate.html?job=' : 'job.html?job=') + encodeURIComponent(j.id) + (st.n === 5 ? '' : '#step-' + st.n), chip: UI.chip(out ? 'fail' : 'blocked', out ? 'Decide' : 'Blocked') });
+          }
+        });
+      }
+      if (isMe(j.reviewer) && (j.currentStep === 14 || /sign/i.test(j.status || '')) && !isShipped(j)) {
+        waits.push({ g: '✓', cls: 'g--s', t: 'Sign-off requested', s: j.id + ' · ' + c + ' · run by ' + uname(j.owner), href: 'signoff.html?job=' + encodeURIComponent(j.id), chip: UI.chip('pending', 'Review') });
+      }
+    });
+    $('#wait-n').textContent = waits.length;
+    $('#wait').innerHTML = waits.length ? waits.map(function (w) {
+      return '<li><a href="' + esc(w.href) + '"><span class="g ' + w.cls + '" aria-hidden="true">' + esc(w.g) + '</span><span><span class="t">' + esc(w.t) + '</span><span class="s" style="display:block">' + esc(w.s) + '</span></span>' + w.chip + '</a></li>';
+    }).join('') : '<li><div class="empty empty--sm" style="border:0"><div class="empty__glyph" aria-hidden="true">✓</div><div class="empty__title">Nothing waiting</div><div class="empty__text">No questions, sign-offs or escalations need you right now.</div></div></li>';
+
+    /* ---- capacity ---- */
+    var vendors = [{ k: 'claude', n: 'Claude' }, { k: 'chatgpt', n: 'ChatGPT' }];
+    var cap = vendors.map(function (v) {
+      var conn = users.filter(function (u) { return u.ai && u.ai[v.k] && u.ai[v.k].status === 'connected'; });
+      var exp = users.filter(function (u) { return u.ai && u.ai[v.k] && u.ai[v.k].status === 'expired'; }).length;
+      var sess = conn.reduce(function (a, u) { return a + (+u.ai[v.k].sessions || 0); }, 0);
+      return { k: v.k, n: v.n, users: conn.length, exp: exp, sessions: sess };
+    });
+    if (D.capacity) { var pc = D.capacity(); cap.forEach(function (c) { if (pc[c.k]) { c.users = pc[c.k].users; c.sessions = pc[c.k].sessions; } }); }
+    var maxS = Math.max.apply(null, cap.map(function (c) { return c.sessions; }).concat([1]));
+    var q = tasks.filter(function (t) { return t.status === 'queued'; });
+    var claimed = tasks.filter(function (t) { return t.status === 'claimed'; });
+    var qBy = function (v) { return q.filter(function (t) { return t.vendorRequired === v; }).length; };
+    var totalSess = cap[0].sessions + cap[1].sessions;
+    $('#cap').innerHTML = cap.map(function (c) {
+      return '<div><div class="cap__row"><span>' + UI.vendor(c.k) + '</span><div class="bar bar--lg" role="img" aria-label="' + c.sessions + ' sessions online"><i style="--w:' + Math.round(c.sessions / maxS * 100) + '%"></i></div><span class="n">' + c.sessions + '</span></div>' +
+        '<div class="cap__sub">' + c.users + ' of ' + users.length + ' people connected' + (c.exp ? ' · ' + c.exp + ' expired' : '') + '</div></div>';
+    }).join('') +
+      '<div class="divider" style="margin:0"></div>' +
+      '<div><div class="row row--between"><span class="t-label">Task queue</span><span class="mono small">' + q.length + ' waiting · ' + claimed.length + ' being worked</span></div></div>' +
+      '<div class="q-split"><div class="stat stat--sunken"><div class="stat__n">' + qBy('claude') + '</div><div class="stat__l">Need Claude</div></div>' +
+      '<div class="stat stat--sunken"><div class="stat__n">' + qBy('chatgpt') + '</div><div class="stat__l">Need ChatGPT</div></div>' +
+      '<div class="stat stat--sunken"><div class="stat__n">' + qBy('any') + '</div><div class="stat__l">Either</div></div></div>';
+
+    /* ---- KPIs ---- */
+    $('#kpis').innerHTML =
+      kpi('My active jobs', active.length, mine.length + ' total · ' + reviewing.length + ' to review') +
+      kpi('Waiting for you', waits.length, 'Questions, sign-offs, escalations', waits.length ? 'kpi--risk' : '') +
+      kpi('Sessions online', totalSess, 'Claude ' + cap[0].sessions + ' · ChatGPT ' + cap[1].sessions) +
+      kpi('Tasks in queue', q.length, claimed.length + ' claimed now');
+    function kpi(l, v, d, cls) { return '<div class="kpi ' + (cls || '') + '"><div class="kpi__head"><span class="kpi__label">' + esc(l) + '</span></div><div class="kpi__value">' + esc(v) + '</div><div class="kpi__delta">' + esc(d) + '</div></div>'; }
+
+    renderJobs(mine, reviewing);
+    renderActivity();
+  }
+
+  /* ---- job list with tabs ---- */
+  var tab = 'mine';
+  function renderJobs(mine, reviewing) {
+    var sets = { mine: mine, review: reviewing, all: jobs };
+    var labels = { mine: 'Mine', review: 'I review', all: 'All team jobs' };
+    $('#job-tabs').innerHTML = Object.keys(sets).map(function (k) {
+      return '<button type="button" role="tab" class="tab" data-tab="' + k + '" aria-selected="' + (tab === k) + '">' + labels[k] + '<span class="count count--outline">' + sets[k].length + '</span></button>';
+    }).join('');
+    var keys = Object.keys(sets);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b, i) {
+      b.setAttribute('tabindex', tab === b.getAttribute('data-tab') ? '0' : '-1');
+      b.addEventListener('click', function () { pick(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = keys[(i + 1) % keys.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = keys[(i - 1 + keys.length) % keys.length];
+        else if (e.key === 'Home') n = keys[0]; else if (e.key === 'End') n = keys[keys.length - 1];
+        if (n) { e.preventDefault(); pick(n); }
+      });
+    });
+    function pick(k) { tab = k; render(); var t = $('[data-tab="' + tab + '"]'); if (t) t.focus(); }
+    var list = sets[tab].slice().sort(function (a, b) { return (isShipped(a) - isShipped(b)) || ((b.currentStep || 0) - (a.currentStep || 0)); });
+    $('#jobs').innerHTML = list.length ? list.map(jobCard).join('') :
+      '<div class="empty"><div class="empty__glyph" aria-hidden="true">+</div><div class="empty__title">No jobs here</div><div class="empty__text">Start a job, add the client\'s data from any of the five sources, and the steps run from there.</div><a class="btn btn--primary" href="new-job.html">New job</a></div>';
+  }
+  function jobCard(j) {
+    var c = client(j.clientId);
+    var el = +j.elapsedMin || 0, pct = Math.min(100, el / 240 * 100);
+    var over = el > 240;
+    var cur = j.currentStep;
+    var stepper = '';
+    try { stepper = UI.stepper(j); } catch (e) { stepper = ''; }
+    return '<article class="card job">' +
+      '<div class="job__top"><div style="min-width:0"><div class="job__title"><a href="job.html?job=' + encodeURIComponent(j.id) + '">' + esc(j.title || j.id) + '</a></div>' +
+      '<div class="job__meta"><span class="mono">' + esc(j.id) + '</span> · ' + esc(c.name) + ' · owner ' + esc(uname(j.owner)) + ' · reviewer ' + esc(uname(j.reviewer)) + '</div></div>' +
+      '<div class="job__chips">' + jobStatusChip(j) + UI.confidence(j.confidence) + '</div></div>' +
+      '<div class="job__row"><div class="job__now">' + (isShipped(j) ? 'Shipped. All 16 steps closed.' : '<b>Now at step ' + esc(cur) + ':</b> ' + esc(stepName(cur))) + '</div>' +
+      '<div class="clock" aria-label="Clock ' + fmtMin(el) + ' against a 2 to 4 hour target"><div class="clock__l"><span>Clock ' + fmtMin(el) + '</span><span>target 2–4h</span></div>' +
+      '<div class="meter' + (over ? '' : '') + '"><div class="meter__fill" style="--w:' + pct.toFixed(1) + '%"></div><div class="meter__tick" style="--t:50%" data-label="2h"></div></div>' +
+      (over ? '<span class="small bold">Over the 4h target</span>' : '') + '</div></div>' +
+      stepper + '</article>';
+  }
+
+  /* ---- activity ---- */
+  function renderActivity() {
+    var rows = (D.audit || []).slice().sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); }).slice(0, 8);
+    $('#act').innerHTML = rows.map(function (r) {
+      var ref = r.outcome === 'refused';
+      return '<tr class="' + (ref ? 'is-refused' : '') + '"><td class="t">' + esc(String(r.time).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(uname(r.user)) + '</td><td><b>' + esc(r.action) + '</b><span class="sub mono">' + esc(r.entity) + '</span></td><td class="d hide-sm">' + esc(r.detail) + '</td><td>' + (ref ? UI.chip('fail', 'Refused') : UI.chip('pass', 'OK')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">No activity yet.</td></tr>';
+  }
+
+  render();
+  document.addEventListener('ui:role', render);
+});
+</script>
+</body>
+</html>

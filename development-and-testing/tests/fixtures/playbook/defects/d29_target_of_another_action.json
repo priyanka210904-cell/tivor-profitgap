@@ -1,0 +1,11 @@
+{
+ "id": "d29_target_of_another_action",
+ "what": "Action A1's owner line also shows the target and date of action A2: a target in an action's own sentences must belong to that action (Task E2; 04 §12, one target per action; 04 §14.4).",
+ "patches": [
+  {
+   "section": "s1",
+   "old": "- Owner: chase every invoice past its due date.\n",
+   "new": "- Owner: chase every invoice past its due date, as in {{block:target_and_date:A2}}.\n"
+  }
+ ]
+}

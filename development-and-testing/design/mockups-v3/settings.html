@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .p3 { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; font-size: 16px; line-height: 26px; }
+  .p3 h1 { font-size: 32px; line-height: 40px; }
+  .p3__lede { margin-top: 6px; color: var(--ink-2); }
+  .tabs3 { display: flex; gap: 4px; margin-top: 28px; border-bottom: 1px solid var(--line-mid); overflow-x: auto; scrollbar-width: none; }
+  .tabs3 button { flex: none; border: 0; background: none; padding: 12px 14px; font: 500 16px/22px var(--font-sans); color: var(--ink-2); cursor: pointer; }
+  .tabs3 button[aria-selected="true"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--ink); }
+  .panel { padding-top: 32px; }
+  .panel__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .panel h2 { font-size: 22px; line-height: 30px; }
+  .panel__sub { color: var(--ink-2); margin-top: 4px; }
+  .bigbtn { height: 52px; padding: 0 28px; font-size: 16px; }
+  .quiet { background: none; border: 0; padding: 4px 0; color: var(--ink); font: 600 15px/22px var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  .aicards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .aicard { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .aicard h3 { font-size: 20px; line-height: 28px; }
+  .aistate { font-weight: 600; }
+  .aicard ol { list-style: decimal; margin: 0; padding-left: 22px; color: var(--ink-2); }
+  .aicard ol li + li { margin-top: 4px; }
+  .aicard__foot { margin-top: auto; padding-top: 6px; }
+  .why { margin-top: 24px; color: var(--ink-2); font-size: 15px; }
+
+  .rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-mid); border-radius: var(--r-2); }
+  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+  .rows li + li { border-top: 1px solid var(--line); }
+  .rows b { font-weight: 600; }
+  .rows small { display: block; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .rows .r { text-align: right; color: var(--ink-2); font-size: 14px; line-height: 20px; flex: none; }
+
+  .rule { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 20px 24px; }
+  .rule + .rule { margin-top: 16px; }
+  .rule h3 { font-size: 17px; line-height: 24px; }
+  .rule p { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+  .choice { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .choice label { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 10px 16px; cursor: pointer; font-size: 15px; }
+  .choice input { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; }
+  .choice label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  .choice label:has(input:focus-visible) { outline: 2px solid var(--focus, var(--ink)); outline-offset: 2px; }
+  .rules__save { margin-top: 28px; }
+  .rules__group { margin: 36px 0 12px; font-size: 18px; line-height: 26px; }
+  .choice input.hours { width: 72px; height: 36px; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 0 8px; font: 500 15px/20px var(--font-sans); accent-color: auto; }
+  .rule__err { margin-top: 8px; font-weight: 600; color: var(--ink) !important; }
+  .rule__err:empty { display: none; }
+  .rule__err::before { content: "\2715\00a0"; font-family: var(--font-glyph); }
+  .cover { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .cover li { padding: 2px 0; }
+  .cover b { color: var(--ink); }
+
+  .log { list-style: none; margin: 0; padding: 0; }
+  .log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .log time { color: var(--ink-2); font-size: 14px; }
+  .log .refused { font-weight: 600; }
+  .log .refused::before { content: "\2715  Refused: "; white-space: pre; }
+  .more { margin-top: 16px; }
+
+  .dlg { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 0; width: min(480px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); }
+  .dlg::backdrop { background: var(--scrim); }
+  .dlg form { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .dlg h2 { font-size: 22px; line-height: 30px; }
+  .dlg .input, .dlg .select { height: 48px; font-size: 16px; }
+  .dlg .field > label { font-size: 14px; }
+  .dlg__foot { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 700px) {
+    .p3 { padding: 28px 16px 64px; }
+    .p3 h1 { font-size: 26px; line-height: 34px; }
+    .aicards { grid-template-columns: minmax(0, 1fr); }
+    .aicard, .rule { padding: 18px; }
+    .bigbtn { width: 100%; }
+    .rows li { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; }
+    .rows .r { text-align: left; }
+    .log li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .tabs3 { flex-wrap: wrap; overflow: visible; }
+    .tabs3 button { padding: 10px 10px; font-size: 15px; }
+    .choice label { width: 100%; }
+  }
+</style>
+</head>
+<body data-page="settings">
+<main class="p3" id="main">
+  <h1>Settings</h1>
+  <p class="p3__lede">Your AI helpers, your team and how jobs behave.</p>
+
+  <div class="tabs3" role="tablist" aria-label="Settings sections">
+    <button role="tab" id="tab-helpers" aria-controls="p-helpers" data-t="helpers">My AI helpers</button>
+    <button role="tab" id="tab-team" aria-controls="p-team" data-t="team" data-admin>Team</button>
+    <button role="tab" id="tab-clients" aria-controls="p-clients" data-t="clients">Clients</button>
+    <button role="tab" id="tab-rules" aria-controls="p-rules" data-t="rules" data-admin>Rules</button>
+    <button role="tab" id="tab-activity" aria-controls="p-activity" data-t="activity" data-admin>Activity log</button>
+  </div>
+
+  <!-- My AI helpers -->
+  <section class="panel" role="tabpanel" id="p-helpers" aria-labelledby="tab-helpers">
+    <div class="panel__head"><div>
+      <h2>My AI helpers</h2>
+      <p class="panel__sub">Tivor uses two AIs from two different companies. Each one reads your files on its own, so mistakes get caught.</p>
+    </div></div>
+    <div class="aicards" id="aicards"></div>
+    <p class="why">These connect to your own Claude and ChatGPT accounts. We never see your passwords. You can disconnect at any time.</p>
+  </section>
+
+  <!-- Team -->
+  <section class="panel" role="tabpanel" id="p-team" aria-labelledby="tab-team" hidden>
+    <div class="panel__head">
+      <div><h2>Team</h2><p class="panel__sub">Who can use Tivor, and whether their AI helpers are ready.</p></div>
+      <button type="button" class="btn btn--primary bigbtn" id="invite">Invite someone</button>
+    </div>
+    <ul class="rows" id="team-list"></ul>
+    <div class="more" id="team-more"></div>
+  </section>
+
+  <!-- Clients -->
+  <section class="panel" role="tabpanel" id="p-clients" aria-labelledby="tab-clients" hidden>
+    <div class="panel__head">
+      <div><h2>Clients</h2><p class="panel__sub">The businesses we run jobs for.</p></div>
+      <button type="button" class="btn btn--primary bigbtn" id="add-client">Add client</button>
+    </div>
+    <ul class="rows" id="client-list"></ul>
+  </section>
+
+  <!-- Rules -->
+  <section class="panel" role="tabpanel" id="p-rules" aria-labelledby="tab-rules" hidden>
+    <div class="panel__head"><div><h2>Rules</h2><p class="panel__sub">What Tivor should do in tricky situations. These apply to every job.</p></div></div>
+    <form id="rules-form" novalidate>
+      <div class="rule">
+        <h3>If only one version is sent</h3>
+        <p>For example, the bank statement as PDF but not as Excel. Best results come from two versions of the same records: comparing them caught the errors that survived every other check in our tests. Either way, we ask the client for the second version.</p>
+        <div class="choice">
+          <label><input type="radio" name="r1" value="continue" checked> Continue (marked one source)</label>
+          <label><input type="radio" name="r1" value="wait"> Wait for the second version</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>AI number checks</h3>
+        <p>Every number is already re-read by a computer program and read again by a second AI. On top of that, a separate AI checks numbers against the original pages. How many?</p>
+        <ul class="cover">
+          <li><b>Standard:</b> every total, subtotal, opening and closing balance; every number any check flagged; every number in files with up to 1,000 rows.</li>
+          <li>In bigger files: every one of the largest amounts that together make up 95% of the money, every row at a page or date break, and 919 rows picked at random. If even one is wrong, the AI checks that whole column.</li>
+          <li><b>Check every number:</b> the AI checks every single number in every file. Slower. Can also be switched on for one job, on the job page.</li>
+        </ul>
+        <div class="choice">
+          <label><input type="radio" name="r5" value="standard" checked> Standard</label>
+          <label><input type="radio" name="r5" value="all"> Check every number (slower)</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>If something can&rsquo;t be verified after 3 tries</h3>
+        <p>The two AIs keep disagreeing, or a total won&rsquo;t add up.</p>
+        <div class="choice">
+          <label><input type="radio" name="r2" value="warn" checked> Deliver with a clear warning</label>
+          <label><input type="radio" name="r2" value="hold"> Hold the job until someone looks</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>If a question isn&rsquo;t answered within 2 days</h3>
+        <p>We always tell you what we assumed and why.</p>
+        <div class="choice">
+          <label><input type="radio" name="r3" value="assume" checked> Continue with a marked assumption</label>
+          <label><input type="radio" name="r3" value="wait"> Keep waiting for an answer</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>Who can approve a job</h3>
+        <p>The person who ran a job can never approve it. Someone else must.</p>
+        <div class="choice">
+          <label><input type="radio" name="r4" value="anyone" checked> Any reviewer or admin</label>
+          <label><input type="radio" name="r4" value="admin"> Admins only</label>
+        </div>
+      </div>
+      <h3 class="rules__group">Solutions and follow-ups</h3>
+      <div class="rule">
+        <h3>How long delivery waits for “Can we build this?”</h3>
+        <p>Each proposed solution goes to Tivor engineering first. Only solutions they confirm are shown to the client. If they haven’t answered in time, we deliver without the unconfirmed ones and list them on the sign-off page.</p>
+        <div class="choice">
+          <label><input type="radio" name="r6" value="hours" checked> Wait up to <input type="number" class="hours" id="r6h" name="r6h" min="1" max="168" value="24" aria-label="Hours to wait, 1 to 168"> hours, then deliver without them</label>
+          <label><input type="radio" name="r6" value="wait"> Wait for the answer</label>
+        </div>
+        <p class="rule__err" id="r6-e" role="alert"></p>
+      </div>
+      <div class="rule">
+        <h3>Point out things the client didn’t ask about</h3>
+        <p>Shown on the dashboard as “Also worth your attention”, and to you as Heads-up items. Each one has its number, proof and a next step. Never more than 3 on any screen.</p>
+        <div class="choice">
+          <label><input type="radio" name="r7" value="on3" checked> On, at most 3</label>
+          <label><input type="radio" name="r7" value="on2"> On, at most 1 or 2</label>
+          <label><input type="radio" name="r7" value="off"> Off</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>Follow-ups after delivery</h3>
+        <p>Check-ins with the client, plus nudges when a plan date passes, “re-check with new data” reminders, and warnings when a forecast nears its limit. Read when each job is delivered.</p>
+        <div class="choice">
+          <label><input type="radio" name="r8" value="30-60-90" checked> Check-ins at 30, 60 and 90 days, plus the nudges</label>
+          <label><input type="radio" name="r8" value="30-90"> Check-ins at 30 and 90 days, plus the nudges</label>
+          <label><input type="radio" name="r8" value="nudges"> Nudges only</label>
+        </div>
+      </div>
+      <div class="rule">
+        <h3>Where “Request a quote” requests go</h3>
+        <p>The one button under each confirmed solution, “Request a quote”, sends Tivor a request in one click; the client types nothing. Every request lands on the Opportunities board and is emailed to this address (default info@tivor.us). The dashboard also shows the line “or email info@tivor.us”.</p>
+        <div class="field" style="margin-top:12px"><label for="r9" class="sr-only">Email address for quote requests</label><input class="input" id="r9" name="r9" type="text" inputmode="email" autocomplete="off" placeholder="info@tivor.us"></div>
+        <p class="rule__err" id="r9-e" role="alert"></p>
+      </div>
+      <div class="rules__save"><button type="submit" class="btn btn--primary bigbtn">Save rules</button></div>
+    </form>
+  </section>
+
+  <!-- Activity log -->
+  <section class="panel" role="tabpanel" id="p-activity" aria-labelledby="tab-activity" hidden>
+    <div class="panel__head"><div><h2>Activity log</h2><p class="panel__sub">Everything people and the AIs did, including things we refused to do.</p></div></div>
+    <ul class="log" id="log"></ul>
+    <div class="more" id="log-more"></div>
+  </section>
+</main>
+
+<dialog class="dlg" id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function D() { return window.PG3 || { me: { name: '', role: 'analyst' }, ai: {}, clients: [], team: [], activity: [] }; }
+  function toast(m) {
+    if (window.UI3 && UI3.toast) { UI3.toast(m); return; }
+    var t = document.createElement('div'); t.setAttribute('role', 'status'); t.textContent = m;
+    t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--on-action);padding:12px 18px;border-radius:6px;max-width:calc(100vw - 32px);z-index:99';
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3000);
+  }
+  function isAdmin() { return (D().me || {}).role === 'admin'; }
+  var COUNTRY = { IN: 'India', US: 'United States' };
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs3 [role="tab"]'));
+  function show(name, focus) {
+    var allowed = tabs.filter(function (t) { return !t.hidden; }).map(function (t) { return t.dataset.t; });
+    if (allowed.indexOf(name) < 0) name = 'helpers';
+    tabs.forEach(function (t) {
+      var on = t.dataset.t === name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('p-' + t.dataset.t).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.dataset.t); });
+    t.addEventListener('keydown', function (e) {
+      var vis = tabs.filter(function (x) { return !x.hidden; }), k = vis.indexOf(t);
+      if (e.key === 'ArrowRight') { show(vis[(k + 1) % vis.length].dataset.t, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(vis[(k - 1 + vis.length) % vis.length].dataset.t, true); e.preventDefault(); }
+    });
+  });
+  function applyRole() {
+    tabs.forEach(function (t) { if (t.hasAttribute('data-admin')) t.hidden = !isAdmin(); });
+    show(location.hash.slice(1) || 'helpers');
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+  /* ---------- AI helpers ---------- */
+  var AIS = [
+    { key: 'claude', name: 'Claude', by: 'by Anthropic', steps: ['Click the button below.', 'Sign in to your Claude account in the window that opens.', 'Click “Allow”, then come back here.'] },
+    { key: 'chatgpt', name: 'ChatGPT', by: 'by OpenAI', steps: ['Click the button below.', 'Sign in to your ChatGPT account in the window that opens.', 'Click “Allow”, then come back here.'] }
+  ];
+  function renderAI() {
+    var ai = D().ai || {};
+    var firstMissing = AIS.filter(function (a) { return ai[a.key] !== 'connected'; })[0];
+    $('#aicards').innerHTML = AIS.map(function (a) {
+      var on = ai[a.key] === 'connected';
+      var btn = on
+        ? '<button type="button" class="quiet" data-ai="' + a.key + '">Reconnect</button>'
+        : '<button type="button" class="btn ' + (firstMissing === a ? 'btn--primary bigbtn' : 'btn--secondary btn--lg') + '" data-ai="' + a.key + '">Connect ' + a.name + '</button>';
+      return '<div class="aicard"><div><h3>' + a.name + '</h3><div class="panel__sub">' + a.by + '</div></div>' +
+        '<div class="aistate">' + (on ? '✓ Connected and working' : '✕ Not connected yet') + '</div>' +
+        (on ? '<p class="panel__sub">Nothing to do. If it stops working, follow these steps:</p>' : '') +
+        '<ol>' + a.steps.map(function (s, i) { return '<li>' + esc(on && i === 0 ? 'Click “Reconnect” below.' : s) + '</li>'; }).join('') + '</ol>' +
+        '<div class="aicard__foot">' + btn + '</div></div>';
+    }).join('');
+    document.querySelectorAll('[data-ai]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.ai, a = AIS.filter(function (x) { return x.key === k; })[0];
+        if (window.PG3) { PG3.ai = PG3.ai || {}; PG3.ai[k] = 'connected'; }
+        renderAI();
+        toast(a.name + ' is connected. In the real app a sign-in window opens first.');
+      });
+    });
+  }
+
+  /* ---------- Team ---------- */
+  var teamAll = false;
+  function aiWord(ai) {
+    ai = ai || {};
+    var c = ai.claude === 'connected', g = ai.chatgpt === 'connected';
+    if (c && g) return 'AI helpers: both ready ✓';
+    if (!c && !g) return 'AI helpers: none connected ✕';
+    return 'AI helpers: ' + (c ? 'ChatGPT' : 'Claude') + ' not connected !';
+  }
+  var ROLE = { admin: 'Admin', analyst: 'Analyst', reviewer: 'Reviewer', builder: 'Builder (Tivor engineering)' };
+  function renderTeam() {
+    var t = D().team || [];
+    var shown = teamAll ? t : t.slice(0, 7);
+    $('#team-list').innerHTML = shown.map(function (p) {
+      return '<li><span><b>' + esc(p.name) + '</b><small>' + esc(ROLE[p.role] || p.role) + '</small></span><span class="r">' + aiWord(p.ai) + '</span></li>';
+    }).join('') || '<li>No one yet.</li>';
+    $('#team-more').innerHTML = t.length > 7 ? '<button type="button" class="quiet" id="tm">' + (teamAll ? 'Show fewer' : 'Show ' + (t.length - 7) + ' more') + '</button>' : '';
+    var tm = $('#tm'); if (tm) tm.onclick = function () { teamAll = !teamAll; renderTeam(); };
+  }
+
+  /* ---------- Clients ---------- */
+  function renderClients() {
+    $('#client-list').innerHTML = (D().clients || []).map(function (c) {
+      return '<li><span><b>' + esc(c.name) + '</b><small>' + esc(c.industry) + '</small></span><span class="r">' + esc(COUNTRY[c.country] || c.country) + '</span></li>';
+    }).join('') || '<li>No clients yet.</li>';
+  }
+
+  /* ---------- Activity ---------- */
+  var logAll = false;
+  function renderLog() {
+    var a = D().activity || [];
+    var shown = logAll ? a : a.slice(0, 7);
+    $('#log').innerHTML = shown.map(function (x) {
+      return '<li><time>' + esc(x.time) + '</time><span' + (x.refused ? ' class="refused"' : '') + '>' + esc(x.who ? x.who + ': ' : '') + esc(x.text) + '</span></li>';
+    }).join('') || '<li><span>Nothing yet.</span></li>';
+    $('#log-more').innerHTML = a.length > 7 ? '<button type="button" class="quiet" id="lm">' + (logAll ? 'Show fewer' : 'Show ' + (a.length - 7) + ' more') + '</button>' : '';
+    var lm = $('#lm'); if (lm) lm.onclick = function () { logAll = !logAll; renderLog(); };
+  }
+
+  /* ---------- dialogs ---------- */
+  var dlg = $('#dlg'), form = $('#dlg-form'), onOk = null;
+  function openDialog(html, ok) {
+    form.innerHTML = html; onOk = ok;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var f = form.querySelector('input, select'); if (f) f.focus();
+  }
+  form.addEventListener('submit', function (e) {
+    var sub = e.submitter && e.submitter.value;
+    if (sub !== 'ok') return; // cancel just closes
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (i) { return !i.value.trim(); });
+    if (bad.length) { e.preventDefault(); bad[0].focus(); bad[0].closest('.field').classList.add('is-error'); return; }
+    if (onOk) onOk(new FormData(form));
+  });
+  $('#invite').addEventListener('click', function () {
+    openDialog('<h2>Invite someone</h2>' +
+      '<div class="field"><label for="iv-n">Name</label><input class="input" id="iv-n" name="name" required><span class="field__err">Please enter a name.</span></div>' +
+      '<div class="field"><label for="iv-e">Work email</label><input class="input" id="iv-e" name="email" type="email" required><span class="field__err">Please enter their email.</span></div>' +
+      '<div class="field"><label for="iv-r">Role</label><select class="select" id="iv-r" name="role"><option value="analyst">Analyst: runs jobs</option><option value="reviewer">Reviewer: checks and approves jobs</option><option value="builder">Builder: Tivor engineering, answers “Can we build this?”</option><option value="admin">Admin: everything, plus settings</option></select></div>' +
+      '<div class="dlg__foot"><button class="btn btn--primary bigbtn" value="ok">Send invite</button><button class="quiet" value="cancel" formnovalidate>Cancel</button></div>',
+      function (fd) {
+        if (window.PG3) { PG3.team = PG3.team || []; PG3.team.push({ name: fd.get('name'), role: fd.get('role'), ai: {} }); }
+        renderTeam(); toast('Invite sent to ' + fd.get('email') + '.');
+      });
+  });
+  $('#add-client').addEventListener('click', function () {
+    openDialog('<h2>Add client</h2>' +
+      '<div class="field"><label for="c-n">Business name</label><input class="input" id="c-n" name="name" required><span class="field__err">Please enter the business name.</span></div>' +
+      '<div class="field"><label for="c-c">Country</label><select class="select" id="c-c" name="country"><option value="IN">India</option><option value="US">United States</option></select></div>' +
+      '<div class="field"><label for="c-i">What they do</label><input class="input" id="c-i" name="industry" placeholder="e.g. Rice exports" required><span class="field__err">Please say what they do.</span></div>' +
+      '<div class="dlg__foot"><button class="btn btn--primary bigbtn" value="ok">Add client</button><button class="quiet" value="cancel" formnovalidate>Cancel</button></div>',
+      function (fd) {
+        if (window.PG3) { PG3.clients = PG3.clients || []; PG3.clients.push({ id: 'c' + Date.now(), name: fd.get('name'), country: fd.get('country'), industry: fd.get('industry') }); }
+        renderClients(); toast(fd.get('name') + ' added.');
+      });
+  });
+
+  // Rules: fill the new rows from the sample settings, then check them on save.
+  (function () {
+    var R = D().rules || {};
+    var set = function (name, v) { var el = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; };
+    set('r6', R.buildCheckWait || 'hours'); set('r7', R.radar || 'on3'); set('r8', R.followups || '30-60-90');
+    if (R.buildCheckWaitHours) $('#r6h').value = R.buildCheckWaitHours;
+    $('#r9').value = R.quoteRequestTo || 'info@tivor.us';
+    $('#r6h').addEventListener('focus', function () { set('r6', 'hours'); });
+  })();
+  $('#rules-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#r6-e').textContent = ''; $('#r9-e').textContent = '';
+    var hrs = $('#r6h').value.trim(), link = $('#r9').value.trim();
+    if (document.querySelector('input[name="r6"]:checked').value === 'hours' && !(/^\d+$/.test(hrs) && +hrs >= 1 && +hrs <= 168)) { $('#r6-e').textContent = 'Choose between 1 and 168 hours.'; $('#r6h').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(link)) { $('#r9-e').textContent = 'Type one email address, for example info@tivor.us.'; $('#r9').focus(); return; }
+    toast('Rules saved. They apply to new jobs from now on. The quote-request address applies at once.');
+  });
+
+  function all() { applyRole(); renderAI(); renderTeam(); renderClients(); renderLog(); }
+  all();
+  document.addEventListener('ui:ready', all);
+})();
+</script>
+</body>
+</html>

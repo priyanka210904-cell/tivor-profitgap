@@ -1,0 +1,11 @@
+{
+ "id": "d25_rose_from_higher_to_lower",
+ "what": "\"rose\" with the periods named from the higher value to the lower one: the later year is named first, so the sentence says revenue went up while the figures, read from → to as written, went down.",
+ "patches": [
+  {
+   "section": "s1",
+   "old": "Sales invoiced rose from {{m:revenue_invoiced@FY2024}} to {{m:revenue_invoiced@FY2025}}",
+   "new": "Sales invoiced rose from {{m:revenue_invoiced@FY2025}} to {{m:revenue_invoiced@FY2024}}"
+  }
+ ]
+}

@@ -1,0 +1,1666 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "credit_union_statement_feb2024",
+ "file_sha256": "1591c992d2014eeaba66dee36a4a6f03b8d29ab396f5fa9a3d3bde06b082cbc2",
+ "doc": "credit_union_statement_feb2024.docx",
+ "status": "extracted",
+ "doc_type": "bank_statement",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:docxexact",
+  "engine_version": "1.0",
+  "recipe": "R-syn-cu-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 9,
+    "field": 1,
+    "path": "tbl0/r1/c0"
+   },
+   "printed": {
+    "date": "02/01/2024",
+    "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+    "check_number": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+    "amount": "$2,268.45",
+    "balance": "$14,718.63"
+   },
+   "cells": {
+    "date": "C000012",
+    "description": "C000013",
+    "check_number": "C000013",
+    "amount": "C000014",
+    "balance": "C000015"
+   },
+   "flags": [],
+   "date": "2024-02-01",
+   "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+   "check_number": null,
+   "amount": "2268.45",
+   "balance": "14718.63",
+   "inventory_ids": [
+    "C000012",
+    "C000013",
+    "C000014",
+    "C000015"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 10,
+    "field": 1,
+    "path": "tbl0/r2/c0"
+   },
+   "printed": {
+    "date": "02/01/2024",
+    "description": "ACH DEBIT WHARF STREET PROP RENT",
+    "check_number": "ACH DEBIT WHARF STREET PROP RENT",
+    "amount": "($4,250.00)",
+    "balance": "$10,468.63"
+   },
+   "cells": {
+    "date": "C000016",
+    "description": "C000017",
+    "check_number": "C000017",
+    "amount": "C000018",
+    "balance": "C000019"
+   },
+   "flags": [],
+   "date": "2024-02-01",
+   "description": "ACH DEBIT WHARF STREET PROP RENT",
+   "check_number": null,
+   "amount": "-4250.00",
+   "balance": "10468.63",
+   "inventory_ids": [
+    "C000016",
+    "C000017",
+    "C000018",
+    "C000019"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 11,
+    "field": 1,
+    "path": "tbl0/r3/c0"
+   },
+   "printed": {
+    "date": "02/02/2024",
+    "description": "ACH CREDIT HARBOR FISH MARKET LLC PAYMENT",
+    "check_number": "ACH CREDIT HARBOR FISH MARKET LLC PAYMENT",
+    "amount": "$4,159.00",
+    "balance": "$14,627.63"
+   },
+   "cells": {
+    "date": "C000020",
+    "description": "C000021",
+    "check_number": "C000021",
+    "amount": "C000022",
+    "balance": "C000023"
+   },
+   "flags": [],
+   "date": "2024-02-02",
+   "description": "ACH CREDIT HARBOR FISH MARKET LLC PAYMENT",
+   "check_number": null,
+   "amount": "4159.00",
+   "balance": "14627.63",
+   "inventory_ids": [
+    "C000020",
+    "C000021",
+    "C000022",
+    "C000023"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 12,
+    "field": 1,
+    "path": "tbl0/r4/c0"
+   },
+   "printed": {
+    "date": "02/02/2024",
+    "description": "ACH DEBIT INTUIT QUICKBOOKS ONLINE",
+    "check_number": "ACH DEBIT INTUIT QUICKBOOKS ONLINE",
+    "amount": "($90.00)",
+    "balance": "$14,537.63"
+   },
+   "cells": {
+    "date": "C000024",
+    "description": "C000025",
+    "check_number": "C000025",
+    "amount": "C000026",
+    "balance": "C000027"
+   },
+   "flags": [],
+   "date": "2024-02-02",
+   "description": "ACH DEBIT INTUIT QUICKBOOKS ONLINE",
+   "check_number": null,
+   "amount": "-90.00",
+   "balance": "14537.63",
+   "inventory_ids": [
+    "C000024",
+    "C000025",
+    "C000026",
+    "C000027"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 13,
+    "field": 1,
+    "path": "tbl0/r5/c0"
+   },
+   "printed": {
+    "date": "02/05/2024",
+    "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "check_number": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "amount": "$4,002.00",
+    "balance": "$18,539.63"
+   },
+   "cells": {
+    "date": "C000028",
+    "description": "C000029",
+    "check_number": "C000029",
+    "amount": "C000030",
+    "balance": "C000031"
+   },
+   "flags": [],
+   "date": "2024-02-05",
+   "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+   "check_number": null,
+   "amount": "4002.00",
+   "balance": "18539.63",
+   "inventory_ids": [
+    "C000028",
+    "C000029",
+    "C000030",
+    "C000031"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 14,
+    "field": 1,
+    "path": "tbl0/r6/c0"
+   },
+   "printed": {
+    "date": "02/05/2024",
+    "description": "ACH DEBIT CENTRAL MAINE POWER",
+    "check_number": "ACH DEBIT CENTRAL MAINE POWER",
+    "amount": "($843.17)",
+    "balance": "$17,696.46"
+   },
+   "cells": {
+    "date": "C000032",
+    "description": "C000033",
+    "check_number": "C000033",
+    "amount": "C000034",
+    "balance": "C000035"
+   },
+   "flags": [],
+   "date": "2024-02-05",
+   "description": "ACH DEBIT CENTRAL MAINE POWER",
+   "check_number": null,
+   "amount": "-843.17",
+   "balance": "17696.46",
+   "inventory_ids": [
+    "C000032",
+    "C000033",
+    "C000034",
+    "C000035"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 15,
+    "field": 1,
+    "path": "tbl0/r7/c0"
+   },
+   "printed": {
+    "date": "02/06/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #899722",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #899722",
+    "amount": "$2,409.00",
+    "balance": "$20,105.46"
+   },
+   "cells": {
+    "date": "C000036",
+    "description": "C000037",
+    "check_number": "C000037",
+    "amount": "C000038",
+    "balance": "C000039"
+   },
+   "flags": [],
+   "date": "2024-02-06",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #899722",
+   "check_number": null,
+   "amount": "2409.00",
+   "balance": "20105.46",
+   "inventory_ids": [
+    "C000036",
+    "C000037",
+    "C000038",
+    "C000039"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 16,
+    "field": 1,
+    "path": "tbl0/r8/c0"
+   },
+   "printed": {
+    "date": "02/06/2024",
+    "description": "SHARE DRAFT DRAFT #1043",
+    "check_number": "SHARE DRAFT DRAFT #1043",
+    "amount": "($1,286.50)",
+    "balance": "$18,818.96"
+   },
+   "cells": {
+    "date": "C000040",
+    "description": "C000041",
+    "check_number": "C000041",
+    "amount": "C000042",
+    "balance": "C000043"
+   },
+   "flags": [],
+   "date": "2024-02-06",
+   "description": "SHARE DRAFT DRAFT #1043",
+   "check_number": "1043",
+   "amount": "-1286.50",
+   "balance": "18818.96",
+   "inventory_ids": [
+    "C000040",
+    "C000041",
+    "C000042",
+    "C000043"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 17,
+    "field": 1,
+    "path": "tbl0/r9/c0"
+   },
+   "printed": {
+    "date": "02/07/2024",
+    "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+    "check_number": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+    "amount": "$3,589.00",
+    "balance": "$22,407.96"
+   },
+   "cells": {
+    "date": "C000044",
+    "description": "C000045",
+    "check_number": "C000045",
+    "amount": "C000046",
+    "balance": "C000047"
+   },
+   "flags": [],
+   "date": "2024-02-07",
+   "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+   "check_number": null,
+   "amount": "3589.00",
+   "balance": "22407.96",
+   "inventory_ids": [
+    "C000044",
+    "C000045",
+    "C000046",
+    "C000047"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 18,
+    "field": 1,
+    "path": "tbl0/r10/c0"
+   },
+   "printed": {
+    "date": "02/08/2024",
+    "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+    "check_number": "ACH CREDIT PINE STATE CATERING PAYMENT",
+    "amount": "$2,717.00",
+    "balance": "$25,124.96"
+   },
+   "cells": {
+    "date": "C000048",
+    "description": "C000049",
+    "check_number": "C000049",
+    "amount": "C000050",
+    "balance": "C000051"
+   },
+   "flags": [],
+   "date": "2024-02-08",
+   "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+   "check_number": null,
+   "amount": "2717.00",
+   "balance": "25124.96",
+   "inventory_ids": [
+    "C000048",
+    "C000049",
+    "C000050",
+    "C000051"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 19,
+    "field": 1,
+    "path": "tbl0/r11/c0"
+   },
+   "printed": {
+    "date": "02/09/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #706939",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #706939",
+    "amount": "$2,714.00",
+    "balance": "$27,838.96"
+   },
+   "cells": {
+    "date": "C000052",
+    "description": "C000053",
+    "check_number": "C000053",
+    "amount": "C000054",
+    "balance": "C000055"
+   },
+   "flags": [],
+   "date": "2024-02-09",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #706939",
+   "check_number": null,
+   "amount": "2714.00",
+   "balance": "27838.96",
+   "inventory_ids": [
+    "C000052",
+    "C000053",
+    "C000054",
+    "C000055"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 20,
+    "field": 1,
+    "path": "tbl0/r12/c0"
+   },
+   "printed": {
+    "date": "02/09/2024",
+    "description": "ACH DEBIT COASTAL PACKAGING CO",
+    "check_number": "ACH DEBIT COASTAL PACKAGING CO",
+    "amount": "($3,412.50)",
+    "balance": "$24,426.46"
+   },
+   "cells": {
+    "date": "C000056",
+    "description": "C000057",
+    "check_number": "C000057",
+    "amount": "C000058",
+    "balance": "C000059"
+   },
+   "flags": [],
+   "date": "2024-02-09",
+   "description": "ACH DEBIT COASTAL PACKAGING CO",
+   "check_number": null,
+   "amount": "-3412.50",
+   "balance": "24426.46",
+   "inventory_ids": [
+    "C000056",
+    "C000057",
+    "C000058",
+    "C000059"
+   ]
+  },
+  {
+   "record_id": "R-0013",
+   "seq": 13,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 21,
+    "field": 1,
+    "path": "tbl0/r13/c0"
+   },
+   "printed": {
+    "date": "02/12/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #132859",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #132859",
+    "amount": "$3,280.25",
+    "balance": "$27,706.71"
+   },
+   "cells": {
+    "date": "C000060",
+    "description": "C000061",
+    "check_number": "C000061",
+    "amount": "C000062",
+    "balance": "C000063"
+   },
+   "flags": [],
+   "date": "2024-02-12",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #132859",
+   "check_number": null,
+   "amount": "3280.25",
+   "balance": "27706.71",
+   "inventory_ids": [
+    "C000060",
+    "C000061",
+    "C000062",
+    "C000063"
+   ]
+  },
+  {
+   "record_id": "R-0014",
+   "seq": 14,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 22,
+    "field": 1,
+    "path": "tbl0/r14/c0"
+   },
+   "printed": {
+    "date": "02/13/2024",
+    "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+    "check_number": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+    "amount": "$893.50"
+   },
+   "cells": {
+    "date": "C000064",
+    "description": "C000065",
+    "check_number": "C000065",
+    "amount": "C000066"
+   },
+   "flags": [],
+   "date": "2024-02-13",
+   "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+   "check_number": null,
+   "amount": "893.50",
+   "balance": null,
+   "inventory_ids": [
+    "C000064",
+    "C000065",
+    "C000066"
+   ]
+  },
+  {
+   "record_id": "R-0015",
+   "seq": 15,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 23,
+    "field": 1,
+    "path": "tbl0/r15/c0"
+   },
+   "printed": {
+    "date": "02/13/2024",
+    "description": "POS PURCHASE HANNAFORD #8211 PORTLAND ME",
+    "check_number": "POS PURCHASE HANNAFORD #8211 PORTLAND ME",
+    "amount": "($187.64)",
+    "balance": "$28,412.57"
+   },
+   "cells": {
+    "date": "C000067",
+    "description": "C000068",
+    "check_number": "C000068",
+    "amount": "C000069",
+    "balance": "C000070"
+   },
+   "flags": [],
+   "date": "2024-02-13",
+   "description": "POS PURCHASE HANNAFORD #8211 PORTLAND ME",
+   "check_number": null,
+   "amount": "-187.64",
+   "balance": "28412.57",
+   "inventory_ids": [
+    "C000067",
+    "C000068",
+    "C000069",
+    "C000070"
+   ]
+  },
+  {
+   "record_id": "R-0016",
+   "seq": 16,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 24,
+    "field": 1,
+    "path": "tbl0/r16/c0"
+   },
+   "printed": {
+    "date": "02/14/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #565140",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #565140",
+    "amount": "$2,073.95",
+    "balance": "$30,486.52"
+   },
+   "cells": {
+    "date": "C000071",
+    "description": "C000072",
+    "check_number": "C000072",
+    "amount": "C000073",
+    "balance": "C000074"
+   },
+   "flags": [],
+   "date": "2024-02-14",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #565140",
+   "check_number": null,
+   "amount": "2073.95",
+   "balance": "30486.52",
+   "inventory_ids": [
+    "C000071",
+    "C000072",
+    "C000073",
+    "C000074"
+   ]
+  },
+  {
+   "record_id": "R-0017",
+   "seq": 17,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 25,
+    "field": 1,
+    "path": "tbl0/r17/c0"
+   },
+   "printed": {
+    "date": "02/15/2024",
+    "description": "ACH DEBIT ADP WAGE PAY",
+    "check_number": "ACH DEBIT ADP WAGE PAY",
+    "amount": "($9,875.40)",
+    "balance": "$20,611.12"
+   },
+   "cells": {
+    "date": "C000075",
+    "description": "C000076",
+    "check_number": "C000076",
+    "amount": "C000077",
+    "balance": "C000078"
+   },
+   "flags": [],
+   "date": "2024-02-15",
+   "description": "ACH DEBIT ADP WAGE PAY",
+   "check_number": null,
+   "amount": "-9875.40",
+   "balance": "20611.12",
+   "inventory_ids": [
+    "C000075",
+    "C000076",
+    "C000077",
+    "C000078"
+   ]
+  },
+  {
+   "record_id": "R-0018",
+   "seq": 18,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 26,
+    "field": 1,
+    "path": "tbl0/r18/c0"
+   },
+   "printed": {
+    "date": "02/15/2024",
+    "description": "ACH DEBIT ADP TAX",
+    "check_number": "ACH DEBIT ADP TAX",
+    "amount": "($1,512.88)",
+    "balance": "$19,098.24"
+   },
+   "cells": {
+    "date": "C000079",
+    "description": "C000080",
+    "check_number": "C000080",
+    "amount": "C000081",
+    "balance": "C000082"
+   },
+   "flags": [],
+   "date": "2024-02-15",
+   "description": "ACH DEBIT ADP TAX",
+   "check_number": null,
+   "amount": "-1512.88",
+   "balance": "19098.24",
+   "inventory_ids": [
+    "C000079",
+    "C000080",
+    "C000081",
+    "C000082"
+   ]
+  },
+  {
+   "record_id": "R-0019",
+   "seq": 19,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 27,
+    "field": 1,
+    "path": "tbl0/r19/c0"
+   },
+   "printed": {
+    "date": "02/16/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #417232",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #417232",
+    "amount": "$1,445.00",
+    "balance": "$20,543.24"
+   },
+   "cells": {
+    "date": "C000083",
+    "description": "C000084",
+    "check_number": "C000084",
+    "amount": "C000085",
+    "balance": "C000086"
+   },
+   "flags": [],
+   "date": "2024-02-16",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #417232",
+   "check_number": null,
+   "amount": "1445.00",
+   "balance": "20543.24",
+   "inventory_ids": [
+    "C000083",
+    "C000084",
+    "C000085",
+    "C000086"
+   ]
+  },
+  {
+   "record_id": "R-0020",
+   "seq": 20,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 28,
+    "field": 1,
+    "path": "tbl0/r20/c0"
+   },
+   "printed": {
+    "date": "02/16/2024",
+    "description": "SHARE DRAFT DRAFT #1044",
+    "check_number": "SHARE DRAFT DRAFT #1044",
+    "amount": "($640.00)",
+    "balance": "$19,903.24"
+   },
+   "cells": {
+    "date": "C000087",
+    "description": "C000088",
+    "check_number": "C000088",
+    "amount": "C000089",
+    "balance": "C000090"
+   },
+   "flags": [],
+   "date": "2024-02-16",
+   "description": "SHARE DRAFT DRAFT #1044",
+   "check_number": "1044",
+   "amount": "-640.00",
+   "balance": "19903.24",
+   "inventory_ids": [
+    "C000087",
+    "C000088",
+    "C000089",
+    "C000090"
+   ]
+  },
+  {
+   "record_id": "R-0021",
+   "seq": 21,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 29,
+    "field": 1,
+    "path": "tbl0/r21/c0"
+   },
+   "printed": {
+    "date": "02/19/2024",
+    "description": "ACH DEBIT ATLANTIC PRODUCE SUPPLY",
+    "check_number": "ACH DEBIT ATLANTIC PRODUCE SUPPLY",
+    "amount": "($2,764.00)",
+    "balance": "$17,139.24"
+   },
+   "cells": {
+    "date": "C000091",
+    "description": "C000092",
+    "check_number": "C000092",
+    "amount": "C000093",
+    "balance": "C000094"
+   },
+   "flags": [],
+   "date": "2024-02-19",
+   "description": "ACH DEBIT ATLANTIC PRODUCE SUPPLY",
+   "check_number": null,
+   "amount": "-2764.00",
+   "balance": "17139.24",
+   "inventory_ids": [
+    "C000091",
+    "C000092",
+    "C000093",
+    "C000094"
+   ]
+  },
+  {
+   "record_id": "R-0022",
+   "seq": 22,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 30,
+    "field": 1,
+    "path": "tbl0/r22/c0"
+   },
+   "printed": {
+    "date": "02/20/2024",
+    "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "check_number": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "amount": "$3,453.50",
+    "balance": "$20,592.74"
+   },
+   "cells": {
+    "date": "C000095",
+    "description": "C000096",
+    "check_number": "C000096",
+    "amount": "C000097",
+    "balance": "C000098"
+   },
+   "flags": [],
+   "date": "2024-02-20",
+   "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+   "check_number": null,
+   "amount": "3453.50",
+   "balance": "20592.74",
+   "inventory_ids": [
+    "C000095",
+    "C000096",
+    "C000097",
+    "C000098"
+   ]
+  },
+  {
+   "record_id": "R-0023",
+   "seq": 23,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 32,
+    "field": 1,
+    "path": "tbl0/r24/c0"
+   },
+   "printed": {
+    "date": "02/20/2024",
+    "description": "TRANSFER TO SHARE 0001 SAVINGS",
+    "check_number": "TRANSFER TO SHARE 0001 SAVINGS",
+    "amount": "($2,000.00)",
+    "balance": "$18,592.74"
+   },
+   "cells": {
+    "date": "C000103",
+    "description": "C000104",
+    "check_number": "C000104",
+    "amount": "C000105",
+    "balance": "C000106"
+   },
+   "flags": [],
+   "date": "2024-02-20",
+   "description": "TRANSFER TO SHARE 0001 SAVINGS",
+   "check_number": null,
+   "amount": "-2000.00",
+   "balance": "18592.74",
+   "inventory_ids": [
+    "C000103",
+    "C000104",
+    "C000105",
+    "C000106"
+   ]
+  },
+  {
+   "record_id": "R-0024",
+   "seq": 24,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 33,
+    "field": 1,
+    "path": "tbl0/r25/c0"
+   },
+   "printed": {
+    "date": "02/21/2024",
+    "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+    "check_number": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+    "amount": "$2,870.50",
+    "balance": "$21,463.24"
+   },
+   "cells": {
+    "date": "C000107",
+    "description": "C000108",
+    "check_number": "C000108",
+    "amount": "C000109",
+    "balance": "C000110"
+   },
+   "flags": [],
+   "date": "2024-02-21",
+   "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+   "check_number": null,
+   "amount": "2870.50",
+   "balance": "21463.24",
+   "inventory_ids": [
+    "C000107",
+    "C000108",
+    "C000109",
+    "C000110"
+   ]
+  },
+  {
+   "record_id": "R-0025",
+   "seq": 25,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 34,
+    "field": 1,
+    "path": "tbl0/r26/c0"
+   },
+   "printed": {
+    "date": "02/21/2024",
+    "description": "POS PURCHASE STAPLES 00412 S PORTLAND",
+    "check_number": "POS PURCHASE STAPLES 00412 S PORTLAND",
+    "amount": "($64.21)",
+    "balance": "$21,399.03"
+   },
+   "cells": {
+    "date": "C000111",
+    "description": "C000112",
+    "check_number": "C000112",
+    "amount": "C000113",
+    "balance": "C000114"
+   },
+   "flags": [],
+   "date": "2024-02-21",
+   "description": "POS PURCHASE STAPLES 00412 S PORTLAND",
+   "check_number": null,
+   "amount": "-64.21",
+   "balance": "21399.03",
+   "inventory_ids": [
+    "C000111",
+    "C000112",
+    "C000113",
+    "C000114"
+   ]
+  },
+  {
+   "record_id": "R-0026",
+   "seq": 26,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 35,
+    "field": 1,
+    "path": "tbl0/r27/c0"
+   },
+   "printed": {
+    "date": "02/22/2024",
+    "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "check_number": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+    "amount": "$1,167.34",
+    "balance": "$22,566.37"
+   },
+   "cells": {
+    "date": "C000115",
+    "description": "C000116",
+    "check_number": "C000116",
+    "amount": "C000117",
+    "balance": "C000118"
+   },
+   "flags": [],
+   "date": "2024-02-22",
+   "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+   "check_number": null,
+   "amount": "1167.34",
+   "balance": "22566.37",
+   "inventory_ids": [
+    "C000115",
+    "C000116",
+    "C000117",
+    "C000118"
+   ]
+  },
+  {
+   "record_id": "R-0027",
+   "seq": 27,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 36,
+    "field": 1,
+    "path": "tbl0/r28/c0"
+   },
+   "printed": {
+    "date": "02/22/2024",
+    "description": "ACH DEBIT PORTLAND WATER DISTRICT",
+    "check_number": "ACH DEBIT PORTLAND WATER DISTRICT",
+    "amount": "($214.37)",
+    "balance": "$22,352.00"
+   },
+   "cells": {
+    "date": "C000119",
+    "description": "C000120",
+    "check_number": "C000120",
+    "amount": "C000121",
+    "balance": "C000122"
+   },
+   "flags": [],
+   "date": "2024-02-22",
+   "description": "ACH DEBIT PORTLAND WATER DISTRICT",
+   "check_number": null,
+   "amount": "-214.37",
+   "balance": "22352.00",
+   "inventory_ids": [
+    "C000119",
+    "C000120",
+    "C000121",
+    "C000122"
+   ]
+  },
+  {
+   "record_id": "R-0028",
+   "seq": 28,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 37,
+    "field": 1,
+    "path": "tbl0/r29/c0"
+   },
+   "printed": {
+    "date": "02/23/2024",
+    "description": "ACH CREDIT BAYSIDE BISTRO PAYMENT",
+    "check_number": "ACH CREDIT BAYSIDE BISTRO PAYMENT",
+    "amount": "$3,611.47",
+    "balance": "$25,963.47"
+   },
+   "cells": {
+    "date": "C000123",
+    "description": "C000124",
+    "check_number": "C000124",
+    "amount": "C000125",
+    "balance": "C000126"
+   },
+   "flags": [],
+   "date": "2024-02-23",
+   "description": "ACH CREDIT BAYSIDE BISTRO PAYMENT",
+   "check_number": null,
+   "amount": "3611.47",
+   "balance": "25963.47",
+   "inventory_ids": [
+    "C000123",
+    "C000124",
+    "C000125",
+    "C000126"
+   ]
+  },
+  {
+   "record_id": "R-0029",
+   "seq": 29,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 38,
+    "field": 1,
+    "path": "tbl0/r30/c0"
+   },
+   "printed": {
+    "date": "02/23/2024",
+    "description": "SHARE DRAFT DRAFT #1045",
+    "check_number": "SHARE DRAFT DRAFT #1045",
+    "amount": "($975.00)",
+    "balance": "$24,988.47"
+   },
+   "cells": {
+    "date": "C000127",
+    "description": "C000128",
+    "check_number": "C000128",
+    "amount": "C000129",
+    "balance": "C000130"
+   },
+   "flags": [],
+   "date": "2024-02-23",
+   "description": "SHARE DRAFT DRAFT #1045",
+   "check_number": "1045",
+   "amount": "-975.00",
+   "balance": "24988.47",
+   "inventory_ids": [
+    "C000127",
+    "C000128",
+    "C000129",
+    "C000130"
+   ]
+  },
+  {
+   "record_id": "R-0030",
+   "seq": 30,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 39,
+    "field": 1,
+    "path": "tbl0/r31/c0"
+   },
+   "printed": {
+    "date": "02/26/2024",
+    "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+    "check_number": "ACH CREDIT FORE STREET MARKET PAYMENT",
+    "amount": "$2,254.50",
+    "balance": "$27,242.97"
+   },
+   "cells": {
+    "date": "C000131",
+    "description": "C000132",
+    "check_number": "C000132",
+    "amount": "C000133",
+    "balance": "C000134"
+   },
+   "flags": [],
+   "date": "2024-02-26",
+   "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+   "check_number": null,
+   "amount": "2254.50",
+   "balance": "27242.97",
+   "inventory_ids": [
+    "C000131",
+    "C000132",
+    "C000133",
+    "C000134"
+   ]
+  },
+  {
+   "record_id": "R-0031",
+   "seq": 31,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 40,
+    "field": 1,
+    "path": "tbl0/r32/c0"
+   },
+   "printed": {
+    "date": "02/26/2024",
+    "description": "ACH DEBIT MAINE BRINE & SPICE",
+    "check_number": "ACH DEBIT MAINE BRINE & SPICE",
+    "amount": "($1,882.25)",
+    "balance": "$25,360.72"
+   },
+   "cells": {
+    "date": "C000135",
+    "description": "C000136",
+    "check_number": "C000136",
+    "amount": "C000137",
+    "balance": "C000138"
+   },
+   "flags": [],
+   "date": "2024-02-26",
+   "description": "ACH DEBIT MAINE BRINE & SPICE",
+   "check_number": null,
+   "amount": "-1882.25",
+   "balance": "25360.72",
+   "inventory_ids": [
+    "C000135",
+    "C000136",
+    "C000137",
+    "C000138"
+   ]
+  },
+  {
+   "record_id": "R-0032",
+   "seq": 32,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 41,
+    "field": 1,
+    "path": "tbl0/r33/c0"
+   },
+   "printed": {
+    "date": "02/27/2024",
+    "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+    "check_number": "ACH CREDIT PINE STATE CATERING PAYMENT",
+    "amount": "$1,721.00",
+    "balance": "$27,081.72"
+   },
+   "cells": {
+    "date": "C000139",
+    "description": "C000140",
+    "check_number": "C000140",
+    "amount": "C000141",
+    "balance": "C000142"
+   },
+   "flags": [],
+   "date": "2024-02-27",
+   "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+   "check_number": null,
+   "amount": "1721.00",
+   "balance": "27081.72",
+   "inventory_ids": [
+    "C000139",
+    "C000140",
+    "C000141",
+    "C000142"
+   ]
+  },
+  {
+   "record_id": "R-0033",
+   "seq": 33,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 42,
+    "field": 1,
+    "path": "tbl0/r34/c0"
+   },
+   "printed": {
+    "date": "02/27/2024",
+    "description": "ACH DEBIT MERIDIAN CARD PAYMENT",
+    "check_number": "ACH DEBIT MERIDIAN CARD PAYMENT",
+    "amount": "($650.00)",
+    "balance": "$26,431.72"
+   },
+   "cells": {
+    "date": "C000143",
+    "description": "C000144",
+    "check_number": "C000144",
+    "amount": "C000145",
+    "balance": "C000146"
+   },
+   "flags": [],
+   "date": "2024-02-27",
+   "description": "ACH DEBIT MERIDIAN CARD PAYMENT",
+   "check_number": null,
+   "amount": "-650.00",
+   "balance": "26431.72",
+   "inventory_ids": [
+    "C000143",
+    "C000144",
+    "C000145",
+    "C000146"
+   ]
+  },
+  {
+   "record_id": "R-0034",
+   "seq": 34,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 43,
+    "field": 1,
+    "path": "tbl0/r35/c0"
+   },
+   "printed": {
+    "date": "02/28/2024",
+    "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+    "check_number": "ACH CREDIT FORE STREET MARKET PAYMENT",
+    "amount": "$1,804.00",
+    "balance": "$28,235.72"
+   },
+   "cells": {
+    "date": "C000147",
+    "description": "C000148",
+    "check_number": "C000148",
+    "amount": "C000149",
+    "balance": "C000150"
+   },
+   "flags": [],
+   "date": "2024-02-28",
+   "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+   "check_number": null,
+   "amount": "1804.00",
+   "balance": "28235.72",
+   "inventory_ids": [
+    "C000147",
+    "C000148",
+    "C000149",
+    "C000150"
+   ]
+  },
+  {
+   "record_id": "R-0035",
+   "seq": 35,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 44,
+    "field": 1,
+    "path": "tbl0/r36/c0"
+   },
+   "printed": {
+    "date": "02/28/2024",
+    "description": "TRANSFER FROM SHARE 0001 SAVINGS",
+    "check_number": "TRANSFER FROM SHARE 0001 SAVINGS",
+    "amount": "$3,000.00",
+    "balance": "$31,235.72"
+   },
+   "cells": {
+    "date": "C000151",
+    "description": "C000152",
+    "check_number": "C000152",
+    "amount": "C000153",
+    "balance": "C000154"
+   },
+   "flags": [],
+   "date": "2024-02-28",
+   "description": "TRANSFER FROM SHARE 0001 SAVINGS",
+   "check_number": null,
+   "amount": "3000.00",
+   "balance": "31235.72",
+   "inventory_ids": [
+    "C000151",
+    "C000152",
+    "C000153",
+    "C000154"
+   ]
+  },
+  {
+   "record_id": "R-0036",
+   "seq": 36,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 45,
+    "field": 1,
+    "path": "tbl0/r37/c0"
+   },
+   "printed": {
+    "date": "02/29/2024",
+    "description": "REMOTE DEPOSIT MOBILE CHECK DEP #271990",
+    "check_number": "REMOTE DEPOSIT MOBILE CHECK DEP #271990",
+    "amount": "$2,125.00",
+    "balance": "$33,360.72"
+   },
+   "cells": {
+    "date": "C000155",
+    "description": "C000156",
+    "check_number": "C000156",
+    "amount": "C000157",
+    "balance": "C000158"
+   },
+   "flags": [],
+   "date": "2024-02-29",
+   "description": "REMOTE DEPOSIT MOBILE CHECK DEP #271990",
+   "check_number": null,
+   "amount": "2125.00",
+   "balance": "33360.72",
+   "inventory_ids": [
+    "C000155",
+    "C000156",
+    "C000157",
+    "C000158"
+   ]
+  },
+  {
+   "record_id": "R-0037",
+   "seq": 37,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 46,
+    "field": 1,
+    "path": "tbl0/r38/c0"
+   },
+   "printed": {
+    "date": "02/29/2024",
+    "description": "DIVIDEND SHARE DRAFT DIVIDEND",
+    "check_number": "DIVIDEND SHARE DRAFT DIVIDEND",
+    "amount": "$0.61",
+    "balance": "$33,361.33"
+   },
+   "cells": {
+    "date": "C000159",
+    "description": "C000160",
+    "check_number": "C000160",
+    "amount": "C000161",
+    "balance": "C000162"
+   },
+   "flags": [],
+   "date": "2024-02-29",
+   "description": "DIVIDEND SHARE DRAFT DIVIDEND",
+   "check_number": null,
+   "amount": "0.61",
+   "balance": "33361.33",
+   "inventory_ids": [
+    "C000159",
+    "C000160",
+    "C000161",
+    "C000162"
+   ]
+  },
+  {
+   "record_id": "R-0038",
+   "seq": 38,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 47,
+    "field": 1,
+    "path": "tbl0/r39/c0"
+   },
+   "printed": {
+    "date": "02/29/2024",
+    "description": "ACH DEBIT ADP WAGE PAY",
+    "check_number": "ACH DEBIT ADP WAGE PAY",
+    "amount": "($10,124.75)",
+    "balance": "$23,236.58"
+   },
+   "cells": {
+    "date": "C000163",
+    "description": "C000164",
+    "check_number": "C000164",
+    "amount": "C000165",
+    "balance": "C000166"
+   },
+   "flags": [],
+   "date": "2024-02-29",
+   "description": "ACH DEBIT ADP WAGE PAY",
+   "check_number": null,
+   "amount": "-10124.75",
+   "balance": "23236.58",
+   "inventory_ids": [
+    "C000163",
+    "C000164",
+    "C000165",
+    "C000166"
+   ]
+  },
+  {
+   "record_id": "R-0039",
+   "seq": 39,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 48,
+    "field": 1,
+    "path": "tbl0/r40/c0"
+   },
+   "printed": {
+    "date": "02/29/2024",
+    "description": "ACH DEBIT ADP TAX",
+    "check_number": "ACH DEBIT ADP TAX",
+    "amount": "($1,541.06)",
+    "balance": "$21,695.52"
+   },
+   "cells": {
+    "date": "C000167",
+    "description": "C000168",
+    "check_number": "C000168",
+    "amount": "C000169",
+    "balance": "C000170"
+   },
+   "flags": [],
+   "date": "2024-02-29",
+   "description": "ACH DEBIT ADP TAX",
+   "check_number": null,
+   "amount": "-1541.06",
+   "balance": "21695.52",
+   "inventory_ids": [
+    "C000167",
+    "C000168",
+    "C000169",
+    "C000170"
+   ]
+  },
+  {
+   "record_id": "R-0040",
+   "seq": 40,
+   "locator": {
+    "kind": "docx",
+    "part": "body",
+    "line": 49,
+    "field": 1,
+    "path": "tbl0/r41/c0"
+   },
+   "printed": {
+    "date": "02/29/2024",
+    "description": "FEE MONTHLY SERVICE CHARGE",
+    "check_number": "FEE MONTHLY SERVICE CHARGE",
+    "amount": "($15.00)",
+    "balance": "$21,680.52"
+   },
+   "cells": {
+    "date": "C000171",
+    "description": "C000172",
+    "check_number": "C000172",
+    "amount": "C000173",
+    "balance": "C000174"
+   },
+   "flags": [],
+   "date": "2024-02-29",
+   "description": "FEE MONTHLY SERVICE CHARGE",
+   "check_number": null,
+   "amount": "-15.00",
+   "balance": "21680.52",
+   "inventory_ids": [
+    "C000171",
+    "C000172",
+    "C000173",
+    "C000174"
+   ]
+  }
+ ],
+ "controls": {
+  "opening_balance": "12450.18",
+  "closing_balance": "21680.52",
+  "_cells": {
+   "opening_balance": {
+    "cell": "C000007",
+    "span": [
+     19,
+     28
+    ]
+   },
+   "closing_balance": {
+    "cell": "C000175",
+    "span": [
+     14,
+     23
+    ]
+   }
+  }
+ },
+ "coverage": {
+  "tables_found": 1,
+  "tables_assigned": 1,
+  "money_tokens": 79,
+  "money_tokens_assigned": 79,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 1,
+     "field": 1,
+     "path": "p0"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 2,
+     "field": 1,
+     "path": "p1"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 3,
+     "field": 1,
+     "path": "p2"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 4,
+     "field": 1,
+     "path": "p3"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 5,
+     "field": 1,
+     "path": "p4"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 6,
+     "field": 1,
+     "path": "p5"
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 7,
+     "field": 1,
+     "path": "p6"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 8,
+     "field": 1,
+     "path": "tbl0/r0/c0"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 31,
+     "field": 1,
+     "path": "tbl0/r23/c0"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 50,
+     "field": 1,
+     "path": "p8"
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 51,
+     "field": 1,
+     "path": "p9"
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 52,
+     "field": 1,
+     "path": "p10"
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "docx",
+     "part": "body",
+     "line": 53,
+     "field": 1,
+     "path": "p11"
+    },
+    "reason": "informational_table"
+   }
+  ]
+ },
+ "flags": []
+}

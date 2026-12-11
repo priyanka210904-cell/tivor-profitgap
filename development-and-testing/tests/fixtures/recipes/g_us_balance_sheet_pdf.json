@@ -1,0 +1,136 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-bs-pdf-A",
+ "version": 1,
+ "format": "pdf",
+ "doc_type": "balance_sheet",
+ "format_fingerprint": {
+  "producer": "Accountant's balance sheet in thousands (G-US synthetic)",
+  "doc_type": "balance_sheet",
+  "header_regex": "^2023$"
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "thousands"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "label": {
+   "col": 1
+  },
+  "amount": {
+   "col": {
+    "header_regex": "^2023$"
+   }
+  }
+ },
+ "context": [
+  {
+   "field": "section",
+   "value": "assets",
+   "when": {
+    "label_regex": "^ASSETS$"
+   }
+  },
+  {
+   "field": "section",
+   "value": "liabilities",
+   "when": {
+    "label_regex": "^LIABILITIES$"
+   }
+  },
+  {
+   "field": "section",
+   "value": "equity",
+   "when": {
+    "label_regex": "^MEMBERS' EQUITY$"
+   }
+  }
+ ],
+ "control_rows": [
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total assets$"
+   },
+   "fields": {
+    "total_assets": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total liabilities$"
+   },
+   "fields": {
+    "total_liabilities": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total members' equity$"
+   },
+   "fields": {
+    "total_equity": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total liabilities and members' equity$"
+   },
+   "fields": {
+    "total_liabilities_and_equity": "amount"
+   },
+   "foots": "rollup"
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "informational",
+   "when": {
+    "label_regex": "^The accompanying notes"
+   }
+  },
+  {
+   "class": "header",
+   "when": {
+    "field": "amount",
+    "op": "empty"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "pdf": {
+  "column_x": [
+   {
+    "field": "label",
+    "x0": "60",
+    "x1": "480"
+   },
+   {
+    "field": "amount",
+    "x0": "480",
+    "x1": "560"
+   }
+  ]
+ },
+ "regions": [
+  {
+   "id": "table",
+   "where": {
+    "pages": "all"
+   }
+  }
+ ]
+}

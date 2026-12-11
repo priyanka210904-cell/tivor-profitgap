@@ -1,0 +1,118 @@
+{
+  "fixture_notice": {
+    "purpose": "Synthetic test fixture for Tivor Technology Task 1 — Analysis Input Gate",
+    "not_real_company_data": true,
+    "important": "Lock, validation, and approval fields are simulated. This file is not cryptographically signed and does not enforce filesystem/database immutability."
+  },
+  "model_metadata": {
+    "model_id": "TIVOR-FIN-TEST-001",
+    "model_version": "1.0.0",
+    "model_name": "Synthetic Three-Year Financial Model",
+    "status": "LOCKED",
+    "is_locked": true,
+    "read_only": true,
+    "lock_timestamp_utc": "2026-10-20T10:00:00Z",
+    "content_hash": "TEST-FIXTURE-HASH-NOT-CRYPTOGRAPHIC",
+    "hash_algorithm": "SHA-256",
+    "hash_verified": false
+  },
+  "validation": {
+    "validation_status": "PASS",
+    "validation_run_id": "VAL-TIVOR-TEST-001",
+    "validated_at_utc": "2026-10-20T09:55:00Z",
+    "checks_passed": [
+      "required_fields_present",
+      "currency_declared",
+      "fiscal_years_present",
+      "source_references_present",
+      "numeric_values_valid"
+    ],
+    "checks_failed": [],
+    "warnings": []
+  },
+  "human_approval": {
+    "approved": true,
+    "approval_status": "APPROVED",
+    "approver_id": "TEST-APPROVER-001",
+    "approver_role": "Finance Reviewer (Synthetic)",
+    "approved_at_utc": "2026-10-20T09:58:00Z",
+    "approval_note": "Synthetic approval record for gate testing only."
+  },
+  "scope": {
+    "entity_name": "Example Manufacturing Ltd. (Synthetic)",
+    "fiscal_years": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "currency": "INR",
+    "currency_unit": "INR lakhs",
+    "period_type": "annual",
+    "accounting_basis": "Synthetic management accounts; basis supplied for testing only",
+    "source_traceability": {
+      "source_system": "synthetic_test_fixture",
+      "source_document_id": "SYNTH-FIN-001",
+      "source_document_name": "Synthetic Financial Summary FY2023-FY2025",
+      "source_location": "fixtures/locked_financial_model.json",
+      "source_reference": "SYNTH-FIN-001:FY2023-FY2025",
+      "source_verified": true
+    }
+  },
+  "required_fields": {
+    "revenue": true,
+    "cogs": true,
+    "fiscal_year": true,
+    "currency": true,
+    "source_reference": true
+  },
+  "financial_data": [
+    {
+      "fiscal_year": "FY2023",
+      "revenue": 1000.0,
+      "cogs": 620.0,
+      "gross_profit": 380.0,
+      "operating_expenses": 250.0,
+      "ebitda": 130.0,
+      "ebit": 110.0,
+      "interest_expense": 20.0,
+      "profit_after_tax": 65.0,
+      "operating_cash_flow": 80.0,
+      "source_reference": "SYNTH-FIN-001:FY2023"
+    },
+    {
+      "fiscal_year": "FY2024",
+      "revenue": 1200.0,
+      "cogs": 744.0,
+      "gross_profit": 456.0,
+      "operating_expenses": 300.0,
+      "ebitda": 156.0,
+      "ebit": 132.0,
+      "interest_expense": 22.0,
+      "profit_after_tax": 78.0,
+      "operating_cash_flow": 92.0,
+      "source_reference": "SYNTH-FIN-001:FY2024"
+    },
+    {
+      "fiscal_year": "FY2025",
+      "revenue": 1100.0,
+      "cogs": 704.0,
+      "gross_profit": 396.0,
+      "operating_expenses": 290.0,
+      "ebitda": 106.0,
+      "ebit": 88.0,
+      "interest_expense": 24.0,
+      "profit_after_tax": 42.0,
+      "operating_cash_flow": 50.0,
+      "source_reference": "SYNTH-FIN-001:FY2025"
+    }
+  ],
+  "test_expectations": {
+    "expected_gate_status": "PASS_IF_HASH_VERIFICATION_IS_NOT_REQUIRED",
+    "expected_reasons": [],
+    "notes": [
+      "The gate must inspect metadata and required fields rather than trust this expected status blindly.",
+      "content_hash is a placeholder and hash_verified is false. If Task 1 requires verified cryptographic integrity, the gate should return REVIEW or FAIL according to project rules.",
+      "All values are synthetic and are not evidence about any real company."
+    ]
+  }
+}

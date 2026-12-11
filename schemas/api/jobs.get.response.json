@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.get.response.json",
+  "description": "jobs.get response: the Job page view model (05 §5.5). Numbers are strings; `stage` is the structural index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "code",
+    "clientId",
+    "clientName",
+    "problem",
+    "status",
+    "owner",
+    "reviewer",
+    "stage",
+    "stageName",
+    "stages",
+    "stageNote",
+    "etaMin",
+    "aiWaiting",
+    "ai",
+    "crossVendor",
+    "filesComplete",
+    "clockStarted",
+    "canSayFilesComplete",
+    "missingMonths",
+    "trust",
+    "trustLabel",
+    "trustWhy",
+    "started",
+    "needs",
+    "files",
+    "problems",
+    "scope",
+    "delivered",
+    "summary",
+    "assumptions",
+    "canSignOff",
+    "signOffBlockedReason",
+    "checkEveryNumber",
+    "canChangeCheckEveryNumber",
+    "coverageSummary",
+    "nextStep",
+    "headsUp",
+    "radar",
+    "solutions",
+    "dashboardEdit",
+    "followups",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "clientId": {
+      "type": "string"
+    },
+    "clientName": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "owner": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reviewer": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "stageName": {
+      "type": "string"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "name",
+          "state"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "name": {
+            "enum": [
+              "Files",
+              "Checking",
+              "Analysing",
+              "Your review",
+              "Delivered"
+            ]
+          },
+          "state": {
+            "enum": [
+              "done",
+              "current",
+              "not_started"
+            ]
+          }
+        }
+      }
+    },
+    "stageNote": {
+      "type": "string"
+    },
+    "etaMin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+$"
+    },
+    "aiWaiting": {
+      "type": "boolean"
+    },
+    "aiWaitMin": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "AI-wait minutes on the job clock (02 §9.3; shown as 'Waiting for AI: N min' in How we checked this, 05 §5)."
+    },
+    "ai": {
+      "enum": [
+        "claude",
+        "chatgpt",
+        null
+      ]
+    },
+    "crossVendor": {
+      "type": "boolean"
+    },
+    "filesComplete": {
+      "type": "boolean"
+    },
+    "clockStarted": {
+      "type": "boolean"
+    },
+    "canSayFilesComplete": {
+      "type": "boolean"
+    },
+    "missingMonths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trust": {
+      "enum": [
+        "full",
+        "single",
+        "look",
+        "unverified",
+        null
+      ]
+    },
+    "trustLabel": {
+      "type": "string"
+    },
+    "trustWhy": {
+      "type": "string"
+    },
+    "started": {
+      "type": "string"
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "text",
+          "href"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "scope",
+              "files",
+              "digital",
+              "fileinfo",
+              "format",
+              "questions",
+              "sorting",
+              "judgment",
+              "decision",
+              "signoff",
+              "connection",
+              "aiwait",
+              "buildcheck",
+              "talklink",
+              "release",
+              "records"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "askFor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "jobCode": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "dataType",
+          "docReadDirectly",
+          "versions",
+          "status",
+          "note",
+          "checks",
+          "coverage",
+          "trust"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "PDF",
+              "Word",
+              "Excel",
+              "CSV",
+              "Text",
+              "XML",
+              "OFX",
+              "Scan",
+              "Photo",
+              "Other"
+            ]
+          },
+          "dataType": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "docReadDirectly": {
+            "type": "boolean"
+          },
+          "versions": {
+            "enum": [
+              "1",
+              "2"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "look",
+              "cannot",
+              "reading",
+              "waiting"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "why",
+                "title"
+              ],
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "why": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "pending": {
+                  "type": "boolean",
+                  "description": "true while the check has not run yet (the page shows \"Not done yet\", not \"Not possible\")"
+                }
+              }
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "coverage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "trust": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scope": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "release": {
+      "description": "analysis.release card: step 10 waits for a Reviewer's release of the checked numbers (2026-11-20)",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "confirmNames",
+        "canRelease",
+        "blockedReason"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "confirmNames": {
+          "type": "boolean"
+        },
+        "canRelease": {
+          "type": "boolean"
+        },
+        "blockedReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "delivered": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "canSignOff": {
+      "type": "boolean"
+    },
+    "signOffBlockedReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkEveryNumber": {
+      "type": "boolean"
+    },
+    "canChangeCheckEveryNumber": {
+      "type": "boolean"
+    },
+    "coverageSummary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nextStep": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "headsUp": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "radar": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "solutions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "dashboardEdit": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "followups": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "version": {
+      "type": "string"
+    }
+  }
+}

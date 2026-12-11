@@ -1,0 +1,10 @@
+{
+  "doc": "fx_ap_ledger.docx",
+  "checks": [
+    "single_sided_rows",
+    "sum_debit_eq_printed",
+    "opening_movements_eq_closing"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

@@ -1,0 +1,144 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "version": 1,
+  "doc_type": "bank_statement",
+  "scale": {
+   "default": "units"
+  },
+  "format_fingerprint": {
+   "producer": "Library: bank account export, one signed Amount column and a running balance on every line, oldest line first (layout of common US checking-account downloads; synthetic samples only, not yet checked against a real export)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)(^|,)((posting|transaction|trans\\.?) )?date,(.*,)?description,(.*,)?amount,(.*,)?(running )?bal(ance)?\\.?(,|$)"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^((posting|transaction|trans\\.?) )?date$"
+    }
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^description$"
+    }
+   },
+   "amount": {
+    "col": {
+     "header_regex": "(?i)^amount$"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^(running )?bal(ance)?\\.?$"
+    }
+   },
+   "check_ref": {
+    "col": {
+     "header_regex": "(?i)^(check|chq|cheque|ref)"
+    },
+    "output": false
+   }
+  },
+  "sign": {
+   "convention": "signed_amount",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "description_regex": "(?i)^(beginning|opening|ending|closing) balance\\b"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "format": "csv",
+  "recipe_id": "R-library-bank-signed-amount-balance-csv-A",
+  "text": {
+   "delimiter": ",",
+   "quote_char": "\""
+  },
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^(beginning|opening) balance\\b"
+   },
+   "closing_balance": {
+    "label_regex": "(?i)^(ending|closing) balance\\b"
+   }
+  }
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "version": 1,
+  "doc_type": "bank_statement",
+  "scale": {
+   "default": "units"
+  },
+  "format_fingerprint": {
+   "producer": "Library: bank account export, one signed Amount column, running balance (reader B)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)date.*description.*amount.*bal"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:(?:posting|transaction|trans\\.?)\\s+)?date\\s*$"
+    }
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^\\s*description\\s*$"
+    }
+   },
+   "amount": {
+    "col": {
+     "header_regex": "(?i)^\\s*amount\\s*$"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:running\\s+)?bal(?:ance)?\\.?\\s*$"
+    }
+   },
+   "check_ref": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:check|chq|cheque|ref)"
+    },
+    "output": false
+   }
+  },
+  "sign": {
+   "convention": "signed_amount",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "description_regex": "(?i)^\\s*(?:beginning|opening|ending|closing)\\s+balance"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "format": "csv",
+  "recipe_id": "R-library-bank-signed-amount-balance-csv-B",
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^(beginning|opening)\\b"
+   },
+   "closing_balance": {
+    "label_regex": "(?i)^(ending|closing)\\b"
+   }
+  }
+ }
+}

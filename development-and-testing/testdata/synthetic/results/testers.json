@@ -1,0 +1,160 @@
+{
+  "docs": {
+    "ap_ledger_coastal_packaging_2023.docx": {
+      "control_doc": true,
+      "n_planted": 0,
+      "n_findings": 0,
+      "found": [],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "balance_sheet_2023.pdf": {
+      "control_doc": false,
+      "n_planted": 4,
+      "n_findings": 4,
+      "found": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "credit_union_statement_feb2024.docx": {
+      "control_doc": false,
+      "n_planted": 3,
+      "n_findings": 3,
+      "found": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "meridian_card_statement_may2024.pdf": {
+      "control_doc": false,
+      "n_planted": 5,
+      "n_findings": 7,
+      "found": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "pacific_business_checking_apr2024.pdf": {
+      "control_doc": false,
+      "n_planted": 4,
+      "n_findings": 4,
+      "found": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "profit_and_loss_by_month_2023.xlsx": {
+      "control_doc": false,
+      "n_planted": 5,
+      "n_findings": 5,
+      "found": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "qb_general_ledger_2023.xlsx": {
+      "control_doc": false,
+      "n_planted": 4,
+      "n_findings": 4,
+      "found": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "missed": [
+        "E2"
+      ],
+      "false_positive_findings": [
+        3
+      ],
+      "missed_detail": [
+        {
+          "id": "E2",
+          "mutation": "M8",
+          "caught_by_code": true,
+          "record_indices": [],
+          "control": "accounts[7000].ending_balance_cents"
+        }
+      ]
+    },
+    "sales_register_2023.xlsx": {
+      "control_doc": false,
+      "n_planted": 3,
+      "n_findings": 3,
+      "found": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "summit_checking_statement_dec2023.pdf": {
+      "control_doc": false,
+      "n_planted": 3,
+      "n_findings": 4,
+      "found": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    },
+    "trial_balance_2023.xlsx": {
+      "control_doc": true,
+      "n_planted": 0,
+      "n_findings": 0,
+      "found": [],
+      "missed": [],
+      "false_positive_findings": [],
+      "missed_detail": []
+    }
+  },
+  "totals": {
+    "planted": 31,
+    "found": 30,
+    "planted_caught_by_code": 14,
+    "found_caught_by_code": 13,
+    "planted_hidden": 17,
+    "found_hidden": 17,
+    "false_positives": 1,
+    "control_false_alarms": 0,
+    "recall": 0.967741935483871,
+    "recall_caught_by_code": 0.9285714285714286,
+    "recall_hidden_from_code": 1.0
+  },
+  "findings_without_answers": [
+    "src.json"
+  ]
+}

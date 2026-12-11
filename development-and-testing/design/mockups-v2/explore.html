@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* explore page-local layout. Colours come only from tokens.css variables. */
+  .jobpick { display: flex; align-items: center; gap: 8px; }
+  .jobpick .select { min-width: 0; max-width: 360px; }
+  .lockbar { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .lockbar b { color: var(--ink); font-weight: 600; }
+  .lockbar .hash { font-family: var(--font-mono); overflow-wrap: anywhere; }
+  .ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; margin-top: 24px; }
+  .ex-side { position: sticky; top: calc(var(--topbar-h) + 16px); }
+  .tbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .tbar .input-group { flex: 1 1 240px; min-width: 0; }
+  .tbar .select { width: auto; min-width: 0; }
+  #led td[data-prov] { cursor: pointer; }
+  #led td .sub { font-family: var(--font-mono); }
+  #led .tbl-wrap { max-height: 560px; }
+  .pv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; line-height: 20px; }
+  .pv dt { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+  .pv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .recon-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .recon-sum > div { padding: 12px 20px; border-right: 1px solid var(--line); min-width: 0; }
+  .recon-sum > div:last-child { border-right: 0; }
+  .recon-sum .v { font: 500 18px/26px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
+  .recon-sum .v.lbl { font: 600 13px/18px var(--font-sans); white-space: normal; overflow-wrap: anywhere; margin: 4px 0 2px; }
+  .recon-pick { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .ask textarea { min-height: 88px; }
+  .ask .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ask .pill { font-size: 12px; }
+  .thread { display: flex; flex-direction: column; gap: 10px; }
+  .thread__q { padding: 10px 12px; border: 1px solid var(--line-mid); border-radius: var(--r-1); background: var(--surface-2); font-size: 13px; line-height: 19px; }
+  .thread__q .row { margin-top: 6px; font-size: 11px; color: var(--ink-2); }
+  .empty-led { padding: 24px; }
+
+  @media (max-width: 1200px) {
+    .ex-grid { grid-template-columns: minmax(0, 1fr); }
+    .ex-side { position: static; }
+  }
+  @media (max-width: 720px) {
+    .jobpick { width: 100%; }
+    .jobpick .select { flex: 1 1 auto; max-width: none; }
+    .tbar { padding: 12px; }
+    .tbar .select { flex: 1 1 40%; }
+    .recon-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .recon-sum > div:nth-child(2) { border-right: 0; }
+    .recon-sum > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .recon-sum > div { padding: 10px 16px; overflow: hidden; }
+    .recon-sum .v { white-space: normal; overflow-wrap: anywhere; font-size: 16px; }
+    .pv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .pv dd { margin-bottom: 8px; }
+    #led-t thead, #un-t thead { display: none; }
+    #led-t, #led-t tbody, #led-t tr, #led-t td, #un-t, #un-t tbody, #un-t tr, #un-t td { display: block; width: 100%; }
+    #led-t tr, #un-t tr { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    #led-t td, #un-t td { padding: 2px 0; border: 0; text-align: left; }
+    #led-t td[data-l], #un-t td[data-l] { display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+    #led-t td.money:empty { display: none; }
+    #led-t td[data-l]::before, #un-t td[data-l]::before { content: attr(data-l); flex: none; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  }
+</style>
+</head>
+<body data-page="explore">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Locked data · read-only</span>
+          <h1>Explore</h1>
+          <p>Search the frozen records of a job, open any number to see exactly where it came from, and check one source against another. Nothing here can change the data.</p>
+        </div>
+        <div class="page-head__actions">
+          <div class="jobpick"><label class="sr-only" for="job-sel">Job</label><select class="select" id="job-sel"></select></div>
+        </div>
+      </header>
+
+      <div class="lockbar" id="lockbar"></div>
+
+      <div class="ex-grid">
+        <div class="stack stack--24">
+          <section class="card card--flush" id="led" aria-labelledby="h-led">
+            <div class="card__head"><div><h2 id="h-led">Ledger</h2><p>Every row is a frozen record. Select an amount for its provenance.</p></div><span class="small muted" id="led-count"></span></div>
+            <div class="tbar">
+              <div class="input-group"><svg class="input-group__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+                <label class="sr-only" for="q">Search records</label><input class="input" id="q" type="search" placeholder="Search party, voucher, narration or amount"></div>
+              <label class="sr-only" for="f-file">File</label><select class="select" id="f-file"></select>
+              <label class="sr-only" for="f-dir">Direction</label><select class="select" id="f-dir"><option value="">In and out</option><option value="in">Money in</option><option value="out">Money out</option></select>
+            </div>
+            <div class="table-wrap tbl-wrap"><table class="table table--dense" id="led-t"><thead><tr><th>Date</th><th>Voucher</th><th>Party · narration</th><th>File</th><th class="num">In</th><th class="num">Out</th></tr></thead><tbody></tbody></table></div>
+            <div class="card__foot" id="led-foot"></div>
+          </section>
+
+          <section class="card card--flush" aria-labelledby="h-rec">
+            <div class="card__head"><div><h2 id="h-rec">Cross-source reconciliation</h2><p>One source against another. Unmatched items are listed, never forced to match.</p></div></div>
+            <div class="recon-pick"><div class="tabs tabs--pill" role="tablist" aria-label="Reconciliation" id="rec-tabs"></div></div>
+            <div id="rec-body"></div>
+          </section>
+        </div>
+
+        <aside class="ex-side" aria-labelledby="h-ask">
+          <section class="card ask">
+            <div class="card__head"><div><h2 id="h-ask">Ask your AI</h2><p>Read-only, through your own subscription.</p></div></div>
+            <div class="card__body stack stack--16">
+              <p class="small">Your question becomes a task that only your connected session can pick up. It reads this job's locked data through the Tivor connector and must cite a record or figure ID for every number. It cannot change data, answer client questions or sign off.</p>
+              <div class="field"><span class="label" id="ask-v-l">Send to</span><div class="seg seg--full" role="radiogroup" aria-labelledby="ask-v-l" id="ask-v"></div><span class="field__hint" id="ask-v-hint"></span></div>
+              <div class="field"><label for="ask-q">Your question</label><textarea class="textarea" id="ask-q" placeholder="e.g. Which five parties make up most of the money out in the last quarter?"></textarea><span class="field__err">Write a question first.</span></div>
+              <div class="chips" id="ask-sugg" aria-label="Suggested questions"></div>
+              <button type="button" class="btn btn--primary btn--block" id="ask-go">Send to my AI</button>
+              <div class="thread" id="thread" aria-live="polite"></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  var P = window.PG2 || {}, UI = window.UI || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var jobs = P.jobs || [], clients = P.clients || [], users = P.users || [];
+  var VN = { claude: 'Claude', chatgpt: 'ChatGPT' };
+  function chip(s, t) { return UI.chip ? UI.chip(s, t) : '<span class="chip">' + esc(t) + '</span>'; }
+  function client(j) { return clients.find(function (c) { return c.id === j.clientId; }) || {}; }
+  function money(j, v) {
+    if (v == null || v === '') return '';
+    var c = j.currency || (client(j).country === 'IN' ? 'INR' : 'USD');
+    if (c === 'INR' && UI.fmtINR) return UI.fmtINR(v);
+    if (c === 'USD' && UI.fmtUSD) return UI.fmtUSD(v);
+    return UI.fmtNum ? UI.fmtNum(v) : String(v);
+  }
+  function conf(c) { return UI.confidence ? UI.confidence(c) : '<span class="chip chip--label">' + esc(c) + '</span>'; }
+
+  /* Records of a job's frozen store. Accepts the shapes data2.js may use. */
+  function ledgerFor(j) {
+    var r = j.ledger || j.records || (P.ledger && !Array.isArray(P.ledger) ? P.ledger[j.id] : null) ||
+      (Array.isArray(P.ledger) ? P.ledger.filter(function (x) { return x.jobId === j.id; }) : null) || [];
+    return r.map(function (x, i) {
+      var amt = x.amount != null ? Number(x.amount) : null;
+      var dir = x.dir || x.direction || (x.credit ? 'in' : x.debit ? 'out' : (amt != null && amt < 0 ? 'out' : 'in'));
+      var inn = x.in != null ? x.in : (x.credit != null ? x.credit : (dir === 'in' && amt != null ? Math.abs(amt) : null));
+      var out = x.out != null ? x.out : (x.debit != null ? x.debit : (dir === 'out' && amt != null ? Math.abs(amt) : null));
+      return Object.assign({}, x, { _i: i, _id: x.id || ('R' + (i + 1)), _dir: dir, _in: inn, _out: out });
+    });
+  }
+  /* Jobs that have frozen data: past step 6 (freeze), or shipped. */
+  var frozen = jobs.filter(function (j) { return j.status === 'shipped' || (j.currentStep || 0) > 6 || ledgerFor(j).length; });
+  var list = frozen.length ? frozen : jobs;
+
+  var qid = null; try { qid = new URLSearchParams(location.search).get('job'); } catch (e) {}
+  var job = list.find(function (j) { return j.id === qid; }) || list.find(function (j) { return ledgerFor(j).length; }) || list[0];
+
+  $('#job-sel').innerHTML = list.map(function (j) { return '<option value="' + esc(j.id) + '"' + (j === job ? ' selected' : '') + '>' + esc(j.id) + ' · ' + esc(client(j).name || '') + '</option>'; }).join('');
+  $('#job-sel').addEventListener('change', function (e) {
+    job = list.find(function (j) { return j.id === e.target.value; });
+    try { history.replaceState(null, '', '?job=' + encodeURIComponent(job.id)); } catch (x) {}
+    recIdx = 0; renderAll();
+  });
+
+  function fileById(id) { return (job.files || []).find(function (f) { return f.id === id; }) || null; }
+
+  /* ---------- lock bar ---------- */
+  function renderLock() {
+    var cl = client(job), files = job.files || [], recs = ledgerFor(job);
+    var hash = job.frozenHash || job.hash || (job.freeze || {}).hash || null;
+    var isFrozen = job.status === 'shipped' || (job.currentStep || 0) > 6;
+    $('#lockbar').innerHTML =
+      chip(isFrozen ? 'pass' : 'pending', isFrozen ? 'Frozen at step 6' : 'Not frozen yet') +
+      '<span><b>' + esc(cl.name || '') + '</b> · ' + esc(job.title || '') + '</span>' +
+      '<span><b>' + UI.fmtNum(frozenCount(files)) + '</b> records frozen from <b>' + files.length + '</b> files (twins counted once) · <b>' + recs.length + '</b> sample rows in this mockup</span>' +
+      '<span>Confidence ' + conf(job.confidence) + '</span>' +
+      (hash ? '<span>Hash <span class="hash">' + esc(hash) + '</span></span>' : '');
+  }
+
+  /* Records in the frozen store: reader A counts, each twin pair counted once, excluded files left out. */
+  function frozenCount(files) {
+    var seen = {}, n = 0;
+    files.forEach(function (f) { if (f.excluded || seen[f.id]) return; if (f.twinFileId) seen[f.twinFileId] = true; n += (f.readerA || {}).records || 0; });
+    return n;
+  }
+
+  /* ---------- ledger ---------- */
+  function renderFileFilter() {
+    $('#f-file').innerHTML = '<option value="">All files</option>' + (job.files || []).map(function (f) { return '<option value="' + esc(f.id) + '">' + esc(f.name) + '</option>'; }).join('');
+  }
+  function renderLedger() {
+    var q = $('#q').value.trim().toLowerCase(), ff = $('#f-file').value, fd = $('#f-dir').value;
+    var all = ledgerFor(job);
+    var rows = all.filter(function (r) {
+      if (ff && r.fileId !== ff) return false;
+      if (fd && r._dir !== fd) return false;
+      if (!q) return true;
+      return [r.date, r.voucher, r.party, r.narration, r.desc, r._in, r._out, r.category].join(' ').toLowerCase().indexOf(q.replace(/,/g, '')) > -1;
+    });
+    $('#led-count').textContent = rows.length + ' of ' + all.length;
+    $('#led-t tbody').innerHTML = rows.length ? rows.map(function (r) {
+      var f = fileById(r.fileId);
+      return '<tr><td data-l="Date" class="mono nowrap">' + esc(r.date) + '</td><td data-l="Voucher" class="mono">' + esc(r.voucher || r.ref || '—') + '</td>' +
+        '<td data-l="Party">' + esc(r.party || '') + (r.narration || r.desc ? '<span class="sub">' + esc(r.narration || r.desc) + '</span>' : '') + '</td>' +
+        '<td data-l="File" class="small">' + esc(f ? f.name : (r.fileId || '—')) + '</td>' +
+        '<td data-l="In" class="money" ' + (r._in != null ? 'data-prov tabindex="0" role="button" data-rec="' + r._i + '" aria-label="Provenance for ' + esc(money(job, r._in)) + '"' : '') + '>' + esc(money(job, r._in)) + '</td>' +
+        '<td data-l="Out" class="money" ' + (r._out != null ? 'data-prov tabindex="0" role="button" data-rec="' + r._i + '" aria-label="Provenance for ' + esc(money(job, r._out)) + '"' : '') + '>' + esc(money(job, r._out)) + '</td></tr>';
+    }).join('') : '<tr><td colspan="6"><div class="empty empty--sm empty-led"><div class="empty__glyph">○</div><div class="empty__title">' + (all.length ? 'No match' : 'No frozen records') + '</div><div class="empty__text">' +
+      (all.length ? 'Try another word, file or direction.' : 'This job has not reached the freeze step, so there is nothing locked to explore yet.') + '</div></div></td></tr>';
+    var tin = 0, tout = 0; rows.forEach(function (r) { tin += Number(r._in) || 0; tout += Number(r._out) || 0; });
+    $('#led-foot').innerHTML = rows.length ? 'Shown: in <b class="mono">' + esc(money(job, tin)) + '</b> · out <b class="mono">' + esc(money(job, tout)) + '</b>. Totals are sums of the rows shown.' : '';
+  }
+
+  function openProv(i) {
+    var r = ledgerFor(job)[i]; if (!r) return;
+    var f = fileById(r.fileId) || {}, L = f.layers || {};
+    var amt = r._in != null ? r._in : r._out;
+    var where = r.page != null ? 'page ' + r.page + (r.line != null ? ', line ' + r.line : '') : (r.cell ? 'cell ' + r.cell + (r.sheet ? ' on ' + r.sheet : '') : (r.where || r.loc || '—'));
+    var ra = f.readerA || {}, rb = f.readerB || {};
+    var twin = f.twinFileId ? fileById(f.twinFileId) : (job.files || []).find(function (g) { return g.twinFileId === f.id; });
+    function lay(name, v, extra) { return '<div class="row row--between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>' + name + (extra ? ' <span class="muted small">' + extra + '</span>' : '') + '</span>' + chip(v === true ? 'pass' : v === false ? 'fail' : 'na', v === true ? 'Passed' : v === false ? 'Failed' : 'Not run') + '</div>'; }
+    var html = '<div class="drawer__head"><div style="min-width:0"><span class="eyebrow">Provenance · ' + esc(job.id) + '</span><h2 class="drawer__title">' + esc(r.party || r.narration || r._id) + '</h2></div>' +
+      '<button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+      '<div class="drawer__body">' +
+        '<div class="drawer__fig"><span class="val">' + esc(money(job, amt)) + '</span>' + chip(r._dir === 'in' ? 'label' : 'label', r._dir === 'in' ? 'Money in' : 'Money out') + '</div>' +
+        '<div class="drawer__sec"><span class="eyebrow label">Where it came from</span><dl class="pv">' +
+          '<dt>Record</dt><dd class="mono">' + esc(r._id) + '</dd>' +
+          '<dt>Date</dt><dd class="mono">' + esc(r.date) + '</dd>' +
+          '<dt>Voucher</dt><dd class="mono">' + esc(r.voucher || r.ref || '—') + '</dd>' +
+          '<dt>File</dt><dd>' + esc(f.name || r.fileId || '—') + (f.format ? ' <span class="muted">(' + esc(f.format) + ')</span>' : '') + '</dd>' +
+          '<dt>Location</dt><dd class="mono">' + esc(where) + '</dd>' +
+          '<dt>Period · units</dt><dd>' + esc(f.period || '—') + ' · ' + esc(f.units || '—') + '</dd>' +
+        '</dl></div>' +
+        '<div class="drawer__sec"><span class="eyebrow label">Who read it</span><dl class="pv">' +
+          '<dt>Reader A</dt><dd>' + (ra.vendor ? (UI.vendor ? UI.vendor(ra.vendor) : esc(ra.vendor)) + ' ' : '') + esc(ra.records != null ? ra.records + ' records' : '') + '</dd>' +
+          '<dt>Reader B</dt><dd>' + (rb.vendor ? (UI.vendor ? UI.vendor(rb.vendor) : esc(rb.vendor)) + ' ' : '') + esc(rb.records != null ? rb.records + ' records' : '') + '</dd>' +
+          '<dt>Agreed</dt><dd>' + (Array.isArray(r.readers) && r.readers.length > 1 ? 'Both readers (' + r.readers.map(function (v) { return VN[v] || v; }).join(' and ') + ') gave this date and amount' : 'One reader only') + '</dd>' +
+          '<dt>Twin format</dt><dd>' + (!twin ? 'None: single source' : esc(twin.name) + ((L.twin || {}).pass === true ? ' agrees' : (L.twin || {}).pass === false ? ': ' + ((L.twin || {}).diffs || 0) + ' differences, not yet resolved' : ': compare not run yet')) + '</dd>' +
+          '<dt>Tester route</dt><dd>' + esc((L.tester || {}).route || 'Not run yet') + '</dd>' +
+        '</dl></div>' +
+        (Array.isArray(r.checks) && r.checks.length ? '<div class="drawer__sec"><span class="eyebrow label">Checks this record passed</span><div class="row row--8 row--wrap">' + r.checks.map(function (c) { return chip('pass', c); }).join('') + '</div></div>' : '') +
+        '<div class="drawer__sec"><span class="eyebrow label">File-level gate layers</span>' +
+          lay('Code checks', (L.code || {}).pass, ((L.code || {}).checks || []).length ? ((L.code.checks || []).length + ' checks') : '') +
+          lay('Reader A = reader B', (L.aVsB || {}).pass, (L.aVsB || {}).diffs ? L.aVsB.diffs + ' diffs' : '') +
+          lay('Twin compare', (L.twin || {}).pass == null ? null : L.twin.pass, '') +
+          lay('Different-route tester', (L.tester || {}).pass, (function () { var u = ((L.tester || {}).findings || []).filter(function (x) { return x.severity === 'blocking' && !x.confirmed; }).length; return u ? u + ' unconfirmed blocking finding' + (u > 1 ? 's' : '') + ' open' : ''; })()) +
+        '</div>' +
+        '<div class="drawer__sec"><span class="eyebrow label">File confidence</span>' + conf(f.confidence) + '</div>' +
+      '</div>' +
+      '<div class="drawer__foot"><a class="btn btn--secondary" href="gate.html?job=' + encodeURIComponent(job.id) + '#' + esc(f.id || '') + '">Open in extraction gate</a>' +
+      '<button type="button" class="btn btn--ghost" data-ask-about="' + i + '">Ask my AI about this</button></div>';
+    UI.drawer(html);
+  }
+
+  /* ---------- reconciliation ---------- */
+  var recIdx = 0;
+  function recs() { return (P.recon || []).filter(function (r) { return r.jobId === job.id; }); }
+  function side(x) { if (x == null) return { label: '—', total: null }; if (typeof x === 'object') return { label: x.label || x.name || x.source || '—', total: x.total != null ? x.total : x.amount }; return { label: String(x), total: null }; }
+  function renderRecon() {
+    var R = recs();
+    if (recIdx >= R.length) recIdx = 0;
+    $('#rec-tabs').innerHTML = R.map(function (r, i) {
+      var n = (r.unmatched || []).length;
+      return '<button type="button" class="tab" role="tab" aria-selected="' + (i === recIdx) + '" data-rec-i="' + i + '">' + esc(r.name) + (n ? '<span class="count' + (i === recIdx ? '' : ' count--outline') + '">' + n + '</span>' : '') + '</button>';
+    }).join('');
+    if (!R.length) { $('#rec-body').innerHTML = '<div class="card__body"><div class="empty empty--sm"><div class="empty__glyph">○</div><div class="empty__title">No reconciliation for this job</div><div class="empty__text">It runs once two sources covering the same money are frozen, for example the ledger and the bank statement.</div></div></div>'; return; }
+    var r = R[recIdx], L = side(r.left), Rt = side(r.right), un = r.unmatched || [];
+    var matchedN = typeof r.matched === 'object' && r.matched ? (r.matched.count != null ? r.matched.count : r.matched.n) : r.matched;
+    var matchedAmt = typeof r.matched === 'object' && r.matched ? r.matched.amount : null;
+    $('#rec-body').innerHTML =
+      '<div class="recon-sum">' +
+        '<div><span class="eyebrow">Left</span><div class="v lbl">' + esc(L.label) + '</div>' + (L.total != null ? '<div class="small mono">' + esc(money(job, L.total)) + '</div>' : '') + '</div>' +
+        '<div><span class="eyebrow">Right</span><div class="v lbl">' + esc(Rt.label) + '</div>' + (Rt.total != null ? '<div class="small mono">' + esc(money(job, Rt.total)) + '</div>' : '') + '</div>' +
+        '<div><span class="eyebrow">Matched</span><div class="v">' + esc(matchedN != null ? matchedN : '—') + '</div>' + (matchedAmt != null ? '<div class="small mono">' + esc(money(job, matchedAmt)) + '</div>' : '') + '</div>' +
+        '<div><span class="eyebrow">Unmatched</span><div class="v">' + un.length + '</div><div class="small">' + chip(un.length ? 'input' : 'pass', un.length ? 'Needs a look' : 'All matched') + '</div></div>' +
+      '</div>' +
+      (un.length ? '<div class="table-wrap"><table class="table table--dense" id="un-t"><thead><tr><th>Side</th><th>Date</th><th>Item</th><th class="num">Amount</th><th>Why unmatched</th></tr></thead><tbody>' +
+        un.map(function (u) {
+          if (typeof u !== 'object') return '<tr><td colspan="5">' + esc(u) + '</td></tr>';
+          return '<tr><td data-l="Side" class="small">' + esc(u.side === 'left' ? L.label : u.side === 'right' ? Rt.label : (u.side || '—')) + '</td><td data-l="Date" class="mono nowrap">' + esc(u.date || '') + '</td><td data-l="Item">' + esc(u.text || u.party || u.desc || u.item || '') + (u.ref ? '<span class="sub mono">' + esc(u.ref) + '</span>' : '') + '</td>' +
+            '<td data-l="Amount" class="money">' + esc(money(job, u.amount)) + '</td><td data-l="Why" class="small">' + esc(u.reason || u.why || u.note || '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="card__body"><div class="alert alert--ok"><div class="alert__body"><span class="alert__title">Everything matched</span><p>Every item on one side has its partner on the other.</p></div></div></div>') +
+      (r.difference != null ? '<div class="card__foot">Left total − right total = <b class="mono">' + esc(money(job, r.difference)) + '</b>' + (r.unmatchedTotal ? ' = unmatched left <span class="mono">' + esc(money(job, r.unmatchedTotal.left)) + '</span> − unmatched right <span class="mono">' + esc(money(job, r.unmatchedTotal.right)) + '</span>' + (r.unmatchedTotal.left - r.unmatchedTotal.right === r.difference ? ' ' + chip('pass', 'Ties') : ' ' + chip('fail', 'Does not tie')) : '') + '</div>' : '') +
+      '<div class="card__foot">Unmatched items become questions for you or findings for the analyst. They are never netted off or plugged.</div>';
+  }
+
+  /* ---------- Ask your AI ---------- */
+  var me = P.me || {}, meU = users.find(function (u) { return u.id === me.id; }) || {}, ai = meU.ai || {};
+  var conn = ['claude', 'chatgpt'].filter(function (v) { return (ai[v] || {}).status === 'connected'; });
+  var askV = conn[0] || 'claude';
+  function renderAskVendor() {
+    $('#ask-v').innerHTML = ['claude', 'chatgpt'].map(function (v) {
+      var ok = conn.indexOf(v) > -1;
+      return '<label><input type="radio" name="askv" value="' + v + '"' + (v === askV ? ' checked' : '') + (ok ? '' : ' disabled') + '><span>' + VN[v] + (ok ? '' : ' <small>off</small>') + '</span></label>';
+    }).join('');
+    $('#ask-v-hint').innerHTML = conn.length ? 'Answers come back here and in your ' + conn.map(function (v) { return VN[v]; }).join(' / ') + ' chat.' : 'No AI connected. <a href="connect-ai.html">Connect Claude or ChatGPT</a> first.';
+    $('#ask-go').classList.toggle('btn--gated', !conn.length);
+    if (!conn.length) $('#ask-go').setAttribute('aria-disabled', 'true'); else $('#ask-go').removeAttribute('aria-disabled');
+  }
+  $('#ask-v').addEventListener('change', function (e) { askV = e.target.value; });
+  var SUGG = ['Top 5 parties by money out', 'Explain the unmatched bank items', 'Months with no sales', 'Largest single payment and its source'];
+  $('#ask-sugg').innerHTML = SUGG.map(function (s) { return '<button type="button" class="pill" data-sugg>' + esc(s) + '</button>'; }).join('');
+  var thread = [];
+  function renderThread() {
+    $('#thread').innerHTML = thread.filter(function (t) { return t.jobId === job.id; }).map(function (t) {
+      return '<div class="thread__q"><div>' + esc(t.q) + '</div><div class="row row--between row--wrap"><span class="mono">' + esc(t.id) + ' · ' + VN[t.v] + '</span>' + chip('pending', 'Queued for your ' + VN[t.v]) + '</div>' +
+        '<div class="small" style="margin-top:6px">In ' + VN[t.v] + ', type <span class="mono">answer my Tivor question</span>. The answer appears here with record IDs.</div></div>';
+    }).join('');
+  }
+  $('#ask-go').addEventListener('click', function () {
+    if (!conn.length) { UI.toast('Connect Claude or ChatGPT first: Connect AI page.'); return; }
+    var q = $('#ask-q'), v = q.value.trim();
+    q.closest('.field').classList.toggle('is-error', !v);
+    if (!v) { q.focus(); return; }
+    var id = 'T-ASK-' + String((P.tasks || []).length + thread.length + 1).padStart(3, '0');
+    var t = { id: id, jobId: job.id, step: 10, kind: 'analyst', vendorRequired: askV, mustDifferFrom: null, status: 'queued', claimedBy: null, ageMin: 0 };
+    if (Array.isArray(P.tasks)) P.tasks.push(t);
+    thread.unshift({ id: id, jobId: job.id, q: v, v: askV });
+    q.value = ''; renderThread();
+    UI.toast('Question queued as ' + id + ' for your ' + VN[askV] + '. Read-only.');
+  });
+
+  /* ---------- events ---------- */
+  ['#q', '#f-file', '#f-dir'].forEach(function (s) { $(s).addEventListener(s === '#q' ? 'input' : 'change', renderLedger); });
+  document.addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-rec]'))) openProv(+b.getAttribute('data-rec'));
+    else if ((b = e.target.closest('[data-rec-i]'))) { recIdx = +b.getAttribute('data-rec-i'); renderRecon(); }
+    else if ((b = e.target.closest('[data-sugg]'))) { $('#ask-q').value = b.textContent; $('#ask-q').focus(); }
+    else if ((b = e.target.closest('[data-ask-about]'))) {
+      var r = ledgerFor(job)[+b.getAttribute('data-ask-about')];
+      if (UI.closeDrawer) UI.closeDrawer();
+      $('#ask-q').value = 'Explain record ' + (r.id || r._id) + ' (' + (r.party || '') + ', ' + r.date + '): what it is and where else it appears.';
+      $('#ask-q').scrollIntoView({ block: 'center' }); $('#ask-q').focus();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    var c = e.target.closest && e.target.closest('[data-rec]');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProv(+c.getAttribute('data-rec')); }
+  });
+
+  function renderAll() { renderLock(); renderFileFilter(); $('#q').value = ''; renderLedger(); renderRecon(); renderThread(); }
+  renderAskVendor(); renderAll();
+});
+</script>
+</body>
+</html>

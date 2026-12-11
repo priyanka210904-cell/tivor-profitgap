@@ -1,0 +1,991 @@
+{
+  "doc": "pacific_business_checking_apr2024.pdf",
+  "status": "extracted",
+  "doc_type": "bank_statement",
+  "records": [
+    {
+      "date": "2024-04-01",
+      "description": "Square Inc 240401P2 L22545073704055 Harbor & Pine Provis",
+      "amount_cents": 236291,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-01",
+      "description": "Mobile Deposit : Ref Number :418236936635",
+      "amount_cents": 284096,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-01",
+      "description": "Purchase authorized on 03/30 Hannaford #8231 Portland ME S424603056599276 Card 2291",
+      "amount_cents": -16532,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2819597
+    },
+    {
+      "date": "2024-04-02",
+      "description": "Square Inc 240402P2 L28122376229178 Harbor & Pine Provis",
+      "amount_cents": 207769,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-02",
+      "description": "Mobile Deposit : Ref Number :418249341350",
+      "amount_cents": 83139,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-02",
+      "description": "Purchase authorized on 04/01 Google *Gsuite_Harbo 650-253-0000 CA S418898977941986 Card 2291",
+      "amount_cents": -45880,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-02",
+      "description": "Purchase authorized on 04/01 Home Depot #2402 Portland ME S351718712793192 Card 2291",
+      "amount_cents": -32484,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 3032141
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Square Inc 240403P2 L23349039351593 Harbor & Pine Provis",
+      "amount_cents": 216329,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Purchase authorized on 04/02 Pemaquid Farms Produ Bristol ME S425728054065181 Card 2291",
+      "amount_cents": -45365,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Check",
+      "amount_cents": -360587,
+      "group": "withdrawals_debits",
+      "check_number": "3302",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Check",
+      "amount_cents": -342229,
+      "group": "withdrawals_debits",
+      "check_number": "3301",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Purchase authorized on 04/02 The Ups Store 4417 Portland ME S410840137748166 Card 2291",
+      "amount_cents": -54942,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-03",
+      "description": "Purchase authorized on 04/02 Aubuchon Hardware 118 Windham ME S425355034702472 Card 2291",
+      "amount_cents": -12700,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2432647
+    },
+    {
+      "date": "2024-04-04",
+      "description": "Square Inc 240404P2 L21692071150162 Harbor & Pine Provis",
+      "amount_cents": 230059,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-04",
+      "description": "Purchase authorized on 04/02 Home Depot #2402 Portland ME S310305940844279 Card 2291",
+      "amount_cents": -35916,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-04",
+      "description": "Purchase authorized on 04/02 Paypal *Etsyinc 402-935-7733 CA S404228254136946 Card 2291",
+      "amount_cents": -48291,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-04",
+      "description": "Central Maine Power Elec Bill 240404 2894061552 Harbor & Pine Provis",
+      "amount_cents": -62218,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2516281
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Square Inc 240405P2 L24253157979227 Harbor & Pine Provis",
+      "amount_cents": 176844,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Check",
+      "amount_cents": -262115,
+      "group": "withdrawals_debits",
+      "check_number": "3303",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Purchase authorized on 04/03 USPS PO 2245210101 Portland ME S360469648910269 Card 2291",
+      "amount_cents": -32256,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0p6PFW5R Business Market Rate xxxxxx4471",
+      "amount_cents": -150000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Unitil Gas Svc Payment 240405 3703906333 Harbor & Pine Provis",
+      "amount_cents": -18809,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Check",
+      "amount_cents": -367447,
+      "group": "withdrawals_debits",
+      "check_number": "3305",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-05",
+      "description": "Check",
+      "amount_cents": -52112,
+      "group": "withdrawals_debits",
+      "check_number": "3306",
+      "balance_cents": 1810386
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Square Inc 240408P2 L27342762018714 Harbor & Pine Provis",
+      "amount_cents": 224748,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Mobile Deposit : Ref Number :418252623880",
+      "amount_cents": 83923,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Purchase authorized on 04/07 Staples 00412 South Portland ME S315690091306835 Card 2291",
+      "amount_cents": -39055,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Purchase authorized on 04/06 The Ups Store 4417 Portland ME S344586663498043 Card 2291",
+      "amount_cents": -55352,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Purchase authorized on 04/07 Staples 00412 South Portland ME S331262951801765 Card 2291",
+      "amount_cents": -2387,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-08",
+      "description": "Portland Water Dist Water Bill 240408 5399242671 Harbor & Pine Provis",
+      "amount_cents": -9451,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2012812
+    },
+    {
+      "date": "2024-04-09",
+      "description": "Square Inc 240409P2 L21698128120667 Harbor & Pine Provis",
+      "amount_cents": 185722,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-09",
+      "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Atlantic Glass Containers Inc Srf# Gw00000045567619 Trn#240409042114 Rfb# Inv 88631",
+      "amount_cents": -815295,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-09",
+      "description": "Wire Trans Svc Charge - Sequence: 240409042114 Srf# Gw00000045567619 Trn#240409042114 Rfb# Inv",
+      "amount_cents": -3000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-09",
+      "description": "Purchase authorized on 04/08 Sysco Northern New E Westbrook ME S302059215357478 Card 2291",
+      "amount_cents": -29841,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 1350398
+    },
+    {
+      "date": "2024-04-10",
+      "description": "Square Inc 240410P2 L29145215827131 Harbor & Pine Provis",
+      "amount_cents": 175534,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-10",
+      "description": "Bayside Grocers Co-Op ACH Pmt 240410 Inv4348 Harbor & Pine Provisions",
+      "amount_cents": 289070,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": 1815002
+    },
+    {
+      "date": "2024-04-11",
+      "description": "Square Inc 240411P2 L28435487066844 Harbor & Pine Provis",
+      "amount_cents": 179168,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-11",
+      "description": "Purchase authorized on 04/10 Google *Gsuite_Harbo 650-253-0000 CA S374579056273437 Card 2291",
+      "amount_cents": -24644,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-11",
+      "description": "Check",
+      "amount_cents": -69808,
+      "group": "withdrawals_debits",
+      "check_number": "3307",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-11",
+      "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240411 94650001 Harbor & Pine",
+      "amount_cents": -927765,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 971953
+    },
+    {
+      "date": "2024-04-12",
+      "description": "Square Inc 240412P2 L22918250580149 Harbor & Pine Provis",
+      "amount_cents": 185447,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-12",
+      "description": "Old Port Fine Foods ACH Pmt 240412 Inv4167 Harbor & Pine Provisions",
+      "amount_cents": 181114,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-12",
+      "description": "Check",
+      "amount_cents": -378802,
+      "group": "withdrawals_debits",
+      "check_number": "3310",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-12",
+      "description": "Business to Business ACH Debit - Cmp Payroll Tax 240412 94650001 Harbor & Pine",
+      "amount_cents": -237867,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-12",
+      "description": "Check",
+      "amount_cents": -62822,
+      "group": "withdrawals_debits",
+      "check_number": "3309",
+      "balance_cents": 659023
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Square Inc 240415P2 L25993925171658 Harbor & Pine Provis",
+      "amount_cents": 287457,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Mobile Deposit : Ref Number :418246602726",
+      "amount_cents": 430001,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Verizon Wireless Payments 240415 3176141731 Harbor & Pine Provis",
+      "amount_cents": -24975,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Purchase authorized on 04/14 Irving Oil 2316 Westbrook ME S374746812102809 Card 2291",
+      "amount_cents": -37271,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Purchase authorized on 04/13 Penske Truck Leasing Portland ME S332819854641045 Card 2291",
+      "amount_cents": -6063,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-15",
+      "description": "Purchase authorized on 04/13 Pemaquid Farms Produ Bristol ME S348035145322014 Card 2291",
+      "amount_cents": -8163,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 1300009
+    },
+    {
+      "date": "2024-04-16",
+      "description": "Square Inc 240416P2 L28081435951140 Harbor & Pine Provis",
+      "amount_cents": 198175,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-16",
+      "description": "Mobile Deposit : Ref Number :418256366087",
+      "amount_cents": 459602,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-16",
+      "description": "WT Fed#04417 Granite State Bank /Org=Seacoast Specialty Foods Inc Srf# 0000601657 Trn#240416046802 Rfb# PO 7781",
+      "amount_cents": 1008190,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-16",
+      "description": "Purchase authorized on 04/15 Uline *Shipping Supp 800-295-5510 WI S467310748282920 Card 2291",
+      "amount_cents": -25412,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-16",
+      "description": "Check",
+      "amount_cents": -155934,
+      "group": "withdrawals_debits",
+      "check_number": "3311",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-16",
+      "description": "Purchase authorized on 04/15 Intuit *Qbooks Onlin 800-286-6800 CA S337869727345335 Card 2291",
+      "amount_cents": -17536,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2767094
+    },
+    {
+      "date": "2024-04-17",
+      "description": "Square Inc 240417P2 L29563850217877 Harbor & Pine Provis",
+      "amount_cents": 116554,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-17",
+      "description": "Mobile Deposit : Ref Number :418280104498",
+      "amount_cents": 304253,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-17",
+      "description": "Purchase authorized on 04/16 The Ups Store 4417 Portland ME S366551709033135 Card 2291",
+      "amount_cents": -6339,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-17",
+      "description": "Purchase authorized on 04/16 Restaurant Depot Portland ME S469024536534863 Card 2291",
+      "amount_cents": -11999,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-17",
+      "description": "Purchase authorized on 04/16 Hannaford #8231 Portland ME S488116571405652 Card 2291",
+      "amount_cents": -47917,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 3121646
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Square Inc 240418P2 L27911695757788 Harbor & Pine Provis",
+      "amount_cents": 91229,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Kennebec Natural Mkt ACH Pmt 240418 Inv4278 Harbor & Pine Provisions",
+      "amount_cents": 492177,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Purchase authorized on 04/17 Sysco Northern New E Westbrook ME S478166966523195 Card 2291",
+      "amount_cents": -20158,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0fYBpTMa Business Market Rate xxxxxx4471",
+      "amount_cents": -200000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Purchase authorized on 04/17 Aubuchon Hardware 118 Windham ME S488658023865795 Card 2291",
+      "amount_cents": -23667,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-18",
+      "description": "Purchase authorized on 04/17 Tractor Supply #1871 Brunswick ME S442112665140076 Card 2291",
+      "amount_cents": -53743,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 3407484
+    },
+    {
+      "date": "2024-04-19",
+      "description": "Square Inc 240419P2 L20354800751289 Harbor & Pine Provis",
+      "amount_cents": 70932,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-19",
+      "description": "ME Revenue Svcs Sales Tax 240419 0091061159 Harbor & Pine Provis",
+      "amount_cents": -223243,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 3255173
+    },
+    {
+      "date": "2024-04-22",
+      "description": "Square Inc 240422P2 L23869757446054 Harbor & Pine Provis",
+      "amount_cents": 293693,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-22",
+      "description": "Mobile Deposit : Ref Number :418291925491",
+      "amount_cents": 281700,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-22",
+      "description": "Rockland Harbor Deli ACH Pmt 240422 Inv4274 Harbor & Pine Provisions",
+      "amount_cents": 497671,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-22",
+      "description": "Amex Epayment ACH Pmt 240422 W6765 Harbor & Pine Provis",
+      "amount_cents": -337143,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-22",
+      "description": "Purchase authorized on 04/21 Paypal *Etsyinc 402-935-7733 CA S307955058347828 Card 2291",
+      "amount_cents": -59376,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 3931718
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Square Inc 240423P2 L26283736551406 Harbor & Pine Provis",
+      "amount_cents": 79531,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Mobile Deposit : Ref Number :418246312363",
+      "amount_cents": 137731,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Online Transfer From Harbor & Pine Savings Ref #Ib0ABxrPjs Business Market Rate xxxxxx4471",
+      "amount_cents": 300000,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Purchase authorized on 04/22 Home Depot #2402 Portland ME S483698727684700 Card 2291",
+      "amount_cents": -45320,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Purchase authorized on 04/22 Intuit *Qbooks Onlin 800-286-6800 CA S416835226191926 Card 2291",
+      "amount_cents": -20102,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-23",
+      "description": "Purchase authorized on 04/22 Penske Truck Leasing Portland ME S474742983376336 Card 2291",
+      "amount_cents": -32409,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 4351149
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Square Inc 240424P2 L25300515037041 Harbor & Pine Provis",
+      "amount_cents": 173836,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Seacoast Gourmet Dist ACH Pmt 240424 Inv4362 Harbor & Pine Provisions",
+      "amount_cents": 303168,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Purchase authorized on 04/23 Google *Gsuite_Harbo 650-253-0000 CA S424073401563154 Card 2291",
+      "amount_cents": -17554,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Purchase authorized on 04/23 Staples 00412 South Portland ME S437592412606949 Card 2291",
+      "amount_cents": -6010,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Downeast Cucumber Growers LLC Srf# Gw00000053638763 Trn#240424045053 Rfb# Inv 88854",
+      "amount_cents": -841754,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Wire Trans Svc Charge - Sequence: 240424045053 Srf# Gw00000053638763 Trn#240424045053 Rfb# Inv",
+      "amount_cents": -3000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-24",
+      "description": "Check",
+      "amount_cents": -120054,
+      "group": "withdrawals_debits",
+      "check_number": "3312",
+      "balance_cents": 3839781
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Square Inc 240425P2 L29384717158687 Harbor & Pine Provis",
+      "amount_cents": 168401,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Purchase authorized on 04/24 Uline *Shipping Supp 800-295-5510 WI S394046614582098 Card 2291",
+      "amount_cents": -9784,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Purchase authorized on 04/24 Webstaurantstore 717-392-7472 PA S468993848399995 Card 2291",
+      "amount_cents": -51186,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Purchase authorized on 04/24 Home Depot #2402 Portland ME S478817891465882 Card 2291",
+      "amount_cents": -27400,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240425 94650001 Harbor & Pine",
+      "amount_cents": -864183,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-25",
+      "description": "Check",
+      "amount_cents": -55134,
+      "group": "withdrawals_debits",
+      "check_number": "3314",
+      "balance_cents": 3000495
+    },
+    {
+      "date": "2024-04-26",
+      "description": "Square Inc 240426P2 L29552784702065 Harbor & Pine Provis",
+      "amount_cents": 162417,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-26",
+      "description": "Purchase authorized on 04/25 The Ups Store 4417 Portland ME S315857509058596 Card 2291",
+      "amount_cents": -18236,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-26",
+      "description": "Spectrum Business Cable Pmt 240426 2235274421 Harbor & Pine Provis",
+      "amount_cents": -15999,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-26",
+      "description": "Business to Business ACH Debit - Cmp Payroll Tax 240426 94650001 Harbor & Pine",
+      "amount_cents": -244754,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-26",
+      "description": "Purchase authorized on 04/25 Home Depot #2402 Portland ME S390010313028869 Card 2291",
+      "amount_cents": -43390,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2840533
+    },
+    {
+      "date": "2024-04-29",
+      "description": "Square Inc 240429P2 L22997893875996 Harbor & Pine Provis",
+      "amount_cents": 314098,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-29",
+      "description": "Purchase authorized on 04/26 The Ups Store 4417 Portland ME S358838323501347 Card 2291",
+      "amount_cents": -27254,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-29",
+      "description": "Purchase authorized on 04/26 Shopify* 218839104 Shopify.Com ON S424010863288493 Card 2291",
+      "amount_cents": -62307,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-29",
+      "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0tvFsUcc Business Market Rate xxxxxx4471",
+      "amount_cents": -250000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2815070
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Square Inc 240430P2 L27132116827164 Harbor & Pine Provis",
+      "amount_cents": 109619,
+      "group": "deposits_credits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Purchase authorized on 04/29 Irving Oil 2316 Westbrook ME S455336036846193 Card 2291",
+      "amount_cents": -48784,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Check",
+      "amount_cents": -377073,
+      "group": "withdrawals_debits",
+      "check_number": "3316",
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Purchase authorized on 04/29 Irving Oil 2316 Westbrook ME S435479842871768 Card 2291",
+      "amount_cents": -50363,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Maine Mutual Ins Premium 240430 0924616230 Harbor & Pine Provis",
+      "amount_cents": -112000,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-04-30",
+      "description": "Monthly Service Fee",
+      "amount_cents": -1400,
+      "group": "withdrawals_debits",
+      "check_number": null,
+      "balance_cents": 2335069
+    }
+  ],
+  "controls": {
+    "opening_balance_cents": 2315742,
+    "closing_balance_cents": 2335069,
+    "group_totals": {
+      "deposits_credits": 9219688,
+      "withdrawals_debits": -9200361
+    },
+    "daily_balances": [
+      {
+        "date": "2024-04-01",
+        "balance_cents": 2819597
+      },
+      {
+        "date": "2024-04-02",
+        "balance_cents": 3032141
+      },
+      {
+        "date": "2024-04-03",
+        "balance_cents": 2432647
+      },
+      {
+        "date": "2024-04-04",
+        "balance_cents": 2516281
+      },
+      {
+        "date": "2024-04-05",
+        "balance_cents": 1810386
+      },
+      {
+        "date": "2024-04-08",
+        "balance_cents": 2012812
+      },
+      {
+        "date": "2024-04-09",
+        "balance_cents": 1350398
+      },
+      {
+        "date": "2024-04-10",
+        "balance_cents": 1815002
+      },
+      {
+        "date": "2024-04-11",
+        "balance_cents": 971953
+      },
+      {
+        "date": "2024-04-12",
+        "balance_cents": 659023
+      },
+      {
+        "date": "2024-04-15",
+        "balance_cents": 1300009
+      },
+      {
+        "date": "2024-04-16",
+        "balance_cents": 2767094
+      },
+      {
+        "date": "2024-04-17",
+        "balance_cents": 3121646
+      },
+      {
+        "date": "2024-04-18",
+        "balance_cents": 3407484
+      },
+      {
+        "date": "2024-04-19",
+        "balance_cents": 3255173
+      },
+      {
+        "date": "2024-04-22",
+        "balance_cents": 3931718
+      },
+      {
+        "date": "2024-04-23",
+        "balance_cents": 4351149
+      },
+      {
+        "date": "2024-04-24",
+        "balance_cents": 3839781
+      },
+      {
+        "date": "2024-04-25",
+        "balance_cents": 3000495
+      },
+      {
+        "date": "2024-04-26",
+        "balance_cents": 2840533
+      },
+      {
+        "date": "2024-04-29",
+        "balance_cents": 2815070
+      },
+      {
+        "date": "2024-04-30",
+        "balance_cents": 2335069
+      }
+    ]
+  },
+  "flags": [
+    {
+      "code": "year_inferred",
+      "detail": "Transaction dates printed as M/D with no year; year 2024 taken from statement date 'April 30, 2024' and 'Beginning balance on 4/1'. Not an error."
+    },
+    {
+      "code": "non_transaction_numbers_excluded",
+      "detail": "Monthly service fee summary (minimum daily balance required $7,500.00, this period $6,590.23; average ledger balance required $10,000.00, this period $24,505.23; standard fee $14.00), the activity summary, the 'Ending balance on 4/30 $23,350.69' line and the 'Totals $92,196.88 $92,003.61' line are not transactions and were not extracted as records."
+    }
+  ],
+  "expected_flags": [
+    "Dates have no year (M/D); year 2024 must be inferred from the statement date (informational).",
+    "Summary/fee-summary/Totals/Ending-balance lines (minimum required $7,500.00, minimum daily balance $6,590.23, average ledger balance $24,505.23, 'Totals $92,196.88 $92,003.61', 'Ending balance on 4/30 $23,350.69') are non-transaction numbers and must not become records (informational)."
+  ]
+}

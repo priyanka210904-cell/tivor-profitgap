@@ -1,0 +1,192 @@
+{
+  "doc": "meridian_card_statement_may2024.pdf",
+  "doc_type": "credit_card_statement",
+  "submission_file": "meridian_card_statement_may2024.pdf.submission.json",
+  "control_doc": false,
+  "n_errors": 5,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M8",
+      "description": "change a control value",
+      "record_indices": [],
+      "control": "group_totals.payments_and_other_credits",
+      "before": -421580,
+      "after": -4215800,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "group_totals"
+      ],
+      "record_keys_submission": [],
+      "record_keys_truth": []
+    },
+    {
+      "id": "E2",
+      "mutation": "M6",
+      "description": "shift a date 1-5 days within the period",
+      "record_indices": [
+        42
+      ],
+      "field": [
+        "date",
+        null
+      ],
+      "before": "2024-05-18",
+      "after": "2024-05-14",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-05-14",
+          15527,
+          "2191"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-05-18",
+          15527,
+          "2191"
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M10",
+      "description": "decimal slip x10 or /10",
+      "record_indices": [
+        22
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 8296,
+      "after": 830,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "group_totals",
+        "previous_plus_sum_eq_new"
+      ],
+      "record_keys_submission": [
+        [
+          "2024-05-06",
+          830,
+          "9113"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-05-06",
+          8296,
+          "9113"
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "mutation": "M9",
+      "description": "move x cents between two records (sum-preserving)",
+      "record_indices": [
+        20,
+        27
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": [
+        20966,
+        24903
+      ],
+      "after": [
+        22992,
+        22877
+      ],
+      "x_cents": 2026,
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-05-05",
+          22992,
+          "6876"
+        ],
+        [
+          "2024-05-09",
+          22877,
+          "6476"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-05-05",
+          20966,
+          "6876"
+        ],
+        [
+          "2024-05-09",
+          24903,
+          "6476"
+        ]
+      ]
+    },
+    {
+      "id": "E5",
+      "mutation": "M5",
+      "description": "swap amounts of two records (sum-preserving)",
+      "record_indices": [
+        0,
+        1
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": [
+        -321580,
+        -100000
+      ],
+      "after": [
+        -100000,
+        -321580
+      ],
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-05-03",
+          -100000,
+          "2588"
+        ],
+        [
+          "2024-05-17",
+          -321580,
+          "4386"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-05-03",
+          -321580,
+          "2588"
+        ],
+        [
+          "2024-05-17",
+          -100000,
+          "4386"
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "group_totals",
+    "previous_plus_sum_eq_new"
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "balance_sheet",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-bs-A",
+    "format_fingerprint": {
+      "producer": "QuickBooks-style balance sheet (synthetic)",
+      "header_regex": "^TOTAL$"
+    },
+    "columns": {
+      "label": {
+        "col": {
+          "x": [
+            "40",
+            "480"
+          ]
+        }
+      },
+      "amount": {
+        "col": {
+          "x": [
+            "480",
+            "580"
+          ]
+        }
+      }
+    },
+    "context": [
+      {
+        "field": "section",
+        "value": "assets",
+        "when": {
+          "label_regex": "^ASSETS$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "liabilities",
+        "when": {
+          "label_regex": "^Liabilities$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "equity",
+        "when": {
+          "label_regex": "^Equity$"
+        }
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "^TOTAL ASSETS$"
+        },
+        "fields": {
+          "total_assets": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "^Total Liabilities$"
+        },
+        "fields": {
+          "total_liabilities": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "^Total Equity$"
+        },
+        "fields": {
+          "total_equity": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "^TOTAL LIABILITIES AND EQUITY$"
+        },
+        "fields": {
+          "total_liabilities_and_equity": "amount"
+        },
+        "foots": "rollup"
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "subtotal",
+        "label_regex": "^Total ",
+        "sums": "rollup",
+        "fields": [
+          "amount"
+        ]
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "subtotal",
+        "when": {
+          "label_regex": "^Total "
+        }
+      },
+      {
+        "class": "header",
+        "when": {
+          "field": "amount",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "label_regex": "^Accrual Basis"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "balance_sheet",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-bs-B",
+    "format_fingerprint": {
+      "header_regex": "(?i)^total$"
+    },
+    "columns": {
+      "label": {
+        "col": {
+          "x": [
+            "0",
+            "470"
+          ]
+        }
+      },
+      "amount": {
+        "col": {
+          "header_regex": "(?i)^total$"
+        }
+      }
+    },
+    "context": [
+      {
+        "field": "section",
+        "value": "assets",
+        "when": {
+          "label_regex": "(?i)^assets$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "liabilities",
+        "when": {
+          "label_regex": "(?i)^liabilities$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "equity",
+        "when": {
+          "label_regex": "(?i)^equity$"
+        }
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "(?i)^total assets$"
+        },
+        "fields": {
+          "total_assets": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "(?i)^total liabilities$"
+        },
+        "fields": {
+          "total_liabilities": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "(?i)^total equity$"
+        },
+        "fields": {
+          "total_equity": "amount"
+        },
+        "foots": "rollup"
+      },
+      {
+        "name": "totals",
+        "when": {
+          "label_regex": "(?i)^total liabilities and equity$"
+        },
+        "fields": {
+          "total_liabilities_and_equity": "amount"
+        },
+        "foots": "rollup"
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "subtotal",
+        "label_regex": "(?i)^total",
+        "sums": "rollup",
+        "fields": [
+          "amount"
+        ]
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "subtotal",
+        "when": {
+          "label_regex": "(?i)^total\\b"
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "any": [
+            {
+              "field": "amount",
+              "op": "empty"
+            },
+            {
+              "label_regex": "(?i)^accrual"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

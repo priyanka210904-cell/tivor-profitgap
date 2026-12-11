@@ -1,0 +1,3370 @@
+{
+ "controls": {
+  "conversion": {
+   "converted": {
+    "INR": "21651854.00",
+    "USD": "70241022.00"
+   },
+   "converted_total": "91892876.00",
+   "rates": {
+    "USD": "83.25"
+   },
+   "rates_printed": {
+    "USD": "83.25"
+   },
+   "to": "INR"
+  },
+  "printed_grand_total": {
+   "INR": "21651854.00",
+   "USD": "843736.00"
+  }
+ },
+ "coverage": {
+  "money_tokens": 144,
+  "money_tokens_assigned": 144,
+  "skipped": [],
+  "tables_assigned": 1,
+  "tables_found": 1
+ },
+ "currency": "INR",
+ "doc": "export_sales_register_FY23-24_to_FY26-27Q1.csv",
+ "doc_type": "sales_register",
+ "file_id": "F6",
+ "file_sha256": "3c30457f31ab105331ba0149daf87eb8691419d91cf8a323aa192ce8a662bb5f",
+ "flags": [],
+ "job_id": "00000000-0000-4000-8000-0000000000a2",
+ "locale_used": {
+  "country": "IN",
+  "date_order": "DMY",
+  "decimal": ".",
+  "fy_start": "04-01",
+  "grouping": "3-2"
+ },
+ "minor_per_major": 100,
+ "reader": {
+  "engine": "sample-in-standin",
+  "engine_version": "1",
+  "model_self_report": null,
+  "recipe": null,
+  "role": "A",
+  "route": "cells",
+  "session_ref": null
+ },
+ "records": [
+  {
+   "amount": "4680.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-04-04",
+   "flags": [],
+   "invoice_no": "EX/2001",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 2
+   },
+   "printed": {
+    "amount": "4,680.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "04-04-2023",
+    "invoice_no": "EX/2001"
+   },
+   "record_id": "F6-R0001",
+   "seq": 1,
+   "units_from_text": null
+  },
+  {
+   "amount": "390226.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2023-04-05",
+   "flags": [],
+   "invoice_no": "EX/2002",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 3
+   },
+   "printed": {
+    "amount": "3,90,226.00",
+    "customer": "Coastal Retail LLP",
+    "date": "05-04-2023",
+    "invoice_no": "EX/2002"
+   },
+   "record_id": "F6-R0002",
+   "seq": 2,
+   "units_from_text": null
+  },
+  {
+   "amount": "9476.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-04-07",
+   "flags": [],
+   "invoice_no": "EX/2003",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 4
+   },
+   "printed": {
+    "amount": "9,476.00",
+    "customer": "Harbor Foods Inc",
+    "date": "07-04-2023",
+    "invoice_no": "EX/2003"
+   },
+   "record_id": "F6-R0003",
+   "seq": 3,
+   "units_from_text": null
+  },
+  {
+   "amount": "378496.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-04-14",
+   "flags": [],
+   "invoice_no": "EX/2004",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 5
+   },
+   "printed": {
+    "amount": "3,78,496.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "14-04-2023",
+    "invoice_no": "EX/2004"
+   },
+   "record_id": "F6-R0004",
+   "seq": 4,
+   "units_from_text": null
+  },
+  {
+   "amount": "5646.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-05-23",
+   "flags": [],
+   "invoice_no": "EX/2005",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 6
+   },
+   "printed": {
+    "amount": "5,646.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "23-05-2023",
+    "invoice_no": "EX/2005"
+   },
+   "record_id": "F6-R0005",
+   "seq": 5,
+   "units_from_text": null
+  },
+  {
+   "amount": "9625.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-05-24",
+   "flags": [],
+   "invoice_no": "EX/2006",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 7
+   },
+   "printed": {
+    "amount": "9,625.00",
+    "customer": "Harbor Foods Inc",
+    "date": "24-05-2023",
+    "invoice_no": "EX/2006"
+   },
+   "record_id": "F6-R0006",
+   "seq": 6,
+   "units_from_text": null
+  },
+  {
+   "amount": "344410.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-05-24",
+   "flags": [],
+   "invoice_no": "EX/2007",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 8
+   },
+   "printed": {
+    "amount": "3,44,410.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "24-05-2023",
+    "invoice_no": "EX/2007"
+   },
+   "record_id": "F6-R0007",
+   "seq": 7,
+   "units_from_text": null
+  },
+  {
+   "amount": "495015.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-06-06",
+   "flags": [],
+   "invoice_no": "EX/2008",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 9
+   },
+   "printed": {
+    "amount": "4,95,015.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "06-06-2023",
+    "invoice_no": "EX/2008"
+   },
+   "record_id": "F6-R0008",
+   "seq": 8,
+   "units_from_text": null
+  },
+  {
+   "amount": "8283.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-06-12",
+   "flags": [],
+   "invoice_no": "EX/2009",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 10
+   },
+   "printed": {
+    "amount": "8,283.00",
+    "customer": "Harbor Foods Inc",
+    "date": "12-06-2023",
+    "invoice_no": "EX/2009"
+   },
+   "record_id": "F6-R0009",
+   "seq": 9,
+   "units_from_text": null
+  },
+  {
+   "amount": "261543.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2023-06-23",
+   "flags": [],
+   "invoice_no": "EX/2010",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 11
+   },
+   "printed": {
+    "amount": "2,61,543.00",
+    "customer": "Coastal Retail LLP",
+    "date": "23-06-2023",
+    "invoice_no": "EX/2010"
+   },
+   "record_id": "F6-R0010",
+   "seq": 10,
+   "units_from_text": null
+  },
+  {
+   "amount": "4422.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-06-24",
+   "flags": [],
+   "invoice_no": "EX/2011",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 12
+   },
+   "printed": {
+    "amount": "4,422.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "24-06-2023",
+    "invoice_no": "EX/2011"
+   },
+   "record_id": "F6-R0011",
+   "seq": 11,
+   "units_from_text": null
+  },
+  {
+   "amount": "451976.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-07-05",
+   "flags": [],
+   "invoice_no": "EX/2012",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 13
+   },
+   "printed": {
+    "amount": "4,51,976.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "05-07-2023",
+    "invoice_no": "EX/2012"
+   },
+   "record_id": "F6-R0012",
+   "seq": 12,
+   "units_from_text": null
+  },
+  {
+   "amount": "10396.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-07-13",
+   "flags": [],
+   "invoice_no": "EX/2013",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 14
+   },
+   "printed": {
+    "amount": "10,396.00",
+    "customer": "Harbor Foods Inc",
+    "date": "13-07-2023",
+    "invoice_no": "EX/2013"
+   },
+   "record_id": "F6-R0013",
+   "seq": 13,
+   "units_from_text": null
+  },
+  {
+   "amount": "4542.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-07-15",
+   "flags": [],
+   "invoice_no": "EX/2014",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 15
+   },
+   "printed": {
+    "amount": "4,542.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "15-07-2023",
+    "invoice_no": "EX/2014"
+   },
+   "record_id": "F6-R0014",
+   "seq": 14,
+   "units_from_text": null
+  },
+  {
+   "amount": "318945.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-08-03",
+   "flags": [],
+   "invoice_no": "EX/2015",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 16
+   },
+   "printed": {
+    "amount": "3,18,945.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "03-08-2023",
+    "invoice_no": "EX/2015"
+   },
+   "record_id": "F6-R0015",
+   "seq": 15,
+   "units_from_text": null
+  },
+  {
+   "amount": "303707.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2023-08-09",
+   "flags": [],
+   "invoice_no": "EX/2016",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 17
+   },
+   "printed": {
+    "amount": "3,03,707.00",
+    "customer": "Coastal Retail LLP",
+    "date": "09-08-2023",
+    "invoice_no": "EX/2016"
+   },
+   "record_id": "F6-R0016",
+   "seq": 16,
+   "units_from_text": null
+  },
+  {
+   "amount": "10277.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-08-19",
+   "flags": [],
+   "invoice_no": "EX/2017",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 18
+   },
+   "printed": {
+    "amount": "10,277.00",
+    "customer": "Harbor Foods Inc",
+    "date": "19-08-2023",
+    "invoice_no": "EX/2017"
+   },
+   "record_id": "F6-R0017",
+   "seq": 17,
+   "units_from_text": null
+  },
+  {
+   "amount": "5970.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-08-22",
+   "flags": [],
+   "invoice_no": "EX/2018",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 19
+   },
+   "printed": {
+    "amount": "5,970.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "22-08-2023",
+    "invoice_no": "EX/2018"
+   },
+   "record_id": "F6-R0018",
+   "seq": 18,
+   "units_from_text": null
+  },
+  {
+   "amount": "4134.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-09-08",
+   "flags": [],
+   "invoice_no": "EX/2019",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 20
+   },
+   "printed": {
+    "amount": "4,134.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "08-09-2023",
+    "invoice_no": "EX/2019"
+   },
+   "record_id": "F6-R0019",
+   "seq": 19,
+   "units_from_text": null
+  },
+  {
+   "amount": "352452.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-09-09",
+   "flags": [],
+   "invoice_no": "EX/2020",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 21
+   },
+   "printed": {
+    "amount": "3,52,452.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "09-09-2023",
+    "invoice_no": "EX/2020"
+   },
+   "record_id": "F6-R0020",
+   "seq": 20,
+   "units_from_text": null
+  },
+  {
+   "amount": "9521.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-09-13",
+   "flags": [],
+   "invoice_no": "EX/2021",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 22
+   },
+   "printed": {
+    "amount": "9,521.00",
+    "customer": "Harbor Foods Inc",
+    "date": "13-09-2023",
+    "invoice_no": "EX/2021"
+   },
+   "record_id": "F6-R0021",
+   "seq": 21,
+   "units_from_text": null
+  },
+  {
+   "amount": "4529.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-10-05",
+   "flags": [],
+   "invoice_no": "EX/2022",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 23
+   },
+   "printed": {
+    "amount": "4,529.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "05-10-2023",
+    "invoice_no": "EX/2022"
+   },
+   "record_id": "F6-R0022",
+   "seq": 22,
+   "units_from_text": null
+  },
+  {
+   "amount": "272037.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2023-10-12",
+   "flags": [],
+   "invoice_no": "EX/2023",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 24
+   },
+   "printed": {
+    "amount": "2,72,037.00",
+    "customer": "Coastal Retail LLP",
+    "date": "12-10-2023",
+    "invoice_no": "EX/2023"
+   },
+   "record_id": "F6-R0023",
+   "seq": 23,
+   "units_from_text": null
+  },
+  {
+   "amount": "11638.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-10-14",
+   "flags": [],
+   "invoice_no": "EX/2024",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 25
+   },
+   "printed": {
+    "amount": "11,638.00",
+    "customer": "Harbor Foods Inc",
+    "date": "14-10-2023",
+    "invoice_no": "EX/2024"
+   },
+   "record_id": "F6-R0024",
+   "seq": 24,
+   "units_from_text": null
+  },
+  {
+   "amount": "484361.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-10-21",
+   "flags": [],
+   "invoice_no": "EX/2025",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 26
+   },
+   "printed": {
+    "amount": "4,84,361.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "21-10-2023",
+    "invoice_no": "EX/2025"
+   },
+   "record_id": "F6-R0025",
+   "seq": 25,
+   "units_from_text": null
+  },
+  {
+   "amount": "5278.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-11-05",
+   "flags": [],
+   "invoice_no": "EX/2026",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 27
+   },
+   "printed": {
+    "amount": "5,278.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "05-11-2023",
+    "invoice_no": "EX/2026"
+   },
+   "record_id": "F6-R0026",
+   "seq": 26,
+   "units_from_text": null
+  },
+  {
+   "amount": "10284.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-11-21",
+   "flags": [],
+   "invoice_no": "EX/2027",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 28
+   },
+   "printed": {
+    "amount": "10,284.00",
+    "customer": "Harbor Foods Inc",
+    "date": "21-11-2023",
+    "invoice_no": "EX/2027"
+   },
+   "record_id": "F6-R0027",
+   "seq": 27,
+   "units_from_text": null
+  },
+  {
+   "amount": "371681.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-11-24",
+   "flags": [],
+   "invoice_no": "EX/2028",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 29
+   },
+   "printed": {
+    "amount": "3,71,681.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "24-11-2023",
+    "invoice_no": "EX/2028"
+   },
+   "record_id": "F6-R0028",
+   "seq": 28,
+   "units_from_text": null
+  },
+  {
+   "amount": "-264.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-11-27",
+   "flags": [],
+   "invoice_no": "CN/2001",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 30
+   },
+   "printed": {
+    "amount": "-264.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "27-11-2023",
+    "invoice_no": "CN/2001"
+   },
+   "record_id": "F6-R0029",
+   "seq": 29,
+   "units_from_text": null
+  },
+  {
+   "amount": "492355.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2023-12-04",
+   "flags": [],
+   "invoice_no": "EX/2029",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 31
+   },
+   "printed": {
+    "amount": "4,92,355.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "04-12-2023",
+    "invoice_no": "EX/2029"
+   },
+   "record_id": "F6-R0030",
+   "seq": 30,
+   "units_from_text": null
+  },
+  {
+   "amount": "4581.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2023-12-07",
+   "flags": [],
+   "invoice_no": "EX/2030",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 32
+   },
+   "printed": {
+    "amount": "4,581.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "07-12-2023",
+    "invoice_no": "EX/2030"
+   },
+   "record_id": "F6-R0031",
+   "seq": 31,
+   "units_from_text": null
+  },
+  {
+   "amount": "214060.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2023-12-14",
+   "flags": [],
+   "invoice_no": "EX/2031",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 33
+   },
+   "printed": {
+    "amount": "2,14,060.00",
+    "customer": "Coastal Retail LLP",
+    "date": "14-12-2023",
+    "invoice_no": "EX/2031"
+   },
+   "record_id": "F6-R0032",
+   "seq": 32,
+   "units_from_text": null
+  },
+  {
+   "amount": "10680.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2023-12-20",
+   "flags": [],
+   "invoice_no": "EX/2032",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 34
+   },
+   "printed": {
+    "amount": "10,680.00",
+    "customer": "Harbor Foods Inc",
+    "date": "20-12-2023",
+    "invoice_no": "EX/2032"
+   },
+   "record_id": "F6-R0033",
+   "seq": 33,
+   "units_from_text": null
+  },
+  {
+   "amount": "486138.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-01-16",
+   "flags": [],
+   "invoice_no": "EX/2033",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 35
+   },
+   "printed": {
+    "amount": "4,86,138.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "16-01-2024",
+    "invoice_no": "EX/2033"
+   },
+   "record_id": "F6-R0034",
+   "seq": 34,
+   "units_from_text": null
+  },
+  {
+   "amount": "11968.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-01-20",
+   "flags": [],
+   "invoice_no": "EX/2034",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 36
+   },
+   "printed": {
+    "amount": "11,968.00",
+    "customer": "Harbor Foods Inc",
+    "date": "20-01-2024",
+    "invoice_no": "EX/2034"
+   },
+   "record_id": "F6-R0035",
+   "seq": 35,
+   "units_from_text": null
+  },
+  {
+   "amount": "4415.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-01-20",
+   "flags": [],
+   "invoice_no": "EX/2035",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 37
+   },
+   "printed": {
+    "amount": "4,415.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "20-01-2024",
+    "invoice_no": "EX/2035"
+   },
+   "record_id": "F6-R0036",
+   "seq": 36,
+   "units_from_text": null
+  },
+  {
+   "amount": "12816.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-02-08",
+   "flags": [],
+   "invoice_no": "EX/2036",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 38
+   },
+   "printed": {
+    "amount": "12,816.00",
+    "customer": "Harbor Foods Inc",
+    "date": "08-02-2024",
+    "invoice_no": "EX/2036"
+   },
+   "record_id": "F6-R0037",
+   "seq": 37,
+   "units_from_text": null
+  },
+  {
+   "amount": "260765.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-02-16",
+   "flags": [],
+   "invoice_no": "EX/2037",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 39
+   },
+   "printed": {
+    "amount": "2,60,765.00",
+    "customer": "Coastal Retail LLP",
+    "date": "16-02-2024",
+    "invoice_no": "EX/2037"
+   },
+   "record_id": "F6-R0038",
+   "seq": 38,
+   "units_from_text": null
+  },
+  {
+   "amount": "4306.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-02-19",
+   "flags": [],
+   "invoice_no": "EX/2038",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 40
+   },
+   "printed": {
+    "amount": "4,306.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "19-02-2024",
+    "invoice_no": "EX/2038"
+   },
+   "record_id": "F6-R0039",
+   "seq": 39,
+   "units_from_text": null
+  },
+  {
+   "amount": "327049.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-02-24",
+   "flags": [],
+   "invoice_no": "EX/2039",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 41
+   },
+   "printed": {
+    "amount": "3,27,049.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "24-02-2024",
+    "invoice_no": "EX/2039"
+   },
+   "record_id": "F6-R0040",
+   "seq": 40,
+   "units_from_text": null
+  },
+  {
+   "amount": "-32559.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-02-26",
+   "flags": [],
+   "invoice_no": "CN/2002",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 42
+   },
+   "printed": {
+    "amount": "-32,559.00",
+    "customer": "Coastal Retail LLP",
+    "date": "26-02-2024",
+    "invoice_no": "CN/2002"
+   },
+   "record_id": "F6-R0041",
+   "seq": 41,
+   "units_from_text": null
+  },
+  {
+   "amount": "12458.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-03-03",
+   "flags": [],
+   "invoice_no": "EX/2040",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 43
+   },
+   "printed": {
+    "amount": "12,458.00",
+    "customer": "Harbor Foods Inc",
+    "date": "03-03-2024",
+    "invoice_no": "EX/2040"
+   },
+   "record_id": "F6-R0042",
+   "seq": 42,
+   "units_from_text": null
+  },
+  {
+   "amount": "5488.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-03-05",
+   "flags": [],
+   "invoice_no": "EX/2041",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 44
+   },
+   "printed": {
+    "amount": "5,488.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "05-03-2024",
+    "invoice_no": "EX/2041"
+   },
+   "record_id": "F6-R0043",
+   "seq": 43,
+   "units_from_text": null
+  },
+  {
+   "amount": "425057.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-03-15",
+   "flags": [],
+   "invoice_no": "EX/2042",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 45
+   },
+   "printed": {
+    "amount": "4,25,057.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "15-03-2024",
+    "invoice_no": "EX/2042"
+   },
+   "record_id": "F6-R0044",
+   "seq": 44,
+   "units_from_text": null
+  },
+  {
+   "amount": "4433.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-04-11",
+   "flags": [],
+   "invoice_no": "EX/2043",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 46
+   },
+   "printed": {
+    "amount": "4,433.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "11-04-2024",
+    "invoice_no": "EX/2043"
+   },
+   "record_id": "F6-R0045",
+   "seq": 45,
+   "units_from_text": null
+  },
+  {
+   "amount": "366817.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-04-13",
+   "flags": [],
+   "invoice_no": "EX/2044",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 47
+   },
+   "printed": {
+    "amount": "3,66,817.00",
+    "customer": "Coastal Retail LLP",
+    "date": "13-04-2024",
+    "invoice_no": "EX/2044"
+   },
+   "record_id": "F6-R0046",
+   "seq": 46,
+   "units_from_text": null
+  },
+  {
+   "amount": "12728.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-04-22",
+   "flags": [],
+   "invoice_no": "EX/2045",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 48
+   },
+   "printed": {
+    "amount": "12,728.00",
+    "customer": "Harbor Foods Inc",
+    "date": "22-04-2024",
+    "invoice_no": "EX/2045"
+   },
+   "record_id": "F6-R0047",
+   "seq": 47,
+   "units_from_text": null
+  },
+  {
+   "amount": "421001.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-04-22",
+   "flags": [],
+   "invoice_no": "EX/2046",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 49
+   },
+   "printed": {
+    "amount": "4,21,001.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "22-04-2024",
+    "invoice_no": "EX/2046"
+   },
+   "record_id": "F6-R0048",
+   "seq": 48,
+   "units_from_text": null
+  },
+  {
+   "amount": "12385.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-05-09",
+   "flags": [],
+   "invoice_no": "EX/2047",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 50
+   },
+   "printed": {
+    "amount": "12,385.00",
+    "customer": "Harbor Foods Inc",
+    "date": "09-05-2024",
+    "invoice_no": "EX/2047"
+   },
+   "record_id": "F6-R0049",
+   "seq": 49,
+   "units_from_text": null
+  },
+  {
+   "amount": "348026.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-05-09",
+   "flags": [],
+   "invoice_no": "EX/2048",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 51
+   },
+   "printed": {
+    "amount": "3,48,026.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "09-05-2024",
+    "invoice_no": "EX/2048"
+   },
+   "record_id": "F6-R0050",
+   "seq": 50,
+   "units_from_text": null
+  },
+  {
+   "amount": "4588.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-05-19",
+   "flags": [],
+   "invoice_no": "EX/2049",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 52
+   },
+   "printed": {
+    "amount": "4,588.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "19-05-2024",
+    "invoice_no": "EX/2049"
+   },
+   "record_id": "F6-R0051",
+   "seq": 51,
+   "units_from_text": null
+  },
+  {
+   "amount": "313246.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-06-03",
+   "flags": [],
+   "invoice_no": "EX/2050",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 53
+   },
+   "printed": {
+    "amount": "3,13,246.00",
+    "customer": "Coastal Retail LLP",
+    "date": "03-06-2024",
+    "invoice_no": "EX/2050"
+   },
+   "record_id": "F6-R0052",
+   "seq": 52,
+   "units_from_text": null
+  },
+  {
+   "amount": "13089.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-06-04",
+   "flags": [],
+   "invoice_no": "EX/2051",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 54
+   },
+   "printed": {
+    "amount": "13,089.00",
+    "customer": "Harbor Foods Inc",
+    "date": "04-06-2024",
+    "invoice_no": "EX/2051"
+   },
+   "record_id": "F6-R0053",
+   "seq": 53,
+   "units_from_text": null
+  },
+  {
+   "amount": "4749.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-06-07",
+   "flags": [],
+   "invoice_no": "EX/2052",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 55
+   },
+   "printed": {
+    "amount": "4,749.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "07-06-2024",
+    "invoice_no": "EX/2052"
+   },
+   "record_id": "F6-R0054",
+   "seq": 54,
+   "units_from_text": null
+  },
+  {
+   "amount": "394924.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-06-10",
+   "flags": [],
+   "invoice_no": "EX/2053",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 56
+   },
+   "printed": {
+    "amount": "3,94,924.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "10-06-2024",
+    "invoice_no": "EX/2053"
+   },
+   "record_id": "F6-R0055",
+   "seq": 55,
+   "units_from_text": null
+  },
+  {
+   "amount": "428804.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-07-10",
+   "flags": [],
+   "invoice_no": "EX/2054",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 57
+   },
+   "printed": {
+    "amount": "4,28,804.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "10-07-2024",
+    "invoice_no": "EX/2054"
+   },
+   "record_id": "F6-R0056",
+   "seq": 56,
+   "units_from_text": null
+  },
+  {
+   "amount": "13439.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-07-11",
+   "flags": [],
+   "invoice_no": "EX/2055",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 58
+   },
+   "printed": {
+    "amount": "13,439.00",
+    "customer": "Harbor Foods Inc",
+    "date": "11-07-2024",
+    "invoice_no": "EX/2055"
+   },
+   "record_id": "F6-R0057",
+   "seq": 57,
+   "units_from_text": null
+  },
+  {
+   "amount": "4568.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-07-25",
+   "flags": [],
+   "invoice_no": "EX/2056",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 59
+   },
+   "printed": {
+    "amount": "4,568.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "25-07-2024",
+    "invoice_no": "EX/2056"
+   },
+   "record_id": "F6-R0058",
+   "seq": 58,
+   "units_from_text": null
+  },
+  {
+   "amount": "15184.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-08-16",
+   "flags": [],
+   "invoice_no": "EX/2057",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 60
+   },
+   "printed": {
+    "amount": "15,184.00",
+    "customer": "Harbor Foods Inc",
+    "date": "16-08-2024",
+    "invoice_no": "EX/2057"
+   },
+   "record_id": "F6-R0059",
+   "seq": 59,
+   "units_from_text": null
+  },
+  {
+   "amount": "5403.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-08-16",
+   "flags": [],
+   "invoice_no": "EX/2058",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 61
+   },
+   "printed": {
+    "amount": "5,403.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "16-08-2024",
+    "invoice_no": "EX/2058"
+   },
+   "record_id": "F6-R0060",
+   "seq": 60,
+   "units_from_text": null
+  },
+  {
+   "amount": "430824.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-08-17",
+   "flags": [],
+   "invoice_no": "EX/2059",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 62
+   },
+   "printed": {
+    "amount": "4,30,824.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "17-08-2024",
+    "invoice_no": "EX/2059"
+   },
+   "record_id": "F6-R0061",
+   "seq": 61,
+   "units_from_text": null
+  },
+  {
+   "amount": "295796.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-08-23",
+   "flags": [],
+   "invoice_no": "EX/2060",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 63
+   },
+   "printed": {
+    "amount": "2,95,796.00",
+    "customer": "Coastal Retail LLP",
+    "date": "23-08-2024",
+    "invoice_no": "EX/2060"
+   },
+   "record_id": "F6-R0062",
+   "seq": 62,
+   "units_from_text": null
+  },
+  {
+   "amount": "5824.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-09-05",
+   "flags": [],
+   "invoice_no": "EX/2061",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 64
+   },
+   "printed": {
+    "amount": "5,824.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "05-09-2024",
+    "invoice_no": "EX/2061"
+   },
+   "record_id": "F6-R0063",
+   "seq": 63,
+   "units_from_text": null
+  },
+  {
+   "amount": "14990.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-09-18",
+   "flags": [],
+   "invoice_no": "EX/2062",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 65
+   },
+   "printed": {
+    "amount": "14,990.00",
+    "customer": "Harbor Foods Inc",
+    "date": "18-09-2024",
+    "invoice_no": "EX/2062"
+   },
+   "record_id": "F6-R0064",
+   "seq": 64,
+   "units_from_text": null
+  },
+  {
+   "amount": "447412.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-09-18",
+   "flags": [],
+   "invoice_no": "EX/2063",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 66
+   },
+   "printed": {
+    "amount": "4,47,412.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "18-09-2024",
+    "invoice_no": "EX/2063"
+   },
+   "record_id": "F6-R0065",
+   "seq": 65,
+   "units_from_text": null
+  },
+  {
+   "amount": "16408.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-10-12",
+   "flags": [],
+   "invoice_no": "EX/2064",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 67
+   },
+   "printed": {
+    "amount": "16,408.00",
+    "customer": "Harbor Foods Inc",
+    "date": "12-10-2024",
+    "invoice_no": "EX/2064"
+   },
+   "record_id": "F6-R0066",
+   "seq": 66,
+   "units_from_text": null
+  },
+  {
+   "amount": "312305.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-10-13",
+   "flags": [],
+   "invoice_no": "EX/2065",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 68
+   },
+   "printed": {
+    "amount": "3,12,305.00",
+    "customer": "Coastal Retail LLP",
+    "date": "13-10-2024",
+    "invoice_no": "EX/2065"
+   },
+   "record_id": "F6-R0067",
+   "seq": 67,
+   "units_from_text": null
+  },
+  {
+   "amount": "400885.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-10-20",
+   "flags": [],
+   "invoice_no": "EX/2066",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 69
+   },
+   "printed": {
+    "amount": "4,00,885.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "20-10-2024",
+    "invoice_no": "EX/2066"
+   },
+   "record_id": "F6-R0068",
+   "seq": 68,
+   "units_from_text": null
+  },
+  {
+   "amount": "4858.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-10-24",
+   "flags": [],
+   "invoice_no": "EX/2067",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 70
+   },
+   "printed": {
+    "amount": "4,858.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "24-10-2024",
+    "invoice_no": "EX/2067"
+   },
+   "record_id": "F6-R0069",
+   "seq": 69,
+   "units_from_text": null
+  },
+  {
+   "amount": "376582.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-11-13",
+   "flags": [],
+   "invoice_no": "EX/2068",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 71
+   },
+   "printed": {
+    "amount": "3,76,582.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "13-11-2024",
+    "invoice_no": "EX/2068"
+   },
+   "record_id": "F6-R0070",
+   "seq": 70,
+   "units_from_text": null
+  },
+  {
+   "amount": "5173.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-11-17",
+   "flags": [],
+   "invoice_no": "EX/2069",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 72
+   },
+   "printed": {
+    "amount": "5,173.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "17-11-2024",
+    "invoice_no": "EX/2069"
+   },
+   "record_id": "F6-R0071",
+   "seq": 71,
+   "units_from_text": null
+  },
+  {
+   "amount": "14684.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-11-21",
+   "flags": [],
+   "invoice_no": "EX/2070",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 73
+   },
+   "printed": {
+    "amount": "14,684.00",
+    "customer": "Harbor Foods Inc",
+    "date": "21-11-2024",
+    "invoice_no": "EX/2070"
+   },
+   "record_id": "F6-R0072",
+   "seq": 72,
+   "units_from_text": null
+  },
+  {
+   "amount": "-351.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-11-27",
+   "flags": [],
+   "invoice_no": "CN/2003",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 74
+   },
+   "printed": {
+    "amount": "-351.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "27-11-2024",
+    "invoice_no": "CN/2003"
+   },
+   "record_id": "F6-R0073",
+   "seq": 73,
+   "units_from_text": null
+  },
+  {
+   "amount": "425309.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2024-12-05",
+   "flags": [],
+   "invoice_no": "EX/2071",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 75
+   },
+   "printed": {
+    "amount": "4,25,309.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "05-12-2024",
+    "invoice_no": "EX/2071"
+   },
+   "record_id": "F6-R0074",
+   "seq": 74,
+   "units_from_text": null
+  },
+  {
+   "amount": "339257.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2024-12-14",
+   "flags": [],
+   "invoice_no": "EX/2072",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 76
+   },
+   "printed": {
+    "amount": "3,39,257.00",
+    "customer": "Coastal Retail LLP",
+    "date": "14-12-2024",
+    "invoice_no": "EX/2072"
+   },
+   "record_id": "F6-R0075",
+   "seq": 75,
+   "units_from_text": null
+  },
+  {
+   "amount": "16910.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2024-12-18",
+   "flags": [],
+   "invoice_no": "EX/2073",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 77
+   },
+   "printed": {
+    "amount": "16,910.00",
+    "customer": "Harbor Foods Inc",
+    "date": "18-12-2024",
+    "invoice_no": "EX/2073"
+   },
+   "record_id": "F6-R0076",
+   "seq": 76,
+   "units_from_text": null
+  },
+  {
+   "amount": "4647.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2024-12-19",
+   "flags": [],
+   "invoice_no": "EX/2074",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 78
+   },
+   "printed": {
+    "amount": "4,647.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "19-12-2024",
+    "invoice_no": "EX/2074"
+   },
+   "record_id": "F6-R0077",
+   "seq": 77,
+   "units_from_text": null
+  },
+  {
+   "amount": "17546.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-01-07",
+   "flags": [],
+   "invoice_no": "EX/2075",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 79
+   },
+   "printed": {
+    "amount": "17,546.00",
+    "customer": "Harbor Foods Inc",
+    "date": "07-01-2025",
+    "invoice_no": "EX/2075"
+   },
+   "record_id": "F6-R0078",
+   "seq": 78,
+   "units_from_text": null
+  },
+  {
+   "amount": "4947.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-01-09",
+   "flags": [],
+   "invoice_no": "EX/2076",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 80
+   },
+   "printed": {
+    "amount": "4,947.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "09-01-2025",
+    "invoice_no": "EX/2076"
+   },
+   "record_id": "F6-R0079",
+   "seq": 79,
+   "units_from_text": null
+  },
+  {
+   "amount": "392110.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-01-22",
+   "flags": [],
+   "invoice_no": "EX/2077",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 81
+   },
+   "printed": {
+    "amount": "3,92,110.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "22-01-2025",
+    "invoice_no": "EX/2077"
+   },
+   "record_id": "F6-R0080",
+   "seq": 80,
+   "units_from_text": null
+  },
+  {
+   "amount": "270900.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-02-07",
+   "flags": [],
+   "invoice_no": "EX/2078",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 82
+   },
+   "printed": {
+    "amount": "2,70,900.00",
+    "customer": "Coastal Retail LLP",
+    "date": "07-02-2025",
+    "invoice_no": "EX/2078"
+   },
+   "record_id": "F6-R0081",
+   "seq": 81,
+   "units_from_text": null
+  },
+  {
+   "amount": "16269.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-02-09",
+   "flags": [],
+   "invoice_no": "EX/2079",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 83
+   },
+   "printed": {
+    "amount": "16,269.00",
+    "customer": "Harbor Foods Inc",
+    "date": "09-02-2025",
+    "invoice_no": "EX/2079"
+   },
+   "record_id": "F6-R0082",
+   "seq": 82,
+   "units_from_text": null
+  },
+  {
+   "amount": "4667.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-02-12",
+   "flags": [],
+   "invoice_no": "EX/2080",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 84
+   },
+   "printed": {
+    "amount": "4,667.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "12-02-2025",
+    "invoice_no": "EX/2080"
+   },
+   "record_id": "F6-R0083",
+   "seq": 83,
+   "units_from_text": null
+  },
+  {
+   "amount": "381737.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-02-19",
+   "flags": [],
+   "invoice_no": "EX/2081",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 85
+   },
+   "printed": {
+    "amount": "3,81,737.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "19-02-2025",
+    "invoice_no": "EX/2081"
+   },
+   "record_id": "F6-R0084",
+   "seq": 84,
+   "units_from_text": null
+  },
+  {
+   "amount": "-50039.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-02-26",
+   "flags": [],
+   "invoice_no": "CN/2004",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 86
+   },
+   "printed": {
+    "amount": "-50,039.00",
+    "customer": "Coastal Retail LLP",
+    "date": "26-02-2025",
+    "invoice_no": "CN/2004"
+   },
+   "record_id": "F6-R0085",
+   "seq": 85,
+   "units_from_text": null
+  },
+  {
+   "amount": "4441.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-03-09",
+   "flags": [],
+   "invoice_no": "EX/2082",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 87
+   },
+   "printed": {
+    "amount": "4,441.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "09-03-2025",
+    "invoice_no": "EX/2082"
+   },
+   "record_id": "F6-R0086",
+   "seq": 86,
+   "units_from_text": null
+  },
+  {
+   "amount": "16458.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-03-21",
+   "flags": [],
+   "invoice_no": "EX/2083",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 88
+   },
+   "printed": {
+    "amount": "16,458.00",
+    "customer": "Harbor Foods Inc",
+    "date": "21-03-2025",
+    "invoice_no": "EX/2083"
+   },
+   "record_id": "F6-R0087",
+   "seq": 87,
+   "units_from_text": null
+  },
+  {
+   "amount": "354705.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-03-24",
+   "flags": [],
+   "invoice_no": "EX/2084",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 89
+   },
+   "printed": {
+    "amount": "3,54,705.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "24-03-2025",
+    "invoice_no": "EX/2084"
+   },
+   "record_id": "F6-R0088",
+   "seq": 88,
+   "units_from_text": null
+  },
+  {
+   "amount": "432547.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-04-05",
+   "flags": [],
+   "invoice_no": "EX/2085",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 90
+   },
+   "printed": {
+    "amount": "4,32,547.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "05-04-2025",
+    "invoice_no": "EX/2085"
+   },
+   "record_id": "F6-R0089",
+   "seq": 89,
+   "units_from_text": null
+  },
+  {
+   "amount": "4657.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-04-09",
+   "flags": [],
+   "invoice_no": "EX/2086",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 91
+   },
+   "printed": {
+    "amount": "4,657.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "09-04-2025",
+    "invoice_no": "EX/2086"
+   },
+   "record_id": "F6-R0090",
+   "seq": 90,
+   "units_from_text": null
+  },
+  {
+   "amount": "252003.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-04-17",
+   "flags": [],
+   "invoice_no": "EX/2087",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 92
+   },
+   "printed": {
+    "amount": "2,52,003.00",
+    "customer": "Coastal Retail LLP",
+    "date": "17-04-2025",
+    "invoice_no": "EX/2087"
+   },
+   "record_id": "F6-R0091",
+   "seq": 91,
+   "units_from_text": null
+  },
+  {
+   "amount": "18002.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-04-18",
+   "flags": [],
+   "invoice_no": "EX/2088",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 93
+   },
+   "printed": {
+    "amount": "18,002.00",
+    "customer": "Harbor Foods Inc",
+    "date": "18-04-2025",
+    "invoice_no": "EX/2088"
+   },
+   "record_id": "F6-R0092",
+   "seq": 92,
+   "units_from_text": null
+  },
+  {
+   "amount": "18504.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-05-03",
+   "flags": [],
+   "invoice_no": "EX/2089",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 94
+   },
+   "printed": {
+    "amount": "18,504.00",
+    "customer": "Harbor Foods Inc",
+    "date": "03-05-2025",
+    "invoice_no": "EX/2089"
+   },
+   "record_id": "F6-R0093",
+   "seq": 93,
+   "units_from_text": null
+  },
+  {
+   "amount": "4083.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-05-10",
+   "flags": [],
+   "invoice_no": "EX/2090",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 95
+   },
+   "printed": {
+    "amount": "4,083.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "10-05-2025",
+    "invoice_no": "EX/2090"
+   },
+   "record_id": "F6-R0094",
+   "seq": 94,
+   "units_from_text": null
+  },
+  {
+   "amount": "449137.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-05-23",
+   "flags": [],
+   "invoice_no": "EX/2091",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 96
+   },
+   "printed": {
+    "amount": "4,49,137.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "23-05-2025",
+    "invoice_no": "EX/2091"
+   },
+   "record_id": "F6-R0095",
+   "seq": 95,
+   "units_from_text": null
+  },
+  {
+   "amount": "4961.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-06-16",
+   "flags": [],
+   "invoice_no": "EX/2092",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 97
+   },
+   "printed": {
+    "amount": "4,961.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "16-06-2025",
+    "invoice_no": "EX/2092"
+   },
+   "record_id": "F6-R0096",
+   "seq": 96,
+   "units_from_text": null
+  },
+  {
+   "amount": "18557.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-06-18",
+   "flags": [],
+   "invoice_no": "EX/2093",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 98
+   },
+   "printed": {
+    "amount": "18,557.00",
+    "customer": "Harbor Foods Inc",
+    "date": "18-06-2025",
+    "invoice_no": "EX/2093"
+   },
+   "record_id": "F6-R0097",
+   "seq": 97,
+   "units_from_text": null
+  },
+  {
+   "amount": "408603.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-06-21",
+   "flags": [],
+   "invoice_no": "EX/2094",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 99
+   },
+   "printed": {
+    "amount": "4,08,603.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "21-06-2025",
+    "invoice_no": "EX/2094"
+   },
+   "record_id": "F6-R0098",
+   "seq": 98,
+   "units_from_text": null
+  },
+  {
+   "amount": "387508.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-06-25",
+   "flags": [],
+   "invoice_no": "EX/2095",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 100
+   },
+   "printed": {
+    "amount": "3,87,508.00",
+    "customer": "Coastal Retail LLP",
+    "date": "25-06-2025",
+    "invoice_no": "EX/2095"
+   },
+   "record_id": "F6-R0099",
+   "seq": 99,
+   "units_from_text": null
+  },
+  {
+   "amount": "442168.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-07-10",
+   "flags": [],
+   "invoice_no": "EX/2096",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 101
+   },
+   "printed": {
+    "amount": "4,42,168.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "10-07-2025",
+    "invoice_no": "EX/2096"
+   },
+   "record_id": "F6-R0100",
+   "seq": 100,
+   "units_from_text": null
+  },
+  {
+   "amount": "21551.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-07-11",
+   "flags": [],
+   "invoice_no": "EX/2097",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 102
+   },
+   "printed": {
+    "amount": "21,551.00",
+    "customer": "Harbor Foods Inc",
+    "date": "11-07-2025",
+    "invoice_no": "EX/2097"
+   },
+   "record_id": "F6-R0101",
+   "seq": 101,
+   "units_from_text": null
+  },
+  {
+   "amount": "5902.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-07-16",
+   "flags": [],
+   "invoice_no": "EX/2098",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 103
+   },
+   "printed": {
+    "amount": "5,902.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "16-07-2025",
+    "invoice_no": "EX/2098"
+   },
+   "record_id": "F6-R0102",
+   "seq": 102,
+   "units_from_text": null
+  },
+  {
+   "amount": "5692.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-08-04",
+   "flags": [],
+   "invoice_no": "EX/2099",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 104
+   },
+   "printed": {
+    "amount": "5,692.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "04-08-2025",
+    "invoice_no": "EX/2099"
+   },
+   "record_id": "F6-R0103",
+   "seq": 103,
+   "units_from_text": null
+  },
+  {
+   "amount": "446787.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-08-10",
+   "flags": [],
+   "invoice_no": "EX/2100",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 105
+   },
+   "printed": {
+    "amount": "4,46,787.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "10-08-2025",
+    "invoice_no": "EX/2100"
+   },
+   "record_id": "F6-R0104",
+   "seq": 104,
+   "units_from_text": null
+  },
+  {
+   "amount": "287553.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-08-15",
+   "flags": [],
+   "invoice_no": "EX/2101",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 106
+   },
+   "printed": {
+    "amount": "2,87,553.00",
+    "customer": "Coastal Retail LLP",
+    "date": "15-08-2025",
+    "invoice_no": "EX/2101"
+   },
+   "record_id": "F6-R0105",
+   "seq": 105,
+   "units_from_text": null
+  },
+  {
+   "amount": "21989.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-08-15",
+   "flags": [],
+   "invoice_no": "EX/2102",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 107
+   },
+   "printed": {
+    "amount": "21,989.00",
+    "customer": "Harbor Foods Inc",
+    "date": "15-08-2025",
+    "invoice_no": "EX/2102"
+   },
+   "record_id": "F6-R0106",
+   "seq": 106,
+   "units_from_text": null
+  },
+  {
+   "amount": "466989.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-09-18",
+   "flags": [],
+   "invoice_no": "EX/2103",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 108
+   },
+   "printed": {
+    "amount": "4,66,989.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "18-09-2025",
+    "invoice_no": "EX/2103"
+   },
+   "record_id": "F6-R0107",
+   "seq": 107,
+   "units_from_text": null
+  },
+  {
+   "amount": "20802.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-09-20",
+   "flags": [],
+   "invoice_no": "EX/2104",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 109
+   },
+   "printed": {
+    "amount": "20,802.00",
+    "customer": "Harbor Foods Inc",
+    "date": "20-09-2025",
+    "invoice_no": "EX/2104"
+   },
+   "record_id": "F6-R0108",
+   "seq": 108,
+   "units_from_text": null
+  },
+  {
+   "amount": "5715.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-09-20",
+   "flags": [],
+   "invoice_no": "EX/2105",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 110
+   },
+   "printed": {
+    "amount": "5,715.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "20-09-2025",
+    "invoice_no": "EX/2105"
+   },
+   "record_id": "F6-R0109",
+   "seq": 109,
+   "units_from_text": null
+  },
+  {
+   "amount": "23222.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-10-03",
+   "flags": [],
+   "invoice_no": "EX/2106",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 111
+   },
+   "printed": {
+    "amount": "23,222.00",
+    "customer": "Harbor Foods Inc",
+    "date": "03-10-2025",
+    "invoice_no": "EX/2106"
+   },
+   "record_id": "F6-R0110",
+   "seq": 110,
+   "units_from_text": null
+  },
+  {
+   "amount": "5161.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-10-08",
+   "flags": [],
+   "invoice_no": "EX/2107",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 112
+   },
+   "printed": {
+    "amount": "5,161.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "08-10-2025",
+    "invoice_no": "EX/2107"
+   },
+   "record_id": "F6-R0111",
+   "seq": 111,
+   "units_from_text": null
+  },
+  {
+   "amount": "401528.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-10-13",
+   "flags": [],
+   "invoice_no": "EX/2108",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 113
+   },
+   "printed": {
+    "amount": "4,01,528.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "13-10-2025",
+    "invoice_no": "EX/2108"
+   },
+   "record_id": "F6-R0112",
+   "seq": 112,
+   "units_from_text": null
+  },
+  {
+   "amount": "225267.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-10-14",
+   "flags": [],
+   "invoice_no": "EX/2109",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 114
+   },
+   "printed": {
+    "amount": "2,25,267.00",
+    "customer": "Coastal Retail LLP",
+    "date": "14-10-2025",
+    "invoice_no": "EX/2109"
+   },
+   "record_id": "F6-R0113",
+   "seq": 113,
+   "units_from_text": null
+  },
+  {
+   "amount": "437318.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-11-09",
+   "flags": [],
+   "invoice_no": "EX/2110",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 115
+   },
+   "printed": {
+    "amount": "4,37,318.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "09-11-2025",
+    "invoice_no": "EX/2110"
+   },
+   "record_id": "F6-R0114",
+   "seq": 114,
+   "units_from_text": null
+  },
+  {
+   "amount": "22210.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-11-12",
+   "flags": [],
+   "invoice_no": "EX/2111",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 116
+   },
+   "printed": {
+    "amount": "22,210.00",
+    "customer": "Harbor Foods Inc",
+    "date": "12-11-2025",
+    "invoice_no": "EX/2111"
+   },
+   "record_id": "F6-R0115",
+   "seq": 115,
+   "units_from_text": null
+  },
+  {
+   "amount": "4342.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-11-25",
+   "flags": [],
+   "invoice_no": "EX/2112",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 117
+   },
+   "printed": {
+    "amount": "4,342.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "25-11-2025",
+    "invoice_no": "EX/2112"
+   },
+   "record_id": "F6-R0116",
+   "seq": 116,
+   "units_from_text": null
+  },
+  {
+   "amount": "-371.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-11-27",
+   "flags": [],
+   "invoice_no": "CN/2005",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 118
+   },
+   "printed": {
+    "amount": "-371.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "27-11-2025",
+    "invoice_no": "CN/2005"
+   },
+   "record_id": "F6-R0117",
+   "seq": 117,
+   "units_from_text": null
+  },
+  {
+   "amount": "396086.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2025-12-03",
+   "flags": [],
+   "invoice_no": "EX/2113",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 119
+   },
+   "printed": {
+    "amount": "3,96,086.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "03-12-2025",
+    "invoice_no": "EX/2113"
+   },
+   "record_id": "F6-R0118",
+   "seq": 118,
+   "units_from_text": null
+  },
+  {
+   "amount": "22262.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2025-12-04",
+   "flags": [],
+   "invoice_no": "EX/2114",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 120
+   },
+   "printed": {
+    "amount": "22,262.00",
+    "customer": "Harbor Foods Inc",
+    "date": "04-12-2025",
+    "invoice_no": "EX/2114"
+   },
+   "record_id": "F6-R0119",
+   "seq": 119,
+   "units_from_text": null
+  },
+  {
+   "amount": "230626.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2025-12-16",
+   "flags": [],
+   "invoice_no": "EX/2115",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 121
+   },
+   "printed": {
+    "amount": "2,30,626.00",
+    "customer": "Coastal Retail LLP",
+    "date": "16-12-2025",
+    "invoice_no": "EX/2115"
+   },
+   "record_id": "F6-R0120",
+   "seq": 120,
+   "units_from_text": null
+  },
+  {
+   "amount": "4614.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2025-12-23",
+   "flags": [],
+   "invoice_no": "EX/2116",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 122
+   },
+   "printed": {
+    "amount": "4,614.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "23-12-2025",
+    "invoice_no": "EX/2116"
+   },
+   "record_id": "F6-R0121",
+   "seq": 121,
+   "units_from_text": null
+  },
+  {
+   "amount": "27710.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-01-04",
+   "flags": [],
+   "invoice_no": "EX/2117",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 123
+   },
+   "printed": {
+    "amount": "27,710.00",
+    "customer": "Harbor Foods Inc",
+    "date": "04-01-2026",
+    "invoice_no": "EX/2117"
+   },
+   "record_id": "F6-R0122",
+   "seq": 122,
+   "units_from_text": null
+  },
+  {
+   "amount": "5204.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-01-15",
+   "flags": [],
+   "invoice_no": "EX/2118",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 124
+   },
+   "printed": {
+    "amount": "5,204.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "15-01-2026",
+    "invoice_no": "EX/2118"
+   },
+   "record_id": "F6-R0123",
+   "seq": 123,
+   "units_from_text": null
+  },
+  {
+   "amount": "388528.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-01-23",
+   "flags": [],
+   "invoice_no": "EX/2119",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 125
+   },
+   "printed": {
+    "amount": "3,88,528.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "23-01-2026",
+    "invoice_no": "EX/2119"
+   },
+   "record_id": "F6-R0124",
+   "seq": 124,
+   "units_from_text": null
+  },
+  {
+   "amount": "5759.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-02-11",
+   "flags": [],
+   "invoice_no": "EX/2120",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 126
+   },
+   "printed": {
+    "amount": "5,759.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "11-02-2026",
+    "invoice_no": "EX/2120"
+   },
+   "record_id": "F6-R0125",
+   "seq": 125,
+   "units_from_text": null
+  },
+  {
+   "amount": "337541.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2026-02-12",
+   "flags": [],
+   "invoice_no": "EX/2121",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 127
+   },
+   "printed": {
+    "amount": "3,37,541.00",
+    "customer": "Coastal Retail LLP",
+    "date": "12-02-2026",
+    "invoice_no": "EX/2121"
+   },
+   "record_id": "F6-R0126",
+   "seq": 126,
+   "units_from_text": null
+  },
+  {
+   "amount": "302039.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-02-21",
+   "flags": [],
+   "invoice_no": "EX/2122",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 128
+   },
+   "printed": {
+    "amount": "3,02,039.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "21-02-2026",
+    "invoice_no": "EX/2122"
+   },
+   "record_id": "F6-R0127",
+   "seq": 127,
+   "units_from_text": null
+  },
+  {
+   "amount": "26389.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-02-22",
+   "flags": [],
+   "invoice_no": "EX/2123",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 129
+   },
+   "printed": {
+    "amount": "26,389.00",
+    "customer": "Harbor Foods Inc",
+    "date": "22-02-2026",
+    "invoice_no": "EX/2123"
+   },
+   "record_id": "F6-R0128",
+   "seq": 128,
+   "units_from_text": null
+  },
+  {
+   "amount": "-43293.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2026-02-26",
+   "flags": [],
+   "invoice_no": "CN/2006",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 130
+   },
+   "printed": {
+    "amount": "-43,293.00",
+    "customer": "Coastal Retail LLP",
+    "date": "26-02-2026",
+    "invoice_no": "CN/2006"
+   },
+   "record_id": "F6-R0129",
+   "seq": 129,
+   "units_from_text": null
+  },
+  {
+   "amount": "4307.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-03-10",
+   "flags": [],
+   "invoice_no": "EX/2124",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 131
+   },
+   "printed": {
+    "amount": "4,307.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "10-03-2026",
+    "invoice_no": "EX/2124"
+   },
+   "record_id": "F6-R0130",
+   "seq": 130,
+   "units_from_text": null
+  },
+  {
+   "amount": "302122.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-03-14",
+   "flags": [],
+   "invoice_no": "EX/2125",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 132
+   },
+   "printed": {
+    "amount": "3,02,122.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "14-03-2026",
+    "invoice_no": "EX/2125"
+   },
+   "record_id": "F6-R0131",
+   "seq": 131,
+   "units_from_text": null
+  },
+  {
+   "amount": "24348.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-03-18",
+   "flags": [],
+   "invoice_no": "EX/2126",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 133
+   },
+   "printed": {
+    "amount": "24,348.00",
+    "customer": "Harbor Foods Inc",
+    "date": "18-03-2026",
+    "invoice_no": "EX/2126"
+   },
+   "record_id": "F6-R0132",
+   "seq": 132,
+   "units_from_text": null
+  },
+  {
+   "amount": "366544.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2026-04-08",
+   "flags": [],
+   "invoice_no": "EX/2127",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 134
+   },
+   "printed": {
+    "amount": "3,66,544.00",
+    "customer": "Coastal Retail LLP",
+    "date": "08-04-2026",
+    "invoice_no": "EX/2127"
+   },
+   "record_id": "F6-R0133",
+   "seq": 133,
+   "units_from_text": null
+  },
+  {
+   "amount": "4990.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-04-11",
+   "flags": [],
+   "invoice_no": "EX/2128",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 135
+   },
+   "printed": {
+    "amount": "4,990.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "11-04-2026",
+    "invoice_no": "EX/2128"
+   },
+   "record_id": "F6-R0134",
+   "seq": 134,
+   "units_from_text": null
+  },
+  {
+   "amount": "494232.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-04-19",
+   "flags": [],
+   "invoice_no": "EX/2129",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 136
+   },
+   "printed": {
+    "amount": "4,94,232.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "19-04-2026",
+    "invoice_no": "EX/2129"
+   },
+   "record_id": "F6-R0135",
+   "seq": 135,
+   "units_from_text": null
+  },
+  {
+   "amount": "29085.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-04-25",
+   "flags": [],
+   "invoice_no": "EX/2130",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 137
+   },
+   "printed": {
+    "amount": "29,085.00",
+    "customer": "Harbor Foods Inc",
+    "date": "25-04-2026",
+    "invoice_no": "EX/2130"
+   },
+   "record_id": "F6-R0136",
+   "seq": 136,
+   "units_from_text": null
+  },
+  {
+   "amount": "316873.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-05-11",
+   "flags": [],
+   "invoice_no": "EX/2131",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 138
+   },
+   "printed": {
+    "amount": "3,16,873.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "11-05-2026",
+    "invoice_no": "EX/2131"
+   },
+   "record_id": "F6-R0137",
+   "seq": 137,
+   "units_from_text": null
+  },
+  {
+   "amount": "4324.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-05-12",
+   "flags": [],
+   "invoice_no": "EX/2132",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 139
+   },
+   "printed": {
+    "amount": "4,324.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "12-05-2026",
+    "invoice_no": "EX/2132"
+   },
+   "record_id": "F6-R0138",
+   "seq": 138,
+   "units_from_text": null
+  },
+  {
+   "amount": "27682.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-05-23",
+   "flags": [],
+   "invoice_no": "EX/2133",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 140
+   },
+   "printed": {
+    "amount": "27,682.00",
+    "customer": "Harbor Foods Inc",
+    "date": "23-05-2026",
+    "invoice_no": "EX/2133"
+   },
+   "record_id": "F6-R0139",
+   "seq": 139,
+   "units_from_text": null
+  },
+  {
+   "amount": "-3200.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-05-28",
+   "flags": [],
+   "invoice_no": "CN/2007",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 141
+   },
+   "printed": {
+    "amount": "-3,200.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "28-05-2026",
+    "invoice_no": "CN/2007"
+   },
+   "record_id": "F6-R0140",
+   "seq": 140,
+   "units_from_text": null
+  },
+  {
+   "amount": "323627.00",
+   "currency": "INR",
+   "customer": "Coastal Retail LLP",
+   "date": "2026-06-10",
+   "flags": [],
+   "invoice_no": "EX/2134",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 142
+   },
+   "printed": {
+    "amount": "3,23,627.00",
+    "customer": "Coastal Retail LLP",
+    "date": "10-06-2026",
+    "invoice_no": "EX/2134"
+   },
+   "record_id": "F6-R0141",
+   "seq": 141,
+   "units_from_text": null
+  },
+  {
+   "amount": "4549.00",
+   "currency": "USD",
+   "customer": "Pacific Grocers Ltd",
+   "date": "2026-06-10",
+   "flags": [],
+   "invoice_no": "EX/2135",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 143
+   },
+   "printed": {
+    "amount": "4,549.00",
+    "customer": "Pacific Grocers Ltd",
+    "date": "10-06-2026",
+    "invoice_no": "EX/2135"
+   },
+   "record_id": "F6-R0142",
+   "seq": 142,
+   "units_from_text": null
+  },
+  {
+   "amount": "27548.00",
+   "currency": "USD",
+   "customer": "Harbor Foods Inc",
+   "date": "2026-06-12",
+   "flags": [],
+   "invoice_no": "EX/2136",
+   "lines": [],
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 144
+   },
+   "printed": {
+    "amount": "27,548.00",
+    "customer": "Harbor Foods Inc",
+    "date": "12-06-2026",
+    "invoice_no": "EX/2136"
+   },
+   "record_id": "F6-R0143",
+   "seq": 143,
+   "units_from_text": null
+  },
+  {
+   "amount": "351206.00",
+   "currency": "INR",
+   "customer": "Nilgiri Hotels Pvt Ltd",
+   "date": "2026-06-23",
+   "flags": [],
+   "invoice_no": "EX/2137",
+   "lines": [],
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 145
+   },
+   "printed": {
+    "amount": "3,51,206.00",
+    "customer": "Nilgiri Hotels Pvt Ltd",
+    "date": "23-06-2026",
+    "invoice_no": "EX/2137"
+   },
+   "record_id": "F6-R0144",
+   "seq": 144,
+   "units_from_text": null
+  }
+ ],
+ "scale_printed": "units",
+ "schema": "pg.extraction.v1",
+ "status": "extracted"
+}

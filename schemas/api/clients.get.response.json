@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/clients.get.response.json",
+  "description": "clients.get response.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client",
+    "jobs"
+  ],
+  "properties": {
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "name",
+        "country",
+        "industryGroup",
+        "whatTheyDo",
+        "currency",
+        "yearStartsMonth",
+        "locale",
+        "isSynthetic",
+        "legalHold",
+        "dashboardStyle"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "IN",
+            "US"
+          ]
+        },
+        "industryGroup": {
+          "type": "string"
+        },
+        "whatTheyDo": {
+          "type": "string"
+        },
+        "currency": {
+          "enum": [
+            "INR",
+            "USD"
+          ]
+        },
+        "yearStartsMonth": {
+          "type": "string",
+          "pattern": "^(?:[1-9]|1[0-2])$"
+        },
+        "locale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decimal",
+            "grouping",
+            "dateOrder"
+          ],
+          "properties": {
+            "decimal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "grouping": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dateOrder": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "isSynthetic": {
+          "type": "boolean"
+        },
+        "legalHold": {
+          "type": "boolean"
+        },
+        "dashboardStyle": {
+          "type": "string",
+          "description": "The client's confirmed dashboard style: a registry/industries/<id>.yaml id (09 §4.5)."
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "The client's active systems and accounts (client_sources, 02 §5.4); label is the client's own name for it, or null.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "system",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "accounting",
+              "bank",
+              "card",
+              "sales_register",
+              "payroll",
+              "annual_statements",
+              "other"
+            ]
+          },
+          "system": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "code",
+          "status",
+          "stage",
+          "stageName",
+          "href"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "stageName": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "industryRecords": {
+      "type": "object",
+      "description": "The client's industry pack's required and strongly recommended records (11 §5.5).",
+      "additionalProperties": false,
+      "required": [
+        "packLabel",
+        "records"
+      ],
+      "properties": {
+        "packLabel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "versions",
+              "priority"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "priority": {
+                "enum": [
+                  "required",
+                  "strongly_recommended"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

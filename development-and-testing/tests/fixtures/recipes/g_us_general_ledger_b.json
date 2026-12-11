@@ -1,0 +1,161 @@
+{
+ "schema": "pg.recipe.v1",
+ "version": 1,
+ "format": "xlsx",
+ "doc_type": "general_ledger",
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "recipe_id": "R-syn-gl-B",
+ "format_fingerprint": {
+  "header_regex": "(?i)Date,Transaction Type.*Amount,Balance",
+  "doc_type": "general_ledger",
+  "producer": "QuickBooks-style general ledger (synthetic)"
+ },
+ "columns": {
+  "label": {
+   "col": 1,
+   "output": false
+  },
+  "date": {
+   "col": {
+    "header_regex": "^date$"
+   }
+  },
+  "type": {
+   "col": {
+    "header_regex": "type"
+   }
+  },
+  "num": {
+   "col": {
+    "header_regex": "^num"
+   }
+  },
+  "name": {
+   "col": {
+    "header_regex": "^name$"
+   }
+  },
+  "memo": {
+   "col": {
+    "header_regex": "^memo"
+   }
+  },
+  "split": {
+   "col": {
+    "header_regex": "^split$"
+   },
+   "output": false
+  },
+  "amount": {
+   "col": {
+    "header_regex": "^amount$"
+   }
+  },
+  "balance": {
+   "col": {
+    "header_regex": "^balance$"
+   }
+  }
+ },
+ "context": [
+  {
+   "field": "account",
+   "when": {
+    "all": [
+     {
+      "field": "label",
+      "op": "nonempty"
+     },
+     {
+      "field": "date",
+      "op": "empty"
+     },
+     {
+      "field": "type",
+      "op": "empty"
+     },
+     {
+      "field": "balance",
+      "op": "empty"
+     },
+     {
+      "not": {
+       "label_regex": "(?i)^total|^accrual"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "control_rows": [
+  {
+   "name": "accounts",
+   "key": "account",
+   "as_dict": true,
+   "when": {
+    "type_regex": "(?i)beginning balance"
+   },
+   "fields": {
+    "beginning": "balance"
+   }
+  },
+  {
+   "name": "accounts",
+   "as_dict": true,
+   "when": {
+    "label_regex": "(?i)^total for "
+   },
+   "fields": {
+    "total": "amount",
+    "ending": "balance"
+   },
+   "foots": "rollup",
+   "foot_fields": [
+    "amount"
+   ],
+   "key_regex": "(?i)^total for (.+)$"
+  },
+  {
+   "name": "grand_total",
+   "when": {
+    "label_regex": "(?i)^total$"
+   },
+   "fields": {
+    "grand_total": "amount"
+   },
+   "foots": "all",
+   "foot_fields": [
+    "amount"
+   ]
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "field": "date",
+    "op": "empty"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "regions": [
+  {
+   "id": "table",
+   "where": {
+    "sheet": "General Ledger",
+    "range": "used"
+   }
+  }
+ ]
+}

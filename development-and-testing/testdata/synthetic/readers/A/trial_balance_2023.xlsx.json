@@ -1,0 +1,155 @@
+{
+  "doc": "trial_balance_2023.xlsx",
+  "status": "extracted",
+  "doc_type": "trial_balance",
+  "records": [
+    {
+      "account": "Sales",
+      "code": "4000",
+      "debit_cents": 0,
+      "credit_cents": 69158370
+    },
+    {
+      "account": "Cost of Goods Sold",
+      "code": "5000",
+      "debit_cents": 24894971,
+      "credit_cents": 0
+    },
+    {
+      "account": "Bank Fees",
+      "code": "6000",
+      "debit_cents": 33595,
+      "credit_cents": 0
+    },
+    {
+      "account": "Depreciation",
+      "code": "6050",
+      "debit_cents": 1700004,
+      "credit_cents": 0
+    },
+    {
+      "account": "Payroll Tax Expense",
+      "code": "6110",
+      "debit_cents": 1786059,
+      "credit_cents": 0
+    },
+    {
+      "account": "Wages and Salaries",
+      "code": "6120",
+      "debit_cents": 23867558,
+      "credit_cents": 0
+    },
+    {
+      "account": "Rent",
+      "code": "6200",
+      "debit_cents": 5100000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Electricity",
+      "code": "6310",
+      "debit_cents": 1069168,
+      "credit_cents": 0
+    },
+    {
+      "account": "Water",
+      "code": "6320",
+      "debit_cents": 142467,
+      "credit_cents": 0
+    },
+    {
+      "account": "Interest Expense",
+      "code": "7000",
+      "debit_cents": 352514,
+      "credit_cents": 0
+    },
+    {
+      "account": "Business Checking Account",
+      "code": "1000",
+      "debit_cents": 11092257,
+      "credit_cents": 0
+    },
+    {
+      "account": "Business Savings Account",
+      "code": "1010",
+      "debit_cents": 3000000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Accounts Receivable",
+      "code": "1200",
+      "debit_cents": 6384165,
+      "credit_cents": 0
+    },
+    {
+      "account": "Inventory",
+      "code": "1300",
+      "debit_cents": 2920714,
+      "credit_cents": 0
+    },
+    {
+      "account": "Plant and Equipment",
+      "code": "1500",
+      "debit_cents": 8500000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Less Accumulated Depreciation on Equipment",
+      "code": "1510",
+      "debit_cents": 0,
+      "credit_cents": 3400004
+    },
+    {
+      "account": "Accounts Payable",
+      "code": "2000",
+      "debit_cents": 0,
+      "credit_cents": 1817308
+    },
+    {
+      "account": "Meridian Business Card",
+      "code": "2100",
+      "debit_cents": 0,
+      "credit_cents": 34302
+    },
+    {
+      "account": "Line of Credit",
+      "code": "2300",
+      "debit_cents": 0,
+      "credit_cents": 4000000
+    },
+    {
+      "account": "Opening Balance Equity",
+      "code": "3000",
+      "debit_cents": 0,
+      "credit_cents": 10000000
+    },
+    {
+      "account": "Retained Earnings",
+      "code": "3100",
+      "debit_cents": 0,
+      "credit_cents": 2433488
+    }
+  ],
+  "controls": {
+    "total_debit_cents": 90843472,
+    "total_credit_cents": 90843472
+  },
+  "flags": [
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell C10 holds text '248,949.71'; parsed as 248949.71"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell C20 holds text '3,525.14'; parsed as 3525.14"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell D28 holds text '34,000.04'; parsed as 34000.04"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell D37 holds text '24,334.88'; parsed as 24334.88"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-questions">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc;
+  var JOB = PG.job('J-2026-033'), CL = PG.client(JOB.clientId);
+  var QS = JOB.questions, OPEN = QS.filter(function (q) { return !q.answer; });
+  /* Labels decided at step 7 (passed). Sample rows for the new Labels tab; PG2 has no label ledger yet. */
+  var LABELS = [
+    { name: 'Sample Logistics', votes: 'Claude 2 · ChatGPT 1', options: ['Freight on exports', 'Overheads'], chosen: 'Freight on exports', by: 'unanimity not reached; decided by you at step 7' },
+    { name: 'Sample Dyeing Works', votes: 'Claude 2 · ChatGPT 1', options: ['Cost of goods', 'Repairs'], chosen: 'Cost of goods', by: 'decided by you at step 7' },
+    { name: 'Canara Bank charges', votes: 'Claude 2 · ChatGPT 1', options: ['Bank charges', 'Interest'], chosen: 'Bank charges', by: 'decided by you at step 7' }
+  ];
+
+  function qCard(c, st) {
+    var q = OPEN[st.i];
+    if (!q) return '<div class="pn-done">✓ All ' + OPEN.length + ' questions have a choice. ' + summary(st) + '</div><div class="pn-actions"><button type="button" class="btn btn--primary" data-act="save">Save answers</button><button type="button" class="btn btn--secondary" data-fs>Review all</button></div>';
+    return '<p class="pn-muted">Question ' + (st.i + 1) + ' of ' + OPEN.length + ' · ' + U.fmtINR(q.amount) + ' involved</p><p class="pn-q" style="margin-top:4px">' + E(q.text) + '</p>' +
+      '<div class="pn-opt"><button type="button" data-act="pick" data-q="' + q.id + '" data-v="A" aria-pressed="' + (st.ans[q.id] === 'A') + '"><b>Option A · ' + E(q.optionA.label) + '</b><span>' + E(q.optionA.effect) + '</span></button>' +
+      '<button type="button" data-act="pick" data-q="' + q.id + '" data-v="B" aria-pressed="' + (st.ans[q.id] === 'B') + '"><b>Option B · ' + E(q.optionB.label) + '</b><span>' + E(q.optionB.effect) + '</span></button></div>' +
+      '<p class="pn-muted" style="margin-top:8px">Effects are computed by code, not written by the AI. To leave a question as an assumption, use Expand.</p>';
+  }
+  function summary(st) {
+    var a = 0, s = 0; OPEN.forEach(function (q) { if (st.ans[q.id] === 'A' || st.ans[q.id] === 'B') a++; else if (st.ans[q.id] === 'assumption') s++; });
+    return a + ' answer' + (a === 1 ? '' : 's') + ', ' + s + ' assumption' + (s === 1 ? '' : 's') + '.';
+  }
+  function fullTabs(c, st) {
+    var tid = c.id('qt');
+    var qtab = '<ul class="pn-list">' + QS.map(function (q) {
+      var done = !!q.answer, v = done ? q.answer : st.ans[q.id];
+      return '<li style="padding:12px 0"><div class="pn-row" style="justify-content:space-between"><b class="mono small">' + q.id + '</b>' + (done ? U.chip('done', 'Answered by ' + PG.userName(q.answeredBy), { sm: true }) : v ? U.chip('input', v === 'assumption' ? 'Assumption' : 'Option ' + v + ' chosen', { sm: true }) : U.chip('waiting', 'Unanswered', { sm: true })) + '</div>' +
+        '<p class="pn-q" style="margin-top:4px">' + E(q.text) + '</p><div class="pn-opt">' +
+        ['A', 'B'].map(function (k) { var o = q['option' + k]; return '<button type="button" data-act="pick" data-q="' + q.id + '" data-v="' + k + '" aria-pressed="' + (v === k) + '"' + (done ? ' disabled' : '') + '><b>Option ' + k + ' · ' + E(o.label) + '</b><span>' + E(o.effect) + '</span></button>'; }).join('') + '</div>' +
+        (done ? '' : '<div class="pn-actions"><button type="button" class="btn btn--secondary btn--sm" data-act="pick" data-q="' + q.id + '" data-v="assumption" aria-pressed="' + (v === 'assumption') + '">' + (v === 'assumption' ? '✓ ' : '') + 'Leave as assumption</button><input class="input" style="max-width:320px;height:28px;font-size:12px" data-note="' + q.id + '" placeholder="Note (optional)" aria-label="Note for ' + q.id + '"></div>') + '</li>';
+    }).join('') + '</ul><div class="pn-actions"><button type="button" class="btn btn--primary" data-act="save">Save answers</button><span class="pn-muted" style="align-self:center">' + summary(st) + '</span></div>';
+    var ltab = '<p class="pn-muted">Step 7 passed. Labels where the three votes were not unanimous, largest money first. You can change a label until sign-off; code then recomputes.</p><ul class="pn-list" style="margin-top:8px">' + LABELS.map(function (l, i) {
+      return '<li style="padding:10px 0"><div class="pn-row" style="justify-content:space-between"><b>' + E(l.name) + '</b><span class="pn-muted">' + E(l.votes) + '</span></div><div class="pills" style="margin-top:6px">' + l.options.map(function (o) { return '<button type="button" class="pill" data-act="label" data-i="' + i + '" data-o="' + E(o) + '" aria-pressed="' + (st.lab[i] === o) + '">' + E(o) + '</button>'; }).join('') + '</div><p class="pn-muted" style="margin-top:4px">' + E(l.by) + '</p></li>';
+    }).join('') + '</ul><div class="pn-actions"><button type="button" class="btn btn--secondary" data-act="savelabels">Save label changes</button></div>';
+    var jtab = '<div class="empty empty--sm" style="padding:16px;border:1px dashed var(--line-mid);border-radius:8px"><p><b>No judgment calls yet.</b></p><p class="pn-muted">Step 11 (red team) has not run for ' + JOB.id + '. When it does, issues that need a human appear here with <span class="mono">pg_issue_judge</span>. No model can close an issue.</p></div>';
+    return '<div class="tabs" role="tablist" aria-label="Question types"><button class="tab" role="tab" aria-selected="true" id="' + tid + '-1" aria-controls="' + tid + '-p1">Questions (' + QS.length + ')</button><button class="tab" role="tab" aria-selected="false" id="' + tid + '-2" aria-controls="' + tid + '-p2">Labels (' + LABELS.length + ')</button><button class="tab" role="tab" aria-selected="false" id="' + tid + '-3" aria-controls="' + tid + '-p3">Judgment calls (0)</button></div>' +
+      '<div role="tabpanel" id="' + tid + '-p1" aria-labelledby="' + tid + '-1" style="padding-top:12px">' + qtab + '</div><div role="tabpanel" id="' + tid + '-p2" aria-labelledby="' + tid + '-2" hidden style="padding-top:12px">' + ltab + '</div><div role="tabpanel" id="' + tid + '-p3" aria-labelledby="' + tid + '-3" hidden style="padding-top:12px">' + jtab + '</div>';
+  }
+
+  CHAT.page({
+    key: 'questions', title: 'Answer questions, in chat', doc: 'doc 74 §4.6 · panels P4 + P17 · tools #39–#46',
+    lede: 'The owner of ' + JOB.id + ' (' + E(CL.name) + ') answers the step-9 questions. Inline: one question per card with two buttons. Expanded: every question, plus the new Labels and Judgment calls tabs. Answers save only after your click on the confirm card.',
+    web: { href: '../questions.html?job=' + JOB.id, label: 'questions.html' },
+    facts: {
+      claude: [['v', 'Inline cards: at most 2 actions and no menus, so each question card offers exactly Option A and Option B [Verified C10].']],
+      chatgpt: [['v', 'Inline cards: up to 2 actions, no deep navigation [Verified O1]. Panel state is kept on Tivor’s server, not in ChatGPT widget state.']]
+    },
+    suggest: ['Any questions waiting for me?', 'Why does option A raise the margin?', 'Answer them for me'],
+    say: {
+      'waiting': function (c) { c.toast('The question card is already above.', 'info'); },
+      'why': function (c) { c.ai({ tools: ['pg_verify job=J-2026-033 query=gross_margin_if(q1=A)'], text: '<p>If the 12 payments to R. Kumar are salary, they move out of cost of goods into staff cost. Gross margin only counts cost of goods, so it rises 1.1 points. That figure comes from code on the frozen data; I only read it back.</p>' }); },
+      'for me': function (c) { c.ai({ text: '<p>I can’t choose for you. These are business facts only you or the client know. I can prepare the save once you’ve picked, and the confirm card still needs your click.</p>' }); }
+    },
+    script: function (c) {
+      var st = { i: 0, ans: {}, lab: {} };
+      LABELS.forEach(function (l, i) { st.lab[i] = l.chosen; });
+      c.user('Any questions waiting for me on ' + JOB.id + '?');
+      c.ai({ tools: ['pg_questions job=' + JOB.id + ' filter=unanswered'], text: '<p>' + OPEN.length + ' are waiting (1 more is already answered). Here’s the first.</p>',
+        panel: c.panel({ id: 'P4', name: 'Questions', expand: true, web: { href: '../questions.html?job=' + JOB.id, label: 'questions.html' }, body: '<div class="q-in">' + qCard(c, st) + '</div><div class="q-full" hidden></div>',
+          text: OPEN.map(function (q, i) { return 'Q' + (i + 1) + ' ' + q.text + '\n  A ' + q.optionA.label + ': ' + q.optionA.effect + '\n  B ' + q.optionB.label + ': ' + q.optionB.effect; }).join('\n') + '\nReply with your choices; saving opens a form you fill in.' }) });
+      function redraw(pn) {
+        var full = pn.classList.contains('is-fs');
+        pn.querySelector('.q-in').hidden = full; var f = pn.querySelector('.q-full'); f.hidden = !full;
+        if (full) { var at = f.querySelector('[role=tab][aria-selected=true]'); var sel = at ? at.id : null; f.innerHTML = fullTabs(c, st); U.initTabs(f); if (sel) { var t = document.getElementById(sel); if (t) t.click(); } }
+        else pn.querySelector('.q-in').innerHTML = qCard(c, st);
+      }
+      // keep both views in step when fullscreen opens/closes
+      new MutationObserver(function (m) { m.forEach(function (x) { if (x.target.classList && x.target.classList.contains('pn') && x.target.querySelector('.q-in')) redraw(x.target); }); }).observe(c.root, { attributes: true, attributeFilter: ['class'], subtree: true });
+      c.on('pick', function (b) {
+        var q = b.getAttribute('data-q'), v = b.getAttribute('data-v'), pn = b.closest('.pn');
+        st.ans[q] = st.ans[q] === v && v === 'assumption' ? undefined : v;
+        if (!pn.classList.contains('is-fs')) st.i++;
+        redraw(pn);
+        var nb = pn.querySelector('[data-q="' + q + '"][data-v="' + v + '"]') || pn.querySelector('.pn-opt button, [data-act=save]'); if (nb) nb.focus();
+      });
+      c.on('label', function (b) { st.lab[+b.getAttribute('data-i')] = b.getAttribute('data-o'); redraw(b.closest('.pn')); });
+      c.on('save', function (b) {
+        var picked = OPEN.filter(function (q) { return st.ans[q.id]; });
+        if (!picked.length) { c.toast('Choose at least one answer first.', 'fail'); return; }
+        var pn = b.closest('.pn'); if (pn.classList.contains('is-fs')) { pn.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on'); }
+        var notes = {}; pn.querySelectorAll('[data-note]').forEach(function (n) { if (n.value.trim()) notes[n.getAttribute('data-note')] = n.value.trim(); });
+        c.ai({ tools: ['pg_answer_prepare job=' + JOB.id + ' answers=' + picked.length], approve: 'pg_answer_prepare', text: '<p>Prepared. Please check it matches what you chose:</p>',
+          panel: c.confirm({ key: 'save', title: 'Save ' + summary(st).replace('.', '') + ' for ' + JOB.id, commit: 'pg_answer',
+            changes: picked.map(function (q) { var v = st.ans[q.id]; return '<b>' + q.id + '</b> ' + E(q.text.split('—')[0]) + ': ' + (v === 'assumption' ? 'left as an assumption' : 'Option ' + v + ', ' + E(q['option' + v].label)) + (notes[q.id] ? ' · note: “' + E(notes[q.id]) + '”' : ''); }),
+            effects: 'Code recomputes ' + picked.length + ' area' + (picked.length > 1 ? 's' : '') + '. Assumptions are labelled on the dashboard and on the sign-off list.',
+            onConfirm: function (c) { c.ai({ tools: ['pg_compute_status job=' + JOB.id], text: '<p>Saved and logged. Code recomputed ' + picked.length + ' area' + (picked.length > 1 ? 's' : '') + '; the step-9 gate re-checks next. Each answer shows on the reviewer’s list as “decided in chat”, with who confirmed it.</p>' }); } }) });
+      });
+      c.on('savelabels', function (b) {
+        var ch = LABELS.map(function (l, i) { return st.lab[i] !== l.chosen ? E(l.name) + ': ' + E(l.chosen) + ' → ' + E(st.lab[i]) : null; }).filter(Boolean);
+        if (!ch.length) { c.toast('No label changed.', 'info'); return; }
+        var pn = b.closest('.pn'); pn.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on');
+        c.ai({ tools: ['pg_label_decide_prepare job=' + JOB.id + ' items=' + ch.length], approve: 'pg_label_decide_prepare', text: '<p>Prepared the label change:</p>',
+          panel: c.confirm({ key: 'labels', title: 'Change ' + ch.length + ' label' + (ch.length > 1 ? 's' : '') + ' on ' + JOB.id, changes: ch, commit: 'pg_label_decide', effects: 'Logged as an override; code recomputes from step 8 and the reviewer sees it on the sign-off list.',
+            onConfirm: function (c) { c.ai('<p>Label changed and logged as an override. Step 8 recompute is queued.</p>'); } }) });
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

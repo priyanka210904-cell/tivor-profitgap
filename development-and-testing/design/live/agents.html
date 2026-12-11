@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI helpers · Tivor Live</title>
+<meta name="description" content="Tivor Live AI helpers: what each one watches, what it may do, its schedule and budget, its last runs and its approvals. None can change anything on its own.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the AI helpers</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var EDIT = {};   // helper id -> new state (sample, this page only)
+  var LEVELS = {
+    1: ['Suggest only', 'Raises alerts, explains, forecasts and suggests. Creates nothing anyone must act on.'],
+    2: ['Draft for approval', 'Creates drafts in Actions. A named person approves each one on the website.'],
+    3: ['Act within limits', 'Actions of the kinds and up to the limits your site admin allows per role, each logged in Actions and reversible where your system allows. Off unless you turn it on.']
+  };
+  var STATES = [['on', 'On'], ['shadow', 'Trying it out'], ['off', 'Off']];
+
+  function card(h) {
+    var st = EDIT[h.id] || h.state;
+    var lv = LEVELS[h.level];
+    return '<article class="lv-card ah-card" id="h-' + h.id + '" aria-labelledby="h-' + h.id + '-h">' +
+      '<div class="ah-top"><div><h2 class="lv-h3" id="h-' + h.id + '-h">' + esc(h.name) + '</h2><p class="lv-small lv-ink2">' + esc(h.watches) + '</p></div>' +
+        '<span class="lv-seg" role="group" aria-label="' + esc(h.name) + ': on, trying it out or off">' + STATES.map(function (s) {
+          return '<button type="button" data-act="hstate" data-id="' + h.id + '" data-state="' + s[0] + '" aria-pressed="' + (st === s[0]) + '">' + s[1] + '</button>';
+        }).join('') + '</span></div>' +
+      (st === 'shadow' ? '<p class="lv-small"><b>Trying it out:</b> only the site admin and the Tivor analyst see its output.</p>' : '') +
+      '<p>' + esc(h.does) + '</p>' +
+      '<ul class="lv-lines">' +
+        '<li><span>May do</span><span><span class="lv-pill">Level ' + h.level + ': ' + esc(lv[0]) + '</span></span></li>' +
+        '<li><span>Runs</span><span>' + esc(h.schedule) + '</span></li>' +
+        '<li><span>Budget used today</span><span class="lv-fig">' + esc(h.budget) + '</span></li>' +
+        '<li><span>Cost</span><span class="lv-fig">' + esc(h.cost) + '</span></li>' +
+        (h.approvals ? '<li><span>Approvals</span><span>' + esc(h.approvals) + '</span></li>' : '') +
+      '</ul>' +
+      (h.runs.length ? '<details class="lv-fold"><summary>Last runs</summary><div><ul class="ah-runs">' + h.runs.map(function (r) { return '<li><span class="lv-fig">' + esc(r[0]) + '</span><span>' + esc(r[1]) + ' · <b>' + esc(r[2]) + '</b></span></li>'; }).join('') + '</ul></div></details>' : '<p class="lv-small lv-ink2">No runs yet.</p>') +
+      '<div class="lv-links"><button type="button" class="lv-link lv-link--sm" data-act="level" data-id="' + h.id + '">Change what it may do</button></div>' +
+      '<p class="lv-tech" data-technical>helper: ' + esc(h.id) + ' · autonomy: ' + ['', 'suggest', 'draft', 'act_within_limits'][h.level] + ' · tester: helper_test</p>' +
+      '</article>';
+  }
+
+  function render(d) {
+    var changed = Object.keys(EDIT).length;
+    return LV.head({ eyebrow: 'Admin · AI helpers', title: 'AI helpers at this site',
+        lede: 'Nine AI helpers read your checked numbers, explain, warn early, forecast, suggest and draft. They act on their own only within the limits your site admin sets per role; everything else waits for the person who may approve it. They run on your own AI account: ' + esc(d.helperCostMonth) + '.',
+        action: '<button type="button" class="btn btn--primary lv-big" data-act="save"' + (changed ? '' : ' disabled') + '>Save changes' + (changed ? ' (' + changed + ')' : '') + '</button>' }) +
+      '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>What no AI helper can do outside your limits</b><span class="lv-small">Approve anything, send a message, pay or move money, delete records, install software, or change who can see what. An action runs on its own only when your site admin has allowed that kind of action, within its limits, for the role concerned; every automatic action is logged in Actions and reversible where your system allows. Every run is checked three ways before you see it: code checks every figure, a separate check done a different way reads it again, and a rule in code decides.</span></div></div>' +
+      '<section class="lv-sec" aria-labelledby="lvl-h"><h2 class="lv-h3" id="lvl-h">The three levels</h2><div class="lv-grid3">' +
+        [1, 2, 3].map(function (n) { return '<div class="lv-card lv-card--sunken"><p><b>Level ' + n + ': ' + esc(LEVELS[n][0]) + '</b></p><p class="lv-small">' + esc(LEVELS[n][1]) + '</p></div>'; }).join('') +
+      '</div></section>' +
+      '<div class="lv-grid2">' + d.helpers.map(card).join('') + '</div>' +
+      '<p class="lv-small lv-ink2">Budgets: each helper has a daily limit on your AI account. At 80% your site admin is told; at 100% it stops until tomorrow. A helper that fails 3 times in a row, or runs 3 times in 10 minutes on the same thing, is paused and your site admin is told. These controls sit in Admin; a separate app for them is an open owner decision.</p>' +
+      '<p class="lv-links"><a href="admin.html">Back to Admin</a>' + LV.techBtn() + '</p>';
+  }
+
+  LV.on('hstate', function (el) {
+    var id = el.getAttribute('data-id'), s = el.getAttribute('data-state');
+    var h = LV.data().helpers.filter(function (x) { return x.id === id; })[0];
+    if (s === h.state) { delete EDIT[id]; } else { EDIT[id] = s; }
+    LV.rerender();
+    var b = LV.$('[data-act="hstate"][data-id="' + id + '"][data-state="' + s + '"]'); if (b) { b.focus(); }
+  });
+  LV.on('save', function () {
+    var list = Object.keys(EDIT).map(function (id) { return '<li>' + esc(id.replace('_', ' ')) + ': ' + esc(EDIT[id] === 'shadow' ? 'trying it out' : EDIT[id]) + '</li>'; }).join('');
+    LV.modal({ title: 'Save changes to AI helpers', body: '<ul class="lv-ticks">' + list + '</ul><p class="lv-small lv-ink2">Code checks each value against the allowed ranges. The change is kept in the activity log.</p>',
+      ok: 'Save', onOk: function () { EDIT = {}; LV.rerender(); LV.toast('Saved (sample). Recorded in the activity log.'); } });
+  });
+  LV.on('level', function (el) {
+    var id = el.getAttribute('data-id');
+    var h = LV.data().helpers.filter(function (x) { return x.id === id; })[0];
+    var max = id === 'operator' ? 2 : 3;
+    LV.stepUp({ title: 'Change what ' + h.name.toLowerCase() + ' may do', because: 'changes what an AI helper may do, which is only allowed on this website',
+      body: '<fieldset class="lv-choices"><legend>Level</legend>' + [1, 2, 3].map(function (n) {
+        var dis = (n === 2 && id !== 'operator') || n > max;
+        return '<label' + (dis ? ' class="is-dis"' : '') + '><input type="radio" name="lvl" value="' + n + '"' + (n === h.level ? ' checked' : '') + (dis ? ' disabled' : '') + '> Level ' + n + ': ' + esc(LEVELS[n][0]) + (dis ? ' (not for this helper)' : '') + '</label>';
+      }).join('') + '</fieldset>' +
+      '<p class="lv-small lv-ink2">Level 3 covers only: merging duplicate alerts, closing an alert when the figure is back in range for 2 updates, retrying a failed update, and refreshing a forecast on new numbers. Never anything in Actions.</p>',
+      ok: 'Save the level', onOk: function () { LV.toast('Saved (sample). Recorded in the activity log.'); } });
+  });
+  LV.page('agents', render, { title: 'AI helpers' });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "id": "d27_mobile_number_not_masked",
+ "what": "A 10-digit mobile number quoted from a record: not one of the job's accounts, so it is never masked; it does not fail S-5 and becomes an S-5 item on the sign-off \"Things to look at\" list (Task C3).",
+ "patches": [
+  {
+   "section": "s11",
+   "old": "rests on a single file.\n",
+   "new": "rests on a single file. The depot note reads \"call the depot on 9876543210\".\n"
+  }
+ ],
+ "expect_output": {
+  "masked": false,
+  "shows": "9876543210",
+  "signoff": "S-5"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "basis": "Header row and the first lines of the synthetic sample.",
+ "recipe": {
+  "columns": {
+   "amount_in": {
+    "col": 6
+   },
+   "amount_out": {
+    "col": 5
+   },
+   "balance": {
+    "col": 7
+   },
+   "check_number": {
+    "col": 3
+   },
+   "date": {
+    "col": 1,
+    "format": "DD/MM/YY"
+   },
+   "description": {
+    "col": 2
+   }
+  },
+  "controls": {
+   "closing_balance": {
+    "label_regex": "^Closing Balance"
+   }
+  },
+  "date_blocks": {
+   "pattern": "none"
+  },
+  "doc_type": "bank_statement",
+  "foots": [],
+  "format": "csv",
+  "format_fingerprint": {
+   "doc_type": "bank_statement",
+   "header_regex": "^Date,Narration,Chq\\./Ref\\.No\\.,Value Dt,Withdrawal Amt\\.,Deposit Amt\\.,Closing Balance$",
+   "producer": "HDFC"
+  },
+  "recipe_id": "R-hdfc-csv",
+  "regions": [
+   {
+    "header_row_regex": "^Date,Narration",
+    "id": "main",
+    "where": {
+     "range": "used",
+     "sheet": "csv"
+    }
+   }
+  ],
+  "row_classes": [
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "scale": {
+   "default": "units"
+  },
+  "schema": "pg.recipe.v1",
+  "sign": {
+   "brackets_negative": false,
+   "convention": "in_out_columns",
+   "trailing_minus": false,
+   "unicode_minus": false
+  },
+  "skip": [],
+  "version": 1,
+  "voucher_series": []
+ }
+}

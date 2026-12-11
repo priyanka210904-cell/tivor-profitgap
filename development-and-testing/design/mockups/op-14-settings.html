@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-14 page-local layout only. Every colour comes from tokens.css variables. */
+  .kv { display: grid; grid-template-columns: 148px minmax(0, 1fr); margin: 0; }
+  .kv > div { display: contents; }
+  .kv dt, .kv dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { font: 600 12px/20px var(--font-sans); color: var(--ink); }
+  .kv dt small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; line-height: 17px; }
+  .kv dd { font-size: 13px; line-height: 20px; min-width: 0; overflow-wrap: anywhere; }
+  .kv > div:last-child dt, .kv > div:last-child dd { border-bottom: 0; }
+
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+  .route th, .route td { vertical-align: top; }
+  .route td { padding-top: 12px; padding-bottom: 12px; }
+  .route .stg { font-weight: 600; min-width: 170px; }
+  .route .stg .sub { font-weight: 400; }
+  .route .model { min-width: 130px; }
+  .route .model .sub { font-family: var(--font-sans); }
+  .route .eff { font: 500 12px/18px var(--font-mono); white-space: nowrap; }
+  .route .runner { min-width: 140px; }
+  .route .sub.pv { font: 400 11px/16px var(--font-mono); color: var(--ink-muted); margin-top: 2px; white-space: nowrap; }
+  .route .nums { min-width: 120px; }
+  .route .none { color: var(--ink-muted); }
+  .route tr.is-key td { background: var(--surface-2); }
+  .table-wrap { overflow-y: hidden; }
+
+  .rules { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .rules li { display: grid; grid-template-columns: 16px minmax(0, 1fr); font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .rules li::before { content: "\2014"; color: var(--ink-muted); }
+  .warn-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .warn-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 13px; line-height: 20px; }
+  .warn-list li::before { content: "\2298"; font: 700 14px/20px var(--font-glyph); text-align: center; }
+
+  .acct td { vertical-align: top; padding-top: 14px; padding-bottom: 14px; }
+  .acct .nm { font-weight: 600; }
+  .acct .sub { font-weight: 400; }
+  .acct .lock { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/18px var(--font-mono); color: var(--ink-2); }
+  .keyrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto; gap: 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .keyrow:last-child { border-bottom: 0; }
+  .keyrow__n { font-weight: 600; }
+  .keyrow__n small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; line-height: 17px; }
+  .keyrow .input { height: 32px; font-size: 13px; }
+
+  .deny { display: flex; flex-wrap: wrap; gap: 8px; }
+  .deny code { border-width: 1.5px; border-color: var(--ink); background: var(--surface); font-weight: 600; }
+  .sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .sec-grid > .card { height: 100%; }
+  .setrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .setrow:last-child { border-bottom: 0; padding-bottom: 0; }
+  .setrow:first-child { padding-top: 0; }
+  .setrow__t { font-weight: 600; font-size: 13px; line-height: 20px; }
+  .setrow__d { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; max-width: 50ch; }
+  .setrow .select { width: 150px; height: 32px; font-size: 13px; }
+  .savebar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface-2); }
+  .savebar[data-dirty="true"] { border: 1.5px dashed var(--ink); background: var(--surface); }
+
+  .tabbar { margin-bottom: 0; }
+  @media (max-width: 1100px) { .sec-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .keyrow { grid-template-columns: minmax(0, 1fr) auto; }
+    .keyrow .input { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 720px) {
+    .kv { grid-template-columns: minmax(0, 1fr); }
+    .kv dt { padding-bottom: 0; border-bottom: 0; }
+    .kv dd { padding-top: 2px; }
+    .rule { grid-template-columns: minmax(0, 1fr); }
+    .setrow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .keyrow { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body data-page="op-14">
+<div class="app">
+  <aside id="pg-sidebar" class="sidebar" aria-label="Primary"></aside>
+  <div class="app__main">
+    <header id="pg-topbar" class="topbar"></header>
+    <main class="page" id="pg-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Configuration</span>
+          <h1>Settings</h1>
+          <p>Which model runs each stage, which accounts and keys power them, which connectors the agents may touch, and how long data is kept. Changes are reviewed, versioned and written to the audit log.</p>
+        </div>
+      </div>
+
+      <div class="stack stack--24">
+        <div class="tabs tabbar" role="tablist" aria-label="Settings sections" id="tabs">
+          <button class="tab" role="tab" id="tab-routing" aria-controls="panel-routing" aria-selected="true" type="button">Model routing</button>
+          <button class="tab" role="tab" id="tab-accounts" aria-controls="panel-accounts" aria-selected="false" tabindex="-1" type="button">Accounts &amp; subscriptions</button>
+          <button class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" type="button">MCP connectors</button>
+          <button class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" type="button">Security &amp; retention</button>
+        </div>
+
+        <!-- Model routing -->
+        <section class="stack stack--24" role="tabpanel" id="panel-routing" aria-labelledby="tab-routing">
+          <div id="rt-rule"></div>
+          <div class="card card--flush">
+            <div class="card__head">
+              <div>
+                <h2>Routing by stage</h2>
+                <p>Read from the routing table in the model-assignment ruling. Effort is always passed explicitly.</p>
+              </div>
+              <button class="btn btn--secondary btn--sm" type="button" id="rt-propose">Propose a change</button>
+            </div>
+            <div class="table-wrap route-scroll">
+              <table class="table route" id="rt-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Stage</th>
+                    <th scope="col">Primary</th>
+                    <th scope="col">Second opinion</th>
+                    <th scope="col">Fallback</th>
+                    <th scope="col">Effort</th>
+                    <th scope="col">Runs on</th>
+                    <th scope="col">Numbers?</th>
+                  </tr>
+                </thead>
+                <tbody id="rt-body"></tbody>
+              </table>
+            </div>
+            <div class="card__foot" id="rt-foot"></div>
+          </div>
+        </section>
+
+        <!-- Accounts -->
+        <section class="stack stack--24" role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" hidden>
+          <div class="alert alert--caution">
+            <div class="alert__body"><span class="alert__title">Subscriptions may power the local runner only</span>
+              <p>The runner is the official command-line tool, on the owner’s own Mac, under the owner’s own sign-in. A subscription must never serve another person, a server or a hosted API. Client data goes to another vendor only through a paid API key.</p></div>
+          </div>
+          <div class="card card--flush">
+            <div class="card__head"><div><h2>Subscriptions</h2><p>What each account may be used for</p></div></div>
+            <div class="table-wrap">
+              <table class="table acct" aria-label="Subscriptions">
+                <thead><tr><th scope="col">Account</th><th scope="col">Tool</th><th scope="col">Allowed use</th><th scope="col" class="w-min">Status</th></tr></thead>
+                <tbody id="sub-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card card--flush">
+            <div class="card__head">
+              <div><h2>API keys</h2><p>Needed before the first live engagement for the cross-vendor seats. Stored in the runner Keychain and never shown here.</p></div>
+              <span class="chip chip--label" id="key-summary"></span>
+            </div>
+            <div id="keys"></div>
+            <div class="card__foot">Until the OpenAI and Google keys exist, the red-team, breadth and semantic-check seats run in a labelled degraded mode, and every report says so.</div>
+          </div>
+        </section>
+
+        <!-- MCP connectors -->
+        <section class="stack stack--24" role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
+          <div class="card card--flush">
+            <div class="card__head"><div><h2>Connectors</h2><p>What each connected service is for and how far an agent may go with it</p></div><span class="chip chip--label" id="mcp-summary"></span></div>
+            <div class="table-wrap">
+              <table class="table" id="mcp-table" aria-label="MCP connectors">
+                <thead><tr><th scope="col">Connector</th><th scope="col">Purpose</th><th scope="col">Scope</th><th scope="col" class="w-min">At run time</th><th scope="col" class="w-min">Status</th></tr></thead>
+                <tbody id="mcp-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head"><div><h2>Always denied, even at build time</h2><p>These tools can spend money, mint keys or change protection. No agent gets them.</p></div></div>
+            <div class="card__body stack stack--16">
+              <div class="deny" id="deny"></div>
+              <p class="small muted">Deploying is done by code with a Keychain token. The Vercel connector is read-only for verification. Claude Code loads account connectors automatically, so the runner removes everything not on its allow-list and stops if one is left.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security & retention -->
+        <section class="stack stack--24" role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden>
+          <div class="sec-grid">
+            <div class="card">
+              <div class="card__head"><div><h2>Sign-in and sessions</h2><p>Who can get in and when they must prove it again</p></div></div>
+              <div class="card__body">
+                <dl class="kv">
+                  <div><dt>Method</dt><dd id="sec-method"></dd></div>
+                  <div><dt>Session</dt><dd id="sec-session"></dd></div>
+                  <div><dt>Re-authentication</dt><dd id="sec-reauth"></dd></div>
+                  <div><dt>Sign-ins</dt><dd>Every sign-in is written to the audit log.</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__head"><div><h2>Secrets</h2><p>Where credentials live</p></div></div>
+              <div class="card__body">
+                <dl class="kv">
+                  <div><dt>Vercel token</dt><dd>Runner Keychain. Read by <span class="mono">deploy.ts</span> only. No model process can see it.</dd></div>
+                  <div><dt>API keys</dt><dd>Runner Keychain. Injected per call, never written to a config file or a log.</dd></div>
+                  <div><dt>Dashboards</dt><dd>Static bundle. No secrets at run time; a secret scan runs before every upload.</dd></div>
+                  <div><dt>Client links</dt><dd>Time-boxed, sent only as an email draft.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head"><div><h2>Retention</h2><p>How long client material is kept after an engagement closes</p></div><span class="chip chip--label">Proposed defaults</span></div>
+            <div class="card__body">
+              <div id="ret"></div>
+            </div>
+          </div>
+          <div class="savebar" id="savebar" data-dirty="false">
+            <span id="save-msg" aria-live="polite">No unsaved changes.</span>
+            <div class="btn-row">
+              <button class="btn btn--secondary" type="button" id="save-reset" disabled>Discard</button>
+              <button class="btn btn--primary" type="button" id="save-go" aria-disabled="true" data-reason="Change a setting first.">Save changes</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Add key: instructions, no secret entry in the browser -->
+<div class="modal modal--wide" id="m-key" role="dialog" aria-modal="true" aria-labelledby="m-key-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 class="modal__title" id="m-key-t">Add an API key</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+    </div>
+    <div class="modal__body">
+      <p>Keys are never typed into this browser. Add the key on the runner Mac so it goes straight into the Keychain, then press Verify.</p>
+      <pre><code id="key-cmd"></code></pre>
+      <p class="small">Verify makes one tiny test call and records only the model name it returned. The key is never displayed, logged or sent to this page.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--secondary" type="button" data-close>Close</button>
+      <button class="btn btn--primary" type="button" id="key-verify">Verify key</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  /* ---- tabs -------------------------------------------------------------------- */
+  var TABS = ['routing', 'accounts', 'mcp', 'security'];
+  function showTab(id, focus) {
+    if (TABS.indexOf(id) < 0) id = 'routing';
+    TABS.forEach(function (t) {
+      var on = t === id, tab = $('#tab-' + t), p = $('#panel-' + t);
+      tab.setAttribute('aria-selected', on); tab.tabIndex = on ? 0 : -1; p.hidden = !on;
+      if (on && focus) tab.focus();
+    });
+    try { history.replaceState(null, '', id === 'routing' ? location.pathname : '#' + id); } catch (e) {}
+  }
+  $$('#tabs .tab').forEach(function (tab, i) {
+    tab.addEventListener('click', function () { showTab(TABS[i]); });
+    tab.addEventListener('keydown', function (ev) {
+      var n = null;
+      if (ev.key === 'ArrowRight') n = (i + 1) % TABS.length;
+      else if (ev.key === 'ArrowLeft') n = (i + TABS.length - 1) % TABS.length;
+      else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = TABS.length - 1;
+      if (n !== null) { ev.preventDefault(); showTab(TABS[n], true); }
+    });
+  });
+  showTab((location.hash || '').replace('#', ''));
+
+  /* ---- model routing -------------------------------------------------------------- */
+  var routing = PG.routing || [];
+  function vendors(s) {
+    s = String(s || ''); var out = [];
+    if (/opus|sonnet|fable|haiku|claude/i.test(s)) out.push('Anthropic');
+    if (/gpt|astra|luna|\bsol\b|openai|codex|chatgpt/i.test(s)) out.push('OpenAI');
+    if (/gemini|antigravity/i.test(s)) out.push('Google');
+    if (/azure|mistral|mineru|paddle/i.test(s)) out.push('OCR engine');
+    return out;
+  }
+  function vendor(s) { return vendors(s).join(' · '); }
+  /* Prompt ids are the real ones in docs/prompts. Matched on the stage text. */
+  var PROMPTS = [
+    [/S6a|layout/i, 'layout@v1.0.0'], [/S6b|header/i, 'header_map@v1.0.0'], [/S8a|adjudicat/i, 'adjudicate@v1.0.0'],
+    [/S8b|diagnos/i, 'recon_diagnosis@v1.0.0'], [/S10|classif/i, 'classify@v1.0.0'], [/S7.?scan|ocr/i, 'ocr_arbiter@v1.0.0'],
+    [/S3\b|routing/i, 'routing@v1.0.0'], [/S2\b|scoping/i, 'scoping@v1.0.0'], [/S12|fork/i, 'fork_writer@v1.0.0'],
+    [/breadth|A9/i, 'breadth@v1.0.0'], [/analyst|S13/i, 'analyst@v1.0.0'], [/claims|A12/i, 'redteam_claims@v1.0.0'],
+    [/red-?team|S14|A11/i, 'redteam_narrative@v1.0.0'], [/writer|S15|solution/i, 'writer_playbook@v1.0.0'],
+    [/valid|S16/i, 'validator@v1.0.0'], [/bulk|screen/i, 'screens@v1.0.0'], [/build|codegen|parser/i, 'codegen@v1.0.0'],
+    [/S4\b|S18|correspond/i, 'routing@v1.0.0']
+  ];
+  /* What each stage may do with numbers: never / reads only / by ID only / via compute tool */
+  var NUMS = [
+    [/S5\b|ingest/i, 'never'], [/S6|layout|header/i, 'never'], [/S7.?scan|ocr/i, 'reads only'], [/S8a|adjudicat/i, 'by ID only'],
+    [/S8b|diagnos/i, 'via compute tool'], [/S10|classif|bulk|screen/i, 'never'], [/S2\b|scoping|S3\b|routing|S4\b|S18|correspond/i, 'never'],
+    [/S12|fork/i, 'by ID only'], [/breadth|A9/i, 'by ID only'], [/claims|A12/i, 'via compute tool'], [/red-?team|S14|A11/i, 'by ID only'],
+    [/analyst|S13/i, 'via compute tool'], [/writer|S15|solution/i, 'by ID only'], [/valid|S16/i, 'reads only'], [/build|codegen|parser/i, 'never']
+  ];
+  function lookup(tbl, s) { for (var i = 0; i < tbl.length; i++) if (tbl[i][0].test(s)) return tbl[i][1]; return null; }
+
+  function modelCell(txt) {
+    var t = String(txt || '').trim();
+    if (!t || t === '—' || t === '-') return '<span class="none">—</span>';
+    var v = vendor(t);
+    return esc(t) + (v ? '<span class="sub">' + v + '</span>' : '');
+  }
+  var isAnalyst = function (r) { return /analyst/i.test(r.stage); };
+  var isRed = function (r) { return /red-?team|S14/i.test(r.stage); };
+
+  function renderRouting() {
+    var ana = routing.filter(isAnalyst)[0];
+    var reds = routing.filter(isRed);
+    var seat = function (r) { return vendors(r.primary).concat(vendors(r.fallback)); };   // primary and fallback both count
+    var av = ana ? vendor(ana.primary) : '';
+    var anaV = ana ? seat(ana) : [];
+    var clash = reds.filter(function (r) { return seat(r).some(function (v) { return anaV.indexOf(v) > -1; }); });
+    var ok = ana && reds.length && !clash.length;
+    var ruleHtml = '<div class="card card--pad"><div class="rule"><div><b>Code rule: the red-team vendor must differ from the analyst vendor.</b>' +
+      '<p class="small ink-2" style="margin-top:4px">' + (ana ? 'Analyst: <span class="mono">' + esc(ana.primary) + '</span> (' + esc(av || 'unknown vendor') + '). Red-team: ' +
+      reds.map(function (r) { return '<span class="mono">' + esc(r.primary) + '</span> (' + esc(vendor(r.primary) || 'unknown') + ')'; }).join(' and ') + '. Checked live against the table below and again when a job starts.' : 'Analyst or red-team row missing from the routing table.') + '</p></div>' +
+      (ok ? PGUI.chip('pass', 'Vendors differ') : PGUI.chip('fail', 'Same vendor')) + '</div></div>';
+    $('#rt-rule').innerHTML = ruleHtml;
+    if ((PG.routingRules || []).length) $('#rt-rule .card').insertAdjacentHTML('beforeend', '<ul class="rules">' + PG.routingRules.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
+
+    var keyStages = 0;
+    $('#rt-body').innerHTML = routing.map(function (r) {
+      var stage = String(r.stage || '');
+      var prompt = r.prompt || r.promptVersion || (r.prompt === null ? 'no prompt' : (lookup(PROMPTS, stage) || '—'));
+      var nums = r.numbers || lookup(NUMS, stage) || 'never';
+      var api = /api key/i.test(String(r.runsOn || ''));
+      if (api) keyStages++;
+      var runner = esc(r.runsOn || '—') + (api ? '<span class="sub">Paid key. Degraded mode until set.</span>' : (/no model/i.test(String(r.runsOn)) ? '' : (/synthetic/i.test(String(r.runsOn)) ? '' : '<span class="sub">Local runner</span>')));
+      var numChip = nums === 'never' ? '<span class="chip chip--pass chip--sm">Never</span>' : '<span class="chip chip--label chip--sm">' + esc(nums) + '</span>';
+      var key = isAnalyst(r) || isRed(r);
+      return '<tr' + (key ? ' class="is-key"' : '') + '><td class="stg">' + esc(stage) + '<span class="sub pv">' + esc(prompt) + '</span></td><td class="model">' + modelCell(r.primary) + '</td><td class="model">' + modelCell(r.verifier) + '</td><td class="model">' + modelCell(r.fallback) +
+        '</td><td class="eff">' + esc(r.effort || '—') + '</td><td class="runner">' + runner + '</td><td class="nums">' + numChip + '</td></tr>';
+    }).join('');
+    if (!routing.length) $('#rt-body').innerHTML = '<tr><td colspan="7"><div class="empty empty--sm"><span class="empty__title">No routing rows</span></div></td></tr>';
+    var never = routing.filter(function (r) { return (r.numbers || lookup(NUMS, String(r.stage || '')) || 'never') === 'never'; }).length;
+    $('#rt-foot').innerHTML = '<span class="mono">' + routing.length + '</span> stages. Paid API key required: <span class="mono">' + keyStages + '</span>. Never see a number: <span class="mono">' + never + '</span>. No model computes a figure: numbers come from code and reach a model only by ID or through a compute tool.';
+  }
+  $('#rt-propose').addEventListener('click', function () {
+    PGUI.toast('Routing changes go through a reviewed config change and must pass the evaluation set first.', 'info');
+  });
+  renderRouting();
+
+  /* ---- API keys ----------------------------------------------------------------------- */
+  var acctList = PG.accounts || [];
+  var isKey = function (a) { return /api key/i.test(a.name); };
+  var KEYS = acctList.filter(isKey).map(function (a) { return { n: a.name, d: a.note + ' (' + a.via + ')', ph: a.status }; });
+  function acctChip(st) {
+    var t = String(st || '').toLowerCase();
+    if (/active|configured$/.test(t) && !/not/.test(t)) return PGUI.chip('pass', st);
+    if (/check/.test(t)) return PGUI.chip('input', st);
+    if (/not/.test(t)) return PGUI.chip('pending', st);
+    return PGUI.chip('na', st || 'Unknown');
+  }
+  $('#sub-body').innerHTML = acctList.filter(function (a) { return !isKey(a); }).map(function (a) {
+    var extra = /google/i.test(a.name) ? '<span class="sub">The Gemini CLI stopped serving consumer plans on 2026-06-18. Gemini for client data runs only on a paid API key.</span>' : '';
+    return '<tr><td><div class="nm">' + esc(a.name) + '</div></td><td>' + esc(a.via) + extra + '</td><td>' + esc(a.note) + '</td><td class="w-min">' + acctChip(a.status) + '</td></tr>';
+  }).join('') || '<tr><td colspan="4"><div class="empty empty--sm"><span class="empty__title">No accounts</span></div></td></tr>';
+  var curKey = null;
+  $('#keys').innerHTML = KEYS.map(function (k, i) {
+    return '<div class="keyrow"><div class="keyrow__n">' + esc(k.n) + '<small>' + esc(k.d) + '</small></div>' +
+      '<input class="input input--mono" type="text" value="' + esc(k.ph) + '" disabled aria-label="' + esc(k.n) + ' (' + esc(k.ph) + ')">' +
+      acctChip(k.ph) + '<button class="btn btn--secondary btn--sm" type="button" data-key="' + i + '">Add key</button></div>';
+  }).join('');
+  $('#key-summary').textContent = KEYS.filter(function (k) { return !/not/i.test(k.ph); }).length + ' of ' + KEYS.length + ' configured';
+  $$('[data-key]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      curKey = KEYS[+b.getAttribute('data-key')];
+      var name = curKey.n.split(' ')[0].toUpperCase();
+      $('#key-cmd').textContent = 'security add-generic-password -a tivor-runner -s PROFITGAP_' + name + '_KEY -w';
+      PGUI.modal('m-key');
+    });
+  });
+  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { PGUI.closeModal(); }); });
+  $('#key-verify').addEventListener('click', function () {
+    PGUI.closeModal();
+    PGUI.toast('No key found in the Keychain yet. Run the command on the runner Mac, then verify.', 'fail');
+  });
+
+  /* ---- MCP connectors ------------------------------------------------------------------ */
+  function statusChip(s) {
+    var t = String(s || '').toLowerCase();
+    if (/rate/.test(t)) return PGUI.chip('blocked', 'Rate-limited');
+    if (/off|disabled|not/.test(t)) return PGUI.chip('pending', 'Off');
+    if (/auth|need/.test(t)) return PGUI.chip('input', 'Needs sign-in');
+    if (/connect|on|active|ok/.test(t)) return PGUI.chip('pass', 'Connected');
+    return PGUI.chip('na', s || 'Unknown');
+  }
+  var conns = PG.connectors || [];
+  $('#mcp-body').innerHTML = conns.map(function (c) {
+    return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + esc(c.purpose) + '</td><td class="ink-2">' + esc(c.scope) + '</td><td class="w-min">' + '<span class="chip chip--label chip--sm">' + (c.runtime === false ? 'Build only' : (/create/i.test(String(c.scope)) ? 'Limited write' : 'Read-only')) + '</span>' + '</td><td class="w-min">' + statusChip(c.status) + '</td></tr>';
+  }).join('') || '<tr><td colspan="5"><div class="empty empty--sm"><span class="empty__title">No connectors</span></div></td></tr>';
+  var live = conns.filter(function (c) { return /connect|on|active|ok/i.test(String(c.status)) && !/off|not/i.test(String(c.status)); }).length;
+  $('#mcp-summary').textContent = live + ' of ' + conns.length + ' connected';
+  var DENY = PG.connectorDeny || ['buy_*', 'create_api_keys', 'get_auth_token', 'delete*'];
+  $('#deny').innerHTML = DENY.map(function (t) { return '<code>' + esc(t) + '</code>'; }).join('');
+
+  /* ---- retention + save bar --------------------------------------------------------------- */
+  var SEC = PG.security || {};
+  $('#sec-method').textContent = SEC.sign_in || 'Google (Tivor workspace) or passkey. No password field, no fallback secret.';
+  $('#sec-session').innerHTML = 'HttpOnly cookie, <span class="mono">' + (SEC.sessionHours || 12) + ' h</span>.';
+  $('#sec-reauth').textContent = SEC.reauth || 'Re-authentication is required to deploy, purge or change settings.';
+  var RET = [
+    { id: 'raw', t: 'Raw client files', d: 'Uploaded ledgers, statements and exports. The most sensitive material we hold.', opts: ['30 days', '60 days', '90 days', 'Keep until deleted'], v: ((PG.security && PG.security.retention && PG.security.retention.rawFilesDays) || 30) + ' days' },
+    { id: 'fact', t: 'Fact model and provenance', d: 'The frozen numbers and where each came from. Needed to answer client questions.', opts: ['6 months', '12 months', '24 months'], v: ((PG.security && PG.security.retention && PG.security.retention.factModelMonths) || 12) + ' months' },
+    { id: 'dash', t: 'Deployed dashboard', d: 'How long the Vercel project stays up after delivery, then it is taken down.', opts: ['30 days', '60 days', '90 days'], v: ((PG.security && PG.security.retention && PG.security.retention.dashboardDays) || 60) + ' days' },
+    { id: 'audit', t: 'Audit log', d: 'Append-only. Not configurable.', fixed: (PG.security && PG.security.retention && PG.security.retention.auditLog) || 'Never deleted' }
+  ];
+  var initial = {};
+  $('#ret').innerHTML = RET.map(function (r) {
+    initial[r.id] = r.v;
+    return '<div class="setrow"><div><div class="setrow__t"><label for="ret-' + r.id + '">' + esc(r.t) + '</label></div><div class="setrow__d">' + esc(r.d) + '</div></div>' +
+      (r.fixed ? '<span class="chip chip--label">' + esc(r.fixed) + '</span>'
+        : '<select class="select" id="ret-' + r.id + '" data-ret="' + r.id + '">' + r.opts.map(function (o) { return '<option' + (o === r.v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>') + '</div>';
+  }).join('');
+  function dirtyCount() { return $$('[data-ret]').filter(function (s) { return s.value !== initial[s.getAttribute('data-ret')]; }).length; }
+  function syncSave() {
+    var n = dirtyCount(), bar = $('#savebar'), go = $('#save-go'), rs = $('#save-reset');
+    bar.setAttribute('data-dirty', n > 0);
+    $('#save-msg').textContent = n ? n + (n === 1 ? ' unsaved change.' : ' unsaved changes.') + ' Saving re-authenticates and writes the change to the audit log.' : 'No unsaved changes.';
+    rs.disabled = n === 0;
+    if (n) { go.removeAttribute('aria-disabled'); go.removeAttribute('data-reason'); } else { go.setAttribute('aria-disabled', 'true'); go.setAttribute('data-reason', 'Change a setting first.'); }
+    go.classList.toggle('btn--primary', n > 0); go.classList.toggle('btn--gated', n === 0);
+  }
+  $$('[data-ret]').forEach(function (s) { s.addEventListener('change', syncSave); });
+  $('#save-reset').addEventListener('click', function () { $$('[data-ret]').forEach(function (s) { s.value = initial[s.getAttribute('data-ret')]; }); syncSave(); });
+  $('#save-go').addEventListener('click', function () {
+    if (this.getAttribute('aria-disabled') === 'true') return;
+    $$('[data-ret]').forEach(function (s) { initial[s.getAttribute('data-ret')] = s.value; });
+    syncSave(); PGUI.toast('Retention settings saved. Logged as op:aswin · Change setting.', 'ok');
+  });
+  syncSave();
+});
+</script>
+</body>
+</html>

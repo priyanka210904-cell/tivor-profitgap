@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit the playbook · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  /* playbook-editor.html. Approved by the owner on 2026-11-24 (B7). Made-up client and figures.
+     Colours only from tokens.css variables. Demo states: ?view=edit (default) | other | closed | done */
+  .p-page { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .p-back { display: inline-block; margin-bottom: 20px; color: var(--ink-2); font-size: 15px; }
+  .p-page h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; }
+  .p-lede { margin-top: 8px; color: var(--ink-2); max-width: 66ch; }
+  .p-job { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+  .p-job b { color: var(--ink); }
+  .p-h2 { font: 600 20px/28px var(--font-sans); margin: 0 0 10px; }
+  .p-sec { margin-top: 36px; }
+  .p-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-2); }
+  .p-list li + li { border-top: 1px solid var(--line); }
+  .p-list button { display: flex; gap: 4px 16px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; width: 100%; padding: 14px 18px; border: 0; background: none; color: var(--ink); font: 400 16px/24px var(--font-sans); text-align: left; cursor: pointer; }
+  .p-list button:hover { background: var(--surface-sunken); }
+  .p-list button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .p-list button[aria-current="true"] { font-weight: 700; box-shadow: inset 4px 0 0 var(--ink); }
+  .p-list small { font-size: 14px; color: var(--ink-2); font-weight: 400; }
+  .p-more { margin-top: 10px; }
+  .p-card { border: 2px solid var(--ink); border-radius: var(--r-2); padding: 24px; background: var(--surface); }
+  .p-why { margin: 0 0 18px; padding: 12px 16px; border: 1.5px dashed var(--ink); border-radius: var(--r-2); }
+  .p-why p { margin: 0; font-weight: 600; }
+  .p-why ul { margin: 6px 0 0; padding-left: 20px; }
+  .p-label { display: block; font-weight: 600; }
+  .p-hint { margin: 2px 0 8px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+  .p-text { display: block; width: 100%; box-sizing: border-box; min-height: 220px; resize: vertical; padding: 14px; border: 1px solid var(--line-strong); border-radius: var(--r-1); background: var(--surface); color: var(--ink); font: 400 15px/25px var(--font-mono); overflow-wrap: anywhere; }
+  .p-text:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .p-refused { margin: 12px 0 0; font-weight: 600; }
+  .p-refused::before { content: "\2715\00a0"; font-family: var(--font-glyph); }
+  .p-figs { list-style: none; margin: 0; padding: 0; }
+  .p-figs li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .p-figs li:first-child { border-top: 0; }
+  .p-figs b { font-family: var(--font-mono); font-weight: 600; }
+  .p-link { background: none; border: 0; padding: 4px 0; font: 600 15px/22px var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .p-block { margin-top: 24px; }
+  .p-read { margin: 0; padding: 16px 18px; border-radius: var(--r-2); background: var(--surface-2); border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .p-label + .p-read { margin-top: 8px; }
+  .p-card > p + p:not(.p-save) { margin-top: 12px; }
+  .p-read p { margin: 0 0 12px; }
+  .p-read p:last-child { margin: 0; }
+  .p-read mark { background: none; color: inherit; font-weight: 700; border-bottom: 1px solid var(--ink); }
+  .p-save { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .p-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .p-note { margin-top: 28px; font-size: 15px; line-height: 24px; color: var(--ink-2); max-width: 70ch; }
+  @media (max-width: 720px) {
+    .p-page { padding: 24px 16px 72px; }
+    .p-page h1 { font-size: 26px; line-height: 34px; }
+    .p-card { padding: 18px 16px; }
+    .p-big { width: 100%; }
+    .p-text { min-height: 320px; }
+    .p-link { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="p-page" tabindex="-1"><p class="muted">Loading the playbook…</p></main>
+<script>
+(function () {
+  'use strict';
+  /* Sample only. On the real screen the server sends every section, the reasons, and each figure's printed text. */
+  var FIGS = [
+    { code: '{{m:revenue_invoiced@FY2025}}', label: 'Sales invoiced, FY 2025', text: '$4,812,300' },
+    { code: '{{m:revenue_invoiced@FY2024}}', label: 'Sales invoiced, FY 2024', text: '$4,390,150' },
+    { code: '{{m:days_receivable@FY2025}}', label: 'Days to get paid, FY 2025', text: '58 days' },
+    { code: '{{m:closing_cash@FY2025}}', label: 'Cash in the bank at year end, FY 2025', text: '$212,640' }
+  ];
+  var SECTIONS = [
+    { id: 'panel', title: 'Solution panel', state: 'fine' },
+    { id: 's1', title: '1. Executive summary and action plan', state: 'fine' },
+    { id: 's2', title: '2. Diagnosis', state: 'edit',
+      why: ['It says sales “grew strongly”, but no figure next to it shows that.'],
+      text: 'Sales grew strongly, from {{m:revenue_invoiced@FY2024}} to {{m:revenue_invoiced@FY2025}}.\n\nCustomers now take {{m:days_receivable@FY2025}} to pay, so the extra sales have not reached the bank: cash at year end was {{m:closing_cash@FY2025}}.' },
+    { id: 's3', title: '3. Fix 1 — Pricing', state: 'fine' },
+    { id: 's5', title: '5. Fix 3 — Money: debt, cash and collections', state: 'edit',
+      why: ['The second action has no figure that supports it.'],
+      text: 'Ask the slowest customers to pay on the agreed date, starting this week.\n\nStop shipping to customers with overdue invoices until they agree a payment plan.' },
+    { id: 's9', title: '9. The 2-year roadmap, quarter by quarter', state: 'fine' },
+    { id: 's10', title: '10. Rules we will never break', state: 'fine' },
+    { id: 's11', title: '11. Caveats, assumptions and data-quality notes', state: 'fine' }
+  ];
+  var STATE = { edit: '! Needs your edit', saved: '✓ Saved', fine: 'Nothing to change' };
+  var current = 's2', refused = '', all = false, view, U, done = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sec(id) { return SECTIONS.filter(function (s) { return s.id === id; })[0]; }
+  function waiting() { return SECTIONS.filter(function (s) { return s.state === 'edit'; }); }
+  function fig(code) { return FIGS.filter(function (f) { return f.code === code; })[0]; }
+  function reads(text) {
+    return text.split(/\n\s*\n/).map(function (p) {
+      return '<p>' + esc(p).replace(/\{\{[^}]*\}\}/g, function (c) { var f = fig(c); return f ? '<mark>' + esc(f.text) + '</mark>' : '<mark>✕ unknown figure</mark>'; }) + '</p>';
+    }).join('');
+  }
+  /* A stand-in for the server's own check, so the refusal can be seen here. */
+  function check(text) {
+    if (!text.trim()) return 'The section is empty. Write something, or put the last saved text back.';
+    var bad = (text.match(/\{\{[^}]*\}\}/g) || []).filter(function (c) { return !fig(c); })[0];
+    if (bad) return 'We don’t know the figure ' + bad + '. Pick one from the list under the text.';
+    var typed = text.replace(/\{\{[^}]*\}\}/g, '').match(/\d[\d,.]*%?|\b(two|three|four|five|six|seven|eight|nine|ten|dozen|half|twice|double)\b/i);
+    if (typed) return 'You typed “' + typed[0] + '”. Numbers are never typed here: pick the figure from the list under the text.';
+    return '';
+  }
+  function head(lede) {
+    return '<a class="p-back" href="job.html?id=j4">← Back to the job</a><h1>Edit the playbook</h1><p class="p-lede">' + lede + '</p>' +
+      '<p class="p-job"><b>Harbor &amp; Pine Provisions LLC</b> · Sales are up but there is less cash in the bank. Why?</p>';
+  }
+  function list() {
+    var first = SECTIONS.filter(function (s) { return s.state !== 'fine'; }), rest = SECTIONS.filter(function (s) { return s.state === 'fine'; });
+    var rows = first.concat(all ? rest : rest.filter(function (s) { return s.id === current; }));
+    return '<section class="p-sec" aria-labelledby="p-l"><h2 class="p-h2" id="p-l">Sections</h2><ul class="p-list">' + rows.map(function (s) {
+      return '<li><button type="button" data-sec="' + s.id + '" aria-current="' + (s.id === current) + '"><span>' + esc(s.title) + '</span><small>' + STATE[s.state] + '</small></button></li>';
+    }).join('') + '</ul><p class="p-more"><button type="button" class="p-link" id="p-all" aria-expanded="' + all + '">' + (all ? 'Show only what needs you' : 'Show all sections') + '</button></p></section>';
+  }
+  function draw() {
+    var main = document.getElementById('main'), s = sec(current), h;
+    if (view === 'other') { main.innerHTML = head('Only the person running this job, or an admin, can edit the playbook. Ask Aswin.'); return; }
+    if (view === 'closed') { main.innerHTML = head('There is nothing to edit now. The playbook opens for editing only when it did not pass its checks and someone chose “Edit the text” on the job.'); return; }
+    if (!waiting().length && done) {
+      main.innerHTML = head('Nothing needed. We’ll tell you when it’s ready.') + '<section class="p-sec"><div class="p-card"><h2 class="p-h2">✓ Your edits are saved</h2>' +
+        '<p>A separate AI session now checks the whole playbook, including your words. Your edits did not use up a try.</p>' +
+        '<p>They are on the list the reviewer sees before approving.</p><p class="p-save"><a class="btn btn--primary p-big" href="job.html?id=j4">Back to the job</a></p></div></section>';
+      return;
+    }
+    var n = waiting().length;
+    h = head('The playbook did not pass its checks, so these sections need a person. Change the words; the figures come from the checked numbers.') + list();
+    if (s.state === 'fine') {
+      h += '<section class="p-sec"><div class="p-card"><h2 class="p-h2">' + esc(s.title) + '</h2><p>This section is fine as it is. On the real screen its text opens here, and you can change it the same way.</p></div></section>';
+    } else {
+      h += '<section class="p-sec" aria-labelledby="p-s"><div class="p-card"><h2 class="p-h2" id="p-s">' + esc(s.title) + '</h2>' +
+        (s.state === 'edit' ? '<div class="p-why"><p>! Why it needs you</p><ul>' + s.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>' : '<p class="p-hint">✓ Saved. You can still change it until the checks start.</p>') +
+        '<label class="p-label" for="p-t">The text</label><p class="p-hint" id="p-th">Figures look like {{…}}. Leave them as they are, or add one from the list below.</p>' +
+        '<textarea class="p-text" id="p-t" aria-describedby="p-th" spellcheck="true">' + esc(s.text) + '</textarea>' +
+        '<div id="p-err" role="alert">' + (refused ? '<p class="p-refused">' + esc(refused) + '</p>' : '') + '</div>' +
+        '<div class="p-block"><h3 class="p-label">Figures you can use</h3><ul class="p-figs">' + FIGS.map(function (f, i) {
+          return '<li><span>' + esc(f.label) + ': <b>' + esc(f.text) + '</b></span><button type="button" class="p-link" data-fig="' + i + '" aria-label="Add ' + esc(f.label) + ' to the text">Add to the text</button></li>';
+        }).join('') + '</ul></div>' +
+        '<div class="p-block"><h3 class="p-label">How it will read</h3><div class="p-read" id="p-read" aria-live="polite">' + reads(s.text) + '</div></div>' +
+        '<div class="p-save"><button type="button" class="btn btn--primary p-big" id="p-save">Save this section</button><button type="button" class="p-link" id="p-reset">Put the last saved text back</button></div></div></section>';
+    }
+    h += '<p class="p-note">' + n + (n === 1 ? ' section' : ' sections') + ' still to edit. Every edit is recorded and shown to the reviewer. Because you edit the playbook, someone else must approve this job.</p>';
+    main.innerHTML = h; wire();
+  }
+  function wire() {
+    var t = document.getElementById('p-t'), s = sec(current);
+    if (s.last == null) s.last = s.text;
+    function each(q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); }
+    function focusOn(q) { var e = document.querySelector(q); if (e) e.focus(); } /* the redraw drops keyboard focus */
+    function upd() { s.text = t.value; document.getElementById('p-read').innerHTML = reads(t.value); }
+    each('[data-sec]', function (b) { b.addEventListener('click', function () { current = b.getAttribute('data-sec'); refused = ''; draw(); focusOn('[data-sec="' + current + '"]'); }); });
+    var al = document.getElementById('p-all'); if (al) al.addEventListener('click', function () { all = !all; draw(); focusOn('#p-all'); });
+    if (!t) return;
+    t.addEventListener('input', upd);
+    each('[data-fig]', function (b) {
+      b.addEventListener('click', function () {
+        var c = FIGS[+b.getAttribute('data-fig')].code, at = t.selectionStart == null ? t.value.length : t.selectionStart;
+        t.value = t.value.slice(0, at) + c + t.value.slice(t.selectionEnd || at); upd(); t.focus(); t.setSelectionRange(at + c.length, at + c.length);
+      });
+    });
+    document.getElementById('p-reset').addEventListener('click', function () { s.text = s.last; refused = ''; draw(); focusOn('#p-t'); });
+    document.getElementById('p-save').addEventListener('click', function () {
+      refused = check(s.text);
+      if (refused) { draw(); document.getElementById('p-t').focus(); return; }
+      s.last = s.text; s.state = 'saved';
+      if (waiting().length) current = waiting()[0].id; else done = true;
+      draw(); document.getElementById('main').focus(); window.scrollTo(0, 0);
+      if (U && U.toast) U.toast('Saved');
+    });
+  }
+  function start() {
+    if (U || !window.UI3) return;
+    U = window.UI3;
+    try { view = new URLSearchParams(location.search).get('view') || 'edit'; } catch (e) { view = 'edit'; }
+    if (view === 'done') { SECTIONS.forEach(function (s) { if (s.state === 'edit') s.state = 'saved'; }); done = true; }
+    draw();
+  }
+  document.addEventListener('ui:ready', start); window.addEventListener('ui:ready', start); window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>

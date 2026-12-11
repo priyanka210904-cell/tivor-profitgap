@@ -1,0 +1,11 @@
+{
+ "client_code": "C-DEMO-MFG",
+ "client_id": "00000000-0000-4000-8000-0000000000c3",
+ "client_name": "Demo Precision Parts Inc. (synthetic)",
+ "country": "US",
+ "currency": "USD",
+ "fy_start_month": 7,
+ "is_synthetic": true,
+ "job_code": "J-DEMO-MFG-0001",
+ "job_id": "00000000-0000-4000-8000-0000000000a3"
+}

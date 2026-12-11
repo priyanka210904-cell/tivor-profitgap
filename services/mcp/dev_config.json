@@ -1,0 +1,13 @@
+{
+  "_note": "Local-development settings of the MCP server (moved out of the code on harshan, 2026-10-21, so the code holds no AI-product names: rules check PG003). Synthetic set-up only.",
+  "dev_oauth_clients": [
+    {"client_id": "claude-code-dev", "display_name": "Claude Code (local dev)", "vendor": "claude", "org_connector": false,
+     "redirect_uris": ["http://127.0.0.1/callback", "http://localhost/callback"]},
+    {"client_id": "claude-team-org-dev", "display_name": "Claude Team connector (local dev)", "vendor": "claude", "org_connector": true,
+     "redirect_uris": ["https://claude.ai/api/mcp/auth_callback"]},
+    {"client_id": "codex-dev", "display_name": "Codex (local dev)", "vendor": "chatgpt", "org_connector": false,
+     "redirect_uris": ["http://127.0.0.1/callback", "http://localhost/callback"]}
+  ],
+  "default_dev_client": "claude-code-dev",
+  "project_instructions": "build/mcp/claude-project-instructions.md"
+}

@@ -1,0 +1,8 @@
+{
+  "doc": "fx_ap_ledger.docx",
+  "checks": [
+    "opening_movements_eq_closing"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

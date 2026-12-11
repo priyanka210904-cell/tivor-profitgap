@@ -1,0 +1,297 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "credit_card_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-card-A",
+    "columns": {
+      "transaction_date": {
+        "col": {
+          "x": [
+            "35",
+            "85"
+          ]
+        },
+        "format": "MM/DD"
+      },
+      "date": {
+        "col": {
+          "x": [
+            "85",
+            "130"
+          ]
+        },
+        "format": "MM/DD"
+      },
+      "description": {
+        "col": {
+          "x": [
+            "130",
+            "425"
+          ]
+        }
+      },
+      "reference": {
+        "col": {
+          "x": [
+            "425",
+            "485"
+          ]
+        }
+      },
+      "card_last4": {
+        "col": {
+          "x": [
+            "485",
+            "530"
+          ]
+        }
+      },
+      "amount": {
+        "col": {
+          "x": [
+            "530",
+            "580"
+          ]
+        }
+      }
+    },
+    "format_fingerprint": {
+      "producer": "Card statement in sections (synthetic)",
+      "header_regex": "^Transaction,Posting,Reference,Account$"
+    },
+    "regions": [
+      {
+        "id": "payments",
+        "start_regex": "^Payments and Other Credits( \\(continued\\))?$",
+        "header_row_regex": "^Transaction,Posting,Reference,Account$",
+        "header_lines": 3,
+        "set": {
+          "group": "payments_and_other_credits"
+        }
+      },
+      {
+        "id": "purchases",
+        "start_regex": "^Purchases and Adjustments( \\(continued\\))?$",
+        "header_row_regex": "^Transaction,Posting,Reference,Account$",
+        "header_lines": 3,
+        "set": {
+          "group": "purchases_and_adjustments"
+        }
+      },
+      {
+        "id": "fees",
+        "start_regex": "^Fees Charged( \\(continued\\))?$",
+        "header_row_regex": "^Transaction,Posting,Reference,Account$",
+        "header_lines": 3,
+        "set": {
+          "group": "fees_charged"
+        }
+      },
+      {
+        "id": "interest",
+        "start_regex": "^Interest Charged( \\(continued\\))?$",
+        "header_row_regex": "^Transaction,Posting,Reference,Account$",
+        "header_lines": 3,
+        "set": {
+          "group": "interest_charged"
+        },
+        "end_regex": "^TOTAL INTEREST CHARGED FOR THIS PERIOD"
+      }
+    ],
+    "year": {
+      "from_row_regex": "[A-Z][a-z]+ \\d{1,2} - [A-Z][a-z]+ \\d{1,2}, ?\\d{4}"
+    },
+    "controls": {
+      "previous_balance": {
+        "label_regex": "^Previous Balance$",
+        "take": "right"
+      },
+      "new_balance": {
+        "label_regex": "^New Balance Total$",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "key": "group",
+        "when": {
+          "description_regex": "^TOTAL .* FOR THIS PERIOD$"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "region"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "informational",
+        "when": {
+          "any": [
+            {
+              "field": "amount",
+              "op": "empty"
+            },
+            {
+              "field": "date",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "credit_card_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-card-B",
+    "columns": {
+      "transaction_date": {
+        "col": {
+          "header_regex": "^transaction$"
+        },
+        "format": "MM/DD"
+      },
+      "date": {
+        "col": {
+          "header_regex": "^posting$"
+        },
+        "format": "MM/DD"
+      },
+      "description": {
+        "col": {
+          "header_regex": "^description$"
+        }
+      },
+      "reference": {
+        "col": {
+          "header_regex": "^reference$"
+        }
+      },
+      "card_last4": {
+        "col": {
+          "header_regex": "^account$"
+        }
+      },
+      "amount": {
+        "col": {
+          "header_regex": "^amount$"
+        }
+      }
+    },
+    "format_fingerprint": {
+      "header_regex": "(?i)^transaction,posting"
+    },
+    "regions": [
+      {
+        "id": "payments",
+        "start_regex": "(?i)^payments and other credits",
+        "header_row_regex": "(?i)^transaction,posting",
+        "header_lines": 3,
+        "set": {
+          "group": "payments_and_other_credits"
+        }
+      },
+      {
+        "id": "purchases",
+        "start_regex": "(?i)^purchases and adjustments( \\(continued\\))?$",
+        "header_row_regex": "(?i)^transaction,posting",
+        "header_lines": 3,
+        "set": {
+          "group": "purchases_and_adjustments"
+        }
+      },
+      {
+        "id": "fees",
+        "start_regex": "(?i)^fees charged$",
+        "header_row_regex": "(?i)^transaction,posting",
+        "header_lines": 3,
+        "set": {
+          "group": "fees_charged"
+        }
+      },
+      {
+        "id": "interest",
+        "start_regex": "(?i)^interest charged$",
+        "header_row_regex": "(?i)^transaction,posting",
+        "header_lines": 3,
+        "set": {
+          "group": "interest_charged"
+        },
+        "end_regex": "(?i)^total interest charged"
+      }
+    ],
+    "year": {
+      "from_row_regex": "(?i)[a-z]+ \\d{1,2} ?- ?[a-z]+ \\d{1,2}, ?\\d{4}"
+    },
+    "controls": {
+      "previous_balance": {
+        "label_regex": "(?i)^previous balance",
+        "take": "right"
+      },
+      "new_balance": {
+        "label_regex": "(?i)^new balance",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "key": "group",
+        "when": {
+          "description_regex": "(?i)^total .* for this period"
+        },
+        "fields": {
+          "total": "amount"
+        },
+        "foots": "region"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "informational",
+        "when": {
+          "any": [
+            {
+              "field": "amount",
+              "op": "empty"
+            },
+            {
+              "field": "date",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

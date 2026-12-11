@@ -1,0 +1,1042 @@
+# registry/modules.yaml  (DRAFT, change C of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md (sections 2, 3 and 5). Copied to registry/modules.yaml in Phase 1
+# (CLAUDE.md §9.2 item 129). Domain content: drafted by Claude Code, approved by the owner (04 §12.4 pattern;
+# CLAUDE.md §9.2 item 101). Production refuses real client jobs while `status` is draft.
+#
+# WHAT THIS FILE IS
+#  - The only list of dashboard modules ("sections" on screens) that the evidence block (block 5) may use, plus the
+#    three frame modules that draw blocks 3, 4 and 5b (What's coming, owner feature C3). The AI (`compose_dashboard`) and the person (dashboard editor) can
+#    only pick ids from this file, and only those the job's industry pack lists in its `module_pool`
+#    (registry/industries/<id>.yaml). Code draws every chart from the locked model (EFM).
+#  - `types` mirrors the 21 module types of design/dashboards/SPEC.md §3 and design/dashboards/assets/modules.js
+#    (`TYPES`). The production data shapes are in schemas/api/dashboard.spec.v1.json (chapter 09 §6): every
+#    printed figure is a figure object (04 §19.3), never a typed string.
+#
+# CONVENTIONS (the registry lint, tests DTP-01 to DTP-09, checks every one)
+#  - Every decimal is a quoted string. Integers appear only as counts (rows, items, modules). No floats.
+#  - `status` on a metric or table: exists = already in 04 §10.2 / §19.2a; new = proposed for metrics.yaml (04 owns),
+#    computed by both engines (04 §10.4 rule 2) before any module that needs it can be offered.
+#  - Text a client or a team member can read (`title_default`, `description`, copy) passes the banned-word list
+#    (05-UI §3.2, including "module", "template", "registry", "lever", "radar", "agent") and has no digit.
+#  - Title tokens in braces ({units}, {customers}, {items} ...) are filled from the pack's `vocabulary` by code.
+#  - `packs: all` means every pack may list the module in its pool; a pack still has to list it to use it.
+#  - Metric ids follow chapter 09 §4.3 (canonical ids). Period-series modules draw metric(id@M<yyyy>-<mm>) or
+#    metric(id@<fy>Q<n>) for each period, using the existing formula grammar (04 §10.2a); they need no new table.
+#  - Self-test ids (SELF-xx) are defined in `selftest` below and run in PG.selfTest() (04 §19.4; chapter 09 §3.7).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+defaults:
+  max_modules: 8                    # per job, served by pg_modules_list; mirrors setting dashboard_max_modules (default, owner can change)
+  max_tables: 1                     # at most one module of type table per dashboard (SPEC §1)
+  kpi_tiles: {min: 4, max: 6}       # block 3 (SPEC §1)
+  title_chars: {min: 3, max: 80}    # 05-UI §6.13
+  proof_items: {min: 1, max: 4}     # 04 §6.7a
+  metric_refs: {min: 1, max: 8}     # 04 §6.7a
+  mostly_unmeasurable_share: "0.5"  # a module whose points are more than half "not measurable" is not offered (chapter 09 §3.6, E-02)
+  proved_statuses: [verified, single_source, repaired, derived]   # 04 §7.3; "proved" in this file means one of these
+  assumption_allowed_only_where: "allow_assumption: true"         # status assumption drawn dashed and italic; never unproven
+
+# Fixed texts the renderer prints (proposed keys for registry/copy.yaml; 05 owns the final wording).
+copy_keys:
+  dash_not_measurable: "Not measurable from these files: {missing}."
+  dash_point_not_measurable: "Not measurable"
+  dash_period_not_available: "Not available for this period."
+  dash_findings_period: "The written findings describe {main_period}."
+  dash_fixes_link: "How to make these fixes stick ↓"
+  dash_fixes_none: "No software fix is proposed for this question. The plan above stands on its own."
+  dash_radar_empty: "We also checked {checked_count} other things you didn't ask about. None needs your attention now."
+  dash_ties_closing: "ties to printed closing ✓"
+  dash_show_numbers: "Show the numbers"
+  dash_expand: "See the full list"
+
+# ---------------------------------------------------------------------------------------------------------------
+# The 21 module types (SPEC §3). `drawn_as`: svg (with <title>, <desc> and a "Show the numbers" list) or html.
+# `data` lists the production fields; every figure is a figure object; labels are plain strings built by code.
+# ---------------------------------------------------------------------------------------------------------------
+types:
+  - id: kpi_row
+    drawn_as: html
+    frame_only: true
+    data: "tiles[4..6]: {metric_id, label, definition, figure, delta?}"
+    selftest: [SELF-10, SELF-11]
+  - id: equation
+    drawn_as: html
+    frame_only: true
+    data: "opening, money_in, money_out, closing (figures); ties (boolean, set by code)"
+    selftest: [SELF-12]
+  - id: bars
+    drawn_as: svg
+    data: "labels[], series[1..3]: {name, style: solid|outline|hatched, points[] (one figure per label)}, axis, target?"
+    selftest: [SELF-20, SELF-21]
+  - id: stacked_bar
+    drawn_as: svg
+    data: "categories[], buckets[], cells[category][bucket] (figures), totals[] (figures), total? (figure), axis"
+    selftest: [SELF-20, SELF-22]
+  - id: line
+    drawn_as: svg
+    data: "labels[], series[1..3]: {name, style: solid|dashed|dotted, points[] (figure or null past the data)}, axis, target?"
+    selftest: [SELF-20, SELF-21]
+  - id: area
+    drawn_as: svg
+    data: "as line; every point at or above zero; stacked with patterns"
+    selftest: [SELF-20, SELF-21, SELF-23]
+  - id: waterfall
+    drawn_as: svg
+    data: "steps[3..]: {label, kind: start|up|down|end, figure}; first start, last end; end mid-bridge allowed as a subtotal"
+    selftest: [SELF-20, SELF-24]
+  - id: hbars
+    drawn_as: svg
+    data: "rows[]: {label, figure, note?}, total?: {label, figure}, diverging (boolean: negatives hatched to the left)"
+    selftest: [SELF-20, SELF-25]
+  - id: heatmap
+    drawn_as: svg
+    data: "grid: rows[], cols[], cells[row][col] (figure or null), scale_note | calendar: months[]: {label, cols[], weeks[][]: {day_label, figure} or null}, total?"
+    selftest: [SELF-20, SELF-26]
+  - id: cohort
+    drawn_as: svg
+    data: "cohorts[], periods[], cells[cohort][period] (figure or null; nulls only at the end of a row)"
+    selftest: [SELF-20, SELF-27]
+  - id: quadrant
+    drawn_as: svg
+    data: "x_label, y_label, x_split, y_split (figures), quadrants[4] (TL, TR, BL, BR), highlight?, points[]: {label, x, y, size?}"
+    selftest: [SELF-20, SELF-28]
+  - id: scatter
+    drawn_as: svg
+    data: "x_label, y_label, points[]: {label, x, y}, line?: {label, from, to, above_label?, below_label?}"
+    selftest: [SELF-20, SELF-28]
+  - id: bullet
+    drawn_as: svg
+    data: "rows[]: {label, actual, target (figures), max?}, better: lower|higher"
+    selftest: [SELF-20, SELF-29]
+  - id: timeline
+    drawn_as: svg
+    data: "axis_labels[], axis_caption?, items[]: {label, segments[]: {from, to (positions 0..n, decimal strings), label, style, figure?}, note?}"
+    selftest: [SELF-20, SELF-30]
+  - id: flow
+    drawn_as: svg
+    data: "sources[]: {label, figure}, middle?: {label, figure}, sinks[]: {label, figure, kind: keep|lose}"
+    selftest: [SELF-20, SELF-31]
+  - id: small_multiples
+    drawn_as: html
+    data: "labels[] (periods), items[6..12]: {label, points[], latest, delta?, flag?: up|down}"
+    selftest: [SELF-20, SELF-32]
+  - id: cards
+    drawn_as: html
+    data: "items[]: {title, lines[]: {label, figure}, progress?: {a: {label, pct}, b: {label, pct}}, flag?: {icon: warn|ok, text}}"
+    selftest: [SELF-20, SELF-33]
+  - id: funnel
+    drawn_as: svg
+    data: "stages[2..]: {label, figure}"
+    selftest: [SELF-20, SELF-34]
+  - id: ladder
+    drawn_as: svg
+    data: "rows[2..]: {label, figure, share (figure), per_unit? (figure), negative (boolean)}, per_unit_label?"
+    selftest: [SELF-20, SELF-35]
+  - id: table
+    drawn_as: html
+    data: "columns[], rows[1..8] of cells ({t} text or {fig} figure), total?"
+    selftest: [SELF-20, SELF-36]
+  - id: finding
+    drawn_as: html
+    data: "headline (rich text), body (rich text); no chart"
+    selftest: [SELF-37]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Self-test invariants (extend PG.selfTest(), 04 §19.4). Each returns a failure line or nothing.
+# Frame SELF-01..SELF-12; type SELF-20..SELF-37; composition SELF-40..SELF-49. "Exact" = decimal equality on `amount`.
+# ---------------------------------------------------------------------------------------------------------------
+selftest:
+  - {id: SELF-01, rule: "Blocks appear in base-frame order: header, solutions_panel, question, key_numbers, money_basics, evidence, whats_coming, radar, fixes, notes, footer (block 5b whats_coming is owner feature C3, chapter 15 §3.1)"}
+  - {id: SELF-02, rule: "The solutions panel is the first block after the header"}
+  - {id: SELF-03, rule: "Solutions panel actions are ordered strongest first (strong, then moderate, then weak)"}
+  - {id: SELF-04, rule: "The solutions panel holds at most one link, and only the code-made link to block 7, and only when block 7 shows a solution"}
+  - {id: SELF-05, rule: "No figure with status projection appears in blocks 1 to 6; projection figures appear only in block 7; forecast figures only in block 5b (What's coming), the radar item that cites a forecast in block 6, and data notes; never in blocks 1 to 4 or a headline"}
+  - {id: SELF-06, rule: "Every figure object has tag V, D or A, a known status, and a prov id present in provenance.json"}
+  - {id: SELF-07, rule: "Every figure object equals the data.json figure with the same id and period (amount, display, tag, status, prov)"}
+  - {id: SELF-08, rule: "The data fingerprint in the spec, data.json and the footer are the same"}
+  - {id: SELF-09, rule: "Block 7 holds only solutions whose build status is confirmed (C7 #7: no partner status); the client render never carries build cost, running cost, payback or the money curve (C7 #2); at the three presets each projection's browser strings equal the served strings"}
+  - {id: SELF-10, rule: "Key numbers show 4 to 6 tiles, each from the pack's KPI set"}
+  - {id: SELF-11, rule: "No tile shows 0 when its metric's record count is above zero; a not-measurable tile shows the dash and its reason"}
+  - {id: SELF-12, rule: "Money basics: opening + money in − money out = closing, exact, per period and for the combined years"}
+  - {id: SELF-20, rule: "Every printed number in the module is a figure object; data.kind equals the module type"}
+  - {id: SELF-21, rule: "Each series has exactly one point per label; area points are not below zero"}
+  - {id: SELF-22, rule: "Stacked bars: each category's cells add to its total, the totals add to the grand total (exact)"}
+  - {id: SELF-23, rule: "Area: stacked values never go below zero"}
+  - {id: SELF-24, rule: "Waterfall: first step start, last step end; start plus ups minus downs equals each end (exact); a down never shows a plus sign"}
+  - {id: SELF-25, rule: "Ranked bars: rows add to the total when a total is shown (exact); a diverging chart draws negatives hatched to the left"}
+  - {id: SELF-26, rule: "Heat grid: rows times cols cells; a calendar month has 28 to 31 day cells and its days add to its total when shown"}
+  - {id: SELF-27, rule: "Cohort: one row per cohort, at most one value per period, blanks only at the end of a row"}
+  - {id: SELF-28, rule: "Quadrant and scatter points carry a label and both figures; quadrants has exactly 4 labels"}
+  - {id: SELF-29, rule: "Bullet: each row has actual and target; both are within max when max is given"}
+  - {id: SELF-30, rule: "Timeline: each segment has from below to, both within 0 and the axis length"}
+  - {id: SELF-31, rule: "Flow: sources add to sinks (exact); when a middle figure is shown it equals both"}
+  - {id: SELF-32, rule: "Small multiples: 6 to 12 items, each with at least two points"}
+  - {id: SELF-33, rule: "Cards: every progress share is between 0 and 100 percent"}
+  - {id: SELF-34, rule: "Funnel: at least two stages; a stage larger than the one before is listed as a warning, not a failure"}
+  - {id: SELF-35, rule: "Ladder: at least two rows; the first row is the base (share 100 percent); a negative row is drawn hatched"}
+  - {id: SELF-36, rule: "Table: 1 to 8 rows, each with one cell per column"}
+  - {id: SELF-37, rule: "Finding: a headline is present; any figure in it is a figure object"}
+  - {id: SELF-40, rule: "Evidence: the hero is module 0 and is the only hero"}
+  - {id: SELF-41, rule: "Evidence: at most max_modules modules and at most one table"}
+  - {id: SELF-42, rule: "Evidence: every top-level branch of the question has a module or a gap line"}
+  - {id: SELF-43, rule: "Evidence: module branches follow the issue-tree order after the hero"}
+  - {id: SELF-44, rule: "Every module id is in this file and in the pack's module_pool; every module type is one of the 21 types"}
+  - {id: SELF-45, rule: "No module title contains a digit; every title is 3 to 80 characters"}
+  - {id: SELF-46, rule: "Block 6 has at most radar_max_items items; each has a figure, why, at least one proof item and a next step; a forecast item says forecast"}
+  - {id: SELF-47, rule: "Combined-years view: each module that shows years carries the years-add-to-total chip and the sum holds (exact)"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# EFM tables the modules read. exists = 04 §10.2 / §19.2a. new = proposed table blocks for metrics.yaml (04 owns),
+# built by both engines, with the tie rule shown (each tie becomes an X-14-family registry check).
+# ---------------------------------------------------------------------------------------------------------------
+tables_needed:
+  - {id: month_wise, status: exists, columns: [period_id, revenue_invoiced, operating_spend, operating_net], ties: "rows add to the period totals"}
+  - {id: month_wise, status: new_columns, columns: [customer_collections, money_in, money_out], ties: "money_in and money_out rows add to the period's money_in and money_out"}
+  - {id: sources_uses, status: exists, columns: [side, group, amount], ties: "opening + sources = uses + closing"}
+  - {id: margin_ladder, status: exists, columns: [row, amount, pct, per_unit], ties: "rows are registry metrics"}
+  - {id: top_customers, status: exists, columns: [party_key, display_name, invoice_count, revenue_invoiced, share], ties: "with the rest row, adds to revenue_invoiced"}
+  - {id: biggest_payments, status: exists, columns: [record_id, date, payee_display, category, amount, voucher], ties: "each row is a bank record"}
+  - {id: bank_debits, status: exists, columns: [category, amount, share], ties: "adds to money_out"}
+  - {id: payments_to_individuals, status: exists, columns: [group_label, count, amount, question_id], ties: "each row is a group of bank records"}
+  - {id: category_out, status: exists, columns: [category, amount, share], ties: "operating categories add to operating_spend"}
+  - {id: facilities, status: exists, columns: [facility, drawn, repaid, interest], ties: "drawn − repaid adds to net_borrowing_flow"}
+  - {id: profit_bridge, status: new, columns: [driver_key, label, amount, kind], ties: "start = profit metric @PREV; end = profit metric @period; start + signed steps = end"}
+  - {id: cash_bridge, status: new, columns: [driver_key, label, amount, kind], ties: "start = the profit metric @period; end = closing_cash − opening_cash"}
+  - {id: collection_gap, status: new, columns: [step_key, label, amount, kind], ties: "charges − adjustments − write-offs − still owed = collected"}
+  - {id: scenario_bridge, status: new, columns: [step_key, label, amount, kind], ties: "from EFM scenarios[] (04 §10.3); every figure status projection, tag A"}
+  - {id: cash_ladder, status: new, columns: [row, amount, pct], ties: "first row customer_collections; last row after_interest_cash"}
+  - {id: sales_flow, status: new, columns: [side, key, label, amount, kind], ties: "sources = sinks = revenue_invoiced"}
+  - {id: channel_flow, status: new, columns: [side, key, label, amount, kind], ties: "gross by channel = commissions + fees + net kept"}
+  - {id: receivables_ageing, status: new, columns: [party_group, bucket, amount], ties: "adds to receivables_open (new, radar_rules.yaml)"}
+  - {id: payables_ageing, status: new, columns: [supplier_group, bucket, amount], ties: "adds to payables_open (new)"}
+  - {id: stock_ageing, status: new, columns: [category, bucket, amount], ties: "adds to stock_value (new)"}
+  - {id: mix, status: new, columns: [axis_key, part_key, amount], ties: "parts add to each axis total metric"}
+  - {id: balance_series, status: new, columns: [date, closing_cash], ties: "last row = closing_cash @period"}
+  - {id: item_measures, status: new, columns: [dimension, item_key, measure_id, amount], ties: "where additive, items add to the measure total"}
+  - {id: party_measures, status: new, columns: [party_key, measure_id, amount], ties: "where additive, parties add to the measure total; names rendered by {{p:}}"}
+  - {id: reason_counts, status: new, columns: [reason_key, measure_id, amount], ties: "reasons add to the measure total"}
+  - {id: targets_vs_actual, status: new, columns: [row_key, actual, target, target_basis], ties: "target from EFM targets (tag A) or an own best period (tag D)"}
+  - {id: stage_counts, status: new, columns: [stage_key, amount], ties: "the first stage equals its source metric"}
+  - {id: grid_values, status: new, columns: [row_key, col_key, amount], ties: "where additive, cells add to the period total"}
+  - {id: daily_series, status: new, columns: [date, metric_id, amount], ties: "days add to the month (for additive metrics)"}
+  - {id: cohort_matrix, status: new, columns: [cohort_key, period_index, amount], ties: "period 0 equals the cohort's starting revenue (or count)"}
+  - {id: item_cards, status: new, columns: [item_key, line_key, amount], ties: "per item, as defined in the pack binding"}
+  - {id: lag_segments, status: new, columns: [item_key, segment_key, from_pos, to_pos, amount], ties: "segments of one item do not overlap"}
+  - {id: options, status: new, columns: [option_key, column_key, amount], ties: "from EFM scenarios[]; every figure status projection, tag A"}
+  - {id: journey_segments, status: new, columns: [subject, item_key, segment_key, from_pos, to_pos, amount], ties: "agro_exports only; dates from shipping bills, bank advices and stock records"}
+  - {id: fade_bridge, status: new, columns: [step_key, label, amount, kind], ties: "bid gross profit + signed steps = actual gross profit"}
+  - {id: wip_schedule, status: new, columns: [job_key, contract, cost_to_date, pct_complete, earned, billed, over_under], ties: "over_under adds to net_over_under_billing"}
+  - {id: hours_bridge, status: new, columns: [step_key, label, amount, kind], ties: "scheduled hours − losses = good hours"}
+  - {id: mrr_bridge, status: new, columns: [step_key, label, amount, kind], ties: "opening MRR + new + upgrades − downgrades − lost = closing MRR"}
+  - {id: unit_cost_bridge, status: new, columns: [step_key, label, amount, kind], ties: "costed cost per unit + signed steps = actual cost per unit"}
+  - {id: quote_bridge, status: new, columns: [step_key, label, amount, kind], ties: "offered price − cost lines = margin per unit (status projection where costs are expected values)"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# The modules. tier: frame (not composable), base (SDAE reference, R-168), lib (shared by packs), pack (one pack).
+# Fields: id, tier, type, composable, packs, sdae_ref (old section of 01 §4.1 / 04 §19.2), title_default,
+# description (shown in "Add a section"), areas (04 §12.1), draws (tables and metrics), params (bound per pack),
+# width_default, expandable, allow_assumption, forecast_allowed, empty (what happens with no rows), notes.
+# ---------------------------------------------------------------------------------------------------------------
+modules:
+
+  # ---- frame (blocks 3, 4 and 5b; drawn on every dashboard; never in block 5) ----
+  - id: frame.whats_coming
+    tier: frame
+    frame_only: true
+    block: 5b
+    type: whats_coming
+    title_default: "What's coming"
+    description: "Forecasts worked out by code from the job's records, each with a range and its track record on the client's own past; up to three coming impacts with when, how likely and how big, and actions to take now. An owner feature; the forecast chapter owns the content; design/dashboards/SPEC.md has the row. Display strings only: the browser computes nothing."
+    packs: all
+    data_shape: "forecast object of design/dashboards/SPEC.md §3 (basis, series[], impacts[], cant[], lastcheck[])"
+    status: new
+  - id: frame.key_numbers
+    tier: frame
+    type: kpi_row
+    composable: false
+    packs: all
+    sdae_ref: "5 KPI row"
+    title_default: "Key numbers"
+    description: "The industry's key numbers for this question, each with its definition."
+    draws: {metrics: "pack:kpis"}
+    allow_assumption: true
+    forecast_allowed: false
+    empty: "a not-measurable tile shows the dash and the metric's if_missing text; at least 4 measurable tiles or step 12b fails"
+  - id: frame.money_basics
+    tier: frame
+    type: equation
+    composable: false
+    packs: all
+    sdae_ref: "1 Bank money movement"
+    title_default: "Money basics"
+    description: "Opening balance plus money in minus money out equals the closing balance."
+    draws: {metrics: [opening_cash, money_in, money_out, closing_cash]}
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not measurable without bank statements: the strip shows dash_not_measurable naming bank statements"
+
+  # ---- base modules (SDAE reference; every pack may use them) ----
+  - id: base.money_purpose
+    tier: base
+    type: hbars
+    composable: true
+    packs: all
+    sdae_ref: "2 Money in / out by purpose"
+    title_default: "Money in and out, by purpose"
+    description: "Loans, related parties, trade and government money, each with its share."
+    areas: [M2, M9]
+    answers: ["aq:where_cash_came_from"]
+    draws: {metrics: [financing_in, financing_out, related_party_in, related_party_out, trade_type_receipts, operating_spend, government_receipts, tax_refunds, side_sales]}
+    width_default: half
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without bank statements"
+    rules: ["every row adds to the total", "receipts are never relabelled to make a row fit"]
+  - id: base.related_party
+    tier: base
+    type: cards
+    composable: true
+    packs: all
+    sdae_ref: "3 Related party boxes"
+    title_default: "Money with related parties"
+    description: "Paid to, received from and the net, with a plain verdict."
+    areas: [M2, M9]
+    draws: {metrics: [related_party_in, related_party_out, related_party_net, related_party_verdict]}
+    width_default: half
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered when the fact file names no related party or no money moved"
+    rules: ["an owner's own rule is labelled \"Owner's rule\"", "the verdict is code-written (related_party_verdict), never AI text"]
+  - id: base.loans_by_facility
+    tier: base
+    type: hbars
+    composable: true
+    packs: all
+    sdae_ref: "4 Loans by facility"
+    title_default: "Loans: drawn and repaid, loan by loan"
+    description: "Each loan's money drawn and repaid, and whether borrowing grew."
+    areas: [M2, M9, M11]
+    answers: ["aq:what_funded_repayments", "aq:real_loan_balance"]
+    draws: {tables: [facilities], metrics: ["facility_drawn[*]", "facility_repaid[*]", net_borrowing_flow, debt_outstanding, "interest_by_facility[*]"]}
+    width_default: half
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered when no loan money moved"
+    rules: ["repaid hatched to the left, drawn solid to the right", "a DEBT UP box with words and a bold border when net borrowing grew; never styled as good (R-096)", "Outstanding balance: unknown, unless lender statements exist", "drawn minus repaid is never called debt outstanding"]
+  - id: base.revenue_vs_cash
+    tier: base
+    type: bars
+    composable: true
+    packs: all
+    sdae_ref: "4 Loans by facility (revenue vs cash received)"
+    title_default: "Invoiced against money received, month by month"
+    description: "Sales invoiced next to the money customers actually paid."
+    areas: [M2]
+    answers: ["aq:which_customers_paid"]
+    draws: {tables: [month_wise], metrics: [revenue_invoiced, customer_collections]}
+    width_default: half
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without a sales register and bank statements"
+    rules: ["the subtitle says revenue is invoiced, not cash"]
+  - id: base.sources_uses
+    tier: base
+    type: flow
+    composable: true
+    packs: all
+    sdae_ref: "4 Loans by facility (sources and uses of cash)"
+    title_default: "Where the cash came from, and where it went"
+    description: "Every source of cash and every use, adding up to the change in the bank."
+    areas: [M2, M11]
+    answers: ["aq:where_cash_came_from", "aq:where_cash_went", "aq:what_funded_repayments"]
+    draws: {tables: [sources_uses]}
+    width_default: full
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without bank statements"
+  - id: base.margin_ladder
+    tier: base
+    type: ladder
+    composable: true
+    packs: all
+    sdae_ref: "6 Margin ladder"
+    title_default: "From sales to profit"
+    description: "Sales, then each kind of cost, down to profit, in money, share and per unit."
+    areas: [M1, M3, M4]
+    draws: {tables: [margin_ladder], metrics: [revenue_invoiced, contribution, contribution_pct, operating_margin, margin_before_interest_pct, pl_after_interest, margin_after_interest_pct, units_sold]}
+    params:
+      per_unit: "a pack unit token, or none (per-unit column tagged A when units are partial)"
+      segment: "none, or one pack item (for example one location or one product line)"
+    width_default: half
+    expandable: false
+    allow_assumption: true
+    forecast_allowed: false
+    empty: "not offered without revenue_invoiced"
+    rules: ["to-scale bars; negative rows hatched with the down glyph", "per-unit cells carry their own tag"]
+  - id: base.monthly_revenue_spend
+    tier: base
+    type: bars
+    composable: true
+    packs: all
+    sdae_ref: "7 Charts (monthly revenue vs operating spend)"
+    title_default: "Sales and running costs, month by month"
+    description: "Monthly sales invoiced against monthly running costs paid."
+    areas: [M1, M2]
+    draws: {tables: [month_wise], metrics: [revenue_invoiced, operating_spend]}
+    width_default: half
+    expandable: false
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered with fewer than 3 months"
+    rules: ["solid bars for sales, outline bars for costs; the subtitle defines both series exactly"]
+  - id: base.expense_categories
+    tier: base
+    type: hbars
+    composable: true
+    packs: all
+    sdae_ref: "7 Charts (expense categories) and 9 Every category"
+    title_default: "Where the money went, by kind of cost"
+    description: "Running costs by category, largest first; the full list opens on request."
+    areas: [M1, M4]
+    answers: ["aq:where_cash_went"]
+    draws: {tables: [category_out], metrics: ["category_out[*]", operating_spend]}
+    width_default: half
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without labelled bank payments"
+    rules: ["top rows plus the rest; the full list (expand) ties to operating_spend", "no Other bucket above 5 percent; no unreconciled line ever"]
+  - id: base.top_customers
+    tier: base
+    type: hbars
+    composable: true
+    packs: all
+    sdae_ref: "8 Top customers"
+    title_default: "Biggest {customers}"
+    description: "Sales by customer, with the share of the largest and the top three."
+    areas: [M5, M9]
+    answers: ["aq:which_customers_paid"]
+    draws: {tables: [top_customers], metrics: [top_customer_share, top3_customer_share, revenue_invoiced]}
+    width_default: half
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without a sales register"
+    rules: ["the total ties to revenue_invoiced", "the note says revenue is invoiced, not cash"]
+  - id: base.biggest_payments
+    tier: base
+    type: table
+    composable: true
+    packs: all
+    sdae_ref: "8 Biggest payments"
+    title_default: "Largest payments"
+    description: "The largest payments with category, payee and voucher."
+    areas: [M4, M9]
+    draws: {tables: [biggest_payments]}
+    width_default: full
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without bank statements"
+    rules: ["named individuals grouped unless approved (D-63)", "8 rows shown; the rest open on request"]
+  - id: base.bank_debits
+    tier: base
+    type: hbars
+    composable: true
+    packs: all
+    sdae_ref: "9 All bank debits"
+    title_default: "All money out of the bank, by kind"
+    description: "Every payment out of the bank, grouped, adding up to money out."
+    areas: [M2, M4]
+    draws: {tables: [bank_debits], metrics: [money_out]}
+    width_default: half
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered without bank statements"
+    rules: ["the full list ties to money_out"]
+  - id: base.payments_to_individuals
+    tier: base
+    type: table
+    composable: true
+    packs: all
+    sdae_ref: "10 Payments to individuals"
+    title_default: "Payments to named people"
+    description: "Payments to people, grouped unless approved, with their purpose."
+    areas: [M7, M9]
+    draws: {tables: [payments_to_individuals]}
+    width_default: full
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered when there are none"
+    rules: ["grouped unless approved (D-63)", "an unknown purpose links to its question, never a guess"]
+  - id: base.month_wise_table
+    tier: base
+    type: table
+    composable: true
+    packs: all
+    sdae_ref: "11 Month-wise table"
+    title_default: "Month by month: sales, running costs and what was left"
+    description: "Sales invoiced, running costs and what was left, each month."
+    areas: [M1, M2]
+    draws: {tables: [month_wise], metrics: [revenue_invoiced, operating_spend, operating_net]}
+    width_default: full
+    expandable: true
+    allow_assumption: false
+    forecast_allowed: false
+    empty: "not offered with fewer than 3 months"
+    rules: ["column names say exactly what is summed", "operating net never subtracts loan repayments (R-096)", "8 rows shown, the full year on request"]
+
+  # ---- library modules (shared; each pack binds its own measures and words) ----
+  - id: lib.profit_bridge
+    tier: lib
+    type: waterfall
+    composable: true
+    packs: all
+    title_default: "Why profit changed from last year"
+    description: "Last year's profit, each cause of the change, and this year's profit."
+    areas: [M1, M4, M11]
+    draws: {tables: [profit_bridge]}
+    params: {measure: "the profit metric the bridge starts and ends on"}
+    width_default: half
+    empty: "not offered with only one period"
+  - id: lib.cash_bridge
+    tier: lib
+    type: waterfall
+    composable: true
+    packs: all
+    title_default: "From profit to cash: where the cash went"
+    description: "Profit, then everything between profit and the change in the bank."
+    areas: [M2, M11]
+    answers: ["aq:where_cash_went", "aq:what_funded_repayments"]
+    draws: {tables: [cash_bridge]}
+    params: {measure: "the profit metric the bridge starts from"}
+    width_default: half
+    empty: "not offered without bank statements"
+  - id: lib.collection_gap_bridge
+    tier: lib
+    type: waterfall
+    composable: true
+    packs: [healthcare, services, construction, generic]
+    title_default: "What was earned against what was collected"
+    description: "Charges, then each reason money was not collected, down to cash received."
+    areas: [M2]
+    draws: {tables: [collection_gap]}
+    width_default: half
+    empty: "not offered without charges and payments by payer or client"
+  - id: lib.scenario_bridge
+    tier: lib
+    type: waterfall
+    composable: true
+    packs: all
+    title_default: "What would change if {option}"
+    description: "A worked-out choice from your own numbers, step by step. Every figure is an assumption."
+    areas: [M8, M5]
+    draws: {tables: [scenario_bridge]}
+    width_default: half
+    allow_assumption: true
+    empty: "not offered unless the analysis ran this scenario (04 §12.2 item 7)"
+    notes: "every figure status projection, tag A, drawn dashed; never the hero; never in a title (04 §7.3)"
+  - id: lib.cash_ladder
+    tier: lib
+    type: ladder
+    composable: true
+    packs: all
+    title_default: "What was left of the money customers paid"
+    description: "Money received from customers, then each kind of payment, down to what was left."
+    areas: [M2]
+    draws: {tables: [cash_ladder], metrics: [customer_collections, operating_spend, interest_cost, after_interest_cash]}
+    width_default: full
+    empty: "not offered without matched customer receipts"
+  - id: lib.sales_flow
+    tier: lib
+    type: flow
+    composable: true
+    packs: all
+    title_default: "Where each sale came from, and where the money went"
+    description: "Sales by source flowing into each kind of cost and the profit left."
+    areas: [M1, M4]
+    draws: {tables: [sales_flow]}
+    width_default: full
+    empty: "not offered without revenue_invoiced and labelled costs"
+  - id: lib.channel_flow
+    tier: lib
+    type: flow
+    composable: true
+    packs: [restaurants, hospitality, retail_ecom, generic]
+    title_default: "Sales by channel, and what each channel kept"
+    description: "Gross sales by channel, the fees taken, and the net kept."
+    areas: [M1, M3, M5]
+    draws: {tables: [channel_flow]}
+    width_default: full
+    empty: "not offered without channel or platform payout statements"
+  - id: lib.receivables_ageing
+    tier: lib
+    type: stacked_bar
+    composable: true
+    packs: all
+    title_default: "Who owes you money, and for how long"
+    description: "Money owed by group of customers, split by how old it is."
+    areas: [M2, M9]
+    answers: ["aq:where_export_proceeds_land"]
+    draws: {tables: [receivables_ageing], metrics: [receivables_open, receivables_over_90_share]}
+    params: {dimension: "the customer grouping (market, payer, customer type, buyer group)", with_retainage: "construction only"}
+    width_default: half
+    empty: "not offered without an ageing file or matched invoices"
+  - id: lib.payables_ageing
+    tier: lib
+    type: stacked_bar
+    composable: true
+    packs: all
+    title_default: "Unpaid supplier bills, by age"
+    description: "Money you owe suppliers, split by how old the bills are."
+    areas: [M2]
+    draws: {tables: [payables_ageing], metrics: [payables_open]}
+    width_default: half
+    empty: "not offered without a payables ageing file"
+  - id: lib.stock_ageing
+    tier: lib
+    type: stacked_bar
+    composable: true
+    packs: [retail_ecom, wholesale, manufacturing, textiles, agro_exports, generic]
+    title_default: "Stock by age"
+    description: "Stock at cost by category, split by how long it has been held."
+    areas: [M2, M6]
+    draws: {tables: [stock_ageing], metrics: [stock_value]}
+    width_default: half
+    empty: "not offered without a stock ageing report"
+  - id: lib.mix_stacked
+    tier: lib
+    type: stacked_bar
+    composable: true
+    packs: all
+    title_default: "What {measure} is made of"
+    description: "A total split into its parts, period by period or group by group."
+    areas: [M1, M4, M5]
+    draws: {tables: [mix]}
+    params: {axis: "period | party | item", measure: "the total being split", dimension: "the parts"}
+    width_default: half
+    empty: "not offered when the parts do not add to the total"
+  - id: lib.monthly_in_out
+    tier: lib
+    type: bars
+    composable: true
+    packs: all
+    title_default: "Money in and money out, month by month"
+    description: "Bank money in and money out for each month."
+    areas: [M2]
+    draws: {tables: [month_wise], metrics: [money_in, money_out]}
+    width_default: half
+    empty: "not offered with fewer than 3 months of bank statements"
+  - id: lib.bank_vs_safe_level
+    tier: lib
+    type: line
+    composable: true
+    packs: all
+    title_default: "Bank balance against a safe level"
+    description: "The bank balance over time next to a simple safe level."
+    areas: [M2, M11]
+    draws: {tables: [balance_series], metrics: [closing_cash, money_out]}
+    params: {safe_level: "one_week_spend | one_payroll | one_month_payments (worked out by code from money_out or payroll_cost)"}
+    width_default: half
+    empty: "not offered without daily or monthly balances"
+    notes: "historical only; a forward line would be a forecast and belongs in block 6 (11 §4.5)"
+  - id: lib.metric_trend
+    tier: lib
+    type: line
+    composable: true
+    packs: all
+    title_default: "{measure} month by month"
+    description: "How one of the key numbers moved over the year."
+    areas: [M1, M2, M3, M4, M6]
+    draws: {metrics: "param:measure at each month or quarter"}
+    params: {measure: "1 to 3 metric ids from the pack's KPI set or metrics_needed", grain: "month | quarter", compare: "none | PREV (same months last year)"}
+    width_default: half
+    empty: "not offered with fewer than 4 periods"
+  - id: lib.period_bars
+    tier: lib
+    type: bars
+    composable: true
+    packs: all
+    title_default: "{measure} by {grain}"
+    description: "One measure for each month or quarter, as bars."
+    areas: [M1, M4, M6, M7]
+    draws: {metrics: "param:measure at each month or quarter"}
+    params: {measure: "1 or 2 metric ids", grain: "month | quarter", compare: "none | PREV"}
+    width_default: half
+    empty: "not offered with fewer than 3 periods"
+  - id: lib.category_bars
+    tier: lib
+    type: bars
+    composable: true
+    packs: all
+    title_default: "{measure} by {dimension}"
+    description: "One measure for each group, often planned against actual."
+    areas: [M1, M3, M6]
+    draws: {tables: [item_measures]}
+    params: {measure: "1 or 2 measures (for example planned and actual)", dimension: "the grouping"}
+    width_default: half
+    empty: "not offered with fewer than 2 groups"
+  - id: lib.ranked_by_party
+    tier: lib
+    type: hbars
+    composable: true
+    packs: all
+    title_default: "{measure} by {customer}"
+    description: "Customers, clients or orders ranked by one measure; losses drawn to the left."
+    areas: [M1, M3, M5, M9]
+    draws: {tables: [party_measures]}
+    params: {measure: "the measure ranked", dimension: "customer | client | buyer | payer | order | customer type"}
+    width_default: half
+    expandable: true
+    empty: "not offered with fewer than 3 parties"
+  - id: lib.ranked_by_item
+    tier: lib
+    type: hbars
+    composable: true
+    packs: all
+    title_default: "{measure} by {item}"
+    description: "Products, lines, channels or other groups ranked by one measure."
+    areas: [M1, M3, M4, M6]
+    draws: {tables: [item_measures]}
+    params: {measure: "the measure ranked", dimension: "the grouping"}
+    width_default: half
+    expandable: true
+    empty: "not offered with fewer than 3 groups"
+  - id: lib.ranked_by_reason
+    tier: lib
+    type: hbars
+    composable: true
+    packs: all
+    title_default: "Why {event}"
+    description: "The reasons behind one kind of loss or delay, largest first."
+    areas: [M4, M6]
+    draws: {tables: [reason_counts]}
+    params: {measure: "what is counted (money or cases)", dimension: "reason codes from the client's records"}
+    width_default: third
+    empty: "not offered without reason codes in the records"
+  - id: lib.target_bullet
+    tier: lib
+    type: bullet
+    composable: true
+    packs: all
+    title_default: "{measure} against its target"
+    description: "Actual against a target, an allowance or your own best period, row by row."
+    areas: [M1, M2, M4, M6]
+    draws: {tables: [targets_vs_actual]}
+    params: {measure: "the metric compared", dimension: "the rows", target_basis: "efm_target (tag A) | own_best_period (tag D) | allowance (fact file)"}
+    width_default: half
+    allow_assumption: true
+    empty: "not offered without a target from the EFM or an own best period"
+  - id: lib.stage_funnel
+    tier: lib
+    type: funnel
+    composable: true
+    packs: all
+    title_default: "From {first_stage} to {last_stage}"
+    description: "How much survives each stage, from first to last."
+    areas: [M2, M5, M6]
+    draws: {tables: [stage_counts]}
+    params: {measure: "what moves through the stages", stages: "the stage list"}
+    width_default: third
+    empty: "not offered with fewer than 2 stages"
+  - id: lib.grid_heatmap
+    tier: lib
+    type: heatmap
+    composable: true
+    packs: all
+    title_default: "{measure} by {rows} and {cols}"
+    description: "A grid where a darker square means a higher value."
+    areas: [M4, M6, M7]
+    draws: {tables: [grid_values]}
+    params: {measure: "the value shaded", rows: "row grouping", cols: "column grouping"}
+    width_default: full
+    empty: "not offered without the detail records"
+  - id: lib.calendar_heatmap
+    tier: lib
+    type: heatmap
+    composable: true
+    packs: [restaurants, hospitality, retail_ecom, healthcare]
+    title_default: "{measure} by day"
+    description: "A month calendar, one shaded square per day."
+    areas: [M1, M4, M5, M7]
+    draws: {tables: [daily_series]}
+    params: {measure: "a metric with daily figures", filter: "none or one location"}
+    width_default: full
+    empty: "not offered without daily figures (for example a till export)"
+  - id: lib.quadrant_segments
+    tier: lib
+    type: quadrant
+    composable: true
+    packs: all
+    title_default: "{x} against {y}, by {dimension}"
+    description: "Groups placed in four boxes by two measures; the box that needs a look is hatched."
+    areas: [M1, M3, M5, M8]
+    draws: {tables: [party_measures, item_measures]}
+    params: {x: "measure on the across axis", y: "measure on the up axis", dimension: "the groups", split: "pack target or the average (code)"}
+    width_default: half
+    empty: "not offered with fewer than 3 groups"
+  - id: lib.scatter_points
+    tier: lib
+    type: scatter
+    composable: true
+    packs: all
+    title_default: "{x} against {y}, by {dimension}"
+    description: "Each group as a dot, with a break-even or reference line where one exists."
+    areas: [M1, M3, M6, M8]
+    draws: {tables: [item_measures, party_measures]}
+    params: {x: "measure across", y: "measure up", dimension: "the dots", line: "break_even | none"}
+    width_default: full
+    empty: "not offered with fewer than 3 groups"
+  - id: lib.small_multiples
+    tier: lib
+    type: small_multiples
+    composable: true
+    packs: all
+    title_default: "{measure} by {item}, month by month"
+    description: "One small line per group, so the odd one out stands out."
+    areas: [M1, M2, M5]
+    draws: {metrics: "param:measure[item] at each month"}
+    params: {measure: "the metric", dimension: "the groups (6 to 12)"}
+    width_default: full
+    empty: "not offered with fewer than 6 groups"
+  - id: lib.cohort_retention
+    tier: lib
+    type: cohort
+    composable: true
+    packs: [saas, services, retail_ecom, healthcare]
+    title_default: "What each group of {customers} kept"
+    description: "Customers grouped by when they joined, followed over time."
+    areas: [M5, M9]
+    draws: {tables: [cohort_matrix]}
+    params: {measure: "revenue kept | customers kept | cost earned back", filter: "none or one plan"}
+    width_default: half
+    empty: "not offered without customer-level billing history"
+  - id: lib.item_cards
+    tier: lib
+    type: cards
+    composable: true
+    packs: all
+    title_default: "Every {unit} at a glance"
+    description: "One card per job or order with its key lines and progress."
+    areas: [M1, M2, M6]
+    draws: {tables: [item_cards]}
+    params: {dimension: "job | order", lines: "the card lines", progress: "two shares compared"}
+    width_default: full
+    empty: "not offered with no open items"
+  - id: lib.lag_timeline
+    tier: lib
+    type: timeline
+    composable: true
+    packs: all
+    title_default: "From {event} to money in the bank"
+    description: "How long each step takes between the work and the cash."
+    areas: [M2]
+    draws: {tables: [lag_segments]}
+    params: {from_event: "the starting event", to_event: "money received"}
+    width_default: full
+    empty: "not offered without dated events for each item"
+  - id: lib.balance_area
+    tier: lib
+    type: area
+    composable: true
+    packs: all
+    title_default: "{measure} at each month end"
+    description: "A balance month by month, against its limit where one exists."
+    areas: [M2, M6]
+    draws: {metrics: "param:measure at each month end"}
+    params: {measure: "stock value | borrowing used", limit: "fact file (sanction letter) or none"}
+    width_default: third
+    empty: "not offered with fewer than 4 month-end figures"
+  - id: lib.mix_area
+    tier: lib
+    type: area
+    composable: true
+    packs: all
+    title_default: "{measure} by {item}, month by month"
+    description: "How a total built up from its parts over the year."
+    areas: [M5]
+    draws: {metrics: "param:measure[item] at each month"}
+    params: {measure: "the total", dimension: "the parts"}
+    width_default: third
+    empty: "not offered with fewer than 4 months"
+  - id: lib.options_table
+    tier: lib
+    type: table
+    composable: true
+    packs: all
+    title_default: "{options} compared"
+    description: "The choices side by side, worked out from your own numbers. Every figure is an assumption."
+    areas: [M8, M11]
+    draws: {tables: [options]}
+    width_default: half
+    allow_assumption: true
+    empty: "not offered unless the analysis ran the options as scenarios"
+    notes: "status projection, tag A; never the hero"
+  - id: lib.scorecard_table
+    tier: lib
+    type: table
+    composable: true
+    packs: all
+    title_default: "{customers} side by side"
+    description: "A short table of the main groups and their key measures."
+    areas: [M1, M3, M5]
+    draws: {tables: [party_measures, item_measures]}
+    params: {dimension: "the rows", columns: "2 to 5 measures"}
+    width_default: full
+    empty: "not offered with fewer than 2 rows"
+  - id: lib.finding_note
+    tier: lib
+    type: finding
+    composable: true
+    packs: all
+    title_default: "(written for the job)"
+    description: "A short plain note that explains one point, with its figures."
+    areas: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M11]
+    draws: {metrics: "the finding's cited metrics"}
+    width_default: third
+    empty: "never empty: it carries one tested finding"
+    notes: "text-only; it may not be the hero"
+
+  # ---- pack modules (one pack each) ----
+  - id: agro_exports.shipment_timeline
+    tier: pack
+    type: timeline
+    composable: true
+    packs: [agro_exports]
+    sdae_ref: "structural reference: order to shipment to money received"
+    title_default: "From order to {shipment} to money in the bank"
+    description: "Each lot, shipment or buyer from purchase or order to money received."
+    areas: [M2, M6]
+    answers: ["aq:where_export_proceeds_land"]
+    draws: {tables: [journey_segments]}
+    params: {per: "lot | shipment | buyer"}
+    width_default: full
+    empty: "not offered without shipping bills and bank realisation records"
+  - id: construction.fade_bridge
+    tier: pack
+    type: waterfall
+    composable: true
+    packs: [construction]
+    title_default: "Where the bid profit went"
+    description: "Profit at bid margins, each cause of fade, and the profit kept."
+    areas: [M1, M6]
+    draws: {tables: [fade_bridge], metrics: [profit_fade]}
+    width_default: third
+    empty: "not offered without bid margins and job cost reports"
+  - id: construction.wip_schedule
+    tier: pack
+    type: table
+    composable: true
+    packs: [construction]
+    title_default: "Work in progress schedule"
+    description: "Each active job: contract, cost to date, share complete, earned, billed."
+    areas: [M2]
+    draws: {tables: [wip_schedule], metrics: [net_over_under_billing]}
+    width_default: full
+    expandable: true
+    empty: "not offered without a WIP schedule"
+  - id: manufacturing.hours_bridge
+    tier: pack
+    type: waterfall
+    composable: true
+    packs: [manufacturing]
+    title_default: "Where the scheduled machine hours went"
+    description: "Scheduled hours, each kind of lost time, and the good hours left."
+    areas: [M6]
+    draws: {tables: [hours_bridge], metrics: [oee_pct]}
+    width_default: full
+    empty: "not offered without a machine log"
+  - id: saas.mrr_bridge
+    tier: pack
+    type: waterfall
+    composable: true
+    packs: [saas]
+    title_default: "What we won and what we lost in monthly revenue"
+    description: "Opening monthly revenue, new, upgrades, downgrades and lost, to closing."
+    areas: [M5, M9]
+    draws: {tables: [mrr_bridge], metrics: [arr]}
+    width_default: half
+    empty: "not offered without customer-level billing history"
+  - id: textiles.cost_per_piece_bridge
+    tier: pack
+    type: waterfall
+    composable: true
+    packs: [textiles]
+    title_default: "Why each {unit} cost more than we costed"
+    description: "The costed cost per piece, each cause of the difference, and the actual cost."
+    areas: [M1, M6]
+    draws: {tables: [unit_cost_bridge], metrics: [cost_per_unit]}
+    width_default: full
+    empty: "not offered without order costing sheets"
+  - id: textiles.quote_bridge
+    tier: pack
+    type: waterfall
+    composable: true
+    packs: [textiles]
+    title_default: "What is left per {unit} at the offered price"
+    description: "The offered price, each expected cost, and what is left per piece."
+    areas: [M3, M8]
+    draws: {tables: [quote_bridge]}
+    width_default: full
+    allow_assumption: true
+    empty: "not offered unless the analysis ran the offer as a scenario"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Metrics the base and library modules need beyond the pack KPI sets (packs list their own in metrics_needed).
+# exists = 04 §10.2; new = proposed for metrics.yaml (04 owns); new_radar = already proposed in radar_rules.yaml.
+# ---------------------------------------------------------------------------------------------------------------
+metrics_needed:
+  - {id: opening_cash, status: exists}
+  - {id: closing_cash, status: exists}
+  - {id: money_in, status: exists}
+  - {id: money_out, status: exists}
+  - {id: revenue_invoiced, status: exists}
+  - {id: customer_collections, status: exists}
+  - {id: trade_type_receipts, status: exists}
+  - {id: operating_spend, status: exists}
+  - {id: interest_cost, status: exists}
+  - {id: financing_in, status: exists}
+  - {id: financing_out, status: exists}
+  - {id: related_party_in, status: exists}
+  - {id: related_party_out, status: exists}
+  - {id: related_party_net, status: exists}
+  - {id: related_party_verdict, status: exists}
+  - {id: government_receipts, status: exists}
+  - {id: tax_refunds, status: exists}
+  - {id: side_sales, status: exists}
+  - {id: net_borrowing_flow, status: exists}
+  - {id: debt_outstanding, status: exists}
+  - {id: "facility_drawn[*]", status: exists}
+  - {id: "facility_repaid[*]", status: exists}
+  - {id: "interest_by_facility[*]", status: exists}
+  - {id: contribution, status: exists}
+  - {id: contribution_pct, status: exists}
+  - {id: operating_margin, status: exists}
+  - {id: margin_before_interest_pct, status: exists}
+  - {id: pl_after_interest, status: exists}
+  - {id: margin_after_interest_pct, status: exists}
+  - {id: after_interest_cash, status: exists}
+  - {id: units_sold, status: exists}
+  - {id: "category_out[*]", status: exists}
+  - {id: top_customer_share, status: exists}
+  - {id: top3_customer_share, status: exists}
+  - {id: operating_net, status: exists}
+  - {id: rm_pct_of_sales, status: exists}
+  - {id: receivables_open, status: new_radar}
+  - {id: receivables_over_90_share, status: new_radar}
+  - {id: payroll_cost, status: new_radar}
+  - {id: payables_open, status: new, type: money, definition: "unpaid supplier bills at period end, from an ageing (AP) file", sources_required: [ageing]}
+  - {id: stock_value, status: new, type: money, definition: "stock at cost at period end, from a stock valuation or count", sources_required: []}

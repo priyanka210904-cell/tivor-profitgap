@@ -1,0 +1,11 @@
+{
+  "doc": "fx_profit_and_loss.xlsx",
+  "checks": [
+    "leaf_periods_sum_to_total",
+    "net_income_per_period"
+  ],
+  "crosscheck": [
+    "pl_vs_gl_by_month"
+  ],
+  "exact": true
+}

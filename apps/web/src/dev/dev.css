@@ -1,0 +1,24 @@
+/* Developer pages (/dev): plain and monochrome (CLAUDE.md U4: colours only through tokens.css; status by icon and word).
+   No page scrolls sideways at phone width (U6): wide tables scroll inside their own box. */
+main.dev-page { max-width: 1100px; }
+.dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--sp-3); }
+.dev-scroll { overflow-x: auto; max-width: 100%; }
+.dev-scroll table { min-width: 100%; width: max-content; }
+.dev-scroll td, .dev-scroll th { white-space: nowrap; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+.dev-strip { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; padding: 0; margin: var(--sp-4) 0; }
+.dev-strip li { border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: var(--sp-1) var(--sp-3); }
+.dev-strip li a { display: block; font-weight: 600; }
+.dev-status { font-weight: 600; }
+.dev-step h2 { margin-top: 0; }
+.dev-step h3 { font-size: 15px; margin: var(--sp-4) 0 var(--sp-2); }
+.dev-standin { border-left: 3px dashed var(--line-strong); padding-left: var(--sp-3); }
+.dev-facts { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); }
+.dev-facts dt { color: var(--ink-muted); }
+.dev-facts dd { margin: 0; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.dev-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 12px; }
+main.dev-page .mono { font-family: var(--font-mono); }
+main.dev-page .small { font-size: 13px; }
+main.dev-page .checks { list-style: none; padding: 0; }
+main.dev-page .checks li { padding: var(--sp-1) 0; }
+main.dev-page button.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
+main.dev-page button[disabled] { opacity: 0.6; cursor: default; }

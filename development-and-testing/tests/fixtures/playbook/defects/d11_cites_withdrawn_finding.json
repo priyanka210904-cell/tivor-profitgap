@@ -1,0 +1,23 @@
+{
+ "id": "d11_cites_withdrawn_finding",
+ "what": "A claim cites a finding withdrawn in step 11.",
+ "patches": [
+  {
+   "section": "s3",
+   "old": "We looked at the price list for each customer group.",
+   "new": "Prices for the largest customer group were set below cost."
+  }
+ ],
+ "claims_add": {
+  "s3": [
+   {
+    "claim_id": "c10",
+    "sentence_ref": "markdown_with_placeholders:2",
+    "cites": [
+     "F2"
+    ],
+    "tag": "DERIVED"
+   }
+  ]
+ }
+}

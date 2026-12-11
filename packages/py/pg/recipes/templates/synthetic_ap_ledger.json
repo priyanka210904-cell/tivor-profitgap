@@ -1,0 +1,233 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "docx",
+    "doc_type": "account_ledger",
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "constants": {
+      "balance_side_positive": "Cr"
+    },
+    "recipe_id": "R-syn-ap-A",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "suffix": {
+        "CR": "+",
+        "DR": "-"
+      }
+    },
+    "format_fingerprint": {
+      "producer": "Tally-style ledger account in Word (synthetic)",
+      "header_regex": "^Date,Voucher No\\.,Particulars,Debit,Credit,Balance$",
+      "doc_type": "account_ledger"
+    },
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "MM/DD/YYYY"
+      },
+      "ref": {
+        "col": 2
+      },
+      "description": {
+        "col": 3
+      },
+      "debit": {
+        "col": 4
+      },
+      "credit": {
+        "col": 5
+      },
+      "balance": {
+        "col": 6
+      }
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Opening Balance$",
+        "field": "balance"
+      },
+      "closing_balance": {
+        "label_regex": "^Closing Balance as on",
+        "value_regex": ": ([\\d,]+\\.\\d\\d) Cr$"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "description_regex": "^Total$"
+        },
+        "fields": {
+          "total_debit": "debit",
+          "total_credit": "credit"
+        },
+        "foots": "all"
+      }
+    ],
+    "line_patterns": [
+      {
+        "regex": "^(?P<date>\\d\\d/\\d\\d/\\d{4}) (?P<ref>[A-Z]+-\\d+) (?P<description>By .+?) (?P<credit>[\\d,]+\\.\\d\\d)$"
+      },
+      {
+        "regex": "^(?P<date>\\d\\d/\\d\\d/\\d{4}) (?P<ref>[A-Z]+-\\d+) (?P<description>To .+?) (?P<debit>[\\d,]+\\.\\d\\d)$"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "bf_echo",
+        "when": {
+          "description_regex": "^Balance [cb]/f$"
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            },
+            {
+              "field": "ref",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "docx",
+    "doc_type": "account_ledger",
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "constants": {
+      "balance_side_positive": "Cr"
+    },
+    "recipe_id": "R-syn-ap-B",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "suffix": {
+        "CR": "+",
+        "DR": "-"
+      }
+    },
+    "format_fingerprint": {
+      "header_regex": "(?i)voucher.*particulars.*debit.*credit",
+      "doc_type": "account_ledger",
+      "producer": "Tally-style ledger account in Word (synthetic)"
+    },
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        }
+      },
+      "ref": {
+        "col": {
+          "header_regex": "^voucher"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^particulars$"
+        }
+      },
+      "debit": {
+        "col": {
+          "header_regex": "^debit$"
+        }
+      },
+      "credit": {
+        "col": {
+          "header_regex": "^credit$"
+        }
+      },
+      "balance": {
+        "col": {
+          "header_regex": "^balance$"
+        }
+      }
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)opening balance",
+        "field": "balance"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)closing balance",
+        "value_regex": "([\\d,]+\\.\\d{2})\\s*Cr"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "description_regex": "(?i)^total"
+        },
+        "fields": {
+          "total_debit": "debit",
+          "total_credit": "credit"
+        },
+        "foots": "all"
+      }
+    ],
+    "line_patterns": [
+      {
+        "regex": "^(?P<date>\\S+) (?P<ref>\\S+) (?P<description>By .*\\S) (?P<credit>\\d[\\d,]*\\.\\d{2})$"
+      },
+      {
+        "regex": "^(?P<date>\\S+) (?P<ref>\\S+) (?P<description>To .*\\S) (?P<debit>\\d[\\d,]*\\.\\d{2})$"
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "bf_echo",
+        "when": {
+          "description_regex": "(?i)\\b[bc]/f\\b"
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            },
+            {
+              "field": "ref",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job pipeline · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* job.html page-local layout. Colours come only from tokens.css variables. */
+  .jh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .jh h1 { font: 700 26px/34px var(--font-sans); letter-spacing: -.01em; margin-top: 4px; }
+  .jh__problem { color: var(--ink-2); margin-top: 6px; max-width: 78ch; }
+  .jh__meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .jh__meta b { color: var(--ink); font-weight: 600; }
+  .jh__side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .jh__side .select { width: 300px; }
+
+  .facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .fact { border: 1px solid var(--line); border-radius: var(--r-2); padding: 14px 16px; min-width: 0; background: var(--surface); }
+  .fact__l { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .fact__v { font: 500 22px/30px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .fact__s { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 4px; }
+  .fact .meter { margin-top: 22px; }
+  .layers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .stripwrap { margin-bottom: 24px; }
+  .wait-strip { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+
+  .jgrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; flex-wrap: wrap; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+  /* pipeline */
+  .pipe { display: flex; flex-direction: column; gap: 8px; }
+  .srow { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); scroll-margin-top: 72px; }
+  .srow > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, 1.5fr) 88px 156px; gap: 12px; align-items: center; padding: 12px 16px; border-radius: var(--r-2); }
+  .srow > summary::-webkit-details-marker { display: none; }
+  .srow > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .srow > summary:hover { background: var(--surface-2); }
+  .srow[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--r-2) var(--r-2) 0 0; }
+  .srow__n { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-mid); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: var(--ink-2); background: var(--surface); }
+  .srow--passed .srow__n { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .srow--failed, .srow--waiting_you, .srow--waiting_ai, .srow--running { border-color: var(--ink); }
+  .srow--failed { border-width: 2px; }
+  .srow--failed .srow__n { border: 2px solid var(--ink); font-weight: 700; color: var(--ink); background-image: repeating-linear-gradient(135deg, var(--hatch-soft) 0 1.5px, transparent 1.5px 5px); }
+  .srow--waiting_you { border-style: dashed; }
+  .srow--waiting_you .srow__n, .srow--waiting_ai .srow__n, .srow--running .srow__n { border: 2px solid var(--ink); color: var(--ink); }
+  .srow--locked .srow__name, .srow--locked .who { color: var(--ink-muted); }
+  .srow--locked .srow__n { border-style: dashed; }
+  .srow__name { font-weight: 600; line-height: 20px; }
+  .srow__plain { display: block; font-size: 12px; line-height: 17px; color: var(--ink-2); font-weight: 400; margin-top: 2px; }
+  .who { font-size: 12px; line-height: 18px; color: var(--ink-2); min-width: 0; }
+  .who .k { display: block; font: 600 10px/14px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-muted); }
+  .who .v { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--ink); font-size: 13px; }
+  .who .route { display: block; margin-top: 2px; }
+  .tm { font: 400 12px/18px var(--font-mono); color: var(--ink-2); text-align: right; }
+  .tm b { color: var(--ink); font-weight: 600; }
+  .srow__st { display: flex; justify-content: flex-end; }
+  .srow__body { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; }
+  .srow__body h4 { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 8px; }
+  .checks { display: flex; flex-direction: column; }
+  .checks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 19px; }
+  .checks li:last-child { border-bottom: 0; }
+  .checks .d { grid-column: 1 / -1; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .checks li.is-fail .n { font-weight: 700; }
+  .rule { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .rule b { color: var(--ink); }
+  .srow__links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+
+  .task { border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 10px 12px; font-size: 13px; line-height: 19px; }
+  .task + .task { margin-top: 8px; }
+  .task__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .task__id { font: 600 12px/1 var(--font-mono); }
+  .task__meta { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 4px; }
+  .howto { grid-column: 1 / -1; border: 1.5px dashed var(--ink); border-radius: var(--r-2); padding: 14px 16px; background: var(--surface); }
+  .howto__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .howto__col { min-width: 0; }
+  .howto ol { list-style: decimal; padding-left: 18px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .howto ol li + li { margin-top: 2px; }
+  .say { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .say code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; padding: 6px 8px; }
+
+  /* side panels */
+  .side { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 72px; }
+  .frow { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
+  .frow:last-child { border-bottom: 0; }
+  .frow:hover { background: var(--surface-2); }
+  .frow:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .frow__ico { width: 36px; height: 36px; border: 1px solid var(--line-mid); border-radius: 6px; display: grid; place-items: center; font: 600 9px/1 var(--font-mono); text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); }
+  .frow.is-bad .frow__ico { border: 2px solid var(--ink); color: var(--ink); }
+  .frow__name { font-weight: 600; font-size: 13px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .frow__meta { font-size: 12px; line-height: 17px; color: var(--ink-2); }
+  .frow__right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .mix { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .alog li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 17px; }
+  .alog li:last-child { border-bottom: 0; }
+  .alog .t { font-family: var(--font-mono); color: var(--ink-muted); grid-column: 1 / -1; }
+  .alog .a { color: var(--ink); }
+
+  .dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 12px; font-size: 13px; line-height: 19px; }
+  .dl dt { color: var(--ink-2); }
+  .dl dd { min-width: 0; overflow-wrap: anywhere; }
+  .lay { border: 1px solid var(--line); border-radius: var(--r-1); }
+  .lay > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 19px; align-items: center; }
+  .lay > div:last-child { border-bottom: 0; }
+  .lay .d { grid-column: 1 / -1; font-size: 12px; color: var(--ink-2); }
+
+  @media (max-width: 1280px) {
+    .jgrid { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; }
+  }
+  @media (max-width: 1100px) {
+    .srow > summary { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .srow > summary .who--w { grid-column: 2; }
+    .srow > summary .who--t { grid-column: 3; }
+    .srow > summary .tm { grid-column: 2 / 4; text-align: left; }
+    .srow > summary .srow__st { grid-column: 4; grid-row: 1; }
+    .srow > summary .srow__head { grid-column: 2 / 4; }
+  }
+  @media (max-width: 900px) {
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .jh { grid-template-columns: minmax(0, 1fr); }
+    .jh__side { align-items: flex-start; }
+    .jh__side .select { width: 100%; }
+  }
+  @media (max-width: 720px) {
+    .jh h1 { font-size: 22px; line-height: 30px; }
+    .srow > summary { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; }
+    .srow > summary .srow__head, .srow > summary .who--w, .srow > summary .who--t, .srow > summary .tm, .srow > summary .srow__st { grid-column: 2; grid-row: auto; }
+    .srow > summary .srow__st { justify-content: flex-start; }
+    .srow__body { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+    .howto__cols { grid-template-columns: minmax(0, 1fr); }
+    .dl { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
+    .dl dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body data-page="job">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="jh" id="jh"></header>
+
+      <div class="facts" id="facts"></div>
+
+      <section class="stripwrap" aria-labelledby="h-strip">
+        <h2 class="sr-only" id="h-strip">16-step strip</h2>
+        <div id="strip"></div>
+      </section>
+
+      <div class="wait-strip" id="waits" aria-live="polite"></div>
+
+      <div class="jgrid">
+        <section aria-labelledby="h-pipe">
+          <div class="sec-head">
+            <h2 id="h-pipe">Pipeline: 16 steps</h2>
+            <p>Each step: a worker, a tester on a different route, and a gate the server enforces. Max 3 tries (2 at steps 12–13).</p>
+          </div>
+          <div class="row row--wrap row--8 mb-4" role="group" aria-label="Show steps">
+            <div class="tabs tabs--pill" role="tablist" id="filter">
+              <button class="tab" role="tab" aria-selected="true" data-f="all">All 16</button>
+              <button class="tab" role="tab" aria-selected="false" data-f="attn">Needs attention</button>
+              <button class="tab" role="tab" aria-selected="false" data-f="done">Passed</button>
+            </div>
+            <span class="spacer"></span>
+            <button class="btn btn--ghost btn--sm" id="expand-all" type="button">Expand all</button>
+          </div>
+          <div class="pipe" id="pipe"></div>
+        </section>
+
+        <aside class="side" aria-label="Files and activity">
+          <section class="card card--flush" aria-labelledby="h-files">
+            <div class="card__head">
+              <h2 id="h-files">Files</h2>
+              <a class="btn btn--secondary btn--sm" id="to-gate" href="gate.html">Extraction gate</a>
+            </div>
+            <div class="btn-row" style="padding:0 16px 12px;flex-wrap:wrap"><button class="btn btn--secondary btn--sm" type="button" id="upl-link">Copy upload link</button><button class="btn btn--secondary btn--sm" type="button" id="intake">Confirm label / pair twins</button></div>
+            <div class="mix" id="mix" aria-label="Source mix"></div>
+            <div id="files"></div>
+          </section>
+          <section class="card card--flush" aria-labelledby="h-log">
+            <div class="card__head"><h2 id="h-log">Job activity</h2><a class="small" href="audit.html">Full audit</a></div>
+            <ul class="alog" id="alog"></ul>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG2 = window.PG2 || {}, UI = window.UI || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const M = (h) => UI.modal('<div class="modal__panel" tabindex="-1">' + h + '</div>');
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const jobs = PG2.jobs || [];
+  if (!jobs.length) { $('#ui-main').innerHTML = '<div class="empty"><p class="empty__title">No jobs in sample data</p></div>'; return; }
+
+  const qp = new URLSearchParams(location.search);
+  // Same default as the shell (breadcrumb and sidebar), so the page and the topbar always show the same job.
+  const job = jobs.find(j => j.id === (qp.get('job') || qp.get('id'))) || (UI.jobFromUrl && UI.jobFromUrl()) || jobs[0];
+  const client = (PG2.clients || []).find(c => c.id === job.clientId) || { name: job.clientId };
+  const users = PG2.users || [];
+  const userName = (u) => { if (u && typeof u === 'string' && PG2.userName) return PG2.userName(u); if (!u) return '—'; if (typeof u === 'object') return u.name || u.id; const x = users.find(v => v.id === u || v.name === u); return x ? x.name : u; };
+  const stepMeta = (n) => (PG2.steps || []).find(s => s.n === n) || { n, name: 'Step ' + n, plain: '' };
+  const srcType = (k) => (PG2.sourceTypes || []).find(s => s.key === k) || { key: k, name: k };
+  const tasks = (PG2.tasks || []).filter(t => t.jobId === job.id);
+
+  const VEND = ['claude', 'chatgpt'];
+  const VLBL = { any: 'Any vendor', human: 'Person', 'n/a': 'Not needed' };
+  const vend = (v) => !v || v === 'code' || v === 'server' ? '' : (VEND.includes(v) && UI.vendor ? UI.vendor(v) : '<span class="chip chip--label chip--sm">' + esc(VLBL[v] || v) + '</span>');
+  const inFlight = (n) => tasks.filter(t => t.step === n && (t.status === 'queued' || t.status === 'claimed'));
+  const tryNote = (n) => { const t = inFlight(n).find(x => /try \d+ of \d+/i.test(x.note || '')); return t ? (t.note.match(/try \d+ of \d+/i) || [''])[0] : ''; };
+  const ST = {
+    passed: ['pass', 'Passed'], running: ['running', 'Running'], failed: ['fail', 'Failed'],
+    waiting_ai: ['waiting_ai', 'Waiting for AI'], waiting_you: ['waiting_you', 'Waiting for you'], locked: ['pending', 'Locked']
+  };
+  const stChip = (s) => { const m = ST[s] || ['pending', s || '—']; return UI.chip(m[0], m[1]); };
+  const KIND = { reader_a: 'Reader A', reader_b: 'Reader B', tester: 'Tester', recipe: 'Recipe', label_vote: 'Label vote', analyst: 'Analyst', blind_analyst: 'Blind analyst', red_team: 'Red team', writer: 'Writer', question_writer: 'Question writer' };
+  const TSTAT = { queued: ['pending', 'Queued'], claimed: ['running', 'Claimed'], done: ['pass', 'Done'], failed: ['fail', 'Failed'] };
+  const SET = PG2.settings || {};
+  const maxTries = (n) => (n === 12 || n === 13 ? (SET.writerRetryLimit || 2) : (SET.retryLimit || 3));
+  const fmtMin = (m) => { if (m == null || isNaN(m)) return '—'; m = Math.round(m); const h = Math.floor(m / 60); return h ? h + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm'; };
+
+  /* ---------- header ---------- */
+  const reviewerIsOwner = job.reviewer && job.owner && userName(job.reviewer) === userName(job.owner);
+  const statusWord = job.statusText || String(job.status || '').replace(/_/g, ' ');
+  $('#jh').innerHTML = `
+    <div>
+      <span class="eyebrow">${esc(client.name)} · <span class="mono">${esc(job.id)}</span></span>
+      <h1>${esc(job.title || 'Job')}</h1>
+      <p class="jh__problem">${esc(job.problem || '')}</p>
+      <div class="jh__meta">
+        <span>Owner <b>${esc(userName(job.owner))}</b></span>
+        <span>Reviewer <b>${esc(userName(job.reviewer))}</b>${reviewerIsOwner ? ' ' + UI.chip('fail', 'Same person: refused') : ''}</span>
+        <span>Created <b class="mono">${esc(job.createdAt || '—')}</b></span>
+        <span>Status <b>${esc(statusWord || '—')}</b></span>
+      </div>
+    </div>
+    <div class="jh__side">
+      <label class="sr-only" for="jobpick">Switch job</label>
+      <select class="select" id="jobpick">${jobs.map(j => `<option value="${esc(j.id)}" ${j.id === job.id ? 'selected' : ''}>${esc(j.id)} · ${esc(((PG2.clients || []).find(c => c.id === j.clientId) || {}).name || '')}</option>`).join('')}</select>
+      <div class="btn-row">
+        <a class="btn btn--secondary btn--sm" href="questions.html?job=${encodeURIComponent(job.id)}">Questions</a>
+        <a class="btn btn--secondary btn--sm" href="explore.html?job=${encodeURIComponent(job.id)}">Explore data</a>
+        <a class="btn btn--primary btn--sm" href="signoff.html?job=${encodeURIComponent(job.id)}">Sign-off</a>
+      </div>
+      ${PG2.me && PG2.me.id === job.owner ? '<span class="small muted">You own this job, so you cannot sign it off (maker–checker).</span>' : ''}
+    </div>`;
+  $('#jobpick').addEventListener('change', (e) => { location.href = 'job.html?job=' + encodeURIComponent(e.target.value); });
+  $('#to-gate').href = 'gate.html?job=' + encodeURIComponent(job.id);
+
+  /* ---------- facts: clock, confidence, steps ---------- */
+  const steps = (job.steps || []).slice().sort((a, b) => a.n - b.n);
+  const passedN = steps.filter(s => s.status === 'passed').length;
+  const el = job.elapsedMin;
+  const started = !!job.clockStartedAt;
+  const TG = job.targetMin || { low: 120, high: 240 };
+  const SCALE = Math.max(300, Math.ceil(((el || 0) + 30) / 60) * 60); // at least 5 h shown
+  const w = started ? Math.min(100, (el / SCALE) * 100) : 0;
+  const clockNote = !started ? 'Clock starts when every file is in.' : el <= TG.low ? 'Inside the fast end of the target.' : el <= TG.high ? 'Inside the 2–4 hour target.' : 'Over the 4-hour target. The step that is holding it is flagged below.';
+  // which gate layers passed, across files (never a percentage)
+  const files = job.files || [];
+  const lay = { code: 0, aVsB: 0, twin: 0, tester: 0 }, twinN = files.filter(f => f.layers && f.layers.twin && f.layers.twin.pass !== null && f.layers.twin.pass !== undefined).length;
+  files.forEach(f => { const L = f.layers || {}; ['code', 'aVsB', 'twin', 'tester'].forEach(k => { if (L[k] && L[k].pass === true) lay[k]++; }); });
+  const LS = {}; (job.layerSummary || []).forEach(x => { LS[x.layer] = x; });
+  const layChip = (k, label, denom) => {
+    if (LS[k]) {
+      const x = LS[k];
+      if (!x.passed && !x.failed) return UI.chip('pending', label + ': not run');
+      return UI.chip(x.failed ? 'fail' : 'pass', label + ' ' + x.passed + ' pass' + (x.failed ? ', ' + x.failed + ' fail' : ''));
+    }
+    const n = lay[k];
+    if (!files.length) return UI.chip('na', label);
+    if (denom === 0) return UI.chip('na', label + ': no twins');
+    return UI.chip(n === denom ? 'pass' : (n === 0 && !files.some(f => f.layers && f.layers[k] && f.layers[k].pass === false) ? 'pending' : 'fail'), label + ' ' + n + '/' + denom);
+  };
+  $('#facts').innerHTML = `
+    <div class="fact">
+      <div class="row row--between"><span class="fact__l">Clock (target ${TG.low / 60}–${TG.high / 60} h)</span>${started ? '' : UI.chip('pending', 'Not started')}</div>
+      <div class="fact__v">${started ? fmtMin(el) : '—'}<span class="small muted" style="font-family:var(--font-sans)"> ${started ? 'since all files were in' : ''}</span></div>
+      <div class="meter ${started && el > TG.high ? 'meter--below' : ''}" style="--w:${w}%" role="img" aria-label="Elapsed ${fmtMin(el)} against a 2 to 4 hour target">
+        <div class="meter__fill"></div>
+        <div class="meter__tick" style="--t:${(TG.low / SCALE) * 100}%" data-label="${TG.low / 60}h"></div>
+        <div class="meter__tick" style="--t:${(TG.high / SCALE) * 100}%" data-label="${TG.high / 60}h"></div>
+      </div>
+      <div class="fact__s">${esc(clockNote)}</div>
+    </div>
+    <div class="fact">
+      <div class="fact__l">Confidence</div>
+      <div class="mt-2">${UI.confidence(job.confidence)}</div>
+      <div class="layers" aria-label="Gate layers passed across files">
+        ${layChip('code', 'Code', files.length)}${layChip('aVsB', 'A = B', files.length)}${layChip('twin', 'Twin', twinN)}${layChip('tester', 'Tester', files.length)}
+      </div>
+      <div class="fact__s">From the extraction gate's layers, not a score.</div>
+    </div>
+    <div class="fact">
+      <div class="fact__l">Steps passed</div>
+      <div class="fact__v">${passedN}<span class="muted">/16</span></div>
+      <div class="fact__s">Now at step ${esc(job.currentStep)}: ${esc(stepMeta(job.currentStep).name)}</div>
+    </div>`;
+
+  $('#strip').innerHTML = UI.stepper ? UI.stepper(job) : '';
+
+  /* ---------- waiting-for strip ---------- */
+  const waits = [];
+  steps.forEach(s => {
+    const m = stepMeta(s.n);
+    if (s.status === 'waiting_you') {
+      const href = s.n === 9 ? 'questions.html' : s.n === 14 ? 'signoff.html' : s.n === 5 ? 'gate.html' : '#step-' + s.n;
+      waits.push(`<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">Step ${s.n} · ${esc(m.name)} is waiting for a person</span><p>${esc(m.plain || '')}</p></div><div class="alert__actions"><a class="btn btn--primary btn--sm" href="${href}${href.endsWith('.html') ? '?job=' + encodeURIComponent(job.id) : ''}">Open</a></div></div>`);
+    } else if (s.status === 'waiting_ai') {
+      const q = tasks.filter(t => t.step === s.n && t.status === 'queued').length;
+      waits.push(`<div class="alert alert--info"><div class="alert__body"><span class="alert__title">Step ${s.n} · ${esc(m.name)} is waiting for a connected AI session</span><p>${q} task${q === 1 ? '' : 's'} queued. Any teammate with the right vendor connected can pick ${q === 1 ? 'it' : 'them'} up.</p></div><div class="alert__actions"><a class="btn btn--secondary btn--sm" href="#step-${s.n}">See tasks</a></div></div>`);
+    } else if (s.status === 'failed') {
+      const out = s.tries >= maxTries(s.n);
+      const fl = inFlight(s.n), tn = tryNote(s.n);
+      waits.push(`<div class="alert alert--block"><div class="alert__body"><span class="alert__title">Step ${s.n} · ${esc(m.name)}: gate failed${out ? ' after ' + s.tries + ' tries' : ' (try ' + (s.tries || 1) + ' of ' + maxTries(s.n) + ')'}</span><p>${out ? 'Retries are used up. You decide: exclude the file, or ship that area marked UNPROVEN. Nothing is plugged.' : 'The next step stays locked until this gate passes.'}${fl.length ? ' ' + (tn ? esc(tn.charAt(0).toUpperCase() + tn.slice(1)) + ' is in progress: ' : 'In progress: ') + fl.length + ' AI task' + (fl.length === 1 ? '' : 's') + ' (' + fl.filter(t => t.status === 'queued').length + ' waiting for a session).' : ''}</p></div><div class="alert__actions"><a class="btn btn--primary btn--sm" href="${s.n === 5 ? 'gate.html?job=' + encodeURIComponent(job.id) : '#step-' + s.n}">${s.n === 5 ? 'Open gate' : 'See step'}</a></div></div>`);
+    }
+  });
+  $('#waits').innerHTML = waits.join('');
+
+  /* ---------- pipeline ---------- */
+  const taskHTML = (t) => {
+    const ts = TSTAT[t.status] || ['pending', t.status];
+    const must = t.mustDifferFrom ? (() => {
+      const o = (PG2.tasks || []).find(x => x.id === t.mustDifferFrom);
+      const ov = o && o.claimedBy ? o.claimedBy.vendor : null;
+      return `Must run on a different vendor from <span class="mono">${esc(t.mustDifferFrom)}</span>${ov ? ' (' + (ov === 'claude' ? 'Claude' : 'ChatGPT') + ')' : ''}.`;
+    })() : '';
+    const by = t.claimedBy ? `Claimed by ${esc(userName(t.claimedBy.user))} · ${t.claimedBy.vendor === 'claude' ? 'Claude' : 'ChatGPT'} session <span class="mono">${esc(t.claimedBy.session || '')}</span>` : 'Not claimed yet';
+    return `<div class="task"><div class="task__top"><span class="task__id">${esc(t.id)}</span><b>${esc(KIND[t.kind] || t.kind)}</b>${vend(t.vendorRequired)}<span class="spacer"></span>${UI.chip(ts[0], ts[1])}</div>
+      <div class="task__meta">${by} · ${t.ageMin != null ? esc(t.ageMin) + ' min in queue' : ''}${must ? '<br>' + must : ''}${t.note ? '<br>' + (t.status === 'failed' ? '<b>' + esc(t.note) + '</b>' : esc(t.note)) : ''}${(t.fileIds || []).length ? '<br>Files: ' + t.fileIds.map(id => esc(((files.find(f => f.id === id) || {}).name) || id)).join('; ') : ''}</div></div>`;
+  };
+  const howto = () => `
+    <div class="howto">
+      <b>How to pick this up from your own subscription</b>
+      <p class="small muted">The platform makes no model calls. Your connected Claude or ChatGPT session claims the task through the Tivor MCP connector. The server checks the vendor rule before it accepts a result.</p>
+      <div class="howto__cols">
+        <div class="howto__col">${UI.vendor ? UI.vendor('claude') : 'Claude'}
+          <ol class="mt-2"><li>Open Claude (Team, Max or Pro) with the Tivor connector on.</li><li>Start a new chat and say:</li></ol>
+          <div class="say"><code>pick up my next Tivor task</code><button class="btn btn--secondary btn--sm" type="button" data-copy="pick up my next Tivor task">Copy</button></div>
+        </div>
+        <div class="howto__col">${UI.vendor ? UI.vendor('chatgpt') : 'ChatGPT'}
+          <ol class="mt-2"><li>Open ChatGPT with the Tivor connector added.</li><li>Start a new chat and say:</li></ol>
+          <div class="say"><code>pick up my next Tivor task</code><button class="btn btn--secondary btn--sm" type="button" data-copy="pick up my next Tivor task">Copy</button></div>
+        </div>
+      </div>
+      <p class="small mt-3">Not connected yet? <a href="connect-ai.html">Connect your AI</a>.</p>
+    </div>`;
+
+  const rowHTML = (s) => {
+    const m = stepMeta(s.n);
+    const W = s.worker || {}, T = s.tester || {};
+    const g = s.gate || { checks: [] };
+    const checks = g.checks || [];
+    const stTasks = tasks.filter(t => t.step === s.n);
+    const tb = m.timeBudget ? esc(m.timeBudget) : '';
+    const checksHTML = checks.length ? `<ul class="checks">${checks.map(c => {
+        const st = c.pass === true ? UI.chip('pass', 'Pass') : c.pass === false ? UI.chip('fail', 'Fail') : UI.chip('pending', 'Not run');
+        return `<li class="${c.pass === false ? 'is-fail' : ''}"><span class="n">${esc(c.name)}</span>${st}${c.detail ? `<span class="d">${esc(c.detail)}</span>` : ''}</li>`;
+      }).join('')}</ul>` : `<p class="rule">${esc(m.gateRule || 'Gate rule not listed.')}</p>`;
+    const gateWord = g.passed === true ? UI.chip('pass', 'Gate passed') : g.passed === false ? UI.chip('fail', 'Gate failed') : UI.chip('pending', 'Gate not run');
+    const links = [];
+    if (s.n === 2) links.push(`<button class="btn btn--${s.status === 'waiting_you' ? 'primary' : 'secondary'} btn--sm" type="button" data-scope>Confirm scope</button>`);
+    if (s.n === 3) links.push(`<button class="btn btn--${s.status === 'waiting_you' ? 'primary' : 'secondary'} btn--sm" type="button" data-recipe>Confirm recipe</button><button class="btn btn--secondary btn--sm" type="button" data-mapcols>Map columns</button>`);
+    if (s.n === 5) links.push(`<a class="btn btn--secondary btn--sm" href="gate.html?job=${encodeURIComponent(job.id)}">Open extraction gate</a>`);
+    if (s.n === 9) links.push(`<a class="btn btn--secondary btn--sm" href="questions.html?job=${encodeURIComponent(job.id)}">Open questions</a>`);
+    if (s.n === 14) links.push(`<a class="btn btn--secondary btn--sm" href="signoff.html?job=${encodeURIComponent(job.id)}">Open sign-off</a>`);
+    if (s.status === 'failed' && inFlight(s.n).length) links.push(UI.chip('running', (tryNote(s.n) ? tryNote(s.n).replace(/^t/, 'T') : 'Retry') + ' in progress'));
+    else if (s.status === 'failed' && (s.tries || 0) < maxTries(s.n)) links.push(`<button class="btn btn--secondary btn--sm" type="button" data-retry="${s.n}">Retry (try ${(s.tries || 0) + 1} of ${maxTries(s.n)})</button>`);
+    links.push(`<button class="btn btn--ghost btn--sm" type="button" data-evidence="${s.n}">Evidence and log</button>`);
+    const open = ['failed', 'waiting_ai', 'waiting_you', 'running'].includes(s.status) || location.hash === '#step-' + s.n;
+    return `
+    <details class="srow srow--${esc(s.status)}" id="step-${s.n}" data-status="${esc(s.status)}" ${open ? 'open' : ''}>
+      <summary>
+        <span class="srow__n" aria-hidden="true">${s.n}</span>
+        <span class="srow__head"><span class="srow__name">${esc(m.name)}</span><span class="srow__plain">${esc(m.plain || '')}</span></span>
+        <span class="who who--w"><span class="k">Worker</span><span class="v">${esc(W.who ? userName(W.who) : (m.workerDefault || '—'))} ${vend(W.vendor)}</span></span>
+        <span class="who who--t"><span class="k">Tester · route</span><span class="v">${esc(T.who ? userName(T.who) : (m.testerDefault || '—'))} ${vend(T.vendor)}</span><span class="route">${esc(T.route || m.testerRoute || '')}</span></span>
+        <span class="tm"><span class="sr-only">Tries </span><b>${s.tries || 0}</b>/${maxTries(s.n)} tries<br><b>${s.minutes != null && !(s.status === 'locked' && !s.minutes) ? esc(s.minutes) : '—'}</b> min${tb ? ' · ' + tb : ''}</span>
+        <span class="srow__st">${stChip(s.status)}</span>
+      </summary>
+      <div class="srow__body">
+        <div><h4>Gate checks</h4><div class="mb-2">${gateWord}</div>${checksHTML}</div>
+        <div>
+          <h4>Gate rule</h4><p class="rule">${esc(m.gateRule || '—')}</p>
+          <h4 class="mt-4">Tester route</h4><p class="rule">${esc(T.route || m.testerRoute || '—')}${T.vendor && W.vendor && VEND.includes(T.vendor) && VEND.includes(W.vendor) ? (T.vendor !== W.vendor ? ' <b>Different vendor from the worker.</b>' : ' <b>Same vendor as worker: labelled "same-vendor".</b>') : ''}</p>
+          ${stTasks.length ? `<h4 class="mt-4">AI tasks for this step</h4>${stTasks.map(taskHTML).join('')}` : ''}
+        </div>
+        ${s.status === 'waiting_ai' || (s.status !== 'passed' && stTasks.some(t => t.status === 'queued')) ? howto() : ''}
+        <div class="srow__links">${links.join('')}</div>
+      </div>
+    </details>`;
+  };
+  // make sure all 16 rows exist even if data has fewer
+  const all = Array.from({ length: 16 }, (_, n) => steps.find(s => s.n === n) || { n, status: 'locked', tries: 0, gate: { passed: null, checks: [] } });
+  $('#pipe').innerHTML = all.map(rowHTML).join('');
+
+  // filter tabs
+  $$('#filter .tab').forEach(b => b.addEventListener('click', () => {
+    $$('#filter .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    const f = b.dataset.f;
+    $$('#pipe .srow').forEach(r => {
+      const st = r.dataset.status;
+      r.hidden = f === 'attn' ? !['failed', 'waiting_ai', 'waiting_you', 'running'].includes(st) : f === 'done' ? st !== 'passed' : false;
+    });
+  }));
+  let expanded = false;
+  $('#expand-all').addEventListener('click', (e) => {
+    expanded = !expanded;
+    $$('#pipe .srow').forEach(r => { r.open = expanded; });
+    e.currentTarget.textContent = expanded ? 'Collapse all' : 'Expand all';
+  });
+
+  $('#pipe').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-copy]');
+    if (c) { try { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copy).catch(() => {}); } catch (err) { /* clipboard may be blocked */ } UI.toast('Copied: "' + c.dataset.copy + '"'); return; }
+    const r = e.target.closest('[data-retry]');
+    if (r) {
+      const n = +r.dataset.retry;
+      M(`<div class="modal__head"><h2 class="modal__title">Retry step ${n}: ${esc(stepMeta(n).name)}?</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+        <div class="modal__body"><p>The worker re-runs with the tester's findings attached. The tester then runs again on a different route, and the gate re-checks everything. This uses one of ${maxTries(n)} tries.</p></div>
+        <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-ok>Queue retry</button></div>`);
+      return;
+    }
+    const ev = e.target.closest('[data-evidence]');
+    if (ev) {
+      const n = +ev.dataset.evidence, s = all[n], m = stepMeta(n);
+      const logs = (job.audit || []).concat((PG2.audit || []).filter(a => String(a.entity || '').includes(job.id))).filter(a => new RegExp('step ' + n + '\\b').test([a.entity, a.action, a.detail].join(' ').toLowerCase())).filter((a, i, arr) => arr.findIndex(b => b.time === a.time && b.action === a.action && b.detail === a.detail) === i);
+      UI.drawer(`<div class="drawer__head"><div><span class="eyebrow">${esc(job.id)} · Step ${n}</span><h2 class="drawer__title">${esc(m.name)}</h2></div><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+        <div class="drawer__body">
+          <div class="drawer__sec"><span class="label eyebrow">Status</span>${stChip(s.status)}</div>
+          <div class="drawer__sec"><dl class="dl">
+            <dt>Worker</dt><dd>${esc((s.worker || {}).who ? userName(s.worker.who) : (m.workerDefault || '—'))} ${vend((s.worker || {}).vendor)}</dd>
+            <dt>Tester</dt><dd>${esc((s.tester || {}).who ? userName(s.tester.who) : (m.testerDefault || '—'))} ${vend((s.tester || {}).vendor)}</dd>
+            <dt>Tester route</dt><dd>${esc((s.tester || {}).route || m.testerRoute || '—')}</dd>
+            <dt>Tries</dt><dd class="mono">${s.tries || 0} of ${maxTries(n)}</dd>
+            <dt>Started</dt><dd class="mono">${esc(s.startedAt || '—')}</dd>
+            <dt>Minutes</dt><dd class="mono">${s.minutes != null ? esc(s.minutes) : '—'}${m.timeBudget ? ' (budget ' + esc(m.timeBudget) + ')' : ''}</dd>
+          </dl></div>
+          <div class="drawer__sec"><span class="label eyebrow">What happens</span><p>${esc(m.plain || '')}</p></div>
+          <div class="drawer__sec"><span class="label eyebrow">Gate rule</span><p>${esc(m.gateRule || '—')}</p></div>
+          <div class="drawer__sec"><span class="label eyebrow">Log entries for this step</span>${logs.length ? '<ul class="lineage">' + logs.map(a => `<li><span class="k">${esc(a.time || '')} · ${esc(userName(a.user))}</span>${esc(a.action || '')} ${esc(a.detail || '')}</li>`).join('') + '</ul>' : '<p class="muted">No log entries mention this step in the sample data.</p>'}</div>
+        </div>`);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.modal [data-ok]')) { UI.closeModal(); UI.toast('Retry queued. A connected session will pick it up.'); }
+  });
+
+  /* ---------- files ---------- */
+  const fileBad = (f) => { const L = f.layers || {}; return ['code', 'aVsB', 'twin', 'tester'].some(k => L[k] && L[k].pass === false); };
+  const fileState = (f) => {
+    if (f.excluded) return UI.chip('na', 'Excluded');
+    if (fileBad(f)) return UI.chip('fail', 'Gate fail');
+    const L = f.layers || {}; const ran = ['code', 'aVsB', 'tester'].every(k => L[k] && L[k].pass === true);
+    return ran ? UI.chip('pass', 'Gate ok') : UI.chip('pending', 'Not proved yet');
+  };
+  const typeCount = {};
+  files.forEach(f => { typeCount[f.sourceType] = (typeCount[f.sourceType] || 0) + 1; });
+  $('#mix').innerHTML = (PG2.sourceTypes || []).map(t => `<span class="chip ${typeCount[t.key] ? 'chip--ink' : 'chip--label'} chip--sm" title="${esc(t.name)}">${esc(t.name)} · ${typeCount[t.key] || 0}</span>`).join('');
+  $('#files').innerHTML = files.length ? files.map(f => {
+    const twin = f.twinFileId ? files.find(x => x.id === f.twinFileId) : null;
+    const size = f.pages != null ? f.pages + (f.pages === 1 ? ' page' : ' pages') : f.rows != null ? f.rows + ' rows' : '';
+    return `<button class="frow ${fileBad(f) ? 'is-bad' : ''}" type="button" data-file="${esc(f.id)}">
+      <span class="frow__ico">${esc(f.format || '?')}</span>
+      <span style="min-width:0"><span class="frow__name" style="display:block">${esc(f.name)}</span>
+        <span class="frow__meta">${esc(srcType(f.sourceType).name)} · ${esc(size)}${f.period ? ' · ' + esc(f.period) : ''}${twin ? '<br>Twin: ' + esc(twin.format) : '<br>No twin: single source'}</span></span>
+      <span class="frow__right">${fileState(f)}</span>
+    </button>`;
+  }).join('') : '<div class="empty empty--sm" style="margin:14px"><p class="empty__title">No files yet</p><p class="empty__text">Add data from any of the five sources.</p></div>';
+
+  const layerRow = (name, L, extra) => {
+    if (!L) return `<div><span>${name}</span>${UI.chip('pending', 'Not run')}</div>`;
+    const st = L.pass === true ? UI.chip('pass', 'Pass') : L.pass === false ? UI.chip('fail', 'Fail') : UI.chip('na', 'N/A');
+    return `<div><span>${name}</span>${st}${extra ? `<span class="d">${extra}</span>` : ''}</div>`;
+  };
+  $('#files').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-file]'); if (!b) return;
+    const f = files.find(x => x.id === b.dataset.file); if (!f) return;
+    const L = f.layers || {};
+    const twin = f.twinFileId ? files.find(x => x.id === f.twinFileId) : null;
+    const rA = f.readerA || {}, rB = f.readerB || {};
+    const tf = (L.tester && L.tester.findings) || [];
+    UI.drawer(`<div class="drawer__head"><div><span class="eyebrow">${esc(job.id)} · ${esc(srcType(f.sourceType).name)}</span><h2 class="drawer__title" style="overflow-wrap:anywhere">${esc(f.name)}</h2></div><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+      <div class="drawer__body">
+        <div class="drawer__sec"><span class="label eyebrow">File confidence</span>${UI.confidence(f.confidence)}</div>
+        ${f.note || f.excluded ? `<div class="note${f.excluded ? ' note--dashed' : ''}">${f.excluded ? '<b>Excluded.</b> ' : ''}${esc(f.note || '')}</div>` : ''}
+        <div class="drawer__sec"><dl class="dl">
+          <dt>Format</dt><dd>${esc(f.format)}</dd>
+          <dt>Size</dt><dd class="mono">${f.pages != null ? esc(f.pages) + ' pages' : f.rows != null ? esc(f.rows) + ' rows' : '—'}</dd>
+          <dt>Period</dt><dd>${esc(f.period || '—')}</dd>
+          <dt>Units</dt><dd>${esc(f.units || '—')}</dd>
+          <dt>Twin</dt><dd>${twin ? esc(twin.name) : 'None: single source'}</dd>
+          <dt>Reader A</dt><dd>${vend(rA.vendor)} ${rA.records != null ? '<span class="mono">' + esc(rA.records) + '</span> records' : ''} ${esc(rA.status || '')}</dd>
+          <dt>Reader B</dt><dd>${vend(rB.vendor)} ${rB.records != null ? '<span class="mono">' + esc(rB.records) + '</span> records' : ''} ${esc(rB.status || '')}</dd>
+        </dl></div>
+        <div class="drawer__sec"><span class="label eyebrow">Extraction gate: 4 layers</span>
+          <div class="lay">
+            ${layerRow('(a) Code checks', L.code, L.code && L.code.checks ? L.code.checks.filter(c => c.pass === true).length + ' of ' + L.code.checks.length + ' checks pass' : '')}
+            ${layerRow('(b) Reader A vs B', L.aVsB, L.aVsB ? (L.aVsB.diffs || 0) + ' differences' : '')}
+            ${layerRow('(c) Twin compare', L.twin, !f.twinFileId ? 'No twin format: single source' : L.twin ? (L.twin.diffs || 0) + ' differences' : '')}
+            ${layerRow('(d) Tester', L.tester, tf.length ? tf.length + ' findings, ' + tf.filter(x => x.severity === 'blocking' && x.confirmed).length + ' blocking and confirmed' : 'No findings')}
+          </div>
+        </div>
+      </div>
+      <div class="drawer__foot"><a class="btn btn--primary" href="gate.html?job=${encodeURIComponent(job.id)}#file-${encodeURIComponent(f.id)}">Open in extraction gate</a></div>`);
+  });
+
+  /* ---------- parity gaps 1-4 (doc 74 §5.3): same server actions as the chat tools ---------- */
+  const stepRow = (n) => all[n] || {};
+  const passedNote = (n) => stepRow(n).status === 'passed' ? `<div class="note mt-3">Step ${n} already passed${stepRow(n).startedAt ? ' (' + esc(stepRow(n).startedAt) + ')' : ''}. Confirming a change re-runs step ${n} and every later step that uses it.</div>` : '';
+  const foot = (ok, label) => `<div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-done="${esc(ok)}">${esc(label)}</button></div>`;
+  const head = (t) => `<div class="modal__head"><h2 class="modal__title">${esc(t)}</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>`;
+  const live = files.filter(f => !f.excluded);
+  const periods = {}; live.forEach(f => { if (f.period) periods[f.period] = (periods[f.period] || 0) + 1; });
+  const mainPeriod = Object.keys(periods).sort((a, b) => periods[b] - periods[a])[0] || '—';
+  const scopeDiffs = () => {
+    const d = [];
+    files.forEach(f => {
+      if (f.excluded) d.push(['Left out', f.name, 'Excluded: ' + (f.note || 'could not be read')]);
+      else if (f.period && f.period !== mainPeriod) d.push(['Period differs', f.name, f.period + ' (job period ' + mainPeriod + ')']);
+      if (!f.excluded && !f.twinFileId) d.push(['Single source', f.name, 'No second format: can reach PROVED single source at best']);
+    });
+    return d;
+  };
+  $('#pipe').addEventListener('click', (e) => {
+    if (e.target.closest('[data-scope]')) {
+      const d = scopeDiffs();
+      M(head('Confirm scope: ' + job.id) + `<div class="modal__body">
+        <p>The problem: <b>${esc(job.problem || job.title || '')}</b></p>
+        <p class="mt-2">Code read the files and proposes this scope: <b>${esc(mainPeriod)}</b>, ${live.length} file${live.length === 1 ? '' : 's'}${job.currency ? ', currency ' + esc(job.currency) : ''}.</p>
+        <h3 class="t-label mt-4">Differences from what the problem asks for</h3>
+        ${d.length ? `<div class="table-wrap mt-2"><table class="table table--dense"><thead><tr><th>Difference</th><th>File</th><th>Detail</th></tr></thead><tbody>${d.map(r => `<tr><td>${esc(r[0])}</td><td style="overflow-wrap:anywhere">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted mt-2">None: every file matches the period and has a twin.</p>'}
+        ${passedNote(2)}
+        <p class="small muted mt-3">Same action as <span class="mono">pg_scope_confirm</span> in chat. One click; logged in the audit trail.</p></div>` + foot('Scope confirmed for ' + job.id + '. Step 2 gate re-checks.', 'Confirm scope'));
+      return;
+    }
+    if (e.target.closest('[data-recipe]')) {
+      const rec = live.map(f => [f.name, f.format, f.sourceType === 'export' ? 'Column recipe' : f.sourceType === 'document' ? 'Page-reading recipe' : 'Connector schema', (f.tries || 0) > 1 ? 'Changed on try ' + f.tries : 'Known format']);
+      M(head('Confirm recipe: step 3') + `<div class="modal__body">
+        <p>Step 3 writes a reading recipe per file format. A new format, or a recipe that changed after a failed try, needs your one-click confirm before readers use it.</p>
+        <div class="table-wrap mt-3"><table class="table table--dense"><thead><tr><th>File</th><th>Format</th><th>Recipe</th><th>State</th></tr></thead><tbody>${rec.map(r => `<tr><td style="overflow-wrap:anywhere">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
+        ${passedNote(3)}
+        <p class="small muted mt-3">Same action as <span class="mono">pg_recipe_confirm</span> in chat.</p></div>` + foot('Recipes confirmed. Readers A and B use them on the next run.', 'Confirm recipe'));
+      return;
+    }
+    if (e.target.closest('[data-mapcols]')) {
+      const tab = live.filter(f => f.sourceType === 'export');
+      const cols = [['Date', 'date'], ['Vch No.', 'voucher'], ['Particulars', 'party'], ['Debit', 'amount_out'], ['Credit', 'amount_in'], ['Narration', 'memo']];
+      const fields = [['date', 'Date'], ['voucher', 'Voucher number'], ['party', 'Party'], ['amount_out', 'Money out'], ['amount_in', 'Money in'], ['memo', 'Narration'], ['ignore', 'Ignore this column']];
+      M(head('Map columns by hand') + `<div class="modal__body">
+        <p>Used when the recipe fails 3 times on a spreadsheet or CSV. You say which column is which; code then reads every row the same way.</p>
+        <div class="field mt-3"><label for="mapfile">File</label>
+        <select class="select" id="mapfile">${tab.length ? tab.map(f => `<option>${esc(f.name)}</option>`).join('') : '<option>No spreadsheet or CSV files in this job</option>'}</select></div>
+        <div class="table-wrap mt-3"><table class="table table--dense"><thead><tr><th>Column in the file</th><th>Means</th></tr></thead><tbody>${cols.map((c, i) => `<tr><td class="mono">${esc(c[0])}</td><td><label class="sr-only" for="mc${i}">Meaning of ${esc(c[0])}</label><select class="select" id="mc${i}">${fields.map(f => `<option value="${f[0]}" ${f[0] === c[1] ? 'selected' : ''}>${esc(f[1])}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
+        <p class="small muted mt-3">Same action as <span class="mono">pg_recipe_map</span> in chat. The tester still checks the result on a different route.</p></div>` + foot('Column map saved. Step 3 re-runs with your mapping.', 'Save mapping'));
+      return;
+    }
+  });
+  $('#upl-link').addEventListener('click', () => {
+    const url = 'https://app.profitgap.internal/upload/' + job.id + '/one-time';
+    try { navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {}); } catch (err) { /* clipboard may be blocked */ }
+    M(head('Upload link copied') + `<div class="modal__body">
+      <p>Send this to yourself or the client to add files to <b>${esc(job.id)}</b> from any device, including a phone.</p>
+      <div class="row row--8 mt-3"><input class="input input--mono" readonly value="${esc(url)}" aria-label="Upload link" style="flex:1 1 auto;min-width:0"><button class="btn btn--secondary btn--sm" type="button" data-copy-url="${esc(url)}">Copy</button></div>
+      <ul class="notes-list mt-3"><li><span>Works once per file batch and expires in 24 hours.</span></li><li><span>Upload only: it cannot see or download anything.</span></li><li><span>Files go straight to Tivor storage, not through any AI company.</span></li></ul>
+      <p class="small muted mt-3">Same action as <span class="mono">pg_upload_link_create</span> in chat.</p></div>
+      <div class="modal__foot"><button class="btn btn--primary" type="button" data-close>Done</button></div>`);
+    UI.toast('Upload link copied');
+  });
+  $('#intake').addEventListener('click', () => {
+    const types = PG2.sourceTypes || [];
+    M('<div class="modal__head"><h2 class="modal__title">Confirm label / pair twins</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>' + `<div class="modal__body">
+      <p>Step 1 sends you files it could not label for sure and the twin pairs it found. Check each file's source type and its twin (the same records in another format).</p>
+      <ul class="mt-3" style="list-style:none;padding:0;margin:0">${files.map((f, i) => `<li style="padding:12px 0;border-top:1px solid var(--line)"><div style="overflow-wrap:anywhere"><b>${esc(f.name)}</b></div>
+        <div class="row row--8 mt-2" style="flex-wrap:wrap;align-items:flex-end">
+          <div class="field" style="flex:1 1 180px;min-width:0"><label for="lab${i}">Source type</label><select class="select" id="lab${i}">${types.map(t => `<option value="${esc(t.key)}" ${t.key === f.sourceType ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>
+          <div class="field" style="flex:1 1 180px;min-width:0"><label for="tw${i}">Twin</label><select class="select" id="tw${i}"><option value="">No twin: single source</option>${files.filter(x => x.id !== f.id).map(x => `<option value="${esc(x.id)}" ${x.id === f.twinFileId ? 'selected' : ''}>${esc(x.format)} · ${esc(x.name)}</option>`).join('')}</select></div>
+        </div></li>`).join('')}</ul>
+      <p class="small muted mt-3">Same action as <span class="mono">pg_intake_confirm</span> in chat. A twin pair lets the gate run layer (c), the twin compare.</p></div>` + foot('Labels and twin pairs confirmed. Step 1 re-checks coverage.', 'Confirm'));
+  });
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('.modal [data-done]');
+    if (d) { UI.closeModal(); UI.toast(d.dataset.done); return; }
+    const cu = e.target.closest('.modal [data-copy-url]');
+    if (cu) { try { navigator.clipboard && navigator.clipboard.writeText(cu.dataset.copyUrl).catch(() => {}); } catch (err) { /* blocked */ } UI.toast('Upload link copied'); }
+  });
+
+  /* ---------- activity ---------- */
+  const log = (job.audit || []).concat((PG2.audit || []).filter(a => String(a.entity || '').includes(job.id) || String(a.detail || '').includes(job.id)));
+  const seen = new Set();
+  const uniq = log.filter(a => { const k = (a.time || '') + (a.action || '') + (a.detail || ''); if (seen.has(k)) return false; seen.add(k); return true; });
+  $('#alog').innerHTML = uniq.length ? uniq.slice(0, 8).map(a => `<li><span class="a">${a.user ? '<b>' + esc(userName(a.user)) + '</b> ' : ''}${esc(a.action || '')}${a.detail ? ': ' + esc(a.detail) : ''}</span>${a.outcome === 'refused' ? UI.chip('blocked', 'Refused') : ''}<span class="t">${esc(a.time || '')}</span></li>`).join('') : '<li class="muted">No activity yet.</li>';
+
+  if (location.hash && /^#step-\d+$/.test(location.hash)) { const t = $(location.hash); if (t) { t.open = true; setTimeout(() => t.scrollIntoView({ block: 'start' }), 60); } }
+  window.addEventListener('hashchange', () => { const t = /^#step-\d+$/.test(location.hash) && $(location.hash); if (t) { t.open = true; t.scrollIntoView({ block: 'start' }); } });
+});
+</script>
+</body>
+</html>

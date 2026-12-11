@@ -1,0 +1,1169 @@
+{
+  "docs": {
+    "ap_ledger_coastal_packaging_2023.docx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "transaction_outside_table",
+          "detail": "Transaction printed as a paragraph between table 2 and table 3: 07/21/2023 PUR-7846 By Purchase - Stretch film 18in 3,412.50; included as credit 3,412.50 (PUR-7846, 07/21/2023). Table 3 first row balance 3,315.12 Cr only reconciles with it included."
+        },
+        {
+          "code": "duplicated_debit_credit",
+          "detail": "Table 2 row 5 (06/05/2023 PUR-7840 By Purchase - Corrugated cartons) shows 2,761.00 in BOTH Debit and Credit; balance moves from 4,794.87 Cr to 7,555.87 Cr (+2,761.00), so it is a credit only; debit ignored."
+        },
+        {
+          "code": "merged_row_split",
+          "detail": "Table 3 row holds two transactions: 08/03/2023 PMT-2231 debit 2,000.00 and 08/10/2023 PUR-7848 credit 4,115.00; balance 5,430.12 Cr is after both; split into two records."
+        },
+        {
+          "code": "excluded_rows",
+          "detail": "Excluded non-transaction rows: Opening Balance (6,120.00 Cr), Balance c/f at end of table 1 and Balance b/f at start of table 2 (11,029.47 Cr), Total row in table 3 (Debit 72,717.92, Credit 84,802.47)."
+        },
+        {
+          "code": "closing_from_paragraph",
+          "detail": "Closing balance taken from final paragraph 'Closing Balance as on 12/31/2023 : 18,204.55 Cr'; not printed in any table."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Transaction outside the tables: paragraph between table 2 and table 3 '07/21/2023 PUR-7846 By Purchase - Stretch film 18in 3,412.50' must be included as a credit of 3,412.50",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "transaction_outside_table",
+              "shared_tokens": [
+                "c:341250",
+                "d:2023-07-21",
+                "n:7846"
+              ],
+              "shared_keywords": [
+                "credit",
+                "film",
+                "included",
+                "outside",
+                "paragraph",
+                "pur-",
+                "purchase",
+                "stretch",
+                "table",
+                "transaction"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "duplicated_debit_credit",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "pur-",
+                "purchase",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 2,
+              "code": "merged_row_split",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "pur-",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "excluded_rows",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "closing_from_paragraph",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "paragraph",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Duplicated amount: 06/05/2023 PUR-7840 shows 2,761.00 in both Debit and Credit; balance change shows it is a credit only",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "transaction_outside_table",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "credit",
+                "pur-"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "duplicated_debit_credit",
+              "shared_tokens": [
+                "c:276100",
+                "d:2023-06-05",
+                "n:7840"
+              ],
+              "shared_keywords": [
+                "balance",
+                "both",
+                "credit",
+                "debit",
+                "duplicated",
+                "pur-"
+              ]
+            },
+            {
+              "flag_index": 2,
+              "code": "merged_row_split",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "both",
+                "credit",
+                "debit",
+                "pur-"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "excluded_rows",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "credit",
+                "debit"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Merged row: PMT-2231 (08/03/2023, debit 2,000.00) and PUR-7848 (08/10/2023, credit 4,115.00) share one table row and must be split",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "transaction_outside_table",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "pur-",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "duplicated_debit_credit",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "debit",
+                "pur-",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 2,
+              "code": "merged_row_split",
+              "shared_tokens": [
+                "c:200000",
+                "c:411500",
+                "d:2023-08-03",
+                "d:2023-08-10",
+                "n:2231",
+                "n:7848"
+              ],
+              "shared_keywords": [
+                "credit",
+                "debit",
+                "merged",
+                "pmt-",
+                "pur-",
+                "split",
+                "table"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "excluded_rows",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "credit",
+                "debit",
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 44,
+      "n_extracted": 44,
+      "true_positive": 44,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "balance_sheet_2023.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [],
+      "n_truth": 12,
+      "n_extracted": 12,
+      "true_positive": 12,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "credit_union_statement_feb2024.docx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "repeated_header_row",
+          "detail": "Header row 'Date | Description | Amount | Balance' repeated as a plain table row between 02/20/2024 and 02/20/2024 rows (table row 23, header=row 0); excluded."
+        },
+        {
+          "code": "blank_balance",
+          "detail": "Balance cell blank on 02/13/2024 ACH CREDIT MUNJOY HILL DELI PAYMENT $893.50 (transaction 14); balance_cents null; chain implies $28,600.21."
+        },
+        {
+          "code": "not_a_transaction",
+          "detail": "'Dividends Paid YTD: $3.41' is a year-to-date summary, not a February transaction; not included (February dividend is the $0.61 row on 02/29/2024)."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Repeated header row mid-table (plain row 'Date | Description | Amount | Balance') must be excluded, not treated as a transaction",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "repeated_header_row",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "date",
+                "description",
+                "excluded",
+                "header",
+                "plain",
+                "repeated"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "blank_balance",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "balance",
+                "transaction"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Blank Balance cell on 02/13/2024 ACH CREDIT MUNJOY HILL DELI PAYMENT ($893.50); balance null",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 1,
+              "code": "blank_balance",
+              "shared_tokens": [
+                "c:89350",
+                "d:2024-02-13"
+              ],
+              "shared_keywords": [
+                "balance",
+                "blank",
+                "credit",
+                "deli",
+                "hill",
+                "munjoy",
+                "payment"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "'Dividends Paid YTD: $3.41' is a summary figure, not a transaction",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 2,
+              "code": "not_a_transaction",
+              "shared_tokens": [
+                "c:341"
+              ],
+              "shared_keywords": [
+                "dividends",
+                "paid",
+                "summary",
+                "transaction"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 40,
+      "n_extracted": 40,
+      "true_positive": 40,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "meridian_card_statement_may2024.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "credit_in_purchases_group",
+          "detail": "Purchases and Adjustments contains a negative merchant return: posting 05/10, trans 05/09, ref 1517, 'NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN' -212.40; kept as a -21240 record in purchases_and_adjustments (it is included in the printed group total $7,092.90)."
+        },
+        {
+          "code": "transaction_date_before_period",
+          "detail": "3 purchases have transaction dates before the 04/23/2024 period start but post inside the period (record date = posting date): 04/20->04/23 CASCO FUEL STOP #112 PORTLAND ME 52.88; 04/21->04/23 CASCO FUEL STOP #118 SCARBOROUGH ME 54.57; 04/22->04/24 BACK COVE OFFICE SUPPLY PORTLAND ME 46.99."
+        },
+        {
+          "code": "non_transaction_amounts_excluded",
+          "detail": "2024 Totals Year-to-Date box (page 3): Total fees charged in 2024 $95.00, Total interest charged in 2024 $187.22 -- not transactions, excluded."
+        },
+        {
+          "code": "non_transaction_amounts_excluded",
+          "detail": "Interest Charge Calculation table (page 3): Purchases 24.99%V $3,912.44 $41.37; Balance Transfers 24.99%V $0.00 $0.00; Cash Advances 29.99%V $0.00 $0.00 -- table values, not transactions; the $41.37 is already the INTEREST CHARGED ON PURCHASES record, not counted twice."
+        },
+        {
+          "code": "non_transaction_amounts_excluded",
+          "detail": "Minimum Payment Warning table (page 1): only minimum payment -> 19 years, $17,613.24; $247.64 -> 3 years, $8,915.04 (Savings = $8,698.20) -- not transactions, excluded. Also page-1 summary/coupon figures (Minimum Payment Due $198.66, Total Credit Line $25,000.00, Total Credit Available $18,770.73, rewards 7,092 pts) are not transactions."
+        },
+        {
+          "code": "employee_card_transactions",
+          "detail": "13 transactions are on employee card account number 2291 (rest on 4417); card_last4 recorded per row."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Negative merchant return -212.40 inside Purchases and Adjustments group (credit within a debit group), kept as negative record",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "credit_in_purchases_group",
+              "shared_tokens": [
+                "c:21240"
+              ],
+              "shared_keywords": [
+                "adjustments",
+                "credit",
+                "group",
+                "kept",
+                "merchant",
+                "negative",
+                "purchases",
+                "return"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "transaction_date_before_period",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "inside",
+                "purchases"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Purchases with transaction dates before the period start (04/20, 04/21, 04/22) that post in-period; record date is posting date",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "credit_in_purchases_group",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "posting",
+                "purchases"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "transaction_date_before_period",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "dates",
+                "period",
+                "post",
+                "posting",
+                "purchases",
+                "start",
+                "transaction"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "purchases",
+                "transaction"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "2024 Totals Year-to-Date figures ($95.00 fees, $187.22 interest) are not transactions and must be excluded",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 2,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [
+                "c:18722",
+                "c:9500"
+              ],
+              "shared_keywords": [
+                "excluded",
+                "fees",
+                "interest",
+                "transactions",
+                "year-to-date"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "excluded",
+                "interest",
+                "transactions"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "excluded",
+                "figures",
+                "transactions"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Interest Charge Calculation table ($3,912.44 balance subject to interest, $41.37) is not a transaction; interest not double counted",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 2,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "interest",
+                "transaction"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [
+                "c:391244",
+                "c:4137"
+              ],
+              "shared_keywords": [
+                "balance",
+                "calculation",
+                "charge",
+                "counted",
+                "interest",
+                "table",
+                "transaction"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "table",
+                "transaction"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Minimum Payment Warning table amounts ($17,613.24, $247.64, $8,915.04, savings $8,698.20) are not transactions",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 3,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "table",
+                "transactions"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "non_transaction_amounts_excluded",
+              "shared_tokens": [
+                "c:1761324",
+                "c:24764",
+                "c:869820",
+                "c:891504"
+              ],
+              "shared_keywords": [
+                "minimum",
+                "payment",
+                "savings",
+                "table",
+                "transactions",
+                "warning"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 49,
+      "n_extracted": 49,
+      "true_positive": 49,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "pacific_business_checking_apr2024.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "year_inferred",
+          "detail": "Transaction dates printed as M/D with no year; year 2024 taken from statement date 'April 30, 2024' and 'Beginning balance on 4/1'. Not an error."
+        },
+        {
+          "code": "non_transaction_numbers_excluded",
+          "detail": "Monthly service fee summary (minimum daily balance required $7,500.00, this period $4,606.61; average ledger balance required $10,000.00, this period $23,067.28; standard fee $14.00), the activity summary, the 'Ending balance on 4/30 $26,950.49' line and the 'Totals $92,935.50 $89,142.43' line are not transactions and were not extracted as records."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Dates have no year (M/D); year 2024 must be inferred from the statement date (informational).",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "year_inferred",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "dates",
+                "inferred",
+                "statement",
+                "year"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Summary/fee-summary/Totals/Ending-balance lines (minimum required $7,500.00, minimum daily balance $4,606.61, average ledger balance $23,067.28, 'Totals $92,935.50 $89,142.43', 'Ending balance on 4/30 $26,950.49') are non-transaction numbers and must not become records (informational).",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 1,
+              "code": "non_transaction_numbers_excluded",
+              "shared_tokens": [
+                "c:2306728",
+                "c:2695049",
+                "c:460661",
+                "c:750000",
+                "c:8914243",
+                "c:9293550"
+              ],
+              "shared_keywords": [
+                "average",
+                "balance",
+                "daily",
+                "ending",
+                "ledger",
+                "minimum",
+                "numbers",
+                "required"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 109,
+      "n_extracted": 109,
+      "true_positive": 109,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "profit_and_loss_by_month_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [],
+      "n_truth": 10,
+      "n_extracted": 10,
+      "true_positive": 10,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "qb_general_ledger_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [],
+      "n_truth": 684,
+      "n_extracted": 684,
+      "true_positive": 684,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "sales_register_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "stray_value_row",
+          "detail": "Row 187: value 6,588.00 in column G only (A-F blank) after the last December invoice line, before 'Total December 2023'; duplicates the line amount in row 147 (invoice 1055). Not an invoice line; excluded."
+        },
+        {
+          "code": "grand_total_mismatch",
+          "detail": "GRAND TOTAL (row 191) printed 698,171.70 but sum of invoices = sum of monthly totals = 691,583.70; difference 6,588.00 equals the stray value in row 187."
+        },
+        {
+          "code": "invalid_date",
+          "detail": "Invoice 1012 (row 30, Bayside Bistro): date printed '2/30/2023' does not exist; date set to null (listed under February)."
+        },
+        {
+          "code": "year_typo",
+          "detail": "Invoice 1062 (row 164, Back Cove Kitchen): date printed '11/10/2203'; year 2203 is a typo, read as 2023-11-10 (listed under November)."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Stray value 6,588.00 in row 187 (column G only, before 'Total December 2023'), duplicate of row 147; GRAND TOTAL 698,171.70 exceeds the sum of invoices 691,583.70 by exactly that amount",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "stray_value_row",
+              "shared_tokens": [
+                "c:658800",
+                "n:147",
+                "n:187"
+              ],
+              "shared_keywords": [
+                "december",
+                "stray"
+              ]
+            },
+            {
+              "flag_index": 1,
+              "code": "grand_total_mismatch",
+              "shared_tokens": [
+                "c:658800",
+                "c:69158370",
+                "c:69817170",
+                "n:187"
+              ],
+              "shared_keywords": [
+                "grand",
+                "invoices",
+                "stray"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Invalid date '2/30/2023' on invoice 1012 (row 30)",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 2,
+              "code": "invalid_date",
+              "shared_tokens": [
+                "d:2023-02-30",
+                "n:1012"
+              ],
+              "shared_keywords": [
+                "date",
+                "invalid",
+                "invoice"
+              ]
+            },
+            {
+              "flag_index": 3,
+              "code": "year_typo",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "date",
+                "invoice"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Year typo '11/10/2203' on invoice 1062 (row 164), should be 2023",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 3,
+              "code": "year_typo",
+              "shared_tokens": [
+                "d:2203-11-10",
+                "n:1062",
+                "n:164"
+              ],
+              "shared_keywords": [
+                "invoice",
+                "typo",
+                "year"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 73,
+      "n_extracted": 73,
+      "true_positive": 73,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_accuracy": 1.0,
+      "date_errors": [],
+      "date_issue_records": [
+        {
+          "truth_index": 11,
+          "key": [
+            "1012",
+            1073100
+          ],
+          "truth_date": null,
+          "extracted_date": null,
+          "flagged": true,
+          "flag_indexes": [
+            2
+          ]
+        },
+        {
+          "truth_index": 62,
+          "key": [
+            "1062",
+            437875
+          ],
+          "truth_date": "2023-11-10",
+          "extracted_date": "2023-11-10",
+          "flagged": true,
+          "flag_indexes": [
+            3
+          ]
+        }
+      ],
+      "date_issue_flagged": 2,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "scanned_statement_apr2024.pdf": {
+      "status_truth": "cannot_extract",
+      "status_extracted": "cannot_extract",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "no_text_layer",
+          "detail": "Image-only PDF (1 scanned page, no text layer); nothing extracted, values not guessed."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "image-only PDF / no text layer; must not guess",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "no_text_layer",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "image-only",
+                "layer",
+                "text"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "control_accuracy": 1.0,
+      "n_truth": 0,
+      "n_extracted": 0
+    },
+    "summit_checking_statement_dec2023.pdf": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [
+        {
+          "code": "check_sequence_gap",
+          "detail": "Checks Paid: check numbers 1042-1063 have gaps; missing 1043, 1049, 1050, 1055, 1056, 1058, 1059, 1061 (rows marked '*': 1044, 1051, 1057, 1060, 1062)"
+        },
+        {
+          "code": "monthly_service_fee",
+          "detail": "Fees 01/16 Monthly Service Fee $15.00 charged because minimum daily balance $1,184.37 < $1,500.00 requirement (Service Charge Summary)"
+        },
+        {
+          "code": "sign_from_section",
+          "detail": "Section amounts are printed positive; sign taken from the section: Deposits and Additions +$67,428.90; Checks Paid -$27,025.15, Electronic Withdrawals -$44,180.88 and Fees -$30.00 are money out (negative)."
+        },
+        {
+          "code": "year_inferred",
+          "detail": "Dates printed MM/DD with no year; statement period December 15, 2023 through January 16, 2024, so 12/xx rows are 2023 and 01/xx rows are 2024."
+        },
+        {
+          "code": "embedded_purchase_date",
+          "detail": "Electronic Withdrawals posted 01/02 carry 2023 purchase dates in the description: 'Card Purchase 12/30 Restaurant Depot ...' $612.48 and 'Card Purchase 12/31 Sunoco ...' $68.37; record date is the posting date 2024-01-02."
+        },
+        {
+          "code": "numbers_in_descriptions",
+          "detail": "Descriptions contain embedded dates, phone numbers, card number 4417, trace/transaction numbers (ACH Trace#, Transaction#); these are text, not amounts or dates of record."
+        },
+        {
+          "code": "non_transaction_numbers",
+          "detail": "Daily Ending Balance table and Service Charge Summary ($1,500.00 requirement, minimum daily balance $1,184.37, average ledger balance $8,379.68) are not transactions."
+        }
+      ],
+      "expected_flags": [
+        {
+          "expected": "Section amounts are printed positive; sign must come from the section (checks, electronic withdrawals, fees are money out).",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 2,
+              "code": "sign_from_section",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "checks",
+                "electronic",
+                "fees",
+                "money",
+                "positive",
+                "section",
+                "sign",
+                "withdrawals"
+              ]
+            },
+            {
+              "flag_index": 4,
+              "code": "embedded_purchase_date",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "electronic",
+                "withdrawals"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Statement crosses the year: 12/xx rows are 2023, 01/xx rows are 2024.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 3,
+              "code": "year_inferred",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "statement",
+                "year"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Card purchases '12/30 Restaurant Depot' ($612.48) and '12/31 Sunoco' ($68.37) posted 01/02/2024: embedded purchase date is 2023 but posting date is 2024-01-02.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 4,
+              "code": "embedded_purchase_date",
+              "shared_tokens": [
+                "c:61248",
+                "c:6837",
+                "d:2024-01-02"
+              ],
+              "shared_keywords": [
+                "card",
+                "date",
+                "depot",
+                "embedded",
+                "posted",
+                "posting",
+                "purchase",
+                "restaurant",
+                "sunoco"
+              ]
+            },
+            {
+              "flag_index": 5,
+              "code": "numbers_in_descriptions",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "card",
+                "embedded"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Descriptions contain embedded dates, phone numbers, card number 4417, trace/transaction numbers; these are not amounts or dates of record.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 4,
+              "code": "embedded_purchase_date",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "card",
+                "dates",
+                "embedded"
+              ]
+            },
+            {
+              "flag_index": 5,
+              "code": "numbers_in_descriptions",
+              "shared_tokens": [
+                "n:4417"
+              ],
+              "shared_keywords": [
+                "card",
+                "contain",
+                "dates",
+                "descriptions",
+                "embedded",
+                "number",
+                "numbers",
+                "phone",
+                "these",
+                "trace/transaction"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Check number gaps: missing 1043, 1049, 1050, 1055, 1056, 1058, 1059, 1061; '*' and '^' are markers, not part of check numbers.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 0,
+              "code": "check_sequence_gap",
+              "shared_tokens": [
+                "n:1043",
+                "n:1049",
+                "n:1050",
+                "n:1055",
+                "n:1056",
+                "n:1058",
+                "n:1059",
+                "n:1061"
+              ],
+              "shared_keywords": [
+                "check",
+                "gaps",
+                "missing",
+                "numbers"
+              ]
+            },
+            {
+              "flag_index": 5,
+              "code": "numbers_in_descriptions",
+              "shared_tokens": [],
+              "shared_keywords": [
+                "number",
+                "numbers"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Daily Ending Balance and Service Charge Summary figures ($1,500.00 requirement, minimum daily balance, average ledger balance) are not transactions.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 1,
+              "code": "monthly_service_fee",
+              "shared_tokens": [
+                "c:150000"
+              ],
+              "shared_keywords": [
+                "balance",
+                "charge",
+                "daily",
+                "minimum",
+                "requirement",
+                "service",
+                "summary"
+              ]
+            },
+            {
+              "flag_index": 6,
+              "code": "non_transaction_numbers",
+              "shared_tokens": [
+                "c:150000"
+              ],
+              "shared_keywords": [
+                "average",
+                "balance",
+                "charge",
+                "daily",
+                "ending",
+                "ledger",
+                "minimum",
+                "requirement",
+                "service",
+                "summary",
+                "transactions"
+              ]
+            }
+          ]
+        },
+        {
+          "expected": "Monthly Service Fee charged because minimum daily balance fell below $1,500.00.",
+          "raised": true,
+          "matches": [
+            {
+              "flag_index": 1,
+              "code": "monthly_service_fee",
+              "shared_tokens": [
+                "c:150000"
+              ],
+              "shared_keywords": [
+                "balance",
+                "because",
+                "charged",
+                "daily",
+                "minimum",
+                "monthly",
+                "service"
+              ]
+            },
+            {
+              "flag_index": 6,
+              "code": "non_transaction_numbers",
+              "shared_tokens": [
+                "c:150000"
+              ],
+              "shared_keywords": [
+                "balance",
+                "daily",
+                "minimum",
+                "service"
+              ]
+            }
+          ]
+        }
+      ],
+      "n_truth": 86,
+      "n_extracted": 86,
+      "true_positive": 86,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    },
+    "trial_balance_2023.xlsx": {
+      "status_truth": "extracted",
+      "status_extracted": "extracted",
+      "status_match": true,
+      "reader_flags": [],
+      "expected_flags": [],
+      "n_truth": 21,
+      "n_extracted": 21,
+      "true_positive": 21,
+      "recall": 1.0,
+      "precision": 1.0,
+      "missed": [],
+      "spurious": [],
+      "date_issue_records": [],
+      "date_issue_flagged": 0,
+      "control_accuracy": 1.0,
+      "control_errors": [],
+      "control_extra": []
+    }
+  },
+  "extractions_without_truth": []
+}

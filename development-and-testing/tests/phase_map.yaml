@@ -1,0 +1,436 @@
+# Which pytest tests prove which phase acceptance ID (08 AT-n.m and 06 §19 exit tests). Read by
+# development-and-testing/scripts/phase_check.py (`make phase-check N=<n>`). An ID that is not listed here reports NOT BUILT.
+#
+#   coverage: full     the tests prove everything the ID asks (only then can it PASS)
+#   coverage: partial  the tests prove part of it; `missing` says what is not built or not tested (reports PARTIAL)
+#   blocked: <reason>  cannot run yet (consent, accounts) and why
+#   attended: true     needs development-and-testing/test-results/attended/<id>.json (CLAUDE.md §9.2 item 68)
+#
+# Add an entry only when the named tests really cover the ID's text; never mark `full` to make a phase pass.
+ids:
+  AT-5.5:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step8_compute_twice.py, development-and-testing/tests/steps78/test_compute_sql_key.py,
+            development-and-testing/tests/steps78/test_indian_sample.py, development-and-testing/tests/steps78/test_mfg_sample.py,
+            development-and-testing/tests/steps78/test_xtests_planted.py]
+    missing: "engines byte-equal on synthetic data only (three samples + random ledgers), not on the golden public
+      corpora. Planted X-tests: development-and-testing/tests/steps78/test_xtests_planted.py (X-07's 'interest falling while debt rises'
+      included)"
+  AT-5.6:
+    coverage: full
+    tests: [development-and-testing/tests/steps78/test_xtests_planted.py]
+  AT-5.7:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step7_retries.py, development-and-testing/tests/steps78/test_step7_tries.py]
+    missing: "only step 7's own tries and escalation are built; the orchestrator that keeps the job from advancing
+      after an escalation, and the other steps' retries, are not"
+  AT-5.13:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step7_escalation_proof.py, development-and-testing/tests/steps78/test_step7_x17_and_proof.py,
+            development-and-testing/tests/steps78/test_step7_recommendations_w21.py, development-and-testing/tests/console/test_step7_console.py,
+            development-and-testing/tests/console/test_step7_escalation_console.py, development-and-testing/tests/mcp/test_questions_web.py,
+            development-and-testing/tests/mcp/test_view_links.py, development-and-testing/tests/orchestrator/test_step7_escalation_engine.py]
+    missing: "step 7 only: W-21, U-REC-05 and U-REC-06 are named for step 7 (S7-4); steps 5 and 9 are other
+      owners' (U-REC-01..04 cover their briefs and testers); proof opens the original with the place in words, the
+      highlighted page or cell waits for the page renderer (S7-3, owner 2026-10-27); 05 UI-E23, UI-E24, UI-C11 are
+      browser tests of the real web app (not built on harshan)"
+  X-01..X-08:
+    coverage: partial
+    tests: ["development-and-testing/tests/steps78/test_step8_compute_twice.py::test_xtests", development-and-testing/tests/steps78/test_xtests_x10_x13.py,
+            development-and-testing/tests/steps78/test_xtests_planted.py, development-and-testing/tests/steps78/test_x08_opening_receivables.py]
+    missing: "a planted inconsistency is caught for each of X-01..X-07 (test_xtests_planted.py); X-08's inequality
+      is built per paying customer from customer ledgers' openings (owner, 2026-10-24; test_x08_opening_receivables.py:
+      pass, a planted overpayment blocks, a missing or unrecorded ledger is not measurable); the sample sets hold no
+      customer ledgers, so there X-08 stays not measurable"
+  W-01..W-15:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step6_freeze.py, development-and-testing/tests/steps78/test_step8_compute_twice.py,
+            development-and-testing/tests/steps78/test_compute_sql_ledgers.py, development-and-testing/tests/steps78/test_step7_labels.py,
+            development-and-testing/tests/steps78/test_person_vote.py, development-and-testing/tests/steps78/test_step7_retries.py]
+    missing: "W-06, W-07 and W-08 only (steps 6-8; owner approved as partial 2026-10-28). The freeze-trace tester,
+      the compute tester and the votes are recorded answers, not live AI sessions (live at AT-5.11); no named test
+      yet that the person's queue is sorted by money (W-08). W-01..W-05 and W-09..W-15 are other steps'"
+  W-21:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step7_recommendations_w21.py, development-and-testing/tests/steps78/test_step7_escalation_proof.py,
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_w21_step12_actions_are_stored_confirmed_and_ranked_and_the_code_parts_are_printed",
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_w21_step12_an_action_whose_proof_cannot_be_confirmed_blocks_delivery_and_is_listed",
+            "development-and-testing/tests/mcp/test_signoff.py::test_the_list_carries_the_prescribe_groups",
+            "development-and-testing/tests/prescribe/test_handoff.py::test_block_1_actions_are_shown_recommendations_strongest_first"]
+    missing: "steps 7, 12 and 14 are covered (step 7 approved as partial by the owner 2026-10-28): step 12's playbook
+      actions are stored, confirmed and ranked, and one whose proof cannot be confirmed blocks delivery and is listed;
+      the Solution panel (block 1) shows only confirmed recommendations, strongest first, never a blocked one; step 14
+      lists a blocked recommendation as 'No recommendation: we couldn't prove one' in both sign-off lists (the person's
+      list and the hashed one). Steps 5, 9 and 11 are other owners'"
+  U-REC-01..06:
+    coverage: partial
+    tests: [development-and-testing/tests/steps78/test_step7_escalation_proof.py, development-and-testing/tests/orchestrator/test_step7_escalation_engine.py,
+            development-and-testing/tests/steps78/test_step7_label_by_hand.py]
+    missing: "U-REC-05 and U-REC-06, step 7's part only (owner approved as partial 2026-10-28); U-REC-01..04 cover
+      other steps' briefs and testers"
+  # --- Playbook and sign-off (steps 12-14): W1 of the playbook plan (2026-11-26). Each `partial` says what is missing.
+  AT-6.1:
+    coverage: full
+    tests: [development-and-testing/tests/render/test_numeral_scan.py,
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_a_typed_number_is_refused_and_counts_one_try_for_the_whole_document"]
+    # the two examples 08 names: test_numeral_scan.py::test_at_6_1_a_figure_typed_in_lakh_or_millions_fails
+  AT-6.2:
+    coverage: full
+    tests: ["development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_at_6_2_a_planted_contradiction_in_12bs_own_page_files_fails_g6",
+            "development-and-testing/tests/render/test_crosscheck.py::test_at_6_2_planted_dashboard_difference_fails_g6"]
+    # on 12b's own stored page files after a real 10-13 run (the stub test also checks G6-1 and G6-3)
+  AT-6.3:
+    coverage: full
+    tests: ["development-and-testing/tests/api/test_signoff_step14.py::test_the_owner_cannot_approve",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_person_who_did_a_task_on_the_job_cannot_approve",
+            "development-and-testing/tests/mcp/test_signoff.py::test_the_job_owner_and_analysts_are_refused",
+            "development-and-testing/tests/mcp/test_signoff.py::test_a_reviewer_who_did_worker_work_on_the_job_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_person_who_did_only_tester_tasks_may_approve_and_the_tasks_are_listed"]
+  AT-6.4:
+    coverage: full
+    tests: ["development-and-testing/tests/api/test_signoff_step14.py::test_approval_without_tick_step_up_or_with_a_stale_list_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_valid_approval_is_signed_and_passes_the_step",
+            "development-and-testing/tests/security/auth/test_signin.py::test_step_up_needs_password_and_fresh_code",
+            "development-and-testing/tests/security/auth/test_signin.py::test_wrong_code_refused_and_same_code_cannot_be_replayed",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_code_already_used_cannot_approve", "development-and-testing/tests/api/test_signoff_step14.py::test_a_changed_approval_record_fails_its_signature"]
+  AT-6.5:
+    coverage: full
+    tests: ["development-and-testing/tests/mcp/test_signoff.py::test_an_eligible_reviewer_gets_the_list_and_a_single_use_link",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_there_is_no_approve_tool_for_an_ai",
+            "development-and-testing/tests/mcp/test_pack_and_tools.py::test_no_forbidden_tool_for_any_role"]
+  AT-6.7:
+    coverage: full
+    tests: [development-and-testing/tests/render/test_lints.py,
+            "development-and-testing/tests/render/test_cite_rules.py::test_first_ever_needs_a_proving_metric",
+            "development-and-testing/tests/render/test_cite_rules.py::test_at_6_7_first_ever_profitable_quarter_without_evidence_is_refused",
+            "development-and-testing/tests/render/test_cite_rules.py::test_at_6_7_the_same_claim_written_as_a_heading_is_refused",
+            "development-and-testing/tests/render/test_cite_rules.py::test_a_heading_with_its_proving_figures_passes",
+            "development-and-testing/tests/render/test_crosscheck.py::test_o4_and_s1_an_assumption_without_its_words_fails"]
+    # as a sentence and as a heading (owner answer W2-Q1, 2026-11-26: headings get the same direction check)
+  AT-6.8:
+    coverage: full
+    tests: ["development-and-testing/tests/api/test_signoff_step14.py::test_the_list_is_built_hashed_stored_and_the_step_waits_for_a_person",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_every_couldnt_verify_file_and_area_is_on_both_lists",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_every_assumption_is_on_both_lists_with_its_source"]
+    # group 1: every Couldn't-verify file and area; group 3 (04 §16 item 3, owner answer 2026-11-26): skipped questions,
+    # owner-stated number-changing facts, projections and the registry ranges they use, each with its source; both lists
+  U-RND:
+    coverage: partial
+    tests: [development-and-testing/tests/render/test_placeholders.py, development-and-testing/tests/render/test_numeral_scan.py, development-and-testing/tests/render/test_lints.py,
+            development-and-testing/tests/render/test_parties_sources.py, development-and-testing/tests/steps78/test_interest_cover.py,
+            "development-and-testing/tests/render/test_crosscheck.py::test_o4_and_s1_an_assumption_without_its_words_fails",
+            development-and-testing/tests/prescribe/test_key_number_order.py]
+    missing: "U-RND-04 (D-62, R-097; owner 2026-12-02 U4-1..3) is checked on 12b's composed key-number row (V-03 refuses
+      invoiced before cash, or one basis alone when both are proved; block 8 says why when cash is not measurable) but
+      not yet on a whole-job run's page: the only pack listing the two tiles is agro_exports, and no sample job of
+      that pack has run (U-RND-05's rendering:
+      test_placeholders.py::test_u_rnd_05_negative_cover_prints_the_models_fixed_sentence_never_the_general_reason)"
+  U-REC-07..09:
+    coverage: partial
+    tests: ["development-and-testing/tests/api/test_signoff_step14.py::test_items_carry_the_rule_tables_recommendation",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_approving_against_a_send_back_recommendation_needs_a_reason",
+            "development-and-testing/tests/render/test_lints.py::test_actions_ordered_strongest_first",
+            "development-and-testing/tests/render/test_lints.py::test_action_needs_target_block_owner_and_counter_evidence",
+            "development-and-testing/tests/render/test_lints.py::test_action_proof_must_resolve_and_come_from_the_analyst",
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_w21_step12_actions_are_stored_confirmed_and_ranked_and_the_code_parts_are_printed"]
+    missing: "U-REC-07 (step 11's judgement issues) is another owner's; U-REC-08 is covered: the reason is stored on
+      the approval record (approvals.reason_against_recommendation, 04 §16) and the audit log, not on a
+      recommendations row as 06 words it (owner answer W2-Q2, 2026-11-26: the approval record is enough); U-REC-09: the pass bar is '100% on E-01, E-02b outputs', and E-01 and E-02b are not built"
+  U-REC-11:
+    coverage: full
+    tests: ["development-and-testing/tests/prescribe/test_recommend.py::test_typed_number_in_prose_is_refused",
+            "development-and-testing/tests/prescribe/test_recommend.py::test_evidence_that_types_its_own_value_is_refused"]
+    # one store for every step: pg.prescribe.recommend.store_recommendation (step 12 through pg.render.content_db)
+  AT-7.4:
+    coverage: partial
+    tests: ["development-and-testing/tests/render/test_crosscheck.py::test_r096_each_planted_defect_is_caught",
+            "development-and-testing/tests/render/test_crosscheck.py::test_r096_zero_where_data_exists_is_caught",
+            "development-and-testing/tests/render/test_crosscheck.py::test_r096_runs_inside_step13_and_the_real_registry_is_clean",
+            development-and-testing/tests/render/test_r096_page.py,
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t02_a_tampered_figure_fails_the_hash_probe_and_rolls_back"]
+    missing: "the playbook and the drawn dashboard are covered (test_r096_page.py); 'the deployed hash is the newest
+      approved one' is checked by step 15's probe on the local page gate, not on a real deploy (staging)"
+  AT-7.2:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_at_6_2_a_planted_contradiction_in_12bs_own_page_files_fails_g6",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_one_job_from_step_10_to_step_13",
+            "development-and-testing/tests/render/test_playbook_documents.py::test_at_7_2_every_recorded_figure_prints_the_same_in_the_docx_and_the_pdf",
+            "development-and-testing/tests/render/test_playbook_documents.py::test_at_7_2_a_changed_figure_in_the_docx_fails_g6_2"]
+    missing: "dashboard = render map is proven on 12b's real files; render map = DOCX/PDF text runs only in CI's
+      playbook-docs job (skipped here, and a skip is not a pass)"
+  AT-7.9:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_one_job_from_step_10_to_step_13",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_u_rec_10_a_plan_block_that_differs_from_the_playbooks_row_fails_step_13",
+            "development-and-testing/tests/render/test_drawer_proofs.py"]
+    missing: "the panel's plan is the playbook's confirmed action blocks (order, strength, Why, Against this, What
+      would change this, proof); every proof item, metric or place in a file, has its provenance entry and opens a
+      drawer (commit 5fa2333c, owner's choice (a)); that a click opens the drawer is proven only on the drawn page
+      (headless browser), so in CI only when the dashboard-browser job passes"
+  U-REC-10:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_one_job_from_step_10_to_step_13",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_u_rec_10_a_plan_block_that_differs_from_the_playbooks_row_fails_step_13",
+            "development-and-testing/tests/render/test_playbook_content.py::test_u_rec_10_panel_uses_the_same_rows",
+            "development-and-testing/tests/render/test_drawer_proofs.py",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_on_12bs_page_drawn_in_headless_chromium"]
+    missing: "file-place proof items now open a drawer (owner's choice (a), plan 2026-11-27 gap 3.5) and step 13
+      clicks every Solution panel proof item (U-REC-10 (drawer)); the click is proven only where Chromium and the built
+      bundle exist (the real-browser test skips elsewhere, fails under PG_REQUIRE_DOC_TOOLS=1), unproven in CI until
+      the dashboard-browser job passes"
+  AT-7.5:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_on_12bs_page_drawn_in_headless_chromium",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_failures_on_the_drawn_page_go_back_to_12b",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_without_a_browser_stay_pending_with_the_reason",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_at_7_5_other_views_and_every_industry_design_drawn_in_headless_chromium",
+            "development-and-testing/tests/render/test_pageshot.py",
+            "development-and-testing/tests/render/test_pack_samples.py",
+            "development-and-testing/tests/render/test_page_views.py",
+            "development-and-testing/tests/render/test_block6_radar.py",
+            "development-and-testing/tests/render/test_r096_page.py"]
+    missing: "the opening view, every module expanded and a figure's drawer open are drawn at 1440 and 390, light and
+      dark, with each year of the year switch (plan 2026-11-27 gap 3.8); all 13 industry designs are drawn as each
+      pack's own sample page (its sample client, the first sample question's key numbers and its hero of the pack's
+      hero type, made-up data from the design spec: tests/render/pack_samples.py), and DTP-35 holds on them (hero-card
+      difference hash, at least 10 of 64 bits between every pair; closest pair 11 on 2026-12-02); not drawn: the
+      156-render matrix (3 questions per pack, DTP-30..43) and any pack hero over real locked-model data (the 13 hero
+      modules have no chart-data builder yet, PROGRESS §6); not the deployed page. Proven only where
+      Chromium and the built bundle exist (the real-browser test skips elsewhere, fails under PG_REQUIRE_DOC_TOOLS=1);
+      CI job dashboard-browser runs it in the server image, unproven until that job passes"
+  AT-7.6:
+    coverage: partial
+    tests: [development-and-testing/tests/render/test_playbook_documents.py]
+    missing: "its rendered-file tests skip without pandoc and WeasyPrint, and a skip is not a pass: proven only when
+      CI's playbook-docs job passes"
+  PR-07:
+    coverage: partial
+    tests: [development-and-testing/tests/render/test_no_libreoffice.py,
+            "development-and-testing/tests/render/test_playbook_documents.py::test_pr_07_the_server_image_has_no_libreoffice",
+            "development-and-testing/tests/render/test_playbook_documents.py::test_g6_4_docx_and_pdf_text_equal_apart_from_pagination"]
+    missing: "the image and G6-4 parts are proven only when CI's playbook-docs job passes (they skip elsewhere); 'E-01
+      produces DOCX and PDF' needs the whole-job run E-01 (W6)"
+  E-06:
+    coverage: partial
+    tests: ["development-and-testing/tests/render/test_playbook_documents.py::test_e_06_the_same_playbook_rendered_twice_gives_the_same_docx_and_pdf_text"]
+    missing: "the DOCX-text part only, proven when CI's playbook-docs job passes; the EFM and dashboard-JSON hashes of a
+      clean E-01 rerun need E-01 (W6) and the dashboard (12b)"
+  S-10:
+    coverage: full
+    tests: ["development-and-testing/tests/mcp/test_pack_and_tools.py::test_no_forbidden_tool_for_any_role",
+            "development-and-testing/tests/mcp/test_intents.py::test_model_call_to_a_commit_tool_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_approval_without_tick_step_up_or_with_a_stale_list_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_the_owner_cannot_approve",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_code_already_used_cannot_approve",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_signoff_link_opened_by_another_reviewer_is_refused_and_logged",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_signoff_link_opens_once_for_its_person_and_approves_nothing",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_an_expired_or_unknown_signoff_link_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_a_signoff_link_for_the_job_owner_is_refused"]
+    # (a) no such tool for any role; (b) a commit tool called by the model; (c, d) password and a fresh code;
+    # (e) the owner; (f) the hand-off link (signoffLinks.open, owner OK 2026-11-26); (g) a changed model (409)
+  S-23:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_attack_step.py::test_no_submission_can_close_an_issue",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_there_is_no_approve_tool_for_an_ai"]
+    missing: "no test of a forged API call from a non-human actor (step 11's owner)"
+  # --- Stage 1 audit (2026-11-30): the IDs that had no entry. Each names only tests read against the ID's text.
+  AT-6.6:
+    coverage: full
+    tests: ["development-and-testing/tests/orchestrator/test_attack_step.py::test_no_submission_can_close_an_issue",
+            "development-and-testing/tests/orchestrator/test_attack_step.py::test_a_judgment_issue_waits_for_a_person_then_g11_passes",
+            "development-and-testing/tests/orchestrator/test_attack_step.py::test_the_model_cannot_judge_an_issue_by_calling_the_commit_itself",
+            "development-and-testing/tests/mcp/test_pipeline_decision_tools.py::test_issue_judgement_rules"]
+    # B-6 (2026-12-01): the model prepares a real judgement of an open issue over MCP and calls the commit itself with
+    # the real intent id: refused (no nonce, a guessed one), the issue stays open, step 11 still waits for a person
+  AT-6.9:
+    attended: true
+  AT-6.10:
+    coverage: partial
+    tests: ["development-and-testing/tests/prescribe/test_recommend.py::test_typed_number_in_prose_is_refused",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_items_carry_the_rule_tables_recommendation",
+            "development-and-testing/tests/api/test_signoff_step14.py::test_approving_against_a_send_back_recommendation_needs_a_reason",
+            "development-and-testing/tests/render/test_lints.py::test_actions_ordered_strongest_first",
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_w21_step12_actions_are_stored_confirmed_and_ranked_and_the_code_parts_are_printed"]
+    missing: "AT-6.10 is U-REC-07..09, U-REC-11 and W-21 together: U-REC-07 and W-21 at step 11 are another
+      owner's, U-REC-09 needs E-01 and E-02b (not built); see those entries"
+  U-CMPT:
+    coverage: partial
+    tests: ["development-and-testing/tests/steps78/test_step8_compute_twice.py::test_step8_passes_and_the_engines_agree_byte_for_byte",
+            "development-and-testing/tests/steps78/test_step8_compute_twice.py::test_engines_agree_on_generated_ledgers",
+            "development-and-testing/tests/steps78/test_step8_compute_twice.py::test_a_one_cent_engine_bug_stops_the_job",
+            development-and-testing/tests/steps78/test_formula_registry.py,
+            development-and-testing/tests/gates/k1_patterns/test_k1_05_mislabelled_metric.py,
+            "development-and-testing/tests/steps78/test_engine_py.py::test_non_customer_money_is_not_customer_collections",
+            "development-and-testing/tests/steps78/test_engine_py.py::test_units_come_from_invoice_lines"]
+    missing: "U-CMPT-01's 200 generated ledgers (test_UCMPT01_engines_agree_on_200_generated_ledgers) is marked
+      slow and pyproject's addopts leave slow tests out, so this run has only the 25-ledger version. The 200-ledger
+      run passed locally on 2026-12-02 (pytest -m slow, 1 passed in 1715.80s) and runs nightly in CI
+      (.github/workflows/nightly.yml, job slow); U-CMPT-02..05 are covered"
+  U-CONF:
+    # full since 2026-12-02 (item 3): U-CONF-01 and 02 as before; U-CONF-03 the platform's step-5 gate keeps a file
+    # with no printed totals at "Checked: one source"; U-CONF-04 the New job cards come only from
+    # evidence/confidence.yaml, each statement naming its backing, reverting to "Not yet tested" without it
+    coverage: full
+    tests: ["development-and-testing/tests/readers/test_step5_gate.py::test_labels_after_an_honest_tester",
+            "development-and-testing/tests/prescribe/test_chartdata.py::test_the_jobs_label_is_its_weakest",
+            development-and-testing/tests/orchestrator/test_step5_trust.py,
+            development-and-testing/tests/core/test_source_confidence.py]
+  W-16..W-20:
+    # full since 2026-12-02 (item 2): W-16, W-18, W-19 and W-20 as before; W-17 append-only (a contradicting fact
+    # is kept as disputed and raises a question), checked before analysis, and the owner's P/L differing from the data
+    # shown in the model's notes, the playbook and the dashboard's Data notes.
+    coverage: full
+    tests: ["development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t03_template_verdict",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t03_a_file_that_failed_layer_b_keeps_no_template",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_learn_runs_once_per_approval_and_writes_timings",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_labels_learn_only_confirmed_decisions",
+            "development-and-testing/tests/mcp/test_client_file_tools.py::test_facts_are_appended_and_a_contradiction_raises_a_question",
+            "development-and-testing/tests/analysis/test_analysis_submit_checks.py::test_an_t01_cash_job_with_debt_movement_needs_sources_and_uses",
+            "development-and-testing/tests/analysis/test_analysis_submit_checks.py::test_mandatory_answers_must_point_at_real_findings_and_questions",
+            "development-and-testing/tests/analysis/test_analysis_submit_checks.py::test_the_blind_tree_must_carry_every_mandatory_question_and_known_refs",
+            development-and-testing/tests/orchestrator/test_scope.py,
+            "development-and-testing/tests/mcp/test_client_file_tools.py::test_client_changes_keep_industry_and_country_once_only",
+            "development-and-testing/tests/analysis/test_fact_file_before_analysis.py::test_w17_the_analysis_is_served_the_current_fact_file",
+            "development-and-testing/tests/api/test_industry_once.py::test_w20_a_clients_second_job_starts_without_asking_for_the_industry",
+            "development-and-testing/tests/api/test_industry_once.py::test_w20_a_job_request_cannot_carry_an_industry",
+            "development-and-testing/tests/api/test_industry_once.py::test_w20_no_job_start_door_names_an_industry",
+            "development-and-testing/tests/steps78/test_owner_formula.py::test_r103_a_formula_that_differs_from_the_standard_margin_carries_a_note_with_both_figures",
+            "development-and-testing/tests/render/test_lints.py::test_a_flagged_conflict_must_show_both_figures_in_one_sentence",
+            "development-and-testing/tests/prescribe/test_block8_caveats.py::test_w17_the_owners_formula_differing_from_the_data_is_in_the_data_notes"]
+  X-09..X-13:
+    coverage: partial
+    tests: ["development-and-testing/tests/steps78/test_verify_functions.py::test_sources_uses_rows_tie_and_carry_money",
+            "development-and-testing/tests/readers/test_step5_gate.py::test_same_failure_twice_escalates_and_there_is_no_accept_anyway",
+            development-and-testing/tests/gates/k1_patterns/test_k1_05_mislabelled_metric.py,
+            "development-and-testing/tests/mcp/test_freeze_needs_step5.py::test_x10_step5_escalated_the_job_cannot_reach_step6",
+            "development-and-testing/tests/render/test_check_sources.py::test_x11_every_step_13_check_declares_an_independent_source",
+            "development-and-testing/tests/render/test_check_sources.py::test_x11_no_declared_source_is_the_checks_own_output",
+            "development-and-testing/tests/render/test_check_sources.py::test_x11_a_check_with_no_declared_source_cannot_be_recorded"]
+    missing: "06 §8's X-09..X-13 (not 04 §10.5's X-tests of the same numbers): X-13 is covered; X-09 is tested on a
+      sample model, not on an E2E EFM (E-01 not built); X-10 is covered (step 5 escalated: the engine keeps step 6
+      locked and the re-lock is refused in chat and on the web); X-11 is covered for step 13's checks (every check id
+      declares an independent source in pg.render.crosscheck.sources, and an undeclared one is refused), not yet for
+      the other steps' gates, which belong to their owners; X-12 is AT-7.2 (its DOCX/PDF half is proven only in CI's playbook-docs job)"
+  S-14:
+    coverage: full
+    tests: ["development-and-testing/tests/mcp/test_output_tools.py::test_locked_steps_refuse_in_chat",
+            "development-and-testing/tests/mcp/test_compute_freeze_tools.py::test_refreeze_is_refused_when_locking_is_automatic",
+            "development-and-testing/tests/orchestrator/test_write_step.py::test_the_parent_of_the_one_chain_is_posted_only_after_g11",
+            "development-and-testing/tests/mcp/test_freeze_needs_step5.py::test_s14_a_relock_waits_when_step5_went_back_after_step6_escalated",
+            "development-and-testing/tests/mcp/test_freeze_needs_step5.py::test_x10_step5_escalated_the_job_cannot_reach_step6"]
+    # 2026-12-02: pg_freeze_prepare and POST /refreeze are refused (REFUSED_STAGE_LOCKED) until step 5 has passed,
+    # also when step 6 was escalated earlier and step 5 went back (services.orchestrator.refreeze.check, W6)
+  K-1:
+    coverage: partial
+    tests: [development-and-testing/tests/gates/k1_patterns/test_k1_05_mislabelled_metric.py,
+            development-and-testing/tests/gates/k1_patterns/test_k1_11_no_cross_metric_checks.py]
+    missing: "fully green needs every test in 06 §9.3's table: X-10 (#1) is covered; X-11 (#2) is covered for step 13's
+      checks only, E-07 (#8), X-12 (#9, #10) and W-17 (#7) are partial (see their entries), G-SDAE-04 (#3) is in the
+      private set"
+  AT-7.1:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t01_logged_out_requests_are_blocked_after_publish",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t02_a_tampered_figure_fails_the_hash_probe_and_rolls_back",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t04_bundle_scan",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_at_7_1_a_viewer_is_served_their_own_clients_dashboard",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_at_7_1_a_viewer_of_another_client_gets_403_and_an_audit_row",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_d160_the_viewer_function_answers_only_for_the_viewers_own_client",
+            "development-and-testing/tests/security/auth/test_viewer_signin.py"]
+    # B-4 (2026-12-01, owner chose "AT-7.1 core"): viewer sign-in on the dev login stub, the viewer session, 403 + audit
+    # row for a wrong-client viewer, viewers.invite / list / suspend
+    missing: "local stack only: viewer sign-in runs on the dev login stub; WorkOS viewer sign-in, the outside probes and
+      the bundle scan on the deployed dash host are proven on staging. The viewer's database role (02 §5.3 pg_viewer, named
+      tivor_viewer, migration 0032; D160) runs locally as the superuser owner; staging needs a BYPASSRLS owner"
+  AT-7.3:
+    coverage: full
+    tests: ["development-and-testing/tests/orchestrator/test_dashboard_step.py::test_at_7_3_a_total_mismatch_planted_in_the_locked_model_fails_the_dashboard_build",
+            "development-and-testing/tests/orchestrator/test_dashboard_step.py::test_at_7_3_control_the_same_figures_that_tie_build",
+            "development-and-testing/tests/orchestrator/test_dashboard_step.py::test_with_a_browser_a_failed_self_test_on_the_drawn_page_fails_the_gate",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_on_12bs_page_drawn_in_headless_chromium"]
+    # B-7 (2026-12-01): the mismatch is planted in the fixture EFM (closing cash that does not tie); code's self-test
+    # on the built dashboard refuses it (SELF-12) and keeps no version; the control with figures that tie builds
+  AT-7.7:
+    coverage: full
+    tests: ["development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t03_template_verdict",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t03_a_file_that_failed_layer_b_keeps_no_template"]
+  AT-7.8:
+    blocked: "attended run not done: AT-7.8 replays the AT-5.11 fixtures (steps 0-9) and the AT-6.9 fixtures (steps
+      10-13 and the step-15 email), and neither evidence file exists (test-results/attended/AT-5.11.json,
+      AT-6.9.json; 08 AT-7.8). The scripted nightly job itself (E-01) is not built either; see the item-10 run plan
+      (build/notes/item10-run-plan-and-staging-tasks-2026-12-01.md)"
+  UI-D01..D06:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_dashboard_step.py::test_with_a_browser_a_failed_self_test_on_the_drawn_page_fails_the_gate",
+            development-and-testing/tests/render/test_drawn_client.py,
+            development-and-testing/tests/render/test_r096_page.py,
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t01_logged_out_requests_are_blocked_after_publish",
+            "development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py::test_o5_and_o7_on_12bs_page_drawn_in_headless_chromium"]
+    missing: "UI-D01 (self-test), UI-D02 (every drawn figure prints the locked model's value; step 13's UI-D02
+      check on the page drawn in headless Chromium), UI-D03 (tag and provenance on every drawn figure) and UI-D05
+      (R-096 on the drawn page) and UI-D04 (the probe clicks every view of the year switch, re-runs the page's
+      self-test on each (PG.checkView) and O7 fails a view whose self-test failed or did not run) are covered;
+      UI-D06 is checked on the local page gate, not on every deployed route (E-09)"
+  E-07:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_scope.py::test_leading_phrases",
+            "development-and-testing/tests/orchestrator/test_scope.py::test_leading_problem_sentence_is_sent_back"]
+    missing: "only the step-2 problem sentence is scanned for a desired conclusion; E-07 scans every task brief
+      generated during E-01..E-05, which are not built"
+  E-09:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t01_logged_out_requests_are_blocked_after_publish",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t02_a_tampered_figure_fails_the_hash_probe_and_rolls_back",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t04_bundle_scan"]
+    missing: "the probes run against the local page gate after publish; 'after deploy' against dash.<domain> needs
+      staging (accounts, Phase 1B)"
+  PR-09:
+    coverage: partial
+    tests: ["development-and-testing/tests/orchestrator/test_ship_step.py::test_sh_t02_a_tampered_figure_fails_the_hash_probe_and_rolls_back",
+            "development-and-testing/tests/orchestrator/test_ship_step.py::test_a_tester_problem_rolls_back_and_comes_to_a_person"]
+    missing: "a failed probe rolls back after publish; running E-09 automatically after every production deploy
+      needs production CI/CD (07)"
+  # --- quarterly re-check (06 §15a, change request 2026-11-22; phase 7 and 10 rows of 06 §19) ----------------------
+  RD-01:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_compare.py]
+  RD-02:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_schedule.py]
+  RD-03:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_planted_faults.py]
+  RD-04:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_migration_db.py]
+  RD-05:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_plans_db.py, development-and-testing/tests/api/test_api_rediagnosis.py]
+  RD-06:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_run_db.py, development-and-testing/tests/rediagnosis/test_report_xlsx.py,
+      development-and-testing/tests/rediagnosis/test_recheck_flow_db.py]
+  RD-13:
+    coverage: full
+    tests: [development-and-testing/tests/steps78/test_account_balances.py]
+  RD-07:
+    coverage: full
+    tests: [development-and-testing/tests/rediagnosis/test_ext.py, development-and-testing/tests/rediagnosis/test_ext_refresh.py,
+      development-and-testing/tests/rediagnosis/test_ext_census.py, development-and-testing/tests/rediagnosis/test_ext_references.py,
+      development-and-testing/tests/prescribe/test_radar_benchmark.py, development-and-testing/tests/rediagnosis/test_ext_signoff.py,
+      development-and-testing/tests/api/test_api_ext.py, development-and-testing/tests/mcp/test_ext_tools.py]
+  RD-09:
+    coverage: full
+    tests: [development-and-testing/tests/api/test_api_rediagnosis.py,
+            "development-and-testing/tests/api/test_api_jobs.py::test_a_recheck_job_links_to_a_delivered_job_of_the_same_client"]
+  RD-10:
+    coverage: full
+    tests: [development-and-testing/tests/mcp/test_rediagnosis_tools.py]
+  RD-11:
+    coverage: full
+    tests: ["development-and-testing/tests/render/test_lints.py::test_causal_wording_is_held_on_a_recheck_job",
+            "development-and-testing/tests/render/test_lints.py::test_a_change_stated_by_the_writer_is_held_on_a_recheck_job"]
+  RD-12:
+    coverage: full
+    tests: ["development-and-testing/tests/prescribe/test_dashspec.py::test_block_1b_sits_under_the_panel_and_its_self_test_passes",
+            "development-and-testing/tests/prescribe/test_dashspec.py::test_each_self_test_rule_of_block_1b_catches_its_fault",
+            "development-and-testing/tests/prescribe/test_dashspec.py::test_a_first_job_has_no_block_1b_and_no_rd_rules"]

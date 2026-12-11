@@ -1,0 +1,18 @@
+Ledger,Sai Agro Industries
+Date,Particulars,Vch Type,Vch No.,Debit,Credit,Narration
+,Opening Balance,,,,"3,00,000.00",
+15-06-2023,Current account - bank,Receipt,V1,,"3,01,655.27",REF 7001
+25-06-2023,Current account - bank,Payment,V2,"3,72,152.06",,REF 7002
+15-12-2023,Current account - bank,Receipt,V3,,"5,73,688.24",REF 7001
+25-12-2023,Current account - bank,Payment,V4,"3,29,458.53",,REF 7002
+15-06-2024,Current account - bank,Receipt,V5,,"4,24,700.48",REF 7001
+25-06-2024,Current account - bank,Payment,V6,"3,49,556.99",,REF 7002
+15-12-2024,Current account - bank,Receipt,V7,,"5,13,485.81",REF 7001
+25-12-2024,Current account - bank,Payment,V8,"2,16,040.89",,REF 7002
+15-06-2025,Current account - bank,Receipt,V9,,"3,90,253.10",REF 7001
+25-06-2025,Current account - bank,Payment,V10,"3,81,276.46",,REF 7002
+15-12-2025,Current account - bank,Receipt,V11,,"4,87,657.33",REF 7001
+25-12-2025,Current account - bank,Payment,V12,"2,41,546.56",,REF 7002
+15-06-2026,Current account - bank,Receipt,V13,,"5,81,407.32",REF 7001
+25-06-2026,Current account - bank,Payment,V14,"4,99,967.07",,REF 7002
+,Closing Balance,,,,"11,82,848.99",

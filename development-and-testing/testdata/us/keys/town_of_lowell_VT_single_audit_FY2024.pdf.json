@@ -1,0 +1,80 @@
+{
+ "doc": "town_of_lowell_VT_single_audit_FY2024.pdf",
+ "status": "extracted",
+ "doc_type": "sefa",
+ "scale_printed": "units",
+ "records": [
+  {
+   "aln": "97.036",
+   "program": "DISASTER GRANTS - PUBLIC ASSISTANCE (PRESIDENTIALLY DECLARED DISASTERS)",
+   "federal_agency": "U.S. Department of Homeland Security",
+   "pass_through": "State of Vermont Department of Public Safety",
+   "amount_cents": 1082400,
+   "other": {
+    "award_reference": "AWARD-00001",
+    "pass_through_identifying_number": "02140-84720-081",
+    "additional_award_identification": "",
+    "is_direct": "N",
+    "is_major": "N",
+    "passed_through_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "20.205",
+   "program": "HIGHWAY PLANNING AND CONSTRUCTION",
+   "federal_agency": "U.S. Department of Transportation",
+   "pass_through": "State of Vermont Agency of Transportation",
+   "amount_cents": 69513600,
+   "other": {
+    "award_reference": "AWARD-00002",
+    "pass_through_identifying_number": "08100-ER0136",
+    "additional_award_identification": "",
+    "is_direct": "N",
+    "is_major": "Y",
+    "passed_through_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "21.019",
+   "program": "CORONAVIRUS RELIEF FUND",
+   "federal_agency": "U.S. Department of the Treasury",
+   "pass_through": null,
+   "amount_cents": 6697100,
+   "other": {
+    "award_reference": "AWARD-00003",
+    "pass_through_identifying_number": null,
+    "additional_award_identification": "COVID-19",
+    "is_direct": "Y",
+    "is_major": "N",
+    "passed_through_to_subrecipients_cents": 0
+   }
+  }
+ ],
+ "controls": {
+  "total_federal_expenditures_cents": 77293100,
+  "subtotals_by_agency_cents": {
+   "U.S. Department of Homeland Security": 1082400,
+   "U.S. Department of Transportation": 69513600,
+   "U.S. Department of the Treasury": 6697100
+  },
+  "total_passed_through_to_subrecipients_cents": 0
+ },
+ "flags": [],
+ "key_source": {
+  "api": "FAC (GSA Federal Audit Clearinghouse) API https://api.fac.gov",
+  "queries": [
+   "GET /federal_awards?report_id=eq.2024-12-GSAFAC-0000381814",
+   "GET /general?report_id=eq.2024-12-GSAFAC-0000381814"
+  ],
+  "report_id": "2024-12-GSAFAC-0000381814",
+  "auditee": "TOWN OF LOWELL, VERMONT",
+  "auditee_uei": "MATHVGGQ9K38",
+  "fy": "2024-01-01..2024-12-31",
+  "fac_accepted_date": "2025-09-22",
+  "auditor": "SULLIVAN, POWERS & CO.",
+  "amounts_from": "federal_awards.amount_expended (whole dollars) x100; total from general.total_amount_expended",
+  "from_pdf_not_api": "federal_agency names, pass_through entity names and pass-through ids taken from printed SEFA (PDF page 37, Schedule 2, printed page (34)) because the /federal_awards endpoint carries no agency or pass-through entity names; the /passthrough endpoint was not downloaded (not in approved list)",
+  "pdf_crosscheck": "every API amount and the printed Total Federal Awards 772,931 matched the PDF text exactly"
+ },
+ "match_notes": "Match reader records to key by aln (normalize whitespace; 21.019 printed without COVID prefix in ALN column). Amounts are printed in whole dollars (scale units): exact match required, tolerance |reader-key| < 100 cents (rounding to dollar) acceptable. Program names: API uses upper case and drops \"COVID 19-\" prefix; printed label is \"COVID 19-Coronavirus Relief Fund\" - compare case-insensitively and fuzzily. pass_through: accept \"State of Vermont\" with or without department/agency suffix; 21.019 is Direct Program -> null. Readers may emit an extra column \"Pass through to Subrecipients\" = 0 for each line; ignore. Control: total_federal_expenditures_cents = 77293100. Exactly 3 award records expected; agency Total lines are subtotals, not awards."
+}

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit log · Tivor Technology</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* audit: page-local layout only. Every colour comes from tokens.css variables. */
+  .pill[aria-pressed="true"] .count--outline { color: var(--on-action); border-color: var(--on-action); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .toolbar { display: flex; flex-direction: column; gap: 12px; }
+  .toolbar__row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .toolbar__row .field { width: 200px; }
+  .toolbar__row .field--grow { flex: 1 1 260px; width: auto; }
+  .toolbar__row .select, .toolbar__row .input { height: 34px; font-size: 13px; }
+  .pill--refused { border: 2px solid var(--ink); font-weight: 700; }
+  .log td { vertical-align: top; }
+  .log .t { font: 400 12px/18px var(--font-mono); white-space: nowrap; color: var(--ink-2); }
+  .log .t b { display: block; font-weight: 500; color: var(--ink); }
+  .log .act { font-weight: 600; }
+  .log .ent { font: 400 12px/18px var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .log .det { color: var(--ink-2); max-width: 60ch; }
+  .log tr.is-refused td { background: var(--surface-sunken); }
+  .log tr.is-refused td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .log tr.is-refused .det { color: var(--ink); font-weight: 600; }
+  .log tr { cursor: pointer; }
+  .log tr:focus-visible td { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .log-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 14px; font-size: 13px; line-height: 19px; margin: 0; }
+  .kv dt { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+  @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .toolbar__row .field, .toolbar__row .field--grow { width: 100%; flex: 1 1 100%; }
+    .log thead { display: none; }
+    .log, .log tbody, .log tr, .log td { display: block; width: 100%; }
+    .log tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .log td { border: 0; padding: 2px 0; }
+    .log .t b { display: inline; margin-right: 6px; }
+    .log tr.is-refused td:first-child { box-shadow: none; }
+    .log tr.is-refused { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-sunken); }
+    .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .kv dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body data-page="audit">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Admin</span>
+          <h1>Audit log</h1>
+          <p>Every sign-in, job action, gate result, AI task and sign-off, in time order. Rows are append-only. <b>Refused</b> rows show what the server blocked: signing off your own job, a tester on the same route as the worker, a skipped gate.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions">
+          <button type="button" class="btn btn--secondary" id="csv">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="stack stack--24" id="content">
+        <section class="stats" id="stats" aria-label="Summary of entries in view"></section>
+
+        <div class="toolbar">
+          <div class="pills" id="filters" role="group" aria-label="Filter by outcome"></div>
+          <div class="toolbar__row">
+            <div class="field"><label for="f-user">Person</label><select class="select" id="f-user"></select></div>
+            <div class="field"><label for="f-kind">Kind of action</label><select class="select" id="f-kind"></select></div>
+            <div class="field"><label for="f-job">Job</label><select class="select" id="f-job"></select></div>
+            <div class="field field--grow"><label for="q">Search</label><input class="input" id="q" type="search" placeholder="Action, entity or detail" autocomplete="off"></div>
+            <button type="button" class="btn btn--ghost btn--sm" id="clear">Clear filters</button>
+          </div>
+        </div>
+
+        <section class="card card--flush" aria-label="Audit entries">
+          <div class="table-wrap" style="border:0">
+            <table class="table log">
+              <thead><tr><th scope="col" class="w-min">Time</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Entity</th><th scope="col">Detail</th><th scope="col" class="w-min">Outcome</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="card__foot log-foot"><span id="foot-count" aria-live="polite"></span><span>Append-only · nobody can edit or delete a row</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var D = window.PG2 || {};
+  var users = D.users || [];
+
+  function user(x) { return users.filter(function (u) { return u.id === x || u.name === x; })[0]; }
+  function uname(x) { var u = user(x); return u ? u.name : String(x || 'System'); }
+  function isPerson(x) { return !!user(x); }
+
+  var KINDS = [
+    { id: 'signin', label: 'Sign-in', re: /sign.?in|login|log.?in|one-time|otp|password/i },
+    { id: 'signoff', label: 'Sign-off', re: /sign.?off|signed off|approv|send back/i },
+    { id: 'gate', label: 'Gates & overrides', re: /gate|override|overridden|skip|unlock|unproven|exclude|resolve/i },
+    { id: 'task', label: 'AI tasks & connections', re: /task|claim|reader|tester|session|connect|\bAI\b/i },
+    { id: 'job', label: 'Job progress', re: /clock|ship|question|label|job/i },
+    { id: 'data', label: 'Data & sources', re: /upload|source|file|connector|import|checklist/i },
+    { id: 'admin', label: 'Team & settings', re: /role|invit|setting|suspend|policy|user/i }
+  ];
+  function kindOf(e) {
+    var hay = e.action + ' ' + e.entity;
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i].re.test(hay)) return KINDS[i].id;
+    return 'other';
+  }
+  function jobOf(e) { var m = /J-\d{4}-\d+/.exec(String(e.entity) + ' ' + String(e.detail)); return m ? m[0] : ''; }
+
+  var entries = [];
+  function load() {
+    entries = (D.audit || []).map(function (e, i) {
+      var s = String(e.time || ''), m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/.exec(s);
+      return { i: i, raw: e, time: s, d: m ? m[1] : '', t: m ? m[2] : s, user: e.user, action: e.action || '', entity: e.entity || '', detail: e.detail || '', outcome: e.outcome || 'ok', kind: kindOf(e), job: jobOf(e) };
+    }).sort(function (a, b) { return b.time.localeCompare(a.time) || b.i - a.i; });
+  }
+
+  var st = { outcome: 'all', user: '', kind: '', job: '', q: '' };
+  var hf = (location.hash || '').replace('#', '');
+  if (hf === 'refused') st.outcome = 'refused';
+
+  function guard() {
+    var me = D.me || {}, admin = me.role === 'admin';
+    $('#content').hidden = !admin; $('#head-actions').hidden = !admin;
+    return admin;
+  }
+
+  function options() {
+    var people = []; entries.forEach(function (e) { if (people.indexOf(e.user) < 0) people.push(e.user); });
+    $('#f-user').innerHTML = '<option value="">Everyone</option>' + people.map(function (p) { return '<option value="' + esc(p) + '">' + esc(uname(p)) + (isPerson(p) ? '' : ' (system)') + '</option>'; }).join('');
+    $('#f-kind').innerHTML = '<option value="">All kinds</option>' + KINDS.concat([{ id: 'other', label: 'Other' }]).map(function (k) { return '<option value="' + k.id + '">' + esc(k.label) + ' (' + entries.filter(function (e) { return e.kind === k.id; }).length + ')</option>'; }).join('');
+    var jobs = []; entries.forEach(function (e) { if (e.job && jobs.indexOf(e.job) < 0) jobs.push(e.job); }); jobs.sort();
+    $('#f-job').innerHTML = '<option value="">All jobs</option>' + jobs.map(function (j) { return '<option value="' + esc(j) + '">' + esc(j) + '</option>'; }).join('');
+    $('#f-user').value = st.user; $('#f-kind').value = st.kind; $('#f-job').value = st.job;
+  }
+
+  function base(e) {
+    if (st.user && e.user !== st.user) return false;
+    if (st.kind && e.kind !== st.kind) return false;
+    if (st.job && e.job !== st.job) return false;
+    if (st.q) { var h = (e.action + ' ' + e.entity + ' ' + e.detail + ' ' + uname(e.user)).toLowerCase(); if (h.indexOf(st.q.toLowerCase()) < 0) return false; }
+    return true;
+  }
+  var OUT = [{ id: 'all', label: 'All' }, { id: 'ok', label: 'OK' }, { id: 'refused', label: 'Refused', cls: 'pill--refused' }];
+  function renderFilters() {
+    var b = entries.filter(base);
+    $('#filters').innerHTML = OUT.map(function (o) {
+      var n = o.id === 'all' ? b.length : b.filter(function (e) { return e.outcome === o.id; }).length;
+      return '<button type="button" class="pill ' + (o.cls || '') + '" data-o="' + o.id + '" aria-pressed="' + (st.outcome === o.id) + '">' + o.label + ' <span class="count count--outline">' + n + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-o]'), function (b) {
+      b.addEventListener('click', function () { st.outcome = b.getAttribute('data-o'); try { history.replaceState(null, '', st.outcome === 'refused' ? '#refused' : location.pathname); } catch (e) {} draw(); var x = $('[data-o="' + st.outcome + '"]'); if (x) x.focus(); });
+    });
+  }
+  function visible() { return entries.filter(base).filter(function (e) { return st.outcome === 'all' || e.outcome === st.outcome; }); }
+
+  function renderStats(list) {
+    var ref = list.filter(function (e) { return e.outcome === 'refused'; });
+    var ppl = {}; list.forEach(function (e) { if (isPerson(e.user)) ppl[e.user] = 1; });
+    var gates = list.filter(function (e) { return e.kind === 'gate'; }).length;
+    $('#stats').innerHTML =
+      stat(list.length, 'Entries in view', 'of ' + entries.length + ' in the log') +
+      stat(ref.length, 'Refused', ref.length ? 'Blocked by the server' : 'Nothing blocked in view', ref.length ? 'stat--frame' : '') +
+      stat(Object.keys(ppl).length, 'People', 'Distinct people in view') +
+      stat(gates, 'Gate & override events', 'Gates, overrides and exclusions');
+    function stat(n, l, s, cls) { return '<div class="stat ' + (cls || '') + '"><div class="stat__n">' + n + '</div><div class="stat__l">' + esc(l) + '</div><div class="stat__s">' + esc(s) + '</div></div>'; }
+  }
+
+  function renderRows(list) {
+    $('#rows').innerHTML = list.map(function (e) {
+      var ref = e.outcome === 'refused';
+      return '<tr tabindex="0" data-i="' + e.i + '" class="' + (ref ? 'is-refused' : '') + '" aria-label="' + esc(e.action + ' by ' + uname(e.user) + ', ' + e.outcome) + '">' +
+        '<td class="t"><b>' + esc(e.t) + '</b>' + esc(e.d) + '</td>' +
+        '<td>' + esc(uname(e.user)) + '</td>' +
+        '<td class="act">' + esc(e.action) + '</td>' +
+        '<td class="ent">' + esc(e.entity) + '</td>' +
+        '<td class="det">' + esc(e.detail) + '</td>' +
+        '<td>' + (ref ? UI.chip('fail', 'Refused') : UI.chip('pass', 'OK')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6"><div class="empty empty--sm" style="border:0"><div class="empty__title">No entries match</div><div class="empty__text">Clear the filters to see the whole log.</div></div></td></tr>';
+    $('#foot-count').textContent = 'Showing ' + list.length + ' of ' + entries.length + ' entries';
+    Array.prototype.forEach.call(document.querySelectorAll('#rows tr[data-i]'), function (tr) {
+      var go = function () { openEntry(+tr.getAttribute('data-i')); };
+      tr.addEventListener('click', go);
+      tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    });
+  }
+
+  function whyRefused(e) {
+    var h = (e.action + ' ' + e.detail).toLowerCase();
+    if (/sign.?off|approv/.test(h)) return 'Maker–checker: the person who ran a job cannot sign it off.';
+    if (/route|tester|vendor|reader|claim/.test(h)) return 'Independence: the tester must use a different vendor or route from the worker.';
+    if (/skip|gate|unlock/.test(h)) return 'Gates cannot be skipped. A step unlocks only when its gate passes.';
+    if (/at least one admin/.test(h)) return 'Roles: the team must always keep at least one admin.';
+    if (/yourself/.test(h)) return 'Roles: an admin cannot suspend their own account; another admin must do it.';
+    if (/admin only/.test(h)) return 'Roles: only admins can do this. The server checks the role, not the page.';
+    if (/setting|retry|limit/.test(h)) return 'Policy: this setting is locked by a rule the server enforces.';
+    return 'The server refused this action by rule.';
+  }
+
+  function openEntry(i) {
+    var e = entries.filter(function (x) { return x.i === i; })[0]; if (!e) return;
+    var ref = e.outcome === 'refused';
+    UI.drawer(
+      '<div class="drawer__head"><div style="min-width:0"><span class="eyebrow">Audit entry</span><h2 class="drawer__title">' + esc(e.action) + '</h2><p class="small muted mono">' + esc(e.time.replace('T', ' ')) + '</p></div><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">\u2715</button></div>' +
+      '<div class="drawer__body">' +
+      (ref ? '<div class="alert alert--block"><div class="alert__body"><span class="alert__title">Refused by the server</span><p>' + esc(whyRefused(e)) + '</p></div></div>' : '') +
+      '<div class="drawer__sec"><dl class="kv"><dt>Who</dt><dd>' + esc(uname(e.user)) + (isPerson(e.user) ? ' <span class="muted">(' + esc((user(e.user) || {}).role || '') + ')</span>' : '') + '</dd>' +
+      '<dt>Action</dt><dd>' + esc(e.action) + '</dd><dt>Entity</dt><dd class="mono">' + esc(e.entity) + '</dd><dt>Detail</dt><dd>' + esc(e.detail) + '</dd>' +
+      '<dt>Outcome</dt><dd>' + (ref ? UI.chip('fail', 'Refused') : UI.chip('pass', 'OK')) + '</dd><dt>Kind</dt><dd>' + esc((KINDS.filter(function (k) { return k.id === e.kind; })[0] || { label: 'Other' }).label) + '</dd></dl></div>' +
+      (e.job ? '<div class="drawer__sec btn-row"><a class="btn btn--secondary btn--sm" href="job.html?job=' + encodeURIComponent(e.job) + '">Open job ' + esc(e.job) + '</a><button type="button" class="btn btn--ghost btn--sm" id="only-job">Show only this job</button></div>' : '') +
+      '</div>');
+    setTimeout(function () {
+      var b = document.getElementById('only-job');
+      if (b) b.addEventListener('click', function () { st.job = e.job; $('#f-job').value = e.job; draw(); UI.toast('Showing entries for ' + e.job); });
+    }, 0);
+  }
+
+  function draw() { var list = visible(); renderFilters(); renderStats(list); renderRows(list); }
+
+  $('#f-user').addEventListener('change', function () { st.user = this.value; draw(); });
+  $('#f-kind').addEventListener('change', function () { st.kind = this.value; draw(); });
+  $('#f-job').addEventListener('change', function () { st.job = this.value; draw(); });
+  $('#q').addEventListener('input', function () { st.q = this.value.trim(); draw(); });
+  $('#clear').addEventListener('click', function () { st = { outcome: 'all', user: '', kind: '', job: '', q: '' }; $('#q').value = ''; options(); draw(); UI.toast('Filters cleared'); });
+  $('#csv').addEventListener('click', function () {
+    var list = visible();
+    var csv = ['time,user,action,entity,detail,outcome'].concat(list.map(function (e) {
+      return [e.time, uname(e.user), e.action, e.entity, e.detail, e.outcome].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+    })).join('\n');
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'profitgap-audit.csv'; document.body.appendChild(a); a.click(); a.remove();
+    } catch (err) {}
+    UI.toast('Exported ' + list.length + ' rows as CSV. The export itself is logged.');
+  });
+
+  function refresh() { if (!guard()) return; load(); options(); draw(); }
+  refresh();
+  document.addEventListener('ui:role', refresh);
+});
+</script>
+</body>
+</html>

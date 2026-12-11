@@ -1,0 +1,10 @@
+{
+  "name": "@tivor/projection",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Projection evaluator, browser twin of pg.prescribe.projection: safe formula parser, exact BigInt decimals, display strings. No dependencies. Tests: node --test development-and-testing/tests/ui/projection.test.mjs",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

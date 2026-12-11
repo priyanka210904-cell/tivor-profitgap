@@ -1,0 +1,31 @@
+{
+ "task_kind": "label_vote_1",
+ "note": "Recorded stand-in for a fresh AI session (synthetic; part B5).",
+ "submission": {
+  "votes": [
+   {
+    "party_key": "PK-0001",
+    "category": "customer_receipts",
+    "reason_quote": "Annapurna Traders"
+   },
+   {
+    "party_key": "PK-0006",
+    "category": "loan_principal_repaid",
+    "reason_quote": "Packing Credit A/c"
+   },
+   {
+    "party_key": "PK-0012",
+    "category": "rent",
+    "reason_quote": "Sunrise Estates"
+   },
+   {
+    "party_key": "PK-0013",
+    "category": "freight_out",
+    "reason_quote": "Swift Logistics"
+   }
+  ],
+  "basis": "Each category follows from the counterparty name quoted.",
+  "model_self_report": "replay-fixture",
+  "canaries_seen": []
+ }
+}

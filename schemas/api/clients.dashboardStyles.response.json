@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/clients.dashboardStyles.response.json",
+  "description": "clients.dashboardStyles response (09 \u00a74.5): the 13 dashboard styles and the one code suggests for the industry and sub-industry text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "styles",
+    "suggested"
+  ],
+  "properties": {
+    "styles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "suggested": {
+      "type": "string"
+    }
+  }
+}

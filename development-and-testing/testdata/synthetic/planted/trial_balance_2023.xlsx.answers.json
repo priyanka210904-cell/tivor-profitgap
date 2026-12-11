@@ -1,0 +1,10 @@
+{
+  "doc": "trial_balance_2023.xlsx",
+  "doc_type": "trial_balance",
+  "submission_file": "trial_balance_2023.xlsx.submission.json",
+  "control_doc": true,
+  "n_errors": 0,
+  "errors": [],
+  "caught_by_code_combined": false,
+  "code_checks_fired_combined": []
+}

@@ -1,0 +1,256 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "in_out_columns",
+      "group_from": {
+        "amount_in": "deposits_credits",
+        "amount_out": "withdrawals_debits"
+      }
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-checking-A",
+    "columns": {
+      "date": {
+        "col": {
+          "x": [
+            "35",
+            "65"
+          ]
+        },
+        "format": "M/D"
+      },
+      "check_number": {
+        "col": {
+          "x": [
+            "65",
+            "110"
+          ]
+        }
+      },
+      "description": {
+        "col": {
+          "x": [
+            "110",
+            "385"
+          ]
+        }
+      },
+      "amount_in": {
+        "col": {
+          "x": [
+            "385",
+            "440"
+          ]
+        }
+      },
+      "amount_out": {
+        "col": {
+          "x": [
+            "440",
+            "510"
+          ]
+        }
+      },
+      "balance": {
+        "col": {
+          "x": [
+            "510",
+            "580"
+          ]
+        },
+        "control": "daily_balances"
+      }
+    },
+    "format_fingerprint": {
+      "header_regex": "^Check,Deposits/,Withdrawals/,Ending daily$"
+    },
+    "regions": [
+      {
+        "id": "history",
+        "start_regex": "^Transaction history( \\(continued\\))?$",
+        "header_row_regex": "^Check,Deposits/,Withdrawals/,Ending daily$",
+        "header_lines": 2,
+        "end_regex": "^Totals,"
+      }
+    ],
+    "year": {
+      "from_row_regex": "[A-Z][a-z]+ \\d{1,2}, ?\\d{4} Page \\d+ of \\d+$"
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Beginning balance on \\d+/\\d+$",
+        "take": "right"
+      },
+      "closing_balance": {
+        "label_regex": "^Ending balance on \\d+/\\d+$",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "into_name": true,
+        "when": {
+          "description_regex": "^Totals$"
+        },
+        "fields": {
+          "deposits_credits": "amount_in",
+          "withdrawals_debits": "amount_out"
+        }
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "amount_in",
+            "op": "empty"
+          },
+          {
+            "field": "amount_out",
+            "op": "empty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "row_classes": [
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "pdf",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "in_out_columns",
+      "group_from": {
+        "amount_in": "deposits_credits",
+        "amount_out": "withdrawals_debits"
+      }
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-checking-B",
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        },
+        "format": "M/D"
+      },
+      "check_number": {
+        "col": {
+          "header_regex": "^number$"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^description$"
+        }
+      },
+      "amount_in": {
+        "col": {
+          "header_regex": "^credits$"
+        }
+      },
+      "amount_out": {
+        "col": {
+          "header_regex": "^debits$"
+        }
+      },
+      "balance": {
+        "col": {
+          "header_regex": "^balance$"
+        },
+        "control": "daily_balances"
+      }
+    },
+    "format_fingerprint": {
+      "header_regex": "(?i)^check,deposits"
+    },
+    "regions": [
+      {
+        "id": "history",
+        "start_regex": "(?i)^transaction history",
+        "header_row_regex": "(?i)^check,deposits",
+        "header_lines": 2,
+        "end_regex": "(?i)^totals\\b"
+      }
+    ],
+    "year": {
+      "from_row_regex": "(?i)page \\d+ of"
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)^beginning balance",
+        "take": "right"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)^ending balance",
+        "take": "right"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "group_totals",
+        "into_name": true,
+        "when": {
+          "description_regex": "(?i)^totals$"
+        },
+        "fields": {
+          "deposits_credits": "amount_in",
+          "withdrawals_debits": "amount_out"
+        }
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "amount_in",
+            "op": "empty"
+          },
+          {
+            "field": "amount_out",
+            "op": "empty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "row_classes": [
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

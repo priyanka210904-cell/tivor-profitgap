@@ -1,0 +1,11 @@
+{
+ "id": "d07_internal_id_in_text",
+ "what": "A check id printed in client text (PD-12).",
+ "patches": [
+  {
+   "section": "s2",
+   "old": "{{m:pl_net_result@FY2025}}.\n",
+   "new": "{{m:pl_net_result@FY2025}}. This agrees with check X-06.\n"
+  }
+ ]
+}

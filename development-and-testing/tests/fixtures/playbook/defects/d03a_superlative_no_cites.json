@@ -1,0 +1,21 @@
+{
+ "id": "d03a_superlative_no_cites",
+ "what": "A comparison word ('record high') in a claimed sentence whose cites are empty: no metric proves it.",
+ "patches": [
+  {
+   "section": "s2",
+   "old": "{{m:pl_net_result@FY2025}}.\n",
+   "new": "{{m:pl_net_result@FY2025}}. Sales invoiced reached a record high.\n"
+  }
+ ],
+ "claims_add": {
+  "s2": [
+   {
+    "claim_id": "c7",
+    "sentence_ref": "markdown_with_placeholders:3",
+    "cites": [],
+    "tag": "DERIVED"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2413 @@
+{
+ "tools": {
+  "pg_account_link": {
+   "class": "L",
+   "fields": {
+    "kind": "ba39f1d3349099f9"
+   },
+   "number": 6,
+   "required": [
+    "kind"
+   ]
+  },
+  "pg_answer": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 43,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_answer_prepare": {
+   "class": "P",
+   "fields": {
+    "answers": "9d41bea24ed801f3",
+    "finish": "63e8a91fb0b67902",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 43,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_asks_list": {
+   "class": "R",
+   "fields": {},
+   "number": 75,
+   "required": []
+  },
+  "pg_audit_export_link": {
+   "class": "L",
+   "fields": {
+    "filter": "65e09e6ff4f1b46c"
+   },
+   "number": 79,
+   "required": []
+  },
+  "pg_audit_query": {
+   "class": "R",
+   "fields": {
+    "filter": "65e09e6ff4f1b46c"
+   },
+   "number": 79,
+   "required": []
+  },
+  "pg_build_check_answer": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 118,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_build_check_answer_prepare": {
+   "class": "P",
+   "fields": {
+    "answer": "c8ac1b866099cc05",
+    "build_check_id": "d47b5de6fcb26680",
+    "cost_high": "94c89b0a7f522c5e",
+    "cost_low": "fa87eca2387a5399",
+    "reason": "4ff427e61f354300",
+    "reuse": "3c227cb50c0ec9dc",
+    "risks": "8dbf3ff434c8df26",
+    "running_monthly": "3726bb4676004354",
+    "team": "8f2f7811196334a8",
+    "weeks_high": "18bd5328ef147dfc",
+    "weeks_low": "a287435469de56cf"
+   },
+   "number": 118,
+   "required": [
+    "answer",
+    "build_check_id"
+   ]
+  },
+  "pg_build_check_get": {
+   "class": "R",
+   "fields": {
+    "build_check_id": "d47b5de6fcb26680"
+   },
+   "number": 117,
+   "required": [
+    "build_check_id"
+   ]
+  },
+  "pg_build_check_remind": {
+   "class": "D",
+   "fields": {
+    "build_check_id": "d47b5de6fcb26680"
+   },
+   "number": 126,
+   "required": [
+    "build_check_id"
+   ]
+  },
+  "pg_build_checks_list": {
+   "class": "R",
+   "fields": {
+    "filter": "b25fd5f9110ded9a",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 116,
+   "required": []
+  },
+  "pg_checkin": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 81,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_checkin_prepare": {
+   "class": "P",
+   "fields": {},
+   "number": 81,
+   "required": []
+  },
+  "pg_checklist_draft": {
+   "class": "D",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 16,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_client_create": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 15,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_client_create_prepare": {
+   "class": "P",
+   "fields": {
+    "country": "060d3f01a268ace7",
+    "currency": "ebf63e46f448062d",
+    "dashboard_pack": "4844ce17c81079fe",
+    "fy_start_month": "42a9b19d873ad10f",
+    "industry": "ad310b98c29fff3b",
+    "is_synthetic": "3774467a77da45aa",
+    "locale": "81152ae28a51eb15",
+    "name": "eb0f452e04a003cc",
+    "sources": "79d12c8e08667fd1",
+    "what_they_do": "3e81d62c8438238e"
+   },
+   "number": 15,
+   "required": [
+    "country",
+    "industry",
+    "name"
+   ]
+  },
+  "pg_client_delete_prepare": {
+   "class": "P",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 96,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_client_email_link": {
+   "class": "L",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 52,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_client_get": {
+   "class": "R",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 14,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_client_update": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 88,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_client_update_prepare": {
+   "class": "P",
+   "fields": {
+    "changes": "b5b3cb97d6e94d81",
+    "client_id": "410e9326b8108148"
+   },
+   "number": 88,
+   "required": [
+    "changes",
+    "client_id"
+   ]
+  },
+  "pg_clients_list": {
+   "class": "R",
+   "fields": {
+    "filter": "81e4554efafe66ee"
+   },
+   "number": 13,
+   "required": []
+  },
+  "pg_compare_readers": {
+   "class": "R",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 32,
+   "required": [
+    "file_id",
+    "job_id"
+   ]
+  },
+  "pg_compare_twins": {
+   "class": "R",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 33,
+   "required": [
+    "file_id",
+    "job_id"
+   ]
+  },
+  "pg_compute_status": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 41,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_connect_instructions": {
+   "class": "R",
+   "fields": {
+    "app": "601199b65cf954fd"
+   },
+   "number": 4,
+   "required": [
+    "app"
+   ]
+  },
+  "pg_connection_status": {
+   "class": "R",
+   "fields": {},
+   "number": 2,
+   "required": []
+  },
+  "pg_connection_test": {
+   "class": "R",
+   "fields": {},
+   "number": 3,
+   "required": []
+  },
+  "pg_connector_link_create": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 19,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_connector_link_prepare": {
+   "class": "P",
+   "fields": {
+    "client_id": "410e9326b8108148",
+    "connector": "659cf8162ab7bf38"
+   },
+   "number": 19,
+   "required": [
+    "client_id",
+    "connector"
+   ]
+  },
+  "pg_connector_revoke": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 89,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_connector_revoke_prepare": {
+   "class": "P",
+   "fields": {
+    "client_id": "410e9326b8108148",
+    "connector": "659cf8162ab7bf38"
+   },
+   "number": 89,
+   "required": [
+    "client_id",
+    "connector"
+   ]
+  },
+  "pg_connector_status": {
+   "class": "R",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 18,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_dashboard_edit": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 109,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_dashboard_edit_prepare": {
+   "class": "P",
+   "fields": {
+    "edits": "4441d8e339eeda7d",
+    "job_id": "f010b5f779fa513d",
+    "spec_version": "f5efdead0e6c39c8"
+   },
+   "number": 109,
+   "required": [
+    "edits",
+    "job_id",
+    "spec_version"
+   ]
+  },
+  "pg_dashboard_spec_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "version": "4609e8f7e1026aa0"
+   },
+   "number": 108,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_disconnect": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 5,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_disconnect_prepare": {
+   "class": "P",
+   "fields": {},
+   "number": 5,
+   "required": []
+  },
+  "pg_escalation_decide": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 90,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_escalation_decide_prepare": {
+   "class": "P",
+   "fields": {
+    "choice": "6925f8d4cc7b7a28",
+    "escalation_id": "311f06b605ccc461",
+    "reason": "4b1696418101a063"
+   },
+   "number": 90,
+   "required": [
+    "choice",
+    "escalation_id"
+   ]
+  },
+  "pg_evidence_open": {
+   "class": "L",
+   "fields": {
+    "evidence_ordinal": "8e5d3750fe09be05",
+    "rec_id": "6dcec1009c7b0ea5"
+   },
+   "number": 103,
+   "required": [
+    "evidence_ordinal",
+    "rec_id"
+   ]
+  },
+  "pg_explore_ledger": {
+   "class": "R",
+   "fields": {
+    "filter": "f77361ef89d5282c",
+    "job_id": "f010b5f779fa513d",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 72,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_external_refresh": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 174,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_external_refresh_prepare": {
+   "class": "P",
+   "fields": {
+    "source_id": "90dc37e2d8e14f10"
+   },
+   "number": 174,
+   "required": [
+    "source_id"
+   ]
+  },
+  "pg_external_register": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 175,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_external_register_prepare": {
+   "class": "P",
+   "fields": {
+    "cell": "564004bae5957cb6",
+    "client_id": "410e9326b8108148",
+    "client_metric": "ae6659ba234bfc34",
+    "downloaded_on": "f43e9a2ea71ce6f1",
+    "field": "350de6e99cedf3d3",
+    "file_id": "0cb89f63d010ca35",
+    "label": "4057a1a8b48ff10c",
+    "line": "81a90b9689330910",
+    "period": "c3ce324d4a9fe3ad",
+    "sheet": "26af50f70b5c1b3c",
+    "source_id": "90dc37e2d8e14f10",
+    "unit": "c02c3775f5a5c93c"
+   },
+   "number": 175,
+   "required": [
+    "client_id",
+    "client_metric",
+    "downloaded_on",
+    "file_id",
+    "label",
+    "period",
+    "source_id",
+    "unit"
+   ]
+  },
+  "pg_external_sources_list": {
+   "class": "R",
+   "fields": {},
+   "number": 172,
+   "required": []
+  },
+  "pg_fact_add": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 85,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_fact_add_prepare": {
+   "class": "P",
+   "fields": {
+    "channel": "328f2ffb9937551f",
+    "client_id": "410e9326b8108148",
+    "confidence": "8d12632bd3b2e48d",
+    "kind": "e57c00544760bf20",
+    "scope": "3cd1050254f19dd9",
+    "source": "32f2c41fc5784c5e",
+    "statement": "7481f814b6594ab0",
+    "subject": "cca18d7e917fcb67",
+    "supersedes": "ea103fecfd53267e",
+    "value": "a9812b6911f0cff1"
+   },
+   "number": 85,
+   "required": [
+    "channel",
+    "client_id",
+    "confidence",
+    "kind",
+    "source",
+    "statement",
+    "subject",
+    "value"
+   ]
+  },
+  "pg_file_remove": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 24,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_file_remove_prepare": {
+   "class": "P",
+   "fields": {
+    "file_id": "0cb89f63d010ca35"
+   },
+   "number": 24,
+   "required": [
+    "file_id"
+   ]
+  },
+  "pg_file_view_link": {
+   "class": "L",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "page": "d626d6ec2c5cacb1"
+   },
+   "number": 26,
+   "required": [
+    "file_id"
+   ]
+  },
+  "pg_files_list": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 23,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_final_check_status": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 48,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_followup_done": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 122,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_followup_done_prepare": {
+   "class": "P",
+   "fields": {
+    "followup_id": "36ccad80cd39bc36",
+    "note": "c392787859738669",
+    "outcome": "a2ac0b2ab8d3518d",
+    "snooze_days": "8e07bf2cce5cb125"
+   },
+   "number": 122,
+   "required": [
+    "followup_id",
+    "note",
+    "outcome"
+   ]
+  },
+  "pg_followups_list": {
+   "class": "R",
+   "fields": {
+    "due_before": "e315b93ef86cf65d",
+    "filter": "381ef1a30db1b59d",
+    "job_id": "b1f6aea30a0b5981"
+   },
+   "number": 121,
+   "required": []
+  },
+  "pg_forecast_action_preview": {
+   "class": "R",
+   "fields": {
+    "actions": "aaf2e2920579f09f",
+    "impact_id": "6d5f9ee9b057da68"
+   },
+   "number": 131,
+   "required": [
+    "actions",
+    "impact_id"
+   ]
+  },
+  "pg_forecast_backtest_get": {
+   "class": "R",
+   "fields": {
+    "forecast_id": "c9a014d12760a99a",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 129,
+   "required": [
+    "forecast_id"
+   ]
+  },
+  "pg_forecast_event_add": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 133,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_forecast_event_add_prepare": {
+   "class": "P",
+   "fields": {
+    "amount": "09b9d62e7e495621",
+    "date": "dc6a11501fd27795",
+    "direction": "df37b5d936b1535f",
+    "job_id": "f010b5f779fa513d",
+    "kind": "e57c00544760bf20",
+    "label": "4057a1a8b48ff10c",
+    "one_off": "8b5ec2bd92380228",
+    "source": "e3011a2a2a637721"
+   },
+   "number": 133,
+   "required": [
+    "amount",
+    "job_id",
+    "kind",
+    "label",
+    "one_off",
+    "source"
+   ]
+  },
+  "pg_forecast_get": {
+   "class": "R",
+   "fields": {
+    "forecast_id": "c9a014d12760a99a"
+   },
+   "number": 128,
+   "required": [
+    "forecast_id"
+   ]
+  },
+  "pg_forecast_impacts_list": {
+   "class": "R",
+   "fields": {
+    "include": "1655f9fa9fc7f697",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 130,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_forecast_lastcheck_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 134,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_forecast_list": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 127,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_forecast_track_record": {
+   "class": "R",
+   "fields": {
+    "filter": "7a7ee5d2fcf19624",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 135,
+   "required": []
+  },
+  "pg_freeze": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 38,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_freeze_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 38,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_gate_decision": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 36,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_gate_decision_prepare": {
+   "class": "P",
+   "fields": {
+    "decision": "43db480e96ee9117",
+    "file_id": "0cb89f63d010ca35",
+    "job_id": "f010b5f779fa513d",
+    "reason": "4b1696418101a063"
+   },
+   "number": 36,
+   "required": [
+    "decision",
+    "file_id",
+    "job_id"
+   ]
+  },
+  "pg_gate_status": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "step": "8153aa6f5f359812"
+   },
+   "number": 12,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_home": {
+   "class": "R",
+   "fields": {},
+   "number": 8,
+   "required": []
+  },
+  "pg_intake_confirm": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 25,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_intake_confirm_prepare": {
+   "class": "P",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "label": "2b0ebc5c1e80b7b1",
+    "twin_of": "08bad4d7d600ecbc"
+   },
+   "number": 25,
+   "required": [
+    "file_id",
+    "label"
+   ]
+  },
+  "pg_issue_judge": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 46,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_issue_judge_prepare": {
+   "class": "P",
+   "fields": {
+    "decision": "43db480e96ee9117",
+    "issue_id": "1af1fc52cfaaa720",
+    "job_id": "f010b5f779fa513d",
+    "reason": "4b1696418101a063"
+   },
+   "number": 46,
+   "required": [
+    "decision",
+    "issue_id",
+    "job_id"
+   ]
+  },
+  "pg_issues": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 45,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_job_ai_switch": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 83,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_job_ai_switch_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "scope": "f6f6381099238254",
+    "to_vendor": "c5c9b960bb8b2b80"
+   },
+   "number": 83,
+   "required": [
+    "job_id",
+    "scope",
+    "to_vendor"
+   ]
+  },
+  "pg_job_cancel": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 98,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_job_cancel_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "reason": "ea9a66d586e12cf6"
+   },
+   "number": 98,
+   "required": [
+    "job_id",
+    "reason"
+   ]
+  },
+  "pg_job_check_every_number": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 105,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_job_check_every_number_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "on": "eb7a5c1161aa7d73"
+   },
+   "number": 105,
+   "required": [
+    "job_id",
+    "on"
+   ]
+  },
+  "pg_job_create": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 21,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_job_create_prepare": {
+   "class": "P",
+   "fields": {
+    "ai_vendor": "f873c1db69ec634f",
+    "client_id": "410e9326b8108148",
+    "problem": "e5493e316afd31bc",
+    "recheck_of_job_id": "efc1600bbafe3b7b",
+    "reviewer_id": "8a2c7cab03a7d1a3"
+   },
+   "number": 21,
+   "required": [
+    "client_id",
+    "problem",
+    "reviewer_id"
+   ]
+  },
+  "pg_job_files_complete": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 87,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_job_files_complete_prepare": {
+   "class": "P",
+   "fields": {
+    "accept_gaps": "9af872b96ce32982",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 87,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_job_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 10,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_jobs_list": {
+   "class": "R",
+   "fields": {
+    "filter": "381ef1a30db1b59d",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 9,
+   "required": []
+  },
+  "pg_label_decide": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 40,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_label_decide_prepare": {
+   "class": "P",
+   "fields": {
+    "items": "6e1a96ee6b0e0f24",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 40,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_label_queue": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 39,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_learn_status": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 53,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_match_reject": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 138,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_match_reject_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "reason": "4b1696418101a063",
+    "receipt_id": "d95e0be3ba484599"
+   },
+   "number": 138,
+   "required": [
+    "job_id",
+    "receipt_id"
+   ]
+  },
+  "pg_matching_get": {
+   "class": "R",
+   "fields": {
+    "filter": "6a7eeff1b85c8a09",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 137,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_modules_list": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 107,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_next_steps": {
+   "class": "R",
+   "fields": {
+    "job_id": "b1f6aea30a0b5981",
+    "page": "e7098d61fa5c37d4",
+    "scope": "c7e8e736433b9275"
+   },
+   "number": 106,
+   "required": []
+  },
+  "pg_notification_prefs": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 101,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_notification_prefs_prepare": {
+   "class": "P",
+   "fields": {
+    "changes": "c501cad5ecd4d99e"
+   },
+   "number": 101,
+   "required": [
+    "changes"
+   ]
+  },
+  "pg_open_in_web": {
+   "class": "L",
+   "fields": {
+    "ids": "052b8eb22d2acc4c",
+    "screen": "2ab2aa71a3fe1249"
+   },
+   "number": 7,
+   "required": [
+    "screen"
+   ]
+  },
+  "pg_opportunities_list": {
+   "class": "R",
+   "fields": {
+    "filter": "f77361ef89d5282c",
+    "page": "e7098d61fa5c37d4"
+   },
+   "number": 124,
+   "required": []
+  },
+  "pg_opportunity_update": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 125,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_opportunity_update_prepare": {
+   "class": "P",
+   "fields": {
+    "note": "e1abca3a925dd757",
+    "opportunity_id": "c65575fd55d6ae6e",
+    "stage": "e9e6b05d94dd6808"
+   },
+   "number": 125,
+   "required": [
+    "opportunity_id",
+    "stage"
+   ]
+  },
+  "pg_org_connector_prepare": {
+   "class": "P",
+   "fields": {},
+   "number": 100,
+   "required": []
+  },
+  "pg_paperwork_record": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 99,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_paperwork_record_prepare": {
+   "class": "P",
+   "fields": {
+    "client_id": "c7fa6202ef16f469",
+    "doc_sha256": "aff377280dce5b33",
+    "effective_from": "ed48ccbf54772b64",
+    "kind": "e57c00544760bf20",
+    "signed_on": "3f2de7a03e960153",
+    "subprocessors": "826a27e8113f7f5f",
+    "terms": "fec925cfcee0699a",
+    "vendor": "cddc5e8c95353972",
+    "version": "e55854d365cf175c"
+   },
+   "number": 99,
+   "required": [
+    "doc_sha256",
+    "kind"
+   ]
+  },
+  "pg_playbook_edit_text": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 140,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_playbook_edit_text_prepare": {
+   "class": "P",
+   "fields": {
+    "claims": "87953dc82d9749d7",
+    "job_id": "f010b5f779fa513d",
+    "markdown_with_placeholders": "c52cf0a853362004",
+    "section_id": "fd23127ce2db53c8"
+   },
+   "number": 140,
+   "required": [
+    "job_id",
+    "markdown_with_placeholders",
+    "section_id"
+   ]
+  },
+  "pg_playbook_sections_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 139,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_poll": {
+   "class": "R",
+   "fields": {
+    "handle": "2283ea78421b1ea6"
+   },
+   "number": 82,
+   "required": [
+    "handle"
+   ]
+  },
+  "pg_projection_preview": {
+   "class": "R",
+   "fields": {
+    "levers": "59af212d6f61fabd",
+    "scenario": "ef7a2833254c9beb",
+    "solution_id": "bc99a2cdc818579d"
+   },
+   "number": 113,
+   "required": [
+    "solution_id"
+   ]
+  },
+  "pg_provenance": {
+   "class": "R",
+   "fields": {
+    "figure_id": "e1fe90784e5d2289",
+    "job_id": "f010b5f779fa513d",
+    "record_id": "711f85a3f26f44c1"
+   },
+   "number": 73,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_publication_withdraw": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 97,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_publication_withdraw_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "reason": "ea9a66d586e12cf6"
+   },
+   "number": 97,
+   "required": [
+    "job_id",
+    "reason"
+   ]
+  },
+  "pg_questions": {
+   "class": "R",
+   "fields": {
+    "filter": "525adf5a6e26c10d",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 42,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_radar_list": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 120,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_recipe_confirm": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 30,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_recipe_confirm_prepare": {
+   "class": "P",
+   "fields": {
+    "recipe_id": "38e0bcbf6f77d38a"
+   },
+   "number": 30,
+   "required": [
+    "recipe_id"
+   ]
+  },
+  "pg_recipe_get": {
+   "class": "R",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 29,
+   "required": [
+    "file_id",
+    "job_id"
+   ]
+  },
+  "pg_recipe_map": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 31,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_recipe_map_prepare": {
+   "class": "P",
+   "fields": {
+    "column_map": "ad6d5a917253f1ac",
+    "file_id": "0cb89f63d010ca35"
+   },
+   "number": 31,
+   "required": [
+    "column_map",
+    "file_id"
+   ]
+  },
+  "pg_recommendation_get": {
+   "class": "R",
+   "fields": {
+    "rec_id": "ea59d8eb8c8963e6",
+    "subject_id": "5568a32c49567d8f",
+    "subject_type": "fc38c6b68d54eea9"
+   },
+   "number": 102,
+   "required": []
+  },
+  "pg_recon": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "name": "eb0f452e04a003cc"
+   },
+   "number": 74,
+   "required": [
+    "job_id",
+    "name"
+   ]
+  },
+  "pg_rediagnosis_get": {
+   "class": "R",
+   "fields": {
+    "client_id": "c7fa6202ef16f469",
+    "job_id": "b1f6aea30a0b5981"
+   },
+   "number": 224,
+   "required": []
+  },
+  "pg_rediagnosis_report_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 225,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_rediagnosis_restart": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 236,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_rediagnosis_restart_prepare": {
+   "class": "P",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 236,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_rediagnosis_restatement_confirm": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 235,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_rediagnosis_restatement_confirm_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "metric_id": "8f78479e5dee1567",
+    "period": "c3ce324d4a9fe3ad"
+   },
+   "number": 235,
+   "required": [
+    "job_id",
+    "metric_id",
+    "period"
+   ]
+  },
+  "pg_render_link": {
+   "class": "L",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "kind": "e57c00544760bf20"
+   },
+   "number": 47,
+   "required": [
+    "job_id",
+    "kind"
+   ]
+  },
+  "pg_report_problem": {
+   "class": "D",
+   "fields": {
+    "job_id": "b1f6aea30a0b5981",
+    "kind": "cc495d295b0d3e61",
+    "text": "cba28f208673cd4c"
+   },
+   "number": 86,
+   "required": [
+    "kind",
+    "text"
+   ]
+  },
+  "pg_resolve_disagreement": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 35,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_resolve_disagreement_prepare": {
+   "class": "P",
+   "fields": {
+    "diff_ids": "47563366ea8433f4",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 35,
+   "required": [
+    "diff_ids",
+    "job_id"
+   ]
+  },
+  "pg_retry": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 37,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_retry_prepare": {
+   "class": "P",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "reason": "4b1696418101a063",
+    "step": "6a2354f0d8fffebb"
+   },
+   "number": 37,
+   "required": [
+    "job_id",
+    "step"
+   ]
+  },
+  "pg_reviewer_candidates": {
+   "class": "R",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 20,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_scope_confirm": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 28,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_scope_confirm_prepare": {
+   "class": "P",
+   "fields": {
+    "add": "402239f7ca8eec86",
+    "choices": "6d59f8e30dfe74e2",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 28,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_scope_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 27,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_session_start": {
+   "class": "W",
+   "fields": {
+    "model_self_report": "8931bb962b11cd79",
+    "surface": "285dcc3d4134f3bc"
+   },
+   "number": 80,
+   "required": [
+    "model_self_report",
+    "surface"
+   ]
+  },
+  "pg_settings_change": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 78,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_settings_change_prepare": {
+   "class": "P",
+   "fields": {
+    "changes": "b5b3cb97d6e94d81"
+   },
+   "number": 78,
+   "required": [
+    "changes"
+   ]
+  },
+  "pg_settings_get": {
+   "class": "R",
+   "fields": {},
+   "number": 78,
+   "required": []
+  },
+  "pg_ship_status": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 51,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_signoff_remind": {
+   "class": "D",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 84,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_signoff_send_back": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 50,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_signoff_send_back_prepare": {
+   "class": "P",
+   "fields": {
+    "back_to_step": "2caeae1d5e611fa6",
+    "job_id": "f010b5f779fa513d",
+    "reason": "ea9a66d586e12cf6"
+   },
+   "number": 50,
+   "required": [
+    "back_to_step",
+    "job_id",
+    "reason"
+   ]
+  },
+  "pg_signoff_start": {
+   "class": "L",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 49,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_solution_get": {
+   "class": "R",
+   "fields": {
+    "solution_id": "bc99a2cdc818579d"
+   },
+   "number": 112,
+   "required": [
+    "solution_id"
+   ]
+  },
+  "pg_solutions_list": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 111,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_sources_catalog": {
+   "class": "R",
+   "fields": {},
+   "number": 17,
+   "required": []
+  },
+  "pg_step_get": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "step": "6a2354f0d8fffebb"
+   },
+   "number": 11,
+   "required": [
+    "job_id",
+    "step"
+   ]
+  },
+  "pg_submit_analysis": {
+   "class": "W",
+   "fields": {
+    "actions": "70605f9ae346f392",
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "findings": "c38a607e910881c3",
+    "hypotheses": "3357cfa11616943e",
+    "levers": "d358d906d38458d8",
+    "mandatory_answers": "2f2b8c565b460644",
+    "model_self_report": "0bdaeb822b5c442d",
+    "must_answer": "2296b9313846d4a3",
+    "notes": "44c5d20b009698d8",
+    "recommendations": "22780cfd32fc367d",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe",
+    "tree": "3957c9d65da4f155"
+   },
+   "number": 68,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_attack": {
+   "class": "W",
+   "fields": {
+    "absence_checks": "10182c76334647e3",
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "checks": "dd0b04348331e625",
+    "confirmations": "129ad42463a98882",
+    "issues": "ef5b0fa67248a053",
+    "k1_checks": "f453cd5f1dc7d75d",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "recommendation_checks": "dd8ac7281d731b21",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 69,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_build_spec": {
+   "class": "W",
+   "fields": {
+    "ai_parts": "b0712b966bba3c36",
+    "basis": "406a5906045111c7",
+    "builder_questions_tpl": "8531bd3b1c7c815c",
+    "canaries_seen": "a4e235d5efd72550",
+    "data_in": "f586ff91a7ec9301",
+    "data_out": "ab1811765676e2ae",
+    "hardware": "1290af3734036c84",
+    "integrations": "eb64a3a3a61915af",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "out_of_scope_tpl": "82820823e5123d7e",
+    "problem_summary_tpl": "b4464a2b054a1296",
+    "recommendation": "bb9d912da737e0e6",
+    "reuse": "51353d40a4a0db69",
+    "scale_refs": "ac26ad338af38f0a",
+    "session_id": "2763c3521f535b73",
+    "solution_id": "b6d36f6d230c4779",
+    "task_id": "ae41a060c20ddbbe",
+    "users": "3f3f428728b803db",
+    "what_it_does_tpl": "c76a74509de2ed0f"
+   },
+   "number": 115,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_dashboard_spec": {
+   "class": "W",
+   "fields": {
+    "basis": "406a5906045111c7",
+    "branch_chips": "6d2b8059d0d148e3",
+    "branch_gaps": "ba91828a2d87582e",
+    "canaries_seen": "a4e235d5efd72550",
+    "industry_pack_id": "11257ba0f7a30196",
+    "kpis": "fcb94d86a20177da",
+    "model_self_report": "0bdaeb822b5c442d",
+    "modules": "2e8fcd910a64429c",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "solution_order": "f382c9f9bdfae25a",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 110,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_diagnosis": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "delta_signature_seen": "bf3e88d6fac83876",
+    "explanation": "66b1d6ac4726c876",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "patch": "1aa54d35c79ee33d",
+    "patch_b": "3a2ca0bc39a2e366",
+    "recommendation": "248026c6673f0ab8",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 93,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_draft": {
+   "class": "W",
+   "fields": {
+    "actions": "49f035158c19337b",
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "claims": "8222424feda36c31",
+    "markdown_with_placeholders": "b46836f556073512",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "section_id": "fc95fcc704547880",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 70,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_email_draft": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "body": "2f45d96f4089a62a",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "per_system_lines": "fa941f3100b72aa8",
+    "session_id": "2763c3521f535b73",
+    "subject": "686435f190314879",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 71,
+   "required": [
+    "basis",
+    "body",
+    "canaries_seen",
+    "model_self_report",
+    "per_system_lines",
+    "session_id",
+    "subject",
+    "task_id"
+   ]
+  },
+  "pg_submit_followup_plan": {
+   "class": "W",
+   "fields": {
+    "basis": "406a5906045111c7",
+    "canaries_seen": "a4e235d5efd72550",
+    "followups": "c17a9790d12b6494",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "skipped": "14c7a3b537b472ea",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 123,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_forecast_write": {
+   "class": "W",
+   "fields": {
+    "basis": "406a5906045111c7",
+    "canaries_seen": "a4e235d5efd72550",
+    "claims": "cef619d0ec6a28ca",
+    "impacts": "6830f17352011fad",
+    "model_self_report": "0bdaeb822b5c442d",
+    "not_chosen_actions": "b3ea4333abfce0ce",
+    "not_chosen_impacts": "a95c061cb9df0b10",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 132,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_intake_check": {
+   "class": "W",
+   "fields": {
+    "account_seen": "98dc69ee886d0c6d",
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "currency_seen": "37c2995c03dc974f",
+    "entity_seen": "6c1d9ff3e4d6e881",
+    "file_id": "6278e49b1a80b379",
+    "kind_seen": "83ad7f316f3161cb",
+    "locator": "5508ac4e05f86ed5",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "period_seen": "94ef6b1b4198da11",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe",
+    "units_seen": "33e851f72c594db7"
+   },
+   "number": 91,
+   "required": [
+    "account_seen",
+    "basis",
+    "canaries_seen",
+    "currency_seen",
+    "entity_seen",
+    "file_id",
+    "kind_seen",
+    "locator",
+    "model_self_report",
+    "period_seen",
+    "session_id",
+    "task_id",
+    "units_seen"
+   ]
+  },
+  "pg_submit_labels": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "persons": "85d9963f998b1e08",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe",
+    "votes": "fac6e0ab64a7232e"
+   },
+   "number": 66,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_match_proposals": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "items": "1b38c9e5ebd35a71",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "d0806888e2220033",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 136,
+   "required": [
+    "basis",
+    "canaries_seen",
+    "items",
+    "model_self_report",
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_questions": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "questions": "2eb784fa9ca38147",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 67,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_radar": {
+   "class": "W",
+   "fields": {
+    "basis": "406a5906045111c7",
+    "canaries_seen": "a4e235d5efd72550",
+    "items": "9e1eeceaba1bba1b",
+    "model_self_report": "0bdaeb822b5c442d",
+    "not_chosen": "3d3e75e9e3d06e29",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 119,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_reading": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "controls": "c24bf9e567dc6680",
+    "coverage": "9834a3f6a093a09b",
+    "currency": "97c969adfd107d10",
+    "doc_type": "c179e85e72becded",
+    "flags": "113d05f7c221fc44",
+    "locale_used": "e116bf81725ea019",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "records": "5d9fb3dcd75bfa69",
+    "scale_printed": "a3435c5ae53a63dc",
+    "session_id": "2763c3521f535b73",
+    "status": "4ab0efff7e3a7c1b",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 63,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_recipe": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "recipe": "7dfda42ff94183fd",
+    "recipe_extensions": "3bcddb0974591bd6",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 62,
+   "required": [
+    "basis",
+    "canaries_seen",
+    "model_self_report",
+    "recipe",
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_recompute": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "recomputations": "00f5384279693c99",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 92,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_reply": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "replies": "75267e961d23cb05",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 69,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_resolution": {
+   "class": "W",
+   "fields": {
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "items": "eb641eeb1c6e4e90",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 65,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_scope": {
+   "class": "W",
+   "fields": {
+    "areas": "ca68bb7aec7f9afb",
+    "basis": "23483b8cf1123d79",
+    "canaries_seen": "a4e235d5efd72550",
+    "documents_that_would_help": "980bd8bc3d29f86c",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "problem_sentence": "9234b259f76e145b",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 61,
+   "required": [
+    "areas",
+    "basis",
+    "canaries_seen",
+    "documents_that_would_help",
+    "model_self_report",
+    "problem_sentence",
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_solution": {
+   "class": "W",
+   "fields": {
+    "basis": "406a5906045111c7",
+    "canaries_seen": "a4e235d5efd72550",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "solutions": "4a99be563c28d4b0",
+    "task_id": "ae41a060c20ddbbe"
+   },
+   "number": 114,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_submit_test_findings": {
+   "class": "W",
+   "fields": {
+    "basis": "d71f056e07a63e3d",
+    "canaries_seen": "a4e235d5efd72550",
+    "checklist": "15691b91eceac33e",
+    "findings": "1ba652981606aab3",
+    "model_self_report": "0bdaeb822b5c442d",
+    "notes": "44c5d20b009698d8",
+    "session_id": "2763c3521f535b73",
+    "task_id": "ae41a060c20ddbbe",
+    "verdict": "dcdede6c2c771fdd",
+    "verifications": "53f759a1c6fc0dc2"
+   },
+   "number": 64,
+   "required": [
+    "basis",
+    "canaries_seen",
+    "checklist",
+    "findings",
+    "model_self_report",
+    "session_id",
+    "task_id",
+    "verdict",
+    "verifications"
+   ]
+  },
+  "pg_task_brief": {
+   "class": "R",
+   "fields": {
+    "session_id": "03f182cf9de44ff9",
+    "task_id": "94c8a1aa5ad56e18"
+   },
+   "number": 56,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_task_claim": {
+   "class": "W",
+   "fields": {
+    "kind": "b8ba702069d5b96e",
+    "session_id": "03f182cf9de44ff9",
+    "task_id": "45314eb443c371f8"
+   },
+   "number": 55,
+   "required": [
+    "session_id"
+   ]
+  },
+  "pg_task_heartbeat": {
+   "class": "W",
+   "fields": {
+    "session_id": "03f182cf9de44ff9",
+    "task_id": "94c8a1aa5ad56e18"
+   },
+   "number": 58,
+   "required": [
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_task_inputs": {
+   "class": "R",
+   "fields": {
+    "page": "e7098d61fa5c37d4",
+    "session_id": "03f182cf9de44ff9",
+    "slice": "f5ebc795593b0513",
+    "task_id": "94c8a1aa5ad56e18"
+   },
+   "number": 57,
+   "required": [
+    "session_id",
+    "slice",
+    "task_id"
+   ]
+  },
+  "pg_task_reassign": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 60,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_task_reassign_prepare": {
+   "class": "P",
+   "fields": {
+    "task_id": "94c8a1aa5ad56e18",
+    "to_user": "f59e74a5d143dbad"
+   },
+   "number": 60,
+   "required": [
+    "task_id"
+   ]
+  },
+  "pg_task_release": {
+   "class": "W",
+   "fields": {
+    "reason": "b23587d2b4ec2a0c",
+    "session_id": "03f182cf9de44ff9",
+    "task_id": "94c8a1aa5ad56e18"
+   },
+   "number": 59,
+   "required": [
+    "reason",
+    "session_id",
+    "task_id"
+   ]
+  },
+  "pg_tasks_list": {
+   "class": "R",
+   "fields": {
+    "kind": "b8ba702069d5b96e",
+    "session_id": "03f182cf9de44ff9"
+   },
+   "number": 54,
+   "required": [
+    "session_id"
+   ]
+  },
+  "pg_team_change": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 77,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_team_change_prepare": {
+   "class": "P",
+   "fields": {
+    "action": "3775ab8438f87b14",
+    "role": "ae5375266d2c0d42",
+    "user": "8394e4cc09a23647",
+    "value": "dd1c4ad6603b7a2d"
+   },
+   "number": 77,
+   "required": [
+    "action",
+    "user"
+   ]
+  },
+  "pg_team_list": {
+   "class": "R",
+   "fields": {},
+   "number": 76,
+   "required": []
+  },
+  "pg_tester_findings": {
+   "class": "R",
+   "fields": {
+    "file_id": "0cb89f63d010ca35",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 34,
+   "required": [
+    "file_id",
+    "job_id"
+   ]
+  },
+  "pg_upload_link_create": {
+   "class": "L",
+   "fields": {
+    "expires_min": "6d8e0a51f5f396af",
+    "job_id": "f010b5f779fa513d",
+    "note": "0545a3d1ce295f89"
+   },
+   "number": 22,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_verification_coverage": {
+   "class": "R",
+   "fields": {
+    "file_id": "0b54363c9cc93221",
+    "job_id": "f010b5f779fa513d"
+   },
+   "number": 104,
+   "required": [
+    "job_id"
+   ]
+  },
+  "pg_verify": {
+   "class": "R",
+   "fields": {
+    "job_id": "f010b5f779fa513d",
+    "query": "68d7138698ade4ad",
+    "session_id": "17a02e94b1ca8198",
+    "task_id": "45314eb443c371f8"
+   },
+   "number": 44,
+   "required": [
+    "job_id",
+    "query"
+   ]
+  },
+  "pg_viewer_change": {
+   "class": "H",
+   "fields": {
+    "intent_id": "df87faf5402f02fb",
+    "nonce": "f0be3a2812f1b96f"
+   },
+   "number": 95,
+   "required": [
+    "intent_id"
+   ]
+  },
+  "pg_viewer_change_prepare": {
+   "class": "P",
+   "fields": {
+    "action": "e758a9022495f1e9",
+    "client_id": "410e9326b8108148",
+    "email": "b57d6c6a84b2c960",
+    "viewer_id": "0d73d327d1fc97d5"
+   },
+   "number": 95,
+   "required": [
+    "action",
+    "client_id"
+   ]
+  },
+  "pg_viewers_list": {
+   "class": "R",
+   "fields": {
+    "client_id": "410e9326b8108148"
+   },
+   "number": 94,
+   "required": [
+    "client_id"
+   ]
+  },
+  "pg_whoami": {
+   "class": "R",
+   "fields": {},
+   "number": 1,
+   "required": []
+  }
+ },
+ "version": "team-1.4.0"
+}

@@ -1,0 +1,1221 @@
+# registry/radar_rules.yaml  (DRAFT, change G of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/11-PROACTIVE.md (sections 3 and 4). Copied to registry/radar_rules.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Domain content: drafted by Claude Code, approved by the owner (04 §12.4 pattern; CLAUDE.md §9.2 item 101).
+# Production refuses real client jobs while `status` is draft.
+#
+# CONVENTIONS (the registry lint, test PR-38, checks every one):
+#  - Every decimal is a quoted string. Integers appear only as counts (periods, records, items, parties). No floats.
+#  - Every number a person can see is a locked figure (metric or forecast id, rendered by code) or a rule
+#    parameter from `params` (rendered by {{rp:<rule_id>.<param>}} with the param's format). Nothing else.
+#  - Client-facing text (copy.headline, copy.next_steps[].text, copy.forecast_assumptions) has no digit and no
+#    number word outside placeholders (04 §14.3), no banned word (05-UI §3.2), no selling word, no alarm word.
+#  - Thresholds marked "Default [est]" are our own defaults; the owner can change every one.
+#  - Refs inside `test` and `materiality`:  "m:<metric_id>@<slot>", "m:<metric_id>[<subject slot>]@<slot>",
+#    "fc:<forecast_id>.<field>". Slots are bound by code to period ids of CLAUDE.md §9.3 before anything is served.
+#  - Text slots ($category_label, $kpi_label) are replaced by code with plain label text (no digits) before
+#    serving. Subject slots ($party, $category, $currency, $fact, $kpi) bind the per-subject candidate.
+#  - Band conditions: `all:` (every clause holds) or `any:` (at least one holds). Bands are tried high first.
+#    Clause types:
+#      cmp:            {ref, op: lt|le|gt|ge|eq|is_set, param}         compare a figure with a param
+#      share:          {ref, of, op, param}                             ref divided by `of`, compared (code, for the test only)
+#      trend:          {series, grain, direction: up|down, consecutive: <param>, min_total_change: <param>}
+#      below_year_ago: {series, grain, consecutive: <param>, min_drop: <param or null>}
+#      spike:          {series, grain, factor: <param>, history_periods: <param>}   latest > factor x largest of previous N
+#      fact_absent:    {kind}                                           no active client fact of this kind
+#      benchmark:      {metric_from_pack: true, side: outside}          pack range must have a source and owner confirmation
+#  - "Worse" (for repeat_if_worse_by) follows the band direction: for lt/le lower is worse; for gt/ge higher is worse.
+#  - `overlaps`: when two overlapping candidates fire, code keeps the higher severity (then the higher code rank)
+#    and suppresses the other (overlaps_other_item). A must-show candidate is never suppressed for overlap.
+#  - `exclude_subjects` and category keys are labels.yaml keys (drafted in Phase 5); the names here are placeholders
+#    for those keys and must be matched to labels.yaml when it is approved.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27, answers 1a, 1b (1c withdrawn) (build/notes/registry-review-playbook-2026-11-27.md)
+approved_by: owner
+approved_at: "2026-11-27"
+owner_changes:   # owner-decided differences from the seed build/registry-drafts/radar_rules.yaml (item 129)
+  - {date: "2026-11-27", decision: "5bd-excl", what: "the new tax categories (GST or sales tax, income tax, payroll tax) are not radar subjects, like taxes paid", paths: [rules.rr_expense_spike.exclude_subjects]}
+  - {date: "2026-12-02", decision: "rr-1202", what: "keep the fraud-check rules' copy (2026-12-01 first batch) and rr_industry_benchmark as built", paths: [rules.rr_new_large_payees.copy, rules.rr_round_amount_payments.copy, rules.rr_industry_benchmark.enabled, rules.rr_industry_benchmark.metric, rules.rr_industry_benchmark.blocked_by, rules.rr_industry_benchmark.inputs]}
+drafted_by: "Claude Code, with build/11-PROACTIVE.md"
+drafted_on: "2026-10-02"
+
+defaults:
+  max_items_shown: 3                 # mirrors setting radar_max_items (02 §5.6); the setting wins
+  max_subjects_per_rule: 2
+  statuses_allowed: [verified, derived]
+  file_trust_min: single             # every file behind the inputs is at least "Checked: one source"
+  mute_days_after_not_needed: 365    # a radar_recheck follow-up closed not_needed mutes the rule for that client
+  unmute_if_severity: high
+  strength:
+    strong_needs: "every proof item V or D, and the band passed by a clear margin"
+    forecast_figure_counts_as: A      # so forecast items are at most moderate (04 §6.8 rule 3)
+
+severity:
+  high:   {label: "Act soon", icon: "!"}
+  medium: {label: "Keep an eye on it", icon: "◆"}
+  low:    {label: "Good to know", icon: "i"}
+
+period_slots:
+  $latest: "latest full period at the rule's grain"
+  $prev: "the period before $latest"
+  $first: "first period of the test window"
+  $year_ago: "the same period one year before $latest"
+  $latest_q: "latest full quarter, whatever the rule's grain"
+  $prev_q: "the quarter before $latest_q"
+  $fy: "latest full fiscal year (FY<yy>-<yy> or FY<yyyy>)"
+  $all: "ALL"
+
+formats: [money, money_short, pct, count, days, ratio, months, period]   # months and period are new ids for 04 §14.5
+
+suppress_reasons: [asked_about, overlaps_other_item, repeat_not_worse, muted, subject_cap, in_whats_coming]
+# in_whats_coming (owner feature C3; 11 §3.4, 15 §18): when dashboard block 5b "What's coming" already covers the same
+# subject, code suppresses the radar candidate so one subject is never raised twice. Applies to the families below and
+# to the forecast part of rr_customer_concentration_rising (its trend part still runs).
+whats_coming_overlap:
+  families: [cash, debt]
+  forecast_part_of: [rr_customer_concentration_rising]
+  rule: "suppress with reason in_whats_coming when a shown forecast_impact of the same subject_key exists for the job's current EFM version"
+# fc placeholder grammar: chapter 15 §7.9 is the one grammar (11 §3.4; 16 §15 row S4). The radar forecasts are single-value
+# series, so their fields are middle@$latest, low@$latest and high@$latest (the forecast made at the latest period).
+# The older spellings .middle@$latest, .low@$latest and .high@$latest are retired (migrated 2026-10-02).
+not_chosen_reasons: [covered_by_question, not_material, weaker, cannot_follow_proof]   # radar.v1 (SCHEMAS §3.4)
+
+copy_rules:
+  next_step_starts_with_verb: true
+  verbs_allowed_first: [Agree, Ask, Call, Chase, Check, Compare, Confirm, Count, Find, Get, Keep, List, Look, Make, Match, Name, Note, Pay, Plan, Put, Review, Send, Set, Speak, Start, Talk, Track, Write]   # a starting list; the owner can extend it
+  selling_terms_blocked: [Tivor, software, app, platform, automate, automation, "AI assistant", subscription, "talk to us", "we can build", "our product"]   # whole words, case-insensitive
+  alarm_terms_blocked: [urgent, critical, crisis, disaster, alarming, danger, dangerous, immediately, catastrophic, collapse]
+  never: ["will (about the future)", "guarantee", "promise", "fire", "lay off", "cut staff", "headcount"]
+
+metrics_needed:
+  # status exists = already in 04 §10.2; status new = proposed for metrics.yaml (04 owns), computed by both engines.
+  - {id: money_in, status: exists}
+  - {id: money_out, status: exists}
+  - {id: closing_cash, status: exists}
+  - {id: revenue_invoiced, status: exists}
+  - {id: operating_spend, status: exists}
+  - {id: operating_margin, status: exists}
+  - {id: interest_cost, status: exists}
+  - {id: interest_cover, status: exists}
+  - {id: financing_in, status: exists}
+  - {id: financing_out, status: exists}
+  - {id: related_party_in, status: exists}
+  - {id: related_party_out, status: exists}
+  - {id: raw_material_spend, status: exists}
+  - {id: rm_pct_of_sales, status: exists}
+  - {id: contribution_pct, status: exists}
+  - {id: days_receivable, status: exists}
+  - {id: top_customer_share, status: exists}
+  - {id: top3_customer_share, status: exists}
+  - {id: "category_out[*]", status: exists}
+  - {id: "category_out[salaries]", status: exists}
+  - {id: net_cash_flow_ex_borrowing, status: new, type: money, definition: "money_in - financing_in - money_out, per period", sources_required: [bank_statement]}
+  - {id: cash_flow_before_debt_service, status: new, type: money, definition: "money_in - financing_in - (money_out - financing_out - interest_cost)", sources_required: [bank_statement]}
+  - {id: top_supplier_share, status: new, type: ratio, definition: "largest raw-material payee's payments / raw_material_spend; table top_suppliers", sources_required: [bank_statement]}
+  - {id: top3_supplier_share, status: new, type: ratio, definition: "top 3 raw-material payees' payments / raw_material_spend", sources_required: [bank_statement]}
+  - {id: receivables_open, status: new, type: money, definition: "open invoice amounts at period end from the matching rule (04 §10.2b), or an ageing file", sources_required: [sales_register, bank_statement]}
+  - {id: receivables_over_90, status: new, type: money, definition: "the part of receivables_open older than 90 days at period end", sources_required: [sales_register, bank_statement]}
+  - {id: receivables_over_90_share, status: new, type: ratio, definition: "receivables_over_90 / receivables_open", sources_required: [sales_register, bank_statement]}
+  - {id: payroll_cost, status: new, type: money, definition: "category_out[salaries] + category_out[labour_wages] (labels.yaml key for Labour & wages drafted in Phase 5; assumed labour_wages)", sources_required: [bank_statement]}
+  - {id: payroll_pct_of_sales, status: new, type: ratio, definition: "payroll_cost / revenue_invoiced", sources_required: [bank_statement, sales_register]}
+  - {id: possible_duplicate_payments_count, status: new, type: count, definition: "spec D-1 (11-PROACTIVE §3.6); window_days constant = 7", sources_required: [bank_statement]}
+  - {id: possible_duplicate_payments_amount, status: new, type: money, definition: "spec D-1; sum of the later payment of each pair", sources_required: [bank_statement]}
+  - {id: round_amount_payments_count, status: new, type: count, definition: "spec D-2; round unit INR 10000, USD 1000 [est]", sources_required: [bank_statement]}
+  - {id: round_amount_payments_amount, status: new, type: money, definition: "spec D-2", sources_required: [bank_statement]}
+  - {id: round_amount_payments_share, status: new, type: ratio, definition: "spec D-2; round count / eligible count", sources_required: [bank_statement]}
+  - {id: off_hours_payments_count, status: new, type: count, definition: "spec D-3; weekends only unless a sourced holiday list or record times exist", sources_required: [bank_statement]}
+  - {id: off_hours_payments_amount, status: new, type: money, definition: "spec D-3", sources_required: [bank_statement]}
+  - {id: off_hours_payments_share, status: new, type: ratio, definition: "spec D-3; off-hours count / eligible count", sources_required: [bank_statement]}
+  - {id: new_payees_amount, status: new, type: money, definition: "spec D-4", sources_required: [bank_statement]}
+  - {id: new_payees_share, status: new, type: ratio, definition: "spec D-4; new_payees_amount / money_out of the same quarter", sources_required: [bank_statement]}
+  - {id: credit_note_amount, status: new, type: money, definition: "sum of credit notes in the sales register, as positive amounts", sources_required: [sales_register]}
+  - {id: credit_note_rate, status: new, type: ratio, definition: "credit_note_amount / sum of positive invoices", sources_required: [sales_register]}
+  - {id: statutory_payments_after_due_count, status: new, type: count, definition: "spec D-5; verified calendar entries only", sources_required: [bank_statement]}
+  - {id: statutory_payments_after_due_amount, status: new, type: money, definition: "spec D-5", sources_required: [bank_statement]}
+  - {id: fx_invoiced_share, status: new, type: ratio, definition: "invoices printed in a currency other than the client's / revenue_invoiced", sources_required: [sales_register]}
+  - {id: "fx_invoiced_amount_fc[*]", status: new, type: money, definition: "total of those invoices in that currency", sources_required: [sales_register]}
+  - {id: "fx_sensitivity_per_unit[*]", status: new, type: money, definition: "change in yearly sales, in the client's currency, for a one-unit move in that exchange rate (= the foreign-currency total, expressed in the client's currency)", sources_required: [sales_register]}
+  - {id: export_receivables_open, status: new, type: money, definition: "open export invoices at period end (invoice date stands in for export date)", sources_required: [sales_register, bank_statement]}
+  - {id: export_receivables_aged, status: new, type: money, definition: "the part of export_receivables_open older than the warning age (default 6 months)", sources_required: [sales_register, bank_statement]}
+  - {id: export_receivables_overdue, status: new, type: money, definition: "the part older than statutory_limits.in_export_realisation_period", sources_required: [sales_register, bank_statement]}
+  - {id: related_party_in_share, status: new, type: ratio, definition: "related_party_in / money_in", sources_required: [bank_statement]}
+  - {id: related_party_out_share, status: new, type: ratio, definition: "related_party_out / money_out", sources_required: [bank_statement]}
+  - {id: "covenant_headroom[*]", status: new, type: ratio, definition: "(actual - limit) / limit for a covenant fact on a registry metric, signed so that negative = past the limit", sources_required: []}
+  - {id: scheduled_debt_service_next, status: new, type: money, definition: "scheduled loan payments (principal + interest) in the forecast horizon, from repayment_schedule facts", sources_required: []}
+  - {id: msme_payments_late_count, status: new, type: count, definition: "payments to MSME-marked suppliers later than the legal window (window not verified)", sources_required: [purchase_register]}
+  - {id: msme_payments_late_amount, status: new, type: money, definition: "as above, amount", sources_required: [purchase_register]}
+  - {id: stock_aged_share, status: new, type: ratio, definition: "stock value older than 180 days / stock value; needs a stock-ageing doc type", sources_required: []}
+
+forecasts_needed:
+  # type forecast in metrics.yaml (proposed); computed at step 8 by both engines; status projection; tag A (11-PROACTIVE §4.3).
+  - id: fc_cash_runway
+    method: runway
+    balance: closing_cash
+    series: net_cash_flow_ex_borrowing
+    grain: month
+    basis_points: 6
+    fields: [expected, range_low, range_high, crossing_period, crossing_earliest, crossing_latest, basis_from, basis_to, horizon]
+  - id: fc_loan_service_gap
+    method: scheduled_vs_capacity
+    balance: closing_cash
+    scheduled: scheduled_debt_service_next
+    series: cash_flow_before_debt_service
+    grain: month
+    basis_points: 6
+    horizon_points: 3
+    fields: [expected, range_low, range_high, basis_from, basis_to, horizon]
+  - id: fc_top_customer_share
+    method: trend_projection
+    series: top_customer_share
+    grain: quarter
+    basis_points: 4
+    horizon_points: 2
+    fields: [expected, range_low, range_high, basis_from, basis_to, horizon]
+  - id: "fc_covenant_crossing[*]"
+    method: threshold_crossing
+    series: "the covenant fact's metric"
+    limit: "the covenant fact's limit"
+    grain: quarter
+    basis_points: 4
+    horizon_points: 2
+    fields: [crossing_period, crossing_earliest, crossing_latest, basis_from, basis_to, horizon]
+
+statutory_limits:
+  - id: in_export_realisation_period
+    country: IN
+    value: "9"
+    format: months
+    verified: true
+    source_url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10395"
+    source_note: "RBI Master Direction, Export of Goods and Services, section A.2(i): 'the period of realization and repatriation of export proceeds shall be nine months from the date of export for all exporters' (page shows an update of 17 Jul 2026)."
+    accessed: "2026-10-02"
+    recheck: quarterly
+  - id: in_msme_payment_window_days
+    country: IN
+    value: null
+    format: days
+    verified: false
+    source_url: null
+    source_note: "MSMED Act payment window. NOT verified in this session. Fill from the official text and get owner approval before enabling rr_msme_supplier_late."
+    accessed: null
+    recheck: quarterly
+
+rules:
+
+  # 1 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_cash_runway
+    version: 1
+    enabled: true
+    title: "Cash may run short"
+    family: cash
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    metric: fc_cash_runway
+    inputs: [closing_cash, net_cash_flow_ex_borrowing, fc_cash_runway]
+    grain: month
+    params:
+      high_below:   {value: "3", format: months}
+      medium_below: {value: "6", format: months}
+      plan_weeks:   {value: "13", format: count}
+      repeat_worse: {value: "1", format: months}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "fc:fc_cash_runway.middle@$latest", op: lt, param: high_below}}]}
+        medium: {all: [{cmp: {ref: "fc:fc_cash_runway.middle@$latest", op: lt, param: medium_below}}]}
+    minimum_evidence: {periods_min: 6, statuses: [verified, derived], file_trust_min: single, xtests_ok: [X-05]}
+    severity: {must_show_at: high}
+    impact_ref: "m:closing_cash@$latest"
+    overlaps: []
+    repeat_if_worse_by: repeat_worse
+    proof_refs: ["m:closing_cash@$latest", "m:net_cash_flow_ex_borrowing@$prev_q", "m:net_cash_flow_ex_borrowing@$latest_q"]
+    copy:
+      headline: "At the recent rate, the bank balance lasts about {{fc:fc_cash_runway.middle@$latest}} (forecast: between {{fc:fc_cash_runway.low@$latest}} and {{fc:fc_cash_runway.high@$latest}})."
+      next_steps:
+        - {key: plan_weekly_cash, text: "List the payments due and the money expected in, week by week, for the next {{rp:rr_cash_runway.plan_weeks}} weeks.", owner_role: "the owner or the accounts team"}
+        - {key: talk_to_bank_early, text: "Talk to your bank about your options now, while the balance is still positive.", owner_role: "the owner"}
+        - {key: chase_largest_debtors, text: "Chase the customers who owe you the most this week.", owner_role: "the accounts team"}
+      forecast_assumptions:
+        - "Assumes money keeps coming in and going out as it did from {{fc:fc_cash_runway.basis_from}} to {{fc:fc_cash_runway.basis_to}}."
+        - "Counts the bank balance only: not unused overdraft or loans not yet drawn."
+        - "A forecast, not a promise."
+    counter_evidence:
+      - "Large one-off payments in the basis months, for example a loan paid off early, make the rate look worse than normal."
+      - "Money already agreed but not yet received, such as an approved loan or a customer advance, is not in the bank yet."
+      - "Seasonal businesses can use cash for some months and recover later."
+    would_change_if:
+      - "Bank statements for the months after the basis show money in catching up with money out."
+      - "The client confirms a loan or advance that is agreed but not yet paid in."
+    followups: [fu_forecast_near, fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; owner can change. A runway of six months or more is beyond the forecast horizon and is not shown as a figure."
+
+  # 2 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_loan_service_gap
+    version: 1
+    enabled: true
+    title: "Loan payments may be larger than the cash available"
+    family: debt
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [repayment_schedule], doc_types_required: [bank_statement]}
+    metric: fc_loan_service_gap
+    inputs: [closing_cash, cash_flow_before_debt_service, scheduled_debt_service_next, fc_loan_service_gap]
+    grain: month
+    params:
+      zero: {value: "0", format: money}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "fc:fc_loan_service_gap.middle@$latest", op: gt, param: zero}}]}
+        medium: {all: [{cmp: {ref: "fc:fc_loan_service_gap.high@$latest", op: gt, param: zero}}]}
+    minimum_evidence: {periods_min: 6, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: high}
+    impact_ref: "m:scheduled_debt_service_next@$latest"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:scheduled_debt_service_next@$latest", "m:closing_cash@$latest", "m:cash_flow_before_debt_service@$latest"]
+    copy:
+      headline: "Loan payments due over the next {{fc:fc_loan_service_gap.horizon}} are larger than the cash the business is likely to have by about {{fc:fc_loan_service_gap.middle@$latest}} (forecast: between {{fc:fc_loan_service_gap.low@$latest}} and {{fc:fc_loan_service_gap.high@$latest}})."
+      next_steps:
+        - {key: talk_to_lender_early, text: "Talk to the lender before the next payment date about moving or spreading the payments.", owner_role: "the owner"}
+        - {key: plan_weekly_cash, text: "List the payments due and the money expected in, week by week, until the last of these loan payments.", owner_role: "the accounts team"}
+      forecast_assumptions:
+        - "Uses the repayment schedule in the client's facts and the cash pattern from {{fc:fc_loan_service_gap.basis_from}} to {{fc:fc_loan_service_gap.basis_to}}."
+        - "Counts the bank balance only: not unused overdraft or new loans."
+        - "A forecast, not a promise."
+    counter_evidence:
+      - "A loan that rolls over automatically may not need paying from cash."
+      - "An agreed new loan or a large customer payment due soon would close the gap."
+    would_change_if:
+      - "The lender confirms a rollover or a new schedule."
+      - "Newer bank statements show more money coming in."
+    followups: [fu_forecast_near, fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; any expected gap above zero is serious, so it is high."
+
+  # 3 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_interest_burden
+    version: 1
+    enabled: true
+    title: "Interest takes a large part of profit"
+    family: debt
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    metric: interest_cover
+    inputs: [interest_cover, operating_margin, interest_cost]
+    grain: year
+    params:
+      high_below:   {value: "1.5", format: ratio}
+      medium_below: {value: "2.5", format: ratio}
+      zero:         {value: "0", format: money}
+      repeat_worse: {value: "0.3", format: ratio}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:interest_cover@$fy", op: lt, param: high_below}}, {cmp: {ref: "m:interest_cost@$fy", op: gt, param: zero}}]}
+        medium: {all: [{cmp: {ref: "m:interest_cover@$fy", op: lt, param: medium_below}}, {cmp: {ref: "m:interest_cost@$fy", op: gt, param: zero}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:interest_cost@$fy"
+    overlaps: []
+    repeat_if_worse_by: repeat_worse
+    asked_about_keys: [interest_cover, interest_cost]
+    proof_refs: ["m:interest_cover@$fy", "m:operating_margin@$fy", "m:interest_cost@$fy"]
+    copy:
+      headline: "Profit before interest was {{m:interest_cover@$fy}} the interest paid in the latest full year."
+      next_steps:
+        - {key: list_loans_by_rate, text: "List each loan with its rate, and ask the bank whether the most expensive loan can be reduced or moved.", owner_role: "the owner"}
+        - {key: repay_costliest_first, text: "Agree which loan to pay down first, starting with the most expensive.", owner_role: "the owner"}
+    counter_evidence:
+      - "A year with a one-off loss makes cover look worse than usual."
+      - "Interest on a loan taken for a new machine or building can be high before the asset starts earning."
+    would_change_if:
+      - "Lender statements show a lower rate or a smaller balance than the interest suggests."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; owner can change."
+
+  # 4 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_covenant_headroom
+    version: 1
+    enabled: true
+    title: "Close to a limit in a loan agreement"
+    family: debt
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [covenant], doc_types_required: []}
+    per: covenant
+    metric: "covenant_headroom[*]"
+    inputs: ["covenant_headroom[*]", "fc_covenant_crossing[*]"]
+    grain: quarter
+    params:
+      zero:            {value: "0", format: pct, precision: 0}
+      headroom_medium: {value: "0.10", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:covenant_headroom[$fact]@$latest", op: lt, param: zero}}]}
+        medium: {any: [{cmp: {ref: "m:covenant_headroom[$fact]@$latest", op: lt, param: headroom_medium}}, {cmp: {ref: "fc:fc_covenant_crossing[$fact].crossing_earliest", op: is_set, param: null}}]}
+    minimum_evidence: {periods_min: 4, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: high}
+    impact_ref: "m:interest_cost@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:covenant_headroom[$fact]@$latest"]
+    copy:
+      headline: "Your loan agreement sets a limit ({{f:$fact}}). The latest figure is {{m:covenant_headroom[$fact]@$latest}} away from it; a minus means it is past the limit."
+      next_steps:
+        - {key: talk_to_lender_early, text: "Talk to the lender before the next test date, and ask what happens if the limit is missed.", owner_role: "the owner"}
+        - {key: check_test_dates, text: "Check in the loan agreement when the lender tests this limit next.", owner_role: "the accounts team"}
+      forecast_assumptions:
+        - "If shown with a date: assumes the straight-line trend from {{fc:fc_covenant_crossing[$fact].basis_from}} to {{fc:fc_covenant_crossing[$fact].basis_to}} continues."
+        - "The lender may measure the figure in its own way; check the agreement's definition."
+    counter_evidence:
+      - "Lenders often define these figures differently from our standard definition."
+      - "Some agreements test the limit only once a year."
+    would_change_if:
+      - "The loan agreement's own definition or test date differs from the client's fact."
+    followups: [fu_forecast_near, fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; the limit itself comes from the client's covenant fact."
+
+  # 5 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_customer_concentration
+    version: 1
+    enabled: true
+    title: "One customer is a large part of sales"
+    family: customers
+    comparison: concentration
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [restaurants, retail_ecom, hospitality], facts_required: [], doc_types_required: [sales_register]}
+    metric: top_customer_share
+    inputs: [top_customer_share, top3_customer_share, revenue_invoiced]
+    grain: year
+    params:
+      high_at:        {value: "0.40", format: pct, precision: 0}
+      medium_at:      {value: "0.25", format: pct, precision: 0}
+      top3_medium_at: {value: "0.60", format: pct, precision: 0}
+      repeat_worse:   {value: "0.05", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:top_customer_share@$fy", op: ge, param: high_at}}]}
+        medium: {any: [{cmp: {ref: "m:top_customer_share@$fy", op: ge, param: medium_at}}, {cmp: {ref: "m:top3_customer_share@$fy", op: ge, param: top3_medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single, parties_min: 5}
+    severity: {must_show_at: null}
+    impact_ref: "m:revenue_invoiced@$fy"
+    overlaps: [rr_customer_concentration_rising]
+    repeat_if_worse_by: repeat_worse
+    subject_slots: {party: "top party of table top_customers"}
+    asked_about_keys: [top_customer_share, top3_customer_share]
+    proof_refs: ["m:top_customer_share@$fy", "m:top3_customer_share@$fy", "m:revenue_invoiced@$fy"]
+    copy:
+      headline: "Your largest customer, {{p:$party}}, bought {{m:top_customer_share@$fy}} of everything you sold in the latest full year."
+      next_steps:
+        - {key: agree_terms, text: "Agree written payment terms with this customer, and make a short list of other customers you could win.", owner_role: "the owner or the sales lead"}
+        - {key: plan_if_lost, text: "Write down what you would do if this customer bought less or paid late.", owner_role: "the owner"}
+    counter_evidence:
+      - "A long contract with a reliable customer lowers the risk."
+      - "Some industries naturally sell to a few large buyers."
+    would_change_if:
+      - "A signed multi-year contract with this customer."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; owner can change."
+
+  # 6 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_customer_concentration_rising
+    version: 1
+    enabled: true
+    title: "One customer's share keeps growing"
+    family: customers
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [restaurants, retail_ecom, hospitality], facts_required: [], doc_types_required: [sales_register]}
+    metric: top_customer_share
+    inputs: [top_customer_share, fc_top_customer_share]
+    grain: quarter
+    params:
+      quarters:   {value: "3", format: count}
+      min_rise:   {value: "0.05", format: pct, precision: 0}
+      high_at:    {value: "0.40", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{trend: {series: "m:top_customer_share", grain: quarter, direction: up, consecutive: quarters, min_total_change: min_rise}}, {cmp: {ref: "fc:fc_top_customer_share.middle@$latest", op: ge, param: high_at}}]}
+        medium: {all: [{trend: {series: "m:top_customer_share", grain: quarter, direction: up, consecutive: quarters, min_total_change: min_rise}}]}
+    minimum_evidence: {periods_min: 4, statuses: [verified, derived], file_trust_min: single, parties_min: 5}
+    severity: {must_show_at: null}
+    impact_ref: "m:revenue_invoiced@$fy"
+    overlaps: [rr_customer_concentration]
+    repeat_if_worse_by: null
+    asked_about_keys: [top_customer_share, top3_customer_share]
+    proof_refs: ["m:top_customer_share@$first", "m:top_customer_share@$latest"]
+    copy:
+      headline: "Your largest customer's share of sales rose for {{rp:rr_customer_concentration_rising.quarters}} quarters in a row, from {{m:top_customer_share@$first}} to {{m:top_customer_share@$latest}}. If the trend continues, it reaches {{fc:fc_top_customer_share.middle@$latest}} (forecast)."
+      next_steps:
+        - {key: grow_other_customers, text: "Make a short list of other customers you could win, and agree who calls them.", owner_role: "the owner or the sales lead"}
+      forecast_assumptions:
+        - "Assumes the straight-line trend from {{fc:fc_top_customer_share.basis_from}} to {{fc:fc_top_customer_share.basis_to}} continues."
+        - "A forecast, not a promise."
+    counter_evidence:
+      - "A single large order in the latest quarter can make the trend look steeper than it is."
+    would_change_if:
+      - "Next quarter's sales register shows the share falling."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 7 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_supplier_concentration
+    version: 1
+    enabled: true
+    title: "One supplier gets most of the purchases"
+    family: suppliers
+    comparison: concentration
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [services, saas], facts_required: [], doc_types_required: [bank_statement]}
+    metric: top_supplier_share
+    inputs: [top_supplier_share, top3_supplier_share, raw_material_spend]
+    grain: year
+    params:
+      high_at:      {value: "0.70", format: pct, precision: 0}
+      medium_at:    {value: "0.50", format: pct, precision: 0}
+      top_items:    {value: "10", format: count}
+      repeat_worse: {value: "0.05", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:top_supplier_share@$fy", op: ge, param: high_at}}]}
+        medium: {all: [{cmp: {ref: "m:top_supplier_share@$fy", op: ge, param: medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single, parties_min: 3}
+    severity: {must_show_at: null}
+    impact_ref: "m:raw_material_spend@$fy"
+    overlaps: []
+    repeat_if_worse_by: repeat_worse
+    subject_slots: {party: "top party of table top_suppliers"}
+    asked_about_keys: [top_supplier_share, top3_supplier_share]
+    proof_refs: ["m:top_supplier_share@$fy", "m:raw_material_spend@$fy"]
+    copy:
+      headline: "Your largest supplier, {{p:$party}}, received {{m:top_supplier_share@$fy}} of what you spent on raw materials in the latest full year."
+      next_steps:
+        - {key: second_quote, text: "Get a price quote from another supplier for your {{rp:rr_supplier_concentration.top_items}} most-used items.", owner_role: "the purchasing lead"}
+        - {key: written_terms, text: "Agree written prices and delivery terms with this supplier.", owner_role: "the owner"}
+    counter_evidence:
+      - "A single supplier can give better prices for bigger orders."
+      - "Some materials have just a single local supplier."
+    would_change_if:
+      - "A signed supply contract with fixed prices."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 8 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_margin_erosion
+    version: 1
+    enabled: true
+    title: "Margin is slipping quarter after quarter"
+    family: margin
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [sales_register, bank_statement]}
+    metric: contribution_pct
+    inputs: [contribution_pct]
+    grain: quarter
+    params:
+      quarters:    {value: "3", format: count}
+      medium_fall: {value: "0.02", format: pct, precision: 1}
+      high_fall:   {value: "0.05", format: pct, precision: 1}
+    test:
+      bands:
+        high:   {all: [{trend: {series: "m:contribution_pct", grain: quarter, direction: down, consecutive: quarters, min_total_change: high_fall}}]}
+        medium: {all: [{trend: {series: "m:contribution_pct", grain: quarter, direction: down, consecutive: quarters, min_total_change: medium_fall}}]}
+    minimum_evidence: {periods_min: 4, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:revenue_invoiced@$fy"
+    overlaps: [rr_input_cost_creep]
+    repeat_if_worse_by: null
+    asked_about_keys: [contribution_pct]
+    proof_refs: ["m:contribution_pct@$first", "m:contribution_pct@$latest"]
+    copy:
+      headline: "Your margin after direct costs fell for {{rp:rr_margin_erosion.quarters}} quarters in a row, from {{m:contribution_pct@$first}} to {{m:contribution_pct@$latest}}."
+      next_steps:
+        - {key: compare_prices_costs, text: "Compare the price and the direct cost of your best-selling products with a year ago.", owner_role: "the owner"}
+    counter_evidence:
+      - "A change in the mix of products sold can move the margin without any price or cost change."
+    would_change_if:
+      - "Product-level sales and cost records show the mix, not prices, moved."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 9 ───────────────────────────────────────────────────────────────────────────
+  - id: rr_input_cost_creep
+    version: 1
+    enabled: true
+    title: "Raw materials take a growing share of sales"
+    family: margin
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [services, saas], facts_required: [], doc_types_required: [sales_register, bank_statement]}
+    metric: rm_pct_of_sales
+    inputs: [rm_pct_of_sales]
+    grain: quarter
+    params:
+      quarters:    {value: "3", format: count}
+      medium_rise: {value: "0.02", format: pct, precision: 1}
+      high_rise:   {value: "0.05", format: pct, precision: 1}
+    test:
+      bands:
+        high:   {all: [{trend: {series: "m:rm_pct_of_sales", grain: quarter, direction: up, consecutive: quarters, min_total_change: high_rise}}]}
+        medium: {all: [{trend: {series: "m:rm_pct_of_sales", grain: quarter, direction: up, consecutive: quarters, min_total_change: medium_rise}}]}
+    minimum_evidence: {periods_min: 4, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:raw_material_spend@$fy"
+    overlaps: [rr_margin_erosion]
+    repeat_if_worse_by: null
+    asked_about_keys: [rm_pct_of_sales, raw_material_spend]
+    proof_refs: ["m:rm_pct_of_sales@$first", "m:rm_pct_of_sales@$latest"]
+    copy:
+      headline: "Raw materials took a bigger share of sales for {{rp:rr_input_cost_creep.quarters}} quarters in a row, from {{m:rm_pct_of_sales@$first}} to {{m:rm_pct_of_sales@$latest}}."
+      next_steps:
+        - {key: compare_purchase_prices, text: "Compare this year's purchase prices for your main materials with last year's, item by item.", owner_role: "the purchasing lead"}
+    counter_evidence:
+      - "Buying stock ahead of a price rise raises purchases now and lowers them later."
+    would_change_if:
+      - "Stock records show the extra purchases are still on the shelf."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 10 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_dso_drift
+    version: 1
+    enabled: true
+    title: "Customers are paying more slowly"
+    family: working_capital
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [restaurants, retail_ecom], facts_required: [], doc_types_required: [sales_register, bank_statement]}
+    metric: days_receivable
+    inputs: [days_receivable]
+    grain: quarter
+    params:
+      quarters:    {value: "3", format: count}
+      medium_rise: {value: "10", format: days}
+      high_rise:   {value: "20", format: days}
+    test:
+      bands:
+        high:   {all: [{trend: {series: "m:days_receivable", grain: quarter, direction: up, consecutive: quarters, min_total_change: high_rise}}]}
+        medium: {all: [{trend: {series: "m:days_receivable", grain: quarter, direction: up, consecutive: quarters, min_total_change: medium_rise}}]}
+    minimum_evidence: {periods_min: 4, statuses: [verified, derived], file_trust_min: single, xtests_ok: [X-09]}
+    severity: {must_show_at: null}
+    impact_ref: "m:revenue_invoiced@$fy"
+    overlaps: [rr_receivables_ageing]
+    repeat_if_worse_by: null
+    asked_about_keys: [days_receivable, receivables_over_90_share]
+    proof_refs: ["m:days_receivable@$first", "m:days_receivable@$latest"]
+    copy:
+      headline: "Customers took longer to pay for {{rp:rr_dso_drift.quarters}} quarters in a row: from {{m:days_receivable@$first}} to {{m:days_receivable@$latest}}."
+      next_steps:
+        - {key: call_oldest, text: "Call the customers with the oldest unpaid invoices this week and agree payment dates.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "A few large invoices raised near a quarter's end can push the average up for a while."
+    would_change_if:
+      - "Next quarter's records show the average falling back."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; needs X-09 (matching rate) to pass so the days figure rests on matched receipts."
+
+  # 11 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_receivables_ageing
+    version: 1
+    enabled: true
+    title: "A lot of money owed to you is old"
+    family: working_capital
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [restaurants, retail_ecom], facts_required: [], doc_types_required_any_of: [[sales_register, bank_statement], [ageing]]}
+    metric: receivables_over_90_share
+    inputs: [receivables_over_90_share, receivables_over_90, receivables_open, revenue_invoiced]
+    grain: quarter
+    params:
+      high_at:      {value: "0.30", format: pct, precision: 0}
+      medium_at:    {value: "0.15", format: pct, precision: 0}
+      material:     {value: "0.02", format: pct, precision: 0}
+      age_days:     {value: "90", format: days}
+      repeat_worse: {value: "0.05", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:receivables_over_90_share@$latest", op: ge, param: high_at}}]}
+        medium: {all: [{cmp: {ref: "m:receivables_over_90_share@$latest", op: ge, param: medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single, materiality: {ref: "m:receivables_over_90@$latest", share_of: "m:revenue_invoiced@$fy", min_param: material}}
+    severity: {must_show_at: null}
+    impact_ref: "m:receivables_over_90@$latest"
+    overlaps: [rr_dso_drift]
+    repeat_if_worse_by: repeat_worse
+    asked_about_keys: [receivables_over_90_share, receivables_over_90, days_receivable]
+    proof_refs: ["m:receivables_over_90@$latest", "m:receivables_open@$latest"]
+    copy:
+      headline: "{{m:receivables_over_90_share@$latest}} of the money customers owe you is more than {{rp:rr_receivables_ageing.age_days}} old ({{m:receivables_over_90@$latest}})."
+      next_steps:
+        - {key: date_each_invoice, text: "List every invoice older than {{rp:rr_receivables_ageing.age_days}} and agree a payment date for each.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "Some old invoices may be in dispute or already settled in a way the bank records do not show, such as a credit note."
+    would_change_if:
+      - "The client's own receivables list shows these invoices as settled."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 12 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_stock_ageing
+    version: 1
+    enabled: false
+    blocked_by: "04 §6.3 has no stock-ageing doc type yet; switch on when it exists and passes its tests (open item O-11)."
+    title: "Much of the stock is old"
+    family: stock
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: [wholesale, manufacturing, retail_ecom, textiles], exclude_industries: [], facts_required: [], doc_types_required: []}
+    metric: stock_aged_share
+    inputs: [stock_aged_share]
+    grain: quarter
+    params:
+      high_at:   {value: "0.30", format: pct, precision: 0}
+      medium_at: {value: "0.15", format: pct, precision: 0}
+      age_days:  {value: "180", format: days}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:stock_aged_share@$latest", op: ge, param: high_at}}]}
+        medium: {all: [{cmp: {ref: "m:stock_aged_share@$latest", op: ge, param: medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: null
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:stock_aged_share@$latest"]
+    copy:
+      headline: "{{m:stock_aged_share@$latest}} of your stock value is older than {{rp:rr_stock_ageing.age_days}}."
+      next_steps:
+        - {key: clear_old_stock, text: "Agree a plan to sell or return the oldest stock first.", owner_role: "the stores or sales lead"}
+    counter_evidence:
+      - "Some goods keep their value for a long time."
+    would_change_if:
+      - "A stock count shows the old items are already sold."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 13 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_payroll_creep
+    version: 1
+    enabled: true
+    title: "Pay takes a growing share of sales"
+    family: people
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement, sales_register]}
+    metric: payroll_pct_of_sales
+    inputs: [payroll_pct_of_sales, payroll_cost, revenue_invoiced]
+    grain: year
+    params:
+      years:       {value: "2", format: count}
+      medium_rise: {value: "0.02", format: pct, precision: 1}
+      high_rise:   {value: "0.05", format: pct, precision: 1}
+    test:
+      bands:
+        high:   {all: [{trend: {series: "m:payroll_pct_of_sales", grain: year, direction: up, consecutive: years, min_total_change: high_rise}}]}
+        medium: {all: [{trend: {series: "m:payroll_pct_of_sales", grain: year, direction: up, consecutive: years, min_total_change: medium_rise}}]}
+    minimum_evidence: {periods_min: 3, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:payroll_cost@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    asked_about_keys: [payroll_pct_of_sales, payroll_cost, "category_out[salaries]"]
+    proof_refs: ["m:payroll_pct_of_sales@$first", "m:payroll_pct_of_sales@$latest", "m:payroll_cost@$latest"]
+    copy:
+      headline: "Pay took a bigger share of sales for {{rp:rr_payroll_creep.years}} years in a row: from {{m:payroll_pct_of_sales@$first}} to {{m:payroll_pct_of_sales@$latest}}."
+      next_steps:
+        - {key: hours_vs_sales, text: "Compare hours worked with sales, month by month, for your busiest and quietest months.", owner_role: "the owner or the operations lead"}
+    counter_evidence:
+      - "Hiring ahead of planned growth raises pay before sales follow."
+      - "Pay rises required by law raise the share without any change in staff."
+    would_change_if:
+      - "A hiring plan that shows the extra staff were taken on for growth already agreed."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]. Staff wording rule: speak of hours and sales, never of cutting people."
+
+  # 14 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_revenue_drop
+    version: 1
+    enabled: true
+    title: "Sales are below last year, month after month"
+    family: sales
+    comparison: trend
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [sales_register]}
+    metric: revenue_invoiced
+    inputs: [revenue_invoiced]
+    grain: month
+    params:
+      months:    {value: "3", format: count}
+      high_drop: {value: "0.15", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{below_year_ago: {series: "m:revenue_invoiced", grain: month, consecutive: months, min_drop: high_drop}}]}
+        medium: {all: [{below_year_ago: {series: "m:revenue_invoiced", grain: month, consecutive: months, min_drop: null}}]}
+    minimum_evidence: {periods_min: 15, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:revenue_invoiced@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:revenue_invoiced@$latest", "m:revenue_invoiced@$year_ago"]
+    copy:
+      headline: "Sales in each of the last {{rp:rr_revenue_drop.months}} months were below the same month a year earlier: {{m:revenue_invoiced@$latest}} in the latest month, against {{m:revenue_invoiced@$year_ago}}."
+      next_steps:
+        - {key: who_bought_less, text: "Look at which customers or products bought less than a year ago, and call the biggest of them.", owner_role: "the sales lead"}
+    counter_evidence:
+      - "A large order a year ago can make this year look weak by comparison."
+      - "Invoices raised late in the month may fall into the next month."
+    would_change_if:
+      - "The client confirms a one-off order in the same months last year."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]. Comparing with the same month a year earlier removes most seasonal effects."
+
+  # 15 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_expense_spike
+    version: 1
+    enabled: true
+    title: "A spending category jumped"
+    family: cost
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    per: category
+    exclude_subjects: [taxes_paid, sales_tax_paid, income_tax_paid, payroll_tax, loan_principal_repaid, interest_paid, own_transfer_out, capital_spend, related_party_out]
+    metric: "category_out[*]"
+    inputs: ["category_out[*]", money_out]
+    grain: quarter
+    params:
+      factor_low:    {value: "2", format: count}
+      factor_medium: {value: "3", format: count}
+      history:       {value: "4", format: count}
+      material:      {value: "0.005", format: pct, precision: 1}
+    test:
+      bands:
+        medium: {all: [{spike: {series: "m:category_out[$category]", grain: quarter, factor: factor_medium, history_periods: history}}]}
+        low:    {all: [{spike: {series: "m:category_out[$category]", grain: quarter, factor: factor_low, history_periods: history}}]}
+    minimum_evidence: {periods_min: 5, statuses: [verified, derived], file_trust_min: single, materiality: {ref: "m:category_out[$category]@$latest", share_of: "m:money_out@$latest", min_param: material}}
+    severity: {must_show_at: null}
+    impact_ref: "m:category_out[$category]@$latest"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:category_out[$category]@$latest", "m:category_out[$category]@$prev"]
+    copy:
+      headline: "Spending on $category_label was {{m:category_out[$category]@$latest}} in the latest quarter, more than {{rp:rr_expense_spike.factor_low}} times the highest of the {{rp:rr_expense_spike.history}} quarters before."
+      next_steps:
+        - {key: bills_behind, text: "Ask for the bills behind this spending and check whether it was a one-off.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "A planned repair, a yearly payment or a bill paid early can make a single quarter jump."
+    would_change_if:
+      - "The bills show a yearly or one-off payment."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]. Compared with the largest earlier quarter, not an average, so the rule is easy to explain."
+
+  # 16 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_duplicate_payments
+    version: 1
+    enabled: true
+    title: "Some payments look like repeats"
+    family: payments_control
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    metric: possible_duplicate_payments_amount
+    inputs: [possible_duplicate_payments_count, possible_duplicate_payments_amount, money_out]
+    grain: year
+    params:
+      min_count:   {value: "1", format: count}
+      medium_share: {value: "0.001", format: pct, precision: 1}
+      high_share:  {value: "0.01", format: pct, precision: 0}
+      window_days: {value: "7", format: days, mirrors_metric_constant: "possible_duplicate_payments.window_days"}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:possible_duplicate_payments_count@$fy", op: ge, param: min_count}}, {share: {ref: "m:possible_duplicate_payments_amount@$fy", of: "m:money_out@$fy", op: ge, param: high_share}}]}
+        medium: {all: [{cmp: {ref: "m:possible_duplicate_payments_count@$fy", op: ge, param: min_count}}, {share: {ref: "m:possible_duplicate_payments_amount@$fy", of: "m:money_out@$fy", op: ge, param: medium_share}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:possible_duplicate_payments_amount@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:possible_duplicate_payments_count@$fy", "m:possible_duplicate_payments_amount@$fy"]
+    copy:
+      headline: "{{m:possible_duplicate_payments_count@$fy}} payments look like repeats: same supplier, same amount, within {{rp:rr_duplicate_payments.window_days}} ({{m:possible_duplicate_payments_amount@$fy}} in total)."
+      next_steps:
+        - {key: match_to_invoices, text: "Ask these suppliers for a statement of account and match each payment to an invoice.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "Agreed instalments of the same amount look like repeats."
+      - "Genuine repeat orders of the same value in the same week are possible."
+    would_change_if:
+      - "The suppliers' statements show an invoice for each payment."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 17 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_round_amount_payments
+    version: 1
+    enabled: true
+    title: "Many payments are exact round amounts"
+    family: payments_control
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    metric: round_amount_payments_share
+    inputs: [round_amount_payments_share, round_amount_payments_amount, round_amount_payments_count, money_out]
+    grain: year
+    params:
+      low_at:      {value: "0.30", format: pct, precision: 0}
+      medium_at:   {value: "0.50", format: pct, precision: 0}
+      material:    {value: "0.01", format: pct, precision: 0}
+    test:
+      bands:
+        medium: {all: [{cmp: {ref: "m:round_amount_payments_share@$fy", op: ge, param: medium_at}}, {share: {ref: "m:round_amount_payments_amount@$fy", of: "m:money_out@$fy", op: ge, param: material}}]}
+        low:    {all: [{cmp: {ref: "m:round_amount_payments_share@$fy", op: ge, param: low_at}}, {share: {ref: "m:round_amount_payments_amount@$fy", of: "m:money_out@$fy", op: ge, param: material}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single, records_min: 50}
+    severity: {must_show_at: null}
+    impact_ref: "m:round_amount_payments_amount@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:round_amount_payments_share@$fy", "m:round_amount_payments_amount@$fy"]
+    copy:
+      headline: "{{m:round_amount_payments_share@$fy}} of the money paid out went in exact round amounts ({{m:round_amount_payments_amount@$fy}} in total)."
+      next_steps:
+        - {key: bills_for_round, text: "Ask for the bills behind the largest round-amount payments.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "Advances and agreed instalments are often round amounts."
+    would_change_if:
+      - "Bills or agreements exist for the largest round-amount payments."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]. Rent, salaries, taxes, loans and related-party payments are left out of the count."
+
+  # 18 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_off_hours_payments
+    version: 1
+    enabled: true
+    title: "Many payments are dated on weekends"
+    family: payments_control
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [restaurants, retail_ecom, hospitality], facts_required: [], doc_types_required: [bank_statement]}
+    metric: off_hours_payments_share
+    inputs: [off_hours_payments_share, off_hours_payments_amount, off_hours_payments_count, money_out]
+    grain: year
+    strength_cap: weak
+    params:
+      low_at:   {value: "0.10", format: pct, precision: 0}
+      material: {value: "0.005", format: pct, precision: 1}
+    test:
+      bands:
+        low: {all: [{cmp: {ref: "m:off_hours_payments_share@$fy", op: ge, param: low_at}}, {share: {ref: "m:off_hours_payments_amount@$fy", of: "m:money_out@$fy", op: ge, param: material}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single, records_min: 50}
+    severity: {must_show_at: null}
+    impact_ref: "m:off_hours_payments_amount@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:off_hours_payments_share@$fy", "m:off_hours_payments_amount@$fy"]
+    copy:
+      headline: "{{m:off_hours_payments_share@$fy}} of payments to suppliers were dated on a weekend ({{m:off_hours_payments_amount@$fy}} in total)."
+      next_steps:
+        - {key: who_approves, text: "Check who can approve payments and when, and look at the largest weekend payments.", owner_role: "the owner"}
+    counter_evidence:
+      - "Many payment methods now run every day, so weekend payments can be normal."
+      - "Businesses that trade at weekends pay at weekends."
+    would_change_if:
+      - "The client's payment approval rules allow weekend payments."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]. Dates only: public holidays count only with a sourced holiday list; times only from connected data."
+
+  # 19 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_new_large_payees
+    version: 1
+    enabled: true
+    title: "Large payments to new payees"
+    family: payments_control
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [bank_statement]}
+    metric: new_payees_share
+    inputs: [new_payees_share, new_payees_amount]
+    grain: quarter
+    params:
+      low_at:    {value: "0.05", format: pct, precision: 0}
+      medium_at: {value: "0.15", format: pct, precision: 0}
+    test:
+      bands:
+        medium: {all: [{cmp: {ref: "m:new_payees_share@$latest", op: ge, param: medium_at}}]}
+        low:    {all: [{cmp: {ref: "m:new_payees_share@$latest", op: ge, param: low_at}}]}
+    minimum_evidence: {periods_min: 5, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:new_payees_amount@$latest"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:new_payees_share@$latest", "m:new_payees_amount@$latest"]
+    copy:
+      headline: "{{m:new_payees_share@$latest}} of the money paid out in the latest quarter went to people or firms not paid in the year before ({{m:new_payees_amount@$latest}})."
+      next_steps:
+        - {key: confirm_payees, text: "Confirm who these payees are and who approved the payments.", owner_role: "the owner"}
+    counter_evidence:
+      - "A new supplier or a new project brings new payees."
+    would_change_if:
+      - "Contracts or orders exist for the new payees."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 20 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_refund_spike
+    version: 1
+    enabled: true
+    title: "Credit notes jumped"
+    family: sales
+    comparison: anomaly
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [sales_register]}
+    metric: credit_note_rate
+    inputs: [credit_note_rate, credit_note_amount, revenue_invoiced]
+    grain: quarter
+    params:
+      factor:   {value: "2", format: count}
+      history:  {value: "4", format: count}
+      material: {value: "0.005", format: pct, precision: 1}
+    test:
+      bands:
+        medium: {all: [{spike: {series: "m:credit_note_rate", grain: quarter, factor: factor, history_periods: history}}]}
+    minimum_evidence: {periods_min: 5, statuses: [verified, derived], file_trust_min: single, materiality: {ref: "m:credit_note_amount@$latest", share_of: "m:revenue_invoiced@$latest", min_param: material}}
+    severity: {must_show_at: null}
+    impact_ref: "m:credit_note_amount@$latest"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:credit_note_rate@$latest", "m:credit_note_amount@$latest"]
+    copy:
+      headline: "Credit notes were {{m:credit_note_rate@$latest}} of sales in the latest quarter, more than {{rp:rr_refund_spike.factor}} times the highest of the {{rp:rr_refund_spike.history}} quarters before."
+      next_steps:
+        - {key: reasons_for_credits, text: "List the largest credit notes and the reason for each.", owner_role: "the sales or accounts lead"}
+    counter_evidence:
+      - "A price correction or a returned bulk order can raise credit notes once."
+    would_change_if:
+      - "The reasons show a single one-off return."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 21 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_tax_paid_after_due
+    version: 1
+    enabled: true
+    title: "Tax payments went out after their due dates"
+    family: tax
+    comparison: threshold
+    applies_when: {countries: [US], industries: all, exclude_industries: [], facts_required: [payroll_deposit_schedule], doc_types_required: [bank_statement]}
+    note: "IN joins when its statutory_calendar entries in followup_rules.yaml are verified (open item O-8). US uses us_employment_tax_deposit_monthly only (clients whose fact says monthly depositor)."
+    calendar_entries: [us_employment_tax_deposit_monthly]
+    metric: statutory_payments_after_due_count
+    inputs: [statutory_payments_after_due_count, statutory_payments_after_due_amount]
+    grain: year
+    params:
+      medium_at: {value: "2", format: count}
+      high_at:   {value: "4", format: count}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:statutory_payments_after_due_count@$fy", op: ge, param: high_at}}]}
+        medium: {all: [{cmp: {ref: "m:statutory_payments_after_due_count@$fy", op: ge, param: medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:statutory_payments_after_due_amount@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:statutory_payments_after_due_count@$fy", "m:statutory_payments_after_due_amount@$fy"]
+    copy:
+      headline: "In the latest full year, {{m:statutory_payments_after_due_count@$fy}} tax payments went out after their due date ({{m:statutory_payments_after_due_amount@$fy}} in total)."
+      next_steps:
+        - {key: calendar_reminders, text: "Put each tax due date in the calendar, with a reminder a week before.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "We matched payments to due dates by date only; a payment made early for the next period can look late."
+    would_change_if:
+      - "The tax authority's account statement shows the payments on time."
+    followups: [fu_statutory_deadline, fu_radar_recheck]
+    sources:
+      - {url: "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates", accessed: "2026-10-02", fact: "Monthly depositors deposit employment taxes on payments made during a month by the 15th day of the following month."}
+    basis: "Default [est] counts; due dates from verified calendar entries only."
+
+  # 22 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_fx_exposure
+    version: 1
+    enabled: true
+    title: "Sales depend on exchange rates"
+    family: fx
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [sales_register]}
+    per: currency
+    metric: fx_invoiced_share
+    inputs: [fx_invoiced_share, "fx_invoiced_amount_fc[*]", "fx_sensitivity_per_unit[*]", revenue_invoiced]
+    grain: year
+    params:
+      low_at:    {value: "0.25", format: pct, precision: 0}
+      medium_at: {value: "0.50", format: pct, precision: 0}
+    test:
+      bands:
+        medium: {all: [{cmp: {ref: "m:fx_invoiced_share@$fy", op: ge, param: medium_at}}, {fact_absent: {kind: hedging}}]}
+        low:    {all: [{cmp: {ref: "m:fx_invoiced_share@$fy", op: ge, param: low_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:fx_invoiced_amount_fc[$currency]@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:fx_invoiced_share@$fy", "m:fx_invoiced_amount_fc[$currency]@$fy", "m:fx_sensitivity_per_unit[$currency]@$fy"]
+    copy:
+      headline: "{{m:fx_invoiced_share@$fy}} of sales in the latest full year were invoiced in another currency. Each unit the exchange rate moves changes yearly sales by about {{m:fx_sensitivity_per_unit[$currency]@$fy}}."
+      next_steps:
+        - {key: ask_bank_hedging, text: "Ask your bank how exporters protect themselves against exchange-rate moves, and what it costs.", owner_role: "the owner"}
+    counter_evidence:
+      - "Costs paid in the same currency balance part of the exposure."
+    would_change_if:
+      - "The client confirms forward contracts or costs in the same currency."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]."
+
+  # 23 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_export_proceeds_ageing
+    version: 1
+    enabled: true
+    title: "Export money is late to arrive"
+    family: fx
+    comparison: threshold
+    applies_when: {countries: [IN], industries: all, exclude_industries: [], facts_required: [], doc_types_required: [sales_register, bank_statement]}
+    metric: export_receivables_aged
+    inputs: [export_receivables_aged, export_receivables_overdue, export_receivables_open]
+    grain: quarter
+    params:
+      zero:               {value: "0", format: money}
+      warn_age:           {value: "6", format: months}
+      realisation_period: {value: "9", format: months, source: "statutory_limits.in_export_realisation_period"}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:export_receivables_overdue@$latest", op: gt, param: zero}}]}
+        medium: {all: [{cmp: {ref: "m:export_receivables_aged@$latest", op: gt, param: zero}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: high}
+    impact_ref: "m:export_receivables_aged@$latest"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:export_receivables_aged@$latest", "m:export_receivables_overdue@$latest", "m:export_receivables_open@$latest"]
+    copy:
+      headline: "Export invoices worth {{m:export_receivables_aged@$latest}} are still unpaid after {{rp:rr_export_proceeds_ageing.warn_age}}; export money must normally arrive within {{rp:rr_export_proceeds_ageing.realisation_period}} of export."
+      next_steps:
+        - {key: bank_and_buyers, text: "Talk to your bank about these invoices now, and chase the buyers in writing.", owner_role: "the owner or the export manager"}
+      forecast_assumptions: []
+    counter_evidence:
+      - "We use the invoice date in place of the export date; the shipping date may be later."
+      - "Money may have arrived in an account we were not sent."
+    would_change_if:
+      - "Bank realisation statements show the money arrived."
+    followups: [fu_radar_recheck]
+    sources:
+      - {url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10395", accessed: "2026-10-02", fact: "Period of realisation and repatriation of export proceeds: nine months from the date of export for all exporters (section A.2(i))."}
+    basis: "Realisation period from the RBI source [V]; warning age default [est]."
+
+  # 24 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_related_party_dependence
+    version: 1
+    enabled: true
+    title: "Large money flows with related parties"
+    family: related_party
+    comparison: threshold
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [related_party], doc_types_required: [bank_statement]}
+    metric: related_party_in_share
+    inputs: [related_party_in_share, related_party_out_share, related_party_in, related_party_out]
+    grain: year
+    params:
+      in_medium_at:  {value: "0.15", format: pct, precision: 0}
+      in_high_at:    {value: "0.30", format: pct, precision: 0}
+      out_medium_at: {value: "0.10", format: pct, precision: 0}
+    test:
+      bands:
+        high:   {all: [{cmp: {ref: "m:related_party_in_share@$fy", op: ge, param: in_high_at}}]}
+        medium: {any: [{cmp: {ref: "m:related_party_in_share@$fy", op: ge, param: in_medium_at}}, {cmp: {ref: "m:related_party_out_share@$fy", op: ge, param: out_medium_at}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:related_party_in@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    asked_about_keys: [related_party_in, related_party_out, related_party_in_share, related_party_out_share]
+    proof_refs: ["m:related_party_in@$fy", "m:related_party_out@$fy", "m:related_party_in_share@$fy", "m:related_party_out_share@$fy"]
+    copy:
+      headline: "Related parties sent you {{m:related_party_in@$fy}} ({{m:related_party_in_share@$fy}} of money in) and received {{m:related_party_out@$fy}} ({{m:related_party_out_share@$fy}} of money out) in the latest full year."
+      next_steps:
+        - {key: write_terms, text: "Write down the terms of the money between the businesses: loan or payment for goods, and when it is repaid.", owner_role: "the owner"}
+    counter_evidence:
+      - "Group companies often share a single bank account for convenience."
+    would_change_if:
+      - "A written agreement between the businesses sets the terms."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Default [est]; related parties come only from the client's facts."
+
+  # 25 ──────────────────────────────────────────────────────────────────────────
+  - id: rr_msme_supplier_late
+    version: 1
+    enabled: false
+    blocked_by: "statutory_limits.in_msme_payment_window_days is not verified, and purchase_register is not yet tested (04 §6.3). Open item O-8."
+    title: "Small suppliers paid late"
+    family: compliance
+    comparison: threshold
+    applies_when: {countries: [IN], industries: all, exclude_industries: [], facts_required: [msme_supplier], doc_types_required: [purchase_register, bank_statement]}
+    metric: msme_payments_late_amount
+    inputs: [msme_payments_late_count, msme_payments_late_amount]
+    grain: year
+    params:
+      zero:        {value: "0", format: money}
+      window_days: {value: null, format: days, source: "statutory_limits.in_msme_payment_window_days"}
+    test:
+      bands:
+        medium: {all: [{cmp: {ref: "m:msme_payments_late_amount@$fy", op: gt, param: zero}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: "m:msme_payments_late_amount@$fy"
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:msme_payments_late_count@$fy", "m:msme_payments_late_amount@$fy"]
+    copy:
+      headline: "{{m:msme_payments_late_count@$fy}} payments to small suppliers were made later than the legal payment window ({{m:msme_payments_late_amount@$fy}} in total)."
+      next_steps:
+        - {key: pay_oldest_small, text: "List small suppliers' unpaid bills by age and pay the oldest first.", owner_role: "the accounts team"}
+    counter_evidence:
+      - "A written agreement with the supplier can change the window."
+    would_change_if:
+      - "Supplier agreements show a different agreed window."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Off until the legal window is verified from the official text."
+
+  # 26 ──────────────────────────────────────────────────────────────────────────
+  # Outside figures come only from the external-data store, table ext_comparison (add-on C-00; 02 §5.5e;
+  # pg/ext/compare.py), never from a number typed into a pack. A benchmark is usable only when its source and its
+  # pairing are approved and the pairing has confirmed_by set; none is today, so this rule stays enabled: false
+  # until O-12 is closed (change request 2026-11-22 B-5; 11 §3.5).
+  - id: rr_industry_benchmark
+    version: 1
+    enabled: true          # 2026-12-01: the comparison is built (pg.prescribe.radar, benchmark clause and per: kpi); benchmarks confirmed by the owner 2026-11-27
+    title: "A key number is outside the usual range for the industry"
+    family: benchmark
+    comparison: benchmark
+    applies_when: {countries: [IN, US], industries: all, exclude_industries: [], facts_required: [], doc_types_required: []}
+    per: kpi
+    metric: "$kpi"            # the pack's KPI metric, bound per subject
+    inputs: ["$kpi"]
+    grain: year
+    params: {}
+    test:
+      bands:
+        low: {all: [{benchmark: {metric_from_pack: true, side: outside}}]}
+    minimum_evidence: {periods_min: 1, statuses: [verified, derived], file_trust_min: single}
+    severity: {must_show_at: null}
+    impact_ref: null
+    overlaps: []
+    repeat_if_worse_by: null
+    proof_refs: ["m:$kpi@$fy"]
+    copy:
+      headline: "$kpi_label was {{m:$kpi@$fy}} in the latest full year, outside the range we usually see for this kind of business."
+      next_steps:
+        - {key: compare_with_peers, text: "Look at what drives this number and compare it with last year's.", owner_role: "the owner"}
+    counter_evidence:
+      - "Industry ranges are broad; a different business model can sit outside them for good reasons."
+    would_change_if:
+      - "A closer comparison group for this business."
+    followups: [fu_radar_recheck]
+    sources: []
+    basis: "Benchmarks must carry a source and owner confirmation in the pack file before this rule can fire."

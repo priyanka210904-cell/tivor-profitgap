@@ -1,0 +1,46 @@
+{
+ "answers": [
+  {
+   "category": "professional_fees",
+   "party_key": "PK-0002",
+   "reason": null
+  },
+  {
+   "category": "repairs_maintenance",
+   "party_key": "PK-0006",
+   "reason": null
+  },
+  {
+   "category": "side_sales",
+   "party_key": "PK-0009",
+   "reason": null
+  },
+  {
+   "category": "customer_receipts",
+   "party_key": "PK-0010",
+   "reason": null
+  },
+  {
+   "category": "owner_drawings",
+   "party_key": "PK-0012",
+   "reason": null
+  },
+  {
+   "category": "insurance",
+   "party_key": "PK-0013",
+   "reason": null
+  },
+  {
+   "category": "taxes_paid",
+   "party_key": "PK-0017",
+   "reason": null
+  },
+  {
+   "category": "government_receipts",
+   "party_key": "PK-0022",
+   "reason": null
+  }
+ ],
+ "decided_by": "00000000-0000-4000-8000-000000000002",
+ "note": "Recorded person decisions on the label queue (synthetic). Riverbend is left unanswered."
+}

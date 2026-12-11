@@ -1,0 +1,101 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-sample-in-ledger",
+ "version": 1,
+ "format": "csv",
+ "doc_type": "account_ledger",
+ "format_fingerprint": {
+  "producer": "Tally ledger account exported to CSV (synthetic Indian sample)",
+  "header_regex": "^Date,Particulars,Vch Type,Vch No\\.,Debit,Credit,Narration$",
+  "doc_type": "account_ledger"
+ },
+ "text": {
+  "delimiter": ",",
+  "quote_char": "\""
+ },
+ "regions": [
+  {
+   "id": "main",
+   "where": {
+    "sheet": "csv",
+    "range": "used"
+   },
+   "header_row_regex": "^Date,Particulars,"
+  }
+ ],
+ "sign": {
+  "convention": "dr_cr_columns"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "columns": {
+  "date": {
+   "col": 1
+  },
+  "party": {
+   "col": 2
+  },
+  "voucher_type": {
+   "col": 3
+  },
+  "voucher_no": {
+   "col": 4
+  },
+  "debit": {
+   "col": 5
+  },
+  "credit": {
+   "col": 6
+  },
+  "description": {
+   "col": 7
+  }
+ },
+ "controls": {
+  "opening_balance": {
+   "label_regex": "^,?Opening Balance,"
+  },
+  "closing_balance": {
+   "label_regex": "^,?Closing Balance,"
+  }
+ },
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "row_text_regex": "^Date,Particulars,"
+   }
+  },
+  {
+   "class": "header",
+   "when": {
+    "row_text_regex": "^Ledger,"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "constants": {
+  "balance_side_positive": "Dr",
+  "ledger_name": {
+   "kind": "text",
+   "label_regex": "^Ledger$",
+   "take": "right"
+  }
+ },
+ "continuation": {
+  "when": {
+   "field": "voucher_no",
+   "op": "same_as_above"
+  },
+  "children": true,
+  "parent_when": {
+   "party_regex": "^\\(as per details\\)$"
+  }
+ }
+}

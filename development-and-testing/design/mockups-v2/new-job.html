@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New job · Tivor Technology</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  .nj { max-width: 1240px; }
+  .nj-sec { scroll-margin-top: 72px; }
+  .nj-sec + .nj-sec { margin-top: 24px; }
+  .nj-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 12px/1 var(--font-mono); flex: none; }
+  .nj-sec.is-done .nj-num { background: var(--action); color: var(--on-action); border-color: var(--action); }
+  .nj-h { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .nj-h h2 { font: 600 16px/24px var(--font-sans); }
+  .progress { display: flex; gap: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); overflow: hidden; margin-bottom: 24px; }
+  .progress a { flex: 1 1 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-right: 1px solid var(--line); color: var(--ink-2); text-decoration: none; font-size: 13px; min-width: 0; }
+  .progress a:last-child { border-right: 0; }
+  .progress a .lb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .progress a.is-done { color: var(--ink); font-weight: 600; }
+  .progress a.is-done .g::before { content: "\25CF"; }
+  .progress a .g::before { content: "\25CB"; font-family: var(--font-glyph); }
+  .progress a:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+  /* five equal source cards */
+  .src5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .src { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); min-width: 0; }
+  .src--off { border-style: dashed; background-color: var(--surface); background-image: repeating-linear-gradient(135deg, var(--hatch-soft) 0 1px, transparent 1px 8px); }
+  .src__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .src__name { font: 700 14px/20px var(--font-sans); }
+  .src__ex { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .src__fmt { display: flex; flex-wrap: wrap; gap: 4px; }
+  .src__conf { padding: 10px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface-2); font-size: 12px; line-height: 18px; }
+  .src--off .src__conf { background: var(--surface); }
+  .src__conf .label { display: block; margin-bottom: 4px; }
+  .src__act { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .src__allow { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .src .drop { padding: 16px 10px; cursor: pointer; }
+  .src .drop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .src .drop__title { font-size: 13px; line-height: 18px; }
+  .src__state { font-size: 12px; line-height: 18px; }
+  .filelist { margin-top: 16px; }
+  .filerow__acts { display: flex; gap: 6px; align-items: center; }
+  .reviewer-opt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rv { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-mid); border-radius: var(--r-2); cursor: pointer; }
+  .rv:hover { border-color: var(--ink); }
+  .rv input { flex: none; }
+  .rv.is-off { cursor: not-allowed; border-style: dashed; color: var(--ink-muted); }
+  .rv__meta { font-size: 12px; color: var(--ink-2); }
+  .sumrow { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .sumrow:last-child { border-bottom: 0; }
+  .sumrow > :first-child { font-weight: 600; }
+  .cap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1280px) { .src5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .src5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .progress a .lb { display: none !important; } .progress a::after { content: attr(data-n); font: 600 12px/1 var(--font-mono); } .progress a { justify-content: center; } }
+  @media (max-width: 720px) {
+    .src5 { grid-template-columns: minmax(0, 1fr); }
+    .sumrow { grid-template-columns: minmax(0, 1fr) auto; }
+    .sumrow > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .cap { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body data-page="new-job">
+<div class="app"><aside id="ui-sidebar"></aside><div class="app__main"><header id="ui-topbar"></header>
+<main class="page" id="ui-main">
+<div class="nj">
+  <div class="page-head">
+    <div class="page-head__text">
+      <span class="eyebrow">Jobs</span>
+      <h1>New job</h1>
+      <p>Pick the client, say the problem, add whatever data the client can give. All five data sources are accepted equally, in any order. The 2–4 hour clock starts when every file is in.</p>
+    </div>
+  </div>
+
+  <nav class="progress" aria-label="New job sections" id="progress"></nav>
+
+  <!-- 1 client -->
+  <section class="card nj-sec" id="sec-client" aria-labelledby="h-client">
+    <div class="card__head"><div class="nj-h"><span class="nj-num">1</span><h2 id="h-client">Client</h2></div><a class="btn btn--ghost btn--sm" href="clients.html">All clients</a></div>
+    <div class="card__body">
+      <div class="field" style="max-width:520px">
+        <label for="client">Client</label>
+        <select class="select" id="client"></select>
+        <span class="field__hint" id="client-hint">Systems on file are used to build the checklist.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 problem -->
+  <section class="card nj-sec" id="sec-problem" aria-labelledby="h-problem">
+    <div class="card__head"><div class="nj-h"><span class="nj-num">2</span><h2 id="h-problem">The problem in 2–3 lines</h2></div></div>
+    <div class="card__body">
+      <div class="field" id="f-problem">
+        <label for="problem">What does the client want to know?</label>
+        <textarea class="textarea" id="problem" maxlength="400" placeholder="e.g. Profit fell last year even though sales grew. Where is the money going, and is the bank loan being used for the business?"></textarea>
+        <div class="row row--between"><span class="field__hint">Plain words. Step 2 (Scope) restates it in one sentence and picks the analysis modules.</span><span class="counter" id="pcount">0 / 400</span></div>
+        <span class="field__err">Write at least one full sentence.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 add data -->
+  <section class="card nj-sec" id="add-data" aria-labelledby="h-data">
+    <div class="card__head">
+      <div class="nj-h"><span class="nj-num">3</span><div><h2 id="h-data">Add data</h2><p>Five ways in, shown equally. Use any mix. Nothing has to be connected first.</p></div></div>
+      <button class="btn btn--secondary btn--sm" type="button" id="sample">Add sample files</button>
+    </div>
+    <div class="card__body">
+      <div class="src5" id="src5"></div>
+      <div class="filelist" id="filelist" aria-live="polite"></div>
+      <div class="alert alert--info" style="margin-top:16px"><div class="alert__body"><span class="alert__title">How a file earns trust</span>
+        <p>Each file is read by two independent readers on different AI vendors, checked by code, compared with its twin format if there is one, and attacked by a tester on a different route. The job's confidence shows which of those layers passed. No percentage is invented.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 4 checklist -->
+  <section class="card nj-sec" id="sec-check" aria-labelledby="h-check">
+    <div class="card__head"><div class="nj-h"><span class="nj-num">4</span><div><h2 id="h-check">Client checklist</h2><p>Step 0. Asks for two formats of every record. Not on the clock.</p></div></div>
+      <button class="btn btn--secondary btn--sm" type="button" id="gen">Generate checklist</button></div>
+    <div class="card__body" id="checklist">
+      <div class="empty empty--sm"><div class="empty__glyph">2×</div><div class="empty__title">No checklist yet</div><div class="empty__text">Code builds one line per system and bank, each asking for two formats (for example Tally PDF plus Excel).</div></div>
+    </div>
+  </section>
+
+  <!-- 5 reviewer -->
+  <section class="card nj-sec" id="sec-rev" aria-labelledby="h-rev">
+    <div class="card__head"><div class="nj-h"><span class="nj-num">5</span><div><h2 id="h-rev">Reviewer</h2><p>Signs off at step 14 with password + one-time code. Maker–checker: you cannot review your own job.</p></div></div></div>
+    <div class="card__body"><div class="reviewer-opt" id="reviewers" role="radiogroup" aria-label="Reviewer"></div></div>
+  </section>
+
+  <!-- 6 start -->
+  <section class="card card--frame nj-sec" id="sec-start" aria-labelledby="h-start">
+    <div class="card__head"><div class="nj-h"><span class="nj-num">6</span><h2 id="h-start">Start</h2></div></div>
+    <div class="card__body">
+      <div id="summary"></div>
+      <div class="cap" id="cap" style="margin-top:16px"></div>
+      <div class="btn-row" style="margin-top:20px">
+        <button class="btn btn--primary btn--lg btn--go" type="button" id="start">Start job</button>
+        <span class="small muted" id="start-why"></span>
+      </div>
+    </div>
+  </section>
+</div>
+<input type="file" id="fp-export" accept=".csv,.xlsx,.xls,.xml,.ofx,.qfx" multiple hidden>
+<input type="file" id="fp-document" accept=".pdf,.docx,.doc" multiple hidden>
+</main></div></div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG = window.PG2, UI = window.UI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const arr = x => Array.isArray(x) ? x : String(x || '').split(/\s*[,/]\s*/).filter(Boolean);
+  const TYPES = PG.sourceTypes;
+  const T = k => TYPES.find(t => t.key === k) || {};
+  const clients = PG.clients || [];
+  const state = { client: null, files: [], conns: {}, checklist: false, reviewer: null, started: false };
+  const BOOKS = ['QuickBooks Online', 'Xero', 'NetSuite', 'Zoho Books', 'Tally Prime'];
+
+  /* ---------- 1. client ---------- */
+  $('#client').innerHTML = '<option value="">Choose a client…</option>' + clients.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.country) + ')</option>').join('');
+  const pre = new URLSearchParams(location.search).get('client');
+  if (pre && clients.some(c => c.id === pre)) { $('#client').value = pre; state.client = pre; }
+  $('#client').addEventListener('change', e => { state.client = e.target.value || null; state.checklist = false; state.directSys = null; state.conns = {}; renderChecklist(); renderSources(); update(); });
+  const client = () => clients.find(c => c.id === state.client);
+
+  /* ---------- 2. problem ---------- */
+  $('#problem').addEventListener('input', e => { $('#pcount').textContent = e.target.value.length + ' / 400'; $('#f-problem').classList.remove('is-error'); update(); });
+  const problemOk = () => $('#problem').value.trim().length >= 20;
+
+  /* ---------- 3. five equal source cards ---------- */
+  function classify(name) {
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    if (['csv', 'xlsx', 'xls', 'xml', 'ofx', 'qfx'].includes(ext)) return { type: 'export', fmt: ext === 'xls' ? 'XLSX' : ext === 'qfx' ? 'OFX' : ext.toUpperCase() };
+    if (['pdf', 'docx', 'doc'].includes(ext)) return { type: 'document', fmt: ext === 'doc' ? 'DOCX' : ext.toUpperCase() };
+    if (['jpg', 'jpeg', 'png', 'heic', 'tif', 'tiff'].includes(ext)) return { type: 'scan', fmt: ext.toUpperCase() };
+    return { type: 'unknown', fmt: ext.toUpperCase() || '?' };
+  }
+  function onFile(c, key) {
+    const s = c ? (c.sources || []).filter(x => x.type === key) : [];
+    return s.map(x => '<div class="src__state">' + UI.chip(x.status, (PG.sourceStatusText || {})[x.status] || x.status) + ' <span class="muted">' + esc(x.label) + '</span>' + (x.note ? '<div class="muted">' + esc(x.note) + '</div>' : '') + '</div>').join('');
+  }
+  function srcCard(t) {
+    const key = t.key, c = client();
+    let act = '';
+    if (key === 'direct') {
+      const st = state.conns.direct;
+      act = '<span class="src__allow">Only if the client allows</span>' +
+        onFile(c, 'direct') +
+        '<label class="sr-only" for="sel-direct">Accounting system</label><select class="select" id="sel-direct">' + BOOKS.map(b => '<option' + ((state.directSys ? state.directSys === b : c && (c.systems || []).some(s => s.toLowerCase().includes(b.split(' ')[0].toLowerCase()))) ? ' selected' : '') + '>' + b + '</option>').join('') + '</select>' +
+        (st ? '<div class="src__state">' + UI.chip('pending', 'Requested') + ' <span class="muted">' + esc(st) + '</span></div>' : '') +
+        '<button class="btn btn--secondary btn--block" type="button" data-conn="direct">' + (st ? 'Resend link' : 'Connect books') + '</button>';
+    } else if (key === 'bankfeed') {
+      const st = state.conns.bankfeed;
+      const prov = c ? (c.country === 'IN' ? 'Account Aggregator' : 'Plaid') : 'Plaid (US) or Account Aggregator (India)';
+      act = '<span class="src__allow">Only if the client allows</span>' + onFile(c, 'bankfeed') + '<div class="small">Provider: <b>' + esc(prov) + '</b></div>' +
+        (st ? '<div class="src__state">' + UI.chip('pending', 'Requested') + ' <span class="muted">' + esc(st) + '</span></div>' : '') +
+        '<button class="btn btn--secondary btn--block" type="button" data-conn="bankfeed">' + (st ? 'Resend link' : 'Connect bank feed') + '</button>';
+    } else if (key === 'export' || key === 'document') {
+      const n = state.files.filter(f => f.type === key).length;
+      act = '<div class="drop" tabindex="0" role="button" data-drop="' + key + '" aria-label="Drop or choose ' + esc(t.name) + ' files">' +
+        '<svg class="drop__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>' +
+        '<div class="drop__title">Drop files or choose</div><div class="drop__rules"><span>' + esc(key === 'export' ? '.csv .xlsx .xml .ofx' : '.pdf .docx (with text)') + '</span></div></div>' +
+        '<div class="src__state">' + (n ? UI.chip('pass', n + ' file' + (n === 1 ? '' : 's') + ' added') : UI.chip('na', 'None yet')) + '</div>';
+    } else if (key === 'scan') {
+      act = '<div class="src__state">' + UI.chip('blocked', 'Not supported yet') + '</div>' +
+        '<button class="btn btn--secondary btn--block btn--gated" type="button" aria-disabled="true" data-scan>Why not?</button>';
+    }
+    const fm = arr(t.formats);
+    return '<article class="src' + (key === 'scan' ? ' src--off' : '') + '" aria-labelledby="sn-' + key + '">' +
+      '<div class="src__top"><div class="src__name" id="sn-' + key + '">' + esc(t.name) + '</div>' + (t.optional ? '<span class="chip chip--label chip--sm">Optional</span>' : '') + '</div>' +
+      '<div class="src__ex">' + esc(arr(t.examples).join(', ')) + '</div>' +
+      (fm.length ? '<div class="src__fmt">' + fm.map(f => '<span class="chip chip--label chip--sm">' + esc(f) + '</span>').join('') + '</div>' : '') +
+      '<div class="src__conf"><span class="label">Confidence</span>' + esc(t.confidence) + ' <a href="sources.html" class="small">Evidence</a></div>' +
+      '<div class="src__act">' + act + '</div></article>';
+  }
+  function renderSources() { $('#src5').innerHTML = TYPES.map(srcCard).join(''); }
+
+  function stem(n) { return n.replace(/\.[^.]+$/, '').toLowerCase().replace(/[_\-\s]+(pdf|xlsx|csv|xls|export|copy)$/, ''); }
+  function twins() {
+    state.files.forEach(f => { f.twin = null; });
+    state.files.forEach(f => {
+      if (f.type !== 'export' && f.type !== 'document') return;
+      const m = state.files.find(g => g !== f && g.type !== f.type && (g.type === 'export' || g.type === 'document') && stem(g.name) === stem(f.name));
+      if (m) f.twin = m.name;
+    });
+  }
+  function addFiles(list, hint) {
+    Array.from(list).forEach(file => {
+      const name = typeof file === 'string' ? file : file.name;
+      if (state.files.some(f => f.name === name)) return;
+      const c = classify(name);
+      state.files.push({ name, type: c.type, fmt: c.fmt, routed: hint && c.type !== hint && c.type !== 'unknown' && c.type !== 'scan', status: (c.type === 'scan' || c.type === 'unknown') ? 'rejected' : 'identifying' });
+    });
+    twins(); renderFiles(); renderSources(); update();
+    setTimeout(() => { state.files.forEach(f => { if (f.status === 'identifying') f.status = 'identified'; }); renderFiles(); update(); }, 700);
+  }
+  function renderFiles() {
+    if (!state.files.length) { $('#filelist').innerHTML = ''; return; }
+    const ok = state.files.filter(f => f.status !== 'rejected');
+    const paired = ok.filter(f => f.twin).length;
+    $('#filelist').innerHTML = '<div class="row row--between row--wrap" style="margin-bottom:8px"><b>' + state.files.length + ' file' + (state.files.length === 1 ? '' : 's') + '</b><span class="small muted">' + paired + ' of ' + ok.length + ' in a twin pair · single-source files can reach "PROVED, single source" at best</span></div>' +
+      state.files.map((f, i) => {
+        if (f.status === 'rejected') return '<div class="filerow filerow--rejected"><div class="filerow__ico">' + esc(f.fmt) + '</div><div style="min-width:0"><div class="filerow__name">' + esc(f.name) + '</div><div class="filerow__meta">' + (f.type === 'scan' ? 'Scan or photo' : 'Unknown format') + '</div></div>' + UI.chip('blocked', 'Not read') +
+          '<div class="filerow__acts"><button class="btn btn--sm btn--ghost" type="button" data-rm="' + i + '">Remove</button></div>' +
+          '<div class="filerow__why"><strong>' + (f.type === 'scan' ? 'Scans are not supported yet.' : 'This format is not in the supported list.') + '</strong> Readers refuse rather than guess. Ask the client for a native export or a digital PDF of the same records; the checklist already asks for one.</div></div>';
+        const t = T(f.type);
+        return '<div class="filerow' + (f.status === 'identifying' ? ' filerow--running' : '') + '"><div class="filerow__ico">' + esc(f.fmt) + '</div><div style="min-width:0"><div class="filerow__name">' + esc(f.name) + '</div>' +
+          '<div class="filerow__meta">' + esc(t.name || f.type) + (f.routed ? ' (routed here by format)' : '') + ' · ' + (f.twin ? 'Twin: <b>' + esc(f.twin) + '</b>' : 'No twin yet') +
+          (f.fmt === 'PDF' ? ' · text layer checked at intake' : '') + '</div>' +
+          (f.status === 'identifying' ? '<div class="bar bar--slim"><i style="--w:55%"></i></div>' : '') + '</div>' +
+          (f.status === 'identifying' ? UI.chip('running', 'Identifying') : UI.chip(f.twin ? 'pass' : 'pending', f.twin ? 'Twin paired' : 'Single source')) +
+          '<div class="filerow__acts"><button class="btn btn--sm btn--ghost" type="button" data-rm="' + i + '" aria-label="Remove ' + esc(f.name) + '">Remove</button></div></div>';
+      }).join('');
+  }
+
+  // drop + browse
+  const fpicker = { export: $('#fp-export'), document: $('#fp-document') };
+  Object.entries(fpicker).forEach(([k, el]) => el.addEventListener('change', () => { addFiles(el.files, k); el.value = ''; }));
+  $('#src5').addEventListener('click', e => {
+    const d = e.target.closest('[data-drop]'); if (d) { fpicker[d.dataset.drop].click(); return; }
+    const c = e.target.closest('[data-conn]'); if (c) { connectModal(c.dataset.conn); return; }
+    if (e.target.closest('[data-scan]')) UI.toast('Scans and photos are not read yet: the OCR path is untested. Ask for a native export or a digital PDF instead.');
+  });
+  $('#src5').addEventListener('change', e => { if (e.target.id === 'sel-direct') state.directSys = e.target.value; });
+  $('#src5').addEventListener('keydown', e => { const d = e.target.closest('[data-drop]'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fpicker[d.dataset.drop].click(); } });
+  $('#src5').addEventListener('dragover', e => { const d = e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('is-over'); } });
+  $('#src5').addEventListener('dragleave', e => { const d = e.target.closest('[data-drop]'); if (d) d.classList.remove('is-over'); });
+  $('#src5').addEventListener('drop', e => { const d = e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); d.classList.remove('is-over'); addFiles(e.dataTransfer.files, d.dataset.drop); });
+  $('#filelist').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; const f = state.files.splice(+b.dataset.rm, 1)[0]; twins(); renderFiles(); renderSources(); update(); UI.toast('Removed ' + f.name); });
+
+  $('#sample').addEventListener('click', () => {
+    const c = client();
+    const inSet = ['Tally_DayBook_FY25.pdf', 'Tally_DayBook_FY25.xlsx', 'Bank_Statement_FY25.pdf', 'Bank_Statement_FY25.csv', 'GST_Returns_FY25.pdf', 'Purchase_Register_photo.jpg'];
+    const usSet = ['QBO_General_Ledger_2025.pdf', 'QBO_General_Ledger_2025.xlsx', 'Checking_Statement_2025.pdf', 'Checking_Statement_2025.ofx', 'Sales_Tax_Filings_2025.docx', 'Receipts_scan.png'];
+    addFiles(c && c.country === 'US' ? usSet : inSet);
+    UI.toast('Sample files added (names only, no real data).');
+  });
+
+  function connectModal(kind) {
+    const isBank = kind === 'bankfeed', c = client(), t = T(kind);
+    const which = isBank ? (c ? (c.country === 'IN' ? 'Account Aggregator' : 'Plaid') : 'Plaid or Account Aggregator') : ($('#sel-direct') ? $('#sel-direct').value : 'the accounting system');
+    UI.modal({ title: 'Connect ' + esc(which), body:
+      '<p><b>Only if the client allows.</b> The client signs in on ' + esc(which) + '\'s own page and approves <b>read-only</b> access. We never see their password and cannot change their books.</p>' +
+      '<p>If they say no, nothing changes: exports and documents carry the job, and this stays available to connect later.</p>' +
+      '<div class="note"><b>Confidence:</b> ' + esc(t.confidence) + '</div>', foot:
+      '<button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-send="' + kind + '" data-which="' + esc(which) + '">Send link to client</button>' });
+  }
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-send]');
+    if (s) { state.conns[s.dataset.send] = s.dataset.which + ', link sent'; UI.closeModal(); renderSources(); update(); UI.toast('Authorisation link drafted for the client. Uploads stay open meanwhile.'); }
+  });
+
+  /* ---------- 4. checklist ---------- */
+  function twoFormats(sys) {
+    const s = sys.toLowerCase();
+    if (/tally/.test(s)) return ['Tally PDF (Day Book / Ledger)', 'Same report as Excel or Word'];
+    if (/quickbooks|xero|netsuite|zoho/.test(s)) return [sys + ' report as PDF', 'Same report as Excel or CSV'];
+    if (/bank|card|chase|hdfc|icici|sbi|canara|axis|wells|amex|credit union|checking/.test(s)) return ['Statement PDF', 'Same statement as CSV or OFX'];
+    if (/gst|sales tax/.test(s)) return ['Return PDF', 'Same return as Excel'];
+    return ['PDF', 'Same data as Excel or CSV'];
+  }
+  function renderChecklist() {
+    const c = client();
+    if (!state.checklist || !c) {
+      $('#checklist').innerHTML = '<div class="empty empty--sm"><div class="empty__glyph">2×</div><div class="empty__title">' + (c ? 'No checklist yet' : 'Choose a client first') + '</div><div class="empty__text">Code builds one line per system and bank, each asking for two formats (for example Tally PDF plus Excel).</div></div>';
+      return;
+    }
+    const sys = c.systems || [];
+    $('#checklist').innerHTML = '<div class="table-wrap"><table class="table table--dense"><thead><tr><th>System or account</th><th>Format 1</th><th>Format 2 (twin)</th><th>Check</th></tr></thead><tbody>' +
+      sys.map(s => { const f = twoFormats(s); return '<tr><td>' + esc(s) + '</td><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td><td>' + UI.chip('pass', '2 formats') + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<div class="row row--between row--wrap" style="margin-top:12px"><span class="small">' + UI.chip('pass', 'Gate') + ' ' + sys.length + ' of ' + sys.length + ' systems have a line · no figures in the email</span>' +
+      '<button class="btn btn--secondary btn--sm" type="button" id="draft">Save as email draft</button></div>';
+    $('#draft').addEventListener('click', () => UI.toast('Checklist email saved as a draft. You send it.'));
+  }
+  $('#gen').addEventListener('click', () => { if (!client()) { UI.toast('Choose a client first.'); $('#client').focus(); return; } state.checklist = true; renderChecklist(); update(); });
+
+  /* ---------- 5. reviewer (excludes me) ---------- */
+  const me = PG.me;
+  const eligible = (PG.users || []).filter(u => (u.role === 'reviewer' || u.role === 'admin'));
+  function aiTxt(u) {
+    const a = u.ai || {}; const f = v => a[v] && a[v].status === 'connected' ? 'on' : 'off';
+    return 'Claude ' + f('claude') + ' · ChatGPT ' + f('chatgpt');
+  }
+  $('#reviewers').innerHTML = eligible.map(u => {
+    const self = u.id === me.id;
+    return '<label class="rv' + (self ? ' is-off' : '') + '"><span class="radio"><input type="radio" name="rev" value="' + esc(u.id) + '"' + (self ? ' disabled' : '') + '></span>' +
+      '<span style="min-width:0;flex:1"><b>' + esc(u.name) + '</b> <span class="chip chip--label chip--sm">' + esc(u.role) + '</span><div class="rv__meta">' +
+      (self ? 'You own this job, so you cannot sign it off (maker–checker).' : (u.activeJobs != null ? u.activeJobs + ' active jobs · ' : '') + aiTxt(u)) + '</div></span>' +
+      (self ? UI.chip('blocked', 'Not allowed') : '') + '</label>';
+  }).join('') + '<p class="small muted">Analysts are not listed: only reviewers and admins can sign off.</p>';
+  $('#reviewers').addEventListener('change', e => { if (e.target.name === 'rev') { state.reviewer = e.target.value; update(); } });
+
+  /* ---------- 6. summary + start ---------- */
+  function capacity() {
+    const sum = v => (PG.users || []).reduce((n, u) => n + (u.ai && u.ai[v] && u.ai[v].status === 'connected' ? (u.ai[v].sessions || 0) : 0), 0);
+    const people = v => (PG.users || []).filter(u => u.ai && u.ai[v] && u.ai[v].status === 'connected').length;
+    const queued = (PG.tasks || []).filter(t => t.status === 'queued').length;
+    $('#cap').innerHTML =
+      '<div class="stat stat--sunken"><div class="stat__n">' + sum('claude') + ' + ' + sum('chatgpt') + '</div><div class="stat__l">AI sessions online · Claude + ChatGPT</div><div class="stat__s">' + people('claude') + ' people on Claude, ' + people('chatgpt') + ' on ChatGPT. Reader A and reader B run on different vendors.</div></div>' +
+      '<div class="stat stat--sunken"><div class="stat__n">' + queued + '</div><div class="stat__l">Tasks already queued</div><div class="stat__s">Your job adds its tasks to this queue. Connected sessions across the team pick them up in parallel.</div></div>';
+  }
+  function update() {
+    const c = client();
+    const ok = { client: !!c, problem: problemOk(), data: state.files.some(f => f.status !== 'rejected') || Object.keys(state.conns).length > 0, check: state.checklist, rev: !!state.reviewer };
+    const map = [['sec-client', 'client'], ['sec-problem', 'problem'], ['add-data', 'data'], ['sec-check', 'check'], ['sec-rev', 'rev']];
+    map.forEach(([id, k]) => document.getElementById(id).classList.toggle('is-done', ok[k]));
+    const labels = ['Client', 'Problem', 'Add data', 'Checklist', 'Reviewer', 'Start'];
+    const ids = ['sec-client', 'sec-problem', 'add-data', 'sec-check', 'sec-rev', 'sec-start'];
+    const keys = ['client', 'problem', 'data', 'check', 'rev', 'start'];
+    ok.start = state.started;
+    $('#progress').innerHTML = labels.map((l, i) => '<a data-n="' + (i + 1) + '" href="#' + ids[i] + '" class="' + (ok[keys[i]] ? 'is-done' : '') + '"><span class="g" aria-hidden="true"></span><span class="lb">' + (i + 1) + '. ' + l + '</span><span class="sr-only">' + (i + 1) + '. ' + l + '</span><span class="sr-only">' + (ok[keys[i]] ? ' (done)' : ' (to do)') + '</span></a>').join('');
+    const r = (PG.users || []).find(u => u.id === state.reviewer);
+    const files = state.files.filter(f => f.status !== 'rejected');
+    const byType = TYPES.map(t => { const n = files.filter(f => f.type === t.key).length + (state.conns[t.key] ? 1 : 0); return n ? t.name + ' ' + n : null; }).filter(Boolean);
+    const row = (k, v, okk, need) => '<div class="sumrow"><span>' + k + '</span><span>' + v + '</span>' + (okk ? UI.chip('pass', 'Ready') : UI.chip(need ? 'input' : 'pending', need ? 'Needed' : 'Optional now')) + '</div>';
+    $('#summary').innerHTML =
+      row('Client', c ? esc(c.name) : '<span class="muted">Not chosen</span>', ok.client, true) +
+      row('Problem', ok.problem ? esc($('#problem').value.trim().slice(0, 140)) + ($('#problem').value.trim().length > 140 ? '…' : '') : '<span class="muted">2–3 lines</span>', ok.problem, true) +
+      row('Data', byType.length ? esc(byType.join(' · ')) : '<span class="muted">None yet. The job can start and wait for data; the clock starts when every file is in.</span>', ok.data, false) +
+      row('Checklist', ok.check ? 'Generated, two formats per record' : '<span class="muted">Not generated</span>', ok.check, false) +
+      row('Reviewer', r ? esc(r.name) : '<span class="muted">Not chosen</span>', ok.rev, true) +
+      row('Owner', esc(me.name) + ' (you)', true, true);
+    const missing = [!ok.client && 'client', !ok.problem && 'problem', !ok.rev && 'reviewer'].filter(Boolean);
+    const btn = $('#start');
+    if (missing.length) { btn.setAttribute('aria-disabled', 'true'); btn.classList.add('btn--gated'); btn.classList.remove('btn--go'); $('#start-why').textContent = 'Needs: ' + missing.join(', ') + '.'; }
+    else { btn.removeAttribute('aria-disabled'); btn.classList.remove('btn--gated'); btn.classList.add('btn--go'); $('#start-why').textContent = ok.data ? 'Step 1 (intake) runs as soon as you start.' : 'Starts in "waiting for data". The clock starts when every file is in.'; }
+  }
+  $('#start').addEventListener('click', () => {
+    if ($('#start').getAttribute('aria-disabled') === 'true') {
+      if (!problemOk()) $('#f-problem').classList.add('is-error');
+      UI.toast($('#start-why').textContent); return;
+    }
+    const c = client(), r = (PG.users || []).find(u => u.id === state.reviewer);
+    const nFiles = state.files.filter(f => f.status !== 'rejected').length;
+    UI.modal({ title: 'Start this job?', body:
+      '<p><b>' + esc(c.name) + '</b>, owner ' + esc(me.name) + ', reviewer ' + esc(r.name) + '.</p>' +
+      '<p>' + (nFiles ? nFiles + ' file(s) go to step 1 (intake). Reading tasks are queued for connected Claude and ChatGPT sessions; reader B always runs on the other vendor.' : 'No data yet. The job waits for files or a connection; the clock starts when every file is in.') + '</p>' +
+      '<p class="small">The platform makes no model calls itself. Your connected AI picks up tasks: say "pick up my next Tivor task".</p>', foot:
+      '<button class="btn btn--secondary" type="button" data-close>Not yet</button><button class="btn btn--primary btn--go" type="button" id="go">Start job</button>' });
+    const go = document.getElementById('go');
+    if (go) go.addEventListener('click', () => {
+      state.started = true; UI.closeModal(); update();
+      UI.toast('Job created (mockup). Opening the job page…');
+      const sj = (c.jobs || [])[0] || ((PG.jobs || [])[0] || {}).id;
+      $('#start-why').innerHTML = 'Started (mockup). ' + (sj ? '<a href="job.html?job=' + encodeURIComponent(sj) + '">See a sample job page' + ((c.jobs || [])[0] ? ' for this client' : '') + '</a>' : '');
+    });
+  });
+
+  renderSources(); renderChecklist(); capacity(); update();
+  if (location.hash === '#add-data') setTimeout(() => document.getElementById('add-data').scrollIntoView(), 50);
+});
+</script>
+</body>
+</html>

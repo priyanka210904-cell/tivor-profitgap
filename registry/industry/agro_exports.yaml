@@ -1,0 +1,17 @@
+# Industry config (04 §10.7) for the industry pack `agro_exports` (NAMES appendix id; owner 2026-10-26: the file is
+# keyed by the pack id, not 04's example group "consumer"). Values are strings (no floats). Only what the owner has
+# decided is in this file; every other 04 §10.7 field is added when the owner decides it.
+group: agro_exports
+version: "1"
+changed_by: owner
+changed_at: "2026-10-26"
+physical_ranges:
+  # X-10 (owner 2026-10-26): drums per 20-ft container, from the drum and container quantities printed on the
+  # sales-invoice lines of the period (units_sold_by_type); `per` names the shipment unit (owner's answer).
+  - id: drums_per_20ft_container
+    min: "70"
+    max: "90"
+    unit: drum
+    per: container
+    source: "owner, 2026-09-28"
+    confirmed_by: "owner, 2026-10-26"

@@ -1,0 +1,130 @@
+{
+  "doc": "summit_checking_statement_dec2023.pdf",
+  "doc_type": "bank_statement",
+  "submission_file": "summit_checking_statement_dec2023.pdf.submission.json",
+  "control_doc": false,
+  "n_errors": 3,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        1
+      ],
+      "field": [
+        "description",
+        null
+      ],
+      "before": "Orig CO Name:Old Port Deli Supply Orig ID:1847722035 Desc Date:231215 CO Entry Descr:Ach Pmt Sec:CCD Trace#:474591612352378 Eed:231215 Ind ID:Inv23563 Ind Name:Harbor and Pine Provisi Trn: 1612352378Tc",
+      "after": "Online Transfer To Sav ...4410 Transaction#: 19283746501 12/29",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2023-12-15",
+          431394,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2023-12-15",
+          431394,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M9",
+      "description": "move x cents between two records (sum-preserving)",
+      "record_indices": [
+        69,
+        68
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": [
+        -286529,
+        -810716
+      ],
+      "after": [
+        -282661,
+        -814584
+      ],
+      "x_cents": 3868,
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "2024-01-04",
+          -282661,
+          null
+        ],
+        [
+          "2024-01-04",
+          -814584,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-01-04",
+          -286529,
+          null
+        ],
+        [
+          "2024-01-04",
+          -810716,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M4",
+      "description": "flip a sign",
+      "record_indices": [
+        14
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 207600,
+      "after": -207600,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "group_totals",
+        "opening_plus_sum_eq_closing",
+        "daily_balances_chain"
+      ],
+      "record_keys_submission": [
+        [
+          "2024-01-02",
+          -207600,
+          null
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "2024-01-02",
+          207600,
+          null
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "group_totals",
+    "opening_plus_sum_eq_closing",
+    "daily_balances_chain"
+  ]
+}

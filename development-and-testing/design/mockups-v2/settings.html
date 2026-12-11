@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* settings page-local layout. Colours come only from tokens.css variables. */
+  .set-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .set-nav { position: sticky; top: calc(var(--topbar-h) + 16px); display: flex; flex-direction: column; gap: 2px; }
+  .set-nav a { display: block; padding: 8px 10px; border-radius: var(--r-1); color: var(--ink-2); font-size: 13px; font-weight: 500; text-decoration: none; }
+  .set-nav a:hover, .set-nav a.is-on { background: var(--surface-sunken); color: var(--ink); }
+  .set-nav a.is-on { font-weight: 700; box-shadow: inset 3px 0 0 var(--ink); }
+  .set-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .set-sec { scroll-margin-top: calc(var(--topbar-h) + 16px); }
+  .set-sec + .set-sec { margin-top: 24px; }
+  .srow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: 16px 24px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .srow:last-child { border-bottom: 0; }
+  .srow__t { font-weight: 600; font-size: 14px; line-height: 20px; }
+  .srow__d { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 2px; max-width: 64ch; }
+  .srow__c { display: flex; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; }
+  .srow__c .input { width: 96px; text-align: right; }
+  .srow__c .unit { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .srow.is-locked .srow__c { color: var(--ink-2); font-size: 12px; }
+  .srow.is-changed { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-2); }
+  .lock { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); border: 1.5px dashed var(--ink-muted); border-radius: var(--r-pill); padding: 2px 10px; white-space: nowrap; }
+  .lock::before { content: "\2298"; font-family: var(--font-glyph); font-size: 13px; color: var(--ink); }
+  .seg span { height: 32px; padding: 0 12px; font-size: 12px; }
+  .savebar { position: sticky; bottom: 0; z-index: 40; margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border: 2px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); box-shadow: var(--shadow-2); }
+  .savebar[hidden] { display: none; }
+  .savebar p { font-size: 13px; }
+  .conn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conn-list .srow { grid-template-columns: minmax(0, 1fr) auto; }
+  .conn-list .srow:nth-child(odd) { border-right: 1px solid var(--line); }
+  .fixed-list { margin: 0; padding: 0; list-style: none; }
+  .fixed-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+  .fixed-list li:last-child { border-bottom: 0; }
+  .fixed-list li::before { content: "\2298"; font: 700 14px/20px var(--font-glyph); }
+  .difflist { margin: 0; padding: 0; list-style: none; }
+  .difflist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+  .difflist li:last-child { border-bottom: 0; }
+  .difflist .mono { white-space: nowrap; }
+
+  @media (max-width: 1100px) {
+    .set-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .set-nav { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+    .set-nav a { white-space: nowrap; border: 1px solid var(--line-mid); border-radius: var(--r-pill); padding: 6px 12px; }
+  }
+  @media (max-width: 720px) {
+    .srow { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; gap: 10px; }
+    .srow__c { justify-content: flex-start; flex-wrap: wrap; }
+    .conn-list { grid-template-columns: minmax(0, 1fr); }
+    .conn-list .srow { grid-template-columns: minmax(0, 1fr) auto; }
+    .conn-list .srow:nth-child(odd) { border-right: 0; }
+    .fixed-list li { padding: 10px 16px; }
+    .seg { max-width: 100%; }
+  }
+</style>
+</head>
+<body data-page="settings">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Admin</span>
+          <h1>Settings</h1>
+          <p>Team-wide rules for every job. Changes apply to new jobs and to steps that have not started yet, and every change is written to the audit log. Some rules are fixed and cannot be turned off here.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" href="audit.html">See changes in audit</a>
+        </div>
+      </header>
+
+      <div id="refused"></div>
+
+      <div class="set-grid" id="set-wrap">
+        <nav class="set-nav" aria-label="Settings sections" id="set-nav">
+          <a href="#s-retry">Retry limits</a>
+          <a href="#s-sample">Tester sample sizes</a>
+          <a href="#s-policy">Single-source and unproven</a>
+          <a href="#s-ai">AI vendors</a>
+          <a href="#s-conn">Allowed connectors</a>
+          <a href="#s-formats">Allowed file types</a>
+          <a href="#s-auth">Password and one-time code</a>
+          <a href="#s-fixed">Fixed rules</a>
+        </nav>
+
+        <form id="set-form" novalidate>
+          <section class="card set-sec" id="s-retry" aria-labelledby="h-retry">
+            <div class="card__head"><div><h2 id="h-retry">Retry limits</h2><p>How many times a step may retry on its own before it comes to a person.</p></div></div>
+            <div id="retry-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-sample" aria-labelledby="h-sample">
+            <div class="card__head"><div><h2 id="h-sample">Tester sample sizes</h2><p>How much each tester checks. Higher is slower and safer. These defaults are proposals: Tivor has not yet tested sample sizes.</p></div></div>
+            <div id="sample-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-policy" aria-labelledby="h-policy">
+            <div class="card__head"><div><h2 id="h-policy">Single-source and unproven policy</h2><p>What happens when a file has no twin format, or an area cannot be proved after its retries.</p></div></div>
+            <div id="policy-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-ai" aria-labelledby="h-ai">
+            <div class="card__head"><div><h2 id="h-ai">AI vendors</h2><p>Workers connect their own subscriptions. The platform makes no model calls itself.</p></div></div>
+            <div id="ai-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-conn" aria-labelledby="h-conn">
+            <div class="card__head"><div><h2 id="h-conn">Allowed connectors</h2><p>Direct connections are read-only and used only when the client allows. Turning one off hides it on New job and Sources.</p></div></div>
+            <div class="conn-list" id="conn-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-formats" aria-labelledby="h-formats">
+            <div class="card__head"><div><h2 id="h-formats">Allowed file types</h2><p>Upload types accepted at intake. Confidence text comes from the source catalog.</p></div></div>
+            <div id="fmt-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-auth" aria-labelledby="h-auth">
+            <div class="card__head"><div><h2 id="h-auth">Password and one-time code</h2><p>Applies to every Tivor login. AI connectors sign in through the same page.</p></div></div>
+            <div id="auth-rows"></div>
+          </section>
+
+          <section class="card set-sec" id="s-fixed" aria-labelledby="h-fixed">
+            <div class="card__head"><div><h2 id="h-fixed">Fixed rules</h2><p>These protect the numbers. No setting turns them off.</p></div></div>
+            <ul class="fixed-list" id="fixed-list"></ul>
+          </section>
+
+          <div class="savebar" id="savebar" hidden role="region" aria-label="Unsaved changes">
+            <p><b id="nchg">0</b> unsaved change(s). Saving asks for your password and is logged.</p>
+            <div class="btn-row"><button type="button" class="btn btn--secondary" id="btn-reset">Discard</button><button type="button" class="btn btn--primary" id="btn-save">Review and save</button></div>
+          </div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', function () {
+  var P = window.PG2 || {}, UI = window.UI || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var me = P.me || {};
+
+  if (me.role !== 'admin') { $('#set-wrap').hidden = true; return; } /* app2.js shows the "Admin only" refusal */
+
+  /* Current values: from PG2.settings when present, otherwise the v3 defaults (doc 64 §2). */
+  var S0 = Object.assign({
+    retry_recipe: 3, retry_reader: 3, retry_gate: 3, retry_label: 3, retry_question: 3, retry_analyst: 3, retry_redteam: 3, retry_writer: 2, retry_final: 2, retry_checklist: 3,
+    s_intake: 'first_last', s_freeze: 20, s_label: 80, s_compute: 10,
+    single: 'proceed', unproven: 'ship_marked', twin_ask: true,
+    v_claude: true, v_chatgpt: true, idle: 30,
+    pw_len: 14, otp_login: true, otp_valid: 5, lock_after: 5, sess: 8
+  }, {});
+  /* Map PG2.settings onto the form keys. */
+  var PS = P.settings || {}, pw = PS.password || {};
+  if (PS.retryLimit != null) ['retry_recipe', 'retry_reader', 'retry_gate', 'retry_label', 'retry_question', 'retry_analyst', 'retry_redteam', 'retry_checklist'].forEach(function (k) { S0[k] = PS.retryLimit; });
+  if (PS.writerRetryLimit != null) { S0.retry_writer = PS.writerRetryLimit; S0.retry_final = PS.writerRetryLimit; }
+  if (PS.freezeSample != null) S0.s_freeze = PS.freezeSample;
+  if (PS.recomputeSample != null) S0.s_compute = PS.recomputeSample;
+  if (PS.testerDateSample != null) S0.s_dates = PS.testerDateSample;
+  if (PS.singleSourcePolicy) S0.single = PS.singleSourcePolicy;
+  if (PS.unprovenPolicy) S0.unproven = PS.unprovenPolicy;
+  if (pw.minLength != null) S0.pw_len = pw.minLength;
+  if (pw.sessionHours != null) S0.sess = pw.sessionHours;
+  if (S0.s_dates == null) S0.s_dates = 30;
+  var S = Object.assign({}, S0);
+
+  var LABEL = {};
+  function numRow(key, title, desc, unit, min, max) {
+    LABEL[key] = title;
+    return '<div class="srow" data-row="' + key + '"><div><div class="srow__t"><label for="f-' + key + '">' + title + '</label></div><div class="srow__d">' + desc + '</div></div>' +
+      '<div class="srow__c"><input class="input input--mono" type="number" id="f-' + key + '" name="' + key + '" min="' + min + '" max="' + max + '" value="' + S[key] + '"><span class="unit">' + unit + '</span></div></div>';
+  }
+  function segRow(key, title, desc, opts) {
+    LABEL[key] = title;
+    return '<div class="srow" data-row="' + key + '"><div><div class="srow__t" id="l-' + key + '">' + title + '</div><div class="srow__d">' + desc + '</div></div>' +
+      '<div class="srow__c"><div class="seg" role="radiogroup" aria-labelledby="l-' + key + '">' + opts.map(function (o) {
+        return '<label><input type="radio" name="' + key + '" value="' + o[0] + '"' + (String(S[key]) === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>';
+      }).join('') + '</div></div></div>';
+  }
+  function swRow(key, title, desc) {
+    LABEL[key] = title;
+    return '<div class="srow" data-row="' + key + '"><div><div class="srow__t"><label for="f-' + key + '">' + title + '</label></div><div class="srow__d">' + desc + '</div></div>' +
+      '<div class="srow__c"><label class="switch"><input type="checkbox" role="switch" id="f-' + key + '" name="' + key + '"' + (S[key] ? ' checked' : '') + '><span class="switch__state">' + (S[key] ? 'On' : 'Off') + '</span></label></div></div>';
+  }
+  function lockRow(title, desc, val) {
+    return '<div class="srow is-locked"><div><div class="srow__t">' + title + '</div><div class="srow__d">' + desc + '</div></div><div class="srow__c"><span class="mono">' + val + '</span><span class="lock">Fixed</span></div></div>';
+  }
+
+  $('#retry-rows').innerHTML =
+    numRow('retry_checklist', 'Step 0 · Client checklist email', 'Draft rewritten before it comes to you.', 'tries', 1, 5) +
+    numRow('retry_recipe', 'Step 3 · Recipe for a new format', 'Recipe revised before you map columns by hand.', 'tries', 1, 5) +
+    numRow('retry_reader', 'Step 4 · Reader crash', 'A reader that crashes retries.', 'tries', 1, 5) +
+    numRow('retry_gate', 'Step 5 · Extraction gate', 'Readers fix their recipes and re-run. Then you choose: exclude the file or mark the area unproven.', 'tries', 1, 5) +
+    numRow('retry_label', 'Step 7 · Label vote', 'Wrong labels go back to a vote before your queue.', 'tries', 1, 5) +
+    numRow('retry_question', 'Step 9 · Question wording', 'Leading or incomplete questions rewritten.', 'tries', 1, 5) +
+    numRow('retry_analyst', 'Step 10 · Analyst revision', 'Analyst revises before it comes to you.', 'tries', 1, 5) +
+    numRow('retry_redteam', 'Step 11 · Red-team rounds', 'Attack and reply rounds.', 'rounds', 1, 5) +
+    numRow('retry_writer', 'Step 12 · Writer revision', 'Writer revises before you edit the text.', 'tries', 1, 3) +
+    numRow('retry_final', 'Step 13 · Final checks back to writing', 'Times final checks may send the draft back.', 'tries', 1, 3) +
+    lockRow('Step 8 · Compute mismatch', 'Python ≠ SQL is a bug. It stops and comes to you.', '0 automatic retries') +
+    lockRow('Step 6 · Freeze sample mismatch', 'A frozen record not found in its source stops the job.', '0 automatic retries');
+
+  $('#sample-rows').innerHTML =
+    segRow('s_intake', 'Step 1 · Intake look-check', 'Pages the tester opens to confirm period, account and units.', [['first_last', 'First + last page'], ['every', 'Every page']]) +
+    numRow('s_freeze', 'Step 6 · Freeze spot-check', 'Random frozen records found again in the source file.', 'records', 10, 200) +
+    numRow('s_dates', 'Step 5 · Tester date sample', 'Dates per file the different-route tester checks against the source (dates were 47 of 49 real misreads).', 'dates per file', 10, 500) +
+    numRow('s_label', 'Step 7 · Label review, money-weighted', 'Top names reviewed until this share of money out is covered.', '% of value', 50, 100) +
+    numRow('s_compute', 'Step 8 · Headline recompute', 'Metrics the tester recomputes by hand from frozen records.', 'metrics', 5, 40) +
+    lockRow('Step 5 · Extraction gate layers', 'Code checks, reader A vs B, twin compare and the different-route tester all run on every file.', 'all 4, every file');
+
+  $('#policy-rows').innerHTML =
+    segRow('single', 'File with only one format', 'Proceed marks the file "single source": the tester uses the visual route, and sign-off lists it. Wait holds the job until the twin arrives.', [['proceed', 'Proceed, marked'], ['wait', 'Wait for twin']]) +
+    segRow('unproven', 'Area still failing after its retries', 'Ship marked shows the area as UNPROVEN in the playbook and on sign-off. Hold stops the job until you exclude the file or fix the source.', [['ship_marked', 'Ship marked'], ['hold', 'Hold the job']]) +
+    swRow('twin_ask', 'Ask for two formats per record', 'The client checklist asks for the same data in two formats (for example PDF plus Excel).');
+
+  $('#ai-rows').innerHTML =
+    swRow('v_claude', 'Allow Claude subscriptions', 'Workers may connect their own Claude plan as an MCP connector.') +
+    swRow('v_chatgpt', 'Allow ChatGPT subscriptions', 'Workers may connect their own ChatGPT plan as an MCP connector.') +
+    numRow('idle', 'Return a claimed task after', 'If a session goes quiet, its task goes back to the queue.', 'min idle', 5, 120) +
+    lockRow('Vendor independence', 'Reader B and the tester must run on the other vendor from reader A. The server refuses same-vendor results.', 'always on') +
+    lockRow('AI permissions', 'Connected sessions can read tasks and locked data and submit results. No tool signs off or ships.', 'read + submit only');
+
+  var st = P.sourceTypes || [];
+  function typeOf(k) { return st.find(function (t) { return t.key === k; }) || {}; }
+  function list(x) { return Array.isArray(x) ? x : String(x || '').split(/\s*[,·\/]\s*/).filter(Boolean); }
+  var allowed = PS.allowedConnectors || null;
+  var connectors = (P.connectors || []).map(function (c) { return [c.name, c.type === 'bankfeed' ? 'Bank feed' : 'Books', c.key]; });
+  if (!connectors.length) connectors = list(typeOf('direct').examples).map(function (n) { return [n, 'Books', n]; }).concat(list(typeOf('bankfeed').examples).map(function (n) { return [n, 'Bank feed', n]; }));
+  connectors.forEach(function (c, i) { var k = 'c_' + i; S0[k] = allowed ? allowed.indexOf(c[2]) > -1 : true; S[k] = S0[k]; });
+  $('#conn-rows').innerHTML = connectors.map(function (c, i) {
+    var k = 'c_' + i; LABEL[k] = 'Connector: ' + c[0];
+    return '<div class="srow" data-row="' + k + '"><div><div class="srow__t"><label for="f-' + k + '">' + esc(c[0]) + '</label></div><div class="srow__d">' + c[1] + ' · read-only · only if the client allows</div></div>' +
+      '<div class="srow__c"><label class="switch"><input type="checkbox" role="switch" id="f-' + k + '" name="' + k + '"' + (S[k] ? ' checked' : '') + '><span class="switch__state">' + (S[k] ? 'On' : 'Off') + '</span></label></div></div>';
+  }).join('');
+
+  var fmts = [['CSV', 'export'], ['XLSX', 'export'], ['XML', 'export'], ['OFX', 'export'], ['PDF', 'document'], ['DOCX', 'document']];
+  fmts.forEach(function (f) { var k = 'f_' + f[0]; if (S0[k] === undefined) { S0[k] = true; S[k] = true; } });
+  $('#fmt-rows').innerHTML = fmts.map(function (f) {
+    var k = 'f_' + f[0], t = typeOf(f[1]); LABEL[k] = 'File type: ' + f[0];
+    return '<div class="srow" data-row="' + k + '"><div><div class="srow__t"><label for="f-' + k + '">' + f[0] + ' <span class="muted small">· ' + esc(t.name || f[1]) + '</span></label></div><div class="srow__d">' + esc(t.confidence || '') + '</div></div>' +
+      '<div class="srow__c"><label class="switch"><input type="checkbox" role="switch" id="f-' + k + '" name="' + k + '"' + (S[k] ? ' checked' : '') + '><span class="switch__state">' + (S[k] ? 'On' : 'Off') + '</span></label></div></div>';
+  }).join('') + lockRow('Scan or photo', esc(typeOf('scan').confidence || 'Not supported yet.'), 'off until tested');
+
+  $('#auth-rows').innerHTML =
+    numRow('pw_len', 'Minimum password length', 'Long passphrases beat complex short ones.', 'characters', 10, 64) +
+    swRow('otp_login', 'One-time code at every login', 'A 6-digit code after the password.') +
+    numRow('otp_valid', 'One-time code valid for', 'After this the code expires.', 'min', 1, 15) +
+    numRow('lock_after', 'Lock account after', 'Wrong password or code attempts in a row. An admin unlocks it.', 'attempts', 3, 10) +
+    numRow('sess', 'Sign out after', 'Idle time before a Tivor login ends.', 'hours', 1, 24) +
+    lockRow('Password + one-time code at sign-off', 'Sign-off always asks again, even inside a fresh login.', 'always on') +
+    lockRow('Maker–checker', 'The person who ran a job cannot sign it off.', 'always on');
+
+  $('#fixed-list').innerHTML = [
+    '<b>Zero tolerance on money.</b> Any difference in an amount fails the gate. There is no rounding allowance.',
+    '<b>No "accept anyway".</b> A disagreement between readers or twin formats is resolved against the source by a third method, never by picking a side.',
+    '<b>Nothing is plugged.</b> A gap stays a gap: excluded, or shipped marked UNPROVEN.',
+    '<b>No model types a number</b> into the playbook. Code fills every figure from the locked model.',
+    '<b>Testers use a different route</b> from the reader they check. The server refuses same-route reports.',
+    '<b>Only a person can ship</b>, after password and one-time code. No AI connection has a tool for it.'
+  ].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('');
+
+  /* ---------- change tracking ---------- */
+  function read() {
+    $$('#set-form input').forEach(function (i) {
+      if (i.type === 'checkbox') S[i.name] = i.checked;
+      else if (i.type === 'radio') { if (i.checked) S[i.name] = i.value; }
+      else S[i.name] = i.value === '' ? '' : Number(i.value);
+    });
+  }
+  function fmt(v) { return v === true ? 'On' : v === false ? 'Off' : String(v); }
+  function changes() { return Object.keys(LABEL).filter(function (k) { return String(S[k]) !== String(S0[k]); }); }
+  function invalid() {
+    return $$('#set-form input[type=number]').filter(function (i) { var v = Number(i.value); return i.value === '' || v < Number(i.min) || v > Number(i.max); });
+  }
+  function refresh() {
+    read();
+    var ch = changes();
+    $$('.srow[data-row]').forEach(function (r) { r.classList.toggle('is-changed', ch.indexOf(r.getAttribute('data-row')) > -1); });
+    $$('.switch input').forEach(function (i) { var s = i.parentNode.querySelector('.switch__state'); if (s) s.textContent = i.checked ? 'On' : 'Off'; });
+    $('#nchg').textContent = ch.length;
+    $('#savebar').hidden = !ch.length;
+  }
+  $('#set-form').addEventListener('input', refresh);
+  $('#set-form').addEventListener('change', refresh);
+  $('#set-form').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  $('#btn-reset').addEventListener('click', function () {
+    $$('#set-form input').forEach(function (i) {
+      var v = S0[i.name];
+      if (i.type === 'checkbox') i.checked = !!v;
+      else if (i.type === 'radio') i.checked = String(v) === i.value;
+      else i.value = v;
+    });
+    refresh(); UI.toast('Changes discarded');
+  });
+
+  $('#btn-save').addEventListener('click', function () {
+    var bad = invalid();
+    if (bad.length) {
+      bad[0].focus();
+      UI.toast('Out of range: ' + LABEL[bad[0].name] + ' (' + bad[0].min + '–' + bad[0].max + ')');
+      return;
+    }
+    var ch = changes();
+    var lower = function (k) { return Number(S[k]) < Number(S0[k]); }, higher = function (k) { return Number(S[k]) > Number(S0[k]); };
+    var weaker = ch.filter(function (k) {
+      return (k === 'unproven' && S[k] === 'ship_marked') || (k === 'single' && S[k] === 'proceed') || (k === 's_intake' && S[k] === 'first_last') ||
+        ((k === 'otp_login' || k === 'twin_ask') && !S[k]) || (/^s_(freeze|label|compute|dates)$/.test(k) && lower(k)) ||
+        (k === 'pw_len' && lower(k)) || ((k === 'otp_valid' || k === 'lock_after' || k === 'sess') && higher(k));
+    });
+    var vendorOff = ch.filter(function (k) { return (k === 'v_claude' || k === 'v_chatgpt') && !S[k]; });
+    UI.modal('<div class="modal__panel"><div class="modal__head"><h2 class="modal__title">Save ' + ch.length + ' change(s)</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+      '<div class="modal__body"><ul class="difflist">' + ch.map(function (k) {
+        return '<li><span>' + esc(LABEL[k]) + '</span><span class="mono">' + esc(fmt(S0[k])) + ' → <b>' + esc(fmt(S[k])) + '</b></span></li>';
+      }).join('') + '</ul>' +
+      (weaker.length ? '<div class="alert alert--caution"><div class="alert__body"><span class="alert__title">' + weaker.length + ' change(s) make checks lighter</span><p>They apply to steps that have not started. Sign-off pages will name this setting next to anything it affects.</p></div></div>' : '') +
+      (vendorOff.length ? '<div class="alert alert--block"><div class="alert__body"><span class="alert__title">Only one AI vendor left</span><p>Reader B and every tester must run on the other vendor from the worker. With one vendor switched off, those tasks cannot be taken and jobs will wait for AI. No same-vendor fallback is allowed.</p></div></div>' : '') +
+      '<div class="field"><label for="save-pw">Your password</label><input class="input" type="password" id="save-pw" autocomplete="current-password"><span class="field__err">Enter your password to save.</span></div></div>' +
+      '<div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary" id="save-go">Save and log</button></div></div>');
+    setTimeout(function () {
+      var go = document.getElementById('save-go'); if (!go) return;
+      go.addEventListener('click', function () {
+        var pw = document.getElementById('save-pw');
+        if (!pw.value) { pw.closest('.field').classList.add('is-error'); pw.focus(); return; }
+        var S0prev = Object.assign({}, S0); Object.assign(S0, S);
+        if (P.audit && Array.isArray(P.audit)) ch.forEach(function (k) { P.audit.unshift({ time: (P.today || '') + ' ' + new Date().toTimeString().slice(0, 5), user: me.id, action: 'Setting changed', entity: LABEL[k], detail: fmt(S0prev[k]) + ' → ' + fmt(S[k]), outcome: 'ok' }); });
+        UI.closeModal(); refresh();
+        UI.toast('Saved. ' + ch.length + ' change(s) written to the audit log.');
+      });
+    }, 0);
+  });
+
+  /* section nav highlight */
+  var links = $$('#set-nav a');
+  function spy() {
+    var y = window.scrollY + 120, cur = links[0];
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = a; });
+    links.forEach(function (a) { a.classList.toggle('is-on', a === cur); if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+  refresh();
+});
+</script>
+</body>
+</html>

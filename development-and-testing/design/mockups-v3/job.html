@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  /* job.html page-local layout. Colours only from tokens.css variables. */
+  .s-page { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .s-page p, .s-page li { font-size: 16px; line-height: 26px; }
+  .s-back { display: inline-block; margin-bottom: 24px; color: var(--ink-2); font-size: 15px; }
+  .s-head h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .s-head .s-problem { margin-top: 8px; color: var(--ink-2); font-size: 18px; line-height: 28px; max-width: 64ch; }
+  .s-head .s-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; color: var(--ink-2); font-size: 15px; }
+  .s-section { margin-top: 48px; }
+  .s-section > h2 { font: 600 22px/30px var(--font-sans); margin-bottom: 16px; }
+  .s-card { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); padding: 24px; }
+  .s-card--strong { border: 2px solid var(--ink); }
+  .s-now { margin-top: 20px; font-size: 17px; line-height: 28px; }
+  .s-now b { font-weight: 600; }
+
+  /* trust label (fallback when UI3.trust is not present) */
+  .s-trust { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ink); border-radius: var(--r-pill); padding: 4px 14px; font-weight: 600; font-size: 15px; line-height: 22px; }
+  .s-trust__g { font-family: var(--font-glyph); font-weight: 700; }
+  .s-trust--none { border-style: dashed; color: var(--ink-2); }
+  .s-why { color: var(--ink-2); font-size: 15px; }
+
+  /* 5-stage bar (fallback when UI3.stages is not present) */
+  .s-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .s-stage { min-width: 0; }
+  .s-stage__bar { height: 8px; border-radius: 4px; border: 1px solid var(--ink); background: var(--surface); }
+  .s-stage--done .s-stage__bar { background: var(--ink); }
+  .s-stage--now .s-stage__bar { background-image: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 6px); }
+  .s-stage__t { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .s-stage--now .s-stage__t { color: var(--ink); font-weight: 700; }
+  .s-stage--done .s-stage__t { color: var(--ink); }
+
+  /* What we need from you */
+  .s-needs { list-style: none; margin: 0; padding: 0; }
+  .s-needs li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .s-needs li:first-child { border-top: 0; padding-top: 0; }
+  .s-needs .s-g { font-family: var(--font-glyph); font-weight: 700; width: 20px; flex: none; text-align: center; }
+  .s-needs .s-needs__t { flex: 1 1 auto; min-width: 0; }
+  .s-cta { margin-top: 20px; }
+  .s-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .s-nothing { color: var(--ink-2); }
+
+  /* Delivered cards */
+  .s-deliver { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .s-dcard { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r-2); text-decoration: none; min-height: 160px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); }
+  .s-dcard:hover { text-decoration: none; background: var(--surface-sunken); }
+  .s-dcard--main { background: var(--action); color: var(--on-action); border-color: var(--action); }
+  .s-dcard--main:hover { background: var(--action-hover); }
+  .s-dcard__t { font: 700 22px/30px var(--font-sans); }
+  .s-dcard__s { font-size: 15px; line-height: 24px; opacity: .85; }
+  .s-dcard__links { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; }
+  .s-dcard__links a { font-weight: 600; }
+
+  /* Files */
+  .s-files { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-2); }
+  .s-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 20px; border-top: 1px solid var(--line); align-items: center; }
+  .s-file:first-child { border-top: 0; }
+  .s-file__name { font-weight: 600; overflow-wrap: anywhere; }
+  .s-file__kind { color: var(--ink-muted); font-weight: 400; font-size: 14px; margin-left: 6px; }
+  .s-file__status { font-size: 15px; text-align: right; }
+  .s-file__status .s-g { font-family: var(--font-glyph); font-weight: 700; }
+  .s-file__note { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .s-more { margin-top: 12px; }
+  .s-fhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
+  .s-fhead h2 { font: 600 22px/30px var(--font-sans); }
+  .s-file__ai { display: block; color: var(--ink); }
+  .s-file__ver { display: block; color: var(--ink-2); font-size: 14px; line-height: 22px; }
+  .s-three { padding: 16px 20px; border: 1px solid var(--line-mid); border-radius: var(--r-2); }
+  .s-three h3 { font: 700 17px/24px var(--font-sans); }
+  .s-three ol { margin: 8px 0 0; padding-left: 22px; }
+  .s-three ol li { padding: 6px 0; }
+  .s-cover { margin: 4px 0 8px; padding-left: 44px; color: var(--ink-2); font-size: 15px; line-height: 24px; }
+  .s-cover li { padding: 2px 0; }
+  .s-three .s-how__intro { margin-top: 10px; font-size: 15px; line-height: 24px; }
+  .s-hfile__ai { margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 22px; }
+  .linkbtn { background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); cursor: pointer; }
+
+  /* How we checked this */
+  .s-how { border: 1px solid var(--line); border-radius: var(--r-2); }
+  .s-how > summary { list-style: none; cursor: pointer; padding: 18px 20px; font-weight: 600; font-size: 17px; display: flex; gap: 12px; align-items: center; }
+  .s-how > summary::-webkit-details-marker { display: none; }
+  .s-how > summary::before { content: "+"; font: 600 18px/1 var(--font-mono); width: 18px; text-align: center; }
+  .s-how[open] > summary::before { content: "\2212"; }
+  .s-how[open] > summary { border-bottom: 1px solid var(--line); }
+  .s-how__sub { font-weight: 400; color: var(--ink-2); font-size: 15px; margin-left: auto; }
+  .s-how__body { padding: 20px; }
+  .s-how__intro { color: var(--ink-2); max-width: 70ch; }
+  .s-hfile { margin-top: 24px; }
+  .s-hfile h3 { font: 600 16px/24px var(--font-sans); overflow-wrap: anywhere; }
+  .s-checks { list-style: none; margin: 8px 0 0; padding: 0; }
+  .s-checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .s-checks .s-g { font-family: var(--font-glyph); font-weight: 700; font-size: 17px; text-align: center; }
+  .s-checks .s-c__t { font-weight: 500; }
+  .s-checks .s-c__w { grid-column: 2; color: var(--ink-2); font-size: 14px; line-height: 22px; }
+  .s-problems { margin-top: 28px; }
+  .s-problems h3 { font: 600 16px/24px var(--font-sans); }
+  .s-problems ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  .s-problems li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .s-gloss { margin-top: 28px; padding: 16px 20px; background: var(--surface-2); border-radius: var(--r-2); }
+  .s-gloss h3 { font: 600 15px/22px var(--font-sans); }
+  .s-gloss dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 15px; line-height: 22px; }
+  .s-gloss dt { font-weight: 600; }
+  .s-gloss dd { margin: 0; color: var(--ink-2); }
+  .s-tech { margin-top: 20px; font-size: 15px; }
+
+  .s-next { margin-top: 8px; font-size: 15px; }
+  .s-sum { font-size: 17px; }
+  .s-sols { list-style: none; margin: 12px 0 0; padding: 0; }
+  .s-sols li { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .s-sols__t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .s-sols__t > a { font-weight: 600; color: var(--ink); }
+  .s-sols__go { flex: none; font-weight: 700; white-space: nowrap; }
+  .s-fu__acts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+  .s-empty { padding: 48px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .s-page { padding: 24px 16px 72px; }
+    .s-head h1 { font-size: 26px; line-height: 34px; }
+    .s-head .s-problem { font-size: 17px; }
+    .s-section { margin-top: 36px; }
+    .s-card { padding: 20px 16px; }
+    .s-deliver { grid-template-columns: minmax(0, 1fr); }
+    .s-dcard { min-height: 0; padding: 22px; }
+    .s-file { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+    .s-file__status { text-align: left; }
+    .s-stages { gap: 4px; }
+    .s-stage__t { font-size: 12px; line-height: 16px; }
+    .s-big { width: 100%; }
+    .s-how__sub { display: none; }
+    .s-how__body { padding: 16px; }
+    .s-gloss dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .s-gloss dd { margin-bottom: 8px; }
+    .s-three { padding: 14px; }
+    .s-cover { padding-left: 24px; }
+    .s-sols li { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="s-page" tabindex="-1">
+  <p class="s-empty muted">Loading the job…</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var STAGES = ['Files', 'Checking', 'Analysing', 'Your review', 'Delivered'];
+  var TRUST = {
+    full:       { g: '✓', t: 'Fully checked: two sources agree', why: 'Two versions of the same records were read and every number matches.' },
+    single:     { g: '✓', t: 'Checked: one source', why: 'The numbers add up, but only one version of the records was sent, so nothing to compare against. Send a second version to make it fully checked.' },
+    look:       { g: '!',      t: 'Needs a look',                 why: 'Something didn’t match. We’re settling it before anything is delivered.' },
+    unverified: { g: '✕', t: 'Couldn’t verify',            why: 'We could not confirm these numbers. Treat them with care.' }
+  };
+  var CHECKS = [
+    { t: 'Totals add up', w: 'Every printed total equals its lines, and balances carry over from one period to the next.' },
+    { t: 'Two AIs read it separately and agree', w: 'Claude read the file, ChatGPT read it again on its own, and we compared the two.' },
+    { t: 'Both versions match', w: 'The same records sent in two formats (for example PDF and Excel) say the same thing.' },
+    { t: 'An independent check found no problems', w: 'The other AI checked the numbers a different way and found nothing wrong.' }
+  ];
+  var MAX_FILES = 7;
+  var COVER = (window.PG3 && PG3.coverage && PG3.coverage.standard) || [];
+  var checkAll = false;
+  function aiLine(f) { return (window.UI3 && UI3.aiLine) ? UI3.aiLine(f, checkAll) : ''; }
+  var rendered = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function q(name) { try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; } }
+  function toast(msg) {
+    if (window.UI3 && typeof UI3.toast === 'function') { UI3.toast(msg); return; }
+    var t = document.getElementById('s-toast');
+    if (!t) { t = document.createElement('div'); t.id = 's-toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tip-bg);color:var(--tip-fg);padding:12px 18px;border-radius:8px;font-size:15px;z-index:3000;max-width:calc(100vw - 32px)'; document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+
+  function trustHTML(t) {
+    if (window.UI3 && typeof UI3.trust === 'function') { try { var h = UI3.trust(t); if (h) return h; } catch (e) {} }
+    var d = TRUST[t];
+    if (!d) return '<span class="s-trust s-trust--none"><span class="s-trust__g" aria-hidden="true">…</span>Not checked yet</span>';
+    return '<span class="s-trust"><span class="s-trust__g" aria-hidden="true">' + d.g + '</span>' + esc(d.t) + '</span>';
+  }
+  function trustWhy(t) { return TRUST[t] ? TRUST[t].why : 'We haven’t finished checking the numbers yet.'; }
+
+  function stagesHTML(job) {
+    if (window.UI3 && typeof UI3.stages === 'function') { try { var h = UI3.stages(job); if (h) return h; } catch (e) {} }
+    var s = job.stage || 0;
+    return '<ol class="s-stages" aria-label="Progress: stage ' + (s + 1) + ' of 5, ' + STAGES[s] + '">' + STAGES.map(function (name, i) {
+      var cls = i < s || (s === 4 && i === 4) ? 's-stage--done' : (i === s ? 's-stage--now' : '');
+      var sr = i < s || (s === 4) ? ' (done)' : (i === s ? ' (now)' : '');
+      return '<li class="s-stage ' + cls + '"' + (i === s ? ' aria-current="step"' : '') + '><div class="s-stage__bar" aria-hidden="true"></div><div class="s-stage__t">' + name + '<span class="sr-only">' + sr + '</span></div></li>';
+    }).join('') + '</ol>';
+  }
+
+  function stageSentence(job) {
+    var base = job.stageNote || ['We’re waiting for the files.', 'We’re checking your numbers.', 'We’re working out where the money is going.', 'The findings are ready for a person to review.', 'Delivered. The dashboard and playbook are ready.'][job.stage || 0];
+    if (job.etaMin) base += ' About ' + (job.etaMin >= 60 ? Math.round(job.etaMin / 60) + ' hour' + (Math.round(job.etaMin / 60) > 1 ? 's' : '') : job.etaMin + ' min') + ' left.';
+    return base;
+  }
+
+  var NEED_ACTION = {
+    questions:  { btn: 'Answer questions', g: '?' },
+    signoff:    { btn: 'Review and sign off', g: '✎' },
+    files:      { btn: 'Send files', g: '+' },
+    connection: { btn: 'Fix the connection', g: '↻' }
+  };
+
+  function fileStatus(f) {
+    if (f.note) {
+      var hasG = /[\u2713\u2715]/.test(f.note) || /\u2026$/.test(f.note);
+      return { g: f.status === 'ok' ? '\u2713' : (f.status === 'look' ? '!' : '\u2715'), t: f.note, glyphInText: hasG };
+    }
+    if (f.status === 'ok') {
+      var single = f.checks && f.checks[2] === null;
+      return { g: '✓', t: single ? 'Read and checked ✓ (one version)' : 'Read and double-checked ✓', glyphInText: true };
+    }
+    if (f.status === 'look') return { g: '!', t: 'Needs a look' };
+    if (f.status === 'cannot') return { g: '✕', t: f.kind === 'Scan' ? 'Can’t read scans yet' : 'Can’t read this file' };
+    return { g: '…', t: 'Not read yet' };
+  }
+
+  function checkMark(v, i, f, stage) {
+    var note = f.note || '';
+    if (v === true) return { g: '\u2713', sr: 'Passed' };
+    if (v === false) return f.status === 'cannot' ? { g: '\u2715', sr: 'Failed' } : { g: '!', sr: 'Needs a look' };
+    if (f.status !== 'cannot' && /no numbers/i.test(note)) return { g: '\u2013', sr: 'Not needed', note: 'Not needed: this file has no numbers to check.' };
+    if (i === 2 && f.status !== 'cannot' && (/one version/i.test(note) || stage >= 2)) return { g: '\u2013', sr: 'Not possible', note: 'Only one version sent, so there was nothing to compare.' };
+    if (f.status === 'cannot') return { g: '✕', sr: 'Not done', note: 'We couldn’t read this file, so this check couldn’t run.' };
+    return { g: '…', sr: 'Not done yet', note: 'Not done yet.' };
+  }
+
+  function openUpload(n) {
+    var body = '<p style="margin-bottom:16px">' + esc(n.text || 'Add the missing files.') + '</p>' +
+      '<label for="s-up" style="display:block;border:1.5px dashed var(--ink-muted);border-radius:var(--r-2);padding:28px 16px;text-align:center;cursor:pointer;color:var(--ink)">' +
+      '<b>Choose files</b> or drop them here<br><span class="muted">Any type: Excel, CSV, text, Tally XML, bank downloads, PDF, Word, scans and photos</span></label>' +
+      '<input id="s-up" type="file" multiple class="sr-only" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.xlsb,.xml,.xbrl,.htm,.html,.ofx,.qfx,.qbo,.pdf,.docx,.doc,.jpg,.jpeg,.png,.heic,.tif,.tiff,.zip">' +
+      '<p style="margin-top:12px;font-size:14px;line-height:22px;color:var(--ink-2)">' + esc((window.PG3 && PG3.twoVersions && PG3.twoVersions.text) || '') + '</p>';
+    var done = function () { toast('Thanks. We\u2019ll check the new files and update this job. (demo)'); };
+    if (window.UI3 && typeof UI3.modal === 'function') {
+      UI3.modal(body, { title: 'Send the missing files', actions: [{ label: 'Cancel' }, { label: 'Send files', primary: true, onClick: done }] });
+    } else done();
+  }
+
+  /* ---------- v3.1 additions (05-UI 6.4.9). Solution names and estimates appear only in the
+     "Making the fixes stick" card. ---------- */
+  function extras(job, meName, delivered) {
+    var U = window.UI3, PG = window.PG3, h = '';
+    if (!U || !U.headsUpFor) return '';
+    // Heads-up: this job's proactive items for me, at most 3.
+    // Client heads-up items are shown in their own card below, so they are not repeated here.
+    var hu = U.headsUpFor(job.id).filter(function (x) { return x.kind !== 'radar'; });
+    if (hu.length) h += '<section class="s-section" id="s-hu">' + U.headsUpBox(hu) + '</section>';
+    var radarOn = !(PG.rules && PG.rules.radar === 'off');
+    // "Also worth your attention": the client's heads-up items, once their separate check passed.
+    if ((job.stage || 0) >= 2 && radarOn && job.radar && job.radar.length) {
+      h += '<section class="s-section" aria-labelledby="h-radar"><h2 id="h-radar">Also worth your attention</h2><p class="s-why" style="margin:-8px 0 14px">These will appear on the client’s dashboard under “Also worth your attention”. Each was checked separately.</p><ul class="s-files">' +
+        job.radar.slice(0, 3).map(function (r) {
+          return '<li class="s-file" style="grid-template-columns:minmax(0,1fr)"><span class="s-file__name">' + esc(r.headline) + (r.headline.indexOf(r.figure) > -1 ? '' : ': ' + esc(r.figure)) + '</span>' +
+            '<span class="s-file__note">' + esc(r.why) + '<span class="s-file__ver">Proof: ' + esc(r.proof[0].figure) + ' · ' + esc(r.proof[0].where) + ' · ' + U.proofBtn(r.proof[0], 'Open') + '</span>' +
+            '<span class="s-file__ver"><b>Next step:</b> ' + esc(r.next) + '</span></span></li>';
+        }).join('') + '</ul></section>';
+    }
+    // "Making the fixes stick": the solutions and where each build check stands.
+    var sols = (job.solutions || []).map(function (id) { return U.solution(id); }).filter(Boolean);
+    if ((job.stage || 0) >= 2 && sols.length) {
+      var waiting = sols.filter(function (s) { return s.status === 'waiting_build_check'; });
+      var conf = sols.filter(function (s) { return s.status === 'confirmed'; });
+      var sum = 'Solutions: ' + sols.length + ' proposed · ' + (waiting.length ? waiting.length + ' waiting for engineering' : conf.length + ' confirmed by engineering');
+      h += '<section class="s-section" aria-labelledby="h-fix"><h2 id="h-fix">Making the fixes stick</h2><div class="s-card">' +
+        '<p class="s-sum"><b>' + esc(sum) + '</b></p><ul class="s-sols">' + sols.map(function (s) {
+          return '<li><div class="s-sols__t"><a href="solution.html?id=' + esc(s.id) + '">' + esc(s.name) + '</a><span class="s-why">' + esc(s.problem) + '</span>' + U.solStatusHTML(s) + '</div><a class="s-sols__go" href="solution.html?id=' + esc(s.id) + '">Open →</a></li>';
+        }).join('') + '</ul>' +
+        '<p class="s-why" style="margin-top:12px">Only solutions Tivor engineering says yes to are shown to the client.' + (waiting.length && !delivered ? ' We’ll wait for Tivor engineering until ' + esc(waiting[0].waitUntil) + ', then deliver without the unconfirmed ones.' : '') + '</p></div></section>';
+    }
+    // Dashboard line (from the end of the dashboard's own check until approval).
+    if (!delivered && (job.dash || (job.dashEdits && job.dashEdits.length))) {
+      var edits = job.dashEdits || [];
+      try { var sv = JSON.parse(localStorage.getItem('pg3.dash.' + job.id) || 'null'); if (sv && sv.changes) edits = sv.changes.filter(function (c) { return !c.no; }); } catch (e) {}
+      var mine = job.owner === meName;
+      var line = job.dash ? 'A first draft of the dashboard is ready. You can change its sections now; it is checked again after your answers, before review.' : 'The dashboard is ready.';
+      if (edits.length) line += ' ' + (mine ? 'You made ' : esc(edits[0].who) + ' made ') + edits.length + ' change' + (edits.length === 1 ? '' : 's') + '. The reviewer will see ' + (edits.length === 1 ? 'it' : 'them') + '.';
+      var link = job.dash ? '<a href="dashboard-editor.html?job=' + esc(job.id) + '">' + (mine ? 'Change the dashboard' : 'See the dashboard draft') + '</a>' : '<a href="signoff.html?job=' + esc(job.id) + '#h-dash">See the changes</a>';
+      h += '<section class="s-section" aria-labelledby="h-dsh"><h2 id="h-dsh">Dashboard</h2><div class="s-card"><p>' + line + '</p><p style="margin-top:8px">' + link + '</p></div></section>';
+    }
+    // Follow-ups (Delivered only).
+    var fu = (PG.followups || []).filter(function (f) { return f.jobId === job.id; });
+    if (delivered && fu.length) {
+      var ST = { upcoming: 'Upcoming', due: '! Due now', done: '✓ Done', snoozed: 'Snoozed 7 days' };
+      h += '<section class="s-section" aria-labelledby="h-fu" id="followups"><h2 id="h-fu">Follow-ups</h2><ul class="s-files">' + fu.map(function (f) {
+        var stx = f.status; try { stx = localStorage.getItem('pg3.fu.' + f.id) || f.status; } catch (e) {}
+        return '<li class="s-file" data-fu="' + esc(f.id) + '"><span class="s-file__name">' + esc(f.title) + '</span><span class="s-file__status">' + esc(ST[stx] || stx) + '</span>' +
+          '<span class="s-file__note">Due: ' + esc(f.due) + '. ' + esc(f.what) + (f.data ? '<span class="s-file__ver">Ask the client for: ' + esc(f.data) + '</span>' : '') +
+          (stx === 'due' || stx === 'upcoming' ? '<span class="s-fu__acts"><button type="button" class="linkbtn" data-fu-act="done">Done</button><button type="button" class="linkbtn" data-fu-act="snoozed">Snooze 7 days</button><button type="button" class="linkbtn" data-fu-act="draft">Draft the request email</button></span>' : '') + '</span></li>';
+      }).join('') + '</ul><p class="s-why" style="margin-top:10px">Follow-ups at 30, 60 and 90 days, plus a nudge when a plan date passes or a forecast nears its limit. We never send the email: you do.</p></section>';
+    }
+    return h;
+  }
+
+  function render() {
+    if (rendered) return;
+    var PG = window.PG3;
+    var main = document.getElementById('main');
+    if (!PG || !PG.jobs || !PG.jobs.length) { main.innerHTML = '<p class="s-empty">We couldn’t load this job. <a href="home.html">Back to my jobs</a></p>'; return; }
+    rendered = true;
+
+    var id = q('id') || q('job');
+    var job = PG.jobs.filter(function (j) { return String(j.id) === String(id); })[0] || PG.jobs[0];
+    var client = (PG.clients || []).filter(function (c) { return c.id === job.clientId; })[0] || { name: 'Client' };
+    document.title = client.name + ' · Tivor';
+    var meName = PG.me && PG.me.name;
+    var needs = job.needs || [];
+    var files = job.files || [];
+    var delivered = job.delivered && job.stage === 4;
+    checkAll = !!job.checkAll;
+    try { if (window.localStorage.getItem('pg3.checkAll.' + job.id) === '1') checkAll = true; } catch (e) {}
+
+    var h = '';
+    h += '<a class="s-back" href="home.html">← My jobs</a>';
+    h += '<header class="s-head"><h1>' + esc(client.name) + '</h1>';
+    h += '<p class="s-problem">' + esc(job.problem) + '</p>';
+    if (window.UI3 && typeof UI3.trust === 'function') h += '<div class="s-meta">' + UI3.trust(job.trust, { why: true }) + '</div></header>';
+    else h += '<div class="s-meta">' + trustHTML(job.trust) + '<span class="s-why">' + esc(trustWhy(job.trust)) + '</span></div></header>';
+
+    // Progress
+    h += '<section class="s-section" aria-labelledby="h-prog"><h2 id="h-prog" class="sr-only">Progress</h2>';
+    h += stagesHTML(job);
+    h += '<p class="s-now"><b>' + STAGES[job.stage || 0] + ':</b> ' + esc(stageSentence(job)) + '</p>';
+    // Suggested next step for me (hidden when the needs box already offers the same action as its main button).
+    var nx = window.UI3 && UI3.nextFor ? UI3.nextFor(job) : null;
+    var firstNeed = (needs.filter(function (n) { return !meName || (n.type === 'signoff' ? job.reviewer === meName : job.owner === meName); })[0] || {});
+    if (nx && !(nx.href && firstNeed.href && nx.href === firstNeed.href)) h += '<p class="pg3-next s-next"><b>Next:</b> ' + esc(nx.text) + (nx.href && nx.word ? ' <a href="' + esc(nx.href) + '">' + esc(nx.word) + ' →</a>' : '') + '</p>';
+    h += '</section>';
+
+    // Delivered: two big cards (main action = Open dashboard)
+    if (delivered) {
+      h += '<section class="s-section" aria-labelledby="h-del"><h2 id="h-del">Your results</h2><div class="s-deliver">';
+      h += '<a class="s-dcard s-dcard--main" href="' + esc(job.delivered.dashboard || '#') + '" data-act="dashboard"><span class="s-dcard__t">Open dashboard →</span><span class="s-dcard__s">See where the money is going, with every number linked to where it came from.</span></a>';
+      h += '<div class="s-dcard"><span class="s-dcard__t">Download playbook</span><span class="s-dcard__s">The written plan: what we found and what to do next.</span><span class="s-dcard__links"><a href="' + esc(job.delivered.playbookDocx || '#') + '" data-act="docx">Word</a><a href="' + esc(job.delivered.playbookPdf || '#') + '" data-act="pdf">PDF</a></span></div>';
+      h += '</div></section>';
+    }
+
+    // What we need from you
+    // Only what *this* person must do: sign-off belongs to the reviewer, the rest to whoever runs the job.
+    var mine = needs.filter(function (n) { return !meName || (n.type === 'signoff' ? job.reviewer === meName : job.owner === meName); });
+    var waitingOn = needs.length && !mine.length ? (needs[0].type === 'signoff' ? job.reviewer : job.owner) : '';
+    if (!delivered) {
+    h += '<section class="s-section" aria-labelledby="h-need"><h2 id="h-need">What we need from you</h2><div class="s-card' + (mine.length && !delivered ? ' s-card--strong' : '') + '">';
+    if (!mine.length) {
+      h += '<p class="s-nothing">' + (delivered ? 'Nothing needed. This job is finished.' : waitingOn ? 'Nothing needed from you. We’re waiting for ' + esc(waitingOn) + (needs[0].type === 'signoff' ? ' to approve it.' : ' to send what we asked for.') : 'Nothing needed. We’ll tell you when it’s ready.') + '</p>';
+    } else {
+      h += '<ul class="s-needs">' + mine.map(function (n, i) {
+        var a = NEED_ACTION[n.type] || { g: '•' };
+        var link = i === 0 ? '' : ' <a href="' + esc(n.href || '#') + '" data-need="' + i + '">' + esc(a.btn || 'Open') + '</a>';
+        return '<li><span class="s-g" aria-hidden="true">' + a.g + '</span><span class="s-needs__t">' + esc(n.text) + link + '</span></li>';
+      }).join('') + '</ul>';
+      if (!delivered) {
+        var first = mine[0], fa = NEED_ACTION[first.type] || { btn: 'Open' };
+        h += '<div class="s-cta"><a class="btn btn--primary s-big" href="' + esc(first.href || '#') + '" data-need="0">' + esc(fa.btn) + ' →</a></div>';
+      }
+    }
+    h += '</div></section>';
+    }
+
+    // v3.1 (2026-10-02b): Heads-up, "Also worth your attention", "Making the fixes stick", dashboard line, follow-ups.
+    h += extras(job, meName, delivered);
+
+    // Files
+    h += '<section class="s-section" aria-labelledby="h-files"><div class="s-fhead"><h2 id="h-files">Files (' + files.length + ')</h2>' +
+      '<button type="button" class="pg3-switch" role="switch" id="s-all" aria-checked="' + (checkAll ? 'true' : 'false') + '"><span class="pg3-switch__t" aria-hidden="true"></span><span>Check every number<small>The AI checks every single number against the original. Slower.</small></span></button></div>';
+    if (!files.length) h += '<p class="s-nothing">No files yet.</p>';
+    else {
+      h += '<ul class="s-files" id="s-files">' + files.map(function (f, i) {
+        var st = fileStatus(f);
+        var ver = f.status === 'cannot' ? '' : f.twin ? 'Two versions: same records as ' + f.twin + '.' : (f.noNumbers ? '' : 'One version only. Send the same records as Excel too (or PDF): it lets us double-check every line.');
+        return '<li class="s-file"' + (i >= MAX_FILES ? ' hidden data-more' : '') + '><span class="s-file__name">' + esc(f.name) + '<span class="s-file__kind">' + esc(f.kind) + '</span></span>' +
+          '<span class="s-file__status">' + (st.glyphInText ? '' : '<span class="s-g" aria-hidden="true">' + st.g + '</span> ') + esc(st.t) + '</span>' +
+          '<span class="s-file__note"><span class="s-file__ai" data-ai="' + i + '">' + esc(aiLine(f)) + '</span>' + (ver ? '<span class="s-file__ver">' + esc(ver) + '</span>' : '') + '</span></li>';
+      }).join('') + '</ul>';
+      if (files.length > MAX_FILES) h += '<div class="s-more"><button type="button" class="linkbtn" id="s-morefiles">Show ' + (files.length - MAX_FILES) + ' more</button></div>';
+    }
+    h += '</section>';
+
+    // How we checked this (collapsed)
+    h += '<section class="s-section" aria-label="How we checked this"><details class="s-how" id="s-how"><summary>How we checked this<span class="s-how__sub">4 checks on every file</span></summary><div class="s-how__body" data-technical>';
+    h += '<div class="s-three"><h3>Every number is checked three ways</h3><ol>' +
+      '<li><b>A computer program re-reads every number</b> in the original file, at the exact spot it came from, and makes sure what is printed there is exactly what we stored. All of them, 100%.</li>' +
+      '<li><b>A second AI reads the file again on its own</b>, in a fresh session and its own way: from the other version of the records, from pictures of the pages, or with a different reading method. Every number is compared with the first reading, 100%. Any difference is settled by going back to the original a third way. Nobody picks a side.</li>' +
+      '<li><b>A separate AI checks the numbers against the original pages</b> one more time, a different way again. ' + (checkAll ? 'This job is set to <b>check every number</b>.' : 'How much it checks:') + '</li>' +
+      '</ol>' + (checkAll ? '' : '<ul class="s-cover">' + COVER.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>') +
+      '<p class="s-how__intro">Want every number checked by the AI, whatever the size? Switch on <b>Check every number</b> above the files list. It is slower.</p>' +
+      '<p class="s-how__intro">If a check finds a wrong number, we confirm it in the original, turn the mistake into a rule, apply that rule to every row, fix how the file is read, and run all the checks again.</p></div>';
+    h += '<p class="s-how__intro" style="margin-top:24px">On top of that, every file goes through the same four checks. Two different AI companies do the work, so one can catch the other’s mistakes. ✓ means passed, ! means something needs a look, ✕ means it failed or couldn’t run, – means it wasn’t possible.</p>';
+    files.forEach(function (f) {
+      h += '<div class="s-hfile"><h3>' + esc(f.name) + '</h3><p class="s-hfile__ai">' + esc(aiLine(f)) + '</p><ul class="s-checks">';
+      CHECKS.forEach(function (c, i) {
+        var v = f.checks ? f.checks[i] : null;
+        var m = checkMark(v, i, f, job.stage || 0);
+        var why = m.note || c.w;
+        if (v === false && f.note) why = f.note + '.';
+        h += '<li><span class="s-g" aria-hidden="true">' + m.g + '</span><span class="s-c__t">' + esc(c.t) + ' <span class="sr-only">: ' + m.sr + '</span></span><span class="s-c__w">' + esc(why) + '</span></li>';
+      });
+      h += '</ul></div>';
+    });
+    var probs = job.problems || files.filter(function (f) { return f.status !== 'ok' && f.note; }).map(function (f) { return f.name + ': ' + f.note + '.'; });
+    h += '<div class="s-problems"><h3>Problems, in plain words</h3>';
+    if (!probs.length) h += '<p class="muted">' + ((job.stage || 0) <= 1 ? 'No problems found so far. We\u2019re still checking.' : 'No problems found.') + '</p>';
+    else h += '<ul>' + probs.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    h += '<div class="s-gloss"><h3>Words you may see in the technical details</h3><dl>' +
+      '<dt>Gate</dt><dd>One of the four checks above. Work can’t move on until it passes.</dd>' +
+      '<dt>Tester</dt><dd>The second AI that checks the first one’s work, from a different company.</dd>' +
+      '<dt>Extraction</dt><dd>Reading the numbers out of a file.</dd>' +
+      '<dt>Reconciliation</dt><dd>Making sure two sets of numbers match, for example your books and the bank statement.</dd>' +
+      '<dt>Provenance</dt><dd>Where a number came from: which file and which page.</dd>' +
+      '<dt>Maker–checker</dt><dd>The person who ran a job can’t approve it. Someone else must.</dd>' +
+      '</dl></div>';
+    h += '<p class="s-tech"><a href="../mockups-v2/gate.html">Technical details</a> (for specialists)</p>';
+    h += '</div></details></section>';
+
+    main.innerHTML = h;
+
+    // Wire up
+    var more = document.getElementById('s-morefiles');
+    if (more) more.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('#s-files [data-more]'), function (li) { li.hidden = false; });
+      more.parentNode.remove();
+    });
+    main.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      var act = a.getAttribute('data-act');
+      if (act && (!href || href === '#')) {
+        e.preventDefault();
+        toast(act === 'dashboard' ? 'Opening the dashboard… (demo)' : 'Downloading the playbook as ' + (act === 'docx' ? 'Word' : 'PDF') + '… (demo)');
+        return;
+      }
+      if (a.hasAttribute('data-need')) {
+        var n = mine[+a.getAttribute("data-need")] || {};
+        if (n.type === 'files') { e.preventDefault(); openUpload(n); return; }
+        if (n.type === 'connection' && (!href || href === '#')) { e.preventDefault(); location.href = 'settings.html'; return; }
+        if (!href || href === '#') { e.preventDefault(); toast('Opening\u2026 (demo)'); }
+      }
+    });
+    var sw = document.getElementById('s-all');
+    if (sw) sw.addEventListener('click', function () {
+      checkAll = sw.getAttribute('aria-checked') !== 'true';
+      try { window.localStorage.setItem('pg3.checkAll.' + job.id, checkAll ? '1' : '0'); } catch (e) {}
+      rendered = false; render();
+      var sw2 = document.getElementById('s-all'); if (sw2) sw2.focus();
+      toast(checkAll ? 'The AI will now check every number in this job. It takes longer.' : 'Back to the standard AI check: all totals, the biggest amounts and a random sample.');
+    });
+    if (window.UI3 && UI3.wireHeadsUp && document.getElementById('s-hu')) UI3.wireHeadsUp(document.getElementById('s-hu'), function () { rendered = false; render(); });
+    if (!main._fuWired) main.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fu-act]'); if (!b) return;
+      var id = b.closest('[data-fu]').getAttribute('data-fu'), a = b.getAttribute('data-fu-act');
+      if (a === 'draft') { toast('Draft email opened for you to edit and send. We never send it. (demo)'); return; }
+      try { localStorage.setItem('pg3.fu.' + id, a); } catch (er) {}
+      toast(a === 'done' ? 'Marked done. It is in the activity log.' : 'Snoozed for 7 days. It is in the activity log.');
+      rendered = false; render();
+    });
+    main._fuWired = true;
+    if (location.hash === '#followups') { var fu = document.getElementById('followups'); if (fu) fu.scrollIntoView(); }
+    if (location.hash === '#how') { var d = document.getElementById('s-how'); if (d) { d.open = true; d.scrollIntoView(); } }
+  }
+
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

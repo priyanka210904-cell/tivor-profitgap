@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team admin in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-team">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc, ME = PG.me.id;
+  var CAP = PG.capacity();
+  var ROLES = ['admin', 'analyst', 'reviewer'];
+  var admins = function () { return PG.users.filter(function (u) { return u.role === 'admin'; }).length; };
+  var stTxt = { connected: 'connected', expired: 'expired', not_connected: 'not connected' };
+
+  function aiCell(a) { return U.aiDot(a.status) + ' ' + stTxt[a.status] + (a.status === 'connected' ? ' · ' + a.sessions + ' sess.' : ''); }
+  function team(c, st) {
+    var claimed = PG.tasks.filter(function (t) { return t.status === 'claimed'; });
+    var sel = PG.user(st.sel);
+    var side = '<div class="pn-h">' + E(sel.name) + (sel.id === ME ? ' (you)' : '') + '</div><p class="pn-muted">' + E(sel.email) + '</p>' +
+      '<div class="pn-h" style="margin-top:12px">Role</div><div class="pills">' + ROLES.map(function (r) { return '<button type="button" class="pill" data-act="role" data-r="' + r + '" aria-pressed="' + (st.role === r) + '">' + r + '</button>'; }).join('') + '</div>' +
+      '<div class="pn-actions"><button type="button" class="btn btn--primary btn--sm" data-act="saverole">Change role</button><button type="button" class="btn btn--secondary btn--sm" data-act="suspend">Suspend access</button><button type="button" class="btn btn--secondary btn--sm" data-act="reset">Reset one-time code device</button></div>';
+    return '<div class="pn-stat" style="margin-bottom:12px"><div><div class="l">Claude sessions online</div><div class="n">' + CAP.claude.sessions + '</div><div class="l">' + CAP.claude.users + ' people</div></div><div><div class="l">ChatGPT sessions online</div><div class="n">' + CAP.chatgpt.sessions + '</div><div class="l">' + CAP.chatgpt.users + ' people</div></div><div><div class="l">Queued tasks</div><div class="n">' + CAP.queued + '</div><div class="l">Claude ' + CAP.queuedByVendor.claude + ' · ChatGPT ' + CAP.queuedByVendor.chatgpt + ' · any ' + CAP.queuedByVendor.any + '</div></div></div>' +
+      '<div class="pn-side"><div><div class="table-wrap"><table class="table table--dense pn-tbl-click"><thead><tr><th>Person</th><th>Role</th><th>Claude</th><th>ChatGPT</th><th class="num">Jobs</th><th>Last active</th></tr></thead><tbody>' +
+      PG.users.map(function (u) { return '<tr tabindex="0" data-act="sel" data-u="' + u.id + '" aria-selected="' + (u.id === st.sel) + '"><td class="nowrap">' + E(u.name) + (u.id === ME ? ' (you)' : '') + '</td><td>' + u.role + '</td><td class="nowrap">' + aiCell(u.ai.claude) + '</td><td class="nowrap">' + aiCell(u.ai.chatgpt) + '</td><td class="num">' + u.activeJobs + '</td><td class="mono nowrap small">' + E(u.lastActive) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><div class="pn-actions"><button type="button" class="btn btn--secondary" data-act="invite">Invite user</button></div>' +
+      '<div class="pn-h" style="margin-top:14px">Claimed tasks</div><ul class="pn-list small">' + claimed.map(function (t) { return '<li class="pn-row" style="justify-content:space-between"><span><b class="mono">' + t.id + '</b> · ' + PG.taskKindText[t.kind] + ' · ' + t.jobId + ' · ' + E(PG.userName(t.claimedBy.user)) + ' in ' + U.vendor(t.claimedBy.vendor) + ' · ' + t.ageMin + ' min</span><button type="button" class="btn btn--secondary btn--sm" data-act="requeue" data-t="' + t.id + '">Return task to queue</button></li>'; }).join('') + '</ul></div>' +
+      '<aside class="tm-side">' + side + '</aside></div>';
+  }
+  function audit(c, st) {
+    var rows = PG.audit.filter(function (a) { return st.af === 'all' || a.outcome === st.af; });
+    return '<div class="pn-row" style="justify-content:space-between;margin-bottom:10px"><div class="pills">' + [['all', 'All'], ['refused', 'Refused'], ['ok', 'OK']].map(function (x) { return '<button type="button" class="pill" data-act="af" data-f="' + x[0] + '" aria-pressed="' + (st.af === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><button type="button" class="btn btn--secondary btn--sm" data-act="export">Export CSV</button></div>' +
+      '<div class="table-wrap"><table class="table table--dense"><thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Entity</th><th>Outcome</th></tr></thead><tbody>' +
+      rows.map(function (a) { return '<tr><td class="mono nowrap small">' + E(a.time) + '</td><td class="nowrap">' + E(PG.userName(a.user)) + '</td><td style="min-width:220px">' + E(a.action) + '<div class="pn-muted">' + E(a.detail) + '</div></td><td class="mono small">' + E(a.entity) + '</td><td>' + U.chip(a.outcome) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="pn-muted" style="margin-top:6px">' + rows.length + ' of ' + PG.audit.length + ' rows. Filters are buttons, not dropdowns, so they also work in inline cards.</p>';
+  }
+
+  CHAT.page({
+    key: 'team', title: 'Team, audit and settings, in chat', doc: 'doc 74 §2.9 · panels P9, P10, P14, P17 · tools #60, #76–#79',
+    lede: 'An admin runs the team from chat: who is connected to which app, roles, invites, suspensions, returning stuck tasks, the audit log with REFUSED rows, and settings. Every change goes through a confirm card, and the server still refuses unsafe ones, such as removing the last admin.',
+    web: { href: '../team.html', label: 'team.html' },
+    facts: {
+      claude: [['v', 'Team owners can switch off UI for specific tools and keep the text tools, and set each tool to Always allow, Needs approval or Blocked [Verified C6, C7].']],
+      chatgpt: [['v', 'On Business, only admins and owners create and publish apps [Verified O4].'], ['v', 'A published Business app is a frozen snapshot; Tivor ships as a workspace plugin so tool updates are a version upload [Verified O4, O5]. How that behaves after publishing is still to test.']]
+    },
+    suggest: ['Show refused actions today', 'Make me an analyst', 'Raise the tester date sample to 40'],
+    say: {
+      'refused': function (c) { auditPanel(c, 'refused'); },
+      'analyst': function (c) {
+        c.refuse({ tool: 'pg_team_change_prepare action=change_role role=analyst', title: 'last admin', text: 'You are the only admin (' + admins() + ' of ' + PG.users.length + ' people). Make someone else an admin first.', audit: 'Role change refused · ' + PG.me.name });
+      },
+      'date sample': function (c) {
+        var cur = PG.settings.testerDateSample;
+        c.ai({ tools: ['pg_settings_get', 'pg_settings_change_prepare testerDateSample=40'], approve: 'pg_settings_change_prepare', text: '<p>Range-checked: 40 is allowed (10–100). Please confirm.</p>',
+          panel: c.confirm({ key: 'set', title: 'Change tester date sample from ' + cur + ' to 40', commit: 'pg_settings_change', signoffNote: false, changes: ['Testers check 40 dates per file instead of ' + cur + ' at step 5', 'Applies to tasks created after you confirm; running tasks keep ' + cur], effects: 'Logged with the old and new value.',
+            onConfirm: function (c) { c.ai('<p>Saved. New step-5 tester tasks will sample 40 dates.</p>'); } }) });
+      }
+    },
+    script: function (c) {
+      var st = c.st = { sel: 'u2', role: PG.user('u2').role, af: 'all' };
+      c.user('Show my team and who is connected.');
+      c.ai({ tools: ['pg_team_list', 'pg_connection_status'], text: '<p>' + PG.users.length + ' people. ' + CAP.claude.sessions + ' Claude and ' + CAP.chatgpt.sessions + ' ChatGPT sessions are online, with ' + CAP.queued + ' tasks queued. ' + PG.users.filter(function (u) { return u.ai.claude.status === 'expired' || u.ai.chatgpt.status === 'expired'; }).map(function (u) { return E(u.name); }).join(' and ') + ' need to reconnect an expired app.</p>',
+        panel: c.panel({ id: 'P9', name: 'Team', expand: true, direct: true, web: { href: '../team.html', label: 'team.html' }, body: '<div class="tm">' + team(c, st) + '</div>',
+          text: PG.users.map(function (u) { return u.name + ' · ' + u.role + ' · Claude ' + stTxt[u.ai.claude.status] + ' · ChatGPT ' + stTxt[u.ai.chatgpt.status] + ' · ' + u.activeJobs + ' jobs'; }).join('\n') }) });
+      function redraw(b) { (b ? b.closest('.pn') : c.$('.tm').closest('.pn')).querySelector('.tm').innerHTML = team(c, st); }
+      c.on('sel', function (b) { st.sel = b.getAttribute('data-u'); st.role = PG.user(st.sel).role; redraw(b); var r = c.$('[data-u="' + st.sel + '"]'); if (r) r.focus(); });
+      c.root.addEventListener('keydown', function (e) { var r = e.target.closest && e.target.closest('tr[data-act=sel]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+      c.on('role', function (b) { st.role = b.getAttribute('data-r'); redraw(b); });
+      function exitFs() { var p = c.$('.pn.is-fs'); if (p) { p.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on'); } }
+      function change(action, title, changes, done) {
+        exitFs();
+        var u = PG.user(st.sel);
+        if (u.id === ME && (action === 'suspend' || (action === 'change_role' && u.role === 'admin' && st.role !== 'admin' && admins() < 2))) {
+          c.refuse({ tool: 'pg_team_change_prepare action=' + action + ' user=' + u.id, title: action === 'suspend' ? 'cannot suspend yourself' : 'last admin', text: action === 'suspend' ? 'An admin cannot suspend their own access.' : 'You are the only admin. Make someone else an admin first.', audit: 'Team change refused · ' + u.name });
+          return;
+        }
+        c.ai({ tools: ['pg_team_change_prepare action=' + action + ' user=' + u.id], approve: 'pg_team_change_prepare', text: '<p>Prepared. Please check:</p>',
+          panel: c.confirm({ key: action + u.id + Date.now(), title: title(u), changes: changes(u), commit: 'pg_team_change', signoffNote: false, effects: 'Done and logged. An admin can undo it.', onConfirm: function (c) { done(u); redraw(); c.ai('<p>Done and logged in the audit trail.</p>'); } }) });
+      }
+      c.on('saverole', function () {
+        var u = PG.user(st.sel); if (st.role === u.role) { c.toast(u.name + ' is already ' + u.role + '.', 'info'); return; }
+        change('change_role', function (u) { return 'Change ' + u.name + ' from ' + u.role + ' to ' + st.role; }, function (u) { return ['Tools they see change at their next request (' + st.role + ' tool set)', st.role === 'reviewer' ? 'They can no longer run jobs' : 'Maker–checker still applies to jobs they ran']; }, function (u) { u.role = st.role; });
+      });
+      c.on('suspend', function () { change('suspend', function (u) { return 'Suspend ' + u.name; }, function (u) { return ['Their Claude and ChatGPT tokens for Tivor stop working now', 'Tasks they hold return to the queue in the same lane']; }, function () { }); });
+      c.on('reset', function () { change('reset_code_device', function (u) { return 'Reset the one-time code device for ' + u.name; }, function (u) { return ['They set up a new authenticator at next sign-in', 'A platform system email goes to ' + u.email + ' (not AI text)']; }, function () { }); });
+      c.on('invite', function () {
+        exitFs();
+        c.ai({ tools: ['pg_team_change_prepare action=invite'], approve: 'pg_team_change_prepare', text: '<p>Who should I invite? Fill it in on the card.</p>',
+          panel: c.confirm({ key: 'inv' + Date.now(), title: 'Invite a new person', commit: 'pg_team_change', signoffNote: false,
+            extra: '<div class="grid grid--2" style="gap:10px;margin-top:10px"><div class="field"><label for="' + c.id('inv-e') + '">Email</label><input id="' + c.id('inv-e') + '" class="input" type="email" value="new.analyst@tivor.example"></div><div class="field"><span class="label">Role</span><div class="pills"><button type="button" class="pill" aria-pressed="true">analyst</button></div></div></div>',
+            changes: ['A platform system email with a sign-up link (not AI-written text)', 'They connect their own Claude and ChatGPT afterwards'], onConfirm: function (c) { c.ai('<p>Invite sent by Tivor’s system email and logged.</p>'); } }) });
+      });
+      c.on('requeue', function (b) {
+        var t = PG.tasks.filter(function (x) { return x.id === b.getAttribute('data-t'); })[0];
+        exitFs();
+        c.ai({ tools: ['pg_task_reassign_prepare task=' + t.id], approve: 'pg_task_reassign_prepare', text: '<p>Prepared. The current holder’s lease ends and the task goes back to the queue.</p>',
+          panel: c.confirm({ key: 'rq' + t.id, title: 'Return ' + t.id + ' (' + PG.taskKindText[t.kind] + ', ' + t.jobId + ') to the queue', commit: 'pg_task_reassign', signoffNote: false,
+            changes: ['Lease held by ' + E(PG.userName(t.claimedBy.user)) + ' in ' + (t.claimedBy.vendor === 'claude' ? 'Claude' : 'ChatGPT') + ' is broken', 'Task re-queued in the same lane (' + t.vendorRequired + '); must-differ rules still apply', 'Anything already submitted by the old lease is kept for the audit, not used'],
+            onConfirm: function (c) { c.ai('<p>' + t.id + ' is back in the queue. The next eligible session will see it.</p>'); } }) });
+      });
+      c.user('Show refused actions today.');
+      auditPanel(c, 'refused');
+      c.on('af', function (b) { st.af = b.getAttribute('data-f'); b.closest('.pn').querySelector('.au').innerHTML = audit(c, st); });
+      c.on('export', function () {
+        c.ai({ tools: ['pg_audit_export_link filter=' + st.af], text: '<p>Here is a signed CSV link. The export itself is logged.</p>' });
+        c.after(function () { c.link('https://app.profitgap.internal/audit/export.csv?sig=one-time', { then: function (c) { c.toast('audit-2026-10-01.csv downloaded from Tivor (the AI never saw the file).', 'info'); } }); });
+      });
+    }
+  });
+  function auditPanel(c, f) {
+    c.st.af = f;
+    c.ai({ tools: ['pg_audit_query outcome=' + f], text: '<p>' + PG.audit.filter(function (a) { return a.outcome === 'refused'; }).length + ' actions were refused by the server. Each one is a row, with who and why.</p>',
+      panel: c.panel({ id: 'P10', name: 'Audit', expand: true, direct: true, web: { href: '../audit.html', label: 'audit.html' }, body: '<div class="au">' + audit(c, c.st) + '</div>',
+        text: PG.audit.filter(function (a) { return a.outcome === 'refused'; }).map(function (a) { return a.time + ' ' + PG.userName(a.user) + ' · ' + a.action + ' · REFUSED · ' + a.detail; }).join('\n') }) });
+  }
+});
+</script>
+</body>
+</html>

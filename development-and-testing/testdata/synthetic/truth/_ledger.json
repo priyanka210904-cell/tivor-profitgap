@@ -1,0 +1,8505 @@
+{
+ "company": "Harbor & Pine Provisions LLC",
+ "period": [
+  "2023-01-01",
+  "2023-12-31"
+ ],
+ "sign_convention": "debit +, cents",
+ "chart": [
+  {
+   "code": "1000",
+   "name": "Checking",
+   "full_name": "1000 Checking",
+   "type": "Bank",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Business Checking Account"
+  },
+  {
+   "code": "1010",
+   "name": "Savings",
+   "full_name": "1010 Savings",
+   "type": "Bank",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Business Savings Account"
+  },
+  {
+   "code": "1200",
+   "name": "Accounts Receivable (A/R)",
+   "full_name": "1200 Accounts Receivable (A/R)",
+   "type": "Accounts receivable (A/R)",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Accounts Receivable"
+  },
+  {
+   "code": "1300",
+   "name": "Inventory Asset",
+   "full_name": "1300 Inventory Asset",
+   "type": "Other Current Assets",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Inventory"
+  },
+  {
+   "code": "1500",
+   "name": "Equipment",
+   "full_name": "1500 Equipment",
+   "type": "Fixed Assets",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Plant and Equipment"
+  },
+  {
+   "code": "1510",
+   "name": "Accumulated Depreciation",
+   "full_name": "1510 Accumulated Depreciation",
+   "type": "Fixed Assets",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Less Accumulated Depreciation on Equipment"
+  },
+  {
+   "code": "2000",
+   "name": "Accounts Payable (A/P)",
+   "full_name": "2000 Accounts Payable (A/P)",
+   "type": "Accounts payable (A/P)",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Accounts Payable"
+  },
+  {
+   "code": "2100",
+   "name": "Meridian Card 4417",
+   "full_name": "2100 Meridian Card 4417",
+   "type": "Credit Card",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Meridian Business Card"
+  },
+  {
+   "code": "2300",
+   "name": "Line of Credit",
+   "full_name": "2300 Line of Credit",
+   "type": "Long Term Liabilities",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Line of Credit"
+  },
+  {
+   "code": "3000",
+   "name": "Opening Balance Equity",
+   "full_name": "3000 Opening Balance Equity",
+   "type": "Equity",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Opening Balance Equity"
+  },
+  {
+   "code": "3100",
+   "name": "Retained Earnings",
+   "full_name": "3100 Retained Earnings",
+   "type": "Equity",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Retained Earnings"
+  },
+  {
+   "code": "4000",
+   "name": "Sales",
+   "full_name": "4000 Sales",
+   "type": "Income",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Sales"
+  },
+  {
+   "code": "5000",
+   "name": "Cost of Goods Sold",
+   "full_name": "5000 Cost of Goods Sold",
+   "type": "Cost of Goods Sold",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Cost of Goods Sold"
+  },
+  {
+   "code": "6000",
+   "name": "Bank Charges",
+   "full_name": "6000 Bank Charges",
+   "type": "Expenses",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Bank Fees"
+  },
+  {
+   "code": "6050",
+   "name": "Depreciation Expense",
+   "full_name": "6050 Depreciation Expense",
+   "type": "Expenses",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Depreciation"
+  },
+  {
+   "code": "6100",
+   "name": "Payroll Expenses",
+   "full_name": "6100 Payroll Expenses",
+   "type": "Expenses",
+   "parent": null,
+   "is_parent": true,
+   "xero_name": null
+  },
+  {
+   "code": "6110",
+   "name": "Taxes",
+   "full_name": "6110 Taxes",
+   "type": "Expenses",
+   "parent": "6100",
+   "is_parent": false,
+   "xero_name": "Payroll Tax Expense"
+  },
+  {
+   "code": "6120",
+   "name": "Wages",
+   "full_name": "6120 Wages",
+   "type": "Expenses",
+   "parent": "6100",
+   "is_parent": false,
+   "xero_name": "Wages and Salaries"
+  },
+  {
+   "code": "6200",
+   "name": "Rent",
+   "full_name": "6200 Rent",
+   "type": "Expenses",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Rent"
+  },
+  {
+   "code": "6300",
+   "name": "Utilities",
+   "full_name": "6300 Utilities",
+   "type": "Expenses",
+   "parent": null,
+   "is_parent": true,
+   "xero_name": null
+  },
+  {
+   "code": "6310",
+   "name": "Electric",
+   "full_name": "6310 Electric",
+   "type": "Expenses",
+   "parent": "6300",
+   "is_parent": false,
+   "xero_name": "Electricity"
+  },
+  {
+   "code": "6320",
+   "name": "Water",
+   "full_name": "6320 Water",
+   "type": "Expenses",
+   "parent": "6300",
+   "is_parent": false,
+   "xero_name": "Water"
+  },
+  {
+   "code": "7000",
+   "name": "Interest Expense",
+   "full_name": "7000 Interest Expense",
+   "type": "Other Expense",
+   "parent": null,
+   "is_parent": false,
+   "xero_name": "Interest Expense"
+  }
+ ],
+ "beginning_balances": {
+  "1000 Checking": 3962118,
+  "1010 Savings": 2000000,
+  "1200 Accounts Receivable (A/R)": 3145000,
+  "1300 Inventory Asset": 2280000,
+  "1500 Equipment": 8500000,
+  "1510 Accumulated Depreciation": -1700000,
+  "2000 Accounts Payable (A/P)": -1432050,
+  "2100 Meridian Card 4417": -321580,
+  "2300 Line of Credit": -4000000,
+  "3000 Opening Balance Equity": -10000000,
+  "3100 Retained Earnings": -2433488,
+  "4000 Sales": 0,
+  "5000 Cost of Goods Sold": 0,
+  "6000 Bank Charges": 0,
+  "6050 Depreciation Expense": 0,
+  "6110 Taxes": 0,
+  "6120 Wages": 0,
+  "6200 Rent": 0,
+  "6310 Electric": 0,
+  "6320 Water": 0,
+  "7000 Interest Expense": 0
+ },
+ "ending_balances": {
+  "1000 Checking": 11092257,
+  "1010 Savings": 3000000,
+  "1200 Accounts Receivable (A/R)": 6384165,
+  "1300 Inventory Asset": 2920714,
+  "1500 Equipment": 8500000,
+  "1510 Accumulated Depreciation": -3400004,
+  "2000 Accounts Payable (A/P)": -1817308,
+  "2100 Meridian Card 4417": -34302,
+  "2300 Line of Credit": -4000000,
+  "3000 Opening Balance Equity": -10000000,
+  "3100 Retained Earnings": -2433488,
+  "4000 Sales": -69158370,
+  "5000 Cost of Goods Sold": 24894971,
+  "6000 Bank Charges": 33595,
+  "6050 Depreciation Expense": 1700004,
+  "6110 Taxes": 1786059,
+  "6120 Wages": 23867558,
+  "6200 Rent": 5100000,
+  "6310 Electric": 1069168,
+  "6320 Water": 142467,
+  "7000 Interest Expense": 352514
+ },
+ "activity": {
+  "1000 Checking": 7130139,
+  "1010 Savings": 1000000,
+  "1200 Accounts Receivable (A/R)": 3239165,
+  "1300 Inventory Asset": 640714,
+  "1500 Equipment": 0,
+  "1510 Accumulated Depreciation": -1700004,
+  "2000 Accounts Payable (A/P)": -385258,
+  "2100 Meridian Card 4417": 287278,
+  "2300 Line of Credit": 0,
+  "3000 Opening Balance Equity": 0,
+  "3100 Retained Earnings": 0,
+  "4000 Sales": -69158370,
+  "5000 Cost of Goods Sold": 24894971,
+  "6000 Bank Charges": 33595,
+  "6050 Depreciation Expense": 1700004,
+  "6110 Taxes": 1786059,
+  "6120 Wages": 23867558,
+  "6200 Rent": 5100000,
+  "6310 Electric": 1069168,
+  "6320 Water": 142467,
+  "7000 Interest Expense": 352514
+ },
+ "monthly_pl_natural": {
+  "4000 Sales": [
+   4970340,
+   5861610,
+   6864255,
+   5963980,
+   4606715,
+   6776060,
+   6116420,
+   5572530,
+   5467035,
+   6794035,
+   4977695,
+   5187695
+  ],
+  "5000 Cost of Goods Sold": [
+   1788921,
+   2023652,
+   2367197,
+   2166514,
+   1693421,
+   2531931,
+   2255737,
+   1934656,
+   1972181,
+   2509642,
+   1735507,
+   1915612
+  ],
+  "6000 Bank Charges": [
+   3043,
+   1602,
+   3890,
+   3098,
+   4412,
+   3336,
+   2102,
+   3491,
+   2351,
+   2588,
+   1865,
+   1817
+  ],
+  "6050 Depreciation Expense": [
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667,
+   141667
+  ],
+  "6110 Taxes": [
+   160853,
+   143296,
+   144797,
+   144388,
+   151532,
+   151465,
+   139963,
+   138102,
+   149837,
+   161216,
+   152473,
+   148137
+  ],
+  "6120 Wages": [
+   2065172,
+   1954904,
+   2100470,
+   1979849,
+   1867312,
+   1937172,
+   1947018,
+   2108821,
+   1917544,
+   1951405,
+   2041129,
+   1996762
+  ],
+  "6200 Rent": [
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000,
+   425000
+  ],
+  "6310 Electric": [
+   68684,
+   102449,
+   109295,
+   80303,
+   83401,
+   73937,
+   74260,
+   108912,
+   94188,
+   70888,
+   102681,
+   100170
+  ],
+  "6320 Water": [
+   0,
+   19960,
+   0,
+   25404,
+   0,
+   18685,
+   0,
+   20137,
+   0,
+   31040,
+   0,
+   27241
+  ],
+  "7000 Interest Expense": [
+   26894,
+   32673,
+   31488,
+   25210,
+   26641,
+   30290,
+   29377,
+   29316,
+   29922,
+   31793,
+   28485,
+   30425
+  ]
+ },
+ "net_income_cents": 10212034,
+ "transactions": [
+  {
+   "id": 212,
+   "date": "2023-01-01",
+   "type": "Check",
+   "num": "2101",
+   "name": "Wharf Street Properties LLC",
+   "memo": "January rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "date": "2023-01-03",
+   "type": "Invoice",
+   "num": "1001",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1076130
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1076130
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "date": "2023-01-05",
+   "type": "Bill",
+   "num": "INV-7317",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4341",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 835179
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -835179
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "date": "2023-01-06",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Bal fwd 12/31/2022",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1184000
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1184000
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "date": "2023-01-09",
+   "type": "Invoice",
+   "num": "1002",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 226440
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -226440
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "date": "2023-01-10",
+   "type": "Invoice",
+   "num": "1003",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 919440
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -919440
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "date": "2023-01-10",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Bal fwd 12/31/2022",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 962500
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -962500
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "date": "2023-01-10",
+   "type": "Bill Payment (Check)",
+   "num": "2102",
+   "name": "Coastal Packaging Co.",
+   "memo": "Bal fwd 12/31/2022",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 612000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -612000
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "date": "2023-01-12",
+   "type": "Invoice",
+   "num": "1004",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 597550
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -597550
+    }
+   ]
+  },
+  {
+   "id": 142,
+   "date": "2023-01-13",
+   "type": "Bill",
+   "num": "INV-9605",
+   "name": "Maine Brine & Spice",
+   "memo": "PO 4687",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 655555
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -655555
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "date": "2023-01-14",
+   "type": "Payment",
+   "num": null,
+   "name": "Fore Street Market",
+   "memo": "Bal fwd 12/31/2022",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 998500
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -998500
+    }
+   ]
+  },
+  {
+   "id": 214,
+   "date": "2023-01-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Jan",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 68684
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -68684
+    }
+   ]
+  },
+  {
+   "id": 218,
+   "date": "2023-01-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 01/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1014466
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1014466
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "date": "2023-01-17",
+   "type": "Bill",
+   "num": "INV-8011",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4531",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 890006
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -890006
+    }
+   ]
+  },
+  {
+   "id": 178,
+   "date": "2023-01-17",
+   "type": "Bill Payment (Check)",
+   "num": "2103",
+   "name": "Maine Brine & Spice",
+   "memo": "Bal fwd 12/31/2022",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 820050
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -820050
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "date": "2023-01-19",
+   "type": "Invoice",
+   "num": "1005",
+   "name": "Pine State Catering",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 967365
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -967365
+    }
+   ]
+  },
+  {
+   "id": 213,
+   "date": "2023-01-19",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 01/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 160853
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -160853
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "date": "2023-01-19",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 38363
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -38363
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "date": "2023-01-23",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1001",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1076130
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1076130
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "date": "2023-01-24",
+   "type": "Invoice",
+   "num": "1006",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1183415
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1183415
+    }
+   ]
+  },
+  {
+   "id": 216,
+   "date": "2023-01-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 26894
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -26894
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "date": "2023-01-27",
+   "type": "Payment",
+   "num": null,
+   "name": "Eastern Prom Provisions",
+   "memo": "Inv 1003",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 919440
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -919440
+    }
+   ]
+  },
+  {
+   "id": 181,
+   "date": "2023-01-27",
+   "type": "Bill Payment (Check)",
+   "num": "2104",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-8011",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 890006
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -890006
+    }
+   ]
+  },
+  {
+   "id": 215,
+   "date": "2023-01-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 3043
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -3043
+    }
+   ]
+  },
+  {
+   "id": 219,
+   "date": "2023-01-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 01/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1050706
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1050706
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "date": "2023-01-31",
+   "type": "Journal Entry",
+   "num": "JE-01",
+   "name": null,
+   "memo": "Monthly COGS - January 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1788921
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1788921
+    }
+   ]
+  },
+  {
+   "id": 221,
+   "date": "2023-01-31",
+   "type": "Journal Entry",
+   "num": "JE-02",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 222,
+   "date": "2023-02-01",
+   "type": "Check",
+   "num": "2105",
+   "name": "Wharf Street Properties LLC",
+   "memo": "February rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "date": "2023-02-03",
+   "type": "Invoice",
+   "num": "1007",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 951530
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -951530
+    }
+   ]
+  },
+  {
+   "id": 228,
+   "date": "2023-02-06",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Feb 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 19960
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -19960
+    }
+   ]
+  },
+  {
+   "id": 144,
+   "date": "2023-02-07",
+   "type": "Bill",
+   "num": "INV-8578",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4495",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 796234
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -796234
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "date": "2023-02-08",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1002",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 226440
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -226440
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "date": "2023-02-09",
+   "type": "Invoice",
+   "num": "1008",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1693740
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1693740
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "date": "2023-02-09",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1004",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 597550
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -597550
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "date": "2023-02-09",
+   "type": "Payment",
+   "num": null,
+   "name": "Back Cove Kitchen",
+   "memo": "Inv 1006",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1183415
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1183415
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "date": "2023-02-10",
+   "type": "Invoice",
+   "num": "1009",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 410460
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -410460
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "date": "2023-02-10",
+   "type": "Bill Payment (Check)",
+   "num": "2106",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-7317",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 835179
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -835179
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "date": "2023-02-10",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Feb",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 102449
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -102449
+    }
+   ]
+  },
+  {
+   "id": 180,
+   "date": "2023-02-11",
+   "type": "Bill Payment (Check)",
+   "num": "2107",
+   "name": "Maine Brine & Spice",
+   "memo": "INV-9605",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 655555
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -655555
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "date": "2023-02-13",
+   "type": "Bill",
+   "num": "INV-8214",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4383",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 733138
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -733138
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "date": "2023-02-14",
+   "type": "Invoice",
+   "num": "1010",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 449500
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -449500
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "date": "2023-02-14",
+   "type": "Bill",
+   "num": "INV-9114",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4477",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 739429
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -739429
+    }
+   ]
+  },
+  {
+   "id": 229,
+   "date": "2023-02-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 02/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 996805
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -996805
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "date": "2023-02-17",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 41539
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -41539
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "date": "2023-02-19",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1007",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 951530
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -951530
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "date": "2023-02-20",
+   "type": "Payment",
+   "num": null,
+   "name": "Pine State Catering",
+   "memo": "Inv 1005",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 967365
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -967365
+    }
+   ]
+  },
+  {
+   "id": 223,
+   "date": "2023-02-22",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 02/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 143296
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -143296
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "date": "2023-02-23",
+   "type": "Invoice",
+   "num": "1011",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1283280
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1283280
+    }
+   ]
+  },
+  {
+   "id": 182,
+   "date": "2023-02-24",
+   "type": "Bill Payment (Check)",
+   "num": "2108",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-8578",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 796234
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -796234
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "date": "2023-02-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 32673
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -32673
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "date": "2023-02-26",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1008",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1693740
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1693740
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "date": "2023-02-28",
+   "type": "Invoice",
+   "num": "1012",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1073100
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1073100
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "date": "2023-02-28",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 1602
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1602
+    }
+   ]
+  },
+  {
+   "id": 230,
+   "date": "2023-02-28",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 02/28/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 958099
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -958099
+    }
+   ]
+  },
+  {
+   "id": 231,
+   "date": "2023-02-28",
+   "type": "Journal Entry",
+   "num": "JE-03",
+   "name": null,
+   "memo": "Monthly COGS - February 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2023652
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2023652
+    }
+   ]
+  },
+  {
+   "id": 232,
+   "date": "2023-02-28",
+   "type": "Journal Entry",
+   "num": "JE-04",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 233,
+   "date": "2023-03-01",
+   "type": "Check",
+   "num": "2109",
+   "name": "Wharf Street Properties LLC",
+   "memo": "March rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 183,
+   "date": "2023-03-04",
+   "type": "Bill Payment (Check)",
+   "num": "2110",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-8214",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 733138
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -733138
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "date": "2023-03-06",
+   "type": "Payment",
+   "num": null,
+   "name": "Eastern Prom Provisions",
+   "memo": "Inv 1009",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 410460
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -410460
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "date": "2023-03-07",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1010",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 449500
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -449500
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "date": "2023-03-07",
+   "type": "Bill",
+   "num": "INV-7644",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4416",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 662086
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -662086
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "date": "2023-03-10",
+   "type": "Invoice",
+   "num": "1013",
+   "name": "Pine State Catering",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1441380
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1441380
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "date": "2023-03-10",
+   "type": "Transfer",
+   "num": null,
+   "name": null,
+   "memo": "LOC draw",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1500000
+    },
+    {
+     "account": "2300 Line of Credit",
+     "amount_cents": -1500000
+    }
+   ]
+  },
+  {
+   "id": 148,
+   "date": "2023-03-13",
+   "type": "Bill",
+   "num": "INV-9863",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4173",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 654284
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -654284
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "date": "2023-03-14",
+   "type": "Invoice",
+   "num": "1014",
+   "name": "Casco Bay Grill",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 842640
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -842640
+    }
+   ]
+  },
+  {
+   "id": 235,
+   "date": "2023-03-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Mar",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 109295
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -109295
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "date": "2023-03-15",
+   "type": "Invoice",
+   "num": "1015",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1580985
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1580985
+    }
+   ]
+  },
+  {
+   "id": 239,
+   "date": "2023-03-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 03/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1050704
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1050704
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "date": "2023-03-16",
+   "type": "Invoice",
+   "num": "1016",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 557750
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -557750
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "date": "2023-03-16",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 35260
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -35260
+    }
+   ]
+  },
+  {
+   "id": 234,
+   "date": "2023-03-20",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 03/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 144797
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -144797
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "date": "2023-03-23",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1011",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1283280
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1283280
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "date": "2023-03-24",
+   "type": "Invoice",
+   "num": "1017",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 773800
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -773800
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "date": "2023-03-25",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1012",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1073100
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1073100
+    }
+   ]
+  },
+  {
+   "id": 237,
+   "date": "2023-03-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 31488
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -31488
+    }
+   ]
+  },
+  {
+   "id": 184,
+   "date": "2023-03-26",
+   "type": "Bill Payment (Check)",
+   "num": "2111",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-9114",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 739429
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -739429
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "date": "2023-03-27",
+   "type": "Invoice",
+   "num": "1018",
+   "name": "Falmouth Farm Stand",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1667700
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1667700
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "date": "2023-03-27",
+   "type": "Bill",
+   "num": "INV-9463",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4755",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 686269
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -686269
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "date": "2023-03-28",
+   "type": "Payment",
+   "num": null,
+   "name": "Pine State Catering",
+   "memo": "Inv 1013",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1441380
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1441380
+    }
+   ]
+  },
+  {
+   "id": 236,
+   "date": "2023-03-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 3890
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -3890
+    }
+   ]
+  },
+  {
+   "id": 240,
+   "date": "2023-03-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 03/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1049766
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1049766
+    }
+   ]
+  },
+  {
+   "id": 241,
+   "date": "2023-03-31",
+   "type": "Journal Entry",
+   "num": "JE-05",
+   "name": null,
+   "memo": "Monthly COGS - March 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2367197
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2367197
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "date": "2023-03-31",
+   "type": "Journal Entry",
+   "num": "JE-06",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 243,
+   "date": "2023-04-01",
+   "type": "Check",
+   "num": "2112",
+   "name": "Wharf Street Properties LLC",
+   "memo": "April rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 186,
+   "date": "2023-04-02",
+   "type": "Bill Payment (Check)",
+   "num": "2113",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-9863",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 654284
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -654284
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "date": "2023-04-06",
+   "type": "Invoice",
+   "num": "1019",
+   "name": "Fore Street Market",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1017840
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1017840
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "date": "2023-04-07",
+   "type": "Invoice",
+   "num": "1020",
+   "name": "Falmouth Farm Stand",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1047120
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1047120
+    }
+   ]
+  },
+  {
+   "id": 150,
+   "date": "2023-04-07",
+   "type": "Bill",
+   "num": "INV-8884",
+   "name": "Downeast Label & Print",
+   "memo": "PO 4215",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 819672
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -819672
+    }
+   ]
+  },
+  {
+   "id": 249,
+   "date": "2023-04-09",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Apr 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 25404
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -25404
+    }
+   ]
+  },
+  {
+   "id": 151,
+   "date": "2023-04-10",
+   "type": "Bill",
+   "num": "INV-8401",
+   "name": "Maine Brine & Spice",
+   "memo": "PO 4527",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 723468
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -723468
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "date": "2023-04-11",
+   "type": "Invoice",
+   "num": "1021",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 929400
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -929400
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "date": "2023-04-12",
+   "type": "Invoice",
+   "num": "1022",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1138500
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1138500
+    }
+   ]
+  },
+  {
+   "id": 185,
+   "date": "2023-04-12",
+   "type": "Bill Payment (Check)",
+   "num": "2114",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-7644",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 662086
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -662086
+    }
+   ]
+  },
+  {
+   "id": 245,
+   "date": "2023-04-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Apr",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 80303
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -80303
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "date": "2023-04-15",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1015",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1580985
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1580985
+    }
+   ]
+  },
+  {
+   "id": 250,
+   "date": "2023-04-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 04/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 921329
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -921329
+    }
+   ]
+  },
+  {
+   "id": 244,
+   "date": "2023-04-19",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 04/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 144388
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -144388
+    }
+   ]
+  },
+  {
+   "id": 248,
+   "date": "2023-04-19",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 36118
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -36118
+    }
+   ]
+  },
+  {
+   "id": 152,
+   "date": "2023-04-24",
+   "type": "Bill",
+   "num": "INV-7503",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4299",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 772085
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -772085
+    }
+   ]
+  },
+  {
+   "id": 187,
+   "date": "2023-04-24",
+   "type": "Bill Payment (Check)",
+   "num": "2115",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-9463",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 686269
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -686269
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "date": "2023-04-25",
+   "type": "Invoice",
+   "num": "1023",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1161220
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1161220
+    }
+   ]
+  },
+  {
+   "id": 188,
+   "date": "2023-04-25",
+   "type": "Bill Payment (Check)",
+   "num": "2116",
+   "name": "Downeast Label & Print",
+   "memo": "INV-8884",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 819672
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -819672
+    }
+   ]
+  },
+  {
+   "id": 247,
+   "date": "2023-04-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 25210
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -25210
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "date": "2023-04-26",
+   "type": "Invoice",
+   "num": "1024",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 669900
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -669900
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "date": "2023-04-26",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1016",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 557750
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -557750
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "date": "2023-04-30",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Inv 1014",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 842640
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -842640
+    }
+   ]
+  },
+  {
+   "id": 246,
+   "date": "2023-04-30",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 3098
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -3098
+    }
+   ]
+  },
+  {
+   "id": 251,
+   "date": "2023-04-30",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 04/30/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1058520
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1058520
+    }
+   ]
+  },
+  {
+   "id": 252,
+   "date": "2023-04-30",
+   "type": "Journal Entry",
+   "num": "JE-07",
+   "name": null,
+   "memo": "Monthly COGS - April 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2166514
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2166514
+    }
+   ]
+  },
+  {
+   "id": 253,
+   "date": "2023-04-30",
+   "type": "Journal Entry",
+   "num": "JE-08",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "date": "2023-05-01",
+   "type": "Bill",
+   "num": "INV-7218",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "PO 4335",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 739639
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -739639
+    }
+   ]
+  },
+  {
+   "id": 254,
+   "date": "2023-05-01",
+   "type": "Check",
+   "num": "2117",
+   "name": "Wharf Street Properties LLC",
+   "memo": "May rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "date": "2023-05-02",
+   "type": "Bill",
+   "num": "INV-9650",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4798",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 835550
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -835550
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "date": "2023-05-04",
+   "type": "Invoice",
+   "num": "1025",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 317750
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -317750
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "date": "2023-05-05",
+   "type": "Invoice",
+   "num": "1026",
+   "name": "Commercial St Smokehouse",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 709145
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -709145
+    }
+   ]
+  },
+  {
+   "id": 341,
+   "date": "2023-05-05",
+   "type": "Transfer",
+   "num": null,
+   "name": null,
+   "memo": "Transfer to savings",
+   "lines": [
+    {
+     "account": "1010 Savings",
+     "amount_cents": 500000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -500000
+    }
+   ]
+  },
+  {
+   "id": 155,
+   "date": "2023-05-09",
+   "type": "Bill",
+   "num": "INV-7012",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4885",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 592726
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -592726
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "date": "2023-05-11",
+   "type": "Invoice",
+   "num": "1027",
+   "name": "Bayside Bistro",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1111595
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1111595
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "date": "2023-05-11",
+   "type": "Payment",
+   "num": null,
+   "name": "Falmouth Farm Stand",
+   "memo": "Inv 1018",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1667700
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1667700
+    }
+   ]
+  },
+  {
+   "id": 256,
+   "date": "2023-05-12",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 May",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 83401
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -83401
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "date": "2023-05-13",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1023",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1161220
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1161220
+    }
+   ]
+  },
+  {
+   "id": 191,
+   "date": "2023-05-13",
+   "type": "Bill Payment (Check)",
+   "num": "2118",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "INV-7218",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 739639
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -739639
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "date": "2023-05-14",
+   "type": "Payment",
+   "num": null,
+   "name": "Eastern Prom Provisions",
+   "memo": "Inv 1021",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 929400
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -929400
+    }
+   ]
+  },
+  {
+   "id": 192,
+   "date": "2023-05-14",
+   "type": "Bill Payment (Check)",
+   "num": "2119",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-9650",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 835550
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -835550
+    }
+   ]
+  },
+  {
+   "id": 260,
+   "date": "2023-05-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 05/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 960827
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -960827
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "date": "2023-05-16",
+   "type": "Invoice",
+   "num": "1028",
+   "name": "Pine State Catering",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1146760
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1146760
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "date": "2023-05-16",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1017",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 773800
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -773800
+    }
+   ]
+  },
+  {
+   "id": 259,
+   "date": "2023-05-16",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 30058
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -30058
+    }
+   ]
+  },
+  {
+   "id": 189,
+   "date": "2023-05-19",
+   "type": "Bill Payment (Check)",
+   "num": "2120",
+   "name": "Maine Brine & Spice",
+   "memo": "INV-8401",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 723468
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -723468
+    }
+   ]
+  },
+  {
+   "id": 255,
+   "date": "2023-05-22",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 05/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 151532
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -151532
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "date": "2023-05-24",
+   "type": "Invoice",
+   "num": "1029",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 567060
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -567060
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "date": "2023-05-25",
+   "type": "Invoice",
+   "num": "1030",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 754405
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -754405
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "date": "2023-05-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 26641
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -26641
+    }
+   ]
+  },
+  {
+   "id": 190,
+   "date": "2023-05-27",
+   "type": "Bill Payment (Check)",
+   "num": "2121",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-7503",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 772085
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -772085
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "date": "2023-05-28",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1024",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 669900
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -669900
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "date": "2023-05-29",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1025",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 317750
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -317750
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "date": "2023-05-31",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1022",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1138500
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1138500
+    }
+   ]
+  },
+  {
+   "id": 257,
+   "date": "2023-05-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 4412
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -4412
+    }
+   ]
+  },
+  {
+   "id": 261,
+   "date": "2023-05-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 05/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 906485
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -906485
+    }
+   ]
+  },
+  {
+   "id": 262,
+   "date": "2023-05-31",
+   "type": "Journal Entry",
+   "num": "JE-09",
+   "name": null,
+   "memo": "Monthly COGS - May 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1693421
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1693421
+    }
+   ]
+  },
+  {
+   "id": 263,
+   "date": "2023-05-31",
+   "type": "Journal Entry",
+   "num": "JE-10",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 193,
+   "date": "2023-06-01",
+   "type": "Bill Payment (Check)",
+   "num": "2122",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-7012",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 592726
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -592726
+    }
+   ]
+  },
+  {
+   "id": 264,
+   "date": "2023-06-01",
+   "type": "Check",
+   "num": "2123",
+   "name": "Wharf Street Properties LLC",
+   "memo": "June rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "date": "2023-06-02",
+   "type": "Payment",
+   "num": null,
+   "name": "Fore Street Market",
+   "memo": "Inv 1019",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1017840
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1017840
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "date": "2023-06-05",
+   "type": "Invoice",
+   "num": "1031",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 841270
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -841270
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "date": "2023-06-06",
+   "type": "Invoice",
+   "num": "1032",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1453200
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1453200
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "date": "2023-06-06",
+   "type": "Payment",
+   "num": null,
+   "name": "Falmouth Farm Stand",
+   "memo": "Inv 1020",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1047120
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1047120
+    }
+   ]
+  },
+  {
+   "id": 156,
+   "date": "2023-06-07",
+   "type": "Bill",
+   "num": "INV-8644",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "PO 4669",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 851052
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -851052
+    }
+   ]
+  },
+  {
+   "id": 270,
+   "date": "2023-06-08",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Jun 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 18685
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -18685
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "date": "2023-06-09",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1030",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 754405
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -754405
+    }
+   ]
+  },
+  {
+   "id": 266,
+   "date": "2023-06-11",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Jun",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 73937
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -73937
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "date": "2023-06-12",
+   "type": "Invoice",
+   "num": "1033",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1291690
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1291690
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "date": "2023-06-14",
+   "type": "Credit Memo",
+   "num": "CM-1050",
+   "name": "Bayside Bistro",
+   "memo": "Damaged cases - Inv 1027",
+   "lines": [
+    {
+     "account": "4000 Sales",
+     "amount_cents": 45000
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -45000
+    }
+   ]
+  },
+  {
+   "id": 157,
+   "date": "2023-06-14",
+   "type": "Bill",
+   "num": "INV-7551",
+   "name": "Downeast Label & Print",
+   "memo": "PO 4544",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 754174
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -754174
+    }
+   ]
+  },
+  {
+   "id": 271,
+   "date": "2023-06-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 06/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1005380
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1005380
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "date": "2023-06-16",
+   "type": "Invoice",
+   "num": "1034",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1390480
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1390480
+    }
+   ]
+  },
+  {
+   "id": 269,
+   "date": "2023-06-16",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 32323
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -32323
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "date": "2023-06-22",
+   "type": "Invoice",
+   "num": "1035",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 869900
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -869900
+    }
+   ]
+  },
+  {
+   "id": 265,
+   "date": "2023-06-22",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 06/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 151465
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -151465
+    }
+   ]
+  },
+  {
+   "id": 268,
+   "date": "2023-06-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 30290
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -30290
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "date": "2023-06-28",
+   "type": "Payment",
+   "num": null,
+   "name": "Pine State Catering",
+   "memo": "Inv 1028",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1146760
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1146760
+    }
+   ]
+  },
+  {
+   "id": 158,
+   "date": "2023-06-28",
+   "type": "Bill",
+   "num": "INV-8232",
+   "name": "Downeast Label & Print",
+   "memo": "PO 4291",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 755538
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -755538
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "date": "2023-06-30",
+   "type": "Invoice",
+   "num": "1036",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 974520
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -974520
+    }
+   ]
+  },
+  {
+   "id": 194,
+   "date": "2023-06-30",
+   "type": "Bill Payment (Check)",
+   "num": "2124",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "INV-8644",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 851052
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -851052
+    }
+   ]
+  },
+  {
+   "id": 267,
+   "date": "2023-06-30",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 3336
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -3336
+    }
+   ]
+  },
+  {
+   "id": 272,
+   "date": "2023-06-30",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 06/30/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 931792
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -931792
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "date": "2023-06-30",
+   "type": "Journal Entry",
+   "num": "JE-11",
+   "name": null,
+   "memo": "Monthly COGS - June 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2531931
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2531931
+    }
+   ]
+  },
+  {
+   "id": 274,
+   "date": "2023-06-30",
+   "type": "Journal Entry",
+   "num": "JE-12",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 275,
+   "date": "2023-07-01",
+   "type": "Check",
+   "num": "2125",
+   "name": "Wharf Street Properties LLC",
+   "memo": "July rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "date": "2023-07-02",
+   "type": "Payment",
+   "num": null,
+   "name": "Commercial St Smokehouse",
+   "memo": "Inv 1026",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 709145
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -709145
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "date": "2023-07-02",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1034",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1390480
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1390480
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "date": "2023-07-04",
+   "type": "Invoice",
+   "num": "1037",
+   "name": "Falmouth Farm Stand",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1391400
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1391400
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "date": "2023-07-04",
+   "type": "Payment",
+   "num": null,
+   "name": "Bayside Bistro",
+   "memo": "Inv 1027",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1111595
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1111595
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "date": "2023-07-04",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1031",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 841270
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -841270
+    }
+   ]
+  },
+  {
+   "id": 159,
+   "date": "2023-07-05",
+   "type": "Bill",
+   "num": "INV-7002",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "PO 4708",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 666525
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -666525
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "date": "2023-07-06",
+   "type": "Invoice",
+   "num": "1038",
+   "name": "Deering Oaks Cafe",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1350175
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1350175
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "date": "2023-07-07",
+   "type": "Invoice",
+   "num": "1039",
+   "name": "Casco Bay Grill",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 283250
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -283250
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "date": "2023-07-12",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1029",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 567060
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -567060
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "date": "2023-07-13",
+   "type": "Invoice",
+   "num": "1040",
+   "name": "Pine State Catering",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 909250
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -909250
+    }
+   ]
+  },
+  {
+   "id": 277,
+   "date": "2023-07-13",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Jul",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 74260
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -74260
+    }
+   ]
+  },
+  {
+   "id": 195,
+   "date": "2023-07-15",
+   "type": "Bill Payment (Check)",
+   "num": "2126",
+   "name": "Downeast Label & Print",
+   "memo": "INV-7551",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 754174
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -754174
+    }
+   ]
+  },
+  {
+   "id": 281,
+   "date": "2023-07-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 07/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 912928
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -912928
+    }
+   ]
+  },
+  {
+   "id": 196,
+   "date": "2023-07-16",
+   "type": "Bill Payment (Check)",
+   "num": "2127",
+   "name": "Downeast Label & Print",
+   "memo": "INV-8232",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 755538
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -755538
+    }
+   ]
+  },
+  {
+   "id": 280,
+   "date": "2023-07-16",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 38002
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -38002
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "date": "2023-07-17",
+   "type": "Bill",
+   "num": "INV-7162",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4348",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 651531
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -651531
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "date": "2023-07-20",
+   "type": "Invoice",
+   "num": "1041",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 978325
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -978325
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "date": "2023-07-20",
+   "type": "Payment",
+   "num": null,
+   "name": "Back Cove Kitchen",
+   "memo": "Inv 1033",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1291690
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1291690
+    }
+   ]
+  },
+  {
+   "id": 276,
+   "date": "2023-07-20",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 07/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 139963
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -139963
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "date": "2023-07-24",
+   "type": "Payment",
+   "num": null,
+   "name": "Deering Oaks Cafe",
+   "memo": "Inv 1038",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1350175
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1350175
+    }
+   ]
+  },
+  {
+   "id": 279,
+   "date": "2023-07-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 29377
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -29377
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "date": "2023-07-27",
+   "type": "Invoice",
+   "num": "1042",
+   "name": "Pine State Catering",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1204020
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1204020
+    }
+   ]
+  },
+  {
+   "id": 161,
+   "date": "2023-07-27",
+   "type": "Bill",
+   "num": "INV-8126",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "PO 4539",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 565046
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -565046
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "date": "2023-07-29",
+   "type": "Payment",
+   "num": null,
+   "name": "Eastern Prom Provisions",
+   "memo": "Inv 1032",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1453200
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1453200
+    }
+   ]
+  },
+  {
+   "id": 198,
+   "date": "2023-07-29",
+   "type": "Bill Payment (Check)",
+   "num": "2128",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-7162",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 651531
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -651531
+    }
+   ]
+  },
+  {
+   "id": 278,
+   "date": "2023-07-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 2102
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -2102
+    }
+   ]
+  },
+  {
+   "id": 282,
+   "date": "2023-07-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 07/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1034090
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1034090
+    }
+   ]
+  },
+  {
+   "id": 283,
+   "date": "2023-07-31",
+   "type": "Journal Entry",
+   "num": "JE-13",
+   "name": null,
+   "memo": "Monthly COGS - July 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2255737
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2255737
+    }
+   ]
+  },
+  {
+   "id": 284,
+   "date": "2023-07-31",
+   "type": "Journal Entry",
+   "num": "JE-14",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "date": "2023-08-01",
+   "type": "Bill",
+   "num": "INV-8447",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4524",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 852880
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -852880
+    }
+   ]
+  },
+  {
+   "id": 285,
+   "date": "2023-08-01",
+   "type": "Check",
+   "num": "2129",
+   "name": "Wharf Street Properties LLC",
+   "memo": "August rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "date": "2023-08-02",
+   "type": "Invoice",
+   "num": "1043",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1232675
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1232675
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "date": "2023-08-04",
+   "type": "Invoice",
+   "num": "1044",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1353120
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1353120
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "date": "2023-08-07",
+   "type": "Payment",
+   "num": null,
+   "name": "Back Cove Kitchen",
+   "memo": "Inv 1035",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 869900
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -869900
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "date": "2023-08-08",
+   "type": "Invoice",
+   "num": "1045",
+   "name": "Casco Bay Grill",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 317750
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -317750
+    }
+   ]
+  },
+  {
+   "id": 291,
+   "date": "2023-08-08",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Aug 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 20137
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -20137
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "date": "2023-08-11",
+   "type": "Invoice",
+   "num": "1046",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1093285
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1093285
+    }
+   ]
+  },
+  {
+   "id": 199,
+   "date": "2023-08-11",
+   "type": "Bill Payment (Check)",
+   "num": "2130",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "INV-8126",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 565046
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -565046
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "date": "2023-08-13",
+   "type": "Payment",
+   "num": null,
+   "name": "Falmouth Farm Stand",
+   "memo": "Inv 1037",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1391400
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1391400
+    }
+   ]
+  },
+  {
+   "id": 197,
+   "date": "2023-08-13",
+   "type": "Bill Payment (Check)",
+   "num": "2131",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "INV-7002",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 666525
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -666525
+    }
+   ]
+  },
+  {
+   "id": 287,
+   "date": "2023-08-13",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Aug",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 108912
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -108912
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "date": "2023-08-15",
+   "type": "Payment",
+   "num": null,
+   "name": "Back Cove Kitchen",
+   "memo": "Inv 1036",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 974520
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -974520
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "date": "2023-08-15",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1041",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 978325
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -978325
+    }
+   ]
+  },
+  {
+   "id": 163,
+   "date": "2023-08-15",
+   "type": "Bill",
+   "num": "INV-7028",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4551",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 651884
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -651884
+    }
+   ]
+  },
+  {
+   "id": 292,
+   "date": "2023-08-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 08/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1042479
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1042479
+    }
+   ]
+  },
+  {
+   "id": 339,
+   "date": "2023-08-15",
+   "type": "Transfer",
+   "num": null,
+   "name": null,
+   "memo": "LOC repayment",
+   "lines": [
+    {
+     "account": "2300 Line of Credit",
+     "amount_cents": 1000000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1000000
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "date": "2023-08-18",
+   "type": "Bill",
+   "num": "INV-7795",
+   "name": "Downeast Label & Print",
+   "memo": "PO 4287",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 535783
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -535783
+    }
+   ]
+  },
+  {
+   "id": 290,
+   "date": "2023-08-18",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 34750
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -34750
+    }
+   ]
+  },
+  {
+   "id": 286,
+   "date": "2023-08-19",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 08/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 138102
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -138102
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "date": "2023-08-20",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1044",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1353120
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1353120
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "date": "2023-08-22",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Inv 1039",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 283250
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -283250
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "date": "2023-08-23",
+   "type": "Invoice",
+   "num": "1047",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1036150
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1036150
+    }
+   ]
+  },
+  {
+   "id": 200,
+   "date": "2023-08-23",
+   "type": "Bill Payment (Check)",
+   "num": "2132",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-8447",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 852880
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -852880
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "date": "2023-08-24",
+   "type": "Invoice",
+   "num": "1048",
+   "name": "Falmouth Farm Stand",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 539550
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -539550
+    }
+   ]
+  },
+  {
+   "id": 289,
+   "date": "2023-08-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 29316
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -29316
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "date": "2023-08-27",
+   "type": "Payment",
+   "num": null,
+   "name": "Pine State Catering",
+   "memo": "Inv 1042",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1204020
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1204020
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "date": "2023-08-30",
+   "type": "Payment",
+   "num": null,
+   "name": "Pine State Catering",
+   "memo": "Inv 1040",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 909250
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -909250
+    }
+   ]
+  },
+  {
+   "id": 288,
+   "date": "2023-08-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 3491
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -3491
+    }
+   ]
+  },
+  {
+   "id": 293,
+   "date": "2023-08-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 08/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1066342
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1066342
+    }
+   ]
+  },
+  {
+   "id": 294,
+   "date": "2023-08-31",
+   "type": "Journal Entry",
+   "num": "JE-15",
+   "name": null,
+   "memo": "Monthly COGS - August 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1934656
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1934656
+    }
+   ]
+  },
+  {
+   "id": 295,
+   "date": "2023-08-31",
+   "type": "Journal Entry",
+   "num": "JE-16",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 296,
+   "date": "2023-09-01",
+   "type": "Check",
+   "num": "2133",
+   "name": "Wharf Street Properties LLC",
+   "memo": "September rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 202,
+   "date": "2023-09-02",
+   "type": "Bill Payment (Check)",
+   "num": "2134",
+   "name": "Downeast Label & Print",
+   "memo": "INV-7795",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 535783
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -535783
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "date": "2023-09-04",
+   "type": "Invoice",
+   "num": "1049",
+   "name": "Casco Bay Grill",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 837600
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -837600
+    }
+   ]
+  },
+  {
+   "id": 119,
+   "date": "2023-09-05",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1043",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1232675
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1232675
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "date": "2023-09-08",
+   "type": "Invoice",
+   "num": "1050",
+   "name": "Fore Street Market",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1322100
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1322100
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "date": "2023-09-08",
+   "type": "Bill",
+   "num": "INV-9735",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4129",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 663511
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -663511
+    }
+   ]
+  },
+  {
+   "id": 201,
+   "date": "2023-09-10",
+   "type": "Bill Payment (Check)",
+   "num": "2135",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-7028",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 651884
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -651884
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "date": "2023-09-12",
+   "type": "Invoice",
+   "num": "1051",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1136485
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1136485
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "date": "2023-09-14",
+   "type": "Invoice",
+   "num": "1052",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 807000
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -807000
+    }
+   ]
+  },
+  {
+   "id": 298,
+   "date": "2023-09-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Sep",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 94188
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -94188
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "date": "2023-09-15",
+   "type": "Bill",
+   "num": "INV-9241",
+   "name": "Atlantic Produce Supply",
+   "memo": "PO 4109",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 733205
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -733205
+    }
+   ]
+  },
+  {
+   "id": 302,
+   "date": "2023-09-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 09/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 975235
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -975235
+    }
+   ]
+  },
+  {
+   "id": 121,
+   "date": "2023-09-18",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Inv 1045",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 317750
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -317750
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "date": "2023-09-19",
+   "type": "Bill",
+   "num": "INV-8460",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4772",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 630292
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -630292
+    }
+   ]
+  },
+  {
+   "id": 301,
+   "date": "2023-09-19",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 30946
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -30946
+    }
+   ]
+  },
+  {
+   "id": 122,
+   "date": "2023-09-20",
+   "type": "Payment",
+   "num": null,
+   "name": "Old Port Oyster House",
+   "memo": "Inv 1046",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1093285
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1093285
+    }
+   ]
+  },
+  {
+   "id": 297,
+   "date": "2023-09-20",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 09/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 149837
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -149837
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "date": "2023-09-21",
+   "type": "Invoice",
+   "num": "1053",
+   "name": "Deering Oaks Cafe",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 601000
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -601000
+    }
+   ]
+  },
+  {
+   "id": 300,
+   "date": "2023-09-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 29922
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -29922
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "date": "2023-09-29",
+   "type": "Invoice",
+   "num": "1054",
+   "name": "Fore Street Market",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 762850
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -762850
+    }
+   ]
+  },
+  {
+   "id": 299,
+   "date": "2023-09-30",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 2351
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -2351
+    }
+   ]
+  },
+  {
+   "id": 303,
+   "date": "2023-09-30",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 09/30/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 942309
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -942309
+    }
+   ]
+  },
+  {
+   "id": 304,
+   "date": "2023-09-30",
+   "type": "Journal Entry",
+   "num": "JE-17",
+   "name": null,
+   "memo": "Monthly COGS - September 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1972181
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1972181
+    }
+   ]
+  },
+  {
+   "id": 305,
+   "date": "2023-09-30",
+   "type": "Journal Entry",
+   "num": "JE-18",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 306,
+   "date": "2023-10-01",
+   "type": "Check",
+   "num": "2136",
+   "name": "Wharf Street Properties LLC",
+   "memo": "October rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "date": "2023-10-03",
+   "type": "Bill",
+   "num": "INV-9125",
+   "name": "Maine Brine & Spice",
+   "memo": "PO 4469",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 807329
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -807329
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "date": "2023-10-04",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Inv 1049",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 837600
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -837600
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "date": "2023-10-05",
+   "type": "Bill",
+   "num": "INV-7355",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4134",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 767509
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -767509
+    }
+   ]
+  },
+  {
+   "id": 342,
+   "date": "2023-10-05",
+   "type": "Transfer",
+   "num": null,
+   "name": null,
+   "memo": "Transfer to savings",
+   "lines": [
+    {
+     "account": "1010 Savings",
+     "amount_cents": 500000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -500000
+    }
+   ]
+  },
+  {
+   "id": 312,
+   "date": "2023-10-09",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Oct 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 31040
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -31040
+    }
+   ]
+  },
+  {
+   "id": 308,
+   "date": "2023-10-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Oct",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 70888
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -70888
+    }
+   ]
+  },
+  {
+   "id": 207,
+   "date": "2023-10-15",
+   "type": "Bill Payment (Check)",
+   "num": "2137",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-7355",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 767509
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -767509
+    }
+   ]
+  },
+  {
+   "id": 313,
+   "date": "2023-10-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 10/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 928006
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -928006
+    }
+   ]
+  },
+  {
+   "id": 204,
+   "date": "2023-10-16",
+   "type": "Bill Payment (Check)",
+   "num": "2138",
+   "name": "Atlantic Produce Supply",
+   "memo": "INV-9241",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 733205
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -733205
+    }
+   ]
+  },
+  {
+   "id": 311,
+   "date": "2023-10-17",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 39144
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -39144
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "date": "2023-10-18",
+   "type": "Invoice",
+   "num": "1055",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1329650
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1329650
+    }
+   ]
+  },
+  {
+   "id": 203,
+   "date": "2023-10-18",
+   "type": "Bill Payment (Check)",
+   "num": "2139",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-9735",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 663511
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -663511
+    }
+   ]
+  },
+  {
+   "id": 127,
+   "date": "2023-10-19",
+   "type": "Payment",
+   "num": null,
+   "name": "Back Cove Kitchen",
+   "memo": "Inv 1051",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1136485
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1136485
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "date": "2023-10-20",
+   "type": "Invoice",
+   "num": "1056",
+   "name": "Casco Bay Grill",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1248095
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1248095
+    }
+   ]
+  },
+  {
+   "id": 170,
+   "date": "2023-10-20",
+   "type": "Bill",
+   "num": "INV-7093",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4272",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 794461
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -794461
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "date": "2023-10-21",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1047",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1036150
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1036150
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "date": "2023-10-22",
+   "type": "Payment",
+   "num": null,
+   "name": "Falmouth Farm Stand",
+   "memo": "Inv 1048",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 539550
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -539550
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "date": "2023-10-22",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 10/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 161216
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -161216
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "date": "2023-10-23",
+   "type": "Invoice",
+   "num": "1057",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1166400
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1166400
+    }
+   ]
+  },
+  {
+   "id": 206,
+   "date": "2023-10-24",
+   "type": "Bill Payment (Check)",
+   "num": "2140",
+   "name": "Maine Brine & Spice",
+   "memo": "INV-9125",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 807329
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -807329
+    }
+   ]
+  },
+  {
+   "id": 126,
+   "date": "2023-10-25",
+   "type": "Payment",
+   "num": null,
+   "name": "Fore Street Market",
+   "memo": "Inv 1050",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1322100
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1322100
+    }
+   ]
+  },
+  {
+   "id": 310,
+   "date": "2023-10-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 31793
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -31793
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "date": "2023-10-26",
+   "type": "Invoice",
+   "num": "1058",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1588770
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1588770
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "date": "2023-10-27",
+   "type": "Invoice",
+   "num": "1059",
+   "name": "Deering Oaks Cafe",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 286200
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -286200
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "date": "2023-10-27",
+   "type": "Payment",
+   "num": null,
+   "name": "Fore Street Market",
+   "memo": "Inv 1054",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 762850
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -762850
+    }
+   ]
+  },
+  {
+   "id": 205,
+   "date": "2023-10-27",
+   "type": "Bill Payment (Check)",
+   "num": "2141",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-8460",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 630292
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -630292
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "date": "2023-10-30",
+   "type": "Invoice",
+   "num": "1060",
+   "name": "Commercial St Smokehouse",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1174920
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1174920
+    }
+   ]
+  },
+  {
+   "id": 309,
+   "date": "2023-10-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 2588
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -2588
+    }
+   ]
+  },
+  {
+   "id": 314,
+   "date": "2023-10-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 10/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1023399
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1023399
+    }
+   ]
+  },
+  {
+   "id": 315,
+   "date": "2023-10-31",
+   "type": "Journal Entry",
+   "num": "JE-19",
+   "name": null,
+   "memo": "Monthly COGS - October 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 2509642
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -2509642
+    }
+   ]
+  },
+  {
+   "id": 316,
+   "date": "2023-10-31",
+   "type": "Journal Entry",
+   "num": "JE-20",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "date": "2023-11-01",
+   "type": "Invoice",
+   "num": "1061",
+   "name": "Munjoy Hill Deli",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1125840
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1125840
+    }
+   ]
+  },
+  {
+   "id": 317,
+   "date": "2023-11-01",
+   "type": "Check",
+   "num": "2142",
+   "name": "Wharf Street Properties LLC",
+   "memo": "November rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "date": "2023-11-05",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1052",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 807000
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -807000
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "date": "2023-11-10",
+   "type": "Invoice",
+   "num": "1062",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 437875
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -437875
+    }
+   ]
+  },
+  {
+   "id": 319,
+   "date": "2023-11-11",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Nov",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 102681
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -102681
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "date": "2023-11-12",
+   "type": "Bill Payment (Check)",
+   "num": "2143",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-7093",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 794461
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -794461
+    }
+   ]
+  },
+  {
+   "id": 133,
+   "date": "2023-11-14",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1058",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1588770
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1588770
+    }
+   ]
+  },
+  {
+   "id": 129,
+   "date": "2023-11-15",
+   "type": "Payment",
+   "num": null,
+   "name": "Deering Oaks Cafe",
+   "memo": "Inv 1053",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 601000
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -601000
+    }
+   ]
+  },
+  {
+   "id": 323,
+   "date": "2023-11-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 11/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 946292
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -946292
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "date": "2023-11-16",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1061",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1125840
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1125840
+    }
+   ]
+  },
+  {
+   "id": 171,
+   "date": "2023-11-17",
+   "type": "Bill",
+   "num": "INV-7234",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4804",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 682142
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -682142
+    }
+   ]
+  },
+  {
+   "id": 322,
+   "date": "2023-11-17",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 32007
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -32007
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "date": "2023-11-19",
+   "type": "Payment",
+   "num": null,
+   "name": "Casco Bay Grill",
+   "memo": "Inv 1056",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1248095
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1248095
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "date": "2023-11-20",
+   "type": "Invoice",
+   "num": "1063",
+   "name": "Deering Oaks Cafe",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1182240
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1182240
+    }
+   ]
+  },
+  {
+   "id": 340,
+   "date": "2023-11-20",
+   "type": "Transfer",
+   "num": null,
+   "name": null,
+   "memo": "LOC repayment",
+   "lines": [
+    {
+     "account": "2300 Line of Credit",
+     "amount_cents": 500000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -500000
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "date": "2023-11-21",
+   "type": "Bill",
+   "num": "INV-7082",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "PO 4386",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 532358
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -532358
+    }
+   ]
+  },
+  {
+   "id": 318,
+   "date": "2023-11-21",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 11/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 152473
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -152473
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "date": "2023-11-23",
+   "type": "Bill",
+   "num": "INV-8407",
+   "name": "Coastal Packaging Co.",
+   "memo": "PO 4513",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 687837
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -687837
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "date": "2023-11-24",
+   "type": "Invoice",
+   "num": "1064",
+   "name": "Harbor Fish Market LLC",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 418500
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -418500
+    }
+   ]
+  },
+  {
+   "id": 321,
+   "date": "2023-11-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 28485
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -28485
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "date": "2023-11-27",
+   "type": "Invoice",
+   "num": "1065",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 675120
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -675120
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "date": "2023-11-29",
+   "type": "Invoice",
+   "num": "1066",
+   "name": "Deering Oaks Cafe",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1138120
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1138120
+    }
+   ]
+  },
+  {
+   "id": 132,
+   "date": "2023-11-30",
+   "type": "Payment",
+   "num": null,
+   "name": "Munjoy Hill Deli",
+   "memo": "Inv 1057",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1166400
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1166400
+    }
+   ]
+  },
+  {
+   "id": 320,
+   "date": "2023-11-30",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 1865
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1865
+    }
+   ]
+  },
+  {
+   "id": 324,
+   "date": "2023-11-30",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 11/30/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1094837
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1094837
+    }
+   ]
+  },
+  {
+   "id": 325,
+   "date": "2023-11-30",
+   "type": "Journal Entry",
+   "num": "JE-21",
+   "name": null,
+   "memo": "Monthly COGS - November 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1735507
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1735507
+    }
+   ]
+  },
+  {
+   "id": 326,
+   "date": "2023-11-30",
+   "type": "Journal Entry",
+   "num": "JE-22",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "date": "2023-12-01",
+   "type": "Invoice",
+   "num": "1067",
+   "name": "Commercial St Smokehouse",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1325135
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1325135
+    }
+   ]
+  },
+  {
+   "id": 327,
+   "date": "2023-12-01",
+   "type": "Check",
+   "num": "2144",
+   "name": "Wharf Street Properties LLC",
+   "memo": "December rent - 418 Wharf St",
+   "lines": [
+    {
+     "account": "6200 Rent",
+     "amount_cents": 425000
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -425000
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "date": "2023-12-05",
+   "type": "Invoice",
+   "num": "1068",
+   "name": "Commercial St Smokehouse",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 462000
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -462000
+    }
+   ]
+  },
+  {
+   "id": 135,
+   "date": "2023-12-05",
+   "type": "Payment",
+   "num": null,
+   "name": "Deering Oaks Cafe",
+   "memo": "Inv 1063",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1182240
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1182240
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "date": "2023-12-07",
+   "type": "Invoice",
+   "num": "1069",
+   "name": "Eastern Prom Provisions",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 875160
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -875160
+    }
+   ]
+  },
+  {
+   "id": 211,
+   "date": "2023-12-08",
+   "type": "Bill Payment (Check)",
+   "num": "2145",
+   "name": "Coastal Packaging Co.",
+   "memo": "INV-8407",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 687837
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -687837
+    }
+   ]
+  },
+  {
+   "id": 333,
+   "date": "2023-12-08",
+   "type": "Expense",
+   "num": null,
+   "name": "Portland Water District",
+   "memo": "Water/sewer Dec 2023",
+   "lines": [
+    {
+     "account": "6320 Water",
+     "amount_cents": 27241
+    },
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": -27241
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "date": "2023-12-12",
+   "type": "Bill",
+   "num": "INV-7913",
+   "name": "Downeast Label & Print",
+   "memo": "PO 4790",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 561205
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -561205
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "date": "2023-12-12",
+   "type": "Bill Payment (Check)",
+   "num": "2146",
+   "name": "Kennebec Cucumber Farms",
+   "memo": "INV-7082",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 532358
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -532358
+    }
+   ]
+  },
+  {
+   "id": 209,
+   "date": "2023-12-13",
+   "type": "Bill Payment (Check)",
+   "num": "2147",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "INV-7234",
+   "lines": [
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": 682142
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -682142
+    }
+   ]
+  },
+  {
+   "id": 329,
+   "date": "2023-12-14",
+   "type": "Expense",
+   "num": null,
+   "name": "Central Maine Power",
+   "memo": "Acct 4471-882-09 Dec",
+   "lines": [
+    {
+     "account": "6310 Electric",
+     "amount_cents": 100170
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -100170
+    }
+   ]
+  },
+  {
+   "id": 334,
+   "date": "2023-12-15",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 12/15/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 1059104
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1059104
+    }
+   ]
+  },
+  {
+   "id": 332,
+   "date": "2023-12-17",
+   "type": "Credit Card Payment",
+   "num": null,
+   "name": "Meridian Bank",
+   "memo": "Payment - Card 4417",
+   "lines": [
+    {
+     "account": "2100 Meridian Card 4417",
+     "amount_cents": 41235
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -41235
+    }
+   ]
+  },
+  {
+   "id": 328,
+   "date": "2023-12-19",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll taxes 12/2023",
+   "lines": [
+    {
+     "account": "6110 Taxes",
+     "amount_cents": 148137
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -148137
+    }
+   ]
+  },
+  {
+   "id": 136,
+   "date": "2023-12-21",
+   "type": "Payment",
+   "num": null,
+   "name": "Harbor Fish Market LLC",
+   "memo": "Inv 1064",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 418500
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -418500
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "date": "2023-12-23",
+   "type": "Payment",
+   "num": null,
+   "name": "Commercial St Smokehouse",
+   "memo": "Inv 1067",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1325135
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1325135
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "date": "2023-12-25",
+   "type": "Payment",
+   "num": null,
+   "name": "Deering Oaks Cafe",
+   "memo": "Inv 1066",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 1138120
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -1138120
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "date": "2023-12-25",
+   "type": "Bill",
+   "num": "INV-7419",
+   "name": "Northeast Glass Jar Co.",
+   "memo": "PO 4383",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 616944
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -616944
+    }
+   ]
+  },
+  {
+   "id": 331,
+   "date": "2023-12-25",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "LOC interest",
+   "lines": [
+    {
+     "account": "7000 Interest Expense",
+     "amount_cents": 30425
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -30425
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "date": "2023-12-26",
+   "type": "Invoice",
+   "num": "1070",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 741400
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -741400
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "date": "2023-12-26",
+   "type": "Payment",
+   "num": null,
+   "name": "Commercial St Smokehouse",
+   "memo": "Inv 1068",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 462000
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -462000
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "date": "2023-12-28",
+   "type": "Invoice",
+   "num": "1071",
+   "name": "Back Cove Kitchen",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 1219375
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -1219375
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "date": "2023-12-28",
+   "type": "Bill",
+   "num": "INV-7148",
+   "name": "Maine Brine & Spice",
+   "memo": "PO 4503",
+   "lines": [
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": 639159
+    },
+    {
+     "account": "2000 Accounts Payable (A/P)",
+     "amount_cents": -639159
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "date": "2023-12-29",
+   "type": "Invoice",
+   "num": "1072",
+   "name": "Old Port Oyster House",
+   "memo": null,
+   "lines": [
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": 564625
+    },
+    {
+     "account": "4000 Sales",
+     "amount_cents": -564625
+    }
+   ]
+  },
+  {
+   "id": 140,
+   "date": "2023-12-29",
+   "type": "Payment",
+   "num": null,
+   "name": "Eastern Prom Provisions",
+   "memo": "Inv 1069",
+   "lines": [
+    {
+     "account": "1000 Checking",
+     "amount_cents": 875160
+    },
+    {
+     "account": "1200 Accounts Receivable (A/R)",
+     "amount_cents": -875160
+    }
+   ]
+  },
+  {
+   "id": 330,
+   "date": "2023-12-31",
+   "type": "Expense",
+   "num": null,
+   "name": "Summit National Bank",
+   "memo": "Monthly service charge",
+   "lines": [
+    {
+     "account": "6000 Bank Charges",
+     "amount_cents": 1817
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -1817
+    }
+   ]
+  },
+  {
+   "id": 335,
+   "date": "2023-12-31",
+   "type": "Expense",
+   "num": null,
+   "name": "ADP",
+   "memo": "Payroll 12/31/2023",
+   "lines": [
+    {
+     "account": "6120 Wages",
+     "amount_cents": 937658
+    },
+    {
+     "account": "1000 Checking",
+     "amount_cents": -937658
+    }
+   ]
+  },
+  {
+   "id": 336,
+   "date": "2023-12-31",
+   "type": "Journal Entry",
+   "num": "JE-23",
+   "name": null,
+   "memo": "Monthly COGS - December 2023",
+   "lines": [
+    {
+     "account": "5000 Cost of Goods Sold",
+     "amount_cents": 1915612
+    },
+    {
+     "account": "1300 Inventory Asset",
+     "amount_cents": -1915612
+    }
+   ]
+  },
+  {
+   "id": 337,
+   "date": "2023-12-31",
+   "type": "Journal Entry",
+   "num": "JE-24",
+   "name": null,
+   "memo": "Depreciation - equipment",
+   "lines": [
+    {
+     "account": "6050 Depreciation Expense",
+     "amount_cents": 141667
+    },
+    {
+     "account": "1510 Accumulated Depreciation",
+     "amount_cents": -141667
+    }
+   ]
+  }
+ ],
+ "invoices": [
+  {
+   "no": "1001",
+   "date": "2023-01-03",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 1076130,
+   "paid": "2023-01-23",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 123,
+     "rate_cents": 4685,
+     "amount_cents": 576255
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 129,
+     "rate_cents": 3875,
+     "amount_cents": 499875
+    }
+   ]
+  },
+  {
+   "no": "1002",
+   "date": "2023-01-09",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 226440,
+   "paid": "2023-02-08",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 51,
+     "rate_cents": 4440,
+     "amount_cents": 226440
+    }
+   ]
+  },
+  {
+   "no": "1003",
+   "date": "2023-01-10",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 919440,
+   "paid": "2023-01-27",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 94,
+     "rate_cents": 4685,
+     "amount_cents": 440390
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 59,
+     "rate_cents": 4950,
+     "amount_cents": 292050
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 68,
+     "rate_cents": 2750,
+     "amount_cents": 187000
+    }
+   ]
+  },
+  {
+   "no": "1004",
+   "date": "2023-01-12",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 597550,
+   "paid": "2023-02-09",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 74,
+     "rate_cents": 3875,
+     "amount_cents": 286750
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 74,
+     "rate_cents": 4200,
+     "amount_cents": 310800
+    }
+   ]
+  },
+  {
+   "no": "1005",
+   "date": "2023-01-19",
+   "customer": "Pine State Catering",
+   "amount_cents": 967365,
+   "paid": "2023-02-20",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 121,
+     "rate_cents": 4440,
+     "amount_cents": 537240
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 111,
+     "rate_cents": 3875,
+     "amount_cents": 430125
+    }
+   ]
+  },
+  {
+   "no": "1006",
+   "date": "2023-01-24",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 1183415,
+   "paid": "2023-02-09",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 54,
+     "rate_cents": 5400,
+     "amount_cents": 291600
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 77,
+     "rate_cents": 4950,
+     "amount_cents": 381150
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 109,
+     "rate_cents": 4685,
+     "amount_cents": 510665
+    }
+   ]
+  },
+  {
+   "no": "1007",
+   "date": "2023-02-03",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 951530,
+   "paid": "2023-02-19",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 23,
+     "rate_cents": 9600,
+     "amount_cents": 220800
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 85,
+     "rate_cents": 5400,
+     "amount_cents": 459000
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 58,
+     "rate_cents": 4685,
+     "amount_cents": 271730
+    }
+   ]
+  },
+  {
+   "no": "1008",
+   "date": "2023-02-09",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 1693740,
+   "paid": "2023-02-26",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 105,
+     "rate_cents": 5400,
+     "amount_cents": 567000
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 120,
+     "rate_cents": 4200,
+     "amount_cents": 504000
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 107,
+     "rate_cents": 5820,
+     "amount_cents": 622740
+    }
+   ]
+  },
+  {
+   "no": "1009",
+   "date": "2023-02-10",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 410460,
+   "paid": "2023-03-06",
+   "lines": [
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 54,
+     "rate_cents": 2750,
+     "amount_cents": 148500
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 59,
+     "rate_cents": 4440,
+     "amount_cents": 261960
+    }
+   ]
+  },
+  {
+   "no": "1010",
+   "date": "2023-02-14",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 449500,
+   "paid": "2023-03-07",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 116,
+     "rate_cents": 3875,
+     "amount_cents": 449500
+    }
+   ]
+  },
+  {
+   "no": "1011",
+   "date": "2023-02-23",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 1283280,
+   "paid": "2023-03-23",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 112,
+     "rate_cents": 4440,
+     "amount_cents": 497280
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 107,
+     "rate_cents": 4200,
+     "amount_cents": 449400
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 68,
+     "rate_cents": 4950,
+     "amount_cents": 336600
+    }
+   ]
+  },
+  {
+   "no": "1012",
+   "date": "2023-02-28",
+   "customer": "Bayside Bistro",
+   "amount_cents": 1073100,
+   "paid": "2023-03-25",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 51,
+     "rate_cents": 9600,
+     "amount_cents": 489600
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 50,
+     "rate_cents": 4950,
+     "amount_cents": 247500
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 80,
+     "rate_cents": 4200,
+     "amount_cents": 336000
+    }
+   ]
+  },
+  {
+   "no": "1013",
+   "date": "2023-03-10",
+   "customer": "Pine State Catering",
+   "amount_cents": 1441380,
+   "paid": "2023-03-28",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 122,
+     "rate_cents": 4440,
+     "amount_cents": 541680
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 94,
+     "rate_cents": 4200,
+     "amount_cents": 394800
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 102,
+     "rate_cents": 4950,
+     "amount_cents": 504900
+    }
+   ]
+  },
+  {
+   "no": "1014",
+   "date": "2023-03-14",
+   "customer": "Casco Bay Grill",
+   "amount_cents": 842640,
+   "paid": "2023-04-30",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 73,
+     "rate_cents": 5400,
+     "amount_cents": 394200
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 101,
+     "rate_cents": 4440,
+     "amount_cents": 448440
+    }
+   ]
+  },
+  {
+   "no": "1015",
+   "date": "2023-03-15",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 1580985,
+   "paid": "2023-04-15",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 129,
+     "rate_cents": 5400,
+     "amount_cents": 696600
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 81,
+     "rate_cents": 4685,
+     "amount_cents": 379485
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 102,
+     "rate_cents": 4950,
+     "amount_cents": 504900
+    }
+   ]
+  },
+  {
+   "no": "1016",
+   "date": "2023-03-16",
+   "customer": "Bayside Bistro",
+   "amount_cents": 557750,
+   "paid": "2023-04-26",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 25,
+     "rate_cents": 9600,
+     "amount_cents": 240000
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 82,
+     "rate_cents": 3875,
+     "amount_cents": 317750
+    }
+   ]
+  },
+  {
+   "no": "1017",
+   "date": "2023-03-24",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 773800,
+   "paid": "2023-05-16",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 58,
+     "rate_cents": 9600,
+     "amount_cents": 556800
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 56,
+     "rate_cents": 3875,
+     "amount_cents": 217000
+    }
+   ]
+  },
+  {
+   "no": "1018",
+   "date": "2023-03-27",
+   "customer": "Falmouth Farm Stand",
+   "amount_cents": 1667700,
+   "paid": "2023-05-11",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 105,
+     "rate_cents": 4440,
+     "amount_cents": 466200
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 118,
+     "rate_cents": 5400,
+     "amount_cents": 637200
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 114,
+     "rate_cents": 4950,
+     "amount_cents": 564300
+    }
+   ]
+  },
+  {
+   "no": "1019",
+   "date": "2023-04-06",
+   "customer": "Fore Street Market",
+   "amount_cents": 1017840,
+   "paid": "2023-06-02",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 76,
+     "rate_cents": 4440,
+     "amount_cents": 337440
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 126,
+     "rate_cents": 5400,
+     "amount_cents": 680400
+    }
+   ]
+  },
+  {
+   "no": "1020",
+   "date": "2023-04-07",
+   "customer": "Falmouth Farm Stand",
+   "amount_cents": 1047120,
+   "paid": "2023-06-06",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 113,
+     "rate_cents": 4440,
+     "amount_cents": 501720
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 101,
+     "rate_cents": 5400,
+     "amount_cents": 545400
+    }
+   ]
+  },
+  {
+   "no": "1021",
+   "date": "2023-04-11",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 929400,
+   "paid": "2023-05-14",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 76,
+     "rate_cents": 4200,
+     "amount_cents": 319200
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 113,
+     "rate_cents": 5400,
+     "amount_cents": 610200
+    }
+   ]
+  },
+  {
+   "no": "1022",
+   "date": "2023-04-12",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 1138500,
+   "paid": "2023-05-31",
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 60,
+     "rate_cents": 5820,
+     "amount_cents": 349200
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 78,
+     "rate_cents": 4950,
+     "amount_cents": 386100
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 42,
+     "rate_cents": 9600,
+     "amount_cents": 403200
+    }
+   ]
+  },
+  {
+   "no": "1023",
+   "date": "2023-04-25",
+   "customer": "Bayside Bistro",
+   "amount_cents": 1161220,
+   "paid": "2023-05-13",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 103,
+     "rate_cents": 4685,
+     "amount_cents": 482555
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 67,
+     "rate_cents": 3875,
+     "amount_cents": 259625
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 72,
+     "rate_cents": 5820,
+     "amount_cents": 419040
+    }
+   ]
+  },
+  {
+   "no": "1024",
+   "date": "2023-04-26",
+   "customer": "Bayside Bistro",
+   "amount_cents": 669900,
+   "paid": "2023-05-28",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 67,
+     "rate_cents": 4950,
+     "amount_cents": 331650
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 123,
+     "rate_cents": 2750,
+     "amount_cents": 338250
+    }
+   ]
+  },
+  {
+   "no": "1025",
+   "date": "2023-05-04",
+   "customer": "Bayside Bistro",
+   "amount_cents": 317750,
+   "paid": "2023-05-29",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 82,
+     "rate_cents": 3875,
+     "amount_cents": 317750
+    }
+   ]
+  },
+  {
+   "no": "1026",
+   "date": "2023-05-05",
+   "customer": "Commercial St Smokehouse",
+   "amount_cents": 709145,
+   "paid": "2023-07-02",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 69,
+     "rate_cents": 3875,
+     "amount_cents": 267375
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 58,
+     "rate_cents": 4440,
+     "amount_cents": 257520
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 67,
+     "rate_cents": 2750,
+     "amount_cents": 184250
+    }
+   ]
+  },
+  {
+   "no": "1027",
+   "date": "2023-05-11",
+   "customer": "Bayside Bistro",
+   "amount_cents": 1111595,
+   "paid": "2023-07-04",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 123,
+     "rate_cents": 4200,
+     "amount_cents": 516600
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 127,
+     "rate_cents": 4685,
+     "amount_cents": 594995
+    }
+   ]
+  },
+  {
+   "no": "1028",
+   "date": "2023-05-16",
+   "customer": "Pine State Catering",
+   "amount_cents": 1146760,
+   "paid": "2023-06-28",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 44,
+     "rate_cents": 9600,
+     "amount_cents": 422400
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 56,
+     "rate_cents": 2750,
+     "amount_cents": 154000
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 98,
+     "rate_cents": 5820,
+     "amount_cents": 570360
+    }
+   ]
+  },
+  {
+   "no": "1029",
+   "date": "2023-05-24",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 567060,
+   "paid": "2023-07-12",
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 57,
+     "rate_cents": 5820,
+     "amount_cents": 331740
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 53,
+     "rate_cents": 4440,
+     "amount_cents": 235320
+    }
+   ]
+  },
+  {
+   "no": "1030",
+   "date": "2023-05-25",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 754405,
+   "paid": "2023-06-09",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 87,
+     "rate_cents": 4440,
+     "amount_cents": 386280
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 95,
+     "rate_cents": 3875,
+     "amount_cents": 368125
+    }
+   ]
+  },
+  {
+   "no": "1031",
+   "date": "2023-06-05",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 841270,
+   "paid": "2023-07-04",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 102,
+     "rate_cents": 5400,
+     "amount_cents": 550800
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 62,
+     "rate_cents": 4685,
+     "amount_cents": 290470
+    }
+   ]
+  },
+  {
+   "no": "1032",
+   "date": "2023-06-06",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 1453200,
+   "paid": "2023-07-29",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 98,
+     "rate_cents": 4200,
+     "amount_cents": 411600
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 41,
+     "rate_cents": 9600,
+     "amount_cents": 393600
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 120,
+     "rate_cents": 5400,
+     "amount_cents": 648000
+    }
+   ]
+  },
+  {
+   "no": "1033",
+   "date": "2023-06-12",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 1291690,
+   "paid": "2023-07-20",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 116,
+     "rate_cents": 3875,
+     "amount_cents": 449500
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 95,
+     "rate_cents": 2750,
+     "amount_cents": 261250
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 124,
+     "rate_cents": 4685,
+     "amount_cents": 580940
+    }
+   ]
+  },
+  {
+   "no": "1034",
+   "date": "2023-06-16",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 1390480,
+   "paid": "2023-07-02",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 128,
+     "rate_cents": 4685,
+     "amount_cents": 599680
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 68,
+     "rate_cents": 4440,
+     "amount_cents": 301920
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 84,
+     "rate_cents": 5820,
+     "amount_cents": 488880
+    }
+   ]
+  },
+  {
+   "no": "1035",
+   "date": "2023-06-22",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 869900,
+   "paid": "2023-08-07",
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 55,
+     "rate_cents": 5820,
+     "amount_cents": 320100
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 89,
+     "rate_cents": 4200,
+     "amount_cents": 373800
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 64,
+     "rate_cents": 2750,
+     "amount_cents": 176000
+    }
+   ]
+  },
+  {
+   "no": "1036",
+   "date": "2023-06-30",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 974520,
+   "paid": "2023-08-15",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 72,
+     "rate_cents": 4685,
+     "amount_cents": 337320
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 118,
+     "rate_cents": 5400,
+     "amount_cents": 637200
+    }
+   ]
+  },
+  {
+   "no": "1037",
+   "date": "2023-07-04",
+   "customer": "Falmouth Farm Stand",
+   "amount_cents": 1391400,
+   "paid": "2023-08-13",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 118,
+     "rate_cents": 4200,
+     "amount_cents": 495600
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 93,
+     "rate_cents": 5400,
+     "amount_cents": 502200
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 41,
+     "rate_cents": 9600,
+     "amount_cents": 393600
+    }
+   ]
+  },
+  {
+   "no": "1038",
+   "date": "2023-07-06",
+   "customer": "Deering Oaks Cafe",
+   "amount_cents": 1350175,
+   "paid": "2023-07-24",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 32,
+     "rate_cents": 9600,
+     "amount_cents": 307200
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 107,
+     "rate_cents": 4685,
+     "amount_cents": 501295
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 122,
+     "rate_cents": 4440,
+     "amount_cents": 541680
+    }
+   ]
+  },
+  {
+   "no": "1039",
+   "date": "2023-07-07",
+   "customer": "Casco Bay Grill",
+   "amount_cents": 283250,
+   "paid": "2023-08-22",
+   "lines": [
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 103,
+     "rate_cents": 2750,
+     "amount_cents": 283250
+    }
+   ]
+  },
+  {
+   "no": "1040",
+   "date": "2023-07-13",
+   "customer": "Pine State Catering",
+   "amount_cents": 909250,
+   "paid": "2023-08-30",
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 87,
+     "rate_cents": 5820,
+     "amount_cents": 506340
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 86,
+     "rate_cents": 4685,
+     "amount_cents": 402910
+    }
+   ]
+  },
+  {
+   "no": "1041",
+   "date": "2023-07-20",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 978325,
+   "paid": "2023-08-15",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 61,
+     "rate_cents": 4950,
+     "amount_cents": 301950
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 67,
+     "rate_cents": 2750,
+     "amount_cents": 184250
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 127,
+     "rate_cents": 3875,
+     "amount_cents": 492125
+    }
+   ]
+  },
+  {
+   "no": "1042",
+   "date": "2023-07-27",
+   "customer": "Pine State Catering",
+   "amount_cents": 1204020,
+   "paid": "2023-08-27",
+   "lines": [
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 114,
+     "rate_cents": 2750,
+     "amount_cents": 313500
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 98,
+     "rate_cents": 4440,
+     "amount_cents": 435120
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 92,
+     "rate_cents": 4950,
+     "amount_cents": 455400
+    }
+   ]
+  },
+  {
+   "no": "1043",
+   "date": "2023-08-02",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 1232675,
+   "paid": "2023-09-05",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 108,
+     "rate_cents": 4950,
+     "amount_cents": 534600
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 95,
+     "rate_cents": 4685,
+     "amount_cents": 445075
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 92,
+     "rate_cents": 2750,
+     "amount_cents": 253000
+    }
+   ]
+  },
+  {
+   "no": "1044",
+   "date": "2023-08-04",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 1353120,
+   "paid": "2023-08-20",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 124,
+     "rate_cents": 4950,
+     "amount_cents": 613800
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 66,
+     "rate_cents": 5820,
+     "amount_cents": 384120
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 37,
+     "rate_cents": 9600,
+     "amount_cents": 355200
+    }
+   ]
+  },
+  {
+   "no": "1045",
+   "date": "2023-08-08",
+   "customer": "Casco Bay Grill",
+   "amount_cents": 317750,
+   "paid": "2023-09-18",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 82,
+     "rate_cents": 3875,
+     "amount_cents": 317750
+    }
+   ]
+  },
+  {
+   "no": "1046",
+   "date": "2023-08-11",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 1093285,
+   "paid": "2023-09-20",
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 113,
+     "rate_cents": 4685,
+     "amount_cents": 529405
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 127,
+     "rate_cents": 4440,
+     "amount_cents": 563880
+    }
+   ]
+  },
+  {
+   "no": "1047",
+   "date": "2023-08-23",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 1036150,
+   "paid": "2023-10-21",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 71,
+     "rate_cents": 4950,
+     "amount_cents": 351450
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 110,
+     "rate_cents": 2750,
+     "amount_cents": 302500
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 91,
+     "rate_cents": 4200,
+     "amount_cents": 382200
+    }
+   ]
+  },
+  {
+   "no": "1048",
+   "date": "2023-08-24",
+   "customer": "Falmouth Farm Stand",
+   "amount_cents": 539550,
+   "paid": "2023-10-22",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 109,
+     "rate_cents": 4950,
+     "amount_cents": 539550
+    }
+   ]
+  },
+  {
+   "no": "1049",
+   "date": "2023-09-04",
+   "customer": "Casco Bay Grill",
+   "amount_cents": 837600,
+   "paid": "2023-10-04",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 92,
+     "rate_cents": 4200,
+     "amount_cents": 386400
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 47,
+     "rate_cents": 9600,
+     "amount_cents": 451200
+    }
+   ]
+  },
+  {
+   "no": "1050",
+   "date": "2023-09-08",
+   "customer": "Fore Street Market",
+   "amount_cents": 1322100,
+   "paid": "2023-10-25",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 25,
+     "rate_cents": 9600,
+     "amount_cents": 240000
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 130,
+     "rate_cents": 5820,
+     "amount_cents": 756600
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 84,
+     "rate_cents": 3875,
+     "amount_cents": 325500
+    }
+   ]
+  },
+  {
+   "no": "1051",
+   "date": "2023-09-12",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 1136485,
+   "paid": "2023-10-19",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 75,
+     "rate_cents": 5400,
+     "amount_cents": 405000
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 81,
+     "rate_cents": 4685,
+     "amount_cents": 379485
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 128,
+     "rate_cents": 2750,
+     "amount_cents": 352000
+    }
+   ]
+  },
+  {
+   "no": "1052",
+   "date": "2023-09-14",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 807000,
+   "paid": "2023-11-05",
+   "lines": [
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 49,
+     "rate_cents": 9600,
+     "amount_cents": 470400
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 68,
+     "rate_cents": 4950,
+     "amount_cents": 336600
+    }
+   ]
+  },
+  {
+   "no": "1053",
+   "date": "2023-09-21",
+   "customer": "Deering Oaks Cafe",
+   "amount_cents": 601000,
+   "paid": "2023-11-15",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 82,
+     "rate_cents": 3875,
+     "amount_cents": 317750
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 103,
+     "rate_cents": 2750,
+     "amount_cents": 283250
+    }
+   ]
+  },
+  {
+   "no": "1054",
+   "date": "2023-09-29",
+   "customer": "Fore Street Market",
+   "amount_cents": 762850,
+   "paid": "2023-10-27",
+   "lines": [
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 92,
+     "rate_cents": 2750,
+     "amount_cents": 253000
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 103,
+     "rate_cents": 4950,
+     "amount_cents": 509850
+    }
+   ]
+  },
+  {
+   "no": "1055",
+   "date": "2023-10-18",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 1329650,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 79,
+     "rate_cents": 2750,
+     "amount_cents": 217250
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 108,
+     "rate_cents": 4200,
+     "amount_cents": 453600
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 122,
+     "rate_cents": 5400,
+     "amount_cents": 658800
+    }
+   ]
+  },
+  {
+   "no": "1056",
+   "date": "2023-10-20",
+   "customer": "Casco Bay Grill",
+   "amount_cents": 1248095,
+   "paid": "2023-11-19",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 117,
+     "rate_cents": 3875,
+     "amount_cents": 453375
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 112,
+     "rate_cents": 4685,
+     "amount_cents": 524720
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 50,
+     "rate_cents": 5400,
+     "amount_cents": 270000
+    }
+   ]
+  },
+  {
+   "no": "1057",
+   "date": "2023-10-23",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 1166400,
+   "paid": "2023-11-30",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 120,
+     "rate_cents": 4950,
+     "amount_cents": 594000
+    },
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 106,
+     "rate_cents": 5400,
+     "amount_cents": 572400
+    }
+   ]
+  },
+  {
+   "no": "1058",
+   "date": "2023-10-26",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 1588770,
+   "paid": "2023-11-14",
+   "lines": [
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 126,
+     "rate_cents": 4950,
+     "amount_cents": 623700
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 116,
+     "rate_cents": 4200,
+     "amount_cents": 487200
+    },
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 102,
+     "rate_cents": 4685,
+     "amount_cents": 477870
+    }
+   ]
+  },
+  {
+   "no": "1059",
+   "date": "2023-10-27",
+   "customer": "Deering Oaks Cafe",
+   "amount_cents": 286200,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 53,
+     "rate_cents": 5400,
+     "amount_cents": 286200
+    }
+   ]
+  },
+  {
+   "no": "1060",
+   "date": "2023-10-30",
+   "customer": "Commercial St Smokehouse",
+   "amount_cents": 1174920,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 116,
+     "rate_cents": 5820,
+     "amount_cents": 675120
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 55,
+     "rate_cents": 4200,
+     "amount_cents": 231000
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 28,
+     "rate_cents": 9600,
+     "amount_cents": 268800
+    }
+   ]
+  },
+  {
+   "no": "1061",
+   "date": "2023-11-01",
+   "customer": "Munjoy Hill Deli",
+   "amount_cents": 1125840,
+   "paid": "2023-11-16",
+   "lines": [
+    {
+     "item": "Dill Spears 12x32oz (case)",
+     "qty": 57,
+     "rate_cents": 5400,
+     "amount_cents": 307800
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 125,
+     "rate_cents": 4200,
+     "amount_cents": 525000
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 66,
+     "rate_cents": 4440,
+     "amount_cents": 293040
+    }
+   ]
+  },
+  {
+   "no": "1062",
+   "date": "2023-11-10",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 437875,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 113,
+     "rate_cents": 3875,
+     "amount_cents": 437875
+    }
+   ]
+  },
+  {
+   "no": "1063",
+   "date": "2023-11-20",
+   "customer": "Deering Oaks Cafe",
+   "amount_cents": 1182240,
+   "paid": "2023-12-05",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 96,
+     "rate_cents": 4200,
+     "amount_cents": 403200
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 46,
+     "rate_cents": 9600,
+     "amount_cents": 441600
+    },
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 76,
+     "rate_cents": 4440,
+     "amount_cents": 337440
+    }
+   ]
+  },
+  {
+   "no": "1064",
+   "date": "2023-11-24",
+   "customer": "Harbor Fish Market LLC",
+   "amount_cents": 418500,
+   "paid": "2023-12-21",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 108,
+     "rate_cents": 3875,
+     "amount_cents": 418500
+    }
+   ]
+  },
+  {
+   "no": "1065",
+   "date": "2023-11-27",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 675120,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 116,
+     "rate_cents": 5820,
+     "amount_cents": 675120
+    }
+   ]
+  },
+  {
+   "no": "1066",
+   "date": "2023-11-29",
+   "customer": "Deering Oaks Cafe",
+   "amount_cents": 1138120,
+   "paid": "2023-12-25",
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 98,
+     "rate_cents": 4440,
+     "amount_cents": 435120
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 116,
+     "rate_cents": 2750,
+     "amount_cents": 319000
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 40,
+     "rate_cents": 9600,
+     "amount_cents": 384000
+    }
+   ]
+  },
+  {
+   "no": "1067",
+   "date": "2023-12-01",
+   "customer": "Commercial St Smokehouse",
+   "amount_cents": 1325135,
+   "paid": "2023-12-23",
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 121,
+     "rate_cents": 3875,
+     "amount_cents": 468875
+    },
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 75,
+     "rate_cents": 4200,
+     "amount_cents": 315000
+    },
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 93,
+     "rate_cents": 5820,
+     "amount_cents": 541260
+    }
+   ]
+  },
+  {
+   "no": "1068",
+   "date": "2023-12-05",
+   "customer": "Commercial St Smokehouse",
+   "amount_cents": 462000,
+   "paid": "2023-12-26",
+   "lines": [
+    {
+     "item": "Bread & Butter Chips 12x16oz (case)",
+     "qty": 110,
+     "rate_cents": 4200,
+     "amount_cents": 462000
+    }
+   ]
+  },
+  {
+   "no": "1069",
+   "date": "2023-12-07",
+   "customer": "Eastern Prom Provisions",
+   "amount_cents": 875160,
+   "paid": "2023-12-29",
+   "lines": [
+    {
+     "item": "Wild Blueberry Preserves 12x10oz (case)",
+     "qty": 58,
+     "rate_cents": 5820,
+     "amount_cents": 337560
+    },
+    {
+     "item": "Half-Sour Pickles 5 gal pail",
+     "qty": 56,
+     "rate_cents": 9600,
+     "amount_cents": 537600
+    }
+   ]
+  },
+  {
+   "no": "1070",
+   "date": "2023-12-26",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 741400,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Pickled Beets 12x16oz (case)",
+     "qty": 110,
+     "rate_cents": 4440,
+     "amount_cents": 488400
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 92,
+     "rate_cents": 2750,
+     "amount_cents": 253000
+    }
+   ]
+  },
+  {
+   "no": "1071",
+   "date": "2023-12-28",
+   "customer": "Back Cove Kitchen",
+   "amount_cents": 1219375,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Dilly Beans 12x16oz (case)",
+     "qty": 80,
+     "rate_cents": 4685,
+     "amount_cents": 374800
+    },
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 57,
+     "rate_cents": 3875,
+     "amount_cents": 220875
+    },
+    {
+     "item": "Spicy Garlic Dills 12x24oz (case)",
+     "qty": 126,
+     "rate_cents": 4950,
+     "amount_cents": 623700
+    }
+   ]
+  },
+  {
+   "no": "1072",
+   "date": "2023-12-29",
+   "customer": "Old Port Oyster House",
+   "amount_cents": 564625,
+   "paid": null,
+   "lines": [
+    {
+     "item": "Pickled Red Onions 12x16oz (case)",
+     "qty": 79,
+     "rate_cents": 3875,
+     "amount_cents": 306125
+    },
+    {
+     "item": "Bulk Dill Brine 5 gal pail",
+     "qty": 94,
+     "rate_cents": 2750,
+     "amount_cents": 258500
+    }
+   ]
+  }
+ ],
+ "credit_memo": {
+  "no": "CM-1050",
+  "date": "2023-06-14",
+  "customer": "Bayside Bistro",
+  "amount_cents": -45000
+ },
+ "bills": [
+  {
+   "num": "INV-7317",
+   "date": "2023-01-05",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 835179,
+   "paid": "2023-02-10"
+  },
+  {
+   "num": "INV-9605",
+   "date": "2023-01-13",
+   "vendor": "Maine Brine & Spice",
+   "amount_cents": 655555,
+   "paid": "2023-02-11"
+  },
+  {
+   "num": "INV-8011",
+   "date": "2023-01-17",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 890006,
+   "paid": "2023-01-27"
+  },
+  {
+   "num": "INV-8578",
+   "date": "2023-02-07",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 796234,
+   "paid": "2023-02-24"
+  },
+  {
+   "num": "INV-8214",
+   "date": "2023-02-13",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 733138,
+   "paid": "2023-03-04"
+  },
+  {
+   "num": "INV-9114",
+   "date": "2023-02-14",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 739429,
+   "paid": "2023-03-26"
+  },
+  {
+   "num": "INV-7644",
+   "date": "2023-03-07",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 662086,
+   "paid": "2023-04-12"
+  },
+  {
+   "num": "INV-9863",
+   "date": "2023-03-13",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 654284,
+   "paid": "2023-04-02"
+  },
+  {
+   "num": "INV-9463",
+   "date": "2023-03-27",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 686269,
+   "paid": "2023-04-24"
+  },
+  {
+   "num": "INV-8884",
+   "date": "2023-04-07",
+   "vendor": "Downeast Label & Print",
+   "amount_cents": 819672,
+   "paid": "2023-04-25"
+  },
+  {
+   "num": "INV-8401",
+   "date": "2023-04-10",
+   "vendor": "Maine Brine & Spice",
+   "amount_cents": 723468,
+   "paid": "2023-05-19"
+  },
+  {
+   "num": "INV-7503",
+   "date": "2023-04-24",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 772085,
+   "paid": "2023-05-27"
+  },
+  {
+   "num": "INV-7218",
+   "date": "2023-05-01",
+   "vendor": "Kennebec Cucumber Farms",
+   "amount_cents": 739639,
+   "paid": "2023-05-13"
+  },
+  {
+   "num": "INV-9650",
+   "date": "2023-05-02",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 835550,
+   "paid": "2023-05-14"
+  },
+  {
+   "num": "INV-7012",
+   "date": "2023-05-09",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 592726,
+   "paid": "2023-06-01"
+  },
+  {
+   "num": "INV-8644",
+   "date": "2023-06-07",
+   "vendor": "Kennebec Cucumber Farms",
+   "amount_cents": 851052,
+   "paid": "2023-06-30"
+  },
+  {
+   "num": "INV-7551",
+   "date": "2023-06-14",
+   "vendor": "Downeast Label & Print",
+   "amount_cents": 754174,
+   "paid": "2023-07-15"
+  },
+  {
+   "num": "INV-8232",
+   "date": "2023-06-28",
+   "vendor": "Downeast Label & Print",
+   "amount_cents": 755538,
+   "paid": "2023-07-16"
+  },
+  {
+   "num": "INV-7002",
+   "date": "2023-07-05",
+   "vendor": "Kennebec Cucumber Farms",
+   "amount_cents": 666525,
+   "paid": "2023-08-13"
+  },
+  {
+   "num": "INV-7162",
+   "date": "2023-07-17",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 651531,
+   "paid": "2023-07-29"
+  },
+  {
+   "num": "INV-8126",
+   "date": "2023-07-27",
+   "vendor": "Kennebec Cucumber Farms",
+   "amount_cents": 565046,
+   "paid": "2023-08-11"
+  },
+  {
+   "num": "INV-8447",
+   "date": "2023-08-01",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 852880,
+   "paid": "2023-08-23"
+  },
+  {
+   "num": "INV-7028",
+   "date": "2023-08-15",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 651884,
+   "paid": "2023-09-10"
+  },
+  {
+   "num": "INV-7795",
+   "date": "2023-08-18",
+   "vendor": "Downeast Label & Print",
+   "amount_cents": 535783,
+   "paid": "2023-09-02"
+  },
+  {
+   "num": "INV-9735",
+   "date": "2023-09-08",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 663511,
+   "paid": "2023-10-18"
+  },
+  {
+   "num": "INV-9241",
+   "date": "2023-09-15",
+   "vendor": "Atlantic Produce Supply",
+   "amount_cents": 733205,
+   "paid": "2023-10-16"
+  },
+  {
+   "num": "INV-8460",
+   "date": "2023-09-19",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 630292,
+   "paid": "2023-10-27"
+  },
+  {
+   "num": "INV-9125",
+   "date": "2023-10-03",
+   "vendor": "Maine Brine & Spice",
+   "amount_cents": 807329,
+   "paid": "2023-10-24"
+  },
+  {
+   "num": "INV-7355",
+   "date": "2023-10-05",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 767509,
+   "paid": "2023-10-15"
+  },
+  {
+   "num": "INV-7093",
+   "date": "2023-10-20",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 794461,
+   "paid": "2023-11-12"
+  },
+  {
+   "num": "INV-7234",
+   "date": "2023-11-17",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 682142,
+   "paid": "2023-12-13"
+  },
+  {
+   "num": "INV-7082",
+   "date": "2023-11-21",
+   "vendor": "Kennebec Cucumber Farms",
+   "amount_cents": 532358,
+   "paid": "2023-12-12"
+  },
+  {
+   "num": "INV-8407",
+   "date": "2023-11-23",
+   "vendor": "Coastal Packaging Co.",
+   "amount_cents": 687837,
+   "paid": "2023-12-08"
+  },
+  {
+   "num": "INV-7913",
+   "date": "2023-12-12",
+   "vendor": "Downeast Label & Print",
+   "amount_cents": 561205,
+   "paid": null
+  },
+  {
+   "num": "INV-7419",
+   "date": "2023-12-25",
+   "vendor": "Northeast Glass Jar Co.",
+   "amount_cents": 616944,
+   "paid": null
+  },
+  {
+   "num": "INV-7148",
+   "date": "2023-12-28",
+   "vendor": "Maine Brine & Spice",
+   "amount_cents": 639159,
+   "paid": null
+  }
+ ]
+}

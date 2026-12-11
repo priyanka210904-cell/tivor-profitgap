@@ -1,0 +1,187 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "foots": [],
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-yearly-bank-statement-xlsx-A",
+    "format_fingerprint": {
+      "producer": "Yearly bank statement workbook: an 'FY<yyyy>-<yy> Bank Statement' sheet with Date, Particulars, Voucher Type, Voucher No, Debit, Credit, Balance and reference columns (0 printed in the unused side), opening and closing balance rows, and a 'Year Summary' sheet of Field/Value pairs",
+      "doc_type": "bank_statement",
+      "header_regex": "^Date,Particulars,Voucher Type,Voucher No,Debit,Credit,Balance,Transaction Reference"
+    },
+    "regions": [
+      {
+        "id": "statement",
+        "header_row_regex": "^Date,Particulars,Voucher Type,Voucher No,Debit,Credit,Balance"
+      },
+      {
+        "id": "year_summary",
+        "header_row_regex": "^Field,Value$",
+        "kind": "skip"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "YYYY-MM-DD"
+      },
+      "description": {
+        "col": 2
+      },
+      "check_number": {
+        "col": 4
+      },
+      "debit": {
+        "col": 5
+      },
+      "credit": {
+        "col": 6
+      },
+      "balance": {
+        "col": 7
+      }
+    },
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "date_regex": "^(?!\\d{4}-\\d{2}-\\d{2}$)"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Opening Balance$"
+      },
+      "closing_balance": {
+        "label_regex": "^Closing Balance$"
+      }
+    }
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "dr_cr_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "foots": [],
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-yearly-bank-statement-xlsx-B",
+    "format_fingerprint": {
+      "producer": "Yearly bank statement workbook: an 'FY<yyyy>-<yy> Bank Statement' sheet with Date, Particulars, Voucher Type, Voucher No, Debit, Credit, Balance and reference columns (0 printed in the unused side), opening and closing balance rows, and a 'Year Summary' sheet of Field/Value pairs",
+      "doc_type": "bank_statement",
+      "header_regex": "Debit.*Credit.*Balance"
+    },
+    "regions": [
+      {
+        "id": "statement",
+        "header_row_regex": "(?i)^date,particulars,"
+      },
+      {
+        "id": "year_summary",
+        "header_row_regex": "(?i)^field,value$",
+        "kind": "skip"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "(?i)^date$"
+        },
+        "format": "YYYY-MM-DD"
+      },
+      "description": {
+        "col": {
+          "header_regex": "(?i)^particulars$"
+        }
+      },
+      "check_number": {
+        "col": {
+          "header_regex": "(?i)^voucher no$"
+        }
+      },
+      "debit": {
+        "col": {
+          "header_regex": "(?i)^debit$"
+        }
+      },
+      "credit": {
+        "col": {
+          "header_regex": "(?i)^credit$"
+        }
+      },
+      "balance": {
+        "col": {
+          "header_regex": "(?i)^balance$"
+        }
+      }
+    },
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)^opening",
+        "take": "right"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)^closing",
+        "take": "right"
+      }
+    }
+  }
+}

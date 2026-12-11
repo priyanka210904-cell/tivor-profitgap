@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tivor:schema:ai/defs/proof_item.v1",
+  "title": "A proof item (04 §6.7a): the evidence shape of the recommendation block, kinds file_locator | metric only",
+  "description": "The AI cites the place only; code fills printed_value and confirmed (04 §6.8 rule 1). One unconfirmable item rejects the submission with EVIDENCE_UNCONFIRMED.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "ref"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "file_locator",
+        "metric"
+      ]
+    },
+    "ref": {
+      "description": "file_locator: a locator object (04 §6.2); metric: '<metric_id>@<period_id>'.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "pdf",
+                "xlsx",
+                "csv",
+                "docx",
+                "xml"
+              ]
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bbox": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^-?\\d{1,6}(\\.\\d{1,4})?$"
+              }
+            },
+            "sheet": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "cell": {
+              "type": "string",
+              "pattern": "^[A-Z]{1,3}\\d{1,7}$"
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "field": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "part": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "path": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "xpath": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      ]
+    }
+  }
+}

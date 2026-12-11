@@ -1,0 +1,8 @@
+{
+  "doc": "fx_profit_and_loss.xlsx",
+  "checks": [
+    "section_totals"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

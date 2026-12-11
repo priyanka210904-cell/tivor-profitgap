@@ -1,0 +1,115 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-bs-xlsx-A",
+ "version": 1,
+ "format": "xlsx",
+ "doc_type": "balance_sheet",
+ "format_fingerprint": {
+  "producer": "QuickBooks balance sheet (G-US synthetic)",
+  "doc_type": "balance_sheet",
+  "header_regex": "^,Total$"
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "label": {
+   "col": 1
+  },
+  "amount": {
+   "col": 2
+  }
+ },
+ "context": [
+  {
+   "field": "section",
+   "value": "assets",
+   "when": {
+    "label_regex": "^ASSETS$"
+   }
+  },
+  {
+   "field": "section",
+   "value": "liabilities",
+   "when": {
+    "label_regex": "^LIABILITIES$"
+   }
+  },
+  {
+   "field": "section",
+   "value": "equity",
+   "when": {
+    "label_regex": "^EQUITY$"
+   }
+  }
+ ],
+ "control_rows": [
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total Assets$"
+   },
+   "fields": {
+    "total_assets": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total Liabilities$"
+   },
+   "fields": {
+    "total_liabilities": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^Total Equity$"
+   },
+   "fields": {
+    "total_equity": "amount"
+   },
+   "foots": "rollup"
+  },
+  {
+   "name": "totals",
+   "when": {
+    "label_regex": "^TOTAL LIABILITIES AND EQUITY$"
+   },
+   "fields": {
+    "total_liabilities_and_equity": "amount"
+   },
+   "foots": "rollup"
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "field": "amount",
+    "op": "empty"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "regions": [
+  {
+   "id": "table",
+   "where": {
+    "sheet": "Balance Sheet",
+    "range": "used"
+   }
+  }
+ ]
+}

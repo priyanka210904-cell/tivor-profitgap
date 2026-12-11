@@ -1,0 +1,710 @@
+{
+ "doc": "tea_check_register_FY2023_X.pdf",
+ "status": "extracted",
+ "doc_type": "payment_register",
+ "scale_printed": "units",
+ "records": [
+  {
+   "payee": "XEBEC",
+   "date": "2022-10-11",
+   "amount_cents": 209500,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/11/22"
+   }
+  },
+  {
+   "payee": "XEBEC",
+   "date": "2022-11-17",
+   "amount_cents": 24500,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/17/22"
+   }
+  },
+  {
+   "payee": "XENIA DINORA MONDRAGON",
+   "date": "2023-08-21",
+   "amount_cents": 85643,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "08/21/23"
+   }
+  },
+  {
+   "payee": "XENIA DINORA MONDRAGON",
+   "date": "2023-08-22",
+   "amount_cents": 76635,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "08/22/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-12",
+   "amount_cents": 74142,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/12/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-13",
+   "amount_cents": 18437,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/13/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-15",
+   "amount_cents": 233519,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/15/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-16",
+   "amount_cents": 142362,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/16/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-22",
+   "amount_cents": 4674,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/22/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-26",
+   "amount_cents": 414887,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/26/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-09-27",
+   "amount_cents": 33317,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "09/27/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-10-03",
+   "amount_cents": 18437,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/03/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-10-05",
+   "amount_cents": 18437,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/05/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-10-24",
+   "amount_cents": 82652,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/24/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-10-25",
+   "amount_cents": 125709,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/25/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-10-28",
+   "amount_cents": 41283,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "10/28/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-01",
+   "amount_cents": 414657,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/01/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-02",
+   "amount_cents": 173823,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/02/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-07",
+   "amount_cents": 79563,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/07/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-21",
+   "amount_cents": 666086,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/21/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-22",
+   "amount_cents": 242726,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/22/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-11-29",
+   "amount_cents": 21349,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "11/29/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-12-12",
+   "amount_cents": 488787,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "12/12/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-12-13",
+   "amount_cents": 287545,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "12/13/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2022-12-15",
+   "amount_cents": 102421,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "12/15/22"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-13",
+   "amount_cents": 24673,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/13/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-19",
+   "amount_cents": 47233,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/19/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-20",
+   "amount_cents": 400136,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/20/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-23",
+   "amount_cents": 89762,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/23/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-24",
+   "amount_cents": 27787,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/24/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-25",
+   "amount_cents": 16720,
+   "reference": null,
+   "other": {
+    "page": 1,
+    "date_printed": "01/25/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-01-26",
+   "amount_cents": 367395,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "01/26/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-02-02",
+   "amount_cents": 16902,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "02/02/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-02-07",
+   "amount_cents": 839423,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "02/07/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-02-08",
+   "amount_cents": 28063,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "02/08/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-02-13",
+   "amount_cents": 39941,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "02/13/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-02-17",
+   "amount_cents": 27787,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "02/17/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-03",
+   "amount_cents": 16547,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/03/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-13",
+   "amount_cents": 11390,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/13/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-16",
+   "amount_cents": 331547,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/16/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-17",
+   "amount_cents": 157240,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/17/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-20",
+   "amount_cents": 33851,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/20/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-23",
+   "amount_cents": 17021,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/23/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-03-27",
+   "amount_cents": 477021,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "03/27/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-04-06",
+   "amount_cents": 158561,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "04/06/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-04-07",
+   "amount_cents": 247574,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "04/07/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-04-14",
+   "amount_cents": 395834,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "04/14/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-04-17",
+   "amount_cents": 16547,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "04/17/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-04-26",
+   "amount_cents": 82652,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "04/26/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-05-08",
+   "amount_cents": 1058389,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "05/08/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-05-31",
+   "amount_cents": 33609,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "05/31/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-06-12",
+   "amount_cents": 88309,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "06/12/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-06-13",
+   "amount_cents": 790222,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "06/13/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-06-15",
+   "amount_cents": 34760,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "06/15/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-07-18",
+   "amount_cents": 470350,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "07/18/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-07-20",
+   "amount_cents": 489435,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "07/20/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-07-21",
+   "amount_cents": 16547,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "07/21/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-08-07",
+   "amount_cents": 521913,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "08/07/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-08-09",
+   "amount_cents": 423174,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "08/09/23"
+   }
+  },
+  {
+   "payee": "XEROX CORPORATION",
+   "date": "2023-08-22",
+   "amount_cents": 17131,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "08/22/23"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2022-10-20",
+   "amount_cents": 23682,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "10/20/22"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2022-10-28",
+   "amount_cents": 16505,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "10/28/22"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2022-11-09",
+   "amount_cents": 15600,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "11/09/22"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2022-11-28",
+   "amount_cents": 68298,
+   "reference": null,
+   "other": {
+    "page": 2,
+    "date_printed": "11/28/22"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2023-01-04",
+   "amount_cents": 96979,
+   "reference": null,
+   "other": {
+    "page": 3,
+    "date_printed": "01/04/23"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2023-01-05",
+   "amount_cents": 26961,
+   "reference": null,
+   "other": {
+    "page": 3,
+    "date_printed": "01/05/23"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2023-03-02",
+   "amount_cents": 53745,
+   "reference": null,
+   "other": {
+    "page": 3,
+    "date_printed": "03/02/23"
+   }
+  },
+  {
+   "payee": "XOCHITL A ROCHA",
+   "date": "2023-03-07",
+   "amount_cents": 42228,
+   "reference": null,
+   "other": {
+    "page": 3,
+    "date_printed": "03/07/23"
+   }
+  }
+ ],
+ "controls": {
+  "per_payee_totals": {
+   "XEBEC": 234000,
+   "XENIA DINORA MONDRAGON": 162278,
+   "XEROX CORPORATION": 11500259,
+   "XOCHITL A ROCHA": 343998
+  }
+ },
+ "flags": [
+  {
+   "code": "no_grand_total",
+   "detail": "Document prints only per-payee totals; no grand total. Sum of lines = 12240535 cents (computed, not printed)."
+  },
+  {
+   "code": "no_reference",
+   "detail": "No check/warrant number column printed; reference null for all lines."
+  },
+  {
+   "code": "date_century_assumed",
+   "detail": "Dates printed MM/DD/YY; century 20xx assumed (FY2023)."
+  }
+ ]
+}

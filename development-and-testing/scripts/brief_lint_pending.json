@@ -1,0 +1,4 @@
+{
+ "_about": "Known section-[6] mismatches in served briefs, pending the owner's approval of the fixing drafts (CLAUDE.md §9.2 item 96; PROGRESS D131; Task E2b). brief_lint reports a problem listed here as 'pending' instead of failing, only for that brief and that exact problem text; any other problem still fails. Remove an entry when the owner approves its draft and the server posts it, or declines it.",
+ "pending": []
+}

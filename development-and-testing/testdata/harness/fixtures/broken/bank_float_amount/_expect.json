@@ -1,0 +1,8 @@
+{
+  "doc": "fx_bank_rows.docx",
+  "checks": [
+    "schema_valid"
+  ],
+  "crosscheck": [],
+  "exact": false
+}

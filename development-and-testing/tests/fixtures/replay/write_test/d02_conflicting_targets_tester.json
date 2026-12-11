@@ -1,0 +1,33 @@
+{
+ "_about": "Replayed tester case (Task B3): s9 labels the current figure as an action's target while s1 prints code's target through {{block:target_and_date:A1}}. No code check in the pack refuses it (owner question Q-B3-1, build/notes/step12-owner-decisions.md); write_test@v2 must find it. Pending until the attended run AT-6.9 records the step-12 tester's submission (CLAUDE.md §9.2 items 68, 98).",
+ "id": "d02_conflicting_targets_tester",
+ "what": "The roadmap gives a different target for the same action than section 1 (code's target T-07 says the to-value; the roadmap labels the current figure as the target).",
+ "status": "pending",
+ "waits_for": "AT-6.9",
+ "baseline": "../../playbook/defects/baseline.json",
+ "patches": [
+  {
+   "section": "s9",
+   "old": "The owner chases every invoice past its due date each month.",
+   "new": "The owner chases every invoice past its due date each month, with a target of {{m:days_receivable@FY2025}} for days to get paid by {{tg:T-07.by}}."
+  }
+ ],
+ "claims_add": {
+  "s9": [
+   {
+    "claim_id": "c9",
+    "sentence_ref": "markdown_with_placeholders:2",
+    "cites": [
+     "m:days_receivable@FY2025"
+    ],
+    "tag": "DERIVED"
+   }
+  ]
+ },
+ "expected_finding": {
+  "kind": "unsupported_claim",
+  "severity": "blocking",
+  "checklist_key": "every_sentence_backed"
+ },
+ "tester_submission": null
+}

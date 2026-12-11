@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-06 page-local layout only. Every colour comes from tokens.css variables. */
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .section { margin-top: 32px; }
+
+  .stats4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  .ask { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; min-width: 0; }
+  .ask__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ask__name { font: 600 15px/22px var(--font-sans); overflow-wrap: anywhere; }
+  .ask__meta { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .ask__unlocks { font-size: 13px; line-height: 20px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: auto; }
+  .ask__unlocks b { font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); display: block; margin-bottom: 2px; }
+  .ask__act { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .card--dashed.ask .ask__unlocks { border-top-style: dashed; }
+
+  .up-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .up-grid > .stack { min-width: 0; }
+  .drop { cursor: pointer; }
+  .drop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .drop { position: relative; }
+  .files { padding: 16px 20px 20px; }
+  .files__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .files__head .label { display: block; }
+  .filerow .filerow__act { display: flex; align-items: center; gap: 6px; }
+  .filerow__meta { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
+  .filerow__meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-muted); }
+  .filerow--running .bar { width: 100%; }
+  .filerow > div:nth-child(2) { min-width: 0; }
+  .filerow--rejected .filerow__why { display: block; }
+  .filerow--rejected .filerow__why .btn { margin-top: 8px; }
+  .filerow--waived { border-style: dashed; border-color: var(--ink); background: var(--surface-2); }
+
+  .policy .card__body { display: flex; flex-direction: column; gap: 16px; }
+  .policy .ext { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .policy .ext code { font-size: 12px; padding: 2px 8px; }
+  .policy .ext--bad code { border: 2px solid var(--ink); background: var(--surface); font-weight: 600; }
+  .policy dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; line-height: 20px; }
+  .policy dt { color: var(--ink-2); }
+  .policy dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .policy .why { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .policy .why b { color: var(--ink); }
+
+  .maptable td .select { height: 30px; font-size: 13px; padding-right: 30px; background-position: calc(100% - 15px) 12px, calc(100% - 10px) 12px; min-width: 190px; }
+  .maptable tr.needs td { background: var(--surface-sunken); }
+  .maptable tr.needs td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .maptable .src { font-family: var(--font-mono); font-size: 13px; }
+  .maptable tr.needs .src { font-weight: 700; }
+  .maptable .conf { display: flex; align-items: center; gap: 10px; min-width: 132px; }
+  .maptable .conf .bar { flex: 1 1 auto; min-width: 56px; }
+  .maptable .conf .v { font: 500 12px/16px var(--font-mono); width: 32px; text-align: right; flex: none; }
+  .maptable tr.needs .conf .v { font-weight: 700; }
+  .map-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .map-foot .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .map-foot .btn[data-reason]:hover::after, .map-foot .btn[data-reason]:focus-visible::after { transform: none; }
+
+  .exp-table td, .exp-table th { vertical-align: top; }
+  .exp-table tr.mine td { background: var(--surface-sunken); }
+  .exp-table tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .exp-table .never { font-weight: 600; }
+  .table-wrap { position: relative; }
+  .modal { grid-template-columns: minmax(0, 1fr); }
+  .modal__panel { min-width: 0; }
+  .modal .icon-btn { flex: none; }
+  .modal__body label.check, .modal__body label.radio { color: var(--ink); }
+  .modal__body .radio-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .modal__foot .btn-row { justify-content: flex-end; }
+
+  @media (max-width: 1200px) { .up-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .stats4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .stats4 { grid-template-columns: minmax(0, 1fr); }
+    .files { padding: 12px 16px 16px; }
+    .filerow .filerow__act { grid-column: 2 / -1; }
+    /* Column mapping becomes stacked cards so the "?" choices are never off-screen. */
+    .maptable thead { display: none; }
+    .maptable, .maptable tbody, .maptable tr, .maptable td { display: block; width: 100%; }
+    .maptable tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .maptable tr.needs { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-sunken); }
+    .maptable tr.needs td, .maptable tr.needs td:first-child { box-shadow: none; background: none; }
+    .maptable td { padding: 4px 0; border: 0; }
+    .maptable td::before { content: attr(data-l); display: block; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+    .maptable td .select { width: 100%; min-width: 0; }
+    .maptable .conf { min-width: 0; max-width: 260px; }
+  }
+</style>
+</head>
+<body data-page="op-06">
+<div class="app">
+  <aside id="pg-sidebar"></aside>
+  <div class="app__main">
+    <header id="pg-topbar"></header>
+    <main class="page" id="pg-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stages 4–5 · Document request &amp; upload</span>
+          <h1>Documents</h1>
+          <p>Ask for at most three Tier 0 documents first. Every file is checked for format and size the moment it arrives; only Excel, CSV and Word tables go on to extraction.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions"></div>
+      </header>
+
+      <section aria-label="Upload summary"><div class="stats4" id="stats"></div></section>
+
+      <section class="section" aria-labelledby="h-asks">
+        <div class="sec-head">
+          <h2 id="h-asks">Asked of the client · Tier 0</h2>
+          <p>Maximum three asks. More come later, only when a finding needs them.</p>
+        </div>
+        <div class="grid--3" id="asks"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-up">
+        <div class="sec-head">
+          <h2 id="h-up">Upload &amp; validate</h2>
+          <p id="up-sub"></p>
+        </div>
+        <div class="up-grid">
+          <div class="stack stack--24">
+            <div class="card">
+              <div class="card__body">
+                <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to upload, or drop them here">
+                  <svg class="drop__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                  <div class="drop__title">Drop files here, or choose files</div>
+                  <div>Excel, CSV or Word tables exported from the accounting system.</div>
+                  <div class="drop__rules">
+                    <span>Accepted: <b class="mono">.xlsx .xls .csv .docx</b></span>
+                    <span>Rejected: <b class="mono">.pdf</b>, images, scans, <b class="mono">.doc</b></span>
+                    <span>Limit: <b class="mono">5 GB</b> per file · no cap on file count</span>
+                  </div>
+                  <input type="file" id="file-in" multiple accept=".xlsx,.xls,.csv,.docx,.pdf,.doc,.jpg,.jpeg,.png,.tif,.tiff,.heic" tabindex="-1" aria-hidden="true">
+                </div>
+              </div>
+              <div class="files" id="files" style="border-top:1px solid var(--line)"></div>
+            </div>
+          </div>
+
+          <aside class="stack stack--24">
+            <div class="card policy">
+              <div class="card__head"><h3>Format policy</h3></div>
+              <div class="card__body">
+                <div>
+                  <span id="pol-ok"></span>
+                  <div class="ext"><code>.xlsx</code><code>.xls</code><code>.csv</code><code>.docx</code></div>
+                </div>
+                <div>
+                  <span id="pol-bad"></span>
+                  <div class="ext ext--bad"><code>.pdf</code><code>.jpg .png .tiff</code><code>scans</code><code>.doc</code></div>
+                </div>
+                <dl>
+                  <dt>Size limit</dt><dd>5 GB per file</dd>
+                  <dt>File count</dt><dd>No cap</dd>
+                  <dt>Upload</dt><dd>Resumable, 64 MiB chunks</dd>
+                  <dt>Integrity</dt><dd>Streaming SHA-256</dd>
+                  <dt>Disk budget</dt><dd>≤ 20% of free disk</dd>
+                </dl>
+                <p class="why"><b>Why PDFs and scans are refused.</b> Text pulled from a PDF can join neighbouring numbers, and a photo or scan cannot be read to the paisa. Exporting the same report as Excel or CSV from the accounting system removes that risk.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head"><div><h3>Rejection log</h3><p>Stored as system and document, to decide which importers to build next.</p></div></div>
+              <div id="rej-log"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-map">
+        <div class="sec-head">
+          <h2 id="h-map">Column mapping</h2>
+          <p id="map-sub"></p>
+        </div>
+        <div class="card card--flush">
+          <div class="table-wrap">
+            <table class="table maptable">
+              <thead>
+                <tr>
+                  <th>Source column</th>
+                  <th>Read as</th>
+                  <th>Match confidence</th>
+                  <th>What we saw</th>
+                  <th>Your choice</th>
+                </tr>
+              </thead>
+              <tbody id="map-body"></tbody>
+            </table>
+          </div>
+          <div class="card__foot map-foot" id="map-foot"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Export steps modal -->
+<div class="modal modal--wide" id="m-export" role="dialog" aria-modal="true" aria-labelledby="m-export-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 class="modal__title" id="m-export-t">How to export this report as Excel</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <p id="m-export-lead"></p>
+      <div class="table-wrap">
+        <table class="table table--dense exp-table" id="exp-table">
+          <thead><tr><th>System</th><th>Steps</th><th>Choose</th><th>Never choose</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;line-height:18px">Menu names differ slightly between versions. Set the report period to the full financial year before exporting.</p>
+    </div>
+    <div class="modal__foot"><button type="button" class="btn btn--primary" data-close>Got it</button></div>
+  </div>
+</div>
+
+<!-- "I don't have this" modal -->
+<div class="modal" id="m-waive" role="dialog" aria-modal="true" aria-labelledby="m-waive-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 class="modal__title" id="m-waive-t">The client does not have this document</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <p id="m-waive-doc" style="color:var(--ink);font-weight:600"></p>
+      <p>The work continues in <b>PARTIAL mode</b>. Anything that depends on this document is left out and shown as “Not provided”. It is never estimated.</p>
+      <div class="field">
+        <label id="m-waive-l">Why is it missing?</label>
+        <div class="radio-list" role="radiogroup" aria-labelledby="m-waive-l">
+          <label class="radio"><input type="radio" name="waive" value="none" checked><span>The client does not keep it</span></label>
+          <label class="radio"><input type="radio" name="waive" value="pdf"><span>The client only has a PDF or a scan</span></label>
+          <label class="radio"><input type="radio" name="waive" value="later"><span>The client will send it later</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--secondary" data-close>Cancel</button>
+      <button type="button" class="btn btn--primary" id="waive-ok">Continue in PARTIAL mode</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', () => {
+  const PG = window.PG, UI = window.PGUI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => Number(n).toLocaleString('en-IN');
+  const CORE = ['pass', 'fail', 'blocked', 'running', 'pending', 'na', 'input'];
+  const chip = (state, text) => CORE.includes(state) ? UI.chip(state, text)
+    : `<span class="chip chip--${state}">${esc(text)}</span>`;
+  const LIMIT_GB = 5, DISK_PCT = 20;   /* RT-34: no file-count cap; per-file 5 GB; engagement <= 20% of free disk (/api/health) */
+  const system = (PG.intake && PG.intake.accountingSystem) || 'the accounting system';
+
+  /* Working copy of the document list so uploads and waivers change this screen only. */
+  const docs = (PG.documents || []).map(d => Object.assign({}, d));
+  const waived = new Set();
+  const rejLog = docs.filter(d => d.status === 'rejected').map(d => ({ system, doc: d.name }));
+  let waiveTarget = null;
+
+  const ext = n => ((n.match(/\.([a-z0-9]+)$/i) || [])[1] || 'file').toLowerCase();
+  const progressOf = d => d.percent != null ? d.percent : 40;
+
+  /* ---- format policy (mirrors the copy in the panel) ------------------------ */
+  const REJECT = {
+    pdf: 'PDF text can join neighbouring numbers, and it cannot be checked to the paisa. Export the same report as Excel or CSV from your accounting system.',
+    img: 'Photos and scans cannot be read reliably: a smudged 8 can pass for a 3. Export the report from the software itself as Excel or CSV.',
+    doc: 'Legacy .doc files cannot be parsed safely. Export the report as Excel, or save it as .docx with the tables intact.',
+    other: 'This format is not supported. Accepted: .xlsx, .xls, .csv and .docx.'
+  };
+  const OK = ['xlsx', 'xls', 'csv', 'docx'];
+  const IMG = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'heic', 'gif', 'bmp'];
+  const rejectReason = (name, size) => {
+    const e = ext(name);
+    if (e === 'pdf') return REJECT.pdf;
+    if (IMG.includes(e)) return REJECT.img;
+    if (e === 'doc') return REJECT.doc;
+    if (!OK.includes(e)) return REJECT.other;
+    if (size > LIMIT_GB * 1073741824) return `This file is over the ${LIMIT_GB} GB per-file limit. Export one file per financial year and upload each separately.`;
+    return null;
+  };
+
+  /* ---- head + stats -------------------------------------------------------- */
+  function renderHead() {
+    const accepted = docs.filter(d => d.status === 'accepted').length;
+    const open = docs.filter(d => d.status === 'requested' && !waived.has(d.name)).length;
+    $('#head-actions').innerHTML = `
+      <button type="button" class="btn btn--secondary" id="copy-req">Copy request text</button>
+      ${accepted ? `<a class="btn btn--primary btn--go" href="op-07-reconciliation.html">Extract &amp; reconcile</a>`
+        : `<button type="button" class="btn btn--gated" aria-disabled="true" data-reason="Upload at least one accepted file first.">Extract &amp; reconcile</button>`}`;
+    $('#copy-req').addEventListener('click', copyRequest);
+    const g = $('#head-actions .btn--gated'); if (g) g.addEventListener('click', e => { e.preventDefault(); UI.toast('Upload at least one accepted file first.', 'fail'); });
+    $('#up-sub').textContent = `${kept().length} ${kept().length === 1 ? 'file' : 'files'} · no count cap · ${open} still to arrive`;
+  }
+  function renderStats() {
+    const cnt = st => docs.filter(d => d.status === st).length;
+    const rows = docs.filter(d => d.status === 'accepted').reduce((a, d) => a + (d.rows || 0), 0);
+    const rej = cnt('rejected');
+    const wait = docs.filter(d => (d.status === 'running' || d.status === 'requested') && !waived.has(d.name)).length;
+    $('#stats').innerHTML = `
+      <div class="stat"><div class="stat__n num">${cnt('accepted')}</div><div class="stat__l">Accepted</div><div class="stat__s">Passed format and size checks</div></div>
+      <div class="stat ${rej ? 'stat--frame' : ''}"><div class="stat__n num">${rej}</div><div class="stat__l">Rejected</div><div class="stat__s">${rej ? 'Need a new export from the client' : 'Nothing refused'}</div></div>
+      <div class="stat ${wait ? 'stat--dashed' : ''}"><div class="stat__n num">${wait}</div><div class="stat__l">Running or waiting</div><div class="stat__s">Parsing now, or not yet received</div></div>
+      <div class="stat stat--sunken"><div class="stat__n num">${N(rows)}</div><div class="stat__l">Rows read</div><div class="stat__s">Across accepted files, before extraction</div></div>`;
+  }
+
+  /* ---- Tier 0 asks ---------------------------------------------------------- */
+  const kept = () => docs.filter(d => d.status !== 'rejected');
+  const t0groups = () => {
+    const g = [];
+    docs.filter(d => d.tier === 0 && d.status !== 'rejected').forEach(d => {
+      let x = g.find(y => y.type === d.type);
+      if (!x) g.push(x = { type: d.type, list: [] });
+      x.list.push(d);
+    });
+    return g.slice(0, 3);
+  };
+  const requestText = () => {
+    const t0 = t0groups();
+    return `Hello, to start the review of ${PG.company.name} please send, as Excel or CSV exported from ${system} (not PDF, not photos or scans):\n` +
+      t0.map((g, i) => `${i + 1}. ${g.type}, for each financial year`).join('\n') +
+      `\nPlease export each for the full financial year.`;
+  };
+  function copyRequest() {
+    const txt = requestText();
+    const done = () => UI.toast('Request text copied. Paste it into your own email or chat; nothing was sent.', 'info');
+    try { navigator.clipboard.writeText(txt).then(done, done); } catch (e) { done(); }
+  }
+  function renderAsks() {
+    const groups = t0groups();
+    $('#asks').innerHTML = groups.map(g => {
+      const n = g.list.length, acc = g.list.filter(d => d.status === 'accepted').length, run = g.list.filter(d => d.status === 'running').length;
+      const waitingDocs = g.list.filter(d => d.status === 'requested' && !waived.has(d.name));
+      const got = waitingDocs.length === 0;
+      const rows = g.list.reduce((t, d) => t + (d.rows || 0), 0);
+      const top = acc === n ? chip('pass', 'Received') : got ? chip('running', `${acc} of ${n} · ${run} parsing`) : chip('input', `${acc} of ${n} received`);
+      const meta = `<span class="mono">${n}</span> ${n === 1 ? 'file' : 'files'} · one per period${rows ? ` · <span class="mono">${N(rows)}</span> rows` : ''}`;
+      const unl = (g.list.find(d => d.unlocks) || {}).unlocks || 'The checks and figures that depend on this document.';
+      return `<div class="card${got ? '' : ' card--dashed'} ask">
+        <div class="ask__top">${chip('label', 'Tier 0')}${top}</div>
+        <div class="ask__name">${esc(g.type)}</div>
+        <div class="ask__meta">${meta}</div>
+        <div class="ask__unlocks"><b>Unlocks</b>${esc(unl)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ---- file list ------------------------------------------------------------ */
+  function fileRow(d) {
+    const e = ext(d.name);
+    const ico = `<div class="filerow__ico" aria-hidden="true">${esc(e.slice(0, 4))}</div>`;
+    const tier = chip('label', 'Tier ' + d.tier).replace('chip--label', 'chip--label chip--sm');
+    if (d.status === 'rejected') {
+      return `<div class="filerow filerow--rejected">
+        ${ico}
+        <div><div class="filerow__name">${esc(d.name)}</div><div class="filerow__meta">${esc(d.type)}<span class="dot"></span>${tier}${d.size ? `<span class="dot"></span><span class="mono">${esc(d.size)}</span>` : ''}</div></div>
+        ${chip('fail', 'Rejected')}
+        <span></span>
+        <div class="filerow__why"><strong>Why it was refused.</strong> ${esc(d.reason || rejectReason(d.name, 0) || REJECT.other)}
+          <div><button type="button" class="btn btn--secondary btn--sm" data-export="${esc(d.name)}">Show export steps</button></div></div>
+      </div>`;
+    }
+    if (d.status === 'running') {
+      const p = d._p != null ? d._p : progressOf(d);
+      return `<div class="filerow filerow--running">
+        ${ico}
+        <div><div class="filerow__name">${esc(d.name)}</div>
+          <div class="filerow__meta">${esc(d.type)}<span class="dot"></span>${tier}<span class="dot"></span>${d.size ? `<span class="mono">${esc(d.size)}</span><span class="dot"></span>` : ''}<span>Format check and parse</span></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Parsing ${esc(d.name)}"><i style="--w:${p}%"></i></div></div>
+        ${chip('running', p + '%')}
+        <span></span>
+      </div>`;
+    }
+    if (d.status === 'requested') {
+      const w = waived.has(d.name);
+      return `<div class="filerow ${w ? 'filerow--waived' : 'filerow--input'}">
+        ${ico}
+        <div><div class="filerow__name">${esc(d.name)}</div><div class="filerow__meta">${esc(d.type)}<span class="dot"></span>${tier}</div><div class="filerow__meta">${w ? 'Marked “I don\u2019t have this”. Work continues without it.' : 'Requested from the client, not received.'}${d.unlocks ? ` Unlocks: ${esc(d.unlocks)}.` : ''}</div></div>
+        ${w ? chip('label', 'Partial mode') : chip('input', 'Needs input')}
+        <div class="filerow__act">${w ? '' : `<button type="button" class="btn btn--ghost btn--sm" data-waive="${esc(d.name)}">I don't have this</button>`}</div>
+      </div>`;
+    }
+    return `<div class="filerow">
+      ${ico}
+      <div><div class="filerow__name">${esc(d.name)}</div>
+        <div class="filerow__meta">${esc(d.type)}<span class="dot"></span>${tier}<span class="dot"></span>${d.rows ? `<span class="mono">${N(d.rows)}</span> rows<span class="dot"></span>` : ''}${d.size ? `<span class="mono">${esc(d.size)}</span><span class="dot"></span>` : ''}<span>sha <span class="id">${esc(d.sha || '—')}</span></span></div></div>
+      ${chip('pass', 'Pass')}
+      <div class="filerow__act"><button type="button" class="btn btn--ghost btn--sm" data-preview="${esc(d.name)}">Preview rows</button></div>
+    </div>`;
+  }
+  function renderFiles() {
+    $('#files').innerHTML = `
+      <div class="files__head"><span class="label">Files on this engagement</span><span class="counter">${kept().length} ${kept().length === 1 ? 'file' : 'files'}</span></div>
+      ${docs.length ? docs.map(fileRow).join('') : `<div class="empty empty--sm"><div class="empty__title">No files yet</div><p class="empty__text">Drop the first export above.</p></div>`}`;
+    document.querySelectorAll('#files [data-export]').forEach(b => b.addEventListener('click', () => openExport(b.dataset.export)));
+    document.querySelectorAll('#files [data-waive]').forEach(b => b.addEventListener('click', () => openWaive(b.dataset.waive)));
+    document.querySelectorAll('#files [data-preview]').forEach(b => b.addEventListener('click', () => UI.toast('Row preview opens in the extraction stage, where every row is tied to its control total.', 'info')));
+  }
+  function renderRej() {
+    $('#rej-log').innerHTML = rejLog.length ? `
+      <div class="table-wrap"><table class="table table--dense">
+        <thead><tr><th>System</th><th>Document</th></tr></thead>
+        <tbody>${rejLog.map(r => `<tr><td>${esc(r.system)}</td><td class="id" style="overflow-wrap:anywhere;white-space:normal">${esc(r.doc)}</td></tr>`).join('')}</tbody>
+      </table></div>`
+      : `<div class="empty empty--sm" style="border:0"><p class="empty__text">No rejections yet.</p></div>`;
+  }
+
+  /* ---- export steps modal ---------------------------------------------------- */
+  const EXPORTS = [
+    { k: 'tally', sys: 'Tally', steps: 'Open the report (Bank Book, Ledger or Day Book), set the full financial year, press Alt+E.', pick: 'Excel (Spreadsheet)', never: 'PDF, or printing to PDF' },
+    { k: 'zoho', sys: 'Zoho Books', steps: 'Reports, open the report (General Ledger or Account Transactions), set the date range, Export As.', pick: 'XLSX (Microsoft Excel)', never: 'PDF' },
+    { k: 'busy', sys: 'Busy', steps: 'Open the report from the Reports menu, set the period, use Export.', pick: 'Excel or CSV', never: 'PDF, print preview' },
+    { k: 'quickbooks', sys: 'QuickBooks', steps: 'Reports, open Transaction List by Date or General Ledger, set the dates, use the Export icon.', pick: 'Export to Excel', never: 'Export to PDF' },
+    { k: 'marg', sys: 'Marg', steps: 'Open the register or ledger from Reports, set the period, use Export.', pick: 'Excel', never: 'PDF, image or print' },
+    { k: 'bank', sys: 'Bank statement', steps: 'Net banking, Account statement, set the period, Download.', pick: 'XLS or CSV', never: 'PDF statement, screenshot' }
+  ];
+  function openExport(docName) {
+    const mine = String(system).toLowerCase();
+    $('#m-export-lead').innerHTML = `“${esc(docName)}” could not be used. Export the same report again from the client's system, as below. The client's system is <b>${esc(system)}</b>.`;
+    $('#exp-table tbody').innerHTML = EXPORTS.map(x => {
+      const isMine = mine.indexOf(x.k) > -1 || (x.k === 'tally' && /tally/.test(mine));
+      return `<tr class="${isMine ? 'mine' : ''}"><td><b>${x.sys}</b>${isMine ? '<span class="sub">Client\'s system</span>' : ''}</td><td>${x.steps}</td><td>${x.pick}</td><td class="never">${x.never}</td></tr>`;
+    }).join('');
+    UI.modal('m-export');
+  }
+
+  /* ---- "I don't have this" ---------------------------------------------------- */
+  function openWaive(name) {
+    waiveTarget = name;
+    $('#m-waive-doc').textContent = name;
+    UI.modal('m-waive');
+  }
+  $('#waive-ok').addEventListener('click', () => {
+    if (waiveTarget) waived.add(waiveTarget);
+    UI.closeModal();
+    UI.toast(`Continuing in PARTIAL mode without “${waiveTarget}”. The dashboard will say “Not provided”.`, 'info');
+    waiveTarget = null; refresh();
+  });
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) UI.closeModal(); });
+    m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => UI.closeModal()));
+  });
+
+  /* ---- drop zone: live format policy ---------------------------------------- */
+  const drop = $('#drop'), input = $('#file-in');
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  drop.addEventListener('drop', e => handle(e.dataTransfer && e.dataTransfer.files));
+  input.addEventListener('change', () => { handle(input.files); input.value = ''; });
+
+  function handle(files) {
+    if (!files || !files.length) return;
+    let refused = 0, took = 0;
+    Array.from(files).forEach(f => {
+      let why = rejectReason(f.name, f.size);
+      if (why) {
+        docs.push({ name: f.name, type: 'Uploaded just now', tier: 1, status: 'rejected', rows: null, sha: '', reason: why });
+        rejLog.push({ system, doc: f.name }); refused++;
+      } else {
+        const d = { name: f.name, type: 'Uploaded just now', tier: 1, status: 'running', rows: null, sha: '', reason: null, _p: 6 };
+        docs.push(d); took++;
+        hash(f).then(h => { d._sha = h; });
+        const tick = setInterval(() => {
+          d._p = Math.min(100, d._p + 9 + Math.round(Math.random() * 12));
+          if (d._p >= 100) { clearInterval(tick); d.status = 'accepted'; d.sha = d._sha || '—'; d.type = 'Format and size check passed'; }
+          refresh();
+        }, 380);
+      }
+    });
+    refresh();
+    if (refused) UI.toast(`${refused} file${refused > 1 ? 's' : ''} refused. The reason is on the row.`, 'fail');
+    else if (took) UI.toast(`${took} file${took > 1 ? 's' : ''} received. Checking format and size.`, 'info');
+  }
+  function hash(f) {
+    try {
+      return f.arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(h =>
+        Array.from(new Uint8Array(h)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 8)).catch(() => '—');
+    } catch (e) { return Promise.resolve('—'); }
+  }
+
+  /* ---- column mapping --------------------------------------------------------- */
+  const MAP = [
+    { src: 'Inv No', as: 'Invoice number', c: .99, saw: 'Unique on every invoice row.' },
+    { src: 'Inv Date', as: 'Invoice date', c: .97, saw: 'Dates read as day.month.year. Invalid dates are flagged, never auto-corrected.' },
+    { src: 'Party', as: 'Customer name', c: .96, saw: 'Trimmed spelling variants of the same customer.' },
+    { src: 'Qty (Drums)', as: 'Quantity, unit unclear', c: .62, saw: 'Header says drums; some descriptions give a different unit.', q: ['Quantity in drums', 'Quantity in barrels', 'Quantity in kilograms', 'Ignore this column'] },
+    { src: 'FCL', as: 'Containers, mostly blank', c: .41, saw: 'Blank on six invoices; the counts sit only in the description text (fork F-05).', q: ['Containers (count)', 'Read the count from the description text', 'Ignore this column'] },
+    { src: 'Amount', as: 'Invoice value before GST', c: .94, saw: `One row with no invoice number holds a value in ${(PG.stray || {}).cell || 'a total row'} (fork F-03).` },
+    { src: 'GST', as: 'GST amount', c: .93, saw: 'Numeric on every invoice row.' },
+    { src: 'Total', as: 'Row total', c: .88, saw: 'Total rows detected and kept out of every sum.' }
+  ];
+  const THRESH = .7;
+  const choice = {};
+  function mapFile() {
+    const ok = docs.filter(d => d.status === 'accepted' && /sales/i.test(d.name));
+    const fy = (PG.stray || {}).period;
+    const lbl = ((PG.fy || {})[fy] || {}).label || '';
+    const pick = ok.find(d => lbl && d.name.replace(/[^0-9-]/g, '').indexOf(lbl.replace(/^FY\s*/, '').replace(/[^0-9-]/g, '')) > -1) || ok[0] || {};
+    return pick.name || 'the sales register';
+  }
+  function renderMap() {
+    const pending = MAP.filter(m => m.c < THRESH && !choice[m.src]).length;
+    $('#map-sub').textContent = `Read from ${mapFile()} · matches below ${THRESH.toFixed(2)} need your confirmation`;
+    $('#map-body').innerHTML = MAP.map(m => {
+      const low = m.c < THRESH, done = !!choice[m.src];
+      const cell = low
+        ? `<label class="sr-only" for="sel-${esc(m.src)}">Choose meaning of ${esc(m.src)}</label>
+           <select class="select" id="sel-${esc(m.src)}" data-src="${esc(m.src)}"><option value="">Choose…</option>${m.q.map(o => `<option${choice[m.src] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+        : `<span class="muted">Automatic</span>`;
+      return `<tr class="${low && !done ? 'needs' : ''}">
+        <td class="src" data-l="Source column">${esc(m.src)}</td>
+        <td data-l="Read as">${low && !done ? '<b>?</b> ' : ''}${esc(m.as)}</td>
+        <td data-l="Match confidence"><div class="conf"><div class="bar ${low ? 'bar--hatch' : ''}"><i style="--w:${Math.round(m.c * 100)}%"></i></div><span class="v">${m.c.toFixed(2)}</span></div></td>
+        <td data-l="What we saw">${esc(m.saw)}</td>
+        <td data-l="Your choice">${cell}</td>
+      </tr>`;
+    }).join('');
+    $('#map-foot').innerHTML = `
+      <span>${pending ? `<b>${pending} column${pending > 1 ? 's' : ''} still need${pending > 1 ? '' : 's'} your answer.</b> Guessing is not allowed.` : 'Every column is mapped. Nothing was guessed.'}</span>
+      ${pending ? `<button type="button" class="btn btn--gated" id="map-ok" aria-disabled="true" data-reason="Choose a meaning for each column marked with ? first.">Confirm mapping</button>`
+        : `<button type="button" class="btn btn--primary" id="map-ok">Confirm mapping</button>`}`;
+    document.querySelectorAll('#map-body select').forEach(s => s.addEventListener('change', () => { choice[s.dataset.src] = s.value || null; renderMap(); const n = $(`#sel-${CSS.escape(s.dataset.src)}`); if (n) n.focus(); }));
+    $('#map-ok').addEventListener('click', e => {
+      if (pending) { e.preventDefault(); UI.toast('Choose a meaning for each column marked with ? first.', 'fail'); return; }
+      UI.toast('Mapping confirmed and logged with your choices.', 'info');
+    });
+  }
+
+  function renderPolicyChips() {
+    $('#pol-ok').outerHTML = chip('pass', 'Accepted');
+    $('#pol-bad').outerHTML = chip('fail', 'Rejected on arrival');
+  }
+
+  function refresh() { renderHead(); renderStats(); renderAsks(); renderFiles(); renderRej(); }
+  renderPolicyChips(); refresh(); renderMap();
+});
+</script>
+</body>
+</html>

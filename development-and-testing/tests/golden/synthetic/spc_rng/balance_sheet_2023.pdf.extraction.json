@@ -1,0 +1,883 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "balance_sheet_2023",
+ "file_sha256": "edfdd78119780b9c2409282daa8a0beb19747bc58993ec1c093fa71247f2a5e9",
+ "doc": "balance_sheet_2023.pdf",
+ "status": "extracted",
+ "doc_type": "balance_sheet",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:pdfminer",
+  "engine_version": "20260107",
+  "recipe": "R-syn-bs-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "label": "1000 Checking",
+    "amount": "110,922.57"
+   },
+   "cells": {
+    "label": "C000008",
+    "amount": "C000009"
+   },
+   "flags": [],
+   "label": "1000 Checking",
+   "amount": "110922.57",
+   "section": "assets",
+   "inventory_ids": [
+    "C000008",
+    "C000009"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "label": "1010 Savings",
+    "amount": "30,000.00"
+   },
+   "cells": {
+    "label": "C000010",
+    "amount": "C000011"
+   },
+   "flags": [],
+   "label": "1010 Savings",
+   "amount": "30000.00",
+   "section": "assets",
+   "inventory_ids": [
+    "C000010",
+    "C000011"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 12,
+    "field": 1
+   },
+   "printed": {
+    "label": "1200 Accounts Receivable (A/R)",
+    "amount": "63,841.65"
+   },
+   "cells": {
+    "label": "C000015",
+    "amount": "C000016"
+   },
+   "flags": [],
+   "label": "1200 Accounts Receivable (A/R)",
+   "amount": "63841.65",
+   "section": "assets",
+   "inventory_ids": [
+    "C000015",
+    "C000016"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "label": "1300 Inventory Asset",
+    "amount": "29,207.14"
+   },
+   "cells": {
+    "label": "C000020",
+    "amount": "C000021"
+   },
+   "flags": [],
+   "label": "1300 Inventory Asset",
+   "amount": "29207.14",
+   "section": "assets",
+   "inventory_ids": [
+    "C000020",
+    "C000021"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 19,
+    "field": 1
+   },
+   "printed": {
+    "label": "1500 Equipment",
+    "amount": "85,000.00"
+   },
+   "cells": {
+    "label": "C000027",
+    "amount": "C000028"
+   },
+   "flags": [],
+   "label": "1500 Equipment",
+   "amount": "85000.00",
+   "section": "assets",
+   "inventory_ids": [
+    "C000027",
+    "C000028"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 20,
+    "field": 1
+   },
+   "printed": {
+    "label": "1510 Accumulated Depreciation",
+    "amount": "(34,000.04)"
+   },
+   "cells": {
+    "label": "C000029",
+    "amount": "C000030"
+   },
+   "flags": [],
+   "label": "1510 Accumulated Depreciation",
+   "amount": "-34000.04",
+   "section": "assets",
+   "inventory_ids": [
+    "C000029",
+    "C000030"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "label": "2000 Accounts Payable (A/P)",
+    "amount": "18,173.08"
+   },
+   "cells": {
+    "label": "C000039",
+    "amount": "C000040"
+   },
+   "flags": [],
+   "label": "2000 Accounts Payable (A/P)",
+   "amount": "18173.08",
+   "section": "liabilities",
+   "inventory_ids": [
+    "C000039",
+    "C000040"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "label": "2100 Meridian Card 4417",
+    "amount": "343.02"
+   },
+   "cells": {
+    "label": "C000044",
+    "amount": "C000045"
+   },
+   "flags": [],
+   "label": "2100 Meridian Card 4417",
+   "amount": "343.02",
+   "section": "liabilities",
+   "inventory_ids": [
+    "C000044",
+    "C000045"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "label": "2300 Line of Credit",
+    "amount": "40,000.00"
+   },
+   "cells": {
+    "label": "C000051",
+    "amount": "C000052"
+   },
+   "flags": [],
+   "label": "2300 Line of Credit",
+   "amount": "40000.00",
+   "section": "liabilities",
+   "inventory_ids": [
+    "C000051",
+    "C000052"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 38,
+    "field": 1
+   },
+   "printed": {
+    "label": "3000 Opening Balance Equity",
+    "amount": "100,000.00"
+   },
+   "cells": {
+    "label": "C000058",
+    "amount": "C000059"
+   },
+   "flags": [],
+   "label": "3000 Opening Balance Equity",
+   "amount": "100000.00",
+   "section": "equity",
+   "inventory_ids": [
+    "C000058",
+    "C000059"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 39,
+    "field": 1
+   },
+   "printed": {
+    "label": "3100 Retained Earnings",
+    "amount": "24,334.88"
+   },
+   "cells": {
+    "label": "C000060",
+    "amount": "C000061"
+   },
+   "flags": [],
+   "label": "3100 Retained Earnings",
+   "amount": "24334.88",
+   "section": "equity",
+   "inventory_ids": [
+    "C000060",
+    "C000061"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "label": "Net Income",
+    "amount": "102,120.34"
+   },
+   "cells": {
+    "label": "C000062",
+    "amount": "C000063"
+   },
+   "flags": [],
+   "label": "Net Income",
+   "amount": "102120.34",
+   "section": "equity",
+   "inventory_ids": [
+    "C000062",
+    "C000063"
+   ]
+  }
+ ],
+ "controls": {
+  "total_assets": "284971.32",
+  "total_liabilities": "58516.10",
+  "total_equity": "226455.22",
+  "total_liabilities_and_equity": "284971.32",
+  "printed_totals": [
+   {
+    "label": "Total Bank Accounts",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 10,
+     "field": 1
+    },
+    "fields": {
+     "amount": "140922.57"
+    },
+    "printed": {
+     "amount": "140,922.57"
+    },
+    "sums": "rollup",
+    "records_before": 2,
+    "covers": []
+   },
+   {
+    "label": "Total Accounts Receivable",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 13,
+     "field": 1
+    },
+    "fields": {
+     "amount": "63841.65"
+    },
+    "printed": {
+     "amount": "63,841.65"
+    },
+    "sums": "rollup",
+    "records_before": 3,
+    "covers": []
+   },
+   {
+    "label": "Total Other Current Assets",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 16,
+     "field": 1
+    },
+    "fields": {
+     "amount": "29207.14"
+    },
+    "printed": {
+     "amount": "29,207.14"
+    },
+    "sums": "rollup",
+    "records_before": 4,
+    "covers": []
+   },
+   {
+    "label": "Total Current Assets",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 17,
+     "field": 1
+    },
+    "fields": {
+     "amount": "233971.36"
+    },
+    "printed": {
+     "amount": "233,971.36"
+    },
+    "sums": "rollup",
+    "records_before": 4,
+    "covers": []
+   },
+   {
+    "label": "Total Fixed Assets",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 21,
+     "field": 1
+    },
+    "fields": {
+     "amount": "50999.96"
+    },
+    "printed": {
+     "amount": "50,999.96"
+    },
+    "sums": "rollup",
+    "records_before": 6,
+    "covers": []
+   },
+   {
+    "label": "TOTAL ASSETS",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 22,
+     "field": 1
+    },
+    "sums": "rollup",
+    "key": null,
+    "records_before": 6,
+    "fields": {
+     "amount": "284971.32"
+    },
+    "covers": []
+   },
+   {
+    "label": "Total Accounts Payable",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 28,
+     "field": 1
+    },
+    "fields": {
+     "amount": "18173.08"
+    },
+    "printed": {
+     "amount": "18,173.08"
+    },
+    "sums": "rollup",
+    "records_before": 7,
+    "covers": []
+   },
+   {
+    "label": "Total Credit Cards",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 31,
+     "field": 1
+    },
+    "fields": {
+     "amount": "343.02"
+    },
+    "printed": {
+     "amount": "343.02"
+    },
+    "sums": "rollup",
+    "records_before": 8,
+    "covers": []
+   },
+   {
+    "label": "Total Current Liabilities",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 32,
+     "field": 1
+    },
+    "fields": {
+     "amount": "18516.10"
+    },
+    "printed": {
+     "amount": "18,516.10"
+    },
+    "sums": "rollup",
+    "records_before": 8,
+    "covers": []
+   },
+   {
+    "label": "Total Long-Term Liabilities",
+    "class": "subtotal",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 35,
+     "field": 1
+    },
+    "fields": {
+     "amount": "40000.00"
+    },
+    "printed": {
+     "amount": "40,000.00"
+    },
+    "sums": "rollup",
+    "records_before": 9,
+    "covers": []
+   },
+   {
+    "label": "Total Liabilities",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 36,
+     "field": 1
+    },
+    "sums": "rollup",
+    "key": null,
+    "records_before": 9,
+    "fields": {
+     "amount": "58516.10"
+    },
+    "covers": []
+   },
+   {
+    "label": "Total Equity",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 41,
+     "field": 1
+    },
+    "sums": "rollup",
+    "key": null,
+    "records_before": 12,
+    "fields": {
+     "amount": "226455.22"
+    },
+    "covers": []
+   },
+   {
+    "label": "TOTAL LIABILITIES AND EQUITY",
+    "class": "total",
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 42,
+     "field": 1
+    },
+    "sums": "rollup",
+    "key": null,
+    "records_before": 12,
+    "fields": {
+     "amount": "284971.32"
+    },
+    "covers": []
+   }
+  ],
+  "_cells": {
+   "total_assets": "C000034",
+   "total_liabilities": "C000056",
+   "total_equity": "C000065",
+   "total_liabilities_and_equity": "C000067"
+  }
+ },
+ "coverage": {
+  "tables_found": 1,
+  "tables_assigned": 1,
+  "money_tokens": 25,
+  "money_tokens_assigned": 25,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 17,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 21,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 22,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 23,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 24,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 25,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 26,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 28,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 29,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 31,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 32,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 33,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 35,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 36,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 37,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 41,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 42,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 43,
+     "field": 1
+    },
+    "reason": "informational_table"
+   }
+  ]
+ },
+ "flags": []
+}

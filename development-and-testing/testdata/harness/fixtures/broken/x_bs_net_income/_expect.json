@@ -1,0 +1,10 @@
+{
+  "doc": "fx_balance_sheet.pdf",
+  "checks": [],
+  "crosscheck": [
+    "bs_vs_gl_ending",
+    "bs_net_income_vs_pl",
+    "bs_net_income_vs_gl"
+  ],
+  "exact": true
+}

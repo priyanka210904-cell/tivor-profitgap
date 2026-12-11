@@ -1,0 +1,277 @@
+# CI (07 §4.2; owner decision 20, 2026-10-15): the rule checks; the MCP contract stage; the whole test suite on a real
+# Postgres 17 with the pinned Python (.python-version) and every library installed; the web type-check; the server and
+# devcontainer images on the same pin. Runs on every push and pull request. Synthetic data only; no secrets are
+# needed (each run writes its own .env). Real client data never enters CI (CLAUDE.md S6).
+# Owner decision (Priyanka, 2026-11-14): the whole test suite (about 80 minutes) runs on pushes to TEST and on pull
+# requests only, so the monthly Actions minutes last; every other job still runs on every push. Since 2026-12-02 it
+# also runs on pushes to dev (the authoritative branch).
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: structure checks (no database; every push)
+    # Fast guards that need no Postgres: migration numbers used once, every import resolves, the repo layout.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: python -m pip install pytest==9.1.1 pyyaml==6.0.3
+      - run: python -m pytest -q -p no:cacheprovider development-and-testing/tests/structure/test_migrations.py development-and-testing/tests/structure/test_imports.py development-and-testing/tests/structure/test_contract_version.py development-and-testing/tests/structure/test_claude_md_copy.py development-and-testing/tests/structure/test_one_metric_registry.py
+
+  rules:
+    name: rule checks (make rules)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: python -m pip install -r requirements.txt
+      - run: make rules PYTHON=python
+
+  # 07 §4.2 `secrets-scan` (Task FU, 2026-11-22): gitleaks on the pushed commits and on the full history, on every
+  # push and pull request; any secret found fails the build. The gitleaks binary is the official release, pinned by
+  # the SHA-256 GitHub publishes for it (no third-party action, no licence key). Findings are printed redacted.
+  secrets-scan:
+    name: secrets-scan (gitleaks, the pushed commits and the full history)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (pinned, hash checked)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+      - name: The pushed commits
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: >-
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --exit-code 1
+          --log-opts="${{ github.event.before }}..${{ github.sha }}" .
+      - name: The full history
+        run: '"$RUNNER_TEMP/gitleaks" git --no-banner --redact --exit-code 1 .'
+
+  # Lint and type-check (pyproject.toml). Blocking: ruff's error rules (syntax errors, undefined names; audit P2-11,
+  # 2026-12-02). Report-only until their findings are fixed: the style rules and mypy (1.18 reads Python 3.14).
+  quality:
+    name: lint and type-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: python -m pip install ruff==0.11.0 mypy==1.18.1
+      - run: python -m ruff check . --select E9,F63,F7,F82
+      - run: python -m ruff check . --statistics || true
+      - run: python -m mypy || true
+
+  # 07 §4.2 `mcp-contract`, on its own so a rename shows up by name: the served tool list against services/mcp/contract.lock.json
+  # (add-only: a renamed or removed tool, a removed or retyped field, or a new required field fails), plus the
+  # forbidden-tool check (no approve / sign-off / send / fetch / delete tool for any role; 08 AT-3.6, AT-3.7).
+  mcp-contract:
+    name: mcp-contract (add-only tool contract, no forbidden tools)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: tivor, POSTGRES_PASSWORD: tivor, POSTGRES_DB: tivor}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tivor" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Write .env (this run only)
+        run: bash development-and-testing/scripts/ci_env.sh "${{ runner.temp }}"
+      - name: Contract lock and forbidden tools
+        run: >-
+          python -m pytest -q -rfE
+          development-and-testing/tests/mcp/test_contract_lock.py
+          development-and-testing/tests/mcp/test_pack_and_tools.py::test_no_forbidden_tool_for_any_role
+
+  tests:
+    # The suite in 4 shards side by side, each with its own Postgres (2026-12-03: one job took 1 h 45 min, so a push
+    # to dev cancelled it before it ended). development-and-testing/scripts/test_shard.py splits the files.
+    name: tests ${{ matrix.shard }}/4 (pinned Python, every library, Postgres 17)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    # A push to harshan-1 whose last commit says [full-suite] runs it too (owner, 2026-11-25).
+    # dev too (2026-12-02): dev is the authoritative branch, so every push and merge to it is tested.
+    if: >-
+      github.event_name == 'pull_request' || github.ref == 'refs/heads/TEST' || github.ref == 'refs/heads/dev' ||
+      (github.ref == 'refs/heads/harshan-1' && contains(github.event.head_commit.message, '[full-suite]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75     # a shard: about 30 minutes (the whole suite took 1 h 45 min in one job on 2026-12-02)
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: tivor, POSTGRES_PASSWORD: tivor, POSTGRES_DB: tivor}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tivor" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install every pinned library
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: The interpreter is the pinned one
+        run: python -c "import sys, pathlib; want = pathlib.Path('.python-version').read_text().strip(); got = '.'.join(map(str, sys.version_info[:3])); assert got == want, (got, want)"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build the .doc reader engine (Apache POI HWPF, services/docread/poi)
+        run: mvn -q -B -f services/docread/poi/pom.xml package
+      - name: Write .env (this run only)
+        run: bash development-and-testing/scripts/ci_env.sh "${{ runner.temp }}"
+      - name: Test suite
+        # --durations: the 25 slowest tests, printed at the end. faulthandler_timeout: a test still running after
+        # 15 minutes prints every thread's stack (it is not stopped), so a hang shows in the log, not just a timeout.
+        env:
+          PYTEST_ADDOPTS: --durations=25 -o faulthandler_timeout=900
+          DOCREAD_POI_JAR: ${{ github.workspace }}/services/docread/poi/target/docread-poi.jar
+        run: python -m pytest -q -p no:cacheprovider $(python development-and-testing/scripts/test_shard.py ${{ matrix.shard }} 4)
+
+  web:
+    name: console and dashboard type-check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.11.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tivor/web exec tsc --noEmit -p .
+      - run: pnpm --filter @tivor/dashboard exec tsc --noEmit -p .
+
+  playbook-docs:
+    # Task D: the playbook's Word and PDF files are made and checked only in the server image (pandoc 3, WeasyPrint,
+    # python-docx; never on anyone's laptop, D-67). PG_REQUIRE_DOC_TOOLS=1 makes a missing tool fail the tests instead
+    # of skipping them. Checks: the Word/PDF render tests, O6, G6-1 (DOCX and PDF parts), G6-4 (04 §15), AT-7.6
+    # (08), PR-07 (no LibreOffice in any image) and E-06's DOCX-text part (06). The synthetic playbook's DOCX and PDF
+    # are kept as an artifact for review. Synthetic data only.
+    name: playbook Word and PDF (server image)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server image
+        run: docker build -f infra/docker/Dockerfile.server -t tivor-server:docs .
+      - name: Word and PDF tests, O6, G6-1, G6-4, AT-7.6, PR-07, E-06 (DOCX text), font coverage
+        run: |
+          docker run --rm -u root -v "$PWD:/repo" -w /repo -e PG_REQUIRE_DOC_TOOLS=1 tivor-server:docs sh -c '
+            pip install --no-cache-dir pytest==9.1.1 hypothesis==6.169.0 &&
+            python -m pytest -q -rfEs --tb=short --show-capture=no -p no:cacheprovider \
+              development-and-testing/tests/render/test_document.py \
+              development-and-testing/tests/render/test_playbook_documents.py \
+              development-and-testing/tests/render/test_font_coverage.py \
+              development-and-testing/tests/render/test_no_libreoffice.py'
+      - name: Render the synthetic playbook and read it back
+        if: always()
+        run: |
+          docker run --rm -u root -v "$PWD:/repo" -w /repo tivor-server:docs \
+            python development-and-testing/scripts/render_synthetic_playbook.py /repo/playbook-out
+      - name: Keep the DOCX and PDF for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playbook-docx-pdf
+          path: playbook-out/
+          if-no-files-found: error
+
+  dashboard-browser:
+    # W5b: the client dashboard drawn in headless Chromium inside the server image, with the bundle the image built
+    # (apps/dashboard/dist, Dockerfile.server stage `dashboard`): 04 §15 O5 (no console error, no failed load, zero
+    # colour pixels, no sideways scroll, the year switch; desktop 1440 and phone 390, light and dark) and O7 (the
+    # page's own self-test), on the page files step 12b stored after a real steps 10-13 run, and a planted DATA-02
+    # failure. PG_REQUIRE_DOC_TOOLS=1: a missing browser or bundle fails instead of skipping. Synthetic data only.
+    # Also step 12b's two real-browser tests (owner D1a, 2026-12-02): their no-browser twins run in the `tests` job.
+    name: dashboard drawn in a browser (server image)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: tivor, POSTGRES_PASSWORD: tivor, POSTGRES_DB: tivor}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tivor" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server image
+        run: docker build -f infra/docker/Dockerfile.server -t tivor-server:browser .
+      - name: The image holds the built bundle and no Node
+        run: |
+          docker run --rm tivor-server:browser sh -c 'grep -q "/assets/" /app/apps/dashboard/dist/index.html && ! command -v node'
+      - name: The design specs, read with the runner's Node (the image has none)
+        run: node development-and-testing/tests/render/design_specs.js development-and-testing/design/dashboards/specs > design-specs.json
+      - name: O5, O7 and the page drawing tests (AT-7.5)
+        run: |
+          docker run --rm -u root --network host --shm-size=1g -v "$PWD:/repo" -w /repo \
+            -e PG_REQUIRE_DOC_TOOLS=1 -e DASHBOARD_BUNDLE_DIR=/app/apps/dashboard/dist -e PG_CHROMIUM_TIMEOUT_S=120 \
+            -e PG_DESIGN_SPECS_JSON=/repo/design-specs.json \
+            -e PYTHONPATH=/repo/packages/py:/repo:/repo/development-and-testing tivor-server:browser sh -c '
+            pip install --no-cache-dir pytest==9.1.1 hypothesis==6.169.0 httpx==0.28.1 &&
+            bash development-and-testing/scripts/ci_env.sh /tmp/ci &&
+            python -m pytest -q -rfEs --tb=short --show-capture=no -p no:cacheprovider \
+              development-and-testing/tests/render/test_pageshot.py \
+              development-and-testing/tests/orchestrator/test_rehearsal_10_to_13.py \
+              development-and-testing/tests/structure/test_image_contents.py \
+              "development-and-testing/tests/orchestrator/test_dashboard_step.py::test_with_a_real_browser_12b_opens_without_the_job_setting" \
+              "development-and-testing/tests/orchestrator/test_dashboard_step.py::test_with_a_real_browser_the_check_is_served_screenshots_of_the_drawn_page"'
+
+  images:
+    name: server and devcontainer images (Python pin)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server image
+        run: docker build -f infra/docker/Dockerfile.server -t tivor-server:ci .
+      - name: Server image runs the pinned Python
+        run: docker run --rm tivor-server:ci python -c "import sys; print('.'.join(map(str, sys.version_info[:3])))" | grep -Fx "$(cat .python-version)"
+      - name: Devcontainer image
+        run: docker build -f .devcontainer/Dockerfile -t tivor-dev:ci .
+      - name: Devcontainer image runs the pinned Python, Node 24 and pnpm
+        run: |
+          docker run --rm tivor-dev:ci python -c "import sys; print('.'.join(map(str, sys.version_info[:3])))" | grep -Fx "$(cat .python-version)"
+          docker run --rm tivor-dev:ci node --version | grep -E '^v24\.'
+          docker run --rm tivor-dev:ci pnpm --version

@@ -1,0 +1,16 @@
+{
+ "schema": "pg.recipe.v1", "recipe_id": "R-synthetic-bank-csv", "version": 1, "format": "csv", "doc_type": "bank_statement",
+ "format_fingerprint": {"producer": "Synthetic Bank", "doc_type": "bank_statement", "header_regex": "^Date,Narration,Chq No,Withdrawal,Deposit,Balance$"},
+ "regions": [{"id": "main", "where": {"sheet": "csv", "range": "used"}, "header_row_regex": "^Date,Narration"}],
+ "columns": {"date": {"col": 1, "format": "DD/MM/YYYY"}, "description": {"col": 2}, "check_number": {"col": 3},
+             "amount_out": {"col": 4}, "amount_in": {"col": 5}, "balance": {"col": 6}},
+ "sign": {"convention": "in_out_columns", "brackets_negative": true, "trailing_minus": true},
+ "scale": {"default": "units"},
+ "date_blocks": {"pattern": "statement_period_header", "regex": "^Statement period: (\\S+) to (\\S+)$"},
+ "row_classes": [{"class": "not_a_record", "when": {"description_regex": "^(Opening|Closing) Balance$"}},
+                 {"class": "total", "when": {"description_regex": "^Total$"}},
+                 {"class": "record", "when": "default"}],
+ "foots": [{"total_row_class": "total", "sums": "records_since_previous_total", "fields": ["amount_out", "amount_in"]}],
+ "controls": {"opening_balance": {"label_regex": "^Opening Balance$"}, "closing_balance": {"label_regex": "^Closing Balance$"}},
+ "voucher_series": [], "skip": []
+}

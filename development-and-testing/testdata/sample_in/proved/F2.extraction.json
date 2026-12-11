@@ -1,0 +1,5052 @@
+{
+ "controls": {
+  "printed_grand_total": "141656990.00"
+ },
+ "coverage": {
+  "money_tokens": 117,
+  "money_tokens_assigned": 117,
+  "skipped": [],
+  "tables_assigned": 1,
+  "tables_found": 1
+ },
+ "currency": "INR",
+ "doc": "sales_register_FY23-24_to_FY26-27Q1.csv",
+ "doc_type": "sales_register",
+ "file_id": "F2",
+ "file_sha256": "56ff2b3f916ff277da17280a6397db3f58086a091f9f4a61cb53347812d166a5",
+ "flags": [],
+ "job_id": "00000000-0000-4000-8000-0000000000a2",
+ "locale_used": {
+  "country": "IN",
+  "date_order": "DMY",
+  "decimal": ".",
+  "fy_start": "04-01",
+  "grouping": "3-2"
+ },
+ "minor_per_major": 100,
+ "reader": {
+  "engine": "sample-in-standin",
+  "engine_version": "1",
+  "model_self_report": null,
+  "recipe": null,
+  "role": "A",
+  "route": "cells",
+  "session_ref": null
+ },
+ "records": [
+  {
+   "amount": "835050.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-04-19",
+   "flags": [],
+   "invoice_no": "DE/1001",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "293",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "835050.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 2
+   },
+   "printed": {
+    "amount": "8,35,050.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "19-04-2023",
+    "invoice_no": "DE/1001",
+    "lines[0].qty": "293",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,35,050.00"
+   },
+   "record_id": "F2-R0001",
+   "seq": 1,
+   "units_from_text": null
+  },
+  {
+   "amount": "1182350.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-04-06",
+   "flags": [],
+   "invoice_no": "DE/1002",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "271",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "772350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "250",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "410000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 3
+   },
+   "printed": {
+    "amount": "11,82,350.00",
+    "customer": "Annapurna Traders",
+    "date": "06-04-2023",
+    "invoice_no": "DE/1002",
+    "lines[0].qty": "271",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,72,350.00",
+    "lines[1].qty": "250",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,10,000.00"
+   },
+   "record_id": "F2-R0002",
+   "seq": 2,
+   "units_from_text": null
+  },
+  {
+   "amount": "2231470.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-04-12",
+   "flags": [],
+   "invoice_no": "DE/1003",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "211",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "601350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "201",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "329640.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "254",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1300480.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 5
+   },
+   "printed": {
+    "amount": "22,31,470.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "12-04-2023",
+    "invoice_no": "DE/1003",
+    "lines[0].qty": "211",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,01,350.00",
+    "lines[1].qty": "201",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,29,640.00",
+    "lines[2].qty": "254",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,00,480.00"
+   },
+   "record_id": "F2-R0003",
+   "seq": 3,
+   "units_from_text": null
+  },
+  {
+   "amount": "738150.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-05-13",
+   "flags": [],
+   "invoice_no": "DE/1004",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "259",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "738150.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 8
+   },
+   "printed": {
+    "amount": "7,38,150.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "13-05-2023",
+    "invoice_no": "DE/1004",
+    "lines[0].qty": "259",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,38,150.00"
+   },
+   "record_id": "F2-R0004",
+   "seq": 4,
+   "units_from_text": null
+  },
+  {
+   "amount": "1041250.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-05-15",
+   "flags": [],
+   "invoice_no": "DE/1005",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "233",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "664050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "230",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "377200.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 9
+   },
+   "printed": {
+    "amount": "10,41,250.00",
+    "customer": "Annapurna Traders",
+    "date": "15-05-2023",
+    "invoice_no": "DE/1005",
+    "lines[0].qty": "233",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,64,050.00",
+    "lines[1].qty": "230",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,77,200.00"
+   },
+   "record_id": "F2-R0005",
+   "seq": 5,
+   "units_from_text": null
+  },
+  {
+   "amount": "384750.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-05-10",
+   "flags": [],
+   "invoice_no": "DE/1006",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "135",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "384750.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 11
+   },
+   "printed": {
+    "amount": "3,84,750.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "10-05-2023",
+    "invoice_no": "DE/1006",
+    "lines[0].qty": "135",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,84,750.00"
+   },
+   "record_id": "F2-R0006",
+   "seq": 6,
+   "units_from_text": null
+  },
+  {
+   "amount": "2313720.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-06-16",
+   "flags": [],
+   "invoice_no": "DE/1007",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "200",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "570000.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "289",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "473960.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "248",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1269760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 12
+   },
+   "printed": {
+    "amount": "23,13,720.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "16-06-2023",
+    "invoice_no": "DE/1007",
+    "lines[0].qty": "200",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,70,000.00",
+    "lines[1].qty": "289",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,73,960.00",
+    "lines[2].qty": "248",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "12,69,760.00"
+   },
+   "record_id": "F2-R0007",
+   "seq": 7,
+   "units_from_text": null
+  },
+  {
+   "amount": "1920990.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-06-20",
+   "flags": [],
+   "invoice_no": "DE/1008",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "223",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "635550.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "200",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "328000.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "187",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "957440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 15
+   },
+   "printed": {
+    "amount": "19,20,990.00",
+    "customer": "Annapurna Traders",
+    "date": "20-06-2023",
+    "invoice_no": "DE/1008",
+    "lines[0].qty": "223",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,35,550.00",
+    "lines[1].qty": "200",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,28,000.00",
+    "lines[2].qty": "187",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "9,57,440.00"
+   },
+   "record_id": "F2-R0008",
+   "seq": 8,
+   "units_from_text": null
+  },
+  {
+   "amount": "2246190.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-06-15",
+   "flags": [],
+   "invoice_no": "DE/1009",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "171",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "487350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "139",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "227960.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "299",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1530880.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 18
+   },
+   "printed": {
+    "amount": "22,46,190.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "15-06-2023",
+    "invoice_no": "DE/1009",
+    "lines[0].qty": "171",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,87,350.00",
+    "lines[1].qty": "139",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,27,960.00",
+    "lines[2].qty": "299",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "15,30,880.00"
+   },
+   "record_id": "F2-R0009",
+   "seq": 9,
+   "units_from_text": null
+  },
+  {
+   "amount": "421800.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-07-12",
+   "flags": [],
+   "invoice_no": "DE/1010",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "148",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "421800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 21
+   },
+   "printed": {
+    "amount": "4,21,800.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "12-07-2023",
+    "invoice_no": "DE/1010",
+    "lines[0].qty": "148",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,21,800.00"
+   },
+   "record_id": "F2-R0010",
+   "seq": 10,
+   "units_from_text": null
+  },
+  {
+   "amount": "350550.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-07-14",
+   "flags": [],
+   "invoice_no": "DE/1011",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "123",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "350550.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 22
+   },
+   "printed": {
+    "amount": "3,50,550.00",
+    "customer": "Annapurna Traders",
+    "date": "14-07-2023",
+    "invoice_no": "DE/1011",
+    "lines[0].qty": "123",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,50,550.00"
+   },
+   "record_id": "F2-R0011",
+   "seq": 11,
+   "units_from_text": null
+  },
+  {
+   "amount": "902300.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-07-03",
+   "flags": [],
+   "invoice_no": "DE/1012",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "190",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "541500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "220",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "360800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 23
+   },
+   "printed": {
+    "amount": "9,02,300.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "03-07-2023",
+    "invoice_no": "DE/1012",
+    "lines[0].qty": "190",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,41,500.00",
+    "lines[1].qty": "220",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,60,800.00"
+   },
+   "record_id": "F2-R0012",
+   "seq": 12,
+   "units_from_text": null
+  },
+  {
+   "amount": "852970.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-08-05",
+   "flags": [],
+   "invoice_no": "DE/1013",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "217",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "618450.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "143",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "234520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 25
+   },
+   "printed": {
+    "amount": "8,52,970.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "05-08-2023",
+    "invoice_no": "DE/1013",
+    "lines[0].qty": "217",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,18,450.00",
+    "lines[1].qty": "143",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,34,520.00"
+   },
+   "record_id": "F2-R0013",
+   "seq": 13,
+   "units_from_text": null
+  },
+  {
+   "amount": "872100.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-08-06",
+   "flags": [],
+   "invoice_no": "DE/1014",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "306",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "872100.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 27
+   },
+   "printed": {
+    "amount": "8,72,100.00",
+    "customer": "Annapurna Traders",
+    "date": "06-08-2023",
+    "invoice_no": "DE/1014",
+    "lines[0].qty": "306",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,72,100.00"
+   },
+   "record_id": "F2-R0014",
+   "seq": 14,
+   "units_from_text": null
+  },
+  {
+   "amount": "734500.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-08-10",
+   "flags": [],
+   "invoice_no": "DE/1015",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "134",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "381900.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "215",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "352600.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 28
+   },
+   "printed": {
+    "amount": "7,34,500.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "10-08-2023",
+    "invoice_no": "DE/1015",
+    "lines[0].qty": "134",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,81,900.00",
+    "lines[1].qty": "215",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,52,600.00"
+   },
+   "record_id": "F2-R0015",
+   "seq": 15,
+   "units_from_text": null
+  },
+  {
+   "amount": "490200.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-09-06",
+   "flags": [],
+   "invoice_no": "DE/1016",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "172",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "490200.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 30
+   },
+   "printed": {
+    "amount": "4,90,200.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "06-09-2023",
+    "invoice_no": "DE/1016",
+    "lines[0].qty": "172",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,90,200.00"
+   },
+   "record_id": "F2-R0016",
+   "seq": 16,
+   "units_from_text": null
+  },
+  {
+   "amount": "1147880.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-09-02",
+   "flags": [],
+   "invoice_no": "DE/1017",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "252",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "718200.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "262",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "429680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 31
+   },
+   "printed": {
+    "amount": "11,47,880.00",
+    "customer": "Annapurna Traders",
+    "date": "02-09-2023",
+    "invoice_no": "DE/1017",
+    "lines[0].qty": "252",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,18,200.00",
+    "lines[1].qty": "262",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,29,680.00"
+   },
+   "record_id": "F2-R0017",
+   "seq": 17,
+   "units_from_text": null
+  },
+  {
+   "amount": "535800.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-09-02",
+   "flags": [],
+   "invoice_no": "DE/1018",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "188",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "535800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 33
+   },
+   "printed": {
+    "amount": "5,35,800.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "02-09-2023",
+    "invoice_no": "DE/1018",
+    "lines[0].qty": "188",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,35,800.00"
+   },
+   "record_id": "F2-R0018",
+   "seq": 18,
+   "units_from_text": null
+  },
+  {
+   "amount": "1232220.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-10-04",
+   "flags": [],
+   "invoice_no": "DE/1019",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "258",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "735300.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "303",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "496920.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 34
+   },
+   "printed": {
+    "amount": "12,32,220.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "04-10-2023",
+    "invoice_no": "DE/1019",
+    "lines[0].qty": "258",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,35,300.00",
+    "lines[1].qty": "303",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,96,920.00"
+   },
+   "record_id": "F2-R0019",
+   "seq": 19,
+   "units_from_text": null
+  },
+  {
+   "amount": "1378810.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-10-17",
+   "flags": [],
+   "invoice_no": "DE/1020",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "145",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "413250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "211",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "346040.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "121",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "619520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 36
+   },
+   "printed": {
+    "amount": "13,78,810.00",
+    "customer": "Annapurna Traders",
+    "date": "17-10-2023",
+    "invoice_no": "DE/1020",
+    "lines[0].qty": "145",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,13,250.00",
+    "lines[1].qty": "211",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,46,040.00",
+    "lines[2].qty": "121",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "6,19,520.00"
+   },
+   "record_id": "F2-R0020",
+   "seq": 20,
+   "units_from_text": null
+  },
+  {
+   "amount": "421800.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-10-10",
+   "flags": [],
+   "invoice_no": "DE/1021",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "148",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "421800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 39
+   },
+   "printed": {
+    "amount": "4,21,800.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "10-10-2023",
+    "invoice_no": "DE/1021",
+    "lines[0].qty": "148",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,21,800.00"
+   },
+   "record_id": "F2-R0021",
+   "seq": 21,
+   "units_from_text": null
+  },
+  {
+   "amount": "1046960.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-11-20",
+   "flags": [],
+   "invoice_no": "DE/1022",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "296",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "843600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "124",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "203360.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 40
+   },
+   "printed": {
+    "amount": "10,46,960.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "20-11-2023",
+    "invoice_no": "DE/1022",
+    "lines[0].qty": "296",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,43,600.00",
+    "lines[1].qty": "124",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,03,360.00"
+   },
+   "record_id": "F2-R0022",
+   "seq": 22,
+   "units_from_text": null
+  },
+  {
+   "amount": "883500.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-11-08",
+   "flags": [],
+   "invoice_no": "DE/1023",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "310",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "883500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 42
+   },
+   "printed": {
+    "amount": "8,83,500.00",
+    "customer": "Annapurna Traders",
+    "date": "08-11-2023",
+    "invoice_no": "DE/1023",
+    "lines[0].qty": "310",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,83,500.00"
+   },
+   "record_id": "F2-R0023",
+   "seq": 23,
+   "units_from_text": null
+  },
+  {
+   "amount": "743850.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-11-07",
+   "flags": [],
+   "invoice_no": "DE/1024",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "261",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "743850.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 43
+   },
+   "printed": {
+    "amount": "7,43,850.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "07-11-2023",
+    "invoice_no": "DE/1024",
+    "lines[0].qty": "261",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,43,850.00"
+   },
+   "record_id": "F2-R0024",
+   "seq": 24,
+   "units_from_text": null
+  },
+  {
+   "amount": "1842940.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2023-12-12",
+   "flags": [],
+   "invoice_no": "DE/1025",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "178",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "507300.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "215",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "352600.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "192",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "983040.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 44
+   },
+   "printed": {
+    "amount": "18,42,940.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "12-12-2023",
+    "invoice_no": "DE/1025",
+    "lines[0].qty": "178",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,07,300.00",
+    "lines[1].qty": "215",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,52,600.00",
+    "lines[2].qty": "192",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "9,83,040.00"
+   },
+   "record_id": "F2-R0025",
+   "seq": 25,
+   "units_from_text": null
+  },
+  {
+   "amount": "447450.00",
+   "customer": "Annapurna Traders",
+   "date": "2023-12-02",
+   "flags": [],
+   "invoice_no": "DE/1026",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "157",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "447450.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 47
+   },
+   "printed": {
+    "amount": "4,47,450.00",
+    "customer": "Annapurna Traders",
+    "date": "02-12-2023",
+    "invoice_no": "DE/1026",
+    "lines[0].qty": "157",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,47,450.00"
+   },
+   "record_id": "F2-R0026",
+   "seq": 26,
+   "units_from_text": null
+  },
+  {
+   "amount": "2097480.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2023-12-05",
+   "flags": [],
+   "invoice_no": "DE/1027",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "268",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "763800.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "270",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "442800.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "174",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "890880.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 48
+   },
+   "printed": {
+    "amount": "20,97,480.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "05-12-2023",
+    "invoice_no": "DE/1027",
+    "lines[0].qty": "268",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,63,800.00",
+    "lines[1].qty": "270",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,42,800.00",
+    "lines[2].qty": "174",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "8,90,880.00"
+   },
+   "record_id": "F2-R0027",
+   "seq": 27,
+   "units_from_text": null
+  },
+  {
+   "amount": "860700.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-01-09",
+   "flags": [],
+   "invoice_no": "DE/1028",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "302",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "860700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 51
+   },
+   "printed": {
+    "amount": "8,60,700.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "09-01-2024",
+    "invoice_no": "DE/1028",
+    "lines[0].qty": "302",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,60,700.00"
+   },
+   "record_id": "F2-R0028",
+   "seq": 28,
+   "units_from_text": null
+  },
+  {
+   "amount": "1034640.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-01-08",
+   "flags": [],
+   "invoice_no": "DE/1029",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "256",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "729600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "186",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "305040.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 52
+   },
+   "printed": {
+    "amount": "10,34,640.00",
+    "customer": "Annapurna Traders",
+    "date": "08-01-2024",
+    "invoice_no": "DE/1029",
+    "lines[0].qty": "256",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,29,600.00",
+    "lines[1].qty": "186",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,05,040.00"
+   },
+   "record_id": "F2-R0029",
+   "seq": 29,
+   "units_from_text": null
+  },
+  {
+   "amount": "912000.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-01-18",
+   "flags": [],
+   "invoice_no": "DE/1030",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "320",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "912000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 54
+   },
+   "printed": {
+    "amount": "9,12,000.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "18-01-2024",
+    "invoice_no": "DE/1030",
+    "lines[0].qty": "320",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "9,12,000.00"
+   },
+   "record_id": "F2-R0030",
+   "seq": 30,
+   "units_from_text": null
+  },
+  {
+   "amount": "356250.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-02-08",
+   "flags": [],
+   "invoice_no": "DE/1031",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "125",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "356250.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 55
+   },
+   "printed": {
+    "amount": "3,56,250.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "08-02-2024",
+    "invoice_no": "DE/1031",
+    "lines[0].qty": "125",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,56,250.00"
+   },
+   "record_id": "F2-R0031",
+   "seq": 31,
+   "units_from_text": null
+  },
+  {
+   "amount": "1182780.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-02-02",
+   "flags": [],
+   "invoice_no": "DE/1032",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "270",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "769500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "252",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "413280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 56
+   },
+   "printed": {
+    "amount": "11,82,780.00",
+    "customer": "Annapurna Traders",
+    "date": "02-02-2024",
+    "invoice_no": "DE/1032",
+    "lines[0].qty": "270",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,69,500.00",
+    "lines[1].qty": "252",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,13,280.00"
+   },
+   "record_id": "F2-R0032",
+   "seq": 32,
+   "units_from_text": null
+  },
+  {
+   "amount": "1176920.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-02-17",
+   "flags": [],
+   "invoice_no": "DE/1033",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "276",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "786600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "238",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "390320.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 58
+   },
+   "printed": {
+    "amount": "11,76,920.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "17-02-2024",
+    "invoice_no": "DE/1033",
+    "lines[0].qty": "276",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,86,600.00",
+    "lines[1].qty": "238",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,90,320.00"
+   },
+   "record_id": "F2-R0033",
+   "seq": 33,
+   "units_from_text": null
+  },
+  {
+   "amount": "1260780.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-03-02",
+   "flags": [],
+   "invoice_no": "DE/1034",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "306",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "872100.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "237",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "388680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 60
+   },
+   "printed": {
+    "amount": "12,60,780.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "02-03-2024",
+    "invoice_no": "DE/1034",
+    "lines[0].qty": "306",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,72,100.00",
+    "lines[1].qty": "237",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,88,680.00"
+   },
+   "record_id": "F2-R0034",
+   "seq": 34,
+   "units_from_text": null
+  },
+  {
+   "amount": "1023120.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-03-11",
+   "flags": [],
+   "invoice_no": "DE/1035",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "176",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "501600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "318",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "521520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 62
+   },
+   "printed": {
+    "amount": "10,23,120.00",
+    "customer": "Annapurna Traders",
+    "date": "11-03-2024",
+    "invoice_no": "DE/1035",
+    "lines[0].qty": "176",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,01,600.00",
+    "lines[1].qty": "318",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "5,21,520.00"
+   },
+   "record_id": "F2-R0035",
+   "seq": 35,
+   "units_from_text": null
+  },
+  {
+   "amount": "629850.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-03-11",
+   "flags": [],
+   "invoice_no": "DE/1036",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "221",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "629850.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 64
+   },
+   "printed": {
+    "amount": "6,29,850.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "11-03-2024",
+    "invoice_no": "DE/1036",
+    "lines[0].qty": "221",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,29,850.00"
+   },
+   "record_id": "F2-R0036",
+   "seq": 36,
+   "units_from_text": null
+  },
+  {
+   "amount": "1052700.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-04-17",
+   "flags": [],
+   "invoice_no": "DE/1037",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "214",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "609900.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "270",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "442800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 65
+   },
+   "printed": {
+    "amount": "10,52,700.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "17-04-2024",
+    "invoice_no": "DE/1037",
+    "lines[0].qty": "214",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,09,900.00",
+    "lines[1].qty": "270",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,42,800.00"
+   },
+   "record_id": "F2-R0037",
+   "seq": 37,
+   "units_from_text": null
+  },
+  {
+   "amount": "1047540.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-04-06",
+   "flags": [],
+   "invoice_no": "DE/1038",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "226",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "644100.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "246",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "403440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 67
+   },
+   "printed": {
+    "amount": "10,47,540.00",
+    "customer": "Annapurna Traders",
+    "date": "06-04-2024",
+    "invoice_no": "DE/1038",
+    "lines[0].qty": "226",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,44,100.00",
+    "lines[1].qty": "246",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,03,440.00"
+   },
+   "record_id": "F2-R0038",
+   "seq": 38,
+   "units_from_text": null
+  },
+  {
+   "amount": "1060690.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-04-11",
+   "flags": [],
+   "invoice_no": "DE/1039",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "245",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "698250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "221",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "362440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 69
+   },
+   "printed": {
+    "amount": "10,60,690.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "11-04-2024",
+    "invoice_no": "DE/1039",
+    "lines[0].qty": "245",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,98,250.00",
+    "lines[1].qty": "221",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,62,440.00"
+   },
+   "record_id": "F2-R0039",
+   "seq": 39,
+   "units_from_text": null
+  },
+  {
+   "amount": "984710.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-05-09",
+   "flags": [],
+   "invoice_no": "DE/1040",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "231",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "658350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "199",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "326360.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 71
+   },
+   "printed": {
+    "amount": "9,84,710.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "09-05-2024",
+    "invoice_no": "DE/1040",
+    "lines[0].qty": "231",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,58,350.00",
+    "lines[1].qty": "199",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,26,360.00"
+   },
+   "record_id": "F2-R0040",
+   "seq": 40,
+   "units_from_text": null
+  },
+  {
+   "amount": "709230.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-05-13",
+   "flags": [],
+   "invoice_no": "DE/1041",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "147",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "418950.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "177",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "290280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 73
+   },
+   "printed": {
+    "amount": "7,09,230.00",
+    "customer": "Annapurna Traders",
+    "date": "13-05-2024",
+    "invoice_no": "DE/1041",
+    "lines[0].qty": "147",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,18,950.00",
+    "lines[1].qty": "177",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,90,280.00"
+   },
+   "record_id": "F2-R0041",
+   "seq": 41,
+   "units_from_text": null
+  },
+  {
+   "amount": "2131510.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-05-16",
+   "flags": [],
+   "invoice_no": "DE/1042",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "291",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "829350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "282",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "462480.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "164",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "839680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 75
+   },
+   "printed": {
+    "amount": "21,31,510.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "16-05-2024",
+    "invoice_no": "DE/1042",
+    "lines[0].qty": "291",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,29,350.00",
+    "lines[1].qty": "282",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,62,480.00",
+    "lines[2].qty": "164",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "8,39,680.00"
+   },
+   "record_id": "F2-R0042",
+   "seq": 42,
+   "units_from_text": null
+  },
+  {
+   "amount": "636960.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-06-08",
+   "flags": [],
+   "invoice_no": "DE/1043",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "132",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "376200.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "159",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "260760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 78
+   },
+   "printed": {
+    "amount": "6,36,960.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "08-06-2024",
+    "invoice_no": "DE/1043",
+    "lines[0].qty": "132",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,76,200.00",
+    "lines[1].qty": "159",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,60,760.00"
+   },
+   "record_id": "F2-R0043",
+   "seq": 43,
+   "units_from_text": null
+  },
+  {
+   "amount": "943300.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-06-13",
+   "flags": [],
+   "invoice_no": "DE/1044",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "190",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "541500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "245",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "401800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 80
+   },
+   "printed": {
+    "amount": "9,43,300.00",
+    "customer": "Annapurna Traders",
+    "date": "13-06-2024",
+    "invoice_no": "DE/1044",
+    "lines[0].qty": "190",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,41,500.00",
+    "lines[1].qty": "245",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,01,800.00"
+   },
+   "record_id": "F2-R0044",
+   "seq": 44,
+   "units_from_text": null
+  },
+  {
+   "amount": "1720790.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-06-09",
+   "flags": [],
+   "invoice_no": "DE/1045",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "231",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "658350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "217",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "355880.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "138",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "706560.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 82
+   },
+   "printed": {
+    "amount": "17,20,790.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "09-06-2024",
+    "invoice_no": "DE/1045",
+    "lines[0].qty": "231",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,58,350.00",
+    "lines[1].qty": "217",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,55,880.00",
+    "lines[2].qty": "138",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "7,06,560.00"
+   },
+   "record_id": "F2-R0045",
+   "seq": 45,
+   "units_from_text": null
+  },
+  {
+   "amount": "2065020.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-07-12",
+   "flags": [],
+   "invoice_no": "DE/1046",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "150",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "427500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "218",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "357520.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "250",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1280000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 85
+   },
+   "printed": {
+    "amount": "20,65,020.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "12-07-2024",
+    "invoice_no": "DE/1046",
+    "lines[0].qty": "150",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,27,500.00",
+    "lines[1].qty": "218",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,57,520.00",
+    "lines[2].qty": "250",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "12,80,000.00"
+   },
+   "record_id": "F2-R0046",
+   "seq": 46,
+   "units_from_text": null
+  },
+  {
+   "amount": "912000.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-07-03",
+   "flags": [],
+   "invoice_no": "DE/1047",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "320",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "912000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 88
+   },
+   "printed": {
+    "amount": "9,12,000.00",
+    "customer": "Annapurna Traders",
+    "date": "03-07-2024",
+    "invoice_no": "DE/1047",
+    "lines[0].qty": "320",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "9,12,000.00"
+   },
+   "record_id": "F2-R0047",
+   "seq": 47,
+   "units_from_text": null
+  },
+  {
+   "amount": "646950.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-07-06",
+   "flags": [],
+   "invoice_no": "DE/1048",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "227",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "646950.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 89
+   },
+   "printed": {
+    "amount": "6,46,950.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "06-07-2024",
+    "invoice_no": "DE/1048",
+    "lines[0].qty": "227",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,46,950.00"
+   },
+   "record_id": "F2-R0048",
+   "seq": 48,
+   "units_from_text": null
+  },
+  {
+   "amount": "1155040.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-08-11",
+   "flags": [],
+   "invoice_no": "DE/1049",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "304",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "866400.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "176",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "288640.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 90
+   },
+   "printed": {
+    "amount": "11,55,040.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "11-08-2024",
+    "invoice_no": "DE/1049",
+    "lines[0].qty": "304",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,66,400.00",
+    "lines[1].qty": "176",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,88,640.00"
+   },
+   "record_id": "F2-R0049",
+   "seq": 49,
+   "units_from_text": null
+  },
+  {
+   "amount": "1095650.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-08-12",
+   "flags": [],
+   "invoice_no": "DE/1050",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "301",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "857850.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "145",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "237800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 92
+   },
+   "printed": {
+    "amount": "10,95,650.00",
+    "customer": "Annapurna Traders",
+    "date": "12-08-2024",
+    "invoice_no": "DE/1050",
+    "lines[0].qty": "301",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,57,850.00",
+    "lines[1].qty": "145",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,37,800.00"
+   },
+   "record_id": "F2-R0050",
+   "seq": 50,
+   "units_from_text": null
+  },
+  {
+   "amount": "678300.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-08-11",
+   "flags": [],
+   "invoice_no": "DE/1051",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "238",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "678300.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 94
+   },
+   "printed": {
+    "amount": "6,78,300.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "11-08-2024",
+    "invoice_no": "DE/1051",
+    "lines[0].qty": "238",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,78,300.00"
+   },
+   "record_id": "F2-R0051",
+   "seq": 51,
+   "units_from_text": null
+  },
+  {
+   "amount": "393300.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-09-13",
+   "flags": [],
+   "invoice_no": "DE/1052",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "138",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "393300.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 95
+   },
+   "printed": {
+    "amount": "3,93,300.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "13-09-2024",
+    "invoice_no": "DE/1052",
+    "lines[0].qty": "138",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,93,300.00"
+   },
+   "record_id": "F2-R0052",
+   "seq": 52,
+   "units_from_text": null
+  },
+  {
+   "amount": "1594860.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-09-20",
+   "flags": [],
+   "invoice_no": "DE/1053",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "170",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "484500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "215",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "352600.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "148",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "757760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 96
+   },
+   "printed": {
+    "amount": "15,94,860.00",
+    "customer": "Annapurna Traders",
+    "date": "20-09-2024",
+    "invoice_no": "DE/1053",
+    "lines[0].qty": "170",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,84,500.00",
+    "lines[1].qty": "215",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,52,600.00",
+    "lines[2].qty": "148",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "7,57,760.00"
+   },
+   "record_id": "F2-R0053",
+   "seq": 53,
+   "units_from_text": null
+  },
+  {
+   "amount": "1964490.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-09-18",
+   "flags": [],
+   "invoice_no": "DE/1054",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "277",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "789450.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "320",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "524800.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "127",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "650240.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 99
+   },
+   "printed": {
+    "amount": "19,64,490.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "18-09-2024",
+    "invoice_no": "DE/1054",
+    "lines[0].qty": "277",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,89,450.00",
+    "lines[1].qty": "320",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "5,24,800.00",
+    "lines[2].qty": "127",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "6,50,240.00"
+   },
+   "record_id": "F2-R0054",
+   "seq": 54,
+   "units_from_text": null
+  },
+  {
+   "amount": "959080.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-10-08",
+   "flags": [],
+   "invoice_no": "DE/1055",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "180",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "513000.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "272",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "446080.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 102
+   },
+   "printed": {
+    "amount": "9,59,080.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "08-10-2024",
+    "invoice_no": "DE/1055",
+    "lines[0].qty": "180",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,13,000.00",
+    "lines[1].qty": "272",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,46,080.00"
+   },
+   "record_id": "F2-R0055",
+   "seq": 55,
+   "units_from_text": null
+  },
+  {
+   "amount": "2357760.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-10-05",
+   "flags": [],
+   "invoice_no": "DE/1056",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "208",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "592800.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "252",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "413280.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "264",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1351680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 104
+   },
+   "printed": {
+    "amount": "23,57,760.00",
+    "customer": "Annapurna Traders",
+    "date": "05-10-2024",
+    "invoice_no": "DE/1056",
+    "lines[0].qty": "208",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,92,800.00",
+    "lines[1].qty": "252",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,13,280.00",
+    "lines[2].qty": "264",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,51,680.00"
+   },
+   "record_id": "F2-R0056",
+   "seq": 56,
+   "units_from_text": null
+  },
+  {
+   "amount": "575700.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-10-16",
+   "flags": [],
+   "invoice_no": "DE/1057",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "202",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "575700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 107
+   },
+   "printed": {
+    "amount": "5,75,700.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "16-10-2024",
+    "invoice_no": "DE/1057",
+    "lines[0].qty": "202",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,75,700.00"
+   },
+   "record_id": "F2-R0057",
+   "seq": 57,
+   "units_from_text": null
+  },
+  {
+   "amount": "2350170.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-11-07",
+   "flags": [],
+   "invoice_no": "DE/1058",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "225",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "641250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "171",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "280440.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "279",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1428480.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 108
+   },
+   "printed": {
+    "amount": "23,50,170.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "07-11-2024",
+    "invoice_no": "DE/1058",
+    "lines[0].qty": "225",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,41,250.00",
+    "lines[1].qty": "171",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,80,440.00",
+    "lines[2].qty": "279",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "14,28,480.00"
+   },
+   "record_id": "F2-R0058",
+   "seq": 58,
+   "units_from_text": null
+  },
+  {
+   "amount": "370500.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-11-10",
+   "flags": [],
+   "invoice_no": "DE/1059",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "130",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "370500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 111
+   },
+   "printed": {
+    "amount": "3,70,500.00",
+    "customer": "Annapurna Traders",
+    "date": "10-11-2024",
+    "invoice_no": "DE/1059",
+    "lines[0].qty": "130",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,70,500.00"
+   },
+   "record_id": "F2-R0059",
+   "seq": 59,
+   "units_from_text": null
+  },
+  {
+   "amount": "995970.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-11-07",
+   "flags": [],
+   "invoice_no": "DE/1060",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "201",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "572850.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "258",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "423120.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 112
+   },
+   "printed": {
+    "amount": "9,95,970.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "07-11-2024",
+    "invoice_no": "DE/1060",
+    "lines[0].qty": "201",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,72,850.00",
+    "lines[1].qty": "258",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,23,120.00"
+   },
+   "record_id": "F2-R0060",
+   "seq": 60,
+   "units_from_text": null
+  },
+  {
+   "amount": "775080.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2024-12-05",
+   "flags": [],
+   "invoice_no": "DE/1061",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "196",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "558600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "132",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "216480.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 114
+   },
+   "printed": {
+    "amount": "7,75,080.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "05-12-2024",
+    "invoice_no": "DE/1061",
+    "lines[0].qty": "196",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,58,600.00",
+    "lines[1].qty": "132",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,16,480.00"
+   },
+   "record_id": "F2-R0061",
+   "seq": 61,
+   "units_from_text": null
+  },
+  {
+   "amount": "2236450.00",
+   "customer": "Annapurna Traders",
+   "date": "2024-12-05",
+   "flags": [],
+   "invoice_no": "DE/1062",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "313",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "892050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "314",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "514960.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "162",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "829440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 116
+   },
+   "printed": {
+    "amount": "22,36,450.00",
+    "customer": "Annapurna Traders",
+    "date": "05-12-2024",
+    "invoice_no": "DE/1062",
+    "lines[0].qty": "313",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,92,050.00",
+    "lines[1].qty": "314",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "5,14,960.00",
+    "lines[2].qty": "162",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "8,29,440.00"
+   },
+   "record_id": "F2-R0062",
+   "seq": 62,
+   "units_from_text": null
+  },
+  {
+   "amount": "618140.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2024-12-19",
+   "flags": [],
+   "invoice_no": "DE/1063",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "130",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "370500.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "151",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "247640.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 119
+   },
+   "printed": {
+    "amount": "6,18,140.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "19-12-2024",
+    "invoice_no": "DE/1063",
+    "lines[0].qty": "130",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,70,500.00",
+    "lines[1].qty": "151",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,47,640.00"
+   },
+   "record_id": "F2-R0063",
+   "seq": 63,
+   "units_from_text": null
+  },
+  {
+   "amount": "2593130.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-01-16",
+   "flags": [],
+   "invoice_no": "DE/1064",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "225",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "641250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "213",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "349320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "313",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1602560.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 121
+   },
+   "printed": {
+    "amount": "25,93,130.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "16-01-2025",
+    "invoice_no": "DE/1064",
+    "lines[0].qty": "225",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,41,250.00",
+    "lines[1].qty": "213",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,49,320.00",
+    "lines[2].qty": "313",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "16,02,560.00"
+   },
+   "record_id": "F2-R0064",
+   "seq": 64,
+   "units_from_text": null
+  },
+  {
+   "amount": "798000.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-01-07",
+   "flags": [],
+   "invoice_no": "DE/1065",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "280",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "798000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 124
+   },
+   "printed": {
+    "amount": "7,98,000.00",
+    "customer": "Annapurna Traders",
+    "date": "07-01-2025",
+    "invoice_no": "DE/1065",
+    "lines[0].qty": "280",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,98,000.00"
+   },
+   "record_id": "F2-R0065",
+   "seq": 65,
+   "units_from_text": null
+  },
+  {
+   "amount": "2291590.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-01-18",
+   "flags": [],
+   "invoice_no": "DE/1066",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "223",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "635550.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "145",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "237800.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "277",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1418240.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 125
+   },
+   "printed": {
+    "amount": "22,91,590.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "18-01-2025",
+    "invoice_no": "DE/1066",
+    "lines[0].qty": "223",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,35,550.00",
+    "lines[1].qty": "145",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,37,800.00",
+    "lines[2].qty": "277",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "14,18,240.00"
+   },
+   "record_id": "F2-R0066",
+   "seq": 66,
+   "units_from_text": null
+  },
+  {
+   "amount": "834870.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-02-10",
+   "flags": [],
+   "invoice_no": "DE/1067",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "179",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "510150.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "198",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "324720.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 128
+   },
+   "printed": {
+    "amount": "8,34,870.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "10-02-2025",
+    "invoice_no": "DE/1067",
+    "lines[0].qty": "179",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,10,150.00",
+    "lines[1].qty": "198",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,24,720.00"
+   },
+   "record_id": "F2-R0067",
+   "seq": 67,
+   "units_from_text": null
+  },
+  {
+   "amount": "464550.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-02-10",
+   "flags": [],
+   "invoice_no": "DE/1068",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "163",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "464550.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 130
+   },
+   "printed": {
+    "amount": "4,64,550.00",
+    "customer": "Annapurna Traders",
+    "date": "10-02-2025",
+    "invoice_no": "DE/1068",
+    "lines[0].qty": "163",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,64,550.00"
+   },
+   "record_id": "F2-R0068",
+   "seq": 68,
+   "units_from_text": null
+  },
+  {
+   "amount": "2159570.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-02-09",
+   "flags": [],
+   "invoice_no": "DE/1069",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "133",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "379050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "249",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "408360.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "268",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1372160.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 131
+   },
+   "printed": {
+    "amount": "21,59,570.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "09-02-2025",
+    "invoice_no": "DE/1069",
+    "lines[0].qty": "133",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,79,050.00",
+    "lines[1].qty": "249",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,08,360.00",
+    "lines[2].qty": "268",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,72,160.00"
+   },
+   "record_id": "F2-R0069",
+   "seq": 69,
+   "units_from_text": null
+  },
+  {
+   "amount": "769500.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-03-05",
+   "flags": [],
+   "invoice_no": "DE/1070",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "270",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "769500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 134
+   },
+   "printed": {
+    "amount": "7,69,500.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "05-03-2025",
+    "invoice_no": "DE/1070",
+    "lines[0].qty": "270",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,69,500.00"
+   },
+   "record_id": "F2-R0070",
+   "seq": 70,
+   "units_from_text": null
+  },
+  {
+   "amount": "2249100.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-03-09",
+   "flags": [],
+   "invoice_no": "DE/1071",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "294",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "837900.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "208",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "341120.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "209",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1070080.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 135
+   },
+   "printed": {
+    "amount": "22,49,100.00",
+    "customer": "Annapurna Traders",
+    "date": "09-03-2025",
+    "invoice_no": "DE/1071",
+    "lines[0].qty": "294",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,37,900.00",
+    "lines[1].qty": "208",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,41,120.00",
+    "lines[2].qty": "209",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,70,080.00"
+   },
+   "record_id": "F2-R0071",
+   "seq": 71,
+   "units_from_text": null
+  },
+  {
+   "amount": "986480.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-03-17",
+   "flags": [],
+   "invoice_no": "DE/1072",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "204",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "581400.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "247",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "405080.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 138
+   },
+   "printed": {
+    "amount": "9,86,480.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "17-03-2025",
+    "invoice_no": "DE/1072",
+    "lines[0].qty": "204",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,81,400.00",
+    "lines[1].qty": "247",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,05,080.00"
+   },
+   "record_id": "F2-R0072",
+   "seq": 72,
+   "units_from_text": null
+  },
+  {
+   "amount": "2156890.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-04-03",
+   "flags": [],
+   "invoice_no": "DE/1073",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "133",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "379050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "238",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "390320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "271",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1387520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 140
+   },
+   "printed": {
+    "amount": "21,56,890.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "03-04-2025",
+    "invoice_no": "DE/1073",
+    "lines[0].qty": "133",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,79,050.00",
+    "lines[1].qty": "238",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,90,320.00",
+    "lines[2].qty": "271",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,87,520.00"
+   },
+   "record_id": "F2-R0073",
+   "seq": 73,
+   "units_from_text": null
+  },
+  {
+   "amount": "2316650.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-04-02",
+   "flags": [],
+   "invoice_no": "DE/1074",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "173",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "493050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "166",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "272240.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "303",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1551360.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 143
+   },
+   "printed": {
+    "amount": "23,16,650.00",
+    "customer": "Annapurna Traders",
+    "date": "02-04-2025",
+    "invoice_no": "DE/1074",
+    "lines[0].qty": "173",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,93,050.00",
+    "lines[1].qty": "166",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,72,240.00",
+    "lines[2].qty": "303",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "15,51,360.00"
+   },
+   "record_id": "F2-R0074",
+   "seq": 74,
+   "units_from_text": null
+  },
+  {
+   "amount": "2237020.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-04-12",
+   "flags": [],
+   "invoice_no": "DE/1075",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "206",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "587100.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "288",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "472320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "230",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1177600.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 146
+   },
+   "printed": {
+    "amount": "22,37,020.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "12-04-2025",
+    "invoice_no": "DE/1075",
+    "lines[0].qty": "206",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,87,100.00",
+    "lines[1].qty": "288",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,72,320.00",
+    "lines[2].qty": "230",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "11,77,600.00"
+   },
+   "record_id": "F2-R0075",
+   "seq": 75,
+   "units_from_text": null
+  },
+  {
+   "amount": "1601010.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-05-15",
+   "flags": [],
+   "invoice_no": "DE/1076",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "141",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "401850.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "163",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "267320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "182",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "931840.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 149
+   },
+   "printed": {
+    "amount": "16,01,010.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "15-05-2025",
+    "invoice_no": "DE/1076",
+    "lines[0].qty": "141",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,01,850.00",
+    "lines[1].qty": "163",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,67,320.00",
+    "lines[2].qty": "182",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "9,31,840.00"
+   },
+   "record_id": "F2-R0076",
+   "seq": 76,
+   "units_from_text": null
+  },
+  {
+   "amount": "615600.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-05-03",
+   "flags": [],
+   "invoice_no": "DE/1077",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "216",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "615600.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 152
+   },
+   "printed": {
+    "amount": "6,15,600.00",
+    "customer": "Annapurna Traders",
+    "date": "03-05-2025",
+    "invoice_no": "DE/1077",
+    "lines[0].qty": "216",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,15,600.00"
+   },
+   "record_id": "F2-R0077",
+   "seq": 77,
+   "units_from_text": null
+  },
+  {
+   "amount": "808740.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-05-16",
+   "flags": [],
+   "invoice_no": "DE/1078",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "194",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "552900.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "156",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "255840.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 153
+   },
+   "printed": {
+    "amount": "8,08,740.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "16-05-2025",
+    "invoice_no": "DE/1078",
+    "lines[0].qty": "194",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,52,900.00",
+    "lines[1].qty": "156",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,55,840.00"
+   },
+   "record_id": "F2-R0078",
+   "seq": 78,
+   "units_from_text": null
+  },
+  {
+   "amount": "1751100.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-06-09",
+   "flags": [],
+   "invoice_no": "DE/1079",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "214",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "609900.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "162",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "265680.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "171",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "875520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 155
+   },
+   "printed": {
+    "amount": "17,51,100.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "09-06-2025",
+    "invoice_no": "DE/1079",
+    "lines[0].qty": "214",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,09,900.00",
+    "lines[1].qty": "162",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,65,680.00",
+    "lines[2].qty": "171",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "8,75,520.00"
+   },
+   "record_id": "F2-R0079",
+   "seq": 79,
+   "units_from_text": null
+  },
+  {
+   "amount": "2391310.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-06-06",
+   "flags": [],
+   "invoice_no": "DE/1080",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "295",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "840750.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "268",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "439520.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "217",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1111040.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 158
+   },
+   "printed": {
+    "amount": "23,91,310.00",
+    "customer": "Annapurna Traders",
+    "date": "06-06-2025",
+    "invoice_no": "DE/1080",
+    "lines[0].qty": "295",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,40,750.00",
+    "lines[1].qty": "268",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,39,520.00",
+    "lines[2].qty": "217",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "11,11,040.00"
+   },
+   "record_id": "F2-R0080",
+   "seq": 80,
+   "units_from_text": null
+  },
+  {
+   "amount": "2038420.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-06-05",
+   "flags": [],
+   "invoice_no": "DE/1081",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "166",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "473100.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "149",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "244360.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "258",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1320960.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 161
+   },
+   "printed": {
+    "amount": "20,38,420.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "05-06-2025",
+    "invoice_no": "DE/1081",
+    "lines[0].qty": "166",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,73,100.00",
+    "lines[1].qty": "149",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,44,360.00",
+    "lines[2].qty": "258",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,20,960.00"
+   },
+   "record_id": "F2-R0081",
+   "seq": 81,
+   "units_from_text": null
+  },
+  {
+   "amount": "467400.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-07-09",
+   "flags": [],
+   "invoice_no": "DE/1082",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "164",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "467400.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 164
+   },
+   "printed": {
+    "amount": "4,67,400.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "09-07-2025",
+    "invoice_no": "DE/1082",
+    "lines[0].qty": "164",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,67,400.00"
+   },
+   "record_id": "F2-R0082",
+   "seq": 82,
+   "units_from_text": null
+  },
+  {
+   "amount": "898490.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-07-07",
+   "flags": [],
+   "invoice_no": "DE/1083",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "237",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "675450.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "136",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "223040.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 165
+   },
+   "printed": {
+    "amount": "8,98,490.00",
+    "customer": "Annapurna Traders",
+    "date": "07-07-2025",
+    "invoice_no": "DE/1083",
+    "lines[0].qty": "237",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,75,450.00",
+    "lines[1].qty": "136",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,23,040.00"
+   },
+   "record_id": "F2-R0083",
+   "seq": 83,
+   "units_from_text": null
+  },
+  {
+   "amount": "1154530.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-07-03",
+   "flags": [],
+   "invoice_no": "DE/1084",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "309",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "880650.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "167",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "273880.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 167
+   },
+   "printed": {
+    "amount": "11,54,530.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "03-07-2025",
+    "invoice_no": "DE/1084",
+    "lines[0].qty": "309",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,80,650.00",
+    "lines[1].qty": "167",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,73,880.00"
+   },
+   "record_id": "F2-R0084",
+   "seq": 84,
+   "units_from_text": null
+  },
+  {
+   "amount": "763800.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-08-14",
+   "flags": [],
+   "invoice_no": "DE/1085",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "268",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "763800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 169
+   },
+   "printed": {
+    "amount": "7,63,800.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "14-08-2025",
+    "invoice_no": "DE/1085",
+    "lines[0].qty": "268",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,63,800.00"
+   },
+   "record_id": "F2-R0085",
+   "seq": 85,
+   "units_from_text": null
+  },
+  {
+   "amount": "746700.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-08-17",
+   "flags": [],
+   "invoice_no": "DE/1086",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "262",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "746700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 170
+   },
+   "printed": {
+    "amount": "7,46,700.00",
+    "customer": "Annapurna Traders",
+    "date": "17-08-2025",
+    "invoice_no": "DE/1086",
+    "lines[0].qty": "262",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,46,700.00"
+   },
+   "record_id": "F2-R0086",
+   "seq": 86,
+   "units_from_text": null
+  },
+  {
+   "amount": "2426440.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-08-03",
+   "flags": [],
+   "invoice_no": "DE/1087",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "292",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "832200.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "304",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "498560.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "214",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1095680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 171
+   },
+   "printed": {
+    "amount": "24,26,440.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "03-08-2025",
+    "invoice_no": "DE/1087",
+    "lines[0].qty": "292",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,32,200.00",
+    "lines[1].qty": "304",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,98,560.00",
+    "lines[2].qty": "214",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,95,680.00"
+   },
+   "record_id": "F2-R0087",
+   "seq": 87,
+   "units_from_text": null
+  },
+  {
+   "amount": "861810.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-09-16",
+   "flags": [],
+   "invoice_no": "DE/1088",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "185",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "527250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "204",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "334560.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 174
+   },
+   "printed": {
+    "amount": "8,61,810.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "16-09-2025",
+    "invoice_no": "DE/1088",
+    "lines[0].qty": "185",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,27,250.00",
+    "lines[1].qty": "204",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,34,560.00"
+   },
+   "record_id": "F2-R0088",
+   "seq": 88,
+   "units_from_text": null
+  },
+  {
+   "amount": "2162130.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-09-07",
+   "flags": [],
+   "invoice_no": "DE/1089",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "245",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "698250.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "237",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "388680.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "210",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1075200.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 176
+   },
+   "printed": {
+    "amount": "21,62,130.00",
+    "customer": "Annapurna Traders",
+    "date": "07-09-2025",
+    "invoice_no": "DE/1089",
+    "lines[0].qty": "245",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,98,250.00",
+    "lines[1].qty": "237",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,88,680.00",
+    "lines[2].qty": "210",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,75,200.00"
+   },
+   "record_id": "F2-R0089",
+   "seq": 89,
+   "units_from_text": null
+  },
+  {
+   "amount": "2367660.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-09-03",
+   "flags": [],
+   "invoice_no": "DE/1090",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "198",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "564300.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "188",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "308320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "292",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1495040.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 179
+   },
+   "printed": {
+    "amount": "23,67,660.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "03-09-2025",
+    "invoice_no": "DE/1090",
+    "lines[0].qty": "198",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,64,300.00",
+    "lines[1].qty": "188",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,08,320.00",
+    "lines[2].qty": "292",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "14,95,040.00"
+   },
+   "record_id": "F2-R0090",
+   "seq": 90,
+   "units_from_text": null
+  },
+  {
+   "amount": "1004290.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-10-03",
+   "flags": [],
+   "invoice_no": "DE/1091",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "277",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "789450.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "131",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "214840.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 182
+   },
+   "printed": {
+    "amount": "10,04,290.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "03-10-2025",
+    "invoice_no": "DE/1091",
+    "lines[0].qty": "277",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,89,450.00",
+    "lines[1].qty": "131",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,14,840.00"
+   },
+   "record_id": "F2-R0091",
+   "seq": 91,
+   "units_from_text": null
+  },
+  {
+   "amount": "789490.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-10-12",
+   "flags": [],
+   "invoice_no": "DE/1092",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "193",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "550050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "146",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "239440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 184
+   },
+   "printed": {
+    "amount": "7,89,490.00",
+    "customer": "Annapurna Traders",
+    "date": "12-10-2025",
+    "invoice_no": "DE/1092",
+    "lines[0].qty": "193",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,50,050.00",
+    "lines[1].qty": "146",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,39,440.00"
+   },
+   "record_id": "F2-R0092",
+   "seq": 92,
+   "units_from_text": null
+  },
+  {
+   "amount": "1141330.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-10-02",
+   "flags": [],
+   "invoice_no": "DE/1093",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "313",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "892050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "152",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "249280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 186
+   },
+   "printed": {
+    "amount": "11,41,330.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "02-10-2025",
+    "invoice_no": "DE/1093",
+    "lines[0].qty": "313",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,92,050.00",
+    "lines[1].qty": "152",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,49,280.00"
+   },
+   "record_id": "F2-R0093",
+   "seq": 93,
+   "units_from_text": null
+  },
+  {
+   "amount": "1140390.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-11-12",
+   "flags": [],
+   "invoice_no": "DE/1094",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "319",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "909150.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "141",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "231240.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 188
+   },
+   "printed": {
+    "amount": "11,40,390.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "12-11-2025",
+    "invoice_no": "DE/1094",
+    "lines[0].qty": "319",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "9,09,150.00",
+    "lines[1].qty": "141",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,31,240.00"
+   },
+   "record_id": "F2-R0094",
+   "seq": 94,
+   "units_from_text": null
+  },
+  {
+   "amount": "2307320.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-11-02",
+   "flags": [],
+   "invoice_no": "DE/1095",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "280",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "798000.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "221",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "362440.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "224",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1146880.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 190
+   },
+   "printed": {
+    "amount": "23,07,320.00",
+    "customer": "Annapurna Traders",
+    "date": "02-11-2025",
+    "invoice_no": "DE/1095",
+    "lines[0].qty": "280",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,98,000.00",
+    "lines[1].qty": "221",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,62,440.00",
+    "lines[2].qty": "224",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "11,46,880.00"
+   },
+   "record_id": "F2-R0095",
+   "seq": 95,
+   "units_from_text": null
+  },
+  {
+   "amount": "564300.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-11-19",
+   "flags": [],
+   "invoice_no": "DE/1096",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "198",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "564300.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 193
+   },
+   "printed": {
+    "amount": "5,64,300.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "19-11-2025",
+    "invoice_no": "DE/1096",
+    "lines[0].qty": "198",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,64,300.00"
+   },
+   "record_id": "F2-R0096",
+   "seq": 96,
+   "units_from_text": null
+  },
+  {
+   "amount": "1684410.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2025-12-07",
+   "flags": [],
+   "invoice_no": "DE/1097",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "157",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "447450.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "236",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "387040.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "166",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "849920.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 194
+   },
+   "printed": {
+    "amount": "16,84,410.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "07-12-2025",
+    "invoice_no": "DE/1097",
+    "lines[0].qty": "157",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,47,450.00",
+    "lines[1].qty": "236",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,87,040.00",
+    "lines[2].qty": "166",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "8,49,920.00"
+   },
+   "record_id": "F2-R0097",
+   "seq": 97,
+   "units_from_text": null
+  },
+  {
+   "amount": "1909360.00",
+   "customer": "Annapurna Traders",
+   "date": "2025-12-03",
+   "flags": [],
+   "invoice_no": "DE/1098",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "124",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "353400.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "315",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "516600.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "203",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1039360.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 197
+   },
+   "printed": {
+    "amount": "19,09,360.00",
+    "customer": "Annapurna Traders",
+    "date": "03-12-2025",
+    "invoice_no": "DE/1098",
+    "lines[0].qty": "124",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "3,53,400.00",
+    "lines[1].qty": "315",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "5,16,600.00",
+    "lines[2].qty": "203",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,39,360.00"
+   },
+   "record_id": "F2-R0098",
+   "seq": 98,
+   "units_from_text": null
+  },
+  {
+   "amount": "840280.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2025-12-15",
+   "flags": [],
+   "invoice_no": "DE/1099",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "216",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "615600.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "137",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "224680.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 200
+   },
+   "printed": {
+    "amount": "8,40,280.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "15-12-2025",
+    "invoice_no": "DE/1099",
+    "lines[0].qty": "216",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,15,600.00",
+    "lines[1].qty": "137",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,24,680.00"
+   },
+   "record_id": "F2-R0099",
+   "seq": 99,
+   "units_from_text": null
+  },
+  {
+   "amount": "1106640.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-01-02",
+   "flags": [],
+   "invoice_no": "DE/1100",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "264",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "752400.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "216",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "354240.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 202
+   },
+   "printed": {
+    "amount": "11,06,640.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "02-01-2026",
+    "invoice_no": "DE/1100",
+    "lines[0].qty": "264",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,52,400.00",
+    "lines[1].qty": "216",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,54,240.00"
+   },
+   "record_id": "F2-R0100",
+   "seq": 100,
+   "units_from_text": null
+  },
+  {
+   "amount": "790100.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-01-18",
+   "flags": [],
+   "invoice_no": "DE/1101",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "142",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "404700.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "235",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "385400.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 204
+   },
+   "printed": {
+    "amount": "7,90,100.00",
+    "customer": "Annapurna Traders",
+    "date": "18-01-2026",
+    "invoice_no": "DE/1101",
+    "lines[0].qty": "142",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,04,700.00",
+    "lines[1].qty": "235",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,85,400.00"
+   },
+   "record_id": "F2-R0101",
+   "seq": 101,
+   "units_from_text": null
+  },
+  {
+   "amount": "424650.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-01-12",
+   "flags": [],
+   "invoice_no": "DE/1102",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "149",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "424650.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 206
+   },
+   "printed": {
+    "amount": "4,24,650.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "12-01-2026",
+    "invoice_no": "DE/1102",
+    "lines[0].qty": "149",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,24,650.00"
+   },
+   "record_id": "F2-R0102",
+   "seq": 102,
+   "units_from_text": null
+  },
+  {
+   "amount": "487350.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-02-12",
+   "flags": [],
+   "invoice_no": "DE/1103",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "171",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "487350.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 207
+   },
+   "printed": {
+    "amount": "4,87,350.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "12-02-2026",
+    "invoice_no": "DE/1103",
+    "lines[0].qty": "171",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,87,350.00"
+   },
+   "record_id": "F2-R0103",
+   "seq": 103,
+   "units_from_text": null
+  },
+  {
+   "amount": "1170930.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-02-14",
+   "flags": [],
+   "invoice_no": "DE/1104",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "309",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "880650.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "177",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "290280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 208
+   },
+   "printed": {
+    "amount": "11,70,930.00",
+    "customer": "Annapurna Traders",
+    "date": "14-02-2026",
+    "invoice_no": "DE/1104",
+    "lines[0].qty": "309",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,80,650.00",
+    "lines[1].qty": "177",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,90,280.00"
+   },
+   "record_id": "F2-R0104",
+   "seq": 104,
+   "units_from_text": null
+  },
+  {
+   "amount": "487350.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-02-03",
+   "flags": [],
+   "invoice_no": "DE/1105",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "171",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "487350.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 210
+   },
+   "printed": {
+    "amount": "4,87,350.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "03-02-2026",
+    "invoice_no": "DE/1105",
+    "lines[0].qty": "171",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,87,350.00"
+   },
+   "record_id": "F2-R0105",
+   "seq": 105,
+   "units_from_text": null
+  },
+  {
+   "amount": "1000860.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-03-13",
+   "flags": [],
+   "invoice_no": "DE/1106",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "182",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "518700.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "294",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "482160.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 211
+   },
+   "printed": {
+    "amount": "10,00,860.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "13-03-2026",
+    "invoice_no": "DE/1106",
+    "lines[0].qty": "182",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "5,18,700.00",
+    "lines[1].qty": "294",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "4,82,160.00"
+   },
+   "record_id": "F2-R0106",
+   "seq": 106,
+   "units_from_text": null
+  },
+  {
+   "amount": "2034330.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-03-15",
+   "flags": [],
+   "invoice_no": "DE/1107",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "221",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "629850.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "232",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "380480.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "200",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1024000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 213
+   },
+   "printed": {
+    "amount": "20,34,330.00",
+    "customer": "Annapurna Traders",
+    "date": "15-03-2026",
+    "invoice_no": "DE/1107",
+    "lines[0].qty": "221",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,29,850.00",
+    "lines[1].qty": "232",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,80,480.00",
+    "lines[2].qty": "200",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,24,000.00"
+   },
+   "record_id": "F2-R0107",
+   "seq": 107,
+   "units_from_text": null
+  },
+  {
+   "amount": "2048880.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-03-04",
+   "flags": [],
+   "invoice_no": "DE/1108",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "252",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "718200.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "187",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "306680.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "200",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1024000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 216
+   },
+   "printed": {
+    "amount": "20,48,880.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "04-03-2026",
+    "invoice_no": "DE/1108",
+    "lines[0].qty": "252",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,18,200.00",
+    "lines[1].qty": "187",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,06,680.00",
+    "lines[2].qty": "200",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "10,24,000.00"
+   },
+   "record_id": "F2-R0108",
+   "seq": 108,
+   "units_from_text": null
+  },
+  {
+   "amount": "852150.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-04-02",
+   "flags": [],
+   "invoice_no": "DE/1109",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "299",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "852150.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 219
+   },
+   "printed": {
+    "amount": "8,52,150.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "02-04-2026",
+    "invoice_no": "DE/1109",
+    "lines[0].qty": "299",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,52,150.00"
+   },
+   "record_id": "F2-R0109",
+   "seq": 109,
+   "units_from_text": null
+  },
+  {
+   "amount": "481650.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-04-11",
+   "flags": [],
+   "invoice_no": "DE/1110",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "169",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "481650.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 220
+   },
+   "printed": {
+    "amount": "4,81,650.00",
+    "customer": "Annapurna Traders",
+    "date": "11-04-2026",
+    "invoice_no": "DE/1110",
+    "lines[0].qty": "169",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,81,650.00"
+   },
+   "record_id": "F2-R0110",
+   "seq": 110,
+   "units_from_text": null
+  },
+  {
+   "amount": "421800.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-04-16",
+   "flags": [],
+   "invoice_no": "DE/1111",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "148",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "421800.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 221
+   },
+   "printed": {
+    "amount": "4,21,800.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "16-04-2026",
+    "invoice_no": "DE/1111",
+    "lines[0].qty": "148",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,21,800.00"
+   },
+   "record_id": "F2-R0111",
+   "seq": 111,
+   "units_from_text": null
+  },
+  {
+   "amount": "2746650.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-05-14",
+   "flags": [],
+   "invoice_no": "DE/1112",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "313",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "892050.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "213",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "349320.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "294",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1505280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 222
+   },
+   "printed": {
+    "amount": "27,46,650.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "14-05-2026",
+    "invoice_no": "DE/1112",
+    "lines[0].qty": "313",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "8,92,050.00",
+    "lines[1].qty": "213",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "3,49,320.00",
+    "lines[2].qty": "294",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "15,05,280.00"
+   },
+   "record_id": "F2-R0112",
+   "seq": 112,
+   "units_from_text": null
+  },
+  {
+   "amount": "498750.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-05-07",
+   "flags": [],
+   "invoice_no": "DE/1113",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "175",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "498750.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 225
+   },
+   "printed": {
+    "amount": "4,98,750.00",
+    "customer": "Annapurna Traders",
+    "date": "07-05-2026",
+    "invoice_no": "DE/1113",
+    "lines[0].qty": "175",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,98,750.00"
+   },
+   "record_id": "F2-R0113",
+   "seq": 113,
+   "units_from_text": null
+  },
+  {
+   "amount": "985710.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-05-08",
+   "flags": [],
+   "invoice_no": "DE/1114",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "263",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "749550.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "144",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "236160.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 226
+   },
+   "printed": {
+    "amount": "9,85,710.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "08-05-2026",
+    "invoice_no": "DE/1114",
+    "lines[0].qty": "263",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,49,550.00",
+    "lines[1].qty": "144",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,36,160.00"
+   },
+   "record_id": "F2-R0114",
+   "seq": 114,
+   "units_from_text": null
+  },
+  {
+   "amount": "682910.00",
+   "customer": "Kaveri Foods Pvt Ltd",
+   "date": "2026-06-14",
+   "flags": [],
+   "invoice_no": "DE/1115",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "151",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "430350.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "154",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "252560.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 228
+   },
+   "printed": {
+    "amount": "6,82,910.00",
+    "customer": "Kaveri Foods Pvt Ltd",
+    "date": "14-06-2026",
+    "invoice_no": "DE/1115",
+    "lines[0].qty": "151",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "4,30,350.00",
+    "lines[1].qty": "154",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "2,52,560.00"
+   },
+   "record_id": "F2-R0115",
+   "seq": 115,
+   "units_from_text": null
+  },
+  {
+   "amount": "2684110.00",
+   "customer": "Annapurna Traders",
+   "date": "2026-06-17",
+   "flags": [],
+   "invoice_no": "DE/1116",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "279",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "795150.00"
+    },
+    {
+     "description": "Chilli flakes 10kg",
+     "qty": "312",
+     "rate": "1640.00",
+     "unit": "bag",
+     "value": "511680.00"
+    },
+    {
+     "description": "Cumin seed 25kg",
+     "qty": "269",
+     "rate": "5120.00",
+     "unit": "bag",
+     "value": "1377280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 230
+   },
+   "printed": {
+    "amount": "26,84,110.00",
+    "customer": "Annapurna Traders",
+    "date": "17-06-2026",
+    "invoice_no": "DE/1116",
+    "lines[0].qty": "279",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "7,95,150.00",
+    "lines[1].qty": "312",
+    "lines[1].rate": "1,640.00",
+    "lines[1].value": "5,11,680.00",
+    "lines[2].qty": "269",
+    "lines[2].rate": "5,120.00",
+    "lines[2].value": "13,77,280.00"
+   },
+   "record_id": "F2-R0116",
+   "seq": 116,
+   "units_from_text": null
+  },
+  {
+   "amount": "692550.00",
+   "customer": "Global Spice Imports LLC",
+   "date": "2026-06-08",
+   "flags": [],
+   "invoice_no": "DE/1117",
+   "lines": [
+    {
+     "description": "Turmeric powder 25kg",
+     "qty": "243",
+     "rate": "2850.00",
+     "unit": "bag",
+     "value": "692550.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 233
+   },
+   "printed": {
+    "amount": "6,92,550.00",
+    "customer": "Global Spice Imports LLC",
+    "date": "08-06-2026",
+    "invoice_no": "DE/1117",
+    "lines[0].qty": "243",
+    "lines[0].rate": "2,850.00",
+    "lines[0].value": "6,92,550.00"
+   },
+   "record_id": "F2-R0117",
+   "seq": 117,
+   "units_from_text": null
+  }
+ ],
+ "scale_printed": "units",
+ "schema": "pg.extraction.v1",
+ "status": "extracted"
+}

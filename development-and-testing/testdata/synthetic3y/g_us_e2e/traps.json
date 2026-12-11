@@ -1,0 +1,36 @@
+{
+ "set": "G-US",
+ "profile": "e2e",
+ "traps": [
+  {
+   "id": "bracket_negatives",
+   "file": "qb_profit_and_loss_by_month_Jan2023-Mar2026.xlsx",
+   "what": "41 negative monthly figures print in brackets (format #,##0.00;(#,##0.00)); the balance sheets print negatives the same way",
+   "expect": "read as negative values; the printed brackets kept as printed"
+  },
+  {
+   "id": "thousands_scaled_statement",
+   "file": "balance_sheet_2023-12-31_reviewed.pdf",
+   "what": "the whole statement is printed in thousands of US dollars ('In thousands of US dollars, except unit data'); every amount must be multiplied by 1,000",
+   "expect": "values = printed x 1,000; a reader that drops the scale fails the cross-checks against the ledger and bank balances"
+  },
+  {
+   "id": "par_value_line",
+   "file": "balance_sheet_2023-12-31_reviewed.pdf",
+   "what": "the equity line 'Common units, $0.01 par value; 2,000,000 units authorized; 1,250,000 units issued and outstanding' prints its amount as 13 (thousands): the label holds three other numbers and the amount is tiny (the Crown Crafts pattern, 06 G-US-03)",
+   "expect": "amount 13,000.00; never 0.01, 2,000,000 or 1,250,000; line footing holds only with the right value. The QuickBooks balance sheets carry the same label at full value"
+  },
+  {
+   "id": "duplicated_invoice_row",
+   "file": "qb_sales_register_Jan2023-Mar2026.xlsx",
+   "what": "invoice 3201 (03/14/2025, Deering Oaks Cafe, 7,717.95) is printed twice in a row; the printed totals include both copies",
+   "expect": "found as a duplicate (same number, date, customer and amount); sales invoiced counts it once. Footing alone cannot catch it because the printed totals include it"
+  },
+  {
+   "id": "stray_value_in_sum_range",
+   "file": "qb_sales_register_Jan2023-Mar2026.xlsx",
+   "what": "an empty row in September 2024 holds only an amount, 17,171.47 (a copy of the row above), and the Total 2024 and TOTAL figures include it",
+   "expect": "line footing fails on Total 2024 and TOTAL by exactly that amount (flag stray_value_in_total); it is never read as an invoice"
+  }
+ ]
+}

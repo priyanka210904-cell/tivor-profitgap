@@ -1,0 +1,147 @@
+[
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c3",
+  "confidence": "owner_stated",
+  "fact_id": "F-0001",
+  "job_id": null,
+  "kind": "related_party",
+  "recorded_at": "2026-10-15T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2024",
+    "FY2025"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-15",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Whitfield Holdings LLC is the owner's family holding company (a related party).",
+  "status": "active",
+  "subject": "related_party",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Whitfield Holdings LLC"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c3",
+  "confidence": "owner_stated",
+  "fact_id": "F-0002",
+  "job_id": null,
+  "kind": "routing",
+  "recorded_at": "2026-10-15T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2024",
+    "FY2025"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-15",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The equipment loan is with Pine Ridge Credit Union; drawdowns, principal and interest go through the operating account.",
+  "status": "active",
+  "subject": "lender",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Pine Ridge Credit Union"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c3",
+  "confidence": "owner_stated",
+  "fact_id": "F-0003",
+  "job_id": null,
+  "kind": "rate",
+  "recorded_at": "2026-10-15T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2024",
+    "FY2025"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-15",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The equipment loan charges 8% a year (loan agreement).",
+  "status": "active",
+  "subject": "line_of_credit_rate",
+  "supersedes": null,
+  "value": {
+   "type": "pct",
+   "v": "0.08"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c3",
+  "confidence": "owner_stated",
+  "fact_id": "F-0004",
+  "job_id": null,
+  "kind": "alias",
+  "recorded_at": "2026-10-15T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2024",
+    "FY2025"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-15",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "'LKSHORE ROBOTICS' on the bank statement is Lakeshore Robotics LLC.",
+  "status": "active",
+  "subject": "LKSHORE ROBOTICS",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Lakeshore Robotics LLC"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c3",
+  "confidence": "owner_stated",
+  "fact_id": "F-0005",
+  "job_id": null,
+  "kind": "classification",
+  "recorded_at": "2026-10-15T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2024",
+    "FY2025"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-15",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Hillcrest Industrial Park is the landlord of the shop; the monthly check is rent.",
+  "status": "active",
+  "subject": "HILLCREST INDUSTRIAL PARK",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "rent"
+  }
+ }
+]

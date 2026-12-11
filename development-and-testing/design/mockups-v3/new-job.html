@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New job · Tivor</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .nj { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-8); font-size: 16px; line-height: 26px; }
+  .nj h1 { margin-bottom: var(--sp-2); }
+  .nj .lede { margin-bottom: var(--sp-7); }
+  .nj-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-6) 0; border-top: 1px solid var(--line); }
+  .nj-num { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 700 16px/1 var(--font-sans); }
+  .nj-step.is-done .nj-num { background: var(--action); color: var(--on-action); border-color: var(--action); }
+  .nj-step h2 { font: 700 20px/28px var(--font-sans); margin: 4px 0 var(--sp-2); }
+  .nj-help { color: var(--ink-2); margin-bottom: var(--sp-4); }
+  .nj .input, .nj .select { height: 48px; font-size: 16px; padding-left: 14px; }
+  .nj .select { background-position: calc(100% - 19px) 21px, calc(100% - 14px) 21px; }
+  .nj .textarea { font-size: 16px; line-height: 26px; min-height: 140px; padding: 14px; }
+  .nj-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); }
+  .nj-row .select { flex: 1 1 320px; max-width: 520px; }
+  .nj-link { background: none; border: 0; padding: 4px 0; font: 600 16px/24px var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .nj-link:hover { text-decoration-thickness: 2px; }
+  .nj-more .nj-link { text-align: left; }
+  .nj-add { margin-top: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface-2); }
+  .nj-add .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .nj label.lbl { display: block; font: 600 14px/20px var(--font-sans); margin-bottom: 6px; }
+  .nj-err { display: none; margin-top: var(--sp-2); font-weight: 600; }
+  .nj-err.is-on { display: block; }
+  .nj-err::before { content: "\2715\00a0"; font-family: var(--font-glyph); }
+  .nj-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2); text-align: center;
+    min-height: 220px; padding: var(--sp-6) var(--sp-5); border: 2px dashed var(--ink-muted); border-radius: var(--r-2); background: var(--surface); cursor: pointer; }
+  .nj-drop:hover { border-color: var(--ink); }
+  .nj-drop.is-over { border: 2px solid var(--line-strong); background: var(--surface-sunken); }
+  .nj-drop:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .nj-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .nj-drop__big { font: 700 20px/28px var(--font-sans); }
+  .nj-drop__ico { font: 400 40px/1 var(--font-glyph); }
+  .nj-drop__small { color: var(--ink-2); }
+  .nj-files { margin-top: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); }
+  .nj-file { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-mid); border-radius: var(--r-2); }
+  .nj-file.is-cannot { border: 1.5px dashed var(--ink); }
+  .nj-kind { font: 600 11px/1 var(--font-mono); text-transform: uppercase; border: 1px solid var(--line-mid); border-radius: 6px; padding: 8px 0; text-align: center; color: var(--ink-2); background: var(--surface-2); }
+  .nj-file__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nj-file__note { color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .nj-x { background: none; border: 0; padding: 6px; font: 600 14px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink); }
+  .nj-more { margin-top: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+  .nj-two { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-3); align-items: start; margin-bottom: var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 2px solid var(--ink); border-radius: var(--r-2); background: var(--surface); }
+  .nj-two p { font-size: 17px; line-height: 27px; }
+  .nj-two__g { width: 44px; height: 44px; border-radius: 50%; background: var(--action); color: var(--on-action); display: grid; place-items: center; font: 700 16px/1 var(--font-sans); }
+  .nj-pairhint { margin-top: var(--sp-2); color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .nj-can { margin-top: var(--sp-6); }
+  .nj-can h3 { font: 700 17px/24px var(--font-sans); margin-bottom: var(--sp-2); }
+  .nj-types { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .nj-type { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.3fr); gap: 2px var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 23px; }
+  .nj-type__g { font: 700 15px/23px var(--font-glyph); text-align: center; }
+  .nj-type__n { font-weight: 700; }
+  .nj-type__n small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; line-height: 19px; }
+  .nj-type__s { color: var(--ink); }
+  .nj-type__s em { display: block; font-style: normal; font-weight: 600; font-size: 13px; color: var(--ink-2); }
+  .nj-pair { display: flex; align-items: center; gap: var(--sp-2); margin-top: 6px; flex-wrap: wrap; font-size: 14px; }
+  .nj-pair .select { height: 36px; font-size: 14px; max-width: 280px; padding-left: 10px; }
+  .nj-pair__ok { font-weight: 600; }
+  .nj-conn { list-style: none; margin: var(--sp-3) 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .nj-conn label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-mid); border-radius: var(--r-1); cursor: pointer; font-size: 15px; }
+  .nj-conn label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  .nj-conn input { accent-color: var(--ink); margin: 0; }
+  .nj-people { display: flex; flex-direction: column; gap: var(--sp-2); max-width: 520px; }
+  .nj-person { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-mid); border-radius: var(--r-2); cursor: pointer; }
+  .nj-person:hover { border-color: var(--ink); }
+  .nj-person:has(input:checked) { border: 2px solid var(--ink); padding: calc(var(--sp-3) - 1px) calc(var(--sp-4) - 1px); }
+  .nj-person input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; flex: none; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; }
+  .nj-person input:checked { background: var(--action); border-color: var(--action); }
+  .nj-person input:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on-action); }
+  .nj-person input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .nj-person__role { color: var(--ink-2); font-size: 14px; margin-left: auto; }
+  .nj-go { padding-top: var(--sp-6); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-5); }
+  .nj-go .btn { height: 56px; padding: 0 36px; font-size: 17px; border-radius: var(--r-2); }
+  .nj-go p { color: var(--ink-2); }
+  @media (max-width: 640px) {
+    .nj { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+    .nj-step { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+    .nj-add .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .nj-drop { min-height: 180px; }
+    .nj-go .btn { width: 100%; }
+    .nj-two { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); }
+    .nj-two p { font-size: 16px; line-height: 25px; }
+    .nj-type { grid-template-columns: 24px minmax(0, 1fr); }
+    .nj-type__s { grid-column: 2; }
+    .nj-file { grid-template-columns: 44px minmax(0, 1fr); }
+    .nj-file .nj-x { grid-column: 2; justify-self: start; padding-left: 0; }
+    .nj-conn { grid-template-columns: minmax(0, 1fr); }
+    .nj-pair .select { max-width: 100%; flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="nj">
+  <h1>Start a new job</h1>
+  <p class="lede">Three quick steps, then pick who reviews. We'll take it from there and tell you when it's ready.</p>
+
+  <form id="jobForm" novalidate>
+    <!-- Step 1 -->
+    <section class="nj-step" id="s1" aria-labelledby="h1s">
+      <div class="nj-num" aria-hidden="true">1</div>
+      <div>
+        <h2 id="h1s">Which client?</h2>
+        <p class="nj-help">Pick the business this job is for.</p>
+        <div class="nj-row">
+          <label for="client" class="sr-only">Client</label>
+          <select id="client" class="select" required>
+            <option value="">Choose a client…</option>
+          </select>
+          <button type="button" class="nj-link" id="addClientBtn" aria-expanded="false" aria-controls="addClient">+ Add client</button>
+        </div>
+        <p class="nj-err" id="clientErr">Please choose a client, or add a new one.</p>
+
+        <div class="nj-add" id="addClient" hidden>
+          <div class="grid3">
+            <div>
+              <label class="lbl" for="ncName">Business name</label>
+              <input class="input" id="ncName" autocomplete="off" placeholder="e.g. Sample Spices Pvt Ltd">
+            </div>
+            <div>
+              <label class="lbl" for="ncCountry">Country</label>
+              <select class="select" id="ncCountry">
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>United Arab Emirates</option>
+                <option>Singapore</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="ncIndustry">What they do</label>
+              <input class="input" id="ncIndustry" autocomplete="off" placeholder="e.g. spice exports">
+            </div>
+          </div>
+          <p class="nj-err" id="ncErr">Please type the business name.</p>
+          <div class="nj-row" style="margin-top: var(--sp-4)">
+            <button type="button" class="btn btn--secondary btn--lg" id="ncSave">Save client</button>
+            <button type="button" class="nj-link" id="ncCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="nj-step" id="s2" aria-labelledby="h2s">
+      <div class="nj-num" aria-hidden="true">2</div>
+      <div>
+        <h2 id="h2s"><label for="problem">What's the problem?</label></h2>
+        <p class="nj-help">Write it the way the owner would say it. One or two sentences is enough.</p>
+        <textarea id="problem" class="textarea" required
+          placeholder="e.g. Sales went up last year but there is less money in the bank. Where is the money going?"></textarea>
+        <p class="nj-err" id="problemErr">Please describe the problem in a sentence or two.</p>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="nj-step" id="s3" aria-labelledby="h3s">
+      <div class="nj-num" aria-hidden="true">3</div>
+      <div>
+        <h2 id="h3s">Add the files</h2>
+        <p class="nj-help">Bank statements, sales and purchase records, profit and loss, anything you have.</p>
+
+        <div class="nj-two" id="twoVersions">
+          <div class="nj-two__g" aria-hidden="true">2&times;</div>
+          <p id="twoText">Best results: send <strong>two versions of the same records</strong>, for example the bank statement as PDF <strong>and</strong> Excel, or Tally as PDF <strong>and</strong> Excel. We compare the two. In our tests, this comparison caught the errors that survived every other check.</p>
+        </div>
+
+        <div class="nj-drop" id="drop">
+          <input type="file" id="fileInput" multiple
+            accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.xlsb,.xml,.xbrl,.htm,.html,.ofx,.qfx,.qbo,.pdf,.docx,.doc,.jpg,.jpeg,.png,.heic,.tif,.tiff,.zip"
+            aria-label="Add files: drop them here or choose from your computer. Any type is accepted.">
+          <div class="nj-drop__ico" aria-hidden="true">&#8593;</div>
+          <div class="nj-drop__big">Drop files here</div>
+          <div class="nj-drop__small">or <u>choose from your computer</u></div>
+          <div class="nj-drop__small">Any type: Excel, CSV, text, Tally XML, bank downloads (OFX, QFX), PDF, Word, scans and photos</div>
+        </div>
+
+        <div class="nj-files" id="fileList" aria-live="polite"></div>
+        <p class="nj-pairhint" id="pairHint" hidden>Two files with the same records? Pick the other file under &ldquo;Same records as&rdquo; so we compare them line by line.</p>
+
+        <div class="nj-more">
+          <button type="button" class="nj-link" id="connectBooks">Connect their accounting software (if they allow)</button>
+          <button type="button" class="nj-link" id="connectBank">Connect their bank (if they allow)</button>
+        </div>
+
+        <div class="nj-can" aria-labelledby="canT">
+          <h3 id="canT">What we can read</h3>
+          <ul class="nj-types" id="types"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviewer -->
+    <section class="nj-step" id="s4" aria-labelledby="h4s">
+      <div class="nj-num" aria-hidden="true">4</div>
+      <div>
+        <h2 id="h4s">Who will review?</h2>
+        <p class="nj-help">Someone other than you must approve the results before the client sees them.</p>
+        <div class="nj-people" id="people" role="radiogroup" aria-labelledby="h4s"></div>
+        <p class="nj-err" id="reviewErr">Please choose who will review this job.</p>
+      </div>
+    </section>
+
+    <div class="nj-go">
+      <button type="submit" class="btn btn--primary" id="startBtn">Start job</button>
+      <p>We'll start checking the files straight away.</p>
+    </div>
+  </form>
+</main>
+
+<script>
+(function () {
+  var D = window.PG3 || {};
+  var me = D.me || { name: 'Aswin', role: 'admin' };
+  var clients = (D.clients || []).slice();
+  var team = (D.team || []).slice();
+  var files = [];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg, icon) {
+    if (window.UI3 && UI3.toast) return UI3.toast(msg, icon ? { icon: icon } : undefined);
+    var t = document.createElement('div'); t.className = 'toast is-on'; t.setAttribute('role', 'status'); t.textContent = msg;
+    var h = document.querySelector('.toast-host') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast-host' }));
+    h.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+  }
+  // body HTML + {title, actions:[{label, primary, onClick}]}, same shape as UI3.modal
+  function modal(html, opts) {
+    if (window.UI3 && UI3.modal) return UI3.modal(html, opts);
+    opts = opts || {};
+    var acts = opts.actions || [{ label: 'Close', primary: true }];
+    var m = document.createElement('div'); m.className = 'modal is-open';
+    m.innerHTML = '<div class="modal__panel" role="dialog" aria-modal="true"><div class="modal__head"><h2 class="modal__title">' + esc(opts.title || '') + '</h2></div>' +
+      '<div class="modal__body">' + html + '</div><div class="modal__foot">' + acts.map(function (a, i) {
+        return '<button type="button" class="btn btn--lg ' + (a.primary ? 'btn--primary' : 'btn--secondary') + '" data-act="' + i + '">' + esc(a.label) + '</button>';
+      }).join('') + '</div></div>';
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (e.target === m || b) { var a = b && acts[+b.getAttribute('data-act')]; if (a && a.onClick) a.onClick(); m.remove(); }
+    });
+    document.body.appendChild(m);
+    m.querySelector('[data-act]').focus();
+  }
+
+  /* Step 1: clients */
+  function fillClients(selectId) {
+    var sel = $('client');
+    sel.innerHTML = '<option value="">Choose a client…</option>' + clients.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.country) + ')</option>';
+    }).join('');
+    if (selectId) sel.value = selectId;
+  }
+  fillClients();
+  var pre = new URLSearchParams(location.search).get('client');
+  if (pre) $('client').value = pre;
+
+  function showAdd(on) {
+    $('addClient').hidden = !on;
+    $('addClientBtn').setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) $('ncName').focus();
+  }
+  $('addClientBtn').addEventListener('click', function () { showAdd($('addClient').hidden); });
+  $('ncCancel').addEventListener('click', function () { showAdd(false); $('ncErr').classList.remove('is-on'); });
+  $('ncSave').addEventListener('click', function () {
+    var name = $('ncName').value.trim();
+    if (!name) { $('ncErr').classList.add('is-on'); $('ncName').focus(); return; }
+    $('ncErr').classList.remove('is-on');
+    var c = { id: 'new-' + Date.now(), name: name, country: $('ncCountry').value, industry: $('ncIndustry').value.trim() || 'Not given' };
+    clients.push(c);
+    if (D.clients) D.clients.push(c);
+    fillClients(c.id);
+    $('ncName').value = ''; $('ncIndustry').value = '';
+    showAdd(false);
+    $('clientErr').classList.remove('is-on');
+    mark();
+    toast(name + ' added as a client');
+  });
+
+  /* Step 3: files. Every type in the table is accepted; scans are kept but not read yet. */
+  var TYPES = D.dataTypes || [];
+  $('types').innerHTML = TYPES.map(function (t) {
+    return '<li class="nj-type"><span class="nj-type__g" aria-hidden="true">' + esc(t.icon) + '</span>' +
+      '<span class="nj-type__n">' + esc(t.name) + '<small>' + esc(t.inputs) + '</small></span>' +
+      '<span class="nj-type__s"><em>' + esc(t.status) + (t.when ? ' · ' + esc(t.when) : '') + '</em>' + esc(t.sure) + '</span></li>';
+  }).join('');
+
+  function kindOf(name) {
+    var ext = (name.split('.').pop() || '').toLowerCase();
+    if (ext === 'pdf') return /scan/i.test(name) ? 'Scan' : 'PDF';
+    if (ext === 'docx') return 'Word';
+    if (ext === 'doc') return 'Word (old)';
+    if (['xls', 'xlsx', 'xlsm', 'xlsb'].indexOf(ext) > -1) return 'Excel';
+    if (['csv', 'tsv', 'txt'].indexOf(ext) > -1) return ext.toUpperCase();
+    if (ext === 'xml') return 'XML';
+    if (['xbrl', 'htm', 'html'].indexOf(ext) > -1) return 'XBRL';
+    if (ext === 'zip') return 'ZIP';
+    if (['ofx', 'qfx', 'qbo'].indexOf(ext) > -1) return 'Bank file';
+    if (['jpg', 'jpeg', 'png', 'heic', 'tif', 'tiff'].indexOf(ext) > -1) return 'Scan';
+    return 'Other';
+  }
+  function base(name) { return name.replace(/\.[^.]+$/, '').trim().toLowerCase(); }
+  function noteFor(f) {
+    if (f.kind === 'Scan') return "Can't read scans yet: please also send a digital version. We'll keep this one with the job.";
+    if (f.kind === 'Other') return "We'll keep it, but we can't read this type of file yet. Please also send Excel, CSV or PDF.";
+    if (f.kind === 'Word (old)') return 'Ready. Old .doc files are read directly from the original file. A PDF or Excel copy of the same records lets us fully check it.';
+    if (f.kind === 'PDF') return 'Ready. PDF is the hardest type to read, so an Excel copy helps most.';
+    return 'Ready. We will read it once the job starts.';
+  }
+  function readable(f) { return f.kind !== 'Scan' && f.kind !== 'Other'; }
+  function renderFiles() {
+    $('fileList').innerHTML = files.map(function (f, i) {
+      var bad = !readable(f);
+      var pair = '';
+      if (!bad) {
+        var others = files.map(function (o, k) { return { o: o, k: k }; }).filter(function (x) { return x.k !== i && readable(x.o); });
+        if (f.pair != null && files[f.pair]) {
+          pair = '<div class="nj-pair"><span class="nj-pair__ok">&#10003; Two versions: same records as ' + esc(files[f.pair].name) + '</span>' +
+            '<button type="button" class="nj-x" data-unpair="' + i + '">Not the same</button></div>';
+        } else if (others.length) {
+          pair = '<div class="nj-pair"><label for="pair' + i + '">Same records as</label><select class="select" id="pair' + i + '" data-pair="' + i + '">' +
+            '<option value="">No other version</option>' + others.map(function (x) { return '<option value="' + x.k + '">' + esc(x.o.name) + '</option>'; }).join('') +
+            '</select></div>';
+        } else {
+          pair = '<div class="nj-pair">One version only. Add the same records as Excel or PDF too, if you have them.</div>';
+        }
+      }
+      return '<div class="nj-file' + (bad ? ' is-cannot' : '') + '">' +
+        '<div class="nj-kind" aria-hidden="true">' + esc(f.kind) + '</div>' +
+        '<div style="min-width:0"><div class="nj-file__name">' + esc(f.name) + '</div>' +
+        '<div class="nj-file__note">' + (bad ? '&#10005; ' : '&#10003; ') + esc(noteFor(f)) + '</div>' + pair + '</div>' +
+        '<button type="button" class="nj-x" data-rm="' + i + '" aria-label="Remove ' + esc(f.name) + '">Remove</button></div>';
+    }).join('');
+    $('pairHint').hidden = files.filter(readable).length < 2;
+    mark();
+  }
+  function setPair(i, k) {
+    files.forEach(function (f) { if (f.pair === i || f.pair === k) f.pair = null; });
+    if (files[i]) files[i].pair = null;
+    if (k == null || !files[k]) return;
+    files[k].pair = i; files[i].pair = k;
+  }
+  function addFiles(list) {
+    Array.prototype.forEach.call(list, function (f) {
+      var nf = { name: f.name, kind: kindOf(f.name), pair: null };
+      files.push(nf);
+      var i = files.length - 1;
+      if (readable(nf)) {
+        // Same name, different format (e.g. .pdf and .xlsx): pair them automatically.
+        for (var k = 0; k < i; k++) if (files[k].pair == null && readable(files[k]) && base(files[k].name) === base(nf.name) && files[k].kind !== nf.kind) { setPair(i, k); break; }
+      }
+    });
+    renderFiles();
+    if (list.length) toast(list.length + (list.length === 1 ? ' file added' : ' files added'));
+  }
+  function reindexAfterRemove(idx) {
+    files.forEach(function (f) { if (f.pair === idx) f.pair = null; else if (f.pair != null && f.pair > idx) f.pair -= 1; });
+  }
+  $('fileInput').addEventListener('change', function (e) { addFiles(e.target.files); e.target.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+  $('fileList').addEventListener('click', function (e) {
+    var u = e.target.closest('[data-unpair]');
+    if (u) { setPair(+u.getAttribute('data-unpair'), null); renderFiles(); toast('Marked as different records'); return; }
+    var b = e.target.closest('[data-rm]'); if (!b) return;
+    var idx = +b.getAttribute('data-rm');
+    var f = files.splice(idx, 1)[0];
+    reindexAfterRemove(idx);
+    renderFiles(); toast(f.name + ' removed');
+  });
+  $('fileList').addEventListener('change', function (e) {
+    var s = e.target.closest('[data-pair]'); if (!s) return;
+    var i = +s.getAttribute('data-pair');
+    setPair(i, s.value === '' ? null : +s.value);
+    renderFiles();
+    if (s.value !== '') toast('Paired. We will compare the two line by line.');
+  });
+
+  function connectModal(kind) {
+    var isBank = kind === 'bank';
+    var what = isBank ? 'bank' : 'accounting software';
+    var opts = (D.connectors || {})[isBank ? 'bank' : 'books'] || [];
+    var t = TYPES.filter(function (x) { return x.id === (isBank ? 'bank' : 'connect'); })[0] || {};
+    modal('<p>Only if the client allows it. We send them a link, they log in on their own and say yes. We can only <strong>read</strong> their records, never change anything.</p>' +
+      '<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-top:12px">Which one do they use?</legend><ul class="nj-conn">' +
+      opts.map(function (o, i) { return '<li><label><input type="radio" name="conn" value="' + esc(o) + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(o) + '</label></li>'; }).join('') +
+      '</ul></fieldset>' +
+      (isBank ? '' : '<p style="font-size:14px;line-height:22px;color:var(--ink-2)">Or ask them to invite us as a read-only user. Tally can also send a Tally XML export instead.</p>') +
+      '<p style="font-size:14px;line-height:22px"><strong>How sure we are:</strong> ' + esc(t.sure || '') + (isBank ? ' <strong>Coming later.</strong>' : '') + '</p>' +
+      '<p style="font-size:14px;line-height:22px;color:var(--ink-2)">You can still add files by hand at any time.</p>', {
+      title: 'Connect their ' + what,
+      actions: [
+        { label: 'Not now' },
+        { label: 'Send the client a link', primary: true, onClick: function () {
+          var c = document.querySelector('input[name=conn]:checked');
+          toast('Link ready. We\u2019ll ask the client to connect ' + (c ? c.value : 'their ' + what) + '.');
+        } }
+      ]
+    });
+  }
+  $('connectBooks').addEventListener('click', function () { connectModal('books'); });
+  $('connectBank').addEventListener('click', function () { connectModal('bank'); });
+
+  /* Reviewer */
+  var ROLE = { admin: 'Admin', analyst: 'Analyst', reviewer: 'Reviewer' };
+  var others = team.filter(function (p) { return p.name !== me.name; });
+  if (!others.length) others = [{ name: 'Priya', role: 'reviewer' }];
+  $('people').innerHTML = others.map(function (p, i) {
+    return '<label class="nj-person"><input type="radio" name="reviewer" value="' + esc(p.name) + '">' +
+      '<span><strong>' + esc(p.name) + '</strong></span><span class="nj-person__role">' + esc(ROLE[p.role] || p.role) + '</span></label>';
+  }).join('') + '<p class="nj-help" style="margin:4px 0 0;font-size:14px">You (' + esc(me.name) + ') can’t review your own job, so you’re not on this list.</p>';
+  $('people').addEventListener('change', function () { $('reviewErr').classList.remove('is-on'); mark(); });
+
+  /* Done marks on step numbers */
+  function reviewer() { var r = document.querySelector('input[name=reviewer]:checked'); return r ? r.value : ''; }
+  function mark() {
+    $('s1').classList.toggle('is-done', !!$('client').value);
+    $('s2').classList.toggle('is-done', $('problem').value.trim().length > 5);
+    $('s3').classList.toggle('is-done', files.length > 0);
+    $('s4').classList.toggle('is-done', !!reviewer());
+  }
+  $('client').addEventListener('change', function () { $('clientErr').classList.remove('is-on'); mark(); });
+  $('problem').addEventListener('input', function () { $('problemErr').classList.remove('is-on'); mark(); });
+
+  /* Start job */
+  $('jobForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    function need(ok, errId, focusEl) { $(errId).classList.toggle('is-on', !ok); if (!ok && !firstBad) firstBad = focusEl; }
+    need(!!$('client').value, 'clientErr', $('client'));
+    need($('problem').value.trim().length > 5, 'problemErr', $('problem'));
+    need(!!reviewer(), 'reviewErr', document.querySelector('input[name=reviewer]'));
+    if (firstBad) { firstBad.focus(); firstBad.scrollIntoView({ block: 'center' }); toast('A few things are missing. They’re marked on the page.', '!'); return; }
+
+    var c = clients.filter(function (x) { return x.id === $('client').value; })[0] || { name: 'the client' };
+    var nRead = files.filter(readable).length;
+    var single = files.filter(function (f) { return readable(f) && f.pair == null; }).length;
+    var fileLine = !files.length
+      ? 'No files yet. The job will wait until you add some or the client connects their records.'
+      : nRead + ' of ' + files.length + ' file' + (files.length === 1 ? '' : 's') + ' can be read. We’re checking them now.';
+    var singleLine = single ? '<p>' + single + ' file' + (single === 1 ? ' was' : 's were') + ' sent in one version only. We\u2019ll ask for the same records as Excel too (or PDF), so we can double-check every line.</p>' : '';
+    modal('<p>' + esc(fileLine) + '</p>' + singleLine + '<p>' + esc(reviewer()) + ' will review it. We\u2019ll tell you if we need anything from you.</p>', {
+      title: '\u2713 Job started for ' + c.name,
+      actions: [
+        { label: 'Back to home', onClick: function () { location.href = 'home.html'; } },
+        { label: 'See the job', primary: true, onClick: function () { location.href = 'job.html?id=j1'; } }
+      ]
+    });
+  });
+
+  mark();
+})();
+</script>
+</body>
+</html>

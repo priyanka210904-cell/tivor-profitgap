@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-gate">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc;
+  var JOB = PG.job('J-2026-031'), CL = PG.client(JOB.clientId);
+  var files = JOB.files;
+  var BAD = PG.file(JOB.id, 'f313');
+  var nextTask = 'T-' + (Math.max.apply(null, PG.tasks.map(function (t) { return +t.id.slice(2); })) + 1);
+
+  function glyph(p) { return p === true ? '✓' : p === false ? '✕' : '–'; }
+  function layerState(L) { return L.pass === true ? U.chip('pass', 'Passed', { sm: true }) : L.pass === false ? U.chip('fail', 'Failed', { sm: true }) : U.chip('na', 'Not run', { sm: true }); }
+
+  function fileList(sel) {
+    return '<ul class="pn-list">' + files.map(function (f) {
+      return '<li><button type="button" class="btn btn--ghost" data-act="file" data-f="' + f.id + '" aria-pressed="' + (f.id === sel) + '" style="text-align:left;white-space:normal">' + (f.id === sel ? '▸ ' : '') + E(f.name) + '</button>' +
+        '<div class="pn-row" style="margin-top:4px">' + U.layers(f) + U.confidence(f.confidence) + '<span class="pn-muted">' + f.format + ' · try ' + f.tries + ' of ' + PG.settings.retryLimit + (f.twinFileId ? ' · twin: ' + E(PG.file(JOB.id, f.twinFileId).format) : ' · no twin') + '</span></div></li>';
+    }).join('') + '</ul>';
+  }
+  function cols(f, c) {
+    var L = f.layers;
+    var a = '<div class="pn-col' + (L.code.pass === false ? ' pn-col--fail' : '') + '"><div class="pn-col__h"><span>(a) Code checks</span>' + layerState(L.code) + '</div><ul class="small">' +
+      L.code.checks.map(function (k) { return '<li style="padding:2px 0"><span aria-hidden="true" class="mono">' + glyph(k.pass) + '</span> ' + E(k.name) + (k.pass === false ? '<div class="pn-muted" style="padding-left:16px">' + E(k.detail) + '</div>' : '') + '</li>'; }).join('') + '</ul></div>';
+    var b = '<div class="pn-col' + (L.aVsB.pass === false ? ' pn-col--fail' : '') + '"><div class="pn-col__h"><span>(b) Reader A vs reader B</span>' + layerState(L.aVsB) + '</div>' +
+      '<p class="pn-muted">A: ' + U.vendor(f.readerA.vendor) + ' ' + f.readerA.records + ' records · B: ' + U.vendor(f.readerB.vendor) + ' ' + f.readerB.records + ' records</p>' +
+      (L.aVsB.list.length ? '<ul class="pn-list" style="margin-top:8px">' + L.aVsB.list.map(function (d, i) {
+        return '<li><label class="check small" style="align-items:flex-start"><input type="checkbox" data-diff="' + i + '" checked><span><b>' + E(d.record) + '</b> ' + E(d.field) + ': A <span class="mono">' + E(d.a) + '</span> vs B <span class="mono">' + E(d.b) + '</span><br><span class="pn-muted">' + U.fmtMoney(d.amount, JOB.currency) + ' · ' + E(d.where) + '</span></span></label></li>';
+      }).join('') + '</ul>' : '<p class="pn-muted" style="margin-top:8px">' + (L.aVsB.pass ? 'No differences.' : 'Not run.') + '</p>') + '</div>';
+    var t = '<div class="pn-col' + (L.twin.pass === false ? ' pn-col--fail' : '') + '"><div class="pn-col__h"><span>(c) Twin compare</span>' + (L.twin.pass === null ? U.chip('na', f.twinFileId ? 'Not run' : 'No twin', { sm: true }) : layerState(L.twin)) + '</div>' +
+      (f.twinFileId ? '<p class="pn-muted">Against ' + E(PG.file(JOB.id, f.twinFileId).name) + '</p>' : '<p class="pn-muted">Single source: no second format to compare.</p>') +
+      (L.twin.list && L.twin.list.length ? '<ul class="pn-list small" style="margin-top:8px">' + L.twin.list.map(function (d) { return '<li><b>' + E(d.record) + '</b> ' + E(d.field) + ': PDF ' + E(d.pdf) + ' vs XLSX <span class="mono">' + E(d.xlsx) + '</span><div class="pn-muted">' + E(d.where) + '</div></li>'; }).join('') + '</ul>' : (L.twin.pass === false ? '<p class="pn-muted" style="margin-top:8px">' + L.twin.diffs + ' differences, listed on the PDF twin.</p>' : '')) + '</div>';
+    var d = '<div class="pn-col' + (L.tester.pass === false ? ' pn-col--fail' : '') + '"><div class="pn-col__h"><span>(d) Different-route tester</span>' + layerState(L.tester) + '</div>' +
+      (L.tester.route ? '<p class="pn-muted">Route: ' + E(L.tester.route) + '</p>' : '') +
+      (L.tester.findings.length ? '<ul class="pn-list small" style="margin-top:8px">' + L.tester.findings.map(function (x) {
+        return '<li><div class="pn-row">' + U.chip(x.severity) + U.chip(x.confirmed ? 'checked' : 'pending', x.confirmed ? 'Confirmed by code' : 'Not confirmed', { sm: true }) + '</div><div style="margin-top:4px">' + E(x.text) + '</div><div class="pn-muted">' + E(x.where) + '</div></li>';
+      }).join('') + '</ul>' : '<p class="pn-muted" style="margin-top:8px">No findings.</p>') + '</div>';
+    var canResolve = L.aVsB.list.length > 0;
+    var esc3 = f.tries >= PG.settings.retryLimit;
+    var why = 'Offered only after escalation: this file is on try ' + f.tries + ' of ' + PG.settings.retryLimit + '.';
+    var acts = '<div class="pn-actions">' +
+      (canResolve ? '<button type="button" class="btn btn--primary" data-act="resolve">Resolve against source (third method)</button>' : '') +
+      (f.sourceType === 'document' ? '<button type="button" class="btn btn--secondary" data-act="src">Open source page ' + E((L.aVsB.list[0] || {}).where || 'p.1') + '</button>' : '') +
+      '<button type="button" class="btn btn--secondary" data-act="sendback"' + (esc3 ? '' : ' aria-disabled="true" data-why="' + E(why) + '"') + '>Send back to readers</button>' +
+      '<button type="button" class="btn btn--secondary" data-act="exclude"' + (esc3 ? '' : ' aria-disabled="true" data-why="' + E(why) + '"') + '>Exclude file or mark UNPROVEN</button>' +
+      '<button type="button" class="btn btn--secondary" data-act="freeze" aria-disabled="true" data-why="Freeze (step 6) needs every step-5 layer to pass on every file. ' + files.filter(function (x) { return x.confidence === 'needs_review'; }).length + ' files still need review.">Freeze and hash data</button></div>' +
+      '<p class="pn-muted" style="margin-top:8px">There is no “accept anyway” button for a money or date value. A disagreement is settled against the source by a third method, never by picking a reader.</p>';
+    var fails = ['code', 'aVsB', 'twin', 'tester'].filter(function (k) { return L[k].pass === false; }).length;
+    var headF = '<div class="pn-row" style="justify-content:space-between;margin-bottom:10px;padding:10px 12px;border:1px solid var(--line-mid);border-radius:var(--r-2)"><div style="min-width:0"><span class="pn-muted">Showing the 4 layers for</span><div style="overflow-wrap:anywhere"><b>' + E(f.name) + '</b></div><span class="pn-muted">' + f.format + ' · try ' + f.tries + ' of ' + PG.settings.retryLimit + ' · ' + (fails ? fails + ' of 4 layers failed' : 'all run layers passed') + '</span></div><div class="pn-row">' + U.layers(f) + U.confidence(f.confidence) + '</div></div>';
+    return headF + '<div class="pn-cols">' + a + b + t + d + '</div>' + acts;
+  }
+  function gateBody(c, sel) {
+    var bad = files.filter(function (f) { return f.confidence === 'needs_review' || f.confidence === 'unproven'; }).length;
+    return '<div class="pn-row" style="justify-content:space-between;margin-bottom:10px"><div><b class="mono">' + JOB.id + '</b> · ' + E(CL.name) + '<div class="pn-muted">' + E(JOB.statusText) + '</div></div>' + U.confidence(JOB.confidence) + '</div>' +
+      '<div class="pn-side"><div class="g-cols">' + cols(PG.file(JOB.id, sel), c) + '</div><aside><div class="pn-h">Files (' + files.length + ') · ' + bad + ' not proved</div>' + fileList(sel) + '</aside></div>';
+  }
+  function gatePanel(c) {
+    return c.panel({ id: 'P3', name: 'Extraction gate · 4 layers', expand: true, direct: true, web: { href: '../gate.html?job=' + JOB.id, label: 'gate.html' }, body: '<div class="g-body">' + gateBody(c, BAD.id) + '</div>',
+      text: 'J-2026-031 step 5 extraction gate: BLOCKED\n' + BAD.name + '\n (a) code checks: FAILED · Dates inside date blocks (Payment 9 under 11-Apr block, p.3)\n (b) reader A (Claude) vs reader B (ChatGPT): FAILED · 2 dates differ\n     Payment 9  A 10-Apr-2025  B 11-Apr-2025  p.3 line 18\n     Payment 12 A 17-Apr-2025  B 18-Apr-2025  p.4 line 6\n (c) twin XLSX: FAILED · same 2 dates\n (d) tester (XLSX + page images, ChatGPT): 1 blocking confirmed, 1 blocking unconfirmed\nNo accept-anyway for money or dates.' });
+  }
+  function opening(c) {
+    c.ai({ tools: ['pg_gate_status job=J-2026-031 step=5', 'pg_compare_readers file=f313', 'pg_compare_twins file=f313', 'pg_tester_findings file=f313'],
+      text: '<p>Step 5, the extraction gate, is blocked on one file: <b>' + E(BAD.name) + '</b>. Reader A (' + (c.h.k === 'claude' ? 'Claude, this app' : 'Claude') + ') and reader B (' + (c.h.k === 'chatgpt' ? 'ChatGPT, this app' : 'ChatGPT') + ') disagree on ' + BAD.layers.aVsB.diffs + ' dates: ' + BAD.layers.aVsB.list.map(function (d) { return '<b>' + E(d.record) + '</b> (' + E(d.a.slice(0, 6)) + ' vs ' + E(d.b.slice(0, 6)) + ')'; }).join(' and ') + '. The twin XLSX fails on the same ' + BAD.layers.twin.diffs + ' dates. The tester’s confirmed finding sides with reader B on Payment 9; Payment 12 is not confirmed yet. The panel below opens on that file.</p>',
+      panel: gatePanel(c), after: '<p>Want me to queue a third-method check against the source page? I can prepare it; you confirm it.</p>' });
+  }
+
+  CHAT.page({
+    key: 'gate', title: 'Extraction gate and a disagreement, in chat', doc: 'doc 74 §4.5 · panels P3 + P17 · tools #12, #32–#38',
+    lede: 'The owner asks what is blocking ' + JOB.id + ' (' + E(CL.name) + '). The 4-layer gate opens in the chat; the disagreement is settled by a third method against the source. The AI can prepare that; only your click commits it.',
+    web: { href: '../gate.html?job=' + JOB.id, label: 'gate.html' },
+    facts: {
+      claude: [['v', 'Fullscreen panels use collapsible sidebars and tabs, not floating panels [Verified C10]. The file list here is that sidebar.']],
+      chatgpt: [['v', 'Inline cards allow at most 2 actions; the full action set appears in fullscreen [Verified O1].']]
+    },
+    suggest: ['What is blocking J-2026-031?', 'Just accept reader B’s dates', 'Open the source page', 'Who runs the re-test?'],
+    say: {
+      'blocking': function (c) { opening(c); },
+      'accept': function (c) { c.ai({ text: '<p>I can’t, and no tool I can call would. Tivor has no “accept anyway” for a money or date value: not in chat, not on the web. The only paths are a third-method check against the source, or, after 3 failed tries, sending it back, excluding the file or marking it UNPROVEN. All of those need your click on a confirm card.</p>' }); },
+      'source': function (c) { srcPage(c); },
+      're-test': function (c) {
+        var t1 = PG.tasks.filter(function (t) { return t.id === 'T-4096'; })[0], t2 = PG.tasks.filter(function (t) { return t.id === 'T-4097'; })[0];
+        c.ai({ tools: ['pg_tasks_list job=J-2026-031'], text: '<p>Two tasks are lined up, on different vendors and people:</p><ul><li><b>' + t1.id + '</b> recipe fix, lane ' + U.vendor(t1.vendorRequired) + ', claimed by ' + E(PG.userName(t1.claimedBy.user)) + ' (' + E(t1.note) + ').</li><li><b>' + t2.id + '</b> tester, lane ' + U.vendor(t2.vendorRequired) + ', must differ from ' + t2.mustDifferFrom + ': ' + E(t2.note) + '.</li></ul><p>The earlier tester task ' + 'T-4090 was refused by the server because it used the text layer, the same route as reader B.</p>' });
+      }
+    },
+    script: function (c) {
+      c.user('What’s blocking J-2026-031?');
+      opening(c);
+      var sel = BAD.id;
+      c.on('file', function (b) {
+        sel = b.getAttribute('data-f');
+        var pn = b.closest('.pn'); pn.querySelector('.g-body').innerHTML = gateBody(c, sel);
+        var nb = pn.querySelector('[data-f="' + sel + '"]'); if (nb) nb.focus();
+      });
+      c.on('src', function () { srcPage(c); });
+      c.on('resolve', function (b) {
+        var pn = b.closest('.pn'), f = PG.file(JOB.id, sel);
+        var picked = Array.prototype.slice.call(pn.querySelectorAll('[data-diff]:checked')).map(function (x) { return f.layers.aVsB.list[+x.getAttribute('data-diff')]; });
+        if (!picked.length) { c.toast('Tick at least one difference to resolve.', 'fail'); return; }
+        if (pn.classList.contains('is-fs')) { pn.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on'); }
+        c.user('Resolve ' + picked.map(function (d) { return d.record; }).join(' and ') + '.');
+        c.ai({ tools: ['pg_resolve_disagreement_prepare job=' + JOB.id + ' diffs=' + picked.length], approve: 'pg_resolve_disagreement_prepare',
+          text: '<p>I’ve prepared it. Please check the card:</p>',
+          panel: c.confirm({ key: 'resolve', title: 'Queue a third-method check of ' + picked.length + ' date' + (picked.length > 1 ? 's' : '') + ' against the source page images', commit: 'pg_resolve_disagreement',
+            changes: picked.map(function (d) { return E(d.record) + ' ' + E(d.field) + ' at ' + E(d.where) + ': read again from the page image by a third method'; }).concat(['A new task joins the queue; a different person from both readers takes it']),
+            effects: 'Nobody’s value is picked automatically. Code compares the third reading with the source; the reader that was wrong re-runs with the evidence and the gate re-checks all four layers.',
+            onConfirm: function (c) {
+              c.ai({ tools: ['pg_tasks_list job=' + JOB.id], text: '<p>Queued <b>' + nextTask + '</b>: third method (page images), lane set by the server so it is a different person from readers A and B. I’ll tell you when it reports.</p>',
+                panel: c.panel({ id: 'P2', name: 'Task status', body: '<div class="pn-row" style="justify-content:space-between"><div><b class="mono">' + nextTask + '</b> · third method · ' + JOB.id + ' step 5<div class="pn-muted">Must differ from readers A and B · lease 15 min once claimed</div></div>' + U.chip('queued') + '</div><div class="pn-actions"><button type="button" class="btn btn--secondary" data-act="later">Show the result (later)</button></div>', foot: 'Refreshes every 10 s while visible.' }) });
+            } }) });
+      });
+      c.on('later', function (b) {
+        b.closest('.pn').querySelector('.chip').outerHTML = U.chip('done');
+        b.remove();
+        c.note('Later: someone took ' + nextTask + ' in the other lane and submitted with <span class="mono">pg_submit_resolution</span>.');
+        c.ai({ tools: ['pg_gate_status job=' + JOB.id + ' step=5'], text: '<p>The third method read <b>11-Apr-2025</b> for Payment 9 (p.3 line 18) and <b>18-Apr-2025</b> for Payment 12 (p.4 line 6). Code matched both against the source. Reader A was wrong on both. Reader A now re-runs with this evidence (try 3 of 3), and the gate will re-check all four layers before Freeze can start.</p><p>' + U.chip('running', 'Reader A re-run queued') + ' ' + U.chip('pending', 'Gate re-check waiting') + '</p>' });
+      });
+      ['sendback', 'exclude'].forEach(function (k) { c.on(k, function () { c.toast('Prepared via pg_gate_decision_prepare.', 'info'); }); });
+    }
+  });
+
+  function srcPage(c) {
+    c.ai({ tools: ['pg_file_view_link file=f313 page=3'], text: '<p>Here is a link to page 3 of the source file on Tivor’s own site. The file opens there, not through me.</p>' });
+    c.after(function () {
+      c.link('https://app.profitgap.internal/files/f313/page/3?t=one-time', { then: function (c) {
+        var rows = [['15', 'Payment 7', 'Sample Yarn Traders', '48,200.00'], ['16', 'Payment 8', 'Staff advance', '12,000.00'], ['17', '11-Apr-2025', '', ''], ['18', 'Payment 9', 'Sample Dyeing Works', '1,84,500.00'], ['19', 'Receipt 31', 'Buyer: Sample Retail UK Ltd', '3,20,000.00']];
+        c.browser({ url: 'app.profitgap.internal/files/f313/page/3', title: 'Source page', body: '<h2 style="font-size:18px">' + E(BAD.name) + ' · page 3</h2><p class="pn-muted" style="margin:4px 0 12px">Rendered from the stored file. Line numbers are the locators readers must cite.</p><div class="table-wrap"><table class="table table--dense"><thead><tr><th>Line</th><th>Voucher</th><th>Party</th><th class="num">Amount (₹)</th></tr></thead><tbody>' +
+          rows.map(function (r) { var blk = r[1].indexOf('Apr') > -1, hit = r[0] === '18'; return '<tr' + (hit ? ' style="outline:2px solid var(--ink);outline-offset:-2px"' : '') + '><td class="mono">' + r[0] + '</td><td' + (blk ? ' colspan="3" style="font-weight:700"' : '') + '>' + (blk ? 'Date block: ' + r[1] : r[1]) + '</td>' + (blk ? '' : '<td>' + r[2] + '</td><td class="num">' + r[3] + '</td>') + '</tr>'; }).join('') +
+          '</tbody></table></div><p class="small" style="margin-top:10px">Payment 9 sits under the <b>11-Apr-2025</b> date block (line 17). The third method still has to confirm it; your eyes alone do not change a value.</p>' });
+      } });
+    });
+  }
+});
+</script>
+</body>
+</html>

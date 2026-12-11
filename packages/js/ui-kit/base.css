@@ -1,0 +1,15 @@
+/* Layout shared by the console and the dashboard. Colours and fonts come from tokens.css. */
+@import "@tivor/tokens/tokens.css";
+
+main { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-4); }
+h1 { font-size: 22px; margin: 0 0 var(--sp-4); }
+h2 { font-size: 16px; margin: var(--sp-6) 0 var(--sp-3); }
+.notice { border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: var(--sp-2) var(--sp-3); color: var(--ink-2); }
+.card { border: 1px solid var(--line); border-radius: var(--r-2); padding: var(--sp-4); margin-bottom: var(--sp-3); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+th { background: var(--surface-sunken); font-weight: 600; }
+td.num { font-family: var(--font-mono); text-align: right; }
+button { font: inherit; background: var(--action); color: var(--on-action); border: 0; border-radius: var(--r-1); padding: var(--sp-2) var(--sp-4); cursor: pointer; }
+button:hover { background: var(--action-hover); }
+.muted { color: var(--ink-muted); }

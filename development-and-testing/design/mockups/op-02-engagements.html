@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagements · Tivor</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-02 page-local layout. Colours come from tokens.css variables only. */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .kpis .stat { display: flex; flex-direction: column; min-width: 0; }
+  .kpis .stat__l { order: 1; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .kpis .stat__n { order: 2; }
+  .kpis .stat__s { order: 3; }
+  .kpis .stat--frame .stat__l::before { content: "\2298"; font: 700 15px/1 var(--font-glyph); color: var(--ink); }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .toolbar .pills { flex: 1 1 auto; }
+  .toolbar .input-group { flex: 0 0 280px; }
+  .pill .count { margin-left: 2px; background: var(--surface-sunken); color: var(--ink); border: 1px solid var(--line-mid); height: 18px; }
+  .pill[aria-pressed="true"] .count { background: var(--on-action); color: var(--action); border-color: var(--on-action); }
+  .eng-table td { vertical-align: top; }
+  .eng-table th:nth-child(2), .eng-table td:nth-child(2) { min-width: 168px; }
+  .eng-table th:nth-child(4), .eng-table td:nth-child(4) { min-width: 100px; }
+  .eng-table td.c, .eng-table th.c { text-align: center; }
+  .eng-table th, .eng-table td { padding-left: 10px; padding-right: 10px; }
+  .eng-table th:first-child, .eng-table td:first-child { padding-left: 16px; }
+  .eng-table th:last-child, .eng-table td:last-child { padding-right: 16px; }
+  .eng-table .who { font-weight: 600; }
+  .eng-table .who a { text-decoration: none; }
+  .eng-table .who a:hover { text-decoration: underline; }
+  .eng-table .stage { min-width: 120px; }
+  .eng-table .stage .id { font-weight: 600; margin-right: 6px; }
+  .eng-table .stage .bar { margin-top: 8px; width: 100px; min-width: 0; }
+  .eng-table tr.is-blocked td { background: var(--surface-sunken); }
+  .eng-table tr.is-blocked td.stat-cell { font-weight: 600; }
+  .eng-table tr.is-clickable:focus-within td { background: var(--surface-sunken); }
+  .eng-table .forks { font: 500 13px/20px var(--font-mono); }
+  .eng-table .forks.is-open { font-weight: 700; }
+  .eng-table .band { white-space: nowrap; }
+  .eng-table .dash { color: var(--ink-muted); }
+  .eng-table .when { font-family: var(--font-mono); font-size: 12px; line-height: 18px; white-space: nowrap; }
+  .table-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .toolbar .input-group { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body data-page="op-02">
+  <div class="app">
+    <aside id="pg-sidebar"></aside>
+    <div class="app__main">
+      <header id="pg-topbar"></header>
+      <main class="page" id="pg-main">
+
+        <div class="page-head">
+          <div class="page-head__text">
+            <span class="eyebrow">Operator</span>
+            <h1>Engagements</h1>
+            <p>Every piece of client work in one list. Anything blocked at the reconciliation gate sorts to the top, because nothing downstream may run until it is cleared.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--primary btn--go" href="op-03-intake.html" id="btn-new">New engagement</a>
+          </div>
+        </div>
+
+        <section class="kpis" aria-label="Engagement summary" id="kpis"></section>
+
+        <div class="toolbar mt-6">
+          <div class="pills" role="group" aria-label="Filter engagements" id="filters"></div>
+          <div class="input-group">
+            <svg class="input-group__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="input" type="search" id="q" placeholder="Filter by client or ID" aria-label="Filter by client or engagement ID" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="card card--flush mt-4">
+          <div class="table-wrap">
+            <table class="table eng-table" id="tbl">
+              <caption class="sr-only">Engagements, blocked first</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="w-min">ID</th>
+                  <th scope="col">Client</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Gate</th>
+                  <th scope="col" class="c forks-h">Open<br>forks</th>
+                  <th scope="col">Red-team</th>
+                  <th scope="col">Updated</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="empty" hidden>
+            <div class="empty" style="border:0;border-radius:0">
+              <div class="empty__glyph" aria-hidden="true">&#8709;</div>
+              <div class="empty__title">No engagements match</div>
+              <div class="empty__text">Clear the filter or the search to see all of them.</div>
+              <button type="button" class="btn btn--secondary" id="btn-clear">Clear filters</button>
+            </div>
+          </div>
+          <div class="card__foot table-foot">
+            <span id="foot-count"></span>
+            <span>Stage codes S0 to S18 follow the pipeline. Gate results come from the reconciliation check at S8.</span>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var E = ((window.PG && PG.engagements) || []).slice();
+  var CO = (window.PG && PG.company) || {};
+  var FORKS = (window.PG && PG.forks) || [];
+  var RT = (window.PG && PG.redteam) || null;
+
+  /* Pipeline stage names (docs/31-workflow.md §3). */
+  var STAGE = ['Pre-flight', 'Intake', 'Scoping', 'Routing', 'Document request', 'Ingest', 'Layout', 'Extract', 'Reconcile', 'Freeze facts', 'Classify', 'Build fact model', 'Forks', 'Analyse', 'Red-team', 'Write', 'Validate', 'Sign-off and deploy', 'Deliver'];
+  /* Stage -> operator screen. */
+  var SCREEN = { 0: 'op-03', 1: 'op-03', 2: 'op-04', 3: 'op-05', 4: 'op-06', 5: 'op-06', 6: 'op-06', 7: 'op-07', 8: 'op-07', 9: 'op-07', 10: 'op-07', 11: 'op-08', 12: 'op-09', 13: 'op-08', 14: 'op-08', 15: 'op-10', 16: 'op-10', 17: 'op-11', 18: 'op-11' };
+  var FALLBACK = { 'op-03': 'op-03-intake.html', 'op-04': 'op-04-scoping.html', 'op-05': 'op-05-modules.html', 'op-06': 'op-06-documents.html', 'op-07': 'op-07-reconciliation.html', 'op-08': 'op-08-analysis.html', 'op-09': 'op-09-forks.html', 'op-10': 'op-10-validation.html', 'op-11': 'op-11-deliver.html' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function chipHtml(state, text) { return (window.PGUI && PGUI.chip) ? PGUI.chip(state, text) : '<span class="chip chip--' + state + '">' + esc(text) + '</span>'; }
+  function hrefFor(id) { var n = (window.PGUI && PGUI.nav) || []; for (var i = 0; i < n.length; i++) if (n[i].id === id && n[i].href) return n[i].href; return FALLBACK[id] || 'op-02-engagements.html'; }
+  function num(st) { var m = /(\d+)/.exec(String(st || '')); return m ? +m[1] : 0; }
+  function when(s) {
+    var d = new Date(String(s).replace(' ', 'T'));
+    if (isNaN(d)) return esc(s);
+    var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+    var t = /[T ]\d{2}:\d{2}/.test(String(s)) ? ', ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : '';
+    var yr = String((CO.asOf || '').slice(0, 4)) === String(d.getFullYear()) ? '' : ' ' + d.getFullYear();
+    return d.getDate() + ' ' + mo + yr + t;
+  }
+
+  /* ---------- derive per-engagement fields ---------- */
+  function derive(e) {
+    var s = num(e.stage), status = String(e.status || '');
+    var delivered = s >= 18 || /deliver/i.test(status);
+    var blocked = !delivered && String(e.gate) === 'blocked';
+    var forkN = null;
+    if (typeof e.openForks === 'number') forkN = e.openForks;
+    else if (e.id === CO.engagementId && FORKS.length) forkN = FORKS.filter(function (f) { return f.answer == null || f.answer === ''; }).length;
+    else { var m = /(\d+)\s*(?:open\s*)?fork/i.exec(status); if (m) forkN = +m[1]; else if (s >= 13) forkN = 0; }
+    if (forkN === 0 && s < 12) forkN = null;   /* forks are not applicable before the judgment stage */
+    var waiting = !delivered && !blocked && (s === 12 || (forkN != null && forkN > 0 && /fork/i.test(status)));
+    var rt;
+    var rtv = e.redteam || (e.id === CO.engagementId && RT ? RT.status : '');
+    if (rtv === 'issues') rt = ['fail', 'Issues'];
+    else if (rtv === 'clear') rt = ['pass', 'Clear'];
+    else if (rtv === 'running') rt = ['running', 'Running'];
+    else if (rtv === 'pending') rt = ['pending', 'Not started'];
+    else if (s < 14) rt = ['pending', 'Not started'];
+    else if (s === 14) rt = ['running', 'Running'];
+    else rt = ['pass', 'Clear'];
+    var gate;
+    if (s < 8) gate = ['na', 'Not reached'];
+    else if (e.gate === 'blocked') gate = ['blocked', 'Blocked'];
+    else if (e.gate === 'partial') gate = ['running', 'Partial'];
+    else gate = ['pass', 'Pass'];
+    return { e: e, s: s, delivered: delivered, blocked: blocked, waiting: waiting, active: !delivered, forks: forkN, rt: rt, gate: gate };
+  }
+  var D = E.map(derive);
+  D.sort(function (a, b) {
+    if (a.blocked !== b.blocked) return a.blocked ? -1 : 1;
+    var ta = Date.parse(String(a.e.updated).replace(' ', 'T')), tb = Date.parse(String(b.e.updated).replace(' ', 'T'));
+    if (!isNaN(ta) && !isNaN(tb) && ta !== tb) return tb - ta;
+    return 0;
+  });
+
+  var FILTERS = [
+    ['all', 'All', function () { return true; }],
+    ['active', 'Active', function (d) { return d.active; }],
+    ['blocked', 'Blocked at gate', function (d) { return d.blocked; }],
+    ['forks', 'Waiting on forks', function (d) { return d.waiting; }],
+    ['delivered', 'Delivered', function (d) { return d.delivered; }]
+  ];
+  var cur = 'all', query = '';
+  function cnt(k) { var f = FILTERS.filter(function (x) { return x[0] === k; })[0][2]; return D.filter(f).length; }
+
+  /* ---------- render ---------- */
+  function renderKpis() {
+    var total = D.length;
+    $('kpis').innerHTML = [
+      ['Active', cnt('active'), 'In progress, not yet delivered', ''],
+      ['Blocked at gate', cnt('blocked'), 'Reconciliation gate not passed', ' stat--frame'],
+      ['Waiting on forks', cnt('forks'), 'Questions only a person can answer', ''],
+      ['Delivered', cnt('delivered'), 'Dashboard and playbook sent', '']
+    ].map(function (k) {
+      return '<div class="stat' + k[3] + '"><div class="stat__l">' + k[0] + '</div><div class="stat__n">' + k[1] + '<span class="unit">of ' + total + '</span></div><div class="stat__s">' + k[2] + '</div></div>';
+    }).join('');
+  }
+  function renderFilters() {
+    $('filters').innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="pill" data-f="' + f[0] + '" aria-pressed="' + (f[0] === cur) + '">' + esc(f[1]) + ' <span class="count">' + cnt(f[0]) + '</span></button>';
+    }).join('');
+  }
+  function renderRows() {
+    var f = FILTERS.filter(function (x) { return x[0] === cur; })[0][2], q = query.trim().toLowerCase();
+    var list = D.filter(function (d) { return f(d) && (!q || (d.e.client + ' ' + d.e.id).toLowerCase().indexOf(q) > -1); });
+    $('rows').innerHTML = list.map(function (d) {
+      var e = d.e, href = hrefFor(SCREEN[Math.min(d.s, 18)] || 'op-03');
+      var sName = STAGE[Math.min(d.s, 18)] || '';
+      var forks = d.forks == null ? '<span class="dash" aria-label="Not applicable">–</span>' : '<span class="forks' + (d.forks > 0 ? ' is-open' : '') + '">' + d.forks + '</span>';
+      return '<tr class="is-clickable' + (d.blocked ? ' is-blocked' : '') + '" data-href="' + esc(href) + '">' +
+        '<td class="w-min"><a class="id" href="' + esc(href) + '">' + esc(e.id) + '</a></td>' +
+        '<td><span class="who"><a href="' + esc(href) + '">' + esc(e.client) + '</a></span><span class="sub">' + esc(e.industry || '') + (e.band ? ' · <span class="mono band">' + esc(e.band) + '</span>' : '') + '</span></td>' +
+        '<td class="stage"><span class="id">S' + d.s + '</span>' + esc(sName) + '<div class="bar bar--slim" role="img" aria-label="Stage ' + d.s + ' of 18"><i style="--w:' + Math.round(d.s / 18 * 100) + '%"></i></div></td>' +
+        '<td class="stat-cell">' + esc(e.status || '') + '</td>' +
+        '<td>' + chipHtml(d.gate[0], d.gate[1]) + '</td>' +
+        '<td class="c">' + forks + '</td>' +
+        '<td>' + chipHtml(d.rt[0], d.rt[1]) + '</td>' +
+        '<td><span class="when">' + when(e.updated) + '</span><span class="sub">' + esc(e.operator || '') + '</span></td></tr>';
+    }).join('');
+    $('empty').hidden = list.length > 0;
+    $('tbl').closest('.table-wrap').hidden = list.length === 0;
+    $('foot-count').innerHTML = 'Showing <span class="mono">' + list.length + '</span> of <span class="mono">' + D.length + '</span> engagements';
+  }
+
+  /* ---------- events ---------- */
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.pill'); if (!b) return;
+    cur = b.getAttribute('data-f'); renderFilters(); renderRows();
+    var again = document.querySelector('#filters .pill[aria-pressed="true"]'); if (again) again.focus();
+  });
+  $('q').addEventListener('input', function () { query = this.value; renderRows(); });
+  $('btn-clear').addEventListener('click', function () { cur = 'all'; query = ''; $('q').value = ''; renderFilters(); renderRows(); });
+  $('rows').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var tr = e.target.closest('tr[data-href]'); if (tr) location.href = tr.getAttribute('data-href');
+  });
+
+  renderKpis(); renderFilters(); renderRows();
+});
+</script>
+</body>
+</html>

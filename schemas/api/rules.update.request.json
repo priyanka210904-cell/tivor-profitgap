@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/rules.update.request.json",
+  "description": "rules.update request: {\"changes\": {<settings key>: <value>}}; values are checked against registry/settings.yaml `allowed`; counts are sent as digit strings. Generated from the pydantic model in services/api/routes; unknown fields are refused (422 SCHEMA).",
+  "additionalProperties": false,
+  "properties": {
+    "changes": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  "required": [
+    "changes"
+  ],
+  "type": "object"
+}

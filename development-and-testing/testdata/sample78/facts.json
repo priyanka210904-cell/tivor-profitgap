@@ -1,0 +1,118 @@
+[
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c1",
+  "confidence": "owner_stated",
+  "fact_id": "F-0001",
+  "job_id": null,
+  "kind": "related_party",
+  "recorded_at": "2026-10-01T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2022",
+    "FY2023"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-01",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "Demo Holdings LLC is the owner's other company (a related party).",
+  "status": "active",
+  "subject": "related_party",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Demo Holdings LLC"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c1",
+  "confidence": "owner_stated",
+  "fact_id": "F-0002",
+  "job_id": null,
+  "kind": "routing",
+  "recorded_at": "2026-10-01T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2022",
+    "FY2023"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-01",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The line of credit is with First Harbor Bank; drawdowns, principal and interest go through the checking account.",
+  "status": "active",
+  "subject": "lender",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "First Harbor Bank"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c1",
+  "confidence": "owner_stated",
+  "fact_id": "F-0003",
+  "job_id": null,
+  "kind": "rate",
+  "recorded_at": "2026-10-01T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2022",
+    "FY2023"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-01",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "The line of credit charges 7% a year (sanction letter).",
+  "status": "active",
+  "subject": "line_of_credit_rate",
+  "supersedes": null,
+  "value": {
+   "type": "pct",
+   "v": "0.07"
+  }
+ },
+ {
+  "client_id": "00000000-0000-4000-8000-0000000000c1",
+  "confidence": "owner_stated",
+  "fact_id": "F-0004",
+  "job_id": null,
+  "kind": "alias",
+  "recorded_at": "2026-10-01T10:00:00Z",
+  "recorded_by": "00000000-0000-4000-8000-000000000002",
+  "scope": {
+   "periods": [
+    "FY2022",
+    "FY2023"
+   ]
+  },
+  "source": {
+   "channel": "call",
+   "date": "2026-10-01",
+   "evidence_ref": null,
+   "who": "owner"
+  },
+  "statement": "'NWIND GROCERS' on the bank statement is Northwind Grocers LLC.",
+  "status": "active",
+  "subject": "NWIND GROCERS",
+  "supersedes": null,
+  "value": {
+   "type": "text",
+   "v": "Northwind Grocers LLC"
+  }
+ }
+]

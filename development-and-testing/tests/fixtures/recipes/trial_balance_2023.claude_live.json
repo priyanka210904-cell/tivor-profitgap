@@ -1,0 +1,104 @@
+{
+ "columns": {
+  "account": {
+   "col": "A"
+  },
+  "code": {
+   "col": "B"
+  },
+  "credit": {
+   "col": "D"
+  },
+  "debit": {
+   "col": "C"
+  }
+ },
+ "controls": {
+  "total_credit": {
+   "label_regex": "^Total$",
+   "region": "tb_main"
+  },
+  "total_debit": {
+   "label_regex": "^Total$",
+   "region": "tb_main"
+  }
+ },
+ "date_blocks": {
+  "pattern": "statement_period_header",
+  "regex": "^As at .+$"
+ },
+ "doc_type": "trial_balance",
+ "foots": [
+  {
+   "fields": [
+    "debit",
+    "credit"
+   ],
+   "label_regex": "^Total$",
+   "sums": "records_in_region",
+   "total_row_class": "total"
+  }
+ ],
+ "format": "xlsx",
+ "format_fingerprint": {
+  "column_count": 4,
+  "doc_type": "trial_balance",
+  "header_regex": "^Account Account Code Debit Credit$",
+  "producer": "unknown",
+  "sheet_names": [
+   "Trial Balance"
+  ]
+ },
+ "recipe_id": "R-tb-4col-account-code-dr-cr",
+ "regions": [
+  {
+   "header_row_regex": "^Account Account Code Debit Credit$",
+   "id": "tb_main",
+   "repeat_header": false,
+   "where": {
+    "range": "A5:D39",
+    "sheet": "Trial Balance"
+   }
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "total",
+   "when": {
+    "account_regex": "^Total$"
+   }
+  },
+  {
+   "class": "header",
+   "when": {
+    "row_kind": "text_only"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "scale": {
+  "default": "units",
+  "per_region": {
+   "tb_main": "units"
+  }
+ },
+ "schema": "pg.recipe.v1",
+ "sign": {
+  "brackets_negative": true,
+  "convention": "dr_cr_columns",
+  "trailing_minus": true
+ },
+ "skip": [
+  {
+   "reason": "title",
+   "where": {
+    "range": "A1:D3",
+    "sheet": "Trial Balance"
+   }
+  }
+ ],
+ "version": 1
+}

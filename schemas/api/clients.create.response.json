@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/clients.create.response.json",
+  "description": "clients.create response 201.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client"
+  ],
+  "properties": {
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "name",
+        "country",
+        "industryGroup",
+        "whatTheyDo",
+        "currency",
+        "yearStartsMonth",
+        "locale",
+        "isSynthetic",
+        "legalHold",
+        "dashboardStyle"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "IN",
+            "US"
+          ]
+        },
+        "industryGroup": {
+          "type": "string"
+        },
+        "whatTheyDo": {
+          "type": "string"
+        },
+        "currency": {
+          "enum": [
+            "INR",
+            "USD"
+          ]
+        },
+        "yearStartsMonth": {
+          "type": "string",
+          "pattern": "^(?:[1-9]|1[0-2])$"
+        },
+        "locale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decimal",
+            "grouping",
+            "dateOrder"
+          ],
+          "properties": {
+            "decimal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "grouping": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dateOrder": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "isSynthetic": {
+          "type": "boolean"
+        },
+        "legalHold": {
+          "type": "boolean"
+        },
+        "dashboardStyle": {
+          "type": "string",
+          "description": "The client's confirmed dashboard style: a registry/industries/<id>.yaml id (09 §4.5)."
+        }
+      }
+    }
+  }
+}

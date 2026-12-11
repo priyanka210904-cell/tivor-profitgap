@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/reviewers.candidates.response.json",
+  "description": "reviewers.candidates response: never the signed-in person; Reviewers and Admins only (AT-2.6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "rule",
+    "note"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "roles"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "reviewer",
+                "admin"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "enum": [
+        "any_eligible",
+        "assigned_only",
+        "admins_only"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

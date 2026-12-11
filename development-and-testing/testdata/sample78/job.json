@@ -1,0 +1,11 @@
+{
+ "client_code": "C-DEMO",
+ "client_id": "00000000-0000-4000-8000-0000000000c1",
+ "client_name": "Demo Supplies Inc. (synthetic)",
+ "country": "US",
+ "currency": "USD",
+ "fy_start_month": 1,
+ "is_synthetic": true,
+ "job_code": "J-DEMO-0001",
+ "job_id": "00000000-0000-4000-8000-0000000000a1"
+}

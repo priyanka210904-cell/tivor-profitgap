@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a job in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-start">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc;
+  var CL = PG.client('c2');
+  var PROBLEM = 'Margins fell in FY2025 even though sales rose. Find where the money went, and which suppliers or customers drove it.';
+  var NEWID = 'J-2026-' + String(Math.max.apply(null, PG.jobs.map(function (j) { return +j.id.slice(-3); })) + 1).padStart(3, '0');
+  var REVIEWERS = PG.users.filter(function (u) { return u.role === 'reviewer' && u.id !== PG.me.id; });
+  var srcStatus = function (k) { var s = CL.sources.filter(function (x) { return x.type === k; })[0]; return s ? s : null; };
+  var UPLOADS = [
+    ['QBO General Ledger FY2025.xlsx', 'export', 'XLSX', 'Jan–Dec 2025', 'twin of the PDF'],
+    ['QBO General Ledger FY2025.pdf', 'document', 'PDF', 'Jan–Dec 2025', 'twin of the XLSX'],
+    ['Checking 4471 · 2025.ofx', 'export', 'OFX', 'Jan–Dec 2025', 'twin of the PDF'],
+    ['Checking 4471 · 2025.pdf', 'document', 'PDF', 'Jan–Dec 2025', 'twin of the OFX'],
+    ['Sales by customer FY2025.csv', 'export', 'CSV', 'Jan–Dec 2025', 'no twin yet: asked for the PDF']
+  ];
+
+  function form(c, st) {
+    var srcCards = PG.sourceTypes.map(function (s) {
+      var cs = srcStatus(s.key), on = st.plan[s.key];
+      var act;
+      if (s.key === 'scan') act = '<button type="button" class="btn btn--secondary btn--sm" aria-disabled="true" data-act="noop" data-why="Scans and photos are not supported yet: readers refuse rather than guess.">Not supported yet</button>';
+      else if (s.optional) act = '<button type="button" class="btn btn--secondary btn--sm" data-act="connect" data-k="' + s.key + '">' + (s.key === 'direct' ? 'Connect books' : 'Connect bank feed') + ' (only if the client allows)</button>';
+      else act = '<button type="button" class="pill" data-act="plan" data-k="' + s.key + '" aria-pressed="' + !!on + '">Plan to upload</button>';
+      return '<div class="pn-srccard' + (s.key === 'scan' ? ' is-off pn-hatch' : '') + '"><h4>' + E(s.name) + '</h4><p>' + E(s.examples.join(', ')) + '</p><p><b>Confidence:</b> ' + E(s.confidence) + '</p>' +
+        (cs ? '<div>' + U.chip(cs.status) + ' <span class="pn-muted">' + E(cs.label) + '</span></div>' : '') + '<div style="margin-top:auto">' + act + '</div></div>';
+    }).join('');
+    return '<ol class="stack" style="display:flex;flex-direction:column;gap:14px">' +
+      '<li class="pn-sec"><div class="pn-h">1 · Client</div><div class="pn-row"><b>' + E(CL.name) + '</b><span class="pn-muted">' + CL.country + ' · ' + E(CL.industry) + ' · ' + E(CL.systems.join(', ')) + '</span></div></li>' +
+      '<li class="pn-sec"><div class="pn-h">2 · The problem (2–3 lines)</div><textarea class="textarea" rows="3" data-inp="problem" aria-label="Problem">' + E(st.problem) + '</textarea></li>' +
+      '<li class="pn-sec"><div class="pn-h">3 · Add data: five equal ways in</div><p class="pn-muted" style="margin-bottom:8px">No source is “connect first”. Confidence is measured where Tivor tested it, and says “not yet tested” where it did not.</p><div class="pn-src5">' + srcCards + '</div></li>' +
+      '<li class="pn-sec"><div class="pn-h">4 · Client checklist</div><p class="pn-muted">Asks for <b>two formats per record</b> (for example the general ledger as XLSX and as PDF), so the twin compare can prove it. Drafted after the job starts; you send it.</p></li>' +
+      '<li class="pn-sec"><div class="pn-h">5 · Reviewer</div><div class="pills">' + REVIEWERS.map(function (u) { return '<button type="button" class="pill" data-act="rev" data-u="' + u.id + '" aria-pressed="' + (st.rev === u.id) + '">' + E(u.name) + '</button>'; }).join('') +
+      '</div><p class="pn-muted" style="margin-top:6px">You (' + E(PG.me.name) + ') are not offered: whoever runs a job cannot sign it off.</p></li></ol>' +
+      '<div class="pn-actions"><button type="button" class="btn btn--primary" data-act="start">Start job</button><button type="button" class="btn btn--secondary" data-fs>Expand form</button></div>';
+  }
+
+  CHAT.page({
+    key: 'start-job', title: 'Start a job and add data, in chat', doc: 'doc 74 §4.1–4.2 · panels P11, P12, P17 · tools #13–#22',
+    lede: 'An analyst starts a job for ' + E(CL.name) + ' by describing it. The AI fills the new-job form; you check and start it. Data comes in by a secure upload link that opens only after your 6-digit code, so files go straight to Tivor storage and never through the AI company.',
+    web: { href: '../new-job.html', label: 'new-job.html' },
+    facts: {
+      claude: [['v', 'The MCP Apps standard has no upload method [Verified C3], so uploads use Tivor’s own link in every app.'], ['a', 'A drop zone inside the panel, straight to storage, is optional after pilot test T3.']],
+      chatgpt: [['v', 'ChatGPT has a widget file picker, but files land in ChatGPT’s storage [Verified O2]. Tivor does not use it, so client files stay out of the ChatGPT library.'], ['a', 'In-panel drop zone straight to storage only after pilot test T3.']]
+    },
+    suggest: ['Draft the client checklist', 'Who can review?', 'Why can’t I upload here?'],
+    say: {
+      'checklist': function (c) {
+        c.ai({ tools: ['pg_checklist_draft client=c2'], text: '<p>Draft saved in Tivor. It is not sent: you send it.</p>', panel: c.panel({ id: 'P11', name: 'Client checklist (draft)', web: { href: '../clients.html?client=c2', label: 'clients.html' }, body: '<ul class="pn-list small">' + ['General ledger FY2025: XLSX export <b>and</b> PDF', 'Checking 4471 statements: OFX <b>and</b> PDF', 'Sales by customer FY2025: CSV <b>and</b> PDF', 'Sales tax returns 2025: portal export <b>and</b> PDF'].map(function (x) { return '<li>☐ ' + x + '</li>'; }).join('') + '</ul><p class="pn-muted" style="margin-top:8px">Two formats per record so the twin compare can prove each value. A tester task (other vendor) checks this list against the client’s systems: gate G0.</p><div class="pn-actions"><button type="button" class="btn btn--secondary" data-act="copymail">Copy email text</button></div>', text: 'Checklist draft (two formats per record): GL XLSX+PDF; bank OFX+PDF; sales CSV+PDF; sales tax export+PDF. Not sent.' }) });
+      },
+      'review': function (c) { c.ai({ tools: ['pg_reviewer_candidates client=c2'], text: '<p>' + REVIEWERS.map(function (u) { return E(u.name); }).join(' or ') + '. You are left out on purpose: maker–checker.</p>' }); },
+      'upload here': function (c) { c.ai({ text: '<p>Anything sent through me reaches ' + (c.h.k === 'claude' ? 'Anthropic' : 'OpenAI') + '. The upload link opens Tivor’s own page after your one-time code, and files go from your browser straight to Tivor storage. A reading task later sees only the slices it needs.</p>' }); }
+    },
+    script: function (c) {
+      var st = { problem: PROBLEM, plan: { export: true, document: true }, rev: null, created: false, files: 0 };
+      c.user('New job for Harbor & Pine Provisions. Problem: margins fell in FY2025 even though sales rose; find where the money went.');
+      c.ai({ tools: ['pg_clients_list filter="Harbor"', 'pg_reviewer_candidates client=c2', 'pg_sources_catalog'], text: '<p>I’ve filled in the new-job form. Please check it, pick a reviewer and start it.</p>',
+        panel: c.panel({ id: 'P11', name: 'New job', expand: true, web: { href: '../new-job.html', label: 'new-job.html' }, body: '<div class="nj">' + form(c, st) + '</div>',
+          text: 'New job (draft)\nClient: ' + CL.name + '\nProblem: ' + PROBLEM + '\nSources: direct (connect when the client allows) · bank feed (only if allowed) · export upload · document upload · scan (not supported yet)\nReviewer: ' + REVIEWERS.map(function (u) { return u.name; }).join(' / ') + ' (not you)' }) });
+      function redraw(b) { var pn = b.closest('.pn'); var fsOn = pn.classList.contains('is-fs'); pn.querySelector('.nj').innerHTML = form(c, st); }
+      c.on('problem', function (b) { st.problem = b.value; });
+      c.on('plan', function (b) { var k = b.getAttribute('data-k'); st.plan[k] = !st.plan[k]; b.setAttribute('aria-pressed', String(st.plan[k])); });
+      c.on('rev', function (b) { st.rev = b.getAttribute('data-u'); redraw(b); var nb = c.$('[data-u="' + st.rev + '"]'); if (nb) nb.focus(); });
+      c.on('copymail', function () { c.toast('Email text copied into the panel’s clipboard field. You send it from your own mail.', 'info'); });
+      c.on('connect', function (b) {
+        var k = b.getAttribute('data-k'), cs = srcStatus(k);
+        var pn = b.closest('.pn'); pn.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on');
+        c.ai({ tools: ['pg_connector_link_prepare client=c2 connector=' + (k === 'direct' ? 'qbo' : 'plaid')], approve: 'pg_connector_link_prepare', text: '<p>' + (cs && cs.status === 'not_allowed' ? 'Note: the client said “' + E(cs.note || 'not yet') + '”. ' : '') + 'This only creates an authorisation link and an email draft. The client decides; nothing connects without them.</p>',
+          panel: c.confirm({ key: 'conn' + k, title: 'Create a ' + (k === 'direct' ? 'QuickBooks Online' : 'Plaid bank feed') + ' authorisation link for ' + CL.name, commit: 'pg_connector_link_create', changes: ['A one-time link the client opens to approve read access' + (k === 'direct' ? ' (QuickBooks has no read-only scope; Tivor only reads)' : ''), 'An email draft with the link. You send it; no tool sends email'], signoffNote: false,
+            onConfirm: function (c) { c.ai('<p>Link and draft are ready in Tivor under Clients › Harbor & Pine. Status shows “Requested” until the client approves.</p>'); } }) });
+      });
+      c.on('start', function (b) {
+        if (!st.rev) { c.toast('Pick a reviewer first.', 'fail'); return; }
+        var pn = b.closest('.pn'); pn.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on');
+        var plan = Object.keys(st.plan).filter(function (k) { return st.plan[k]; }).map(function (k) { return PG.sourceType(k).name.toLowerCase(); });
+        c.user('Reviewer ' + PG.userName(st.rev) + '. Start it.');
+        c.ai({ tools: ['pg_job_create_prepare client=c2 reviewer=' + st.rev], approve: 'pg_job_create_prepare', text: '<p>Prepared. Please confirm:</p>',
+          panel: c.confirm({ key: 'create', title: 'Create job ' + NEWID + ' for ' + CL.name + ', reviewer ' + PG.userName(st.rev), commit: 'pg_job_create', signoffNote: false,
+            changes: ['Problem: “' + E(st.problem) + '”', 'Data plan: ' + E(plan.join(', ') || 'none yet'), 'Owner: you. Reviewer: ' + E(PG.userName(st.rev)) + ' (cannot be you)'],
+            effects: 'Nothing is read until files are in. The 2–4 hour clock starts when intake passes.',
+            onConfirm: function (c) {
+              st.created = true;
+              c.ai({ tools: ['pg_upload_link_create job=' + NEWID + ' expires_min=30'], text: '<p>Job <b>' + NEWID + '</b> is created. Here is your upload link for the exports and documents.</p>',
+                panel: c.panel({ id: 'P12', name: 'Upload', web: { href: '../job.html', label: 'job.html (files panel)' }, body: '<div class="up">' + upBody(st) + '</div>', foot: 'Inline card · file list refreshes every 10 s.', text: 'Upload link for ' + NEWID + ' · expires in 30 min · needs your 6-digit code\nhttps://app.profitgap.internal/upload/' + NEWID + '?t=…' }) });
+            } }) });
+      });
+      function upBody(st) {
+        var list = UPLOADS.slice(0, st.files);
+        return '<dl class="pn-kv"><dt>Link</dt><dd class="mono small">app.profitgap.internal/upload/' + NEWID + '</dd><dt>Expires</dt><dd>in 30 min · bound to you and ' + NEWID + '</dd><dt>Opens</dt><dd>only after your 6-digit code</dd></dl>' +
+          (list.length ? '<ul class="pn-list small" style="margin-top:10px">' + list.map(function (f) { return '<li><b>' + E(f[0]) + '</b><div class="pn-muted">' + E(PG.sourceType(f[1]).name) + ' · ' + f[2] + ' · ' + f[3] + ' · ' + E(f[4]) + '</div></li>'; }).join('') + '</ul>' : '<p class="pn-muted" style="margin-top:8px">No files yet.</p>') +
+          '<div class="pn-actions"><button type="button" class="btn btn--primary" data-act="openup">Open upload page</button><button type="button" class="btn btn--secondary" data-act="refresh">Refresh</button></div>';
+      }
+      c.on('openup', function () {
+        c.link('https://app.profitgap.internal/upload/' + NEWID + '?t=one-time', { then: function (c) {
+          c.browser({ url: 'app.profitgap.internal/upload/' + NEWID, title: 'Upload page', body: '<div class="up-step"><h2 style="font-size:18px">Upload files to ' + NEWID + '</h2><p class="pn-muted" style="margin:6px 0 14px">Enter the 6-digit code from your authenticator app. The link only works for you, for 30 minutes.</p><div class="field"><label for="upcode">One-time code</label><input id="upcode" class="input pn-codeq" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><span class="field__hint">Mockup: any 6 digits.</span></div><div class="pn-actions"><button type="button" class="btn btn--primary" data-b="code">Continue</button></div></div>',
+            mount: function (el, close) {
+              el.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-b]'); if (!b) return;
+                if (b.getAttribute('data-b') === 'code') {
+                  if (!/^\d{6}$/.test(el.querySelector('#upcode').value)) { c.toast('Enter 6 digits.', 'fail'); return; }
+                  el.querySelector('.up-step').innerHTML = '<h2 style="font-size:18px">Drop files for ' + NEWID + '</h2><div class="drop" style="margin-top:12px;padding:28px;text-align:center"><p class="drop__title">Drag files here</p><p class="pn-muted">CSV, XLSX, XML, OFX, PDF, DOCX. Scans and photos are refused for now.</p><div class="pn-actions" style="justify-content:center"><button type="button" class="btn btn--secondary" data-b="add">Add the 5 sample files</button></div></div><p class="pn-muted" style="margin-top:10px">Files go from this browser straight to Tivor storage (presigned upload). Each is fingerprinted and logged.</p>';
+                } else if (b.getAttribute('data-b') === 'add') {
+                  st.files = UPLOADS.length;
+                  el.querySelector('.up-step').insertAdjacentHTML('beforeend', '<div class="alert alert--ok" style="margin-top:12px"><div class="alert__body"><span class="alert__title">' + UPLOADS.length + ' files stored and fingerprinted</span><p>You can close this tab and go back to the chat.</p></div></div>');
+                  b.remove();
+                }
+              });
+            },
+            onClose: function (c) { if (st.files) c.ai({ text: '<p>Welcome back. Press <b>Refresh</b> on the upload card, or I can check intake for you.</p>' }); }
+          });
+        } });
+      });
+      c.on('refresh', function (b) {
+        b.closest('.pn').querySelector('.up').innerHTML = upBody(st);
+        if (st.files) c.ai({ tools: ['pg_files_list job=' + NEWID], text: '<p>' + st.files + ' files in: two twin pairs (ledger XLSX + PDF, bank OFX + PDF) and a sales CSV without a twin yet. Every file has a known type and period, so intake can run; the sales CSV will be marked single source unless the PDF arrives.</p>' });
+        else c.toast('No files yet. Open the upload page first.', 'info');
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

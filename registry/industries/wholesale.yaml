@@ -1,0 +1,330 @@
+# registry/industries/wholesale.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/wholesale.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/wholesale.js (structure; sample data only), docs/80-industries/wholesale.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: wholesale
+label: "Wholesale & distribution"
+version: 1
+research: "docs/80-industries/wholesale.md"
+design_spec: "design/dashboards/specs/wholesale.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Distributors LLP"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [consumer]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["wholesale", "wholesaler", "distributor", "distribution", "stockist", "fmcg", "trading", "trader", "super stockist", "dealer"]
+  fallback: generic
+
+look:
+  layout: split
+  motif:
+    pattern: lines-horizontal
+    pattern_drawn_as: hlines     # design/dashboards/assets/modules.js motifName()
+    glyph: boxes
+    glyph_drawn_as: boxes
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: quadrant
+    modules: [lib.quadrant_segments]
+    spec_heroes: [s_quad_customers, s_quad_pay, s_quad_brands]   # the sample questions' heroes in the design spec
+    why: "Distributors win or lose by customer and brand: a margin against cost-to-serve quadrant shows who pays for the vans and the credit."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "case"
+  units: "cases"
+  outlet: "outlet"
+  outlets: "outlets"
+  beat: "beat"
+  beats: "beats"
+  drop: "delivery drop"
+  drops: "delivery drops"
+  brand: "brand company"
+  brands: "brand companies"
+  customer: "outlet"
+  customers: "outlets"
+  item: "brand line"
+  items: "brand lines"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: gross_margin_pct
+    status: new
+    label: "Gross margin"
+    definition: "(Sales − cost of goods, after brand scheme money) ÷ sales"
+    spec_id: gross_margin
+  - metric: cost_to_serve_pct
+    status: new
+    label: "Cost to serve"
+    definition: "Delivery, salesmen, godown and office costs ÷ sales"
+    spec_id: cost_to_serve
+  - metric: avg_drop_value
+    status: new
+    label: "Average order per delivery drop"
+    definition: "Sales ÷ number of delivery drops"
+    spec_id: drop_size
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days customers take to pay"
+    definition: "What customers owe at period end ÷ sales × days in the period. Money owed may include tax; sales do not, so the days can read high"
+    spec_id: dso
+    spec_metric: dso_days       # renamed, chapter 09 §4.3
+  - metric: stock_days
+    status: new
+    label: "Days of stock"
+    definition: "Stock at period end ÷ cost of goods × days in the period"
+    spec_id: stock_days
+  - metric: scheme_claims_pending
+    status: new
+    label: "Brand scheme claims waiting"
+    definition: "Scheme money passed on to shops, claimed or due from brands, not yet paid"
+    spec_id: claims
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 2
+  hero_must_be_type: quadrant
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_quad_customers, module: lib.quadrant_segments, type: quadrant, hero: true, params: {x: cost_to_serve_pct, y: gross_margin_pct, dimension: "customer type"}}
+  - {section: s_quad_pay, module: lib.quadrant_segments, type: quadrant, hero: true, params: {x: days_sales_outstanding, y: gross_margin_pct, dimension: "customer type"}}
+  - {section: s_stock_days, module: lib.ranked_by_item, type: hbars, params: {measure: stock_days, dimension: "brand line"}}
+  - {section: s_quad_brands, module: lib.quadrant_segments, type: quadrant, hero: true, params: {x: cost_to_serve_pct, y: gross_margin_pct, dimension: "brand line"}}
+  - {section: s_segment_profit, module: lib.ranked_by_party, type: hbars, params: {measure: profit_after_cost_to_serve, dimension: "customer type"}}
+  - {section: s_pbt_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: pl_after_interest}}
+  - {section: s_mix_shift, module: lib.mix_stacked, type: stacked_bar, params: {axis: period, measure: revenue_invoiced, dimension: "customer type"}}
+  - {section: s_drop_size, module: lib.category_bars, type: bars, params: {measure: [avg_drop_value], dimension: "customer type"}}
+  - {section: s_funnel_schemes, module: lib.stage_funnel, type: funnel, params: {measure: scheme_passed_on, stages: ["passed on", claimed, approved, paid]}}
+  - {section: s_trade_margin, module: lib.metric_trend, type: line, params: {measure: [trade_margin_pct, scheme_income_pct], grain: quarter}}
+  - {section: s_brand_profit, module: lib.ranked_by_item, type: hbars, params: {measure: profit_after_cost_to_serve, dimension: "brand line"}}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, params: {measure: pl_after_interest}}
+  - {section: s_ageing_w, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "customer type"}}
+  - {section: s_expiry, module: lib.ranked_by_item, type: hbars, params: {measure: stock_value, dimension: "shelf life left"}}
+  - {section: s_days_w, module: lib.metric_trend, type: line, params: {measure: [cash_conversion_days], grain: quarter}}
+  - {section: s_cc_use, module: lib.balance_area, type: area, params: {measure: borrowing_used, limit: "sanction letter"}}
+  - {section: s_vans, module: lib.ranked_by_item, type: hbars, params: {measure: vehicle_load_used_pct, dimension: "beat group"}}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.margin_ladder, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.monthly_in_out, lib.bank_vs_safe_level, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: bank_and_cash_credit_statements
+    label: "Bank and cash-credit statements (3 years)"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "Excel / CSV download"]
+    why: null
+    unlocks: [lib.quadrant_segments]
+  - record_id: p_l_balance_sheet
+    label: "P&L, balance sheet"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["Tally PDF printout", "Tally export (Excel or XML)"]
+    why: null
+    unlocks: []
+  - record_id: sales_register
+    label: "Sales register (customer, item, brand, beat)"
+    doc_types: [sales_register]
+    period: job_scope
+    priority: required
+    two_versions: ["Tally export (Excel)", "PDF day book or GST sales summary"]
+    why: null
+    unlocks: [lib.quadrant_segments]
+  - record_id: purchase_register_and_scheme_income_ledger
+    label: "Purchase register and scheme income ledger"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally export (Excel)", "PDF ledgers"]
+    why: null
+    unlocks: []
+  - record_id: scheme_claims_register
+    label: "Scheme claims register (filed, approved, paid, rejected)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel", "Brand claim statements (PDF)"]
+    why: null
+    unlocks: [lib.quadrant_segments]
+  - record_id: receivables_ageing
+    label: "Receivables ageing (year ends)"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally export (Excel)", "PDF outstanding report"]
+    why: null
+    unlocks: []
+  - record_id: stock_summary_item_wise_and_batch_wise_with_expi
+    label: "Stock summary, item-wise and batch-wise with expiry"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally export (Excel)", "PDF stock summary"]
+    why: null
+    unlocks: []
+  - record_id: delivery_log
+    label: "Delivery log (drops per customer)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel / CSV", "Signed delivery challans (PDF)"]
+    why: null
+    unlocks: [lib.quadrant_segments]
+  - record_id: loading_sheets
+    label: "Loading sheets (vehicle load)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: beat_plan_and_salesman_visits
+    label: "Beat plan and salesman visits"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["Excel or DMS export", "PDF beat sheets"]
+    why: null
+    unlocks: []
+  - record_id: cash_credit_sanction_letter
+    label: "Cash-credit sanction letter"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF", "Bank portal summary (Excel / PDF)"]
+    why: null
+    unlocks: []
+  - record_id: duty_register_or_accounts_team_log
+    label: "Duty register or accounts team log (time on planning, follow-up, counts)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists wholesale, and wholesale is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Cash-credit nearly full"
+      metric_text: "Month-end borrowing ÷ limit"
+      threshold_text: "≥ 85% (sample 95.4%)"
+      why: "One slow month can stop purchases from brands"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Interest vs profit"
+      metric_text: "Interest ÷ operating profit"
+      threshold_text: "≥ 40% (sample 56.7%); forecast next year (A)"
+      why: "Borrowing is eating the margin"
+      sources: []
+      related_rule: rr_interest_burden
+      status: related_rule_exists
+    - name: "Slow brand line"
+      metric_text: "Days of stock for any line"
+      threshold_text: "≥ 3 × average (sample 154 vs 34 days)"
+      why: "Expiry write-offs; cash locked in brand-pushed stock"
+      sources: []
+      related_rule: rr_stock_ageing
+      status: related_rule_exists
+    - name: "Near-expiry stock"
+      metric_text: "Stock with under 3 months of life"
+      threshold_text: "≥ 10% of stock (sample ₹60,50,000)"
+      why: "Must be pushed or returned now"
+      sources: []
+      related_rule: rr_stock_ageing
+      status: related_rule_exists
+    - name: "Claims lapsed or waiting"
+      metric_text: "Lapsed claims ÷ schemes passed on; claims waiting growth"
+      threshold_text: "Lapsed ≥ 5%, or waiting up ≥ 50% in a year"
+      why: "Pure margin lost or delayed"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Accounts below the line"
+      metric_text: "Profit after cost to serve < 0 by customer type"
+      threshold_text: "Any type with a loss"
+      why: "Hidden loss behind growing sales"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Slower collections"
+      metric_text: "DSO change"
+      threshold_text: "+5 days or more (sample +7)"
+      why: "What fills the cash-credit account"
+      sources: []
+      related_rule: rr_dso_drift
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/wholesale.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: gross_margin_pct, status: new, seen_in: [s_quad_customers, s_quad_pay, s_quad_brands, gross_margin]}
+  - {id: cost_to_serve_pct, status: new, seen_in: [s_quad_customers, s_quad_brands, cost_to_serve]}
+  - {id: avg_drop_value, status: new, seen_in: [s_drop_size, drop_size]}
+  - {id: days_sales_outstanding, status: new, seen_in: [s_quad_pay, dso]}
+  - {id: stock_days, status: new, seen_in: [s_stock_days, stock_days]}
+  - {id: scheme_claims_pending, status: new, seen_in: [claims]}
+  - {id: profit_after_cost_to_serve, status: new, seen_in: [s_segment_profit, s_brand_profit]}
+  - {id: pl_after_interest, status: exists, seen_in: [s_pbt_bridge, s_cash_bridge]}
+  - {id: revenue_invoiced, status: exists, seen_in: [s_mix_shift]}
+  - {id: scheme_passed_on, status: new, seen_in: [s_funnel_schemes]}
+  - {id: trade_margin_pct, status: new, seen_in: [s_trade_margin]}
+  - {id: scheme_income_pct, status: new, seen_in: [s_trade_margin]}
+  - {id: stock_value, status: new, seen_in: [s_expiry]}
+  - {id: cash_conversion_days, status: new, seen_in: [s_days_w]}
+  - {id: borrowing_used, status: new, seen_in: [s_cc_use]}
+  - {id: vehicle_load_used_pct, status: new, seen_in: [s_vans]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: stock_days
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed
+  - metric: dso_days
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

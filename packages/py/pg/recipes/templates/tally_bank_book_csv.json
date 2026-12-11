@@ -1,0 +1,361 @@
+{
+  "recipe_a": {
+    "sign": {
+      "convention": "dr_cr_columns",
+      "trailing_minus": true,
+      "brackets_negative": true
+    },
+    "skip": [],
+    "text": {
+      "delimiter": ",",
+      "quote_char": "\""
+    },
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "debit",
+          "credit"
+        ],
+        "includes_opening": true
+      }
+    ],
+    "scale": {
+      "default": "units"
+    },
+    "format": "csv",
+    "schema": "pg.recipe.v1",
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "YYYY-MM-DD"
+      },
+      "debit": {
+        "col": 5
+      },
+      "party": {
+        "col": 4
+      },
+      "credit": {
+        "col": 6
+      },
+      "voucher_no": {
+        "col": 3
+      },
+      "description": {
+        "col": 7
+      },
+      "voucher_type": {
+        "col": 2
+      }
+    },
+    "regions": [
+      {
+        "id": "ledger",
+        "repeat_header": false,
+        "header_row_regex": "^Date,Vch Type,Vch No,Ledger,Debit,Credit,Narration"
+      }
+    ],
+    "version": 1,
+    "controls": {
+      "closing_balance": {
+        "region": "ledger",
+        "label_regex": "^,Closing Balance,"
+      },
+      "opening_balance": {
+        "region": "ledger",
+        "label_regex": "^[0-9-]*,Opening Balance,"
+      },
+      "ledger_name": {
+        "label_regex": "(?i)^.+ bank ?book$",
+        "kind": "text"
+      }
+    },
+    "doc_type": "account_ledger",
+    "constants": {
+      "balance_side_positive": "Dr"
+    },
+    "recipe_id": "R-tally-bankbook-csv-A",
+    "date_blocks": {
+      "regex": "^[0-9]{1,2}-[A-Za-z]{3}-[0-9]{2} to [0-9]{1,2}-[A-Za-z]{3}-[0-9]{2}",
+      "pattern": "statement_period_header"
+    },
+    "row_classes": [
+      {
+        "when": {
+          "row_text_regex": "^Date,Vch Type,Vch No,Ledger,Debit,Credit,Narration"
+        },
+        "class": "header"
+      },
+      {
+        "when": {
+          "row_text_regex": "(?i)^[^,]*\\bBank\\s*Book\\b[^,]*,*$"
+        },
+        "class": "informational"
+      },
+      {
+        "when": {
+          "row_text_regex": "^[0-9]{1,2}-[A-Za-z]{3}-[0-9]{2} to [0-9]{1,2}-[A-Za-z]{3}-[0-9]{2},*$"
+        },
+        "class": "informational"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Opening Balance$"
+        },
+        "class": "bf_echo"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Total$"
+        },
+        "class": "total"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Closing Balance$"
+        },
+        "class": "not_a_record"
+      },
+      {
+        "when": "default",
+        "class": "record"
+      }
+    ],
+    "control_rows": [],
+    "voucher_series": [
+      {
+        "type": "Payment",
+        "expect_contiguous": true
+      },
+      {
+        "type": "Receipt",
+        "expect_contiguous": true
+      }
+    ],
+    "format_fingerprint": {
+      "doc_type": "account_ledger",
+      "producer": "Tally bank book export (CSV): Date, Vch Type, Vch No, Ledger, Debit, Credit, Narration",
+      "header_regex": "^Date,Vch Type,Vch No,Ledger,Debit,Credit,Narration"
+    }
+  },
+  "recipe_b": {
+    "sign": {
+      "convention": "dr_cr_columns",
+      "trailing_minus": true,
+      "brackets_negative": true
+    },
+    "skip": [],
+    "text": {
+      "delimiter": ",",
+      "quote_char": "\""
+    },
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "debit",
+          "credit"
+        ],
+        "includes_opening": true
+      }
+    ],
+    "scale": {
+      "default": "units"
+    },
+    "format": "csv",
+    "schema": "pg.recipe.v1",
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        },
+        "format": "YYYY-MM-DD"
+      },
+      "voucher_type": {
+        "col": {
+          "header_regex": "^vch type$"
+        }
+      },
+      "voucher_no": {
+        "col": {
+          "header_regex": "^vch no"
+        }
+      },
+      "party": {
+        "col": {
+          "header_regex": "^ledger$"
+        }
+      },
+      "debit": {
+        "col": {
+          "header_regex": "^debit$"
+        }
+      },
+      "credit": {
+        "col": {
+          "header_regex": "^credit$"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^narration$"
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "ledger",
+        "repeat_header": false,
+        "header_row_regex": "(?i)^date,vch type,vch no,ledger,debit,credit"
+      }
+    ],
+    "version": 1,
+    "controls": {
+      "ledger_name": {
+        "label_regex": "(?i)^.+ bank ?book$",
+        "kind": "text"
+      }
+    },
+    "doc_type": "account_ledger",
+    "constants": {
+      "balance_side_positive": "Dr"
+    },
+    "recipe_id": "R-tally-bankbook-csv-B",
+    "date_blocks": {
+      "regex": "^[0-9]{1,2}-[A-Za-z]{3}-[0-9]{2} to [0-9]{1,2}-[A-Za-z]{3}-[0-9]{2}",
+      "pattern": "statement_period_header"
+    },
+    "row_classes": [
+      {
+        "when": {
+          "row_text_regex": "^Date,Vch Type,Vch No,Ledger,Debit,Credit,Narration"
+        },
+        "class": "header"
+      },
+      {
+        "when": {
+          "row_text_regex": "(?i)^[^,]*\\bBank\\s*Book\\b[^,]*,*$"
+        },
+        "class": "informational"
+      },
+      {
+        "when": {
+          "row_text_regex": "^[0-9]{1,2}-[A-Za-z]{3}-[0-9]{2} to [0-9]{1,2}-[A-Za-z]{3}-[0-9]{2},*$"
+        },
+        "class": "informational"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Opening Balance$"
+        },
+        "class": "bf_echo"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Total$"
+        },
+        "class": "total"
+      },
+      {
+        "when": {
+          "voucher_type_regex": "^Closing Balance$"
+        },
+        "class": "not_a_record"
+      },
+      {
+        "when": "default",
+        "class": "record"
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "opening_debit_side",
+        "when": {
+          "all": [
+            {
+              "voucher_type_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "debit"
+        }
+      },
+      {
+        "name": "opening_credit_side",
+        "when": {
+          "all": [
+            {
+              "voucher_type_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "credit"
+        }
+      },
+      {
+        "name": "closing_debit_side",
+        "when": {
+          "all": [
+            {
+              "voucher_type_regex": "(?i)^closing balance$"
+            },
+            {
+              "field": "debit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "closing_balance": "debit"
+        }
+      },
+      {
+        "name": "closing_credit_side",
+        "when": {
+          "all": [
+            {
+              "voucher_type_regex": "(?i)^closing balance$"
+            },
+            {
+              "field": "credit",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "closing_balance": "credit"
+        }
+      }
+    ],
+    "voucher_series": [
+      {
+        "type": "Payment",
+        "expect_contiguous": true
+      },
+      {
+        "type": "Receipt",
+        "expect_contiguous": true
+      }
+    ],
+    "format_fingerprint": {
+      "doc_type": "account_ledger",
+      "producer": "Tally bank book export (CSV): Date, Vch Type, Vch No, Ledger, Debit, Credit, Narration",
+      "header_regex": "^Date,Vch Type,Vch No,Ledger,Debit,Credit,Narration"
+    }
+  }
+}

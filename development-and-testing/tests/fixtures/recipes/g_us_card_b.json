@@ -1,0 +1,71 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-card-B",
+ "version": 1,
+ "format": "pdf",
+ "doc_type": "credit_card_statement",
+ "format_fingerprint": {
+  "producer": "US business card statement (G-US synthetic)",
+  "doc_type": "credit_card_statement",
+  "header_regex": "(?i)^trans date,post date"
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "transaction_date": {
+   "col": {
+    "header_regex": "(?i)^trans"
+   },
+   "format": "MM/DD"
+  },
+  "date": {
+   "col": {
+    "header_regex": "(?i)^post"
+   },
+   "format": "MM/DD"
+  },
+  "description": {
+   "col": {
+    "header_regex": "(?i)^description$"
+   }
+  },
+  "amount": {
+   "col": {
+    "header_regex": "(?i)^amount$"
+   }
+  }
+ },
+ "regions": [
+  {
+   "id": "transactions",
+   "where": {
+    "pages": "all"
+   },
+   "repeat_header": true,
+   "header_row_regex": "(?i)^trans date,post date"
+  }
+ ],
+ "year": {
+  "from_row_regex": "(?i)billing period"
+ },
+ "controls": {
+  "previous_balance": {
+   "label_regex": "(?i)^previous balance"
+  },
+  "new_balance": {
+   "label_regex": "(?i)^new balance"
+  }
+ },
+ "row_classes": [
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ]
+}

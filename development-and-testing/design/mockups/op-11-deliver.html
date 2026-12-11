@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliver · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-11 page-local layout only. Every colour comes from tokens.css variables. */
+  .kv { display: grid; grid-template-columns: 148px minmax(0, 1fr); margin: 0; }
+  .kv > div { display: contents; }
+  .kv dt, .kv dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { font: 600 11px/20px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .kv dd { font-size: 13px; line-height: 20px; min-width: 0; overflow-wrap: anywhere; }
+  .kv > div:last-child dt, .kv > div:last-child dd { border-bottom: 0; }
+  .kv .hint { display: block; font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; }
+
+  .deliver { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; }
+  .deliver > .stack { min-width: 0; }
+  .pre { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--gutter); }
+  .pre .stat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .pre .stat__l { margin: 0; }
+  .pre .stat__s { margin: 0; }
+  .pre .mono { white-space: nowrap; }
+  .pre .stat__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .state-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px dashed var(--line-mid); border-radius: var(--r-1); background: var(--surface-2); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .state-bar .seg span { height: 28px; padding: 0 12px; font-size: 12px; }
+
+  .prot { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: var(--r-1); }
+  .prot__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 12px 14px; }
+  .prot__row + .prot__row { border-top: 1px solid var(--line); }
+  .prot__t { font-weight: 600; font-size: 13px; line-height: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .prot__d { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; max-width: 58ch; }
+  .prot .switch { align-self: center; }
+  .prot .select { width: auto; min-width: 128px; height: 30px; font-size: 13px; }
+
+  .steps { display: flex; flex-direction: column; }
+  .steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li[data-s="pending"] { color: var(--ink-muted); }
+  .steps li[data-s="running"] { font-weight: 600; }
+  .steps .sub { display: block; font-size: 12px; line-height: 17px; color: var(--ink-2); font-weight: 400; }
+
+  .live { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); }
+  .live__url { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line-mid); border-radius: var(--r-1); background: var(--surface-sunken); font: 500 14px/20px var(--font-mono); overflow-wrap: anywhere; }
+
+  .dl-list { display: flex; flex-direction: column; gap: 8px; }
+  .filerow .btn-row { justify-content: flex-end; }
+  .filerow__name { white-space: normal; overflow-wrap: anywhere; }
+  .filerow__sum { font: 400 11px/16px var(--font-mono); color: var(--ink-muted); overflow-wrap: anywhere; }
+
+  /* Tooltips on right-edge gated buttons open leftwards so they never widen the page */
+  .filerow .btn[data-reason]::after, .asks-foot .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .filerow .btn[data-reason]:hover::after, .filerow .btn[data-reason]:focus-visible::after, .asks-foot .btn[data-reason]:hover::after, .asks-foot .btn[data-reason]:focus-visible::after { transform: translateY(0); }
+  .asks td { vertical-align: top; }
+  .asks .ask-t { font-weight: 600; }
+  .asks .sub { margin-top: 2px; }
+  .asks td.w-chk { width: 44px; padding-right: 0; }
+  .asks-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .tbl-empty { padding: 28px 16px; text-align: center; color: var(--ink-2); }
+  .ver td, .ver th { white-space: nowrap; }
+  .ver tr.group td { white-space: normal; text-transform: none; letter-spacing: 0; font: 500 12px/18px var(--font-sans); color: var(--ink-2); }
+
+  @media (max-width: 1100px) { .deliver { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .alert { grid-template-columns: 22px minmax(0, 1fr); }
+    .alert__actions { grid-column: 2; margin-top: 10px; }
+    .kv { grid-template-columns: minmax(0, 1fr); }
+    .kv dt { padding-bottom: 0; border-bottom: 0; }
+    .kv dd { padding-top: 2px; }
+    .prot__row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .filerow { grid-template-columns: 32px minmax(0, 1fr); }
+    .filerow .btn-row { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body data-page="op-11">
+<div class="app">
+  <aside id="pg-sidebar" class="sidebar" aria-label="Primary"></aside>
+  <div class="app__main">
+    <header id="pg-topbar" class="topbar"></header>
+    <main class="page" id="pg-main">
+
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stages 12–13 · Deliver</span>
+          <h1>Deliver</h1>
+          <p>Deploy the verified dashboard to Vercel behind deployment protection, hand over the playbook, and ask for the Tier-1 documents that would turn assumptions into verified figures.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" id="back-validation" href="#">Output validation</a>
+        </div>
+      </div>
+
+      <div class="stack stack--24">
+
+        <div class="state-bar no-print" role="group" aria-label="Mockup preview state">
+          <span class="label">Mockup state</span>
+          <div class="seg" id="state-seg">
+            <label><input type="radio" name="demo-state" value="auto" checked><span>From data</span></label>
+            <label><input type="radio" name="demo-state" value="gated"><span>Gated</span></label>
+            <label><input type="radio" name="demo-state" value="ready"><span>Ready</span></label>
+            <label><input type="radio" name="demo-state" value="live"><span>Deployed</span></label>
+          </div>
+          <span id="state-note">Design review only. “From data” follows the ship-gate checks in the sample data.</span>
+        </div>
+
+        <div id="gate-alert"></div>
+
+        <section aria-labelledby="pre-h" class="stack stack--12">
+          <h2 id="pre-h" class="sr-only">Pre-flight</h2>
+          <div class="pre" id="pre"></div>
+        </section>
+
+        <div class="deliver">
+          <div class="stack stack--24">
+
+            <section class="card" aria-labelledby="vc-h">
+              <div class="card__head">
+                <div>
+                  <h2 id="vc-h">Client dashboard on Vercel</h2>
+                  <p>One project per engagement · static prebuilt bundle · deployed by code, never by an agent</p>
+                </div>
+                <span id="vc-chip"></span>
+              </div>
+              <div class="card__body stack stack--24">
+                <dl class="kv" id="vc-kv"></dl>
+
+                <div class="stack stack--8">
+                  <span class="label">Deployment protection</span>
+                  <div class="prot" id="prot">
+                    <div class="prot__row">
+                      <div>
+                        <div class="prot__t">Vercel Authentication · All Deployments <span class="chip chip--pass chip--sm">On · locked</span></div>
+                        <div class="prot__d">Every deployment, preview and production, sits behind a Vercel login wall. Set before the first deploy. No paid add-on needed; free on every plan since 2026-09-09.</div>
+                      </div>
+                      <label class="switch"><input type="checkbox" checked disabled aria-label="Vercel Authentication, all deployments (locked on)"><span class="switch__state">On</span></label>
+                    </div>
+                    <div class="prot__row">
+                      <div>
+                        <div class="prot__t">Client link expiry</div>
+                        <div class="prot__d">Clients open the dashboard with a time-boxed shareable link. The link is sent in a Gmail draft, never in a URL that contains data.</div>
+                      </div>
+                      <select class="select" id="link-days" aria-label="Shareable link expiry">
+                        <option value="7">7 days</option>
+                        <option value="14" selected>14 days</option>
+                        <option value="30">30 days</option>
+                      </select>
+                    </div>
+                    <div class="prot__row">
+                      <div>
+                        <div class="prot__t">Password Protection add-on <span class="chip chip--pending chip--sm" id="pw-chip">Off</span></div>
+                        <div class="prot__d">Costs $20 per month for each protected project on Pro; not available on Hobby. The password is set in Vercel and never appears in code, in this app or in an email.</div>
+                      </div>
+                      <label class="switch"><input type="checkbox" id="pw-switch" aria-label="Password Protection add-on"><span class="switch__state" id="pw-state">Off</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="deploy-zone" class="stack stack--16"></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="vh-h">
+              <div class="card__head">
+                <div>
+                  <h2 id="vh-h">Version history</h2>
+                  <p>Each deployment names the fact model it was built from</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table ver">
+                  <thead><tr><th scope="col">Deployment</th><th scope="col">Fact model</th><th scope="col">Created</th><th scope="col" class="w-min">Status</th></tr></thead>
+                  <tbody id="ver-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack stack--24">
+            <section class="card" aria-labelledby="ss-h">
+              <div class="card__head">
+                <div>
+                  <h2 id="ss-h">Bundle secret scan</h2>
+                  <p>Runs on the built bundle before every upload</p>
+                </div>
+                <span id="ss-chip"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="table table--dense" aria-label="Secret scan checks">
+                  <thead><tr><th scope="col">Check</th><th scope="col" class="num">Found</th><th scope="col" class="w-min">Result</th></tr></thead>
+                  <tbody id="ss-body"></tbody>
+                </table>
+              </div>
+              <div class="card__foot" id="ss-foot"></div>
+            </section>
+
+            <section class="card" aria-labelledby="pb-h">
+              <div class="card__head">
+                <div>
+                  <h2 id="pb-h">Turnaround playbook</h2>
+                  <p id="pb-sub">Plain English · answer first · one writer</p>
+                </div>
+                <span id="pb-chip"></span>
+              </div>
+              <div class="card__body stack stack--16">
+                <div class="dl-list" id="pb-files"></div>
+                <div class="note note--dashed" id="pb-note"></div>
+                <p class="small muted" id="pb-disc"></p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="t1-h">
+          <div class="card__head">
+            <div>
+              <h2 id="t1-h">Stage 13 · Tier-1 asks</h2>
+              <p>“Give us X to unlock Y.” Each ask replaces an assumption or an unknown with a verified figure.</p>
+            </div>
+            <span class="chip chip--label">Draft only · operator sends</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table asks" aria-label="Tier-1 asks">
+              <thead>
+                <tr>
+                  <th scope="col" class="w-chk"><span class="sr-only">Include in client message</span></th>
+                  <th scope="col">Give us</th>
+                  <th scope="col">To unlock</th>
+                  <th scope="col">Why now</th>
+                </tr>
+              </thead>
+              <tbody id="t1-body"></tbody>
+            </table>
+          </div>
+          <div class="card__foot asks-foot">
+            <span id="t1-count" aria-live="polite"></span>
+            <div class="btn-row">
+              <button class="btn btn--primary btn--go" id="t1-draft" type="button">Create Gmail draft</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Re-authenticate to deploy -->
+<div class="modal" id="m-reauth" role="dialog" aria-modal="true" aria-labelledby="m-reauth-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 class="modal__title" id="m-reauth-t">Re-authenticate to deploy</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p>Deploying publishes client figures to a URL. It needs a fresh sign-in even though your session is active.</p>
+      <dl class="kv" id="m-reauth-kv"></dl>
+      <p class="small">Written to the audit log as <span class="mono">op:aswin · Deploy dashboard</span>. There is no password step: use your passkey.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--secondary" type="button" data-close>Cancel</button>
+      <button class="btn btn--primary" type="button" id="reauth-go">Confirm with passkey</button>
+    </div>
+  </div>
+</div>
+
+<!-- Take down (typed confirmation) -->
+<div class="modal modal--danger" id="m-down" role="dialog" aria-modal="true" aria-labelledby="m-down-t">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 class="modal__title" id="m-down-t">Take down this deployment</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p>The link stops working for the client at once. The fact model, the playbook files and the audit log are kept. You can deploy again from the same fact model.</p>
+      <div class="typed-confirm stack stack--8">
+        <label for="down-input" class="small">Type <code id="down-slug"></code> to confirm.</label>
+        <input class="input input--mono" id="down-input" type="text" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--secondary" type="button" data-close>Cancel</button>
+      <button class="btn btn--destructive" type="button" id="down-go" aria-disabled="true" data-reason="Type the project name exactly to enable this.">Take down</button>
+    </div>
+  </div>
+</div>
+
+<div class="sr-only" id="live-region" aria-live="polite"></div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var chip = function (st, t) { return PGUI.chip(st, t); };
+  var MINUS = '−';
+
+  /* ---- data ---------------------------------------------------------------- */
+  var C = PG.company;
+  var FM = C.factModelVersion;                       // e.g. fm-1.3.0
+  var FMO = PG.factModel || {};
+  var checks = (PG.validation || []);
+  var failing = checks.filter(function (v) { return v.status !== 'pass'; });
+  var TEAM = 'vvaswincode11-1144s-projects';
+  var TEAM_ID = 'team_M7TlX40WIJ8tMu3DFRHZakxg';
+  var SLUG = 'pg-k7m3xq';                            // opaque code, never the client's name
+  var URLTXT = SLUG + '.vercel.app';
+  var OPERATOR = 'op:aswin';
+  var fyLast = PG.fy[PG.consolidatedPeriods[PG.consolidatedPeriods.length - 1]];
+
+  /* Ship-gate href from the shared nav, so this page never guesses file names */
+  var nav = (PGUI.nav || []);
+  var navItem = function (id) { return nav.filter(function (n) { return n.id === id; })[0]; };
+  var back = navItem('op-10');
+  if (back) $('#back-validation').setAttribute('href', back.href); else $('#back-validation').hidden = true;
+
+  /* Model that writes the playbook, read from routing (single-writer rule) */
+  var writer = (PG.routing || []).filter(function (r) { return /writer|S15/i.test(r.stage); })[0];
+  var writerTxt = writer ? (writer.primary + ' · ' + writer.effort) : 'a single writer';
+
+  /* ---- state ---------------------------------------------------------------- */
+  var mode = 'auto';            // demo selector
+  var run = 'idle';             // idle | deploying | done
+  var runStep = -1;
+  var timers = [];
+
+  function state() {
+    if (mode === 'gated') return 'gated';
+    if (mode === 'ready') return 'ready';
+    if (mode === 'live') return 'live';
+    if (run === 'deploying') return 'deploying';
+    if (run === 'done') return 'live';
+    return failing.length ? 'gated' : 'ready';
+  }
+  function gateFails() {
+    // "Ready" and "Deployed" previews assume the ship gate passed; "Gated" needs at least one failing check to name.
+    var s = state();
+    if (s === 'gated') return failing.length ? failing : [{ id: 'O4', check: 'Assumption shown as fact', status: 'fail' }];
+    return [];
+  }
+
+  /* ---- pre-flight tiles ------------------------------------------------------ */
+  var STEPS = [
+    { t: 'Build static bundle', s: 'From fact model ' + FM + '. No /api, no login page, no runtime secrets.' },
+    { t: 'Bundle secret scan', s: '7 checks. Any finding stops the deploy.' },
+    { t: 'Upload to Vercel', s: 'Team ' + TEAM + ', project ' + SLUG + '.' },
+    { t: 'Apply protection', s: 'Vercel Authentication on All Deployments.' },
+    { t: 'Logged-out access test', s: 'A fresh browser context must hit the Vercel login wall.' },
+    { t: 'Write audit entry', s: 'Append-only. Records fact model, scan result and deployment ID.' }
+  ];
+
+  function renderPre() {
+    var s = state(), fails = gateFails(), total = checks.length || 9;
+    var pass = total - fails.length;
+    var gateChip = fails.length ? chip('blocked', 'Blocked') : chip('pass', 'Passed');
+    var gateSub = fails.length
+      ? '<b class="mono">' + pass + ' of ' + total + '</b> checks pass. Failing: <span class="mono">' + fails.map(function (f) { return esc(f.id); }).join(', ') + '</span>.'
+      : '<b class="mono">' + total + ' of ' + total + '</b> checks pass on ' + esc(FM) + '.';
+    var deployed = s === 'live';
+    var tiles = [
+      { l: 'Ship gate', c: gateChip, s: gateSub, frame: fails.length },
+      { l: 'Secret scan', c: chip('pass', 'Pass'), s: '<span class="mono">0</span> findings in <span class="mono">41</span> files.' },
+      { l: 'Protection', c: chip('pass', 'On'), s: 'Vercel Authentication, All Deployments.' },
+      { l: 'Static build', c: chip('pass', 'Ready'), s: 'Fact model <span class="mono">' + esc(FM) + '</span>' + (FMO.build ? ', build <span class="mono">' + FMO.build + '</span>' : '') + ', frozen.' },
+      { l: 'Re-authentication', c: deployed ? chip('pass', 'Done') : chip('input', 'Needed'), s: deployed ? 'Passkey confirmed for this deploy.' : 'Passkey, at the moment of deploy.' }
+    ];
+    $('#pre').innerHTML = tiles.map(function (t) {
+      return '<div class="stat' + (t.frame ? ' stat--frame' : '') + '"><span class="stat__l">' + t.l + '</span><div class="stat__row">' + t.c + '</div><p class="stat__s">' + t.s + '</p></div>';
+    }).join('');
+
+    $('#gate-alert').innerHTML = fails.length
+      ? '<div class="alert alert--block" role="status"><div class="alert__body"><span class="alert__title">Deploy is blocked by the ship gate</span><p>' + fails.length + (fails.length === 1 ? ' output check is' : ' output checks are') + ' not passing: ' +
+        fails.map(function (f) { return '<b class="mono">' + esc(f.id) + '</b> ' + esc(f.check); }).join('; ') + '. Clear each one at its source, then come back. Nothing on this page can override the gate.</p></div>' +
+        (back ? '<div class="alert__actions"><a class="btn btn--secondary btn--sm" href="' + esc(back.href) + '">Open output validation</a></div>' : '') + '</div>'
+      : (deployed
+        ? '<div class="alert alert--ok" role="status"><div class="alert__body"><span class="alert__title">Delivered</span><p>Dashboard is live behind Vercel Authentication and the playbook is ready to send. Stage 13 asks are drafted below.</p></div></div>'
+        : '<div class="alert alert--ok" role="status"><div class="alert__body"><span class="alert__title">Ship gate passed</span><p>All ' + total + ' output checks pass on <span class="mono">' + esc(FM) + '</span>. You can deploy and download.</p></div></div>');
+  }
+
+  /* ---- Vercel card ------------------------------------------------------------ */
+  function renderVercel() {
+    var s = state(), live = s === 'live';
+    $('#vc-chip').innerHTML = live ? chip('pass', 'Live') : (s === 'deploying' ? chip('running', 'Deploying') : (s === 'gated' ? chip('blocked', 'Gated') : chip('input', 'Ready to deploy')));
+    var rows = [
+      ['Team', '<span class="mono">' + TEAM + '</span><span class="hint mono">' + TEAM_ID + '</span>'],
+      ['Project', '<span class="mono">' + SLUG + '</span><span class="hint">Opaque code. No client name or data in the slug, the URL or the paths.</span>'],
+      ['URL', '<span class="mono">' + URLTXT + '</span>' + (live ? '' : '<span class="hint">Created on first deploy.</span>')],
+      ['Build', 'Static prebuilt bundle from fact model <span class="mono">' + esc(FM) + '</span> · ' + esc(C.engagementId)],
+      ['Deployed by', 'Code (<span class="mono">deploy.ts</span>) with a token held in the runner Keychain. No model process can see it.']
+    ];
+    $('#vc-kv').innerHTML = rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+    renderDeployZone();
+  }
+
+  function renderDeployZone() {
+    var s = state(), z = $('#deploy-zone'), fails = gateFails();
+    if (s === 'gated') {
+      var reason = 'Ship gate not passed: ' + fails.map(function (f) { return f.id; }).join(', ') + ' not passing. Clear them on output validation first.';
+      z.innerHTML = '<div class="btn-row"><button class="btn btn--gated" type="button" aria-disabled="true" data-reason="' + esc(reason) + '">Deploy (re-authenticate)</button>' +
+        '<span class="small muted">Disabled by the ship gate. Hover or focus for the reason.</span></div>';
+    } else if (s === 'ready') {
+      z.innerHTML = '<div class="btn-row"><button class="btn btn--primary btn--go" type="button" id="deploy-btn">Deploy (re-authenticate)</button>' +
+        '<span class="small muted">Asks for your passkey, then builds, scans, uploads, protects and tests access.</span></div>';
+      $('#deploy-btn').addEventListener('click', function () { PGUI.modal('m-reauth'); });
+    } else if (s === 'deploying') {
+      z.innerHTML = '<span class="label">Deploying</span><ol class="steps" aria-label="Deploy progress">' + STEPS.map(function (st, i) {
+        var d = i < runStep ? 'pass' : (i === runStep ? 'running' : 'pending');
+        return '<li data-s="' + d + '"><span>' + st.t + '<span class="sub">' + st.s + '</span></span>' + chip(d, d === 'pass' ? 'Done' : (d === 'running' ? 'Running' : 'Pending')) + '</li>';
+      }).join('') + '</ol>';
+    } else {
+      z.innerHTML =
+        '<div class="live"><div class="row row--between row--wrap"><span class="label">Production</span>' + chip('pass', 'Live · protected') + '</div>' +
+        '<div class="live__url"><span>https://' + URLTXT + '</span><button class="btn btn--secondary btn--sm" type="button" id="copy-url">Copy link</button></div>' +
+        '<dl class="kv"><div><dt>Access test</dt><dd>Logged-out browser reached the Vercel login wall. Dashboard content was not served. ' + chip('pass', 'Pass') + '</dd></div>' +
+        '<div><dt>Client link</dt><dd>Shareable, expires in <b id="link-days-txt">' + esc($('#link-days').value) + ' days</b>. Sent only as a Gmail draft.</dd></div></dl></div>' +
+        '<div class="btn-row"><button class="btn btn--secondary" type="button" id="redeploy-btn">Deploy new version</button>' +
+        '<button class="btn btn--destructive" type="button" id="down-btn">Take down</button></div>';
+      $('#copy-url').addEventListener('click', function () { copy('https://' + URLTXT, 'Link copied'); });
+      $('#redeploy-btn').addEventListener('click', function () { PGUI.modal('m-reauth'); });
+      $('#down-btn').addEventListener('click', function () { $('#down-input').value = ''; syncDown(); PGUI.modal('m-down'); });
+    }
+  }
+
+  function copy(text, msg) {
+    try { navigator.clipboard.writeText(text).then(function () { PGUI.toast(msg, 'ok'); }, function () { PGUI.toast(msg + ' (clipboard unavailable, select and copy)', 'info'); }); }
+    catch (e) { PGUI.toast(msg + ' (clipboard unavailable, select and copy)', 'info'); }
+  }
+
+  /* ---- secret scan ------------------------------------------------------------- */
+  var SCANS = [
+    ['Hard-coded passwords or password hashes', 0],
+    ['Fallback secrets, e.g. a session or JWT secret with a default value', 0],
+    ['API keys and tokens (Anthropic, OpenAI, Google, Vercel, cloud providers)', 0],
+    ['Environment files, .git folders, lock files with tokens', 0],
+    ['Source maps that expose source or comments', 0],
+    ['Server routes or functions (the bundle must be static)', 0],
+    ['Client name or engagement data in slug, URL or file paths', 0]
+  ];
+  function renderScan() {
+    $('#ss-chip').innerHTML = chip('pass', 'Pass · 0 findings');
+    $('#ss-body').innerHTML = SCANS.map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td class="num">' + r[1] + '</td><td class="w-min">' + chip('pass', 'Clear') + '</td></tr>';
+    }).join('');
+    $('#ss-foot').innerHTML = 'Scanned <span class="mono">41</span> files, <span class="mono">318</span> KB, including <span class="mono">provenance.json</span>. Scanner rules are versioned with the deploy code and a scan of a planted test secret must fail before this result counts.';
+  }
+
+  /* ---- playbook ------------------------------------------------------------------ */
+  function renderPlaybook() {
+    var s = state(), locked = s === 'gated';
+    var base = 'Tivor_Playbook_' + C.engagementId + '_' + FM;
+    var files = [
+      { ext: 'docx', name: base + '.docx', size: '186 KB', sha: '5e2a9c04' },
+      { ext: 'pdf', name: base + '.pdf', size: '412 KB', sha: 'b71f03d8' }
+    ];
+    $('#pb-chip').innerHTML = locked ? chip('blocked', 'Locked') : chip('pass', 'Ready');
+    $('#pb-sub').textContent = 'Written by ' + writerTxt + ', one storyline object';
+    $('#pb-files').innerHTML = files.map(function (f, i) {
+      return '<div class="filerow"><span class="filerow__ico" aria-hidden="true">' + f.ext + '</span>' +
+        '<div style="min-width:0"><div class="filerow__name">' + esc(f.name) + '</div><div class="filerow__meta">' + (f.ext === 'docx' ? 'Word · editable' : 'PDF · for sending') + ' · <span class="mono">' + f.size + '</span></div><div class="filerow__sum">sha256 ' + f.sha + '…</div></div>' +
+        '<span></span>' +
+        '<div class="btn-row">' + (locked
+          ? '<button class="btn btn--gated btn--sm" type="button" aria-disabled="true" data-reason="Locked until the ship gate passes. Draft copies are not released.">Download</button>'
+          : '<button class="btn btn--secondary btn--sm" type="button" data-dl="' + i + '">Download</button>') + '</div></div>';
+    }).join('');
+    $$('[data-dl]').forEach(function (b) {
+      b.addEventListener('click', function () { PGUI.toast('Download started: ' + files[+b.getAttribute('data-dl')].name, 'ok'); });
+    });
+    $('#pb-note').innerHTML = '<b>Same numbers everywhere.</b> Every figure in these files is a placeholder resolved from fact model <span class="mono">' + esc(FM) + '</span> at render time. Output check O7 compares fact model, dashboard, DOCX and PDF before this page unlocks.';
+    $('#pb-disc').textContent = 'Prepared from the records the client supplied. This is not an audit, review or assurance engagement, and no figure has been confirmed with third parties. Figures tagged Assumption depend on inputs the client has not confirmed.';
+  }
+
+  /* ---- version history ------------------------------------------------------------- */
+  /* Earlier deliveries come from the audit log, so the table never invents a deployment. */
+  function earlier() {
+    return (PG.audit || []).filter(function (a) { return /^Deploy dashboard$/.test(a.action) && a.outcome === 'ok' && a.entity !== C.engagementId && /project (pg-\w+)/.test(a.detail || ''); })
+      .map(function (a) { return { proj: /project (pg-\w+)/.exec(a.detail)[1], fm: (/fact model (fm-\d+\.\d+\.\d+)/.exec(a.detail) || [])[1] || '\u2014', time: String(a.time).slice(0, 16), by: a.actor, eng: a.entity }; })
+      .sort(function (a, b) { return b.time.localeCompare(a.time); });
+  }
+  function lastRefused() {
+    return (PG.audit || []).filter(function (a) { return a.cat === 'deploy' && a.outcome === 'refused'; }).sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); })[0];
+  }
+  function renderHistory() {
+    var s = state(), html = '';
+    var row = function (id, sub, fm, t, st) { return '<tr><td><span class="mono">' + esc(id) + '</span><span class="sub">' + sub + '</span></td><td class="mono">' + esc(fm) + '</td><td class="mono">' + esc(t) + '</td><td class="w-min">' + st + '</td></tr>'; };
+    if (s === 'live') {
+      html += '<tr class="group"><td colspan="4">This engagement</td></tr>' + row(SLUG, 'Production \u00B7 by <span class="mono">' + OPERATOR + '</span>', FM, C.asOf + ' 16:08', chip('pass', 'Live'));
+    } else {
+      var lr = lastRefused();
+      html += '<tr class="group"><td colspan="4">No deployment for ' + esc(C.engagementId) + ' yet.' + (lr ? ' The last attempt, by ' + esc(lr.actor) + ' at ' + esc(String(lr.time).slice(0, 16)) + ', was refused.' : '') + '</td></tr>';
+    }
+    var er = earlier();
+    if (er.length) {
+      html += '<tr class="group"><td colspan="4">Earlier engagements</td></tr>' + er.map(function (e) { return row(e.proj, esc(e.eng) + ' \u00B7 by <span class="mono">' + esc(e.by) + '</span>', e.fm, e.time, chip('pass', 'Delivered')); }).join('');
+    }
+    $('#ver-body').innerHTML = html;
+  }
+
+  /* ---- Tier-1 asks -------------------------------------------------------------------- */
+  var rel = (fyLast && fyLast.related && fyLast.related.name) || 'the related party';
+  var bpc = fyLast && fyLast.barrelsPerContainer ? fyLast.barrelsPerContainer.v : null;
+  var ASKS = [
+    { id: 'a1', give: 'Customer-wise debtor ageing as at the last financial year end', unlock: 'How much of revenue is still unpaid, by customer and by age. Turns on the Debtor ageing module.', why: 'Revenue here is invoiced, not cash received. Without ageing we cannot say which customers actually paid.', on: true },
+    { id: 'a2', give: 'Loan statements from each bank for every facility, three years', unlock: 'The real outstanding loan balance and the interest actually charged.', why: 'Loans are shown as net drawn ' + MINUS + ' repaid. The outstanding balance is unknown today.', on: true },
+    { id: 'a3', give: 'Signed balance confirmation with ' + rel, unlock: 'Whether money moved between the two companies is a loan, an advance or trade.', why: 'The related-party verdict rests on the owner’s rule. A confirmation would replace the rule with evidence.', on: true },
+    { id: 'a4', give: 'Drum-count sheet for each container shipped', unlock: 'Barrels per container' + (bpc != null ? ', replacing the ' + bpc + '-barrel assumption' : '') + '.', why: 'Revenue per barrel stays tagged Assumption until real counts are provided.', on: false },
+    { id: 'a5', give: 'GST returns (GSTR-1 and GSTR-3B), three years', unlock: 'A second, independent check of invoiced revenue against filed turnover.', why: 'Revenue currently has one source. A second source moves the figure toward fully verified.', on: false }
+  ];
+  function renderAsks() {
+    $('#t1-body').innerHTML = ASKS.map(function (a) {
+      return '<tr><td class="w-chk"><label class="check"><input type="checkbox" data-ask="' + a.id + '"' + (a.on ? ' checked' : '') + ' aria-label="Include: ' + esc(a.give) + '"></label></td>' +
+        '<td><div class="ask-t">' + esc(a.give) + '</div><span class="sub"><span class="chip chip--label chip--sm">Tier 1</span></span></td>' +
+        '<td>' + esc(a.unlock) + '</td><td class="ink-2">' + esc(a.why) + '</td></tr>';
+    }).join('');
+    $$('[data-ask]').forEach(function (cb) { cb.addEventListener('change', syncAsks); });
+    syncAsks();
+  }
+  function syncAsks() {
+    var n = $$('[data-ask]').filter(function (c) { return c.checked; }).length;
+    $('#t1-count').innerHTML = '<b class="mono">' + n + '</b> of <span class="mono">' + ASKS.length + '</span> asks selected. Drafted in plain words by Sonnet 5.5 · low; nothing is sent.';
+    var b = $('#t1-draft');
+    if (n === 0) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('data-reason', 'Select at least one ask.'); b.classList.remove('btn--primary', 'btn--go'); b.classList.add('btn--gated'); }
+    else { b.removeAttribute('aria-disabled'); b.removeAttribute('data-reason'); b.classList.add('btn--primary', 'btn--go'); b.classList.remove('btn--gated'); }
+    b.textContent = n === 0 ? 'Create Gmail draft' : 'Create Gmail draft (' + n + ')';
+  }
+  $('#t1-draft').addEventListener('click', function () {
+    if (this.getAttribute('aria-disabled') === 'true') return;
+    PGUI.toast('Gmail draft created for review. It contains no password and no dashboard data.', 'ok');
+  });
+
+  /* ---- password add-on switch ---------------------------------------------------------- */
+  $('#pw-switch').addEventListener('change', function () {
+    var on = this.checked;
+    $('#pw-state').textContent = on ? 'On' : 'Off';
+    var c = $('#pw-chip'); c.className = 'chip chip--sm ' + (on ? 'chip--ink' : 'chip--pending'); c.textContent = on ? 'On · $20 / month' : 'Off';
+    if (on) PGUI.toast('Password Protection adds $20 per month for this project. Set the password in Vercel.', 'info');
+  });
+  $('#link-days').addEventListener('change', function () { var t = $('#link-days-txt'); if (t) t.textContent = this.value + ' days'; });
+
+  /* ---- deploy flow ----------------------------------------------------------------------- */
+  $('#m-reauth-kv').innerHTML = [
+    ['Project', '<span class="mono">' + SLUG + '</span>'],
+    ['Team', '<span class="mono">' + TEAM + '</span>'],
+    ['Fact model', '<span class="mono">' + esc(FM) + '</span>'],
+    ['Protection', 'Vercel Authentication · All Deployments'],
+    ['Secret scan', '0 findings']
+  ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  $('#reauth-go').addEventListener('click', function () {
+    PGUI.closeModal();
+    clearTimers();
+    mode = 'auto'; $('input[name="demo-state"][value="auto"]').checked = true;
+    run = 'deploying'; runStep = 0; renderAll();
+    $('#live-region').textContent = 'Deploy started';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gap = reduce ? 120 : 850;
+    STEPS.forEach(function (_, i) {
+      timers.push(setTimeout(function () {
+        runStep = i + 1;
+        if (runStep >= STEPS.length) { run = 'idle'; mode = 'live'; $('input[name="demo-state"][value="live"]').checked = true; renderAll(); PGUI.toast('Deployed. Logged-out access test passed.', 'ok'); $('#live-region').textContent = 'Deploy finished. Dashboard is live and protected.'; }
+        else { renderAll(); }
+      }, gap * (i + 1)));
+    });
+  });
+
+  function syncDown() {
+    var ok = $('#down-input').value.trim() === SLUG, b = $('#down-go');
+    if (ok) { b.removeAttribute('aria-disabled'); b.removeAttribute('data-reason'); } else { b.setAttribute('aria-disabled', 'true'); b.setAttribute('data-reason', 'Type the project name exactly to enable this.'); }
+  }
+  $('#down-slug').textContent = SLUG;
+  $('#down-input').addEventListener('input', syncDown);
+  $('#down-go').addEventListener('click', function () {
+    if (this.getAttribute('aria-disabled') === 'true') return;
+    PGUI.closeModal(); clearTimers(); run = 'idle'; mode = failing.length ? 'auto' : 'ready';
+    $('input[name="demo-state"][value="' + (mode === 'ready' ? 'ready' : 'auto') + '"]').checked = true;
+    renderAll(); PGUI.toast('Deployment taken down. Files and audit log kept.', 'ok');
+  });
+  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { PGUI.closeModal(); }); });
+
+  /* ---- demo state selector ---------------------------------------------------------------- */
+  $$('input[name="demo-state"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      clearTimers(); run = 'idle'; mode = r.value; renderAll();
+    });
+  });
+
+  function renderAll() { renderPre(); renderVercel(); renderScan(); renderPlaybook(); renderHistory(); }
+  renderAll();
+  renderAsks();
+});
+</script>
+</body>
+</html>

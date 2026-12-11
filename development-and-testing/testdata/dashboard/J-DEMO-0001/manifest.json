@@ -1,0 +1,33 @@
+{
+ "job_id": "J-DEMO-0001",
+ "efm_version": 1,
+ "efm_sha256": "d7f6f626ba40a1f47d78101009cc366a25a218948bb24355f2ab8328bd6dcbc5",
+ "efm_json_sha256": "1aed0fa8ddd4f02785fc73a9f5ee90bbd0d64736decfbc1a7230353e179c6dad",
+ "code_sha": "30d2e1d3ecdb899483cda2522cdc62892c20c07b",
+ "registry": "reg-approved:5f23d26aa0a259e39b2e40a0dee17b7a0834f3e2582a3ef8a074058ef3f6e754",
+ "fact_store": "fs-1:45cfa7b457734be74c6669c051ad349cda90269ac9c93dc5f73f0e95a2ef2335",
+ "engines_agreed_payload": "2f317307e157ffc75aa0e8eaa913d556e0299f9cf69065d0315711cfb8f341f8",
+ "currency": "USD",
+ "periods": [
+  "FY2022",
+  "FY2022Q1",
+  "FY2022Q2",
+  "FY2022Q3",
+  "FY2022Q4",
+  "FY2023",
+  "FY2023Q1",
+  "FY2023Q2",
+  "FY2023Q3",
+  "FY2023Q4",
+  "ALL"
+ ],
+ "figures": 1023,
+ "metrics": 93,
+ "by_status": {
+  "assumption": 27,
+  "derived": 219,
+  "not_measurable": 471,
+  "single_source": 306
+ },
+ "synthetic": true
+}

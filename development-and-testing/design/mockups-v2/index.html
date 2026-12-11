@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page index · Tivor</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  .ix-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ix-list { list-style: none; margin: 0; padding: 0; }
+  .ix-list li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); align-items: baseline; }
+  .ix-list li:first-child { border-top: 0; }
+  .ix-list a { font-weight: 700; }
+  .ix-list p { color: var(--ink-2); font-size: 13px; line-height: 20px; margin: 0; }
+  .ix-tag { display: inline-block; margin-left: 6px; }
+  .ix-src { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .ix-src .card__body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+  .ix-src h3 { font: 700 14px/20px var(--font-sans); }
+  .ix-src p { font-size: 12px; line-height: 18px; color: var(--ink-2); margin: 0; }
+  .ix-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+  .ix-legend > span { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; }
+  .ix-scen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ix-scen .ix-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; color: var(--ink); text-decoration: none; }
+  .ix-scen .ix-card:hover { border-color: var(--ink); }
+  .ix-chipw { white-space: normal; height: auto; min-height: 22px; padding-top: 4px; padding-bottom: 4px; line-height: 14px; }
+  .ix-scen .small { color: var(--ink-2); }
+  @media (max-width: 1200px) { .ix-src { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ix-scen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .ix-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .ix-src, .ix-scen { grid-template-columns: minmax(0, 1fr); } .ix-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 16px; } }
+</style>
+</head>
+<body data-page="index">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+      <div class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Tivor Technology · UI mockups v2</span>
+          <h1 class="t-h1">Page index</h1>
+          <p>Every screen of the multi-user internal app, with one line on what it is for. Workers connect their own Claude and ChatGPT subscriptions; the platform makes no model calls itself. Sample data only.</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--secondary" href="login.html">Start at login</a>
+          <a class="btn btn--primary" href="home.html">Open Home</a>
+        </div>
+      </div>
+
+      <section class="stack" style="gap:16px;margin-bottom:32px" aria-labelledby="ix-scen-h">
+        <h2 class="t-h2" id="ix-scen-h">Scenarios in the sample data</h2>
+        <div class="ix-scen" id="ix-scen"></div>
+      </section>
+
+      <div class="ix-grid" style="margin-bottom:32px">
+        <section class="card" aria-labelledby="ix-a"><div class="card__head"><h2 id="ix-a">Everyday work</h2></div><ul class="ix-list" id="ix-pages-1"></ul></section>
+        <section class="card" aria-labelledby="ix-b"><div class="card__head"><h2 id="ix-b">Inside a job</h2></div><ul class="ix-list" id="ix-pages-2"></ul></section>
+        <section class="card" aria-labelledby="ix-c"><div class="card__head"><h2 id="ix-c">Data and AI</h2></div><ul class="ix-list" id="ix-pages-3"></ul></section>
+        <section class="card" aria-labelledby="ix-d"><div class="card__head"><h2 id="ix-d">Admin</h2><span class="chip chip--label">Admin role</span></div><ul class="ix-list" id="ix-pages-4"></ul></section>
+      </div>
+
+      <section class="stack" style="gap:16px;margin-bottom:32px" aria-labelledby="ix-src-h">
+        <div><h2 class="t-h2" id="ix-src-h">The 5 data sources, shown equally</h2>
+        <p class="muted small" style="margin-top:4px">No source is “first”. Confidence is stated from evidence: measured where tested, “not yet measured” otherwise.</p></div>
+        <div class="ix-src" id="ix-src"></div>
+      </section>
+
+      <section class="card" aria-labelledby="ix-leg-h">
+        <div class="card__head"><h2 id="ix-leg-h">How status is shown (no colour)</h2></div>
+        <div class="card__body stack" style="gap:16px">
+          <div><span class="label">Per-job confidence: computed from the gate layers, never a percentage</span><div class="ix-legend" id="ix-conf" style="margin-top:8px"></div></div>
+          <div><span class="label">Step strip (16 steps; click a cell to open that step)</span><div class="ix-legend" id="ix-steps" style="margin-top:8px"></div></div>
+          <div><span class="label">Gate layers per file</span><div class="ix-legend" id="ix-layers" style="margin-top:8px"></div></div>
+          <div><span class="label">AI vendors (letters, no logos)</span><div class="ix-legend" id="ix-vendor" style="margin-top:8px"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+document.addEventListener('ui:ready', function () {
+  var P = window.PG2, U = window.UI, esc = U.esc;
+  var PAGES = [
+    [1, 'login.html', 'Login', 'Email and password, then a 6-digit one-time code. Internal tool; access is logged.'],
+    [1, 'home.html', 'Home', 'My jobs with their step strips and confidence, what is waiting for me, team AI capacity and recent activity.'],
+    [1, 'clients.html', 'Clients', 'Every client with country, systems, a 5-source mix and jobs. Details open in a drawer.'],
+    [1, 'new-job.html', 'New job', 'Pick client, write the problem, add data from any of the 5 sources, generate the two-format checklist, pick a reviewer, start.'],
+    [2, 'job.html', 'Job', 'Clock against the 2–4 hour target, confidence, and all 16 steps with worker, tester route, gate checks, tries and minutes.'],
+    [2, 'gate.html', 'Extraction gate', 'Per file, the 4 layers side by side. Disagreements resolved against the source by a third method; no “accept anyway” for money.'],
+    [2, 'questions.html', 'Your questions', 'Each question with options A and B and their computed effects. Answer, or leave as an assumption.'],
+    [2, 'signoff.html', 'Sign-off', 'The “what to look at” list, the maker–checker rule, password plus one-time code, approve or send back.'],
+    [3, 'explore.html', 'Explore', 'Locked data per job with provenance for any number, cross-source reconciliation, and “Ask your AI” (read-only).'],
+    [3, 'connect-ai.html', 'Connect AI', 'Connect your own Claude and ChatGPT subscriptions to the Tivor MCP server; test; see your task queue.'],
+    [3, 'sources.html', 'Sources', 'Connector catalog (read-only scopes) and the file-format support table with honest confidence.'],
+    [4, 'team.html', 'Team', 'Users, roles, AI connection status per vendor, active jobs. Invite and change role.'],
+    [4, 'audit.html', 'Audit', 'Filterable log of every action, including REFUSED rows.'],
+    [4, 'settings.html', 'Settings', 'Retry limits, tester samples, single-source and unproven policies, connectors, password and code policy.']
+  ];
+  [1, 2, 3, 4].forEach(function (g) {
+    document.getElementById('ix-pages-' + g).innerHTML = PAGES.filter(function (p) { return p[0] === g; }).map(function (p) {
+      return '<li><a href="' + p[1] + '">' + esc(p[2]) + '</a><p>' + esc(p[3]) + '</p></li>';
+    }).join('');
+  });
+
+  var SCEN = [['J-2026-031', 'gate.html', 'Blocked at the extraction gate', 'Reader A ≠ reader B on 2 dates: Payment 9 is 10-Apr vs 11-Apr.'],
+    ['J-2026-032', 'job.html', 'Waiting for AI', 'Reader B must run on ChatGPT because reader A ran on Claude.'],
+    ['J-2026-033', 'questions.html', 'Waiting for your questions', 'Effects of each answer are computed by code.'],
+    ['J-2026-034', 'signoff.html', 'At sign-off', 'You are the reviewer, not the owner, so you may approve.'],
+    ['J-2026-028', 'explore.html', 'Shipped', 'All 4 layers passed on every file, including twins.'],
+    ['J-2026-035', 'job.html', 'Running at intake', 'Uses a direct QuickBooks connection and a Plaid bank feed.']];
+  document.getElementById('ix-scen').innerHTML = SCEN.map(function (s) {
+    var j = P.job(s[0]), c = P.client(j.clientId);
+    return '<div class="card ix-card"><span class="row row--between" style="gap:8px;flex-wrap:wrap"><span class="mono small">' + s[0] + '</span>' + U.confidence(j.confidence) + '</span>' +
+      '<a href="' + s[1] + '?job=' + s[0] + '"><b>' + esc(s[2]) + '</b></a><span class="small">' + esc(c.name) + ' · ' + esc(s[3]) + '</span>' + U.stepper(j, { caption: false }) + '</div>';
+  }).join('');
+
+  document.getElementById('ix-src').innerHTML = P.sourceTypes.map(function (t, i) {
+    return '<div class="card"><div class="card__body"><span class="row" style="gap:8px">' + U.sourceIcon(t.key, 'uploaded') + '<span class="eyebrow">' + (i + 1) + ' · ' + esc(t.short) + '</span></span><h3>' + esc(t.name) + '</h3>' +
+      '<p>' + esc(t.examples.join(', ')) + '</p><p><b style="color:var(--ink)">Confidence.</b> ' + esc(t.confidence) + '</p>' +
+      (t.optional ? '<span class="chip chip--input ix-chipw">' + esc(t.optionalText) + '</span>' : (t.supported === false ? '<span class="chip chip--blocked">Not supported yet</span>' : '<span class="chip chip--label">Upload</span>')) + '</div></div>';
+  }).join('');
+
+  document.getElementById('ix-conf').innerHTML = Object.keys(P.confidenceLevels).map(function (k) { return '<span>' + U.confidence(k) + '</span>'; }).join('');
+  var demo = { id: 'demo', status: 'running', currentStep: 4, steps: ['passed', 'running', 'failed', 'waiting_ai', 'waiting_you', 'locked'].map(function (s, i) { return { n: i, status: s }; }) };
+  var W = { passed: 'Passed', running: 'Running', failed: 'Failed / blocked', waiting_ai: 'Waiting for AI', waiting_you: 'Waiting for you', locked: 'Locked' };
+  document.getElementById('ix-steps').innerHTML = demo.steps.map(function (s) {
+    return '<span><span class="pg-strip__c pg-strip__c--' + s.status + '" style="width:22px" aria-hidden="true"><span>' + ({ passed: '✓', running: '◐', failed: '✕', waiting_ai: '…', waiting_you: '?', locked: '' })[s.status] + '</span></span>' + W[s.status] + '</span>';
+  }).join('');
+  var f31 = P.file('J-2026-031', 'f313'), f33 = P.file('J-2026-033', 'f335'), f28 = P.file('J-2026-028', 'f281');
+  document.getElementById('ix-layers').innerHTML = '<span>' + U.layers(f28) + 'All 4 passed</span><span>' + U.layers(f33) + 'No twin (single source)</span><span>' + U.layers(f31) + 'Layers a–d failed (blocked)</span><span class="small muted">a = code checks · b = reader A vs B · c = twin compare · d = different-route tester</span>';
+  document.getElementById('ix-vendor').innerHTML = ['claude', 'chatgpt', 'code', 'human'].map(function (v) { return '<span>' + U.vendor(v) + '</span>'; }).join('');
+});
+</script>
+</body>
+</html>

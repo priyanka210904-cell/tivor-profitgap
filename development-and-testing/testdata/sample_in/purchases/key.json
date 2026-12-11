@@ -1,0 +1,257 @@
+{
+ "note": "purchase register add-on for the Indian sample; values in rupees, from integer paise; see generate.py",
+ "periods": {
+  "ALL": {
+   "billed": "13366277.75",
+   "bills": "120",
+   "bills_only": "117",
+   "debit_notes": "49500.00",
+   "net": "13316777.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "4396860.00",
+    "Prime Packaging": "1935917.75",
+    "Shakti Chemicals Pvt Ltd": "6984000.00"
+   },
+   "top_supplier_net": "6984000.00",
+   "units_in": "172097"
+  },
+  "FY23-24": {
+   "billed": "4124021.75",
+   "bills": "37",
+   "bills_only": "36",
+   "debit_notes": "22500.00",
+   "net": "4101521.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "1303020.00",
+    "Prime Packaging": "517001.75",
+    "Shakti Chemicals Pvt Ltd": "2281500.00"
+   },
+   "top_supplier_net": "2281500.00",
+   "units_in": "46770"
+  },
+  "FY23-24Q1": {
+   "billed": "1037384.25",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1037384.25",
+   "net_by_supplier": {
+    "Malabar Spices Co": "247500.00",
+    "Prime Packaging": "132884.25",
+    "Shakti Chemicals Pvt Ltd": "657000.00"
+   },
+   "top_supplier_net": "657000.00",
+   "units_in": "11550"
+  },
+  "FY23-24Q2": {
+   "billed": "1005939.50",
+   "bills": "10",
+   "bills_only": "9",
+   "debit_notes": "22500.00",
+   "net": "983439.50",
+   "net_by_supplier": {
+    "Malabar Spices Co": "346860.00",
+    "Prime Packaging": "132579.50",
+    "Shakti Chemicals Pvt Ltd": "504000.00"
+   },
+   "top_supplier_net": "504000.00",
+   "units_in": "12050"
+  },
+  "FY23-24Q3": {
+   "billed": "1104023.25",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1104023.25",
+   "net_by_supplier": {
+    "Malabar Spices Co": "362160.00",
+    "Prime Packaging": "129863.25",
+    "Shakti Chemicals Pvt Ltd": "612000.00"
+   },
+   "top_supplier_net": "612000.00",
+   "units_in": "11949"
+  },
+  "FY23-24Q4": {
+   "billed": "976674.75",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "976674.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "346500.00",
+    "Prime Packaging": "121674.75",
+    "Shakti Chemicals Pvt Ltd": "508500.00"
+   },
+   "top_supplier_net": "508500.00",
+   "units_in": "11221"
+  },
+  "FY24-25": {
+   "billed": "4173325.75",
+   "bills": "37",
+   "bills_only": "36",
+   "debit_notes": "13500.00",
+   "net": "4159825.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "1398600.00",
+    "Prime Packaging": "655225.75",
+    "Shakti Chemicals Pvt Ltd": "2106000.00"
+   },
+   "top_supplier_net": "2106000.00",
+   "units_in": "57692"
+  },
+  "FY24-25Q1": {
+   "billed": "953360.00",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "953360.00",
+   "net_by_supplier": {
+    "Malabar Spices Co": "344880.00",
+    "Prime Packaging": "167480.00",
+    "Shakti Chemicals Pvt Ltd": "441000.00"
+   },
+   "top_supplier_net": "441000.00",
+   "units_in": "14654"
+  },
+  "FY24-25Q2": {
+   "billed": "1285785.50",
+   "bills": "10",
+   "bills_only": "9",
+   "debit_notes": "13500.00",
+   "net": "1272285.50",
+   "net_by_supplier": {
+    "Malabar Spices Co": "459000.00",
+    "Prime Packaging": "169785.50",
+    "Shakti Chemicals Pvt Ltd": "643500.00"
+   },
+   "top_supplier_net": "643500.00",
+   "units_in": "15510"
+  },
+  "FY24-25Q3": {
+   "billed": "919817.00",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "919817.00",
+   "net_by_supplier": {
+    "Malabar Spices Co": "296280.00",
+    "Prime Packaging": "187037.00",
+    "Shakti Chemicals Pvt Ltd": "436500.00"
+   },
+   "top_supplier_net": "436500.00",
+   "units_in": "15859"
+  },
+  "FY24-25Q4": {
+   "billed": "1014363.25",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1014363.25",
+   "net_by_supplier": {
+    "Malabar Spices Co": "298440.00",
+    "Prime Packaging": "130923.25",
+    "Shakti Chemicals Pvt Ltd": "585000.00"
+   },
+   "top_supplier_net": "585000.00",
+   "units_in": "11669"
+  },
+  "FY25-26": {
+   "billed": "3990389.75",
+   "bills": "37",
+   "bills_only": "36",
+   "debit_notes": "13500.00",
+   "net": "3976889.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "1400040.00",
+    "Prime Packaging": "623849.75",
+    "Shakti Chemicals Pvt Ltd": "1953000.00"
+   },
+   "top_supplier_net": "1953000.00",
+   "units_in": "55298"
+  },
+  "FY25-26Q1": {
+   "billed": "844532.75",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "844532.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "282060.00",
+    "Prime Packaging": "130472.75",
+    "Shakti Chemicals Pvt Ltd": "432000.00"
+   },
+   "top_supplier_net": "432000.00",
+   "units_in": "11510"
+  },
+  "FY25-26Q2": {
+   "billed": "1019078.75",
+   "bills": "10",
+   "bills_only": "9",
+   "debit_notes": "13500.00",
+   "net": "1005578.75",
+   "net_by_supplier": {
+    "Malabar Spices Co": "363060.00",
+    "Prime Packaging": "129518.75",
+    "Shakti Chemicals Pvt Ltd": "513000.00"
+   },
+   "top_supplier_net": "513000.00",
+   "units_in": "11909"
+  },
+  "FY25-26Q3": {
+   "billed": "1121684.25",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1121684.25",
+   "net_by_supplier": {
+    "Malabar Spices Co": "427860.00",
+    "Prime Packaging": "158324.25",
+    "Shakti Chemicals Pvt Ltd": "535500.00"
+   },
+   "top_supplier_net": "535500.00",
+   "units_in": "14445"
+  },
+  "FY25-26Q4": {
+   "billed": "1005094.00",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1005094.00",
+   "net_by_supplier": {
+    "Malabar Spices Co": "327060.00",
+    "Prime Packaging": "205534.00",
+    "Shakti Chemicals Pvt Ltd": "472500.00"
+   },
+   "top_supplier_net": "472500.00",
+   "units_in": "17434"
+  },
+  "FY26-27": {
+   "billed": "1078540.50",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1078540.50",
+   "net_by_supplier": {
+    "Malabar Spices Co": "295200.00",
+    "Prime Packaging": "139840.50",
+    "Shakti Chemicals Pvt Ltd": "643500.00"
+   },
+   "top_supplier_net": "643500.00",
+   "units_in": "12337"
+  },
+  "FY26-27Q1": {
+   "billed": "1078540.50",
+   "bills": "9",
+   "bills_only": "9",
+   "debit_notes": "0.00",
+   "net": "1078540.50",
+   "net_by_supplier": {
+    "Malabar Spices Co": "295200.00",
+    "Prime Packaging": "139840.50",
+    "Shakti Chemicals Pvt Ltd": "643500.00"
+   },
+   "top_supplier_net": "643500.00",
+   "units_in": "12337"
+  }
+ }
+}

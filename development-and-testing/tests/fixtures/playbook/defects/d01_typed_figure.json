@@ -1,0 +1,11 @@
+{
+ "id": "d01_typed_figure",
+ "what": "The writer types a figure instead of its placeholder.",
+ "patches": [
+  {
+   "section": "s2",
+   "old": "{{m:pl_net_result@FY2025}}",
+   "new": "$98,700"
+  }
+ ]
+}

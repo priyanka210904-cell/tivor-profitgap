@@ -1,0 +1,316 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-syn-pl-A",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "profit_and_loss",
+    "format_fingerprint": {
+      "producer": "QuickBooks-style P&L by month (synthetic)",
+      "header_regex": "^,Jan \\d{4},Feb \\d{4},.*,Total$",
+      "doc_type": "profit_and_loss"
+    },
+    "columns": {
+      "label": {
+        "col": 1
+      },
+      "total": {
+        "col": 14
+      }
+    },
+    "wide": {
+      "field": "period",
+      "header_regex": "^[A-Z][a-z]{2} \\d{4}$"
+    },
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "context": [
+      {
+        "field": "section",
+        "value": "income",
+        "when": {
+          "label_regex": "^Income$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "cogs",
+        "when": {
+          "label_regex": "^Cost of Goods Sold$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "expenses",
+        "when": {
+          "label_regex": "^Expenses$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "other_income",
+        "when": {
+          "label_regex": "^Other Income$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "other_expenses",
+        "when": {
+          "label_regex": "^Other Expenses$"
+        }
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "section_totals",
+        "key": "section",
+        "when": {
+          "label_regex": "^Total (Income|Cost of Goods Sold|Expenses|Other Income|Other Expenses)$"
+        },
+        "fields": {
+          "total": "total"
+        },
+        "foots": "context",
+        "foot_fields": [
+          "total",
+          "period"
+        ]
+      },
+      {
+        "name": "gross_profit",
+        "when": {
+          "label_regex": "^Gross Profit$"
+        },
+        "fields": {
+          "gross_profit_total": "total",
+          "gross_profit_period": "period"
+        }
+      },
+      {
+        "name": "net_operating_income",
+        "when": {
+          "label_regex": "^Net Operating Income$"
+        },
+        "fields": {
+          "net_operating_income_total": "total",
+          "net_operating_income_period": "period"
+        }
+      },
+      {
+        "name": "net_other_income",
+        "when": {
+          "label_regex": "^Net Other Income$"
+        },
+        "fields": {
+          "net_other_income_total": "total",
+          "net_other_income_period": "period"
+        }
+      },
+      {
+        "name": "net_income",
+        "when": {
+          "label_regex": "^Net Income$"
+        },
+        "fields": {
+          "net_income_total": "total",
+          "net_income_period": "period"
+        }
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "subtotal",
+        "when": {
+          "label_regex": "^Total \\d{4} "
+        }
+      },
+      {
+        "class": "header",
+        "when": {
+          "field": "total",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "foots": [
+      {
+        "total_row_class": "subtotal",
+        "label_regex": "^Total \\d{4} ",
+        "sums": "rollup",
+        "fields": [
+          "total",
+          "period"
+        ]
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-syn-pl-B",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "profit_and_loss",
+    "format_fingerprint": {
+      "header_regex": "(?i)total$",
+      "doc_type": "profit_and_loss",
+      "producer": "QuickBooks-style P&L by month (synthetic)"
+    },
+    "columns": {
+      "label": {
+        "col": 1
+      },
+      "total": {
+        "col": {
+          "header_regex": "(?i)^total$"
+        }
+      }
+    },
+    "wide": {
+      "field": "period",
+      "header_regex": "(?i)^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w* \\d{4}$"
+    },
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "context": [
+      {
+        "field": "section",
+        "value": "income",
+        "when": {
+          "label_regex": "(?i)^income$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "cogs",
+        "when": {
+          "label_regex": "(?i)^cost of goods sold$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "expenses",
+        "when": {
+          "label_regex": "(?i)^expenses$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "other_income",
+        "when": {
+          "label_regex": "(?i)^other income$"
+        }
+      },
+      {
+        "field": "section",
+        "value": "other_expenses",
+        "when": {
+          "label_regex": "(?i)^other expenses$"
+        }
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "section_totals",
+        "key": "section",
+        "when": {
+          "label_regex": "(?i)^total (income|cost of goods sold|expenses|other income|other expenses)$"
+        },
+        "fields": {
+          "total": "total"
+        },
+        "foots": "context",
+        "foot_fields": [
+          "total",
+          "period"
+        ]
+      },
+      {
+        "name": "gross_profit",
+        "when": {
+          "label_regex": "(?i)^gross profit"
+        },
+        "fields": {
+          "gross_profit_total": "total",
+          "gross_profit_period": "period"
+        }
+      },
+      {
+        "name": "net_operating_income",
+        "when": {
+          "label_regex": "(?i)^net operating income"
+        },
+        "fields": {
+          "net_operating_income_total": "total",
+          "net_operating_income_period": "period"
+        }
+      },
+      {
+        "name": "net_other_income",
+        "when": {
+          "label_regex": "(?i)^net other income"
+        },
+        "fields": {
+          "net_other_income_total": "total",
+          "net_other_income_period": "period"
+        }
+      },
+      {
+        "name": "net_income",
+        "when": {
+          "label_regex": "(?i)^net income$"
+        },
+        "fields": {
+          "net_income_total": "total",
+          "net_income_period": "period"
+        }
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "subtotal",
+        "when": {
+          "label_regex": "(?i)^total \\d"
+        }
+      },
+      {
+        "class": "header",
+        "when": {
+          "field": "total",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "foots": [
+      {
+        "total_row_class": "subtotal",
+        "label_regex": "(?i)^total \\d",
+        "sums": "rollup",
+        "fields": [
+          "total",
+          "period"
+        ]
+      }
+    ]
+  }
+}

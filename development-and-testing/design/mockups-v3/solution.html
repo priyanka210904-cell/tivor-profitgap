@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<!-- The projection panel is the same one the client dashboard uses. -->
+<link rel="stylesheet" href="../dashboards/assets/dashboards.css">
+<script src="assets/data3.js"></script>
+<script>
+  /* Solutions for some jobs come from the industry pack the client dashboard uses.
+     A tiny stand-in for PGD.add keeps the spec without loading the whole dashboard engine. */
+  window.PGD = window.PGD || { specs: {}, add: function (s) { this.specs[s.id] = s; } };
+</script>
+<script src="../dashboards/specs/agro_exports.js"></script>
+<script src="../dashboards/assets/projection.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .o-page { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .o-back { display: inline-block; margin-bottom: 20px; color: var(--ink-2); font-size: 15px; }
+  .o-eyebrow { color: var(--ink-2); font-size: 15px; font-weight: 600; }
+  .o-page h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; margin-top: 4px; overflow-wrap: anywhere; }
+  .o-problem { margin-top: 8px; color: var(--ink-2); font-size: 18px; line-height: 28px; max-width: 64ch; }
+  .o-sec { margin-top: 44px; }
+  .o-sec > h2 { font: 600 22px/30px var(--font-sans); margin-bottom: 14px; }
+  .o-card { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); padding: 24px; }
+  .o-card--strong { border: 2px solid var(--ink); }
+  .o-facts { list-style: none; margin: 16px 0 0; padding: 0; }
+  .o-facts li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .o-facts li > span:first-child { color: var(--ink-2); font-size: 15px; }
+  .o-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .o-opt { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 16px 18px; }
+  .o-opt b { display: block; font-size: 17px; line-height: 24px; }
+  .o-opt span { color: var(--ink-2); font-size: 14px; line-height: 21px; }
+  .o-part { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .o-part:first-child { border-top: 0; padding-top: 0; }
+  .o-part__n { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 700 14px/1 var(--font-sans); }
+  .o-part h3 { font: 700 17px/26px var(--font-sans); }
+  .o-part p, .o-part li { font-size: 16px; line-height: 26px; }
+  .o-part ul { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+  .o-part ul.pg3-kinds { list-style: none; padding: 0; margin: 0; }
+  .o-fig { font: 600 22px/30px var(--font-mono); margin-top: 6px; }
+  .o-basis { color: var(--ink-2); font-size: 14px; line-height: 21px; }
+  .o-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .o-ba > div { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 12px 14px; font-size: 15px; line-height: 23px; }
+  .o-ba > div:last-child { border: 2px solid var(--ink); }
+  .o-hidden { margin-top: 8px; padding: 12px 14px; border: 1.5px dashed var(--ink); border-radius: var(--r-2); font-weight: 600; font-size: 15px; line-height: 22px; }
+  .o-cta { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .o-cta .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .o-proj { margin-top: 12px; }
+  .o-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .o-main { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .o-asked { margin-top: 44px; }
+  .o-asked summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 16px 20px; }
+  .o-asked[open] summary { border-bottom: 1px solid var(--line); }
+  .o-asked .o-askbody { padding: 16px 20px; }
+  .o-asked .o-askbody ul { margin: 4px 0 0; padding-left: 20px; list-style: disc; }
+  .o-asked h3 { font: 700 15px/22px var(--font-sans); margin-top: 14px; }
+  .o-asked h3:first-child { margin-top: 0; }
+  @media (max-width: 720px) {
+    .o-page { padding: 24px 16px 72px; }
+    .o-page h1 { font-size: 26px; line-height: 34px; }
+    .o-problem { font-size: 17px; }
+    .o-card { padding: 18px 16px; }
+    .o-facts li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .o-opts, .o-ba { grid-template-columns: minmax(0, 1fr); }
+    .o-part { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .o-big { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="o-page" tabindex="-1"><p class="muted">Loading…</p></main>
+
+<script>
+(function () {
+  'use strict';
+  var rendered = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function qs(n) { try { return new URLSearchParams(location.search).get(n); } catch (e) { return null; } }
+  function tag(t) { return window.PGDProjection ? PGDProjection.tagHtml(t) : esc(t); }
+  var STAGES = {};
+
+  function render() {
+    if (rendered || !window.UI3 || !window.PG3) return;
+    rendered = true;
+    var PG = window.PG3, U = window.UI3, main = document.getElementById('main');
+    (PG.oppStages || []).forEach(function (s) { STAGES[s.id] = s; });
+    var s = U.solution(qs('id') || 's_cash');
+    if (!s) { main.innerHTML = '<p>We couldn’t find this solution. <a href="home.html">Back to my jobs</a></p>'; return; }
+    var j = U.job(s.jobId), client = U.client(j.clientId), me = PG.me || {};
+    var member = me.role === 'admin' || j.owner === me.name || j.reviewer === me.name;
+    if (!member) {
+      main.innerHTML = '<a class="o-back" href="home.html">← Home</a><h1>' + esc(s.name) + '</h1><div class="o-card o-card--strong" style="margin-top:24px"><p><b>Not allowed: only people on this job can open its solutions.</b></p><p class="o-basis" style="margin-top:6px">' + (me.role === 'builder' ? 'Tivor engineering sees the same solution on the build check card, without the client’s details.' : 'Ask the person running the job to add you.') + '</p>' +
+        (me.role === 'builder' ? '<p style="margin-top:16px"><a class="btn btn--primary o-big" href="build-check.html?id=' + esc(s.buildCheck) + '">Open the build check</a></p>' : '') + '</div>';
+      return;
+    }
+    var sol = s.spec ? PGD.specs[s.spec.i].solutions[s.spec.key] : s.story;
+    var spec = s.spec ? PGD.specs[s.spec.i] : null;
+    var cur = spec ? spec.client.currency : 'INR', loc = spec ? spec.client.locale : 'en-IN';
+    var bc = U.buildCheck(s.buildCheck), st = U.solStatus(s);
+    var opp = (PG.opportunities || []).filter(function (o) { return o.id === s.opportunity; })[0];
+    var visible = s.clientVisible;
+    document.title = s.name + ' · ' + client.name + ' · Tivor';
+
+    var h = '<a class="o-back" href="job.html?id=' + esc(j.id) + '">← Back to the job</a>';
+    h += '<div class="o-eyebrow">Making the fixes stick · ' + esc(client.name) + '</div><h1>' + esc(s.name) + '</h1><p class="o-problem">' + esc(s.problem) + '.</p>';
+
+    // Status
+    h += '<section class="o-sec" aria-labelledby="o-st"><h2 id="o-st">Where it stands</h2><div class="o-card' + (st.cls === 'wait' ? ' o-card--strong' : '') + '">' + U.solStatusHTML(s, true) +
+      '<ul class="o-facts">' +
+      '<li><span>Shown to the client?</span><span>' + esc(st.shown) + '</span></li>' +
+      '<li><span>Tivor engineering</span><span>' + (bc && bc.answer ? esc(U.ANSWER_WORDS[bc.answer.key]) + ', answered by ' + esc(bc.answer.by) + ' on ' + esc(bc.answer.at) + '.' : 'Asked ' + esc(bc ? bc.asked : '') + '. No answer yet.') + '</span></li>' +
+      '<li><span>Opportunities board</span><span>' + (opp ? esc((STAGES[opp.stage] || {}).glyph || '') + ' ' + esc((STAGES[opp.stage] || {}).label || opp.stage) + (me.role === 'admin' ? ' · <a href="opportunities.html">See the board</a>' : '') : 'Not on the board yet. A card is added when Tivor engineering says yes.') + '</span></li>' +
+      '</ul>';
+    var canRemind = s.status === 'waiting_build_check' && (me.role === 'admin' || j.owner === me.name);
+    if (canRemind) h += '<div class="o-main" id="o-remind-wrap"><button type="button" class="btn btn--primary o-big" id="o-remind">Remind Tivor engineering</button><span class="o-basis">At most once every 4 hours.</span></div>';
+    h += '</div></section>';
+
+    // Which fix we chose
+    var rec = s.rec, recLabel = (s.options.filter(function (o) { return o.key === rec.pick; })[0] || {}).label;
+    h += '<section class="o-sec" aria-labelledby="o-ch"><h2 id="o-ch">Which fix we chose</h2><div class="o-opts">' + s.options.map(function (o) {
+      return '<div class="o-opt"><b>' + esc(o.label) + '</b><span>' + esc(o.effect) + '</span></div>';
+    }).join('') + '</div>' + U.recBlock(rec, { label: recLabel }) + '</section>';
+
+    // The story, parts 1-8, in the fixed order (design/dashboards/SPEC.md section 4)
+    h += '<section class="o-sec" aria-labelledby="o-sy"><h2 id="o-sy">What the client would see</h2><p class="o-basis" style="margin:-6px 0 16px">The same story, in the same order, as “Making the fixes stick” on the client’s dashboard. ' + (visible ? '' : 'Hidden from the client until Tivor engineering says yes.') + '</p><div class="o-card">';
+    function part(n, t, body) { return '<div class="o-part"><span class="o-part__n" aria-hidden="true">' + n + '</span><div><h3>' + esc(t) + '</h3>' + body + '</div></div>'; }
+    var w = sol.why_it_keeps_happening;
+    h += part(1, 'Why this keeps happening', '<p>' + esc(w.text) + '</p>' + U.proofList(w.proof));
+    var c = sol.cost_of_waiting;
+    h += part(2, 'What waiting costs', '<p>' + esc(c.text) + '</p><p class="o-fig">' + esc(c.figure) + ' ' + tag(c.tag) + '</p><p class="o-basis">Worked out from: ' + esc(c.basis) + '.</p>');
+    h += part(3, 'What you can do without any software', '<ul>' + sol.without_software.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
+    h += part(4, 'How software and AI would handle it', '<p><b>' + esc(sol.name) + '</b></p><div style="margin:8px 0">' + U.kinds(sol.kinds) + '</div><ul>' + sol.what_it_does.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="o-ba"><div>' + esc(sol.before) + '</div><div>' + esc(sol.after) + '</div></div>' +
+      (sol.strength || sol.change_mind ? '<p class="o-basis">' + (sol.strength ? 'How strong the case is: ' + esc(sol.strength) + '. ' : '') + (sol.change_mind ? 'What would change our mind: ' + esc(sol.change_mind) : '') + '</p>' : ''));
+    h += part(5, 'See the difference for this business', (sol.build.status === 'waiting' ? '<p class="o-hidden">Uses the AI’s draft estimate until Tivor engineering answers. The client never sees this version.</p>' : '') + '<div class="pgd-proj o-proj" id="o-proj"></div>');
+    var b = sol.build;
+    h += part(6, 'We can build this', visible ?
+      '<p>Confirmed by Tivor engineering on ' + esc(b.confirmed_on || (bc && bc.answer && bc.answer.at)) + '. ' + esc(b.weeks) + ' to go live.</p>' +
+        '<p class="o-basis">Internal (builder card and sign-off only; never shown to the client, C7 #2): build estimate ' + esc(bc && bc.answer ? bc.answer.costDisplay : b.cost_display) + ', then ' + esc(b.running_display || '') + '. The client sees the weeks and what is included, and the price comes with the quote.</p><ul>' + (b.includes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' :
+      '<p class="o-hidden">Hidden from the client until Tivor engineering says yes.</p>');
+    h += part(7, 'A fair note', '<p>' + esc(sol.fair_note) + '</p>');
+    h += part(8, 'Next step', '<div class="o-cta"><button type="button" class="btn btn--primary btn--lg" disabled>Request a quote</button><span class="o-basis">This button is for the client. One click sends a quote request naming the client and this solution to the Opportunities board and the quote address in Settings (default info@tivor.us); the client types nothing. Fallback line: “or email info@tivor.us”.</span></div>');
+    h += '</div></section>';
+
+    // What we asked Tivor engineering
+    if (bc) {
+      h += '<details class="o-card o-asked" style="padding:0"><summary>What we asked Tivor engineering</summary><div class="o-askbody">' +
+        '<p class="o-basis">Exactly what the builder sees. No client name, no people’s names, no files.</p>' +
+        '<h3>The problem</h3><p>' + esc(bc.problem) + '</p>' +
+        '<h3>Size of the business</h3><ul>' + bc.scale.map(function (x) { return '<li>' + esc(x.label) + ': ' + esc(x.display) + ' ' + tag(x.tag) + '</li>'; }).join('') + '</ul>' +
+        '<h3>What it would do</h3><ul>' + bc.whatItDoes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<h3>The AI’s view</h3><p>' + esc(U.ANSWER_WORDS[bc.rec.pick]) + ' (' + esc(bc.rec.strength) + '). ' + esc(bc.rec.why) + '</p>' +
+        (me.role === 'admin' ? '<p style="margin-top:10px"><a href="build-check.html?id=' + esc(bc.id) + '">Open the build check card</a></p>' : '') +
+        '</div></details>';
+    }
+    main.innerHTML = h;
+
+    if (window.PGDProjection) PGDProjection.mount(document.getElementById('o-proj'), sol, { currency: cur, locale: loc });
+    var r = document.getElementById('o-remind');
+    if (r) r.addEventListener('click', function () {
+      var d = new Date(), hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2), h2 = ('0' + ((d.getHours() + 4) % 24)).slice(-2);
+      document.getElementById('o-remind-wrap').innerHTML = '<p class="o-basis" role="status">✓ Reminded at ' + hh + ':' + mm + '. You can remind again at ' + h2 + ':' + mm + '.</p>';
+      U.toast('We reminded Tivor engineering. (demo)');
+    });
+  }
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

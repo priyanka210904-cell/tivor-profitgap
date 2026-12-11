@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "figure.v1",
+  "title": "Figure object: one number handed to the dashboard (04-PIPELINE.md §19.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "period", "amount", "currency", "display", "displayShort", "tag", "status", "prov"],
+  "properties": {
+    "id": {"type": "string", "description": "Metric id from registry/metrics.yaml, e.g. revenue_invoiced"},
+    "period": {"type": "string", "pattern": "^(FY\\d{2}-\\d{2}|FY\\d{4})(Q[1-4])?$|^M\\d{4}-\\d{2}$|^ALL$", "description": "Period id (CLAUDE.md §9.3): FY24-25 (India), FY2025 (US), quarters, months, ALL"},
+    "amount": {"type": ["string", "null"], "pattern": "^-?\\d+(\\.\\d+)?$", "description": "Exact decimal as a string. null only when status is not_measurable"},
+    "currency": {"enum": ["INR", "USD", null], "description": "null for non-money figures (ratios, counts)"},
+    "display": {"type": "string", "description": "Made by pg.core.format, e.g. ₹45,23,100"},
+    "displayShort": {"type": "string", "description": "Made by pg.core.format, e.g. ₹45.2 L"},
+    "tag": {"enum": ["V", "D", "A"], "description": "V verified, D derived from verified figures, A assumption"},
+    "status": {"enum": ["verified", "single_source", "repaired", "derived", "unproven", "assumption", "projection", "not_measurable"]},
+    "prov": {"type": "string", "description": "Provenance id: where the number came from"}
+  }
+}

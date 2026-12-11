@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoping · Tivor</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-04 page-local layout. Colours come from tokens.css variables only. */
+  .scoping { align-items: start; }
+  .scoping__side { position: sticky; top: calc(var(--topbar-h) + 24px); }
+  .problem-card .card__body { padding: 24px; }
+  .problem-sentence { font: 600 22px/32px var(--font-sans); letter-spacing: -.01em; max-width: 46ch; margin-top: 6px; }
+  .problem-sentence.is-confirmed { font-weight: 700; }
+  .verbatim { margin-top: 20px; }
+  .verbatim .label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .verbatim blockquote { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .edit-box { display: none; margin-top: 8px; }
+  .problem-card.is-editing .edit-box { display: block; }
+  .problem-card.is-editing .problem-sentence, .problem-card.is-editing .view-actions { display: none; }
+  .rules { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .rules span::before { content: "\2713\00a0"; font-family: var(--font-glyph); font-weight: 700; color: var(--ink); }
+  .q { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; padding: 20px; }
+  .q + .q { border-top: 1px solid var(--line); }
+  .q__n { width: 28px; height: 28px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; font: 600 13px/1 var(--font-mono); }
+  .q.is-answered .q__n { background: var(--action); color: var(--on-action); }
+  .q__t { font: 600 16px/24px var(--font-sans); }
+  .q .pills { margin-top: 12px; }
+  .q .note { margin-top: 12px; }
+  .q .note .why { font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); display: block; margin-bottom: 2px; }
+  .ready { display: flex; flex-direction: column; }
+  .ready li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .ready li:last-child { border-bottom: 0; }
+  .ready li small { display: block; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+  .kv { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 12px; font-size: 13px; line-height: 19px; }
+  .kv dt { color: var(--ink-2); }
+  .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .side-action { margin-top: 16px; }
+  .side-action .btn { width: 100%; }
+  @media (max-width: 1100px) {
+    .scoping > .col-8, .scoping > .col-4 { grid-column: 1 / -1; }
+    .scoping__side { position: static; }
+  }
+  @media (max-width: 720px) {
+    .q { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+    .problem-sentence { font-size: 19px; line-height: 28px; }
+    .problem-card .card__body { padding: 16px; }
+  }
+</style>
+</head>
+<body data-page="op-04">
+  <div class="app">
+    <aside id="pg-sidebar"></aside>
+    <div class="app__main">
+      <header id="pg-topbar"></header>
+      <main class="page" id="pg-main">
+
+        <div class="page-head">
+          <div class="page-head__text">
+            <span class="eyebrow">Stage 2 of 13 · Scoping</span>
+            <h1>Scoping</h1>
+            <p>Agree one clear sentence about the problem before any data is read. Each question below is here only because its answer changes what we examine or which documents we ask for.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--secondary" id="btn-back" href="op-03-intake.html">Back to intake</a>
+          </div>
+        </div>
+
+        <div class="grid scoping">
+          <div class="col-8 stack stack--24">
+
+            <!-- Restated problem -->
+            <section class="card card--frame problem-card" id="problem-card" aria-labelledby="h-sentence">
+              <div class="card__head">
+                <h2 id="h-sentence">The problem, in one sentence</h2>
+                <span id="sentence-chip"></span>
+              </div>
+              <div class="card__body">
+                <span class="eyebrow">Restated for the owner to confirm</span>
+                <p class="problem-sentence" id="sentence"></p>
+
+                <div class="edit-box field" id="edit-box">
+                  <label for="sentence-edit">Edit the sentence</label>
+                  <textarea class="textarea" id="sentence-edit" rows="3" aria-describedby="edit-err"></textarea>
+                  <div class="field__err" id="edit-err" role="alert"></div>
+                  <div class="rules"><span>One sentence</span><span>No figures</span><span>No assumed cause</span><span>No desired outcome</span></div>
+                  <div class="btn-row mt-3">
+                    <button type="button" class="btn btn--primary" id="btn-save-edit">Save wording</button>
+                    <button type="button" class="btn btn--secondary" id="btn-cancel-edit">Cancel</button>
+                  </div>
+                </div>
+
+                <div class="btn-row view-actions mt-5">
+                  <button type="button" class="btn btn--primary" id="btn-confirm">Confirm sentence</button>
+                  <button type="button" class="btn btn--secondary" id="btn-edit">Edit</button>
+                </div>
+
+                <div class="verbatim">
+                  <span class="label">Owner's words <span class="chip chip--sm chip--label">Locked</span></span>
+                  <blockquote class="note" id="verbatim"></blockquote>
+                </div>
+              </div>
+            </section>
+
+            <!-- Questions -->
+            <section class="card" aria-labelledby="h-q">
+              <div class="card__head">
+                <div>
+                  <h2 id="h-q">Questions for the owner</h2>
+                  <p>Pick the closest answer. Plain words are fine.</p>
+                </div>
+                <span class="chip chip--label" id="q-count-chip"></span>
+              </div>
+              <div id="questions"></div>
+              <div class="card__foot" id="q-foot"></div>
+            </section>
+          </div>
+
+          <aside class="col-4 scoping__side stack stack--24" aria-label="Scoping progress">
+            <section class="card">
+              <div class="card__head"><h3>Ready for modules?</h3></div>
+              <div class="card__body">
+                <ul class="ready" id="ready"></ul>
+                <div class="side-action" id="side-action"></div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card__head"><h3>How this stage works</h3></div>
+              <div class="card__body">
+                <ul class="stack stack--8 small ink-2" style="--gap:8px">
+                  <li>Three to five questions, never more.</li>
+                  <li>A question is asked only if some answer would change the routing or the document request.</li>
+                  <li>We never ask for a number the documents will show.</li>
+                  <li>The model proposes. You confirm the sentence before anything moves on.</li>
+                </ul>
+                <hr class="divider">
+                <dl class="kv" id="run-info"></dl>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var S = (window.PG && PG.scoping) || { restatedProblem: '', questions: [] };
+  var I = (window.PG && PG.intake) || {};
+  var Q = (S.questions || []).slice(0, 5);
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  function chipHtml(state, text) { return (window.PGUI && PGUI.chip) ? PGUI.chip(state, text) : '<span class="chip chip--' + state + '">' + esc(text) + '</span>'; }
+  function toast(t, k) { if (window.PGUI && PGUI.toast) PGUI.toast(t, k); }
+  function hrefFor(id, fb) { var n = (window.PGUI && PGUI.nav) || []; for (var i = 0; i < n.length; i++) if (n[i].id === id && n[i].href) return n[i].href; return fb; }
+
+  /* Answer choices per question, keyed on the spec §5 trigger words. "I'm not sure" is always offered. */
+  var NOT_SURE = 'I’m not sure';
+  var BANK = [
+    [/sales are falling|costs are rising|profit|loss/i, ['Sales are falling', 'Costs are rising', 'Both']],
+    [/unpaid|outstanding|customer bill|owe you|owed|overdue.*customer/i, ['Yes, a large amount', 'Yes, a small amount', 'No']],
+    [/which cost|worries you most|raw material|labour|freight/i, ['Raw material', 'Labour', 'Freight', 'Interest']],
+    [/set your price|price from|charging|pricing/i, ['From my cost', 'From competitors', 'The buyer sets it']],
+    [/losing existing|failing to win|new ones/i, ['Losing existing customers', 'Not winning new ones']],
+    [/loan|repayment|debt/i, ['Yes, something is overdue', 'No, all on time']],
+    [/finished product|yield|measure/i, ['Yes, every batch', 'Sometimes', 'No']],
+    [/pay in advance|on lc|credit|how many days|buyers pay/i, ['In advance', 'Letter of credit', 'On credit', 'A mix']],
+    [/sister|related|partner|another company|group compan|send money|receive money/i, ['Yes, regularly', 'Occasionally', 'No']]
+  ];
+  function optionsFor(q) {
+    if (Array.isArray(q.options) && q.options.length) return q.options.slice();
+    var text = q.q || '';
+    for (var i = 0; i < BANK.length; i++) if (BANK[i][0].test(text)) return BANK[i][1].concat([NOT_SURE]);
+    return [NOT_SURE];
+  }
+  function chosenFor(q, opts) {
+    var a = q.a; if (a == null || a === '') return { opts: opts, val: null };
+    var na = norm(a), hit = null;
+    opts.forEach(function (o) { var no = norm(o); if (!hit && (no === na || (na.length > 3 && (na.indexOf(no) === 0 || no.indexOf(na) === 0)))) hit = o; });
+    if (hit) return { opts: opts, val: hit };
+    return { opts: [a].concat(opts), val: a };   /* the owner's own words stay as an option */
+  }
+
+  /* ---------- state ---------- */
+  var sentence = S.restatedProblem || '';
+  var confirmed = false;
+  var answers = Q.map(function (q) { return chosenFor(q, optionsFor(q)); });
+
+  /* ---------- render ---------- */
+  function renderSentence() {
+    var el = $('sentence');
+    el.textContent = sentence;
+    el.classList.toggle('is-confirmed', confirmed);
+    $('sentence-chip').innerHTML = confirmed ? chipHtml('pass', 'Confirmed') : chipHtml('input', 'Needs input');
+    var bc = $('btn-confirm');
+    bc.textContent = confirmed ? 'Sentence confirmed' : 'Confirm sentence';
+    bc.classList.toggle('btn--primary', !confirmed);
+    bc.classList.toggle('btn--secondary', confirmed);
+    var pt = I.problemText || '';
+    $('verbatim').textContent = pt ? '“' + pt + '”' : 'The owner’s text will appear here once intake is saved.';
+  }
+
+  function renderQuestions() {
+    $('questions').innerHTML = Q.map(function (q, i) {
+      var a = answers[i], answered = !!a.val;
+      return '<div class="q' + (answered ? ' is-answered' : '') + '" data-q="' + i + '">' +
+        '<span class="q__n" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div><h3 class="q__t" id="q' + i + '-t">' + esc(q.q) + '</h3>' +
+        '<div class="pills" role="radiogroup" aria-labelledby="q' + i + '-t">' +
+        a.opts.map(function (o) { return '<button type="button" class="pill' + (o === a.val ? ' is-on' : '') + (o === NOT_SURE ? ' pill--dashed' : '') + '" role="radio" aria-checked="' + (o === a.val) + '" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') +
+        '</div>' +
+        (q.changes ? '<div class="note"><span class="why">Why we ask</span>' + esc(q.changes) + '</div>' : '') +
+        '</div></div>';
+    }).join('') || '<div class="card__body"><div class="empty empty--sm"><div class="empty__glyph" aria-hidden="true">?</div><div class="empty__title">No questions yet</div><div class="empty__text">Questions appear once the intake is saved.</div></div></div>';
+    var n = Q.length;
+    $('q-count-chip').textContent = n + ' of max 5';
+  }
+
+  function routingRow() {
+    var r = (window.PG && PG.routing) || [];
+    for (var i = 0; i < r.length; i++) if (/scop/i.test(r[i].stage || '')) return r[i];
+    return null;
+  }
+  function renderSide() {
+    var answered = answers.filter(function (a) { return !!a.val; }).length, total = Q.length;
+    var qOk = total >= 3 && answered === total, ok = confirmed && qOk;
+    $('ready').innerHTML =
+      '<li><span>Sentence confirmed<small>' + (confirmed ? 'Owner agreed the wording' : 'Not confirmed yet') + '</small></span>' + chipHtml(confirmed ? 'pass' : 'input', confirmed ? 'Pass' : 'Needs input') + '</li>' +
+      '<li><span>Questions answered<small>' + answered + ' of ' + total + (total < 3 ? ' (minimum 3)' : '') + '</small></span>' + chipHtml(qOk ? 'pass' : 'input', qOk ? 'Pass' : 'Needs input') + '</li>';
+    var href = hrefFor('op-05', 'op-05-modules.html');
+    $('side-action').innerHTML = ok
+      ? '<a class="btn btn--primary btn--go" href="' + href + '" id="btn-next">Continue to modules</a>'
+      : '<button type="button" class="btn btn--gated" id="btn-next" aria-disabled="true" data-reason="' + esc(!confirmed ? 'Confirm the problem sentence first.' : 'Answer every question first (' + (total - answered) + ' left).') + '">Continue to modules</button>';
+    var foot = $('q-foot'), row = routingRow();
+    var model = row && row.primary ? row.primary : (S.model || 'Claude Opus 5.5');
+    var prompt = (row && row.prompt) || S.promptVersion || 'scoping@v1.0.0';
+    var effort = row && row.effort ? row.effort : (S.effort || 'high');
+    foot.innerHTML = total + ' of max 5 questions · model <span class="mono">' + esc(model) + '</span> · prompt <span class="mono">' + esc(prompt) + '</span>';
+    $('run-info').innerHTML =
+      '<dt>Model</dt><dd class="mono">' + esc(model) + '</dd>' +
+      '<dt>Effort</dt><dd class="mono">' + esc(effort) + '</dd>' +
+      '<dt>Prompt</dt><dd class="mono">' + esc(prompt) + '</dd>' +
+      '<dt>Numbers</dt><dd>Never written by the model</dd>';
+  }
+  function renderAll() { renderSentence(); renderQuestions(); renderSide(); }
+
+  /* ---------- events ---------- */
+  $('questions').addEventListener('click', function (e) {
+    var b = e.target.closest('.pill'); if (!b) return;
+    var i = +b.closest('.q').getAttribute('data-q');
+    answers[i].val = b.getAttribute('data-o');
+    renderAll();
+    var again = document.querySelector('.q[data-q="' + i + '"] .pill.is-on'); if (again) again.focus();
+  });
+  $('btn-confirm').addEventListener('click', function () {
+    if (confirmed) return;
+    if (!sentence.trim()) { toast('There is no sentence to confirm yet.', 'fail'); return; }
+    confirmed = true; renderAll();
+    toast('Problem sentence confirmed. It anchors every later stage.', 'ok');
+  });
+  $('btn-edit').addEventListener('click', function () {
+    $('sentence-edit').value = sentence; $('edit-box').classList.remove('is-error'); $('edit-err').textContent = '';
+    $('problem-card').classList.add('is-editing'); $('sentence-edit').focus();
+  });
+  $('btn-cancel-edit').addEventListener('click', function () { $('problem-card').classList.remove('is-editing'); $('btn-edit').focus(); });
+  $('btn-save-edit').addEventListener('click', function () {
+    var v = $('sentence-edit').value.replace(/\s+/g, ' ').trim(), err = '';
+    var sentences = v.split(/(?<=[.?!])\s+(?=[A-Z“"])/).filter(Boolean);
+    if (v.length < 20) err = 'Write a full sentence, at least 20 characters. Now: ' + v.length + '.';
+    else if (/\d/.test(v)) err = 'Remove the figure. Numbers come from the documents, not from the sentence.';
+    else if (sentences.length > 1) err = 'Use one sentence. This one has ' + sentences.length + '.';
+    if (err) { $('edit-box').classList.add('is-error'); $('edit-err').textContent = err; $('sentence-edit').focus(); return; }
+    sentence = v; confirmed = false;
+    $('problem-card').classList.remove('is-editing'); renderAll();
+    toast('Wording saved. Confirm it again to continue.', 'ok');
+  });
+  $('side-action').addEventListener('click', function (e) {
+    var b = e.target.closest('button.btn--gated'); if (!b) return;
+    toast(b.getAttribute('data-reason'), 'fail');
+  });
+
+  renderAll();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "doc": "fx_bank_rows.docx",
+  "checks": [
+    "row_balance_chain"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

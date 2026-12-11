@@ -1,0 +1,8 @@
+{
+  "doc": "fx_bank_sectioned.pdf",
+  "checks": [
+    "daily_balances_chain"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

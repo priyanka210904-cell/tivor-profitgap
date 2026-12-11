@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore in chat · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<style>.pn:not(.is-fs) .rc { display: none; } .pn.is-fs .rc-in { display: none; }</style>
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-explore">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc;
+  var JOB = PG.job('J-2026-033'), CL = PG.client(JOB.clientId), CUR = JOB.currency;
+  var ROWS = PG.ledger[JOB.id];
+  var RECON = PG.recon.filter(function (r) { return r.jobId === JOB.id; });
+  var money = function (n) { return U.fmtMoney(n, CUR); };
+  var kumar = ROWS.filter(function (r) { return r.party === 'R. Kumar'; });
+  var kumarTotal = kumar.reduce(function (s, r) { return s + r.amount; }, 0);
+  var fileName = function (id) { var f = PG.file(JOB.id, id); return f ? f.name : id; };
+  var vname = function (v) { return v === 'claude' ? 'Claude' : 'ChatGPT'; };
+
+  function filt(st) {
+    var q = st.q.toLowerCase();
+    return ROWS.filter(function (r) {
+      if (st.f === 'out' && r.dir !== 'out') return false;
+      if (st.f === 'in' && r.dir !== 'in') return false;
+      if (st.f === 'unl' && r.category.indexOf('Unlabelled') < 0) return false;
+      return !q || (r.party + ' ' + r.voucher + ' ' + r.category + ' ' + r.date).toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function table(c, st) {
+    var rows = filt(st);
+    return '<div class="table-wrap"><table class="table table--dense pn-tbl-click"><thead><tr><th>Date</th><th>Voucher</th><th>Party</th><th>Category</th><th class="num">Amount</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr tabindex="0" data-act="row" data-r="' + r.id + '" aria-selected="' + (st.sel === r.id) + '"><td class="mono nowrap">' + r.date + '</td><td class="nowrap">' + E(r.voucher) + '</td><td>' + E(r.party) + '</td><td>' + E(r.category) + '</td><td class="num">' + (r.dir === 'out' ? '−' : '') + money(r.amount) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="pn-muted" style="margin-top:6px">' + rows.length + ' of ' + ROWS.length + ' locked rows (sample page). Frozen at step 6; nobody can edit them here.</p>';
+  }
+  function prov(st) {
+    var r = ROWS.filter(function (x) { return x.id === st.sel; })[0];
+    if (!r) return '<div class="pn-h">Provenance</div><p class="pn-muted">Select a row to see where it came from: file, page or cell, which readers, which checks.</p>';
+    return '<div class="pn-h">Provenance · ' + E(r.voucher) + '</div><dl class="pn-kv small"><dt>Amount</dt><dd class="mono">' + money(r.amount) + '</dd><dt>File</dt><dd>' + E(fileName(r.fileId)) + '</dd><dt>Where</dt><dd class="mono">' + E(r.where) + '</dd><dt>Twin</dt><dd>' + (r.twinFileId ? E(fileName(r.twinFileId)) + ' · same value' : 'none (single source)') + '</dd><dt>Readers</dt><dd>' + r.readers.map(function (v) { return U.vendor(v); }).join(' ') + '</dd><dt>Checks</dt><dd>' + r.checks.map(function (k) { return '✓ ' + E(k); }).join('<br>') + '</dd></dl>' +
+      '<div class="pn-actions"><button type="button" class="btn btn--secondary btn--sm" data-act="srcfile">Open source file</button><button type="button" class="btn btn--secondary btn--sm" data-act="askrow">Ask in chat about this row</button></div>';
+  }
+  function explore(c, st) {
+    var f = [['all', 'All'], ['out', 'Money out'], ['in', 'Money in'], ['unl', 'Unlabelled']];
+    return '<div class="pn-row" style="margin-bottom:10px"><input class="input" type="search" data-inp="q" value="' + E(st.q) + '" placeholder="Search party, voucher, category" aria-label="Search locked ledger" style="max-width:320px"><div class="pills">' +
+      f.map(function (x) { return '<button type="button" class="pill" data-act="f" data-f="' + x[0] + '" aria-pressed="' + (st.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pn-side"><div class="ex-t">' + table(c, st) + '</div><aside class="ex-p">' + prov(st) + '</aside></div>';
+  }
+  function reconSummary(r) {
+    return '<div class="pn-stat"><div><div class="l">' + E(r.name) + '</div><div class="n">' + r.matched.count + ' / ' + r.left.count + '</div><div class="l">matched</div></div><div><div class="l">Unmatched items</div><div class="n">' + r.unmatched.length + '</div></div><div><div class="l">Difference</div><div class="n">' + money(r.difference) + '</div></div></div>';
+  }
+  function reconFull(c, st) {
+    var r = RECON[st.ri];
+    return '<div class="pills" style="margin-bottom:10px">' + RECON.map(function (x, i) { return '<button type="button" class="pill" data-act="ri" data-i="' + i + '" aria-pressed="' + (i === st.ri) + '">' + E(x.name) + '</button>'; }).join('') + '</div>' +
+      '<p class="small"><b>' + E(r.left.label) + '</b> ' + money(r.left.total) + ' (' + r.left.count + ') vs <b>' + E(r.right.label) + '</b> ' + money(r.right.total) + ' (' + r.right.count + ')</p>' + reconSummary(r) +
+      '<ul class="pn-list" style="margin-top:12px">' + r.unmatched.map(function (u, i) {
+        return '<li><div class="pn-row" style="justify-content:space-between"><span><b>' + E(u.ref) + '</b> · ' + E(u.party) + ' · <span class="mono">' + u.date + '</span></span><span class="mono">' + money(u.amount) + '</span></div><div class="pn-muted">Only in the ' + (u.side === 'left' ? E(r.left.label) : E(r.right.label)) + '. ' + E(u.reason) + '</div><button type="button" class="btn btn--ghost" data-act="explain" data-i="' + i + '">Explain this item</button></li>';
+      }).join('') + '</ul>';
+  }
+
+  CHAT.page({
+    key: 'explore', title: 'Trace a number and reconcile sources, in chat', doc: 'doc 74 §4.7 · panels P5 + P6 · tools #44, #72–#75',
+    lede: 'Ask where a number comes from. The locked ledger and provenance load into the panel straight from Tivor, so the rows never pass through the AI or the AI company; only the short summary does. Reconciliation shows ledger vs bank and sales vs GST, with every unmatched item.',
+    web: { href: '../explore.html?job=' + JOB.id, label: 'explore.html' },
+    facts: {
+      claude: [['v', 'Panel fetches to Tivor leave your device directly; MCP tool calls go through Claude’s backend [Verified C12]. So the table rows here stay out of Claude.'], ['v', 'Tool results stay under about 150,000 characters; ours cap at 20k tokens [Verified C8].']],
+      chatgpt: [['d', 'Panel fetches leave your device directly to Tivor’s declared domain; tool results go through OpenAI.'], ['v', '“Ask in chat about this row” posts a chat message from the panel (ui/message) [Verified C3, O1].']]
+    },
+    suggest: ['What is still unlabelled?', 'Change this number'],
+    say: {
+      'bank': function (c) { recon(c); },
+      'unlabelled': function (c) { var n = ROWS.filter(function (r) { return r.category.indexOf('Unlabelled') > -1; }); c.ai({ tools: ['pg_verify job=' + JOB.id + ' query=unlabelled'], text: '<p>' + n.length + ' rows in this sample are unlabelled, all tied to open question q1 (R. Kumar). They get a category when you answer it.</p>' }); },
+      'change': function (c) { c.ai({ text: '<p>I can’t. The data is frozen and hashed at step 6; no tool edits it, in chat or on the web. If a value is wrong, the route is a new finding that sends the file back through the gate.</p>' }); }
+    },
+    script: function (c) {
+      var st = c.st = { q: 'Kumar', f: 'all', sel: kumar[0] ? kumar[0].id : null, ri: 0 };
+      c.user('Where do the payments to R. Kumar come from?');
+      c.ai({ tools: ['pg_verify job=' + JOB.id + ' query=party:"R. Kumar"', 'pg_provenance record=' + st.sel],
+        text: '<p>In this sample page of the locked ledger there are <b>' + kumar.length + ' payments to R. Kumar</b>, ' + money(kumarTotal) + ' in all. Each traces to <b>' + E(fileName(kumar[0].fileId)) + '</b>, read by Claude and ChatGPT, with all four gate layers passed and a twin match against the Word copy. They are unlabelled until you answer question q1.</p>',
+        panel: c.panel({ id: 'P5', name: 'Explore + provenance', expand: true, direct: true, web: { href: '../explore.html?job=' + JOB.id, label: 'explore.html' }, body: '<div class="ex">' + explore(c, st) + '</div>',
+          text: kumar.map(function (r) { return r.date + '  ' + r.voucher + '  ' + money(r.amount) + '  ' + fileName(r.fileId) + ' ' + r.where; }).join('\n') + '\nTotal ' + money(kumarTotal) + ' · readers Claude + ChatGPT · 4 layers passed' }),
+        after: '<p class="pn-muted">Only this summary went through the chat. The table and sidebar loaded straight from Tivor.</p>' });
+      c.user('Does the ledger match the bank?');
+      recon(c);
+      function pn(b) { return b.closest('.pn'); }
+      c.on('q', function (b) { st.q = b.value; pn(b).querySelector('.ex-t').innerHTML = table(c, st); });
+      c.on('f', function (b) { st.f = b.getAttribute('data-f'); pn(b).querySelectorAll('[data-act=f]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); pn(b).querySelector('.ex-t').innerHTML = table(c, st); });
+      c.on('row', function (b) { st.sel = b.getAttribute('data-r'); var p = pn(b); p.querySelector('.ex-t').innerHTML = table(c, st); p.querySelector('.ex-p').innerHTML = prov(st); var r = p.querySelector('[data-r="' + st.sel + '"]'); if (r) r.focus(); });
+      c.root.addEventListener('keydown', function (e) { var r = e.target.closest && e.target.closest('tr[data-act=row]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+      c.on('srcfile', function () {
+        var r = ROWS.filter(function (x) { return x.id === st.sel; })[0];
+        c.ai({ tools: ['pg_file_view_link file=' + r.fileId], text: '<p>Opening ' + E(fileName(r.fileId)) + ' at ' + E(r.where) + ' on Tivor’s site.</p>' });
+        c.after(function () { c.link('https://app.profitgap.internal/files/' + r.fileId + '?at=' + encodeURIComponent(r.where), { then: function (c) { c.browser({ url: 'app.profitgap.internal/files/' + r.fileId, title: 'Source file', body: '<h2 style="font-size:18px">' + E(fileName(r.fileId)) + '</h2><p class="pn-muted" style="margin:6px 0 12px">Stored file, rendered by Tivor. Highlighted: ' + E(r.where) + '.</p><div class="pn-done"><span class="mono">' + r.date + '</span> · ' + E(r.voucher) + ' · ' + E(r.party) + ' · <b class="mono">' + money(r.amount) + '</b></div>' }); } }); });
+      });
+      c.on('askrow', function () {
+        var r = ROWS.filter(function (x) { return x.id === st.sel; })[0];
+        var p = c.$('.pn.is-fs'); if (p) { p.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on'); }
+        c.note('The panel posted a message to the chat for you (ui/message).');
+        c.user('Tell me about ' + r.voucher + ' to ' + r.party + ' on ' + r.date + '.');
+        c.ai({ tools: ['pg_provenance record=' + r.id, 'pg_recon job=' + JOB.id + ' name=ledger_vs_bank'], text: '<p>' + E(r.voucher) + ' is ' + money(r.amount) + ' ' + (r.dir === 'out' ? 'paid to' : 'received from') + ' ' + E(r.party) + ', category “' + E(r.category) + '”. It is at ' + E(r.where) + ' of ' + E(fileName(r.fileId)) + ', both readers agree, and it matches its twin. It is matched in the ledger-vs-bank reconciliation.</p>' });
+      });
+      c.on('ri', function (b) { st.ri = +b.getAttribute('data-i'); pn(b).querySelector('.rc').innerHTML = reconFull(c, st); });
+      c.on('explain', function (b) {
+        var u = RECON[st.ri].unmatched[+b.getAttribute('data-i')];
+        var p = c.$('.pn.is-fs'); if (p) { p.classList.remove('is-fs'); document.body.classList.remove('cx-fs-on'); }
+        c.note('The panel posted a message to the chat for you (ui/message).');
+        c.user('Explain ' + u.ref + ' (' + u.party + ').');
+        c.ai({ tools: ['pg_recon job=' + JOB.id + ' name=' + (st.ri ? 'sales_vs_gst' : 'ledger_vs_bank')], text: '<p>' + E(u.ref) + ', ' + money(u.amount) + ': ' + E(u.reason) + '. It appears only on one side, so it is listed, not hidden. Nothing in the reconciliation is netted off silently.</p>' });
+      });
+      function recon(c) {
+        var r = RECON[0];
+        c.ai({ tools: ['pg_recon job=' + JOB.id + ' name=ledger_vs_bank', 'pg_recon job=' + JOB.id + ' name=sales_vs_gst'], text: '<p>Mostly. ' + r.matched.count + ' of ' + r.left.count + ' ledger lines match the bank. ' + r.unmatched.length + ' items do not, a net difference of ' + money(r.difference) + ', each with a reason. Expand to see them and the sales-vs-GST check.</p>',
+          panel: c.panel({ id: 'P6', name: 'Reconciliation', expand: true, direct: true, web: { href: '../explore.html?job=' + JOB.id + '#recon', label: 'explore.html' }, body: '<div class="rc-in">' + reconSummary(r) + '<p class="pn-muted" style="margin-top:8px">Inline card: counts only. Expand for every unmatched item.</p></div><div class="rc">' + reconFull(c, st) + '</div>',
+            text: RECON.map(function (x) { return x.name + ': ' + x.matched.count + '/' + x.left.count + ' matched · ' + x.unmatched.length + ' unmatched · difference ' + money(x.difference); }).join('\n') }) });
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>

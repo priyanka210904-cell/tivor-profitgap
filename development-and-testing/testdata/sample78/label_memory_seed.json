@@ -1,0 +1,57 @@
+{
+ "client": [
+  {
+   "category": "customer_receipts",
+   "name": "NORTHWIND GROCERS"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "BLUEBIRD MARKET"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "CEDAR LANE FOODS"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "MAPLE STREET CAFE"
+  },
+  {
+   "category": "raw_material",
+   "name": "VALLEY PRODUCE SUPPLY"
+  },
+  {
+   "category": "packing",
+   "name": "GRANITE PACKAGING"
+  },
+  {
+   "category": "freight_out",
+   "name": "REDLINE FREIGHT"
+  },
+  {
+   "category": "rent",
+   "name": "OAKRIDGE PROPERTIES"
+  },
+  {
+   "category": "salaries",
+   "name": "PAYSTREAM PAYROLL"
+  }
+ ],
+ "cross_client": [
+  {
+   "category": "power_fuel",
+   "contributing_clients": [
+    "client-other-01",
+    "client-other-02"
+   ],
+   "name": "SUMMIT POWER & LIGHT"
+  },
+  {
+   "category": "insurance",
+   "contributing_clients": [
+    "client-other-01"
+   ],
+   "name": "LAKESIDE INSURANCE"
+  }
+ ]
+}

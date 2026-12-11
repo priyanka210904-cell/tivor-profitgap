@@ -1,0 +1,19 @@
+# registry/checks.yaml — thresholds used by code checks. DRAFT (04 §12.4); approved at the next owner checkpoint.
+# Only values this build needs; each is a "default (owner can change)" listed in build/PROGRESS.md.
+
+schema_version: 1
+status: approved        # owner, 2026-12-01 (build/notes/registry-review-remaining-drafts-2026-12-01.md, decision 2)
+approved_by: owner
+approved_at: "2026-12-01"
+
+# Step-10 hypothesis tests (pg.analysis.run_test): a change counts as a rise or a fall only when it is material.
+# pct and ratio metrics: an absolute change in the stored ratio (0.005 = half a percentage point).
+# money, count and per-unit metrics: a change relative to the earlier value (0.02 = two per cent).
+materiality:
+  pct_points: "0.005"
+  ratio_abs: "0.05"
+  days_abs: "1"
+  relative: "0.02"
+
+# Step-10 MECE check: an "Other" branch may be at most this share of its parent (04 §12.2 item 4).
+other_max_share: "0.05"

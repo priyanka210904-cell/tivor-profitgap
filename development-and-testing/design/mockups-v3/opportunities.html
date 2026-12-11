@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opportunities · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .p-page { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .p-page h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; }
+  .p-lede { margin-top: 8px; color: var(--ink-2); max-width: 66ch; }
+  .p-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .p-filter button { border: 1px solid var(--line-mid); background: var(--surface); padding: 7px 14px; border-radius: var(--r-pill); font: 500 14px/20px var(--font-sans); color: var(--ink-2); cursor: pointer; }
+  .p-filter button[aria-pressed="true"] { background: var(--ink); color: var(--on-action); border-color: var(--ink); font-weight: 600; }
+  .p-stage { margin-top: 36px; }
+  .p-stage > h2 { font: 600 20px/28px var(--font-sans); display: flex; align-items: center; gap: 10px; }
+  .p-stage > h2 .g { font-family: var(--font-glyph); }
+  .p-stage > h2 small { font-weight: 400; color: var(--ink-muted); font-size: 15px; }
+  .p-cards { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .p-card { border: 1px solid var(--line-mid); border-radius: var(--r-2); padding: 20px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); min-width: 0; }
+  .p-card__c { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+  .p-card__n { font: 700 18px/26px var(--font-sans); overflow-wrap: anywhere; }
+  .p-card__k { font-size: 13px; color: var(--ink-2); line-height: 19px; }
+  .p-card__v { margin-top: 6px; font-size: 15px; line-height: 22px; }
+  .p-card__v b { font-family: var(--font-mono); font-style: italic; }
+  .p-card__v small { display: block; color: var(--ink-2); font-size: 13px; }
+  .p-card__b { font-size: 14px; line-height: 21px; color: var(--ink-2); }
+  .p-card__s { font-weight: 600; font-size: 14px; }
+  .p-card__s .g { font-family: var(--font-glyph); }
+  .p-card__next { font-size: 14px; line-height: 21px; }
+  .p-card__note { font-size: 13px; line-height: 19px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+  .p-card__acts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+  .p-empty { margin-top: 20px; padding: 28px; border: 1px dashed var(--line-mid); border-radius: var(--r-2); color: var(--ink-2); text-align: center; }
+  .p-radios { display: grid; gap: 8px; }
+  .p-radio { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line-mid); border-radius: var(--r-1); padding: 10px 14px; cursor: pointer; }
+  .p-radio input { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; }
+  .p-radio:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  .p-foot { margin-top: 40px; font-size: 14px; color: var(--ink-muted); }
+  @media (max-width: 720px) {
+    .p-page { padding: 24px 16px 72px; }
+    .p-page h1 { font-size: 26px; line-height: 34px; }
+    .p-cards { grid-template-columns: minmax(0, 1fr); }
+    .p-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="p-page" tabindex="-1"><p class="muted">Loading…</p></main>
+<script>
+(function () {
+  'use strict';
+  var rendered = false, filter = 'all', PG, U, STG = {};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function render() {
+    if (rendered || !window.UI3 || !window.PG3) return;
+    rendered = true; PG = window.PG3; U = window.UI3;
+    (PG.oppStages || []).forEach(function (s) { STG[s.id] = s; });
+    var role = (PG.me || {}).role;
+    if (role !== 'admin' && role !== 'builder') {
+      document.getElementById('main').innerHTML = '<h1>Opportunities</h1><div class="o-card" style="margin-top:24px;border:2px solid var(--ink);border-radius:var(--r-2);padding:24px"><p><b>Not allowed: only admins and Tivor engineering see the Opportunities board.</b></p><p style="margin-top:6px;color:var(--ink-2)">This attempt is saved in the activity log.</p><p style="margin-top:16px"><a class="btn btn--primary btn--lg" href="home.html">Back to Home</a></p></div>';
+      return;
+    }
+    draw();
+  }
+  function count(st) { return (PG.opportunities || []).filter(function (o) { return st === 'all' || o.stage === st; }).length; }
+  function card(o) {
+    var c = U.client(o.clientId), s = STG[o.stage] || {};
+    var me = PG.me || {}, j = o.jobId && U.job(o.jobId);
+    var canOpen = j && (me.role === 'admin' || j.owner === me.name || j.reviewer === me.name);
+    return '<li class="p-card"><span class="p-card__c">' + esc(c ? c.name : '') + '</span><span class="p-card__n">' + esc(o.name) + '</span>' +
+      '<span class="p-card__k">' + esc(U.kindsText(o.kinds)) + '</span>' +
+      '<p class="p-card__v">Extra profit per year (expected): <b>' + esc(o.gain) + '</b><small>Projection, not a promise.</small></p>' +
+      '<p class="p-card__b">' + esc(o.build) + '</p>' +
+      '<p class="p-card__s"><span class="g" aria-hidden="true">' + esc(s.glyph) + '</span> ' + esc(s.label) + '</p>' +
+      '<p class="p-card__next"><b>Next step:</b> ' + esc(o.next) + '</p>' +
+      '<p class="p-card__note">“' + esc(o.note.text) + '” ' + esc(o.note.by) + ', ' + esc(o.note.at) + '</p>' +
+      '<div class="p-card__acts">' + (canOpen ? '<a class="pg3-link" href="solution.html?id=' + esc(o.solutionId) + '">Open the solution</a>' : '') +
+      '<button type="button" class="pg3-link" data-stage="' + esc(o.id) + '">Change stage<span class="sr-only">: ' + esc(o.name) + '</span></button></div></li>';
+  }
+  function draw() {
+    var all = PG.opportunities || [];
+    var h = '<h1>Opportunities</h1><p class="p-lede">Fixes Tivor engineering confirmed for a client. Move each one along as it happens. Only our team sees this board; clients never do.</p>';
+    h += '<div class="p-filter" role="group" aria-label="Show stage">' + [{ id: 'all', label: 'All' }].concat(PG.oppStages).map(function (s) {
+      return '<button type="button" data-f="' + s.id + '" aria-pressed="' + (filter === s.id) + '">' + esc(s.label) + ' (' + count(s.id) + ')</button>';
+    }).join('') + '</div>';
+    var stages = filter === 'all' ? PG.oppStages : PG.oppStages.filter(function (s) { return s.id === filter; });
+    var any = false;
+    stages.forEach(function (s) {
+      var list = all.filter(function (o) { return o.stage === s.id; });
+      if (!list.length) return;
+      any = true;
+      h += '<section class="p-stage" aria-labelledby="ps-' + s.id + '"><h2 id="ps-' + s.id + '"><span class="g" aria-hidden="true">' + esc(s.glyph) + '</span>' + esc(s.label) + ' <small>' + list.length + '</small></h2><ul class="p-cards">' + list.map(card).join('') + '</ul></section>';
+    });
+    if (!any) h += '<p class="p-empty">' + (all.length ? 'Nothing at this stage right now.' : 'No confirmed solutions yet. They appear here when Tivor engineering says yes to one.') + '</p>';
+    h += '<p class="p-foot">Each client’s value is shown in its own currency. Values come from the same projection the client sees, in the Expected view.</p>';
+    var main = document.getElementById('main');
+    main.innerHTML = h;
+    main.onclick = function (e) {
+      var f = e.target.closest('[data-f]');
+      if (f) { filter = f.getAttribute('data-f'); draw(); var nb = document.querySelector('[data-f="' + filter + '"]'); if (nb) nb.focus(); return; }
+      var b = e.target.closest('[data-stage]');
+      if (b) changeStage(b.getAttribute('data-stage'));
+    };
+  }
+  function changeStage(id) {
+    var o = (PG.opportunities || []).filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+    var body = '<p style="margin-bottom:12px"><b>' + esc(o.name) + '</b> · ' + esc(U.client(o.clientId).name) + '</p>' +
+      '<fieldset style="border:0;padding:0;margin:0"><legend class="sr-only">Stage</legend><div class="p-radios">' + PG.oppStages.map(function (s) {
+        return '<label class="p-radio"><input type="radio" name="stg" value="' + s.id + '"' + (s.id === o.stage ? ' checked' : '') + '><span aria-hidden="true" style="font-family:var(--font-glyph)">' + esc(s.glyph) + '</span>' + esc(s.label) + '</label>';
+      }).join('') + '</div></fieldset>' +
+      '<div class="pg3-field" style="margin-top:14px"><label for="p-note">Note (required)</label><input id="p-note" maxlength="200" placeholder="e.g. The owner wants a call next week"><span class="pg3-field__err" id="p-note-e"></span></div>';
+    U.modal(body, { title: 'Change stage', actions: [{ label: 'Cancel' }, { label: 'Save', primary: true, onClick: function () {
+      var note = document.getElementById('p-note'), v = note.value.trim();
+      if (v.length < 3) { document.getElementById('p-note-e').textContent = 'Write a short note: every stage change needs one.'; note.setAttribute('aria-invalid', 'true'); note.focus(); return false; }
+      var stg = document.querySelector('input[name="stg"]:checked').value;
+      o.stage = stg; o.note = { text: v, by: (PG.me || {}).name, at: '2 Oct 2026' }; o.changed = '2 Oct 2026';
+      draw();
+      U.toast('Moved to ' + STG[stg].label + '. Saved in the activity log. (demo)');
+    } }] });
+  }
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

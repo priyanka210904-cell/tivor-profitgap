@@ -1,0 +1,115 @@
+# Code-built recommendations for escalation cards (04 §3.18a). DRAFT: owner approves at OC-4.
+# The rows for steps 7 and 8, and the sign-off list (step 14, section `signoff` below). Wording templates use placeholders only, never typed numbers.
+status: approved        # owner, 2026-12-01 (build/notes/registry-review-remaining-drafts-2026-12-01.md, decision 2)
+approved_by: owner
+approved_at: "2026-12-01"
+version: "0.1"
+rules:
+  - id: esc7_split_votes_above_threshold
+    step: "7"
+    situation: split_votes_above_threshold
+    choices: [label_by_hand, send_back]
+    recommend: label_by_hand
+    strength: strong
+    reasoning_tpl: "The separate checks disagree on names that carry a large share of the money, so a person should choose their labels."
+    counter_evidence_tpl: "A saved label or a client fact could settle some of these names without a person."
+    would_change_if_tpl: "A client fact naming what these payments are would let code label them."
+  - id: esc7_tester_pattern
+    step: "7"
+    situation: tester_wrong_labels_share_pattern
+    choices: [label_by_hand, send_back]
+    recommend: send_back
+    strength: moderate
+    reasoning_tpl: "A separate check, done a different way, found wrong labels that follow one pattern; a fresh sorting with that rule applied should fix them."
+    counter_evidence_tpl: "If the pattern is not clear-cut, a person labelling by hand is safer."
+    would_change_if_tpl: "A second separate check that still finds wrong labels."
+# Step 8 has no rule: a mismatch between the engines is a bug (card shows "We don't have a recommendation for this one").
+
+# Sign-off "Things to look at" (04 §16, §6.8; step 14). DRAFT (default, owner can change; owner approves at OC-4).
+# Code picks the rule by the item's `kind` (packages/py/pg/signoff/looklist.py). `recommend` is approve or
+# send_back; a send_back names the step it re-opens (5 reading, 10 analysis, 12 writing). Items whose kind has no
+# rule and that need a judgement say "We don't have a recommendation for this one". Items that only report (a
+# radar item shown, a solution shown) need no judgement and carry no recommendation.
+signoff:
+  - id: so_couldnt_verify
+    kind: couldnt_verify
+    recommend: approve
+    strength: moderate
+    text_tpl: "Approve: the client sees a clear warning next to those numbers."
+    reasoning_tpl: "A person already chose to ship this part marked as not verified; the warning travels with it."
+  - id: so_one_source
+    kind: one_source
+    recommend: approve
+    strength: moderate
+    text_tpl: "Approve; ask the client for the second version for next time."
+    reasoning_tpl: "The numbers add up and two separate readings agree; only the second copy to compare against is missing."
+  - id: so_assumption
+    kind: assumption
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve: the assumption is labelled for the client."
+    reasoning_tpl: "The careful option was used and every figure that rests on it carries the assumption label."
+  - id: so_finding_open_blocking
+    kind: tester_finding_blocking
+    recommend: send_back
+    back_to_step: "10"
+    strength: strong
+    text_tpl: "Send back to fix the analysis."
+    reasoning_tpl: "A separate check raised a blocking point that nobody settled."
+  - id: so_finding_minor
+    kind: tester_finding_minor
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve as is; the point is cosmetic or was not confirmed."
+    reasoning_tpl: "The point does not change a number the client sees."
+  - id: so_issue_open
+    kind: open_issue
+    recommend: send_back
+    back_to_step: "10"
+    strength: strong
+    text_tpl: "Send back to fix the analysis."
+    reasoning_tpl: "The red team raised a point that was not closed by code or a person."
+  - id: so_final_flag
+    kind: final_check_flag
+    recommend: send_back
+    back_to_step: "12"
+    strength: strong
+    text_tpl: "Send back to fix the wording."
+    reasoning_tpl: "The final check found a difference between the dashboard and the playbook that was not fixed."
+  - id: so_coverage_ok
+    kind: coverage
+    recommend: approve
+    strength: strong
+    text_tpl: "Approve as is."
+    reasoning_tpl: "The AI check covered the standard subsets and found no differences."
+  - id: so_coverage_differences
+    kind: coverage_differences
+    recommend: send_back
+    back_to_step: "5"
+    strength: moderate
+    text_tpl: "Send back to fix the numbers."
+    reasoning_tpl: "The AI check found values that differ from the original."
+  - id: so_decision_against
+    kind: decided_against
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve if the person's reason holds."
+    reasoning_tpl: "A person chose differently from our recommendation and gave a reason; read it."
+  - id: so_person_override
+    kind: person_override
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve if the person's choice makes sense to you."
+    reasoning_tpl: "Every choice a person made is recorded with their note."
+  - id: so_same_person
+    kind: same_person
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve; the check was still done in a separate session."
+    reasoning_tpl: "The independence rule allows the same person in a separate session when nobody else is available."
+  - id: so_chat_decision
+    kind: chat_decision
+    recommend: approve
+    strength: weak
+    text_tpl: "Approve if the decision made in chat is the one you expect."
+    reasoning_tpl: "Decisions made in chat are as binding as on the web; they are listed so a second person sees them."

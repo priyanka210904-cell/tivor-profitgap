@@ -1,0 +1,74 @@
+{
+ "doc": "town_of_lowell_VT_single_audit_FY2024.pdf",
+ "status": "extracted",
+ "doc_type": "sefa",
+ "scale_printed": "units",
+ "period_end": "2024-12-31",
+ "records": [
+  {
+   "aln": "97.036",
+   "program": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+   "federal_agency": "U.S. Department of Homeland Security",
+   "pass_through": "State of Vermont - Department of Public Safety",
+   "amount_cents": 1082400,
+   "other": {
+    "pass_through_entity_identifying_number": "02140-84720-081",
+    "passed_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "20.205",
+   "program": "Highway Planning and Construction",
+   "federal_agency": "U.S. Department of Transportation",
+   "pass_through": "State of Vermont - Agency of Transportation",
+   "amount_cents": 69513600,
+   "other": {
+    "pass_through_entity_identifying_number": "08100-ER0136",
+    "passed_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "21.019",
+   "program": "COVID 19-Coronavirus Relief Fund",
+   "federal_agency": "U.S. Department of the Treasury",
+   "pass_through": null,
+   "amount_cents": 6697100,
+   "other": {
+    "pass_through_entity_identifying_number": null,
+    "passed_to_subrecipients_cents": 0
+   }
+  }
+ ],
+ "controls": {
+  "total_federal_expenditures_cents": 77293100,
+  "total_passed_to_subrecipients_cents": 0,
+  "agency_subtotals": {
+   "U.S. Department of Homeland Security": {
+    "total_federal_expenditures_cents": 1082400,
+    "passed_to_subrecipients_cents": 0
+   },
+   "U.S. Department of Transportation": {
+    "total_federal_expenditures_cents": 69513600,
+    "passed_to_subrecipients_cents": 0
+   },
+   "U.S. Department of the Treasury": {
+    "total_federal_expenditures_cents": 6697100,
+    "passed_to_subrecipients_cents": 0
+   }
+  }
+ },
+ "flags": [
+  {
+   "code": "aln_doubt",
+   "detail": "21.019 (Coronavirus Relief Fund) reported as a direct program; CRF was normally passed through states to towns, and the budget schedule ties this amount to 'ARPA Reserve Expenses' (ARPA CSLFRF is 21.027). ALN kept as printed."
+  },
+  {
+   "code": "scope",
+   "detail": "Only SEFA (Schedule 2, PDF page 37) extracted per client instruction; rest of audit report ignored. Scale: whole dollars."
+  },
+  {
+   "code": "basis",
+   "detail": "Note B: SEFA expenditures reported on the cash basis."
+  }
+ ]
+}

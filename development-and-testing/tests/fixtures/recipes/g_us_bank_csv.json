@@ -1,0 +1,63 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-bank-csv-A",
+ "version": 1,
+ "format": "csv",
+ "doc_type": "bank_statement",
+ "format_fingerprint": {
+  "producer": "US bank download (G-US synthetic)",
+  "doc_type": "bank_statement",
+  "header_regex": "^Posting Date,Description,Amount,Running Balance$"
+ },
+ "sign": {
+  "convention": "signed_amount",
+  "brackets_negative": true,
+  "trailing_minus": false,
+  "unicode_minus": true
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "text": {
+  "delimiter": ",",
+  "quote_char": "\""
+ },
+ "regions": [
+  {
+   "id": "main",
+   "where": {
+    "sheet": "csv",
+    "range": "used"
+   },
+   "header_row_regex": "^Posting Date,Description,Amount,Running Balance$"
+  }
+ ],
+ "columns": {
+  "date": {
+   "col": 1,
+   "format": "MM/DD/YYYY"
+  },
+  "description": {
+   "col": 2
+  },
+  "amount": {
+   "col": 3
+  },
+  "balance": {
+   "col": 4
+  }
+ },
+ "date_blocks": {
+  "pattern": "none"
+ },
+ "row_classes": [
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "foots": [],
+ "controls": {}
+}

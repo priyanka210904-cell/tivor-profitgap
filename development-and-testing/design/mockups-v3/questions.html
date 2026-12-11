@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions · Tivor</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .qs { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-8); font-size: 16px; line-height: 26px; }
+  .qs-back { display: inline-block; margin-bottom: var(--sp-5); font-weight: 600; }
+  .qs-for { color: var(--ink-2); margin-bottom: var(--sp-6); }
+  .qs-for strong { color: var(--ink); }
+  .qs-prog { display: flex; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-5); flex-wrap: wrap; }
+  .qs-dots { display: flex; gap: 10px; }
+  .qs-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--surface); }
+  .qs-dot.is-done { background: var(--action); border-color: var(--action); }
+  .qs-dot.is-skip { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 4px); }
+  .qs-dot.is-now { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+  .qs-count { font-weight: 600; }
+  .qs h1[tabindex="-1"]:focus, .qs h1[tabindex="-1"]:focus-visible { outline: none; }
+  .qs-q { font: 700 28px/38px var(--font-sans); letter-spacing: -.01em; max-width: 30ch; margin-bottom: var(--sp-3); }
+  .qs-why { color: var(--ink-2); margin-bottom: var(--sp-6); max-width: 62ch; }
+  .qs-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .qs-opt { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); text-align: left; min-height: 168px; padding: var(--sp-5);
+    background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r-2); cursor: pointer;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+  @media (hover: hover) { .qs-opt:hover { background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--ink); } }
+  .qs-opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .qs-opt.is-picked { background: var(--action); color: var(--on-action); }
+  .qs-opt.is-picked .qs-opt__effect, .qs-opt.is-picked .qs-opt__tag { color: var(--on-action); }
+  .qs-opt__tag { font: 600 13px/18px var(--font-sans); color: var(--ink-2); }
+  .qs-opt__label { font: 700 22px/30px var(--font-sans); }
+  .qs-opt__effect { color: var(--ink-2); font-size: 16px; line-height: 24px; }
+  .qs-opt__effect b { font-weight: 600; }
+  .qs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-6); }
+  .qs-link { background: none; border: 0; padding: 4px 0; font: 600 16px/24px var(--font-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .qs-link:hover { text-decoration-thickness: 2px; }
+  .qs-done { text-align: left; }
+  .qs-done h1 { font: 700 28px/38px var(--font-sans); margin-bottom: var(--sp-3); }
+  .qs-list { margin: var(--sp-6) 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+  .qs-item { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-mid); border-radius: var(--r-2); }
+  .qs-item.is-skip { border: 1.5px dashed var(--ink); }
+  .qs-item__q { color: var(--ink-2); font-size: 15px; line-height: 22px; }
+  .qs-item__a { font-weight: 700; margin-top: 4px; }
+  .qs-item__fix { margin-top: 4px; }
+  .qs-rec { margin-top: var(--sp-6); }
+  .qs-decide { margin-top: var(--sp-4); color: var(--ink-2); font-size: 15px; line-height: 24px; max-width: 68ch; }
+  .qs-item__rec { margin-top: 4px; color: var(--ink-2); font-size: 14px; line-height: 22px; }
+  .qs-big { height: 56px; padding: 0 36px; font-size: 17px; border-radius: var(--r-2); }
+  .qs-empty { padding: var(--sp-7) 0; }
+  @media (max-width: 640px) {
+    .qs { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+    .qs-q { font-size: 23px; line-height: 32px; }
+    .qs-opts { grid-template-columns: minmax(0, 1fr); }
+    .qs-opt { min-height: 0; }
+    .qs-foot { flex-direction: column; }
+    .qs-big { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="qs">
+  <a class="qs-back" id="backLink" href="job.html">&larr; Back to the job</a>
+  <p class="qs-for" id="forLine"></p>
+  <div id="stage" aria-live="polite"></div>
+</main>
+
+<script>
+(function () {
+  var D = window.PG3 || {};
+  var params = new URLSearchParams(location.search);
+  var jobs = D.jobs || [];
+  var allQ = D.questions || [];
+  var jobId = params.get('job') || (allQ[0] && allQ[0].jobId);
+  var job = jobs.filter(function (j) { return j.id === jobId; })[0] || null;
+  var client = job ? (D.clients || []).filter(function (c) { return c.id === job.clientId; })[0] : null;
+  var qs = allQ.filter(function (q) { return q.jobId === jobId; });
+  var answers = {};      // id -> 'a' | 'b' | 'skip'
+  var reasons = {};      // id -> reason, when the answer differs from our recommendation
+  var i = 0;
+  var stage = document.getElementById('stage');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg, icon) {
+    if (window.UI3 && UI3.toast) return UI3.toast(msg, icon ? { icon: icon } : undefined);
+    var h = document.querySelector('.toast-host') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast-host' }));
+    var t = document.createElement('div'); t.className = 'toast is-on'; t.setAttribute('role', 'status'); t.textContent = msg;
+    h.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
+  }
+
+  var jobHref = 'job.html' + (job ? '?id=' + encodeURIComponent(job.id) : '');
+  document.getElementById('backLink').href = jobHref;
+  document.getElementById('forLine').innerHTML = job
+    ? 'Questions about <strong>' + esc(client ? client.name : 'this client') + '</strong>: ' + esc(job.problem)
+    : '';
+
+  function dots() {
+    return '<div class="qs-dots" aria-hidden="true">' + qs.map(function (q, k) {
+      var a = answers[q.id];
+      var cls = a === 'skip' ? ' is-skip' : a ? ' is-done' : '';
+      return '<span class="qs-dot' + cls + (k === i ? ' is-now' : '') + '"></span>';
+    }).join('') + '</div>';
+  }
+
+  function showQuestion() {
+    var q = qs[i];
+    var picked = answers[q.id];
+    stage.innerHTML =
+      '<div class="qs-prog">' + dots() + '<span class="qs-count">Question ' + (i + 1) + ' of ' + qs.length + '</span></div>' +
+      '<h1 class="qs-q" id="qText" tabindex="-1">' + esc(q.text) + '</h1>' +
+      '<p class="qs-why">We couldn’t tell from the files alone. Your answer changes the numbers, so we’d rather ask than guess. The two choices and what each one changes:</p>' +
+      '<div class="qs-opts" role="group" aria-labelledby="qText">' +
+        opt('a', q.a, picked) + opt('b', q.b, picked) +
+      '</div>' +
+      (q.rec ? '<div class="qs-rec">' + recHTML(q) + '</div>' : '') +
+      '<p class="qs-decide">You decide. If you choose differently from our recommendation, we’ll ask for a short reason and show it to the reviewer.</p>' +
+      '<div class="qs-foot">' +
+        '<button type="button" class="qs-link" id="skipBtn">Not sure, skip (we’ll mark it as an assumption)</button>' +
+        (i > 0 ? '<button type="button" class="qs-link" id="prevBtn">&larr; Previous question</button>' : '') +
+      '</div>';
+    document.getElementById('qText').focus({ preventScroll: true });
+  }
+  function opt(key, o, picked) {
+    return '<button type="button" class="qs-opt' + (picked === key ? ' is-picked' : '') + '" data-pick="' + key + '"' +
+      (picked === key ? ' aria-pressed="true"' : '') + '>' +
+      '<span class="qs-opt__tag">' + (picked === key ? '&#10003; Your answer' : 'Choose') + '</span>' +
+      '<span class="qs-opt__label">' + esc(o.label) + '</span>' +
+      '<span class="qs-opt__effect"><b>What changes:</b> ' + esc(o.effect) + '</span></button>';
+  }
+
+  function recHTML(q) {
+    var label = q[q.rec.pick].label;
+    if (window.UI3 && UI3.recBlock) return UI3.recBlock(q.rec, { label: label });
+    return '<section class="qs-recfb"><b>Our recommendation: ' + esc(label) + '</b><p>' + esc(q.rec.why) + '</p></section>';
+  }
+  function save(q, key, reason) {
+    answers[q.id] = key;
+    if (reason) reasons[q.id] = reason; else delete reasons[q.id];
+    toast('Saved: ' + q[key].label);
+    next();
+  }
+  function askReason(q, key) {
+    var rec = q[q.rec.pick].label;
+    var body = '<p>You chose <b>' + esc(q[key].label) + '</b>. We recommended <b>' + esc(rec) + '</b>. That’s fine: you decide.</p>' +
+      '<p style="margin-top:8px">Please tell us why, in a sentence. The reviewer will see it on the sign-off list.</p>' +
+      '<label for="qsReason" class="sr-only">Your reason</label>' +
+      '<textarea id="qsReason" class="textarea" style="margin-top:12px;min-height:110px;font-size:16px" placeholder="e.g. The owner told me this was a one-off purchase, not a salary."></textarea>' +
+      '<p id="qsReasonErr" style="margin-top:8px;font-weight:600" hidden>&#10005; Please write a short reason first.</p>';
+    if (!(window.UI3 && UI3.modal)) { save(q, key, 'No reason given'); return; }
+    UI3.modal(body, {
+      title: 'Why a different answer?',
+      actions: [
+        { label: 'Go back' },
+        { label: 'Save my answer', primary: true, onClick: function () {
+          var t = document.getElementById('qsReason'); var v = t ? t.value.trim() : '';
+          if (v.length < 3) { var er = document.getElementById('qsReasonErr'); if (er) er.hidden = false; if (t) t.focus(); return false; }
+          setTimeout(function () { save(q, key, v); }, 0);
+        } }
+      ]
+    });
+  }
+
+  function labelFor(q) {
+    var a = answers[q.id];
+    if (a === 'a') return q.a.label;
+    if (a === 'b') return q.b.label;
+    return null;
+  }
+
+  function showDone() {
+    var skipped = qs.filter(function (q) { return answers[q.id] === 'skip'; }).length;
+    stage.innerHTML =
+      '<div class="qs-done">' +
+      '<div class="qs-prog">' + dots().replace(/ is-now/g, '') + '<span class="qs-count">All ' + qs.length + ' done</span></div>' +
+      '<h1 id="doneTitle" tabindex="-1">&#10003; Thanks. That’s everything.</h1>' +
+      '<p class="lede">We’ll use your answers to finish the analysis. ' +
+      (skipped ? 'You skipped ' + skipped + '. For ' + (skipped === 1 ? 'that one' : 'those') + ' we’ll use our recommendation and clearly label it as an assumption in the report.' : 'Nothing was skipped, so no guesses are needed.') +
+      '</p>' +
+      '<div class="qs-list">' + qs.map(function (q, k) {
+        var l = labelFor(q);
+        return '<div class="qs-item' + (l ? '' : ' is-skip') + '">' +
+          '<div class="qs-item__q">' + esc(q.text) + '</div>' +
+          '<div class="qs-item__a">' + (l ? '&#10003; ' + esc(l) : (q.rec ? '! Skipped: we’ll assume ' + esc(q[q.rec.pick].label) + ' (our recommendation), because you didn’t answer' : '! Skipped: we’ll assume the most likely answer, because you didn’t answer')) + '</div>' +
+          (q.rec && l ? '<div class="qs-item__rec">' + (answers[q.id] === q.rec.pick ? 'Same as our recommendation.' : 'Different from our recommendation (' + esc(q[q.rec.pick].label) + '). Your reason: “' + esc(reasons[q.id] || '') + '”') + '</div>' : '') +
+          '<div class="qs-item__fix"><button type="button" class="qs-link" data-change="' + k + '" style="font-size:14px">Change answer</button></div></div>';
+      }).join('') + '</div>' +
+      '<a class="btn btn--primary qs-big" href="' + jobHref + '" id="sendBtn">Send answers</a>' +
+      '</div>';
+    document.getElementById('doneTitle').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function next() {
+    // go to the next unanswered question, or finish
+    for (var k = i + 1; k < qs.length; k++) if (!answers[qs[k].id]) { i = k; return showQuestion(); }
+    for (k = 0; k < qs.length; k++) if (!answers[qs[k].id]) { i = k; return showQuestion(); }
+    showDone();
+  }
+
+  stage.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-pick]');
+    if (p) {
+      var q = qs[i]; var key = p.getAttribute('data-pick');
+      if (q.rec && key !== q.rec.pick) return askReason(q, key);
+      return save(q, key);
+    }
+    if (e.target.closest('#skipBtn')) {
+      answers[qs[i].id] = 'skip';
+      toast('Skipped. We’ll mark it as an assumption.', '!');
+      return next();
+    }
+    if (e.target.closest('#prevBtn')) { i = Math.max(0, i - 1); return showQuestion(); }
+    var c = e.target.closest('[data-change]');
+    if (c) { i = +c.getAttribute('data-change'); delete answers[qs[i].id]; window.scrollTo(0, 0); return showQuestion(); }
+    if (e.target.closest('#sendBtn')) {
+      e.preventDefault();
+      toast('Answers sent. We’ll finish the analysis now.');
+      var href = e.target.closest('#sendBtn').href;
+      setTimeout(function () { location.href = href; }, 900);
+    }
+  });
+
+  var started = false;
+  function start() {
+  if (started) return; started = true;
+  if (!qs.length) {
+    stage.innerHTML = '<div class="qs-empty"><h1 class="qs-q">No questions right now</h1>' +
+      '<p class="lede" style="margin-bottom:var(--sp-6)">Nothing needed. We’ll tell you when it’s ready.</p>' +
+      '<a class="btn btn--primary qs-big" href="home.html">Back to home</a></div>';
+  } else {
+    showQuestion();
+  }
+  }
+  // Wait for the shared helpers (recommendation block, proof modal), which load after this script.
+  if (window.UI3 && UI3.ready) start();
+  else { document.addEventListener('ui:ready', start); window.addEventListener('load', start); }
+})();
+</script>
+</body>
+</html>

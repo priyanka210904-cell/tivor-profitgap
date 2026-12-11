@@ -1,0 +1,144 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "docx",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-cu-A",
+    "format_fingerprint": {
+      "producer": "Credit union statement pasted into Word (synthetic)",
+      "header_regex": "^Date,Description,Amount,Balance$",
+      "doc_type": "bank_statement"
+    },
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "MM/DD/YYYY"
+      },
+      "description": {
+        "col": 2
+      },
+      "check_number": {
+        "col": 2,
+        "extract_regex": "DRAFT #(\\d+)$"
+      },
+      "amount": {
+        "col": 3
+      },
+      "balance": {
+        "col": 4
+      }
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Previous Balance:",
+        "value_regex": "\\$([\\d,]+\\.\\d\\d)"
+      },
+      "closing_balance": {
+        "label_regex": "^New Balance:",
+        "value_regex": "\\$([\\d,]+\\.\\d\\d)"
+      }
+    },
+    "row_classes": [
+      {
+        "class": "informational",
+        "when": {
+          "field": "amount",
+          "op": "empty"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "docx",
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-cu-B",
+    "format_fingerprint": {
+      "header_regex": "(?i)date,description,amount,balance",
+      "doc_type": "bank_statement",
+      "producer": "Credit union statement pasted into Word (synthetic)"
+    },
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^desc"
+        }
+      },
+      "check_number": {
+        "col": {
+          "header_regex": "^desc"
+        },
+        "extract_regex": "(?i)\\bdraft #(\\d+)"
+      },
+      "amount": {
+        "col": {
+          "header_regex": "^amount$"
+        }
+      },
+      "balance": {
+        "col": {
+          "header_regex": "^balance$"
+        }
+      }
+    },
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)previous balance",
+        "value_regex": "([\\d,]+\\.\\d{2})"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)new balance",
+        "value_regex": "([\\d,]+\\.\\d{2})"
+      }
+    },
+    "row_classes": [
+      {
+        "class": "informational",
+        "when": {
+          "any": [
+            {
+              "field": "amount",
+              "op": "empty"
+            },
+            {
+              "not": {
+                "date_regex": "^\\d"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

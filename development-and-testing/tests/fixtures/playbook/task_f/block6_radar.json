@@ -1,0 +1,26 @@
+{
+ "_note": "Synthetic, made-up restaurant (11 §3.12, Harbor & Pine Provisions LLC). The block-6 data contract of 11 §3.11, as pg.prescribe.handoff._radar_block gives it (client_safe: no task ids). Task F fixture.",
+ "include": true,
+ "reason": null,
+ "checked_count": "22",
+ "items": [
+  {"candidate_id": "C", "rule_id": "rr_duplicate_payments", "order": 1, "status": "shown", "severity": "medium",
+   "severity_label": "Keep an eye on it", "forecast": false,
+   "headline": "Two payments to the same supplier look like repeats, $8,460 in all.",
+   "figure": {"ref": "m:possible_duplicate_payments@FY2025", "display": "$8,460", "tag": "V"},
+   "why": "Money paid twice is cash the business does not get back unless someone asks for it.",
+   "proof": [{"kind": "file_locator", "display": "$4,230", "where": "Bank statement, page 3, line 14", "tag": "V"},
+             {"kind": "file_locator", "display": "$4,230", "where": "Bank statement, page 3, line 19", "tag": "V"}],
+   "next": "Ask the supplier whether the second payment was a repeat.", "who": "the accounts team",
+   "assumptions": []},
+  {"candidate_id": "A", "rule_id": "rr_cash_runway", "order": 2, "status": "shown", "severity": "medium",
+   "severity_label": "Keep an eye on it", "forecast": true,
+   "headline": "At the recent rate, the bank balance lasts about 5.2 months (forecast: between 4.7 months and 5.9 months).",
+   "figure": {"ref": "fc:cash_runway@FY2025", "display": "5.2 months", "tag": "A"},
+   "why": "When cash runs short, bills get paid late and suppliers tighten terms.",
+   "proof": [{"kind": "metric", "display": "$106,750", "where": "Bank balance on 31 Dec 2025", "tag": "V"}],
+   "next": "Plan the next two quarters' cash week by week.", "who": "the owner or the accounts team",
+   "assumptions": ["Spending stays at the average of the last six months.",
+                   "No new loan or owner money comes in."]}
+ ]
+}

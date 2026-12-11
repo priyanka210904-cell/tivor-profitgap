@@ -1,0 +1,4001 @@
+{
+ "controls": {
+  "printed_grand_total": "13316777.75"
+ },
+ "coverage": {
+  "money_tokens": 120,
+  "money_tokens_assigned": 120,
+  "skipped": [],
+  "tables_assigned": 1,
+  "tables_found": 1
+ },
+ "currency": "INR",
+ "doc": "purchase_register_FY23-24_to_FY26-27Q1.csv",
+ "doc_type": "purchase_register",
+ "file_id": "F5",
+ "file_sha256": "d96f5c8b9c7dbb30505c0f39329bdcfad9bf1b64f027f842d6da06b274c772e7",
+ "flags": [],
+ "job_id": "00000000-0000-4000-8000-0000000000a2",
+ "locale_used": {
+  "country": "IN",
+  "date_order": "DMY",
+  "decimal": ".",
+  "fy_start": "04-01",
+  "grouping": "3-2"
+ },
+ "minor_per_major": 100,
+ "reader": {
+  "engine": "sample-in-standin",
+  "engine_version": "1",
+  "model_self_report": null,
+  "recipe": null,
+  "role": "A",
+  "route": "cells",
+  "session_ref": null
+ },
+ "records": [
+  {
+   "amount": "91080.00",
+   "date": "2023-04-03",
+   "flags": [],
+   "invoice_no": "PB/0001",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "506",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "91080.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 2
+   },
+   "printed": {
+    "amount": "91,080.00",
+    "date": "03-04-2023",
+    "invoice_no": "PB/0001",
+    "lines[0].qty": "506",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "91,080.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0001",
+   "seq": 1,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "40836.50",
+   "date": "2023-04-03",
+   "flags": [],
+   "invoice_no": "PB/0002",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3082",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "40836.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 3
+   },
+   "printed": {
+    "amount": "40,836.50",
+    "date": "03-04-2023",
+    "invoice_no": "PB/0002",
+    "lines[0].qty": "3082",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "40,836.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0002",
+   "seq": 2,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "162000.00",
+   "date": "2023-04-03",
+   "flags": [],
+   "invoice_no": "PB/0003",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "36",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "162000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 4
+   },
+   "printed": {
+    "amount": "1,62,000.00",
+    "date": "03-04-2023",
+    "invoice_no": "PB/0003",
+    "lines[0].qty": "36",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,62,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0003",
+   "seq": 3,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "98280.00",
+   "date": "2023-05-03",
+   "flags": [],
+   "invoice_no": "PB/0004",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "546",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "98280.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 5
+   },
+   "printed": {
+    "amount": "98,280.00",
+    "date": "03-05-2023",
+    "invoice_no": "PB/0004",
+    "lines[0].qty": "546",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "98,280.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0004",
+   "seq": 4,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "45633.00",
+   "date": "2023-05-03",
+   "flags": [],
+   "invoice_no": "PB/0005",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3444",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "45633.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 6
+   },
+   "printed": {
+    "amount": "45,633.00",
+    "date": "03-05-2023",
+    "invoice_no": "PB/0005",
+    "lines[0].qty": "3444",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "45,633.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0005",
+   "seq": 5,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "243000.00",
+   "date": "2023-05-03",
+   "flags": [],
+   "invoice_no": "PB/0006",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "54",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "243000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 7
+   },
+   "printed": {
+    "amount": "2,43,000.00",
+    "date": "03-05-2023",
+    "invoice_no": "PB/0006",
+    "lines[0].qty": "54",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,43,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0006",
+   "seq": 6,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "58140.00",
+   "date": "2023-06-03",
+   "flags": [],
+   "invoice_no": "PB/0007",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "323",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "58140.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 8
+   },
+   "printed": {
+    "amount": "58,140.00",
+    "date": "03-06-2023",
+    "invoice_no": "PB/0007",
+    "lines[0].qty": "323",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "58,140.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0007",
+   "seq": 7,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "46414.75",
+   "date": "2023-06-03",
+   "flags": [],
+   "invoice_no": "PB/0008",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3503",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "46414.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 9
+   },
+   "printed": {
+    "amount": "46,414.75",
+    "date": "03-06-2023",
+    "invoice_no": "PB/0008",
+    "lines[0].qty": "3503",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "46,414.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0008",
+   "seq": 8,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "252000.00",
+   "date": "2023-06-03",
+   "flags": [],
+   "invoice_no": "PB/0009",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "56",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "252000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 10
+   },
+   "printed": {
+    "amount": "2,52,000.00",
+    "date": "03-06-2023",
+    "invoice_no": "PB/0009",
+    "lines[0].qty": "56",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,52,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0009",
+   "seq": 9,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "127440.00",
+   "date": "2023-07-03",
+   "flags": [],
+   "invoice_no": "PB/0010",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "708",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "127440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 11
+   },
+   "printed": {
+    "amount": "1,27,440.00",
+    "date": "03-07-2023",
+    "invoice_no": "PB/0010",
+    "lines[0].qty": "708",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,27,440.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0010",
+   "seq": 10,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "30673.75",
+   "date": "2023-07-03",
+   "flags": [],
+   "invoice_no": "PB/0011",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2315",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "30673.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 12
+   },
+   "printed": {
+    "amount": "30,673.75",
+    "date": "03-07-2023",
+    "invoice_no": "PB/0011",
+    "lines[0].qty": "2315",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "30,673.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0011",
+   "seq": 11,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "207000.00",
+   "date": "2023-07-03",
+   "flags": [],
+   "invoice_no": "PB/0012",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "46",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "207000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 13
+   },
+   "printed": {
+    "amount": "2,07,000.00",
+    "date": "03-07-2023",
+    "invoice_no": "PB/0012",
+    "lines[0].qty": "46",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,07,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0012",
+   "seq": 12,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "117720.00",
+   "date": "2023-08-03",
+   "flags": [],
+   "invoice_no": "PB/0013",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "654",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "117720.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 14
+   },
+   "printed": {
+    "amount": "1,17,720.00",
+    "date": "03-08-2023",
+    "invoice_no": "PB/0013",
+    "lines[0].qty": "654",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,17,720.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0013",
+   "seq": 13,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "43420.25",
+   "date": "2023-08-03",
+   "flags": [],
+   "invoice_no": "PB/0014",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3277",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "43420.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 15
+   },
+   "printed": {
+    "amount": "43,420.25",
+    "date": "03-08-2023",
+    "invoice_no": "PB/0014",
+    "lines[0].qty": "3277",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "43,420.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0014",
+   "seq": 14,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "148500.00",
+   "date": "2023-08-03",
+   "flags": [],
+   "invoice_no": "PB/0015",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "33",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "148500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 16
+   },
+   "printed": {
+    "amount": "1,48,500.00",
+    "date": "03-08-2023",
+    "invoice_no": "PB/0015",
+    "lines[0].qty": "33",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,48,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0015",
+   "seq": 15,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "101700.00",
+   "date": "2023-09-03",
+   "flags": [],
+   "invoice_no": "PB/0016",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "565",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "101700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 17
+   },
+   "printed": {
+    "amount": "1,01,700.00",
+    "date": "03-09-2023",
+    "invoice_no": "PB/0016",
+    "lines[0].qty": "565",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,01,700.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0016",
+   "seq": 16,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "58485.50",
+   "date": "2023-09-03",
+   "flags": [],
+   "invoice_no": "PB/0017",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4414",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "58485.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 18
+   },
+   "printed": {
+    "amount": "58,485.50",
+    "date": "03-09-2023",
+    "invoice_no": "PB/0017",
+    "lines[0].qty": "4414",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "58,485.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0017",
+   "seq": 17,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "171000.00",
+   "date": "2023-09-03",
+   "flags": [],
+   "invoice_no": "PB/0018",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "38",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "171000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 19
+   },
+   "printed": {
+    "amount": "1,71,000.00",
+    "date": "03-09-2023",
+    "invoice_no": "PB/0018",
+    "lines[0].qty": "38",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,71,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0018",
+   "seq": 18,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "-22500.00",
+   "date": "2023-09-20",
+   "flags": [],
+   "invoice_no": "PB/0019",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "-5",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "-22500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 20
+   },
+   "printed": {
+    "amount": "-22,500.00",
+    "date": "20-09-2023",
+    "invoice_no": "PB/0019",
+    "lines[0].qty": "-5",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "-22,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0019",
+   "seq": 19,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "158400.00",
+   "date": "2023-10-03",
+   "flags": [],
+   "invoice_no": "PB/0020",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "880",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "158400.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 21
+   },
+   "printed": {
+    "amount": "1,58,400.00",
+    "date": "03-10-2023",
+    "invoice_no": "PB/0020",
+    "lines[0].qty": "880",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,58,400.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0020",
+   "seq": 20,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "28845.25",
+   "date": "2023-10-03",
+   "flags": [],
+   "invoice_no": "PB/0021",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2177",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "28845.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 22
+   },
+   "printed": {
+    "amount": "28,845.25",
+    "date": "03-10-2023",
+    "invoice_no": "PB/0021",
+    "lines[0].qty": "2177",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "28,845.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0021",
+   "seq": 21,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "189000.00",
+   "date": "2023-10-03",
+   "flags": [],
+   "invoice_no": "PB/0022",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "42",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "189000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 23
+   },
+   "printed": {
+    "amount": "1,89,000.00",
+    "date": "03-10-2023",
+    "invoice_no": "PB/0022",
+    "lines[0].qty": "42",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,89,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0022",
+   "seq": 22,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "80460.00",
+   "date": "2023-11-03",
+   "flags": [],
+   "invoice_no": "PB/0023",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "447",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "80460.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 24
+   },
+   "printed": {
+    "amount": "80,460.00",
+    "date": "03-11-2023",
+    "invoice_no": "PB/0023",
+    "lines[0].qty": "447",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "80,460.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0023",
+   "seq": 23,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "27573.25",
+   "date": "2023-11-03",
+   "flags": [],
+   "invoice_no": "PB/0024",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2081",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "27573.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 25
+   },
+   "printed": {
+    "amount": "27,573.25",
+    "date": "03-11-2023",
+    "invoice_no": "PB/0024",
+    "lines[0].qty": "2081",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "27,573.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0024",
+   "seq": 24,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "202500.00",
+   "date": "2023-11-03",
+   "flags": [],
+   "invoice_no": "PB/0025",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "45",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "202500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 26
+   },
+   "printed": {
+    "amount": "2,02,500.00",
+    "date": "03-11-2023",
+    "invoice_no": "PB/0025",
+    "lines[0].qty": "45",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,02,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0025",
+   "seq": 25,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "123300.00",
+   "date": "2023-12-03",
+   "flags": [],
+   "invoice_no": "PB/0026",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "685",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "123300.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 27
+   },
+   "printed": {
+    "amount": "1,23,300.00",
+    "date": "03-12-2023",
+    "invoice_no": "PB/0026",
+    "lines[0].qty": "685",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,23,300.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0026",
+   "seq": 26,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "73444.75",
+   "date": "2023-12-03",
+   "flags": [],
+   "invoice_no": "PB/0027",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5543",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "73444.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 28
+   },
+   "printed": {
+    "amount": "73,444.75",
+    "date": "03-12-2023",
+    "invoice_no": "PB/0027",
+    "lines[0].qty": "5543",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "73,444.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0027",
+   "seq": 27,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "220500.00",
+   "date": "2023-12-03",
+   "flags": [],
+   "invoice_no": "PB/0028",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "49",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "220500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 29
+   },
+   "printed": {
+    "amount": "2,20,500.00",
+    "date": "03-12-2023",
+    "invoice_no": "PB/0028",
+    "lines[0].qty": "49",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,20,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0028",
+   "seq": 28,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "63900.00",
+   "date": "2024-01-03",
+   "flags": [],
+   "invoice_no": "PB/0029",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "355",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "63900.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 30
+   },
+   "printed": {
+    "amount": "63,900.00",
+    "date": "03-01-2024",
+    "invoice_no": "PB/0029",
+    "lines[0].qty": "355",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "63,900.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0029",
+   "seq": 29,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "42320.50",
+   "date": "2024-01-03",
+   "flags": [],
+   "invoice_no": "PB/0030",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3194",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "42320.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 31
+   },
+   "printed": {
+    "amount": "42,320.50",
+    "date": "03-01-2024",
+    "invoice_no": "PB/0030",
+    "lines[0].qty": "3194",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "42,320.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0030",
+   "seq": 30,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "130500.00",
+   "date": "2024-01-03",
+   "flags": [],
+   "invoice_no": "PB/0031",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "29",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "130500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 32
+   },
+   "printed": {
+    "amount": "1,30,500.00",
+    "date": "03-01-2024",
+    "invoice_no": "PB/0031",
+    "lines[0].qty": "29",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,30,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0031",
+   "seq": 31,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "159840.00",
+   "date": "2024-02-03",
+   "flags": [],
+   "invoice_no": "PB/0032",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "888",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "159840.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 33
+   },
+   "printed": {
+    "amount": "1,59,840.00",
+    "date": "03-02-2024",
+    "invoice_no": "PB/0032",
+    "lines[0].qty": "888",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,59,840.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0032",
+   "seq": 32,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "38716.50",
+   "date": "2024-02-03",
+   "flags": [],
+   "invoice_no": "PB/0033",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2922",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "38716.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 34
+   },
+   "printed": {
+    "amount": "38,716.50",
+    "date": "03-02-2024",
+    "invoice_no": "PB/0033",
+    "lines[0].qty": "2922",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "38,716.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0033",
+   "seq": 33,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "171000.00",
+   "date": "2024-02-03",
+   "flags": [],
+   "invoice_no": "PB/0034",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "38",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "171000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 35
+   },
+   "printed": {
+    "amount": "1,71,000.00",
+    "date": "03-02-2024",
+    "invoice_no": "PB/0034",
+    "lines[0].qty": "38",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,71,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0034",
+   "seq": 34,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "122760.00",
+   "date": "2024-03-03",
+   "flags": [],
+   "invoice_no": "PB/0035",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "682",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "122760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 36
+   },
+   "printed": {
+    "amount": "1,22,760.00",
+    "date": "03-03-2024",
+    "invoice_no": "PB/0035",
+    "lines[0].qty": "682",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,22,760.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0035",
+   "seq": 35,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "40637.75",
+   "date": "2024-03-03",
+   "flags": [],
+   "invoice_no": "PB/0036",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3067",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "40637.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 37
+   },
+   "printed": {
+    "amount": "40,637.75",
+    "date": "03-03-2024",
+    "invoice_no": "PB/0036",
+    "lines[0].qty": "3067",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "40,637.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0036",
+   "seq": 36,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "207000.00",
+   "date": "2024-03-03",
+   "flags": [],
+   "invoice_no": "PB/0037",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "46",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "207000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 38
+   },
+   "printed": {
+    "amount": "2,07,000.00",
+    "date": "03-03-2024",
+    "invoice_no": "PB/0037",
+    "lines[0].qty": "46",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,07,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0037",
+   "seq": 37,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "158580.00",
+   "date": "2024-04-03",
+   "flags": [],
+   "invoice_no": "PB/0038",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "881",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "158580.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 39
+   },
+   "printed": {
+    "amount": "1,58,580.00",
+    "date": "03-04-2024",
+    "invoice_no": "PB/0038",
+    "lines[0].qty": "881",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,58,580.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0038",
+   "seq": 38,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "28659.75",
+   "date": "2024-04-03",
+   "flags": [],
+   "invoice_no": "PB/0039",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2163",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "28659.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 40
+   },
+   "printed": {
+    "amount": "28,659.75",
+    "date": "03-04-2024",
+    "invoice_no": "PB/0039",
+    "lines[0].qty": "2163",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "28,659.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0039",
+   "seq": 39,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "184500.00",
+   "date": "2024-04-03",
+   "flags": [],
+   "invoice_no": "PB/0040",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "41",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "184500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 41
+   },
+   "printed": {
+    "amount": "1,84,500.00",
+    "date": "03-04-2024",
+    "invoice_no": "PB/0040",
+    "lines[0].qty": "41",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,84,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0040",
+   "seq": 40,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "104220.00",
+   "date": "2024-05-03",
+   "flags": [],
+   "invoice_no": "PB/0041",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "579",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "104220.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 42
+   },
+   "printed": {
+    "amount": "1,04,220.00",
+    "date": "03-05-2024",
+    "invoice_no": "PB/0041",
+    "lines[0].qty": "579",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,04,220.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0041",
+   "seq": 41,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "65309.25",
+   "date": "2024-05-03",
+   "flags": [],
+   "invoice_no": "PB/0042",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4929",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "65309.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 43
+   },
+   "printed": {
+    "amount": "65,309.25",
+    "date": "03-05-2024",
+    "invoice_no": "PB/0042",
+    "lines[0].qty": "4929",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "65,309.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0042",
+   "seq": 42,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "94500.00",
+   "date": "2024-05-03",
+   "flags": [],
+   "invoice_no": "PB/0043",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "21",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "94500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 44
+   },
+   "printed": {
+    "amount": "94,500.00",
+    "date": "03-05-2024",
+    "invoice_no": "PB/0043",
+    "lines[0].qty": "21",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "94,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0043",
+   "seq": 43,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "82080.00",
+   "date": "2024-06-03",
+   "flags": [],
+   "invoice_no": "PB/0044",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "456",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "82080.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 45
+   },
+   "printed": {
+    "amount": "82,080.00",
+    "date": "03-06-2024",
+    "invoice_no": "PB/0044",
+    "lines[0].qty": "456",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "82,080.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0044",
+   "seq": 44,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "73511.00",
+   "date": "2024-06-03",
+   "flags": [],
+   "invoice_no": "PB/0045",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5548",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "73511.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 46
+   },
+   "printed": {
+    "amount": "73,511.00",
+    "date": "03-06-2024",
+    "invoice_no": "PB/0045",
+    "lines[0].qty": "5548",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "73,511.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0045",
+   "seq": 45,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "162000.00",
+   "date": "2024-06-03",
+   "flags": [],
+   "invoice_no": "PB/0046",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "36",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "162000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 47
+   },
+   "printed": {
+    "amount": "1,62,000.00",
+    "date": "03-06-2024",
+    "invoice_no": "PB/0046",
+    "lines[0].qty": "36",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,62,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0046",
+   "seq": 46,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "146700.00",
+   "date": "2024-07-03",
+   "flags": [],
+   "invoice_no": "PB/0047",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "815",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "146700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 48
+   },
+   "printed": {
+    "amount": "1,46,700.00",
+    "date": "03-07-2024",
+    "invoice_no": "PB/0047",
+    "lines[0].qty": "815",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,46,700.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0047",
+   "seq": 47,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "60446.50",
+   "date": "2024-07-03",
+   "flags": [],
+   "invoice_no": "PB/0048",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4562",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "60446.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 49
+   },
+   "printed": {
+    "amount": "60,446.50",
+    "date": "03-07-2024",
+    "invoice_no": "PB/0048",
+    "lines[0].qty": "4562",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "60,446.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0048",
+   "seq": 48,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "238500.00",
+   "date": "2024-07-03",
+   "flags": [],
+   "invoice_no": "PB/0049",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "53",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "238500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 50
+   },
+   "printed": {
+    "amount": "2,38,500.00",
+    "date": "03-07-2024",
+    "invoice_no": "PB/0049",
+    "lines[0].qty": "53",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,38,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0049",
+   "seq": 49,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "160740.00",
+   "date": "2024-08-03",
+   "flags": [],
+   "invoice_no": "PB/0050",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "893",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "160740.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 51
+   },
+   "printed": {
+    "amount": "1,60,740.00",
+    "date": "03-08-2024",
+    "invoice_no": "PB/0050",
+    "lines[0].qty": "893",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,60,740.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0050",
+   "seq": 50,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "65388.75",
+   "date": "2024-08-03",
+   "flags": [],
+   "invoice_no": "PB/0051",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4935",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "65388.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 52
+   },
+   "printed": {
+    "amount": "65,388.75",
+    "date": "03-08-2024",
+    "invoice_no": "PB/0051",
+    "lines[0].qty": "4935",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "65,388.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0051",
+   "seq": 51,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "261000.00",
+   "date": "2024-08-03",
+   "flags": [],
+   "invoice_no": "PB/0052",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "58",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "261000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 53
+   },
+   "printed": {
+    "amount": "2,61,000.00",
+    "date": "03-08-2024",
+    "invoice_no": "PB/0052",
+    "lines[0].qty": "58",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,61,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0052",
+   "seq": 52,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "151560.00",
+   "date": "2024-09-03",
+   "flags": [],
+   "invoice_no": "PB/0053",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "842",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "151560.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 54
+   },
+   "printed": {
+    "amount": "1,51,560.00",
+    "date": "03-09-2024",
+    "invoice_no": "PB/0053",
+    "lines[0].qty": "842",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,51,560.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0053",
+   "seq": 53,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "43950.25",
+   "date": "2024-09-03",
+   "flags": [],
+   "invoice_no": "PB/0054",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3317",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "43950.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 55
+   },
+   "printed": {
+    "amount": "43,950.25",
+    "date": "03-09-2024",
+    "invoice_no": "PB/0054",
+    "lines[0].qty": "3317",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "43,950.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0054",
+   "seq": 54,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "157500.00",
+   "date": "2024-09-03",
+   "flags": [],
+   "invoice_no": "PB/0055",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "35",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "157500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 56
+   },
+   "printed": {
+    "amount": "1,57,500.00",
+    "date": "03-09-2024",
+    "invoice_no": "PB/0055",
+    "lines[0].qty": "35",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,57,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0055",
+   "seq": 55,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "-13500.00",
+   "date": "2024-09-20",
+   "flags": [],
+   "invoice_no": "PB/0056",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "-3",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "-13500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 57
+   },
+   "printed": {
+    "amount": "-13,500.00",
+    "date": "20-09-2024",
+    "invoice_no": "PB/0056",
+    "lines[0].qty": "-3",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "-13,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0056",
+   "seq": 56,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "118980.00",
+   "date": "2024-10-03",
+   "flags": [],
+   "invoice_no": "PB/0057",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "661",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "118980.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 58
+   },
+   "printed": {
+    "amount": "1,18,980.00",
+    "date": "03-10-2024",
+    "invoice_no": "PB/0057",
+    "lines[0].qty": "661",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,18,980.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0057",
+   "seq": 57,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "67959.25",
+   "date": "2024-10-03",
+   "flags": [],
+   "invoice_no": "PB/0058",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5129",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "67959.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 59
+   },
+   "printed": {
+    "amount": "67,959.25",
+    "date": "03-10-2024",
+    "invoice_no": "PB/0058",
+    "lines[0].qty": "5129",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "67,959.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0058",
+   "seq": 58,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "175500.00",
+   "date": "2024-10-03",
+   "flags": [],
+   "invoice_no": "PB/0059",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "39",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "175500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 60
+   },
+   "printed": {
+    "amount": "1,75,500.00",
+    "date": "03-10-2024",
+    "invoice_no": "PB/0059",
+    "lines[0].qty": "39",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,75,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0059",
+   "seq": 59,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "81540.00",
+   "date": "2024-11-03",
+   "flags": [],
+   "invoice_no": "PB/0060",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "453",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "81540.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 61
+   },
+   "printed": {
+    "amount": "81,540.00",
+    "date": "03-11-2024",
+    "invoice_no": "PB/0060",
+    "lines[0].qty": "453",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "81,540.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0060",
+   "seq": 60,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "41697.75",
+   "date": "2024-11-03",
+   "flags": [],
+   "invoice_no": "PB/0061",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3147",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "41697.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 62
+   },
+   "printed": {
+    "amount": "41,697.75",
+    "date": "03-11-2024",
+    "invoice_no": "PB/0061",
+    "lines[0].qty": "3147",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "41,697.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0061",
+   "seq": 61,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "94500.00",
+   "date": "2024-11-03",
+   "flags": [],
+   "invoice_no": "PB/0062",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "21",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "94500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 63
+   },
+   "printed": {
+    "amount": "94,500.00",
+    "date": "03-11-2024",
+    "invoice_no": "PB/0062",
+    "lines[0].qty": "21",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "94,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0062",
+   "seq": 62,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "95760.00",
+   "date": "2024-12-03",
+   "flags": [],
+   "invoice_no": "PB/0063",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "532",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "95760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 64
+   },
+   "printed": {
+    "amount": "95,760.00",
+    "date": "03-12-2024",
+    "invoice_no": "PB/0063",
+    "lines[0].qty": "532",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "95,760.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0063",
+   "seq": 63,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "77380.00",
+   "date": "2024-12-03",
+   "flags": [],
+   "invoice_no": "PB/0064",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5840",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "77380.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 65
+   },
+   "printed": {
+    "amount": "77,380.00",
+    "date": "03-12-2024",
+    "invoice_no": "PB/0064",
+    "lines[0].qty": "5840",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "77,380.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0064",
+   "seq": 64,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "166500.00",
+   "date": "2024-12-03",
+   "flags": [],
+   "invoice_no": "PB/0065",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "37",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "166500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 66
+   },
+   "printed": {
+    "amount": "1,66,500.00",
+    "date": "03-12-2024",
+    "invoice_no": "PB/0065",
+    "lines[0].qty": "37",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,66,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0065",
+   "seq": 65,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "60660.00",
+   "date": "2025-01-03",
+   "flags": [],
+   "invoice_no": "PB/0066",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "337",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "60660.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 67
+   },
+   "printed": {
+    "amount": "60,660.00",
+    "date": "03-01-2025",
+    "invoice_no": "PB/0066",
+    "lines[0].qty": "337",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "60,660.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0066",
+   "seq": 66,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "31733.75",
+   "date": "2025-01-03",
+   "flags": [],
+   "invoice_no": "PB/0067",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2395",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "31733.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 68
+   },
+   "printed": {
+    "amount": "31,733.75",
+    "date": "03-01-2025",
+    "invoice_no": "PB/0067",
+    "lines[0].qty": "2395",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "31,733.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0067",
+   "seq": 67,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "144000.00",
+   "date": "2025-01-03",
+   "flags": [],
+   "invoice_no": "PB/0068",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "32",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "144000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 69
+   },
+   "printed": {
+    "amount": "1,44,000.00",
+    "date": "03-01-2025",
+    "invoice_no": "PB/0068",
+    "lines[0].qty": "32",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,44,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0068",
+   "seq": 68,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "82440.00",
+   "date": "2025-02-03",
+   "flags": [],
+   "invoice_no": "PB/0069",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "458",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "82440.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 70
+   },
+   "printed": {
+    "amount": "82,440.00",
+    "date": "03-02-2025",
+    "invoice_no": "PB/0069",
+    "lines[0].qty": "458",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "82,440.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0069",
+   "seq": 69,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "70503.25",
+   "date": "2025-02-03",
+   "flags": [],
+   "invoice_no": "PB/0070",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5321",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "70503.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 71
+   },
+   "printed": {
+    "amount": "70,503.25",
+    "date": "03-02-2025",
+    "invoice_no": "PB/0070",
+    "lines[0].qty": "5321",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "70,503.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0070",
+   "seq": 70,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "180000.00",
+   "date": "2025-02-03",
+   "flags": [],
+   "invoice_no": "PB/0071",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "40",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "180000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 72
+   },
+   "printed": {
+    "amount": "1,80,000.00",
+    "date": "03-02-2025",
+    "invoice_no": "PB/0071",
+    "lines[0].qty": "40",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,80,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0071",
+   "seq": 71,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "155340.00",
+   "date": "2025-03-03",
+   "flags": [],
+   "invoice_no": "PB/0072",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "863",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "155340.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 73
+   },
+   "printed": {
+    "amount": "1,55,340.00",
+    "date": "03-03-2025",
+    "invoice_no": "PB/0072",
+    "lines[0].qty": "863",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,55,340.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0072",
+   "seq": 72,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "28686.25",
+   "date": "2025-03-03",
+   "flags": [],
+   "invoice_no": "PB/0073",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2165",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "28686.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 74
+   },
+   "printed": {
+    "amount": "28,686.25",
+    "date": "03-03-2025",
+    "invoice_no": "PB/0073",
+    "lines[0].qty": "2165",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "28,686.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0073",
+   "seq": 73,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "261000.00",
+   "date": "2025-03-03",
+   "flags": [],
+   "invoice_no": "PB/0074",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "58",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "261000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 75
+   },
+   "printed": {
+    "amount": "2,61,000.00",
+    "date": "03-03-2025",
+    "invoice_no": "PB/0074",
+    "lines[0].qty": "58",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,61,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0074",
+   "seq": 74,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "97380.00",
+   "date": "2025-04-03",
+   "flags": [],
+   "invoice_no": "PB/0075",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "541",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "97380.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 76
+   },
+   "printed": {
+    "amount": "97,380.00",
+    "date": "03-04-2025",
+    "invoice_no": "PB/0075",
+    "lines[0].qty": "541",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "97,380.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0075",
+   "seq": 75,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "27003.50",
+   "date": "2025-04-03",
+   "flags": [],
+   "invoice_no": "PB/0076",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2038",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "27003.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 77
+   },
+   "printed": {
+    "amount": "27,003.50",
+    "date": "03-04-2025",
+    "invoice_no": "PB/0076",
+    "lines[0].qty": "2038",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "27,003.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0076",
+   "seq": 76,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "139500.00",
+   "date": "2025-04-03",
+   "flags": [],
+   "invoice_no": "PB/0077",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "31",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "139500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 78
+   },
+   "printed": {
+    "amount": "1,39,500.00",
+    "date": "03-04-2025",
+    "invoice_no": "PB/0077",
+    "lines[0].qty": "31",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,39,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0077",
+   "seq": 77,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "79020.00",
+   "date": "2025-05-03",
+   "flags": [],
+   "invoice_no": "PB/0078",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "439",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "79020.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 79
+   },
+   "printed": {
+    "amount": "79,020.00",
+    "date": "03-05-2025",
+    "invoice_no": "PB/0078",
+    "lines[0].qty": "439",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "79,020.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0078",
+   "seq": 78,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "62076.25",
+   "date": "2025-05-03",
+   "flags": [],
+   "invoice_no": "PB/0079",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4685",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "62076.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 80
+   },
+   "printed": {
+    "amount": "62,076.25",
+    "date": "03-05-2025",
+    "invoice_no": "PB/0079",
+    "lines[0].qty": "4685",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "62,076.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0079",
+   "seq": 79,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "112500.00",
+   "date": "2025-05-03",
+   "flags": [],
+   "invoice_no": "PB/0080",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "25",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "112500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 81
+   },
+   "printed": {
+    "amount": "1,12,500.00",
+    "date": "03-05-2025",
+    "invoice_no": "PB/0080",
+    "lines[0].qty": "25",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,12,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0080",
+   "seq": 80,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "105660.00",
+   "date": "2025-06-03",
+   "flags": [],
+   "invoice_no": "PB/0081",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "587",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "105660.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 82
+   },
+   "printed": {
+    "amount": "1,05,660.00",
+    "date": "03-06-2025",
+    "invoice_no": "PB/0081",
+    "lines[0].qty": "587",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,05,660.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0081",
+   "seq": 81,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "41393.00",
+   "date": "2025-06-03",
+   "flags": [],
+   "invoice_no": "PB/0082",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3124",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "41393.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 83
+   },
+   "printed": {
+    "amount": "41,393.00",
+    "date": "03-06-2025",
+    "invoice_no": "PB/0082",
+    "lines[0].qty": "3124",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "41,393.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0082",
+   "seq": 82,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "180000.00",
+   "date": "2025-06-03",
+   "flags": [],
+   "invoice_no": "PB/0083",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "40",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "180000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 84
+   },
+   "printed": {
+    "amount": "1,80,000.00",
+    "date": "03-06-2025",
+    "invoice_no": "PB/0083",
+    "lines[0].qty": "40",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,80,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0083",
+   "seq": 83,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "128520.00",
+   "date": "2025-07-03",
+   "flags": [],
+   "invoice_no": "PB/0084",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "714",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "128520.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 85
+   },
+   "printed": {
+    "amount": "1,28,520.00",
+    "date": "03-07-2025",
+    "invoice_no": "PB/0084",
+    "lines[0].qty": "714",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,28,520.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0084",
+   "seq": 84,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "50853.50",
+   "date": "2025-07-03",
+   "flags": [],
+   "invoice_no": "PB/0085",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3838",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "50853.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 86
+   },
+   "printed": {
+    "amount": "50,853.50",
+    "date": "03-07-2025",
+    "invoice_no": "PB/0085",
+    "lines[0].qty": "3838",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "50,853.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0085",
+   "seq": 85,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "99000.00",
+   "date": "2025-07-03",
+   "flags": [],
+   "invoice_no": "PB/0086",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "22",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "99000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 87
+   },
+   "printed": {
+    "amount": "99,000.00",
+    "date": "03-07-2025",
+    "invoice_no": "PB/0086",
+    "lines[0].qty": "22",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "99,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0086",
+   "seq": 86,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "148140.00",
+   "date": "2025-08-03",
+   "flags": [],
+   "invoice_no": "PB/0087",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "823",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "148140.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 88
+   },
+   "printed": {
+    "amount": "1,48,140.00",
+    "date": "03-08-2025",
+    "invoice_no": "PB/0087",
+    "lines[0].qty": "823",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,48,140.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0087",
+   "seq": 87,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "47885.50",
+   "date": "2025-08-03",
+   "flags": [],
+   "invoice_no": "PB/0088",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3614",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "47885.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 89
+   },
+   "printed": {
+    "amount": "47,885.50",
+    "date": "03-08-2025",
+    "invoice_no": "PB/0088",
+    "lines[0].qty": "3614",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "47,885.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0088",
+   "seq": 88,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "229500.00",
+   "date": "2025-08-03",
+   "flags": [],
+   "invoice_no": "PB/0089",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "51",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "229500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 90
+   },
+   "printed": {
+    "amount": "2,29,500.00",
+    "date": "03-08-2025",
+    "invoice_no": "PB/0089",
+    "lines[0].qty": "51",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,29,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0089",
+   "seq": 89,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "86400.00",
+   "date": "2025-09-03",
+   "flags": [],
+   "invoice_no": "PB/0090",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "480",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "86400.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 91
+   },
+   "printed": {
+    "amount": "86,400.00",
+    "date": "03-09-2025",
+    "invoice_no": "PB/0090",
+    "lines[0].qty": "480",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "86,400.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0090",
+   "seq": 90,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "30779.75",
+   "date": "2025-09-03",
+   "flags": [],
+   "invoice_no": "PB/0091",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2323",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "30779.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 92
+   },
+   "printed": {
+    "amount": "30,779.75",
+    "date": "03-09-2025",
+    "invoice_no": "PB/0091",
+    "lines[0].qty": "2323",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "30,779.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0091",
+   "seq": 91,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "198000.00",
+   "date": "2025-09-03",
+   "flags": [],
+   "invoice_no": "PB/0092",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "44",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "198000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 93
+   },
+   "printed": {
+    "amount": "1,98,000.00",
+    "date": "03-09-2025",
+    "invoice_no": "PB/0092",
+    "lines[0].qty": "44",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,98,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0092",
+   "seq": 92,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "-13500.00",
+   "date": "2025-09-20",
+   "flags": [],
+   "invoice_no": "PB/0093",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "-3",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "-13500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 94
+   },
+   "printed": {
+    "amount": "-13,500.00",
+    "date": "20-09-2025",
+    "invoice_no": "PB/0093",
+    "lines[0].qty": "-3",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "-13,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0093",
+   "seq": 93,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "140220.00",
+   "date": "2025-10-03",
+   "flags": [],
+   "invoice_no": "PB/0094",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "779",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "140220.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 95
+   },
+   "printed": {
+    "amount": "1,40,220.00",
+    "date": "03-10-2025",
+    "invoice_no": "PB/0094",
+    "lines[0].qty": "779",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,40,220.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0094",
+   "seq": 94,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "36676.00",
+   "date": "2025-10-03",
+   "flags": [],
+   "invoice_no": "PB/0095",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2768",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "36676.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 96
+   },
+   "printed": {
+    "amount": "36,676.00",
+    "date": "03-10-2025",
+    "invoice_no": "PB/0095",
+    "lines[0].qty": "2768",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "36,676.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0095",
+   "seq": 95,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "130500.00",
+   "date": "2025-10-03",
+   "flags": [],
+   "invoice_no": "PB/0096",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "29",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "130500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 97
+   },
+   "printed": {
+    "amount": "1,30,500.00",
+    "date": "03-10-2025",
+    "invoice_no": "PB/0096",
+    "lines[0].qty": "29",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,30,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0096",
+   "seq": 96,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "149220.00",
+   "date": "2025-11-03",
+   "flags": [],
+   "invoice_no": "PB/0097",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "829",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "149220.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 98
+   },
+   "printed": {
+    "amount": "1,49,220.00",
+    "date": "03-11-2025",
+    "invoice_no": "PB/0097",
+    "lines[0].qty": "829",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,49,220.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0097",
+   "seq": 97,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "49608.00",
+   "date": "2025-11-03",
+   "flags": [],
+   "invoice_no": "PB/0098",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "3744",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "49608.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 99
+   },
+   "printed": {
+    "amount": "49,608.00",
+    "date": "03-11-2025",
+    "invoice_no": "PB/0098",
+    "lines[0].qty": "3744",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "49,608.00",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0098",
+   "seq": 98,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "162000.00",
+   "date": "2025-11-03",
+   "flags": [],
+   "invoice_no": "PB/0099",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "36",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "162000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 100
+   },
+   "printed": {
+    "amount": "1,62,000.00",
+    "date": "03-11-2025",
+    "invoice_no": "PB/0099",
+    "lines[0].qty": "36",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,62,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0099",
+   "seq": 99,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "138420.00",
+   "date": "2025-12-03",
+   "flags": [],
+   "invoice_no": "PB/0100",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "769",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "138420.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 101
+   },
+   "printed": {
+    "amount": "1,38,420.00",
+    "date": "03-12-2025",
+    "invoice_no": "PB/0100",
+    "lines[0].qty": "769",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,38,420.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0100",
+   "seq": 100,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "72040.25",
+   "date": "2025-12-03",
+   "flags": [],
+   "invoice_no": "PB/0101",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5437",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "72040.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 102
+   },
+   "printed": {
+    "amount": "72,040.25",
+    "date": "03-12-2025",
+    "invoice_no": "PB/0101",
+    "lines[0].qty": "5437",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "72,040.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0101",
+   "seq": 101,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "243000.00",
+   "date": "2025-12-03",
+   "flags": [],
+   "invoice_no": "PB/0102",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "54",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "243000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 103
+   },
+   "printed": {
+    "amount": "2,43,000.00",
+    "date": "03-12-2025",
+    "invoice_no": "PB/0102",
+    "lines[0].qty": "54",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,43,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0102",
+   "seq": 102,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "89100.00",
+   "date": "2026-01-03",
+   "flags": [],
+   "invoice_no": "PB/0103",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "495",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "89100.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 104
+   },
+   "printed": {
+    "amount": "89,100.00",
+    "date": "03-01-2026",
+    "invoice_no": "PB/0103",
+    "lines[0].qty": "495",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "89,100.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0103",
+   "seq": 103,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "71152.50",
+   "date": "2026-01-03",
+   "flags": [],
+   "invoice_no": "PB/0104",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5370",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "71152.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 105
+   },
+   "printed": {
+    "amount": "71,152.50",
+    "date": "03-01-2026",
+    "invoice_no": "PB/0104",
+    "lines[0].qty": "5370",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "71,152.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0104",
+   "seq": 104,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "94500.00",
+   "date": "2026-01-03",
+   "flags": [],
+   "invoice_no": "PB/0105",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "21",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "94500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 106
+   },
+   "printed": {
+    "amount": "94,500.00",
+    "date": "03-01-2026",
+    "invoice_no": "PB/0105",
+    "lines[0].qty": "21",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "94,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0105",
+   "seq": 105,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "140760.00",
+   "date": "2026-02-03",
+   "flags": [],
+   "invoice_no": "PB/0106",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "782",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "140760.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 107
+   },
+   "printed": {
+    "amount": "1,40,760.00",
+    "date": "03-02-2026",
+    "invoice_no": "PB/0106",
+    "lines[0].qty": "782",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,40,760.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0106",
+   "seq": 106,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "56908.75",
+   "date": "2026-02-03",
+   "flags": [],
+   "invoice_no": "PB/0107",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "4295",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "56908.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 108
+   },
+   "printed": {
+    "amount": "56,908.75",
+    "date": "03-02-2026",
+    "invoice_no": "PB/0107",
+    "lines[0].qty": "4295",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "56,908.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0107",
+   "seq": 107,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "121500.00",
+   "date": "2026-02-03",
+   "flags": [],
+   "invoice_no": "PB/0108",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "27",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "121500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 109
+   },
+   "printed": {
+    "amount": "1,21,500.00",
+    "date": "03-02-2026",
+    "invoice_no": "PB/0108",
+    "lines[0].qty": "27",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,21,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0108",
+   "seq": 108,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "97200.00",
+   "date": "2026-03-03",
+   "flags": [],
+   "invoice_no": "PB/0109",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "540",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "97200.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 110
+   },
+   "printed": {
+    "amount": "97,200.00",
+    "date": "03-03-2026",
+    "invoice_no": "PB/0109",
+    "lines[0].qty": "540",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "97,200.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0109",
+   "seq": 109,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "77472.75",
+   "date": "2026-03-03",
+   "flags": [],
+   "invoice_no": "PB/0110",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5847",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "77472.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 111
+   },
+   "printed": {
+    "amount": "77,472.75",
+    "date": "03-03-2026",
+    "invoice_no": "PB/0110",
+    "lines[0].qty": "5847",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "77,472.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0110",
+   "seq": 110,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "256500.00",
+   "date": "2026-03-03",
+   "flags": [],
+   "invoice_no": "PB/0111",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "57",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "256500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 112
+   },
+   "printed": {
+    "amount": "2,56,500.00",
+    "date": "03-03-2026",
+    "invoice_no": "PB/0111",
+    "lines[0].qty": "57",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,56,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0111",
+   "seq": 111,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "99180.00",
+   "date": "2026-04-03",
+   "flags": [],
+   "invoice_no": "PB/0112",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "551",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "99180.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 113
+   },
+   "printed": {
+    "amount": "99,180.00",
+    "date": "03-04-2026",
+    "invoice_no": "PB/0112",
+    "lines[0].qty": "551",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "99,180.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0112",
+   "seq": 112,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "27692.50",
+   "date": "2026-04-03",
+   "flags": [],
+   "invoice_no": "PB/0113",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2090",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "27692.50"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 114
+   },
+   "printed": {
+    "amount": "27,692.50",
+    "date": "03-04-2026",
+    "invoice_no": "PB/0113",
+    "lines[0].qty": "2090",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "27,692.50",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0113",
+   "seq": 113,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "171000.00",
+   "date": "2026-04-03",
+   "flags": [],
+   "invoice_no": "PB/0114",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "38",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "171000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 115
+   },
+   "printed": {
+    "amount": "1,71,000.00",
+    "date": "03-04-2026",
+    "invoice_no": "PB/0114",
+    "lines[0].qty": "38",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "1,71,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0114",
+   "seq": 114,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "112320.00",
+   "date": "2026-05-03",
+   "flags": [],
+   "invoice_no": "PB/0115",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "624",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "112320.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 116
+   },
+   "printed": {
+    "amount": "1,12,320.00",
+    "date": "03-05-2026",
+    "invoice_no": "PB/0115",
+    "lines[0].qty": "624",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "1,12,320.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0115",
+   "seq": 115,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "35152.25",
+   "date": "2026-05-03",
+   "flags": [],
+   "invoice_no": "PB/0116",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "2653",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "35152.25"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 117
+   },
+   "printed": {
+    "amount": "35,152.25",
+    "date": "03-05-2026",
+    "invoice_no": "PB/0116",
+    "lines[0].qty": "2653",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "35,152.25",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0116",
+   "seq": 116,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "252000.00",
+   "date": "2026-05-03",
+   "flags": [],
+   "invoice_no": "PB/0117",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "56",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "252000.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 118
+   },
+   "printed": {
+    "amount": "2,52,000.00",
+    "date": "03-05-2026",
+    "invoice_no": "PB/0117",
+    "lines[0].qty": "56",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,52,000.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0117",
+   "seq": 117,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "amount": "83700.00",
+   "date": "2026-06-03",
+   "flags": [],
+   "invoice_no": "PB/0118",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "465",
+     "rate": "180.00",
+     "unit": "kg",
+     "value": "83700.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 119
+   },
+   "printed": {
+    "amount": "83,700.00",
+    "date": "03-06-2026",
+    "invoice_no": "PB/0118",
+    "lines[0].qty": "465",
+    "lines[0].rate": "180.00",
+    "lines[0].value": "83,700.00",
+    "vendor": "Malabar Spices Co"
+   },
+   "record_id": "F5-R0118",
+   "seq": 118,
+   "units_from_text": null,
+   "vendor": "Malabar Spices Co"
+  },
+  {
+   "amount": "76995.75",
+   "date": "2026-06-03",
+   "flags": [],
+   "invoice_no": "PB/0119",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "5811",
+     "rate": "13.25",
+     "unit": "bag",
+     "value": "76995.75"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 120
+   },
+   "printed": {
+    "amount": "76,995.75",
+    "date": "03-06-2026",
+    "invoice_no": "PB/0119",
+    "lines[0].qty": "5811",
+    "lines[0].rate": "13.25",
+    "lines[0].value": "76,995.75",
+    "vendor": "Prime Packaging"
+   },
+   "record_id": "F5-R0119",
+   "seq": 119,
+   "units_from_text": null,
+   "vendor": "Prime Packaging"
+  },
+  {
+   "amount": "220500.00",
+   "date": "2026-06-03",
+   "flags": [],
+   "invoice_no": "PB/0120",
+   "lines": [
+    {
+     "description": "Raw material",
+     "qty": "49",
+     "rate": "4500.00",
+     "unit": "drum",
+     "value": "220500.00"
+    }
+   ],
+   "locator": {
+    "field": 9,
+    "kind": "csv",
+    "line": 121
+   },
+   "printed": {
+    "amount": "2,20,500.00",
+    "date": "03-06-2026",
+    "invoice_no": "PB/0120",
+    "lines[0].qty": "49",
+    "lines[0].rate": "4,500.00",
+    "lines[0].value": "2,20,500.00",
+    "vendor": "Shakti Chemicals Pvt Ltd"
+   },
+   "record_id": "F5-R0120",
+   "seq": 120,
+   "units_from_text": null,
+   "vendor": "Shakti Chemicals Pvt Ltd"
+  }
+ ],
+ "scale_printed": "units",
+ "schema": "pg.extraction.v1",
+ "status": "extracted"
+}

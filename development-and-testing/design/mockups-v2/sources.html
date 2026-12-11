@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Tivor Technology</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  .sx { max-width: 1240px; }
+  .sx-sec + .sx-sec { margin-top: 32px; }
+  .sx-sec > h2 { margin-bottom: 4px; }
+  .sx-sec > p.lede-s { color: var(--ink-2); margin-bottom: 16px; max-width: 80ch; }
+  .t5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .t5 .src .chip { white-space: normal; height: auto; min-height: 18px; text-align: left; }
+  .t5 .src { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); min-width: 0; }
+  .t5 .src--off { border-style: dashed; background-image: repeating-linear-gradient(135deg, var(--hatch-soft) 0 1px, transparent 1px 8px); }
+  .t5 .n { font: 600 11px/16px var(--font-mono); color: var(--ink-muted); }
+  .t5 .name { font: 700 14px/20px var(--font-sans); }
+  .t5 .ex { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .t5 .conf { margin-top: auto; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface-2); font-size: 12px; line-height: 18px; }
+  .t5 .src--off .conf { background: var(--surface); }
+  .scopes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .scopes code { font: 500 11px/16px var(--font-mono); padding: 1px 6px; border: 1px solid var(--line-mid); border-radius: 4px; background: var(--surface-2); white-space: nowrap; }
+  .ccard { display: none; }
+  .levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+  .lv { display: grid; grid-template-columns: 230px repeat(4, 92px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .lv:last-child { border-bottom: 0; }
+  .lv--head { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); background: var(--surface-sunken); border-radius: var(--r-2) var(--r-2) 0 0; }
+  .lv .c { text-align: center; }
+  .layers4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .layers4 .stat__n { font-size: 15px; line-height: 22px; font-family: var(--font-sans); font-weight: 700; }
+  .ftable td:nth-child(5) { min-width: 260px; }
+  @media (max-width: 1280px) { .t5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .lv { grid-template-columns: 200px repeat(4, 70px) minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .t5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .layers4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lv { grid-template-columns: minmax(0, 1fr) repeat(4, 44px); }
+    .lv > :last-child { grid-column: 1 / -1; }
+    .lv--head > :last-child { display: none; }
+  }
+  @media (max-width: 720px) {
+    .t5 { grid-template-columns: minmax(0, 1fr); }
+    .layers4 { grid-template-columns: minmax(0, 1fr); }
+    .ctable-wrap { display: none; }
+    .ccard { display: block; }
+    .lv { grid-template-columns: minmax(0, 1fr) repeat(4, 30px); gap: 6px; padding: 10px 12px; }
+  }
+  .scopes code { overflow-wrap: anywhere; white-space: normal; }
+  .t5 .chip { white-space: normal; height: auto; min-height: 20px; line-height: 14px; padding-top: 3px; padding-bottom: 3px; text-align: left; }
+</style>
+</head>
+<body data-page="sources">
+<div class="app"><aside id="ui-sidebar"></aside><div class="app__main"><header id="ui-topbar"></header>
+<main class="page" id="ui-main">
+<div class="sx">
+  <div class="page-head">
+    <div class="page-head__text">
+      <span class="eyebrow">Data</span>
+      <h1>Sources</h1>
+      <p>Five ways data can come in, all supported equally. A client who will not allow a books connection today can allow it later: the connector stays ready. Confidence is stated as measured, or as "not yet measured".</p>
+    </div>
+    <div class="page-head__actions"><a class="btn btn--secondary" href="new-job.html#add-data">Add data to a new job</a></div>
+  </div>
+
+  <section class="sx-sec" aria-labelledby="h-five">
+    <h2 id="h-five">The five source types</h2>
+    <p class="lede-s">Same order everywhere in the app. None is "first".</p>
+    <div class="t5" id="t5"></div>
+  </section>
+
+  <section class="sx-sec" aria-labelledby="h-conn">
+    <div class="row row--between row--wrap" style="margin-bottom:4px"><h2 id="h-conn">Connector catalog</h2>
+      <div class="tabs tabs--pill" role="tablist" aria-label="Connector filter" id="ctabs">
+        <button class="tab" role="tab" aria-selected="true" data-f="all">All</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="direct">Books</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="bankfeed">Bank feeds</button>
+      </div></div>
+    <p class="lede-s">Read-only by design. The client authorises on the provider's own page; the platform never holds their password and has no write route. Where a provider has no read-only scope (QuickBooks Online), that is said plainly. Status counts come from this workspace's clients.</p>
+    <div class="table-wrap ctable-wrap"><table class="table" id="ctable">
+      <thead><tr><th>Connector</th><th>Type</th><th>Region</th><th>Status here</th><th>Scopes requested</th><th>What it gives</th><th class="r"><span class="sr-only">Details</span></th></tr></thead>
+      <tbody></tbody></table></div>
+    <div id="ccards"></div>
+  </section>
+
+  <section class="sx-sec" aria-labelledby="h-fmt">
+    <h2 id="h-fmt">File-format support</h2>
+    <p class="lede-s">What each format is worth today. "Measured" means Tivor ran it on test files and counted exact final values; everything else says "not yet measured".</p>
+    <div class="table-wrap"><table class="table ftable" id="ftable">
+      <thead><tr><th>Format</th><th>Source type</th><th>Status</th><th>Confidence</th><th>Evidence</th><th>Twin with</th></tr></thead>
+      <tbody></tbody></table></div>
+  </section>
+
+  <section class="sx-sec" aria-labelledby="h-conf">
+    <h2 id="h-conf">How a job's confidence is decided</h2>
+    <p class="lede-s">Computed from which gate layers passed. Never a made-up percentage.</p>
+    <div class="layers4">
+      <div class="stat"><div class="stat__l">Layer 1</div><div class="stat__n">Code checks</div><div class="stat__s">Line footing, voucher sequence, date blocks, fiscal year, coverage, flags and controls.</div></div>
+      <div class="stat"><div class="stat__l">Layer 2</div><div class="stat__n">Reader A = reader B</div><div class="stat__s">Two readers on different vendors, neither sees the other. Zero tolerance on money.</div></div>
+      <div class="stat"><div class="stat__l">Layer 3</div><div class="stat__n">Twin compare</div><div class="stat__s">Two formats of the same records (PDF + XLSX) must agree. Needs a twin.</div></div>
+      <div class="stat"><div class="stat__l">Layer 4</div><div class="stat__n">Tester</div><div class="stat__s">A different-route tester with a checklist. Blocks once a finding is confirmed.</div></div>
+    </div>
+    <div class="levels" id="levels" role="table" aria-label="Confidence levels"></div>
+  </section>
+</div>
+</main></div></div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG = window.PG2, UI = window.UI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const arr = x => Array.isArray(x) ? x : String(x || '').split(/\s*[,/]\s*/).filter(Boolean);
+  const TYPES = PG.sourceTypes;
+  const T = k => TYPES.find(t => t.key === k) || { name: k };
+  const clients = PG.clients || [];
+
+  /* five types */
+  $('#t5').innerHTML = TYPES.map((t, i) =>
+    '<article class="src' + (t.key === 'scan' ? ' src--off' : '') + '"><span class="n">' + (i + 1) + ' of 5</span>' +
+    '<div style="min-height:22px">' + (t.optional ? '<span class="chip chip--input chip--sm">' + esc(t.optionalText || 'Connect when the client allows') + '</span>' : t.key === 'scan' ? UI.chip('blocked', 'Not supported yet', { sm: true }) : '') + '</div>' +
+    '<div class="name">' + esc(t.name) + '</div><div class="ex">' + esc(arr(t.examples).join(', ')) + '</div>' +
+    (arr(t.formats).length ? '<div class="scopes">' + arr(t.formats).map(f => '<code>' + esc(f) + '</code>').join('') + '</div>' : '') +
+    '<div class="conf"><span class="label" style="display:block;margin-bottom:4px">Confidence</span>' + esc(t.confidence) +
+    (t.evidence && t.evidence !== t.confidence ? '<div class="muted" style="margin-top:4px">' + esc(t.evidence) + '</div>' : '') + '</div></article>').join('');
+
+  /* connector catalog (descriptions only; status computed from PG2.clients) */
+  // Connector list, names, scopes and "gives" come from PG2.connectors; the auth notes below are explanatory text only.
+  const NOTES = {
+    qbo: { auth: 'Intuit OAuth 2.0; the client signs in on Intuit\'s own page', scopeNote: 'Honest caveat: Intuit\'s accounting scope is not read-only by itself. Tivor calls read endpoints only and its server has no write route.' },
+    xero: { auth: 'Xero OAuth 2.0; the client picks the organisation to share', scopeNote: 'Only granular .read scopes are requested. Xero requires granular scopes for apps created after 2 March 2026; the broad accounting.transactions and accounting.reports.read scopes are being retired.' },
+    netsuite: { auth: 'Token-based access with a role the client\'s admin creates', scopeNote: 'The client\'s admin gives the role view permissions only.' },
+    zoho: { auth: 'Zoho OAuth 2.0 in the client\'s data centre (India or US)', scopeNote: 'Module-level READ scopes only; no CREATE, UPDATE or DELETE scope is requested.' },
+    tally: { auth: 'A small bridge on the client\'s PC talks to Tally\'s local XML or ODBC interface', scopeNote: 'Tally has no cloud API. The bridge sends export requests only, never import or alter.' },
+    plaid: { auth: 'Plaid Link; the client signs in to their own bank', scopeNote: 'Data products only. No payment or transfer product is enabled.' },
+    aa: { auth: 'RBI Account Aggregator consent; the client approves in their AA app', scopeNote: 'Consent is read-only, time-boxed and the client can revoke it.' }
+  };
+  const CONN = (PG.connectors || []).map(c => Object.assign({ id: c.key || c.id, auth: '', scopeNote: '' }, c, NOTES[c.key || c.id] || {}));
+  // a client uses a connector if PG2 lists it, or its source label names the connector
+  const uses = (c, cl, s) => s.type === c.type && ((c.clients || []).includes(cl.id) || (s.label || '').toLowerCase().includes(c.name.toLowerCase()));
+  function who(c, st) { return clients.filter(cl => (cl.sources || []).some(s => uses(c, cl, s) && s.status === st)).map(cl => cl.name); }
+  function connStatus(c) { return { connected: who(c, 'connected').length, requested: who(c, 'requested').length, not_allowed: who(c, 'not_allowed').length }; }
+  function statusHtml(h) {
+    const out = [];
+    if (h.connected) out.push(UI.chip('pass', 'Connected · ' + h.connected));
+    if (h.requested) out.push(UI.chip('pending', 'Requested · ' + h.requested));
+    if (h.not_allowed) out.push(UI.chip('not_allowed', 'Not allowed yet · ' + h.not_allowed));
+    if (!out.length) out.push(UI.chip('na', 'Ready, not in use'));
+    return '<div class="row row--8 row--wrap">' + out.join('') + '</div>';
+  }
+  let cf = 'all';
+  function renderConn() {
+    const list = CONN.filter(c => cf === 'all' || c.type === cf);
+    $('#ctable tbody').innerHTML = list.map(c => '<tr><td><b>' + esc(c.name) + '</b><span class="sub">Tested by Tivor: not yet</span></td><td class="nowrap">' + esc(T(c.type).short || T(c.type).name) + '</td><td class="nowrap">' + esc(c.region) + '</td>' +
+      '<td>' + statusHtml(connStatus(c)) + '</td><td><div class="scopes">' + c.scopes.map(s => '<code>' + esc(s) + '</code>').join('') + '</div></td>' +
+      '<td class="small" style="min-width:180px">' + esc(c.gives) + '</td><td class="r w-min"><button class="btn btn--sm btn--secondary" type="button" data-c="' + esc(c.id) + '">Details</button></td></tr>').join('');
+    $('#ccards').innerHTML = list.map(c => '<div class="card ccard" style="margin-bottom:8px"><div class="card__body">' +
+      '<div class="row row--between row--top"><div><b>' + esc(c.name) + '</b><div class="small muted">' + esc(T(c.type).name) + ' · ' + esc(c.region) + '</div></div>' +
+      '<button class="btn btn--sm btn--secondary" type="button" data-c="' + esc(c.id) + '">Details</button></div>' +
+      '<div style="margin-top:8px">' + statusHtml(connStatus(c)) + '</div><div class="small" style="margin-top:8px">' + esc(c.gives) + '</div></div></div>').join('');
+  }
+  $('#ctabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    cf = b.dataset.f; document.querySelectorAll('#ctabs .tab').forEach(x => x.setAttribute('aria-selected', String(x === b))); renderConn();
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    const c = CONN.find(x => x.id === b.dataset.c), t = T(c.type), h = connStatus(c);
+    UI.drawer('<div class="drawer__head"><div><div class="eyebrow">' + esc(t.name) + ' · ' + esc(c.region) + '</div><h2 class="drawer__title">' + esc(c.name) + '</h2></div>' +
+      '<button class="btn btn--ghost btn--icon" type="button" data-close aria-label="Close">✕</button></div>' +
+      '<div class="drawer__body">' +
+      '<div class="drawer__sec"><span class="label">Status in this workspace</span>' + statusHtml(h) +
+      (['connected', 'requested', 'not_allowed'].map(s => who(c, s).length ? '<div class="small" style="margin-top:6px"><b>' + ({ connected: 'Connected', requested: 'Requested', not_allowed: 'Not allowed yet' })[s] + ':</b> ' + esc(who(c, s).join(', ')) + '</div>' : '').join('')) + '</div>' +
+      (c.auth ? '<div class="drawer__sec"><span class="label">How the client authorises</span><p>' + esc(c.auth) + '.</p></div>' : '') +
+      '<div class="drawer__sec"><span class="label">Scopes</span><div class="scopes">' + c.scopes.map(s => '<code>' + esc(s) + '</code>').join('') + '</div>' + (c.scopeNote ? '<p class="small" style="margin-top:8px">' + esc(c.scopeNote) + '</p>' : '') + '</div>' +
+      '<div class="drawer__sec"><span class="label">What it gives</span><p>' + esc(c.gives) + '</p></div>' +
+      '<div class="drawer__sec"><span class="label">Confidence</span><div class="note">' + esc(t.confidence) + '</div></div>' +
+      '<div class="drawer__sec"><span class="label">If the client says no</span><p>Nothing breaks. Ask for native exports and documents with the two-format checklist. This connector stays ready for when they allow it.</p></div></div>' +
+      '<div class="drawer__foot"><button class="btn btn--primary" type="button" data-req="' + esc(c.id) + '">Request access from a client</button></div>');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-req]')) { UI.toast('Pick the client in New job → Add data. The client gets a link and signs in on the provider\'s page.'); }
+  });
+
+  /* file formats: type-level text comes from PG2.sourceTypes; per-format notes match the contract evidence */
+  const tx = k => T(k);
+  const FMT = PG.formats || [
+    { f: 'CSV', type: 'export', status: 'pass', st: 'Supported', conf: 'High expected', ev: 'Not yet measured by Tivor. Structured rows; a saved recipe maps the columns.', twin: 'PDF of the same report or statement' },
+    { f: 'XLSX', type: 'export', status: 'pass', st: 'Supported', conf: 'High, measured', ev: '100% of final values exact on 12 Excel files across three tests.', twin: 'PDF of the same report' },
+    { f: 'XML', type: 'export', status: 'pass', st: 'Supported', conf: 'High expected', ev: 'Not yet measured by Tivor (for example Tally XML exports).', twin: 'Tally PDF' },
+    { f: 'OFX', type: 'export', status: 'pass', st: 'Supported', conf: 'High expected', ev: 'Not yet measured by Tivor. Bank-standard structure.', twin: 'Statement PDF' },
+    { f: 'PDF (text layer)', type: 'document', status: 'pass', st: 'Supported', conf: 'High with the 4-layer gate', ev: tx('document').evidence || tx('document').confidence, twin: 'XLSX, CSV or OFX of the same records' },
+    { f: 'DOCX', type: 'document', status: 'pass', st: 'Supported', conf: 'High with the 4-layer gate', ev: 'Same readers and gate as PDF. Per-format split not reported separately.', twin: 'XLSX or PDF of the same report' },
+    { f: 'Scan / photo', type: 'scan', status: 'blocked', st: 'Not supported yet', conf: 'Low', ev: tx('scan').evidence || tx('scan').confidence, twin: 'Ask for a native export instead' }
+  ];
+  $('#ftable tbody').innerHTML = FMT.map(r => '<tr' + (r.type === 'scan' ? ' class="is-blocked"' : '') + '><td><b class="mono">' + esc(r.f) + '</b></td><td class="nowrap">' + esc(tx(r.type).name) + '</td>' +
+    '<td>' + UI.chip(r.status, r.st) + '</td><td class="nowrap"><b>' + esc(r.conf) + '</b></td><td class="small">' + esc(r.ev) + '</td><td class="small">' + esc(r.twin) + '</td></tr>').join('');
+
+  /* confidence levels */
+  const CL = PG.confidenceLevels || {};
+  const L = [
+    { level: 'proved_two', l: [1, 1, 1, 1] },
+    { level: 'proved_single', l: [1, 1, null, 1] },
+    { level: 'needs_review', l: ['q', 'q', 'q', 'q'] },
+    { level: 'unproven', l: 'any' },
+    { level: 'not_started', l: [null, null, null, null] }
+  ].map(x => Object.assign(x, { t: (CL[x.level] || {}).plain || '' }));
+  const raw = (k, sr) => '<span class="chip chip--' + k + '"><span class="sr-only">' + sr + '</span></span>';
+  const cell = v => '<span class="c">' + (v === 1 ? raw('pass', 'passed') : v === 'q' ? raw('input', 'may have an open item') : raw('na', 'not applicable')) + '</span>';
+  const cells = x => x.l === 'any'
+    ? '<span class="c" style="grid-column:span 4">' + UI.chip('fail', 'Any layer, 3 tries') + '</span>'
+    : x.l.map(cell).join('');
+  $('#levels').innerHTML = '<div class="lv lv--head" role="row"><span>Level</span><span class="c">Code</span><span class="c">A = B</span><span class="c">Twin</span><span class="c">Tester</span><span>Meaning</span></div>' +
+    L.map(x => '<div class="lv" role="row"><span>' + UI.confidence(x.level) + '</span>' + cells(x) + '<span class="small">' + esc(x.t) + '</span></div>').join('') +
+    '<div class="lv small muted" style="display:block">' + UI.chip('pass', 'passed') + ' &nbsp; ' + UI.chip('input', 'open item possible') + ' &nbsp; ' + UI.chip('na', 'not applicable or not run') + '</div>';
+
+  renderConn();
+});
+</script>
+</body>
+</html>

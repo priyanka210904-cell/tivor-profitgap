@@ -1,0 +1,2693 @@
+{
+  "baseline_failures": {},
+  "baseline_crosscheck_failures": {},
+  "docs": {
+    "ap_ledger_coastal_packaging_2023.docx": {
+      "doc_type": "account_ledger",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_movements_eq_closing": 40,
+            "agree:only_b": 40,
+            "sum_debit_eq_printed": 20,
+            "sum_credit_eq_printed": 20
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_movements_eq_closing": 40,
+            "agree:only_a": 40,
+            "sum_credit_eq_printed": 20,
+            "sum_debit_eq_printed": 20
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_movements_eq_closing": 40,
+            "agree:only_a,only_b": 40,
+            "sum_credit_eq_printed": 28,
+            "sum_debit_eq_printed": 12
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_movements_eq_closing": 40,
+            "sum_credit_eq_printed": 40,
+            "sum_debit_eq_printed": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                42,
+                17
+              ],
+              "field": [
+                "debit_cents",
+                null
+              ],
+              "before": [
+                166314,
+                395000
+              ],
+              "after": [
+                395000,
+                166314
+              ],
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                26,
+                5
+              ],
+              "field": [
+                "debit_cents",
+                null
+              ],
+              "before": [
+                200000,
+                330000
+              ],
+              "after": [
+                330000,
+                200000
+              ],
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                33,
+                15
+              ],
+              "field": [
+                "debit_cents",
+                null
+              ],
+              "before": [
+                205000,
+                525835
+              ],
+              "after": [
+                525835,
+                205000
+              ],
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                40
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-11-20",
+              "after": "2023-11-22",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                16
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-05-23",
+              "after": "2023-05-25",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                40
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-11-20",
+              "after": "2023-11-18",
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M7": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "opening_movements_eq_closing": 20,
+            "sum_credit_eq_printed": 12,
+            "sum_debit_eq_printed": 8
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                28,
+                36
+              ],
+              "field": [
+                "credit_cents",
+                null
+              ],
+              "before": [
+                302875,
+                447725
+              ],
+              "after": [
+                307616,
+                442984
+              ],
+              "x_cents": 4741,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                41,
+                0
+              ],
+              "field": [
+                "credit_cents",
+                null
+              ],
+              "before": [
+                452825,
+                317300
+              ],
+              "after": [
+                456595,
+                313530
+              ],
+              "x_cents": 3770,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                36,
+                9
+              ],
+              "field": [
+                "credit_cents",
+                null
+              ],
+              "before": [
+                447725,
+                454300
+              ],
+              "after": [
+                448898,
+                453127
+              ],
+              "x_cents": 1173,
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_movements_eq_closing": 40,
+            "agree:only_a,only_b": 40,
+            "sum_credit_eq_printed": 23,
+            "sum_debit_eq_printed": 17
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                17
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "To Payment - ACH Summit Natl Bk",
+              "after": "By Purchase - Shipping labels 4x6",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                30
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "By Purchase - Gift boxes 6-jar",
+              "after": "By Purchase - Pallet corner boards",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                20
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "By Purchase - Kraft tape 3in",
+              "after": "By Purchase - Shipping labels 4x6",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "balance_sheet_2023.pdf": {
+      "doc_type": "balance_sheet",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_b": 40,
+            "bs_vs_gl_ending": 37,
+            "section_assets": 23,
+            "section_liabilities": 10,
+            "section_equity": 7,
+            "bs_net_income_vs_gl": 3
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a": 40,
+            "section_assets": 18,
+            "section_equity": 14,
+            "section_liabilities": 8
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "bs_vs_gl_ending": 39,
+            "section_assets": 19,
+            "section_liabilities": 11,
+            "section_equity": 10,
+            "bs_net_income_vs_gl": 1
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "bs_vs_gl_ending": 37,
+            "section_assets": 24,
+            "section_equity": 8,
+            "section_liabilities": 8,
+            "bs_net_income_vs_gl": 3
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "bs_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40,
+            "bs_net_income_vs_gl": 10,
+            "bs_net_income_vs_pl": 10
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40,
+            "section_equity": 30,
+            "section_assets": 30,
+            "bs_vs_gl_ending": 29,
+            "section_liabilities": 20
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "liabilities_plus_equity_eq_total": 30,
+            "assets_eq_liabilities_and_equity": 21,
+            "section_equity": 11,
+            "section_assets": 10,
+            "section_liabilities": 8
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "bs_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40,
+            "bs_net_income_vs_gl": 7,
+            "bs_net_income_vs_pl": 7
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "bs_vs_gl_ending": 39,
+            "section_assets": 24,
+            "section_equity": 8,
+            "section_liabilities": 8,
+            "bs_net_income_vs_gl": 1
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                6
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "2000 Accounts Payable (A/P)",
+              "after": "2000 Misc Accounts Payable (A/P)",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                0
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "1000 Checking",
+              "after": "1000 Misc Checking",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                4
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "1500 Equipment",
+              "after": "1500 Misc Equipment",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "credit_union_statement_feb2024.docx": {
+      "doc_type": "bank_statement",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "agree:only_b": 40,
+            "row_balance_chain": 39
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "row_balance_chain": 40,
+            "agree:only_a": 40,
+            "check_numbers_unique": 5
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                5
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-02-05",
+              "after": "2024-02-09",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                12
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-02-12",
+              "after": "2024-02-09",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                3
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-02-02",
+              "after": "2024-02-01",
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M7": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "agree:control_diffs": 40,
+            "row_balance_chain": 22
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "opening_plus_sum_eq_closing": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                2
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "ACH CREDIT HARBOR FISH MARKET LLC PAYMENT",
+              "after": "FEE MONTHLY SERVICE CHARGE",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                11
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "ACH DEBIT COASTAL PACKAGING CO",
+              "after": "DIVIDEND SHARE DRAFT DIVIDEND",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                32
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "ACH DEBIT MERIDIAN CARD PAYMENT",
+              "after": "ACH DEBIT MAINE BRINE & SPICE",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "meridian_card_statement_may2024.pdf": {
+      "doc_type": "credit_card_statement",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "previous_plus_sum_eq_new": 40,
+            "agree:only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "previous_plus_sum_eq_new": 40,
+            "agree:only_a": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "previous_plus_sum_eq_new": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "previous_plus_sum_eq_new": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                19,
+                6
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                18435,
+                2608
+              ],
+              "after": [
+                2608,
+                18435
+              ],
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                1,
+                0
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -100000,
+                -321580
+              ],
+              "after": [
+                -321580,
+                -100000
+              ],
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                1,
+                0
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -100000,
+                -321580
+              ],
+              "after": [
+                -321580,
+                -100000
+              ],
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                27
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-05-09",
+              "after": "2024-05-07",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                2
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-04-23",
+              "after": "2024-04-27",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                28
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2024-05-09",
+              "after": "2024-05-07",
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "group_totals": 27,
+            "previous_plus_sum_eq_new": 13
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                22,
+                2
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                8296,
+                5288
+              ],
+              "after": [
+                11582,
+                2002
+              ],
+              "x_cents": 3286,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                1,
+                0
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -100000,
+                -321580
+              ],
+              "after": [
+                -99602,
+                -321978
+              ],
+              "x_cents": 398,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                1,
+                0
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -100000,
+                -321580
+              ],
+              "after": [
+                -99791,
+                -321789
+              ],
+              "x_cents": 209,
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "previous_plus_sum_eq_new": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                35
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+              "after": "PINE TREE TOLLWAY EZPASS ME",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                36
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "QUICKPRINT GRAPHICS PORTLAND ME",
+              "after": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                16
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "TRADESHOW EXPO BOOTH SVCS BOSTON MA",
+              "after": "CASCO FUEL STOP #118 SCARBOROUGH ME",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "pacific_business_checking_apr2024.pdf": {
+      "doc_type": "bank_statement",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "row_balance_chain": 40,
+            "agree:only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "row_balance_chain": 40,
+            "agree:only_a": 40,
+            "check_numbers_unique": 4
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.95,
+          "L3": 0.95,
+          "L4": 1.0,
+          "fired": {
+            "daily_balances_chain": 38,
+            "row_balance_chain": 38,
+            "agree:only_a,only_b": 38,
+            "agree:field_diffs": 2
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                31,
+                37
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -855968,
+                -19242
+              ],
+              "after": [
+                -19242,
+                -855968
+              ],
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                31,
+                36
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -855968,
+                -45545
+              ],
+              "after": [
+                -45545,
+                -855968
+              ],
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "daily_balances_chain": 38,
+            "daily_balance_dates_cover_records": 14
+          },
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.2,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "daily_balances_chain": 33,
+            "last_daily_balance_eq_closing": 6,
+            "group_totals": 4,
+            "opening_plus_sum_eq_closing": 4,
+            "row_balance_chain": 1
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.95,
+          "L3": 0.95,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "daily_balances_chain": 38,
+            "row_balance_chain": 38
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                87,
+                92
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -39894,
+                -33935
+              ],
+              "after": [
+                -38601,
+                -35228
+              ],
+              "x_cents": 1293,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                99,
+                100
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -241959,
+                -123510
+              ],
+              "after": [
+                -237838,
+                -127631
+              ],
+              "x_cents": 4121,
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "row_balance_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                69
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Purchase authorized on 04/16 Pemaquid Farms Produ Bristol ME S427976578178697 Card 2291",
+              "after": "Check",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                94
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Mobile Deposit : Ref Number :418228777236",
+              "after": "Mobile Deposit : Ref Number :418292432149",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                24
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Check",
+              "after": "Monthly Service Fee",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "profit_and_loss_by_month_2023.xlsx": {
+      "doc_type": "profit_and_loss",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "net_income_per_period": 40,
+            "net_income_total": 40,
+            "section_totals": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "net_income_per_period": 40,
+            "net_income_total": 40,
+            "section_totals": 40,
+            "agree:only_a": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "leaf_periods_sum_to_total": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_a,only_b": 40,
+            "net_income_per_period": 38,
+            "net_income_total": 2,
+            "section_totals": 2
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "leaf_periods_sum_to_total": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_a,only_b": 40,
+            "net_income_per_period": 37,
+            "net_income_total": 3,
+            "section_totals": 3
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "leaf_periods_sum_to_total": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "section_totals": 40,
+            "agree:field_diffs": 40,
+            "net_income_per_period": 14,
+            "net_income_total": 14,
+            "pl_vs_gl_by_month": 14
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "net_income_per_period": 31,
+            "section_totals": 7,
+            "net_income_total": 2,
+            "bs_net_income_vs_pl": 2
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "leaf_periods_sum_to_total": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "leaf_periods_sum_to_total": 40,
+            "pl_vs_gl_by_month": 40,
+            "agree:only_a,only_b": 40,
+            "net_income_per_period": 38,
+            "net_income_total": 2,
+            "section_totals": 2
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                5
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "6120 Wages",
+              "after": "6120 Misc Wages",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                9
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "7000 Interest Expense",
+              "after": "7000 Misc Interest Expense",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                7
+              ],
+              "field": [
+                "label",
+                null
+              ],
+              "before": "6310 Electric",
+              "after": "6310 Misc Electric",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "qb_general_ledger_2023.xlsx": {
+      "doc_type": "general_ledger",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "grand_total": 40,
+            "running_balance_chain": 40,
+            "agree:only_b": 40,
+            "pl_vs_gl_by_month": 9
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "grand_total": 40,
+            "running_balance_chain": 40,
+            "agree:only_a": 40,
+            "pl_vs_gl_by_month": 12
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "grand_total": 40,
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 16
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "grand_total": 40,
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 9
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 25,
+            "sales_vs_gl_invoices": 4
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.225,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "sales_vs_gl_dates": 6,
+            "pl_vs_gl_by_month": 4
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                114
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-07-29",
+              "after": "2023-07-26",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                217
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-02-08",
+              "after": "2023-02-12",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                495
+              ],
+              "field": [
+                "date",
+                null
+              ],
+              "before": "2023-08-15",
+              "after": "2023-08-13",
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 25,
+            "sales_vs_gl_invoices": 9
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "account_beginning_plus_sum_eq_ending": 22,
+            "account_totals": 17,
+            "tb_vs_gl_ending": 14,
+            "bs_vs_gl_ending": 9,
+            "bs_net_income_vs_gl": 5
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 21,
+            "sales_vs_gl_invoices": 5
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "account_beginning_plus_sum_eq_ending": 40,
+            "account_totals": 40,
+            "grand_total": 40,
+            "running_balance_chain": 40,
+            "agree:only_a,only_b": 40,
+            "pl_vs_gl_by_month": 8
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                291
+              ],
+              "field": [
+                "name",
+                null
+              ],
+              "before": "Falmouth Farm Stand",
+              "after": "Eastern Prom Provisions",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                611
+              ],
+              "field": [
+                "name",
+                null
+              ],
+              "before": "ADP",
+              "after": "Back Cove Kitchen",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                450
+              ],
+              "field": [
+                "memo",
+                null
+              ],
+              "before": "PO 4551",
+              "after": "Inv 1021",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "sales_register_2023.xlsx": {
+      "doc_type": "sales_register",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "grand_total_vs_records": 40,
+            "months_sum_to_records": 40,
+            "period_totals": 40,
+            "sales_vs_gl_invoices": 40,
+            "sales_vs_gl_total": 40,
+            "agree:only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "grand_total_vs_records": 40,
+            "invoice_numbers_unique": 40,
+            "months_sum_to_records": 40,
+            "period_totals": 40,
+            "sales_vs_gl_invoices": 40,
+            "sales_vs_gl_total": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "grand_total_vs_records": 40,
+            "months_sum_to_records": 40,
+            "period_totals": 40,
+            "sales_vs_gl_invoices": 40,
+            "sales_vs_gl_total": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "grand_total_vs_records": 40,
+            "months_sum_to_records": 40,
+            "period_totals": 40,
+            "sales_vs_gl_invoices": 40,
+            "sales_vs_gl_total": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "sales_vs_gl_invoices": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.125,
+          "L2": 0.125,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "sales_vs_gl_dates": 40,
+            "agree:only_a,only_b": 40,
+            "period_totals": 5
+          },
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "months_sum_to_records": 38,
+            "period_totals": 38,
+            "grand_total_vs_records": 2
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "sales_vs_gl_invoices": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "grand_total_vs_records": 40,
+            "months_sum_to_records": 40,
+            "period_totals": 40,
+            "sales_vs_gl_invoices": 40,
+            "sales_vs_gl_total": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                40
+              ],
+              "field": [
+                "customer",
+                null
+              ],
+              "before": "Pine State Catering",
+              "after": "Eastern Prom Provisions",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                41
+              ],
+              "field": [
+                "customer",
+                null
+              ],
+              "before": "Munjoy Hill Deli",
+              "after": "Old Port Oyster House",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                30
+              ],
+              "field": [
+                "customer",
+                null
+              ],
+              "before": "Old Port Oyster House",
+              "after": "Deering Oaks Cafe",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "summit_checking_statement_dec2023.pdf": {
+      "doc_type": "bank_statement",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "agree:only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "agree:only_a": 40,
+            "check_numbers_unique": 7
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.975,
+          "L3": 0.975,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "daily_balances_chain": 39
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                29,
+                30
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -259440,
+                -68159
+              ],
+              "after": [
+                -68159,
+                -259440
+              ],
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M6": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "daily_balances_chain": 38,
+            "daily_balance_dates_cover_records": 22
+          },
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.175,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:control_diffs": 40,
+            "daily_balances_chain": 34,
+            "last_daily_balance_eq_closing": 6,
+            "opening_plus_sum_eq_closing": 4,
+            "group_totals": 3
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.95,
+          "L3": 0.95,
+          "L4": 1.0,
+          "fired": {
+            "agree:only_a,only_b": 40,
+            "daily_balances_chain": 38
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                37,
+                34
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                -60467,
+                -96640
+              ],
+              "after": [
+                -57586,
+                -99521
+              ],
+              "x_cents": 2881,
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                16,
+                17
+              ],
+              "field": [
+                "amount_cents",
+                null
+              ],
+              "before": [
+                96097,
+                418728
+              ],
+              "after": [
+                97315,
+                417510
+              ],
+              "x_cents": 1218,
+              "only_caught_by": "L4"
+            }
+          ]
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "group_totals": 40,
+            "opening_plus_sum_eq_closing": 40,
+            "daily_balances_chain": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                28
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Orig CO Name:Granite State Market LLC Orig ID:2026441190 Desc Date:240116 CO Entry Descr:Ach Pmt Sec:CCD Trace#:225749223476515 Eed:240116 Ind ID:Inv23644 Ind Name:Harbor and Pine Provisi Trn: 9223476515Tc",
+              "after": "Card Purchase 12/16 Home Depot #2402 Portland ME Card 4417",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                14
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Orig CO Name:Casco Bay Grocers Coop Orig ID:1010923311 Desc Date:240102 CO Entry Descr:Ach Pmt Sec:CCD Trace#:043628823522342 Eed:240102 Ind ID:Inv23984 Ind Name:Harbor and Pine Provisi Trn: 8823522342Tc",
+              "after": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240109 CO Entry Descr:Sq240109Sec:CCD Trace#:512291169251740 Eed:240110 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 1169251740Tc",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                47
+              ],
+              "field": [
+                "description",
+                null
+              ],
+              "before": "Card Purchase 12/15 Usps PO 2246800101 Portland ME Card 4417",
+              "after": "Orig CO Name:Square Inc Orig ID:9424300002 Desc Date:240104 CO Entry Descr:Sq240104Sec:CCD Trace#:930377942100644 Eed:240105 Ind ID:L2Q9Xk7Rr04Hb Ind Name:Harbor & Pine Provisions Trn: 7942100644Tc",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    },
+    "trial_balance_2023.xlsx": {
+      "doc_type": "trial_balance",
+      "mutations": {
+        "M1": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "debits_eq_credits": 40,
+            "tb_vs_gl_ending": 40,
+            "agree:only_b": 40,
+            "sum_debit_eq_printed": 28,
+            "sum_credit_eq_printed": 12
+          },
+          "examples_missed_by_code": []
+        },
+        "M2": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "codes_unique": 40,
+            "debits_eq_credits": 40,
+            "agree:only_a": 40,
+            "sum_debit_eq_printed": 29,
+            "sum_credit_eq_printed": 11
+          },
+          "examples_missed_by_code": []
+        },
+        "M3": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "debits_eq_credits": 40,
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40,
+            "sum_debit_eq_printed": 27,
+            "sum_credit_eq_printed": 13
+          },
+          "examples_missed_by_code": []
+        },
+        "M4": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "debits_eq_credits": 40,
+            "sum_credit_eq_printed": 40,
+            "sum_debit_eq_printed": 40,
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M5": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M6": {
+          "applied": 0,
+          "applicable": false,
+          "L1": null,
+          "L2": null,
+          "L3": null,
+          "L4": null,
+          "fired": {},
+          "examples_missed_by_code": []
+        },
+        "M7": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "codes_unique": 40,
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M8": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "debits_eq_credits": 40,
+            "agree:control_diffs": 40,
+            "sum_debit_eq_printed": 23,
+            "sum_credit_eq_printed": 17
+          },
+          "examples_missed_by_code": []
+        },
+        "M9": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40
+          },
+          "examples_missed_by_code": []
+        },
+        "M10": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 1.0,
+          "L2": 1.0,
+          "L3": 1.0,
+          "L4": 1.0,
+          "fired": {
+            "debits_eq_credits": 40,
+            "tb_vs_gl_ending": 40,
+            "agree:only_a,only_b": 40,
+            "sum_debit_eq_printed": 29,
+            "sum_credit_eq_printed": 11
+          },
+          "examples_missed_by_code": []
+        },
+        "M11": {
+          "applied": 40,
+          "applicable": true,
+          "L1": 0.0,
+          "L2": 0.0,
+          "L3": 0.0,
+          "L4": 1.0,
+          "fired": {
+            "agree:field_diffs": 40
+          },
+          "examples_missed_by_code": [
+            {
+              "indices": [
+                15
+              ],
+              "field": [
+                "account",
+                null
+              ],
+              "before": "Less Accumulated Depreciation on Equipment",
+              "after": "Misc Less Accumulated Depreciation on Equipment",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                18
+              ],
+              "field": [
+                "account",
+                null
+              ],
+              "before": "Line of Credit",
+              "after": "Misc Line of Credit",
+              "only_caught_by": "L4"
+            },
+            {
+              "indices": [
+                7
+              ],
+              "field": [
+                "account",
+                null
+              ],
+              "before": "Electricity",
+              "after": "Misc Electricity",
+              "only_caught_by": "L4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "M1": {
+      "description": "drop a record",
+      "applied": 400,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M2": {
+      "description": "duplicate a record",
+      "applied": 400,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M3": {
+      "description": "transpose two digits of an amount",
+      "applied": 400,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M4": {
+      "description": "flip a sign",
+      "applied": 400,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M5": {
+      "description": "swap amounts of two records (sum-preserving)",
+      "applied": 400,
+      "L1": 0.1,
+      "L2": 0.4925,
+      "L3": 0.7925,
+      "L4": 1.0
+    },
+    "M6": {
+      "description": "shift a date 1-5 days within the period",
+      "applied": 280,
+      "L1": 0.017857142857142856,
+      "L2": 0.30357142857142855,
+      "L3": 0.4607142857142857,
+      "L4": 1.0
+    },
+    "M7": {
+      "description": "move a record to another group/account",
+      "applied": 280,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M8": {
+      "description": "change a control value",
+      "applied": 400,
+      "L1": 0.8375,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M9": {
+      "description": "move x cents between two records (sum-preserving)",
+      "applied": 400,
+      "L1": 0.1,
+      "L2": 0.49,
+      "L3": 0.79,
+      "L4": 1.0
+    },
+    "M10": {
+      "description": "decimal slip x10 or /10",
+      "applied": 400,
+      "L1": 1.0,
+      "L2": 1.0,
+      "L3": 1.0,
+      "L4": 1.0
+    },
+    "M11": {
+      "description": "change a text field only",
+      "applied": 400,
+      "L1": 0.0,
+      "L2": 0.0,
+      "L3": 0.0,
+      "L4": 1.0
+    }
+  },
+  "invisible_to_all_code_layers": [
+    "M11"
+  ],
+  "invisible_even_with_agreement": [],
+  "per_doc_invisible_to_code": {
+    "ap_ledger_coastal_packaging_2023.docx": [
+      "M5",
+      "M6",
+      "M9",
+      "M11"
+    ],
+    "balance_sheet_2023.pdf": [
+      "M11"
+    ],
+    "credit_union_statement_feb2024.docx": [
+      "M6",
+      "M11"
+    ],
+    "meridian_card_statement_may2024.pdf": [
+      "M5",
+      "M6",
+      "M9",
+      "M11"
+    ],
+    "pacific_business_checking_apr2024.pdf": [
+      "M11"
+    ],
+    "profit_and_loss_by_month_2023.xlsx": [
+      "M11"
+    ],
+    "qb_general_ledger_2023.xlsx": [
+      "M11"
+    ],
+    "sales_register_2023.xlsx": [
+      "M11"
+    ],
+    "summit_checking_statement_dec2023.pdf": [
+      "M11"
+    ],
+    "trial_balance_2023.xlsx": [
+      "M11"
+    ]
+  },
+  "per_doc_partially_invisible_to_code": {
+    "ap_ledger_coastal_packaging_2023.docx": {},
+    "balance_sheet_2023.pdf": {},
+    "credit_union_statement_feb2024.docx": {},
+    "meridian_card_statement_may2024.pdf": {},
+    "pacific_business_checking_apr2024.pdf": {
+      "M5": 0.05,
+      "M9": 0.05
+    },
+    "profit_and_loss_by_month_2023.xlsx": {},
+    "qb_general_ledger_2023.xlsx": {
+      "M6": 0.775
+    },
+    "sales_register_2023.xlsx": {},
+    "summit_checking_statement_dec2023.pdf": {
+      "M5": 0.025,
+      "M9": 0.05
+    },
+    "trial_balance_2023.xlsx": {}
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Tivor Live</title>
+<meta name="description" content="Tivor Live Briefing: one calm page each morning with what changed and why, the proof, alerts and actions waiting.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the briefing</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var STATE = 'normal';
+
+  function item(it, i) {
+    var a = String(it.tag).toUpperCase() === 'A';
+    return '<article class="lv-item' + (i === 0 ? ' lv-item--top' : '') + '" id="item-' + (i + 1) + '" tabindex="-1" aria-labelledby="item-' + (i + 1) + '-h">' +
+      '<div class="lv-item__head"><span class="lv-item__n" aria-hidden="true">' + (i + 1) + '</span><div>' +
+        '<span class="lv-kind' + (it.kind === 'Needs you' || it.kind === 'Held back' ? ' lv-kind--urgent' : '') + '"><span class="lv-kind__g" aria-hidden="true">' + esc(it.glyph) + '</span>' + esc(it.kind) + '</span>' +
+        '<h2 class="lv-item__h" id="item-' + (i + 1) + '-h">' + esc(it.headline) + ' ' + LV.fig(it.fig, it.tag) + (it.figTail ? ' ' + esc(it.figTail) : '') + '</h2>' +
+      '</div></div>' +
+      '<div class="lv-item__body">' +
+        '<p>' + esc(it.why) + '</p>' +
+        (a && it.assumptions ? '<div class="lv-assume"><b>This is a forecast, not a fact. It assumes:</b><ul>' + it.assumptions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<p class="lv-next">' + esc(it.next) + '</p><p class="lv-who">Who: ' + esc(it.who) + '</p>' +
+        '<div class="lv-links"><a href="' + it.link + '">' + esc(it.linkText) + '</a></div>' +
+        '<details class="lv-fold"><summary>How we know</summary><div>' + LV.proof(it.proof) + '</div></details>' +
+        (it.extra ? '<p class="lv-extra"><span aria-hidden="true">→</span><span>' + esc(it.extra.text) + ' <a href="' + it.extra.link + '">' + esc(it.extra.linkText) + '</a></span></p>' : '') +
+      '</div></article>';
+  }
+
+  function codeOnly(it, i) {
+    return '<article class="lv-item" id="item-' + (i + 1) + '" tabindex="-1"><div class="lv-item__head"><span class="lv-item__n" aria-hidden="true">' + (i + 1) + '</span><div>' +
+      '<span class="lv-kind"><span class="lv-kind__g" aria-hidden="true">' + esc(it.glyph) + '</span>' + esc(it.kind) + '</span>' +
+      '<h2 class="lv-item__h">' + esc(it.headline) + ' ' + LV.fig(it.fig, it.tag) + (it.figTail ? ' ' + esc(it.figTail) : '') + '</h2></div></div>' +
+      '<div class="lv-item__body"><p class="lv-small lv-ink2">Fixed sentence written by code. No AI explanation while the AI helpers are paused.</p>' +
+      '<div class="lv-links"><a href="' + it.link + '">' + esc(it.linkText) + '</a></div></div></article>';
+  }
+
+  function render(d) {
+    var b = d.briefing, c = d.counts;
+    var states = '<div class="lv-quiet" role="group" aria-label="Sample states"><span>Sample states:</span><span class="lv-seg">' +
+      [['normal', 'Normal'], ['paused', 'AI helpers paused'], ['quiet', 'Nothing new']].map(function (s) {
+        return '<button type="button" data-act="state" data-state="' + s[0] + '" aria-pressed="' + (STATE === s[0]) + '">' + s[1] + '</button>';
+      }).join('') + '</span></div>';
+
+    var list;
+    if (STATE === 'quiet') {
+      list = '<div class="lv-card lv-card--sunken"><p class="lv-h3">Nothing needs you today.</p><p class="lv-ink2">Figures as of ' + esc(d.asOf) + '. We will tell you when something changes.</p></div>';
+    } else if (STATE === 'paused') {
+      list = '<div class="lv-banner"><span aria-hidden="true" class="lv-note__i">!</span><div><b>AI helpers are paused. Figures are still checked and current as of ' + esc(d.asOf) + '.</b>' +
+        '<span class="lv-small">Your AI account did not answer at 06:30. The items below use fixed sentences written by code. Your site admin has been told.</span></div></div>' +
+        '<div class="lv-cards">' + b.items.map(codeOnly).join('') + '</div>';
+    } else {
+      list = '<div class="lv-cards">' + b.items.map(item).join('') + '</div>';
+    }
+
+    return LV.head({ eyebrow: 'Briefing · ' + d.today, title: b.greeting,
+        lede: STATE === 'normal' ? esc(b.summary) : (STATE === 'paused' ? 'The checks and figures still run. Only the AI words are missing today.' : 'A quiet day.'),
+        action: STATE === 'quiet' ? LV.big('Ask a question', 'ask') : LV.big('Open what needs you', 'first') }) +
+      states +
+      '<p class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span>' + esc(b.monthNote) + ' Every figure below was worked out by code from checked records; each has its tag: ' +
+        LV.tag('V') + ' verified, ' + LV.tag('D') + ' derived, ' + LV.tag('A') + ' forecast or assumption.</span></p>' +
+      list +
+      // Chapter 16 §8.3: the "What's coming this week" card, from the forecast risk cards code raised (sample strings).
+      '<section class="lv-card lv-sec" aria-labelledby="wc-h"><h2 class="lv-h3" id="wc-h">What\u2019s coming this week</h2>' +
+        '<p class="lv-small lv-ink2">Forecasts worked out by code from your checked records, tested on your own past. A forecast, not a fact.</p>' +
+        '<div class="lv-rows">' + (b.whatsComing || []).map(function (w) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(w.text) + '</b><span class="lv-small lv-ink2">' + esc(w.sub) + '</span></div><div class="lv-row__side"><a href="forecast.html">Open</a></div></div>'; }).join('') + '</div>' +
+        ((b.whatsComing || []).length ? '' : '<p class="lv-ink2">No risk is coming in the next weeks on today\u2019s forecasts.</p>') +
+        '<p class="lv-xs lv-ink2"><a href="forecast.html">Open What\u2019s coming</a> for every forecast, its range and how it did on your past.</p></section>' +
+      '<div class="lv-grid2">' +
+        '<section class="lv-card lv-sec" aria-labelledby="wait-h"><h2 class="lv-h3" id="wait-h">Waiting for you</h2>' +
+          '<div class="lv-count-tiles">' +
+            '<a href="actions.html"><b>' + c.actionsWaiting + '</b><span>drafts to approve or decline</span></a>' +
+            '<a href="alerts.html"><b>' + c.alertsOpen + '</b><span>open alerts (' + c.alertsNewToday + ' new today)</span></a>' +
+            '<a href="alerts.html#held"><b>' + c.heldBack + '</b><span>more held back by the daily limit</span></a>' +
+          '</div><p class="lv-xs lv-ink2">Nothing is sent, paid or written to your systems until a named person approves it in Actions.</p></section>' +
+        '<section class="lv-card lv-sec" aria-labelledby="soon-h"><h2 class="lv-h3" id="soon-h">Coming up</h2><div class="lv-rows">' +
+          b.followups.map(function (f) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(f.text) + '</b><span class="lv-small lv-ink2">' + esc(f.due) + '</span></div><div class="lv-row__side"><a href="' + f.link + '">Open</a></div></div>'; }).join('') +
+          '<div class="lv-row"><div class="lv-row__main"><b>' + esc(b.review.text) + '</b><span class="lv-small lv-ink2">' + esc(b.review.due) + '</span></div></div>' +
+        '</div></section>' +
+      '</div>' +
+      '<p class="lv-small lv-ink2">Written by the AI helper that writes briefings, from items that already passed their own checks. It adds nothing new. <a href="agents.html">About the AI helpers</a> · <a href="ask.html">Ask a question</a></p>';
+  }
+
+  LV.on('state', function (el) { STATE = el.getAttribute('data-state'); LV.rerender(); var b = LV.$('[data-act="state"][data-state="' + STATE + '"]'); if (b) { b.focus(); } });
+  LV.on('first', function () { var f = LV.$('#item-1'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.focus({ preventScroll: true }); } });
+  LV.on('ask', function () { location.href = LV.$('a[href^="ask.html"]').getAttribute('href'); });
+  LV.page('briefing', render, { title: 'Briefing' });
+})();
+</script>
+</body>
+</html>

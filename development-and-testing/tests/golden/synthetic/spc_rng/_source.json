@@ -1,0 +1,53 @@
+{
+ "branch": "SPC-RNG",
+ "commit": "5baa4fb800fa94c37f088ec438c4bf58cbcf0661",
+ "copied": "2026-10-28",
+ "how": "reader A (engine A + saved recipe template) of SPC-RNG run on testdata/synthetic/corpus; kept only files whose layer a passed for both readers and layer b (A = B) passed; layer d (tester) was not run",
+ "not_kept": {
+  "ap_ledger_coastal_packaging_2023.docx": "planted trap: layer a fails (SPC-RNG tests/test_step5.py TRAPS)",
+  "sales_register_2023.xlsx": "planted trap: layer a fails (SPC-RNG tests/test_step5.py TRAPS)",
+  "scanned_statement_apr2024.pdf": "scan: cannot_extract"
+ },
+ "files": {
+  "balance_sheet_2023.pdf": {
+   "sha256": "edfdd78119780b9c2409282daa8a0beb19747bc58993ec1c093fa71247f2a5e9",
+   "doc_type": "balance_sheet",
+   "records": 12
+  },
+  "credit_union_statement_feb2024.docx": {
+   "sha256": "1591c992d2014eeaba66dee36a4a6f03b8d29ab396f5fa9a3d3bde06b082cbc2",
+   "doc_type": "bank_statement",
+   "records": 40
+  },
+  "meridian_card_statement_may2024.pdf": {
+   "sha256": "61c50efcf0647d6ff7ae2c53f4bb2ff0f9a2341c6a110ff6acc42bc1af3fb199",
+   "doc_type": "credit_card_statement",
+   "records": 49
+  },
+  "pacific_business_checking_apr2024.pdf": {
+   "sha256": "da2cc3c5802d6c79bd14fd494863987468fb15c56b154d550d4a1a4bfc1ccd6e",
+   "doc_type": "bank_statement",
+   "records": 109
+  },
+  "profit_and_loss_by_month_2023.xlsx": {
+   "sha256": "48f8a648e213fafd74516ff8ec3726285758ff5d2601498e24bee72470aef9e3",
+   "doc_type": "profit_and_loss",
+   "records": 10
+  },
+  "qb_general_ledger_2023.xlsx": {
+   "sha256": "fca057d42b3d655ed311155cdb63e1c4970979739771df516f66c28a68dfdeba",
+   "doc_type": "general_ledger",
+   "records": 684
+  },
+  "summit_checking_statement_dec2023.pdf": {
+   "sha256": "eb0f73ea17dec3242e7614450d4738821e5b0591ad2862cdef2feef8b5193a8a",
+   "doc_type": "bank_statement",
+   "records": 86
+  },
+  "trial_balance_2023.xlsx": {
+   "sha256": "77b5b133ef419ccd6259671d5802a09aef9e731a71e40a535d05fe720ff4b841",
+   "doc_type": "trial_balance",
+   "records": 21
+  }
+ }
+}

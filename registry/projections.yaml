@@ -1,0 +1,573 @@
+# registry/projections.yaml  (DRAFT, change E of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/10-TIVOR-SOLUTIONS.md (section 5). Copied to registry/projections.yaml in Phase 1
+# (CLAUDE.md §9.2 item 129). Domain content: drafted by Claude Code, approved by the owner (04 §12.4 pattern;
+# CLAUDE.md §9.2 item 101). Production refuses real client jobs while `status` is draft.
+#
+# WHAT THIS FILE IS
+#  - The only formulas a projection may use. A solution pattern (registry/solution_patterns.yaml) names one or
+#    more formula sets from here; design_solution picks one by id (solution.v1 story.projection.formula_set_id).
+#  - Code evaluates them twice with the same rules: the server twin (packages/py/projection/, service
+#    projection.compute) and the browser evaluator (packages/js/projection/, apps/dashboard). 02 §12.2.
+#
+# CONVENTIONS (the registry lint, chapter 10 test ST-30, checks every one):
+#  - Every decimal is a quoted string. Integers appear only for structural things (schema_version, months on
+#    the curve, max_length, max_depth). No floats anywhere in this file.
+#  - Formulas use only the grammar below. Number literals in formulas are limited to `literals_allowed`
+#    (unit conversions only). Any other number is an input, a constant or a lever, with a source.
+#  - Every `b.` name is a declared input of the set; every `l.` name a declared lever of the set; every `o.`
+#    name an output listed EARLIER in the same set (or in standard_tail before it); every `build.` name is in
+#    `build_fields`. Anything else fails the lint.
+#  - Percent units: a bound metric whose 04 §14.5 format is `pct` (stored as a ratio in the EFM) is multiplied
+#    by 100 by code before it enters the scope, so 33.9 means 33.9%. Every pct-type input, lever and output in
+#    this file is in percent units.
+#  - Client-facing labels obey the banned-word list (05-UI §3.2) and have no digits.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27, answers 3a, 3b, 3c (build/notes/registry-review-playbook-2026-11-27.md)
+approved_by: owner
+approved_at: "2026-11-27"
+owner_changes:   # owner-decided differences from the seed build/registry-drafts/projections.yaml (item 129)
+  - {date: "2026-11-27", decision: "3c", what: "payback says internal: true in the file too (C7 #2)", paths: [standard_tail.payback.internal]}
+drafted_by: "Claude Code, with build/10-TIVOR-SOLUTIONS.md"
+drafted_on: "2026-10-02"
+
+grammar:
+  version: 1
+  # expr    := term (('+' | '-') term)*
+  # term    := unary (('*' | '/') unary)*
+  # unary   := '-' unary | primary
+  # primary := literal | name | func '(' expr (',' expr)* ')' | '(' expr ')'
+  # name    := ('b' | 'l' | 'o' | 'build') '.' [a-z][a-z0-9_]*
+  # literal := one of literals_allowed, written exactly as listed
+  operators: ["+", "-", "*", "/"]
+  also_accepted_on_input: {"−": "-", "×": "*", "÷": "/"}   # typographic forms normalised before parsing
+  functions:
+    min: {args_min: 2, args_max: 8}
+    max: {args_min: 2, args_max: 8}
+    round: {args_min: 1, args_max: 2, digits_min: 0, digits_max: 6, rounding: ROUND_HALF_UP}
+  not_allowed: ["abs", "eval", "Function", "exponent notation", "comparison", "conditional", "any other name"]
+  namespaces:
+    b: "baseline input of the set (class metric, fact or constant)"
+    l: "lever of the set (always an assumption, tag A)"
+    o: "an earlier output of the same set"
+    build: "the builder's confirmed estimate (build_checks row)"
+  build_fields: [cost_low, cost_high, running_monthly]
+  literals_allowed: ["0", "1", "2", "12", "100", "365"]
+  max_length: 600
+  max_depth: 32
+
+arithmetic:
+  # Both evaluators must give byte-identical display strings (02 §12.2, test A-38, chapter 10 test ST-05).
+  number_type: "exact decimal; never binary floating point"
+  python: "decimal.Context(prec=34, rounding=ROUND_HALF_EVEN, Emax=999999, Emin=-999999), traps on InvalidOperation and DivisionByZero"
+  browser: "vendored decimal.js, Decimal.set({precision: 34, rounding: Decimal.ROUND_HALF_EVEN})"
+  literals_and_inputs: "parsed from their decimal strings; never through a float"
+  intermediate_rounding: none
+  round_function: "round(x) and round(x, d) quantize to d places (default 0) with ROUND_HALF_UP"
+  division_by_zero: "the output fails with CANNOT_COMPUTE; outputs that use it fail too; see output_states"
+  display_rounding: "ROUND_HALF_UP at the shown precision only, as 04 §14.5"
+
+input_classes:
+  metric:   {tag_from: "the EFM figure (V or D)", bound_by: "design_solution (solution.v1 story.projection.baseline[{input_id, metric_ref}])", must_be: "measured, not not_measurable, current EFM version"}
+  fact:     {tag_from: "the fact (V when typed from a document at a locator; A when stated by the client)", bound_by: "code, from client_facts kind projection_input with key = input id (04 §8; addition)", must_be: "an active fact; never typed by an AI"}
+  constant: {tag: A, bound_by: "code, from `constants` below, by the client's country", must_be: "approved in this file"}
+
+constants:
+  fte_hours_month:
+    meaning: "working hours in one full-time month, used only for '= N full-time people'"
+    values: {US: "160", IN: "200"}
+    tag: A
+    source_kind: tivor_assumption
+    source: "Tivor working assumption: US 40 hours x 4 weeks; India six-day week. Not an external fact. Owner can change."
+
+golive:
+  # The 'months' lever is never a registry range: its bounds come from the builder's answer (build_checks
+  # weeks_low, weeks_high). Before an answer exists, solution_test is served the pattern's typical band,
+  # labelled "not confirmed"; the console shows "Waits for Tivor engineering's estimate" (05 §6.14).
+  weeks_to_months: "ceiling(weeks * 12 / 52)"
+  slider: {min: "months_low", max: "min(months_high + 3, 12)", step: "1"}
+  presets: {ambitious: "months_low", expected: "months_high", cautious: "min(months_high + 1, 12)"}
+  integer_only: true
+  minimum: "1"
+
+curve:
+  months: 24
+  monthly_gain: "o.gain/12"
+  golive: "l.months"
+  build_cost: "(build.cost_low+build.cost_high)/2"
+  build_cost_band: {low: "build.cost_low", high: "build.cost_high"}
+  running_monthly: "build.running_monthly"
+  ramp_months: 3          # after go-live the benefit builds up over 3 months (A; Tivor assumption; owner can change)
+  rules:
+    - "Month 0: cumulative = minus the build cost (mid line), with low and high lines for the band."
+    - "Months 1 to golive (the build): benefit = 0 and running cost = 0. Nothing is gained before the software is live."
+    - "Month m after go-live (m > golive): benefit = monthly_gain x min((m - golive) / ramp_months, 1), so one third, two thirds, then the full monthly gain; running cost = running_monthly."
+    - "cumulative(m) = cumulative(m-1) + benefit(m) - running(m)."
+    - "Break-even month = the first m from 1 to 24 with cumulative(m) >= 0; none if no such m."
+    - "Early and late break-even use cost_low and cost_high; the band is drawn hatched."
+  closed_form_after_ramp: "cumulative(m) = -C - g + (m-G)*(g-r) for every whole month m >= G+2 (C build mid, g monthly gain, G golive, r running, ramp 3 months; the first two live months add g/3 + 2g/3 = g)"
+
+standard_tail:
+  # Appended by code to every formula set, in this order, after the set's own outputs.
+  - id: hours
+    label: "Staff hours freed per month"
+    formula: "b.work_hours_month*l.hours_saved_share/100*l.adoption/100"
+    format: hours
+    optional_on: [work_hours_month]   # missing fact: this output and `people` show copy key hours_unknown
+  - id: people
+    label: "= full-time people"
+    formula: "o.hours/b.fte_hours_month"
+    format: people1
+    note_key: redeploy_or_reduce        # "Redeploy or reduce: your choice"
+    optional_on: [work_hours_month]
+  - id: payback
+    label: "Pays for itself in"
+    formula: "l.months+((build.cost_low+build.cost_high)/2+o.gain/12)/(o.gain/12-build.running_monthly)"
+    format: months
+    needs_build: true
+    internal: true                      # builder view and sign-off only, never on a client output (C7 #2; owner 3c, 2026-11-27)
+    rule: "Equals the curve's break-even point read continuously (closed form after the 3-month ramp; rounded up, it equals the break-even month). If the result is below l.months+2 (the build is paid off in the first live months), code shows the curve's break-even month instead. CANNOT_COMPUTE (no net monthly gain) shows copy key payback_none."
+  - id: cost_of_waiting
+    label: "What waiting costs over the next year"
+    formula: "b.problem_cost_year"
+    format: money
+    tag: D
+    scenario_free: true                 # uses no lever; the same in every scenario; {{pj:<solution_id>.cost_of_waiting}}
+
+standard_inputs:
+  # Present in every set (code adds them to each set's input list).
+  - {id: problem_cost_year, class: metric, unit: money, meaning: "the measured yearly cost of the problem in the job's main period (the finding's own figure, tag D)"}
+  - {id: work_hours_month, class: fact, unit: hours, optional: true, meaning: "hours a month the client's staff spend today on the work this solution takes over (a timesheet total at a locator, V; or the client's own estimate, A)"}
+  - {id: fte_hours_month, class: constant, unit: hours, meaning: "see constants.fte_hours_month"}
+
+standard_levers:
+  # Present in every set. Ranges live in the pattern (adoption, hours_saved_share) or come from the build check (months).
+  - {id: adoption, label_hint: "Share of the business using it", unit: pct, display: slider, direction: higher_is_better}
+  - {id: months, label_hint: "Months to go live", unit: months, display: slider, direction: lower_is_better, from_build_check: true}
+  - {id: hours_saved_share, label_hint: "Share of today's hours the solution takes over", unit: pct, display: fixed, direction: higher_is_better}
+
+formats:
+  # Projection-only format ids (SPEC §4), mapped onto pg.core.format (04 §14.5). Proposed rows for 04 §14.5.
+  money:   {rule: "whole currency units, ROUND_HALF_UP; INR lakh grouping, USD western grouping; true minus before the symbol", examples: {INR: "₹9,36,000", USD: "$39,541"}}
+  pct1:    {rule: "value already in percent units; 1 decimal place, fixed; then %", examples: {any: "33.0%"}}
+  hours:   {rule: "whole hours; '1 hour', otherwise 'N hours'; locale grouping", examples: {any: "50 hours"}}
+  people1: {rule: "1 decimal place, fixed; then ' full-time person' when the shown value is 1.0, else ' full-time people'", examples: {any: "0.3 full-time people"}}
+  months:  {rule: "1 decimal place, fixed, then ' months'; value <= 0 or CANNOT_COMPUTE shows copy key payback_none; value > 120 shows copy key payback_long", examples: {any: "11.4 months"}}
+  number:  {rule: "whole number, locale grouping; then the output's unit word if it has one (for example ' days', ' visits')", examples: {any: "52 days"}}
+  from_metric: {rule: "the problem output only: the bound metric's 04 §14.5 family decides: pct -> pct1, days -> number with ' days', money and per_unit -> money, count -> number"}
+
+output_states:
+  ok: "value computed"
+  cannot_compute: "division by zero or a failed input; the tile shows copy key cannot_compute; payback shows payback_none"
+  not_available: "an optional fact is missing; the tile shows copy key hours_unknown"
+  waits_for_estimate: "the output needs build.* and no builder has answered; console only, copy key waiting_estimate; never on a client output"
+
+scenarios:
+  keys: [cautious, expected, ambitious]
+  default: expected
+  rule: "Each lever's preset per scenario comes from its chosen range (pattern) or from golive (months). Moving any slider leaves the scenarios ('Your own view'); a lever value outside its range is refused, never moved (tool #113 returns SCHEMA)."
+  ordering_check: "for every lever: cautious is the least favourable preset, ambitious the most favourable, by the lever's direction; expected lies between (lint ST-31)"
+
+formula_sets:
+
+  fs_cost_cut_pct:
+    label: "Cut a cost line by a share"
+    use_when: "the solution lowers one yearly cost (food, fabric, fuel, markdowns) by a percentage"
+    inputs:
+      - {id: cost_year, class: metric, unit: money, meaning: "the yearly cost the solution acts on"}
+      - {id: problem_metric, class: metric, unit: any, meaning: "the problem figure that moves in proportion to that cost (for example food cost as % of sales, fabric grams per piece)"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric*(1-l.effect/100*l.adoption/100)", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "b.cost_year*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money, note: "Lower cost, same sales"}
+
+  fs_cost_cut_pct_capped:
+    label: "Cut a cost line by a share, never past the measured problem"
+    use_when: "as fs_cost_cut_pct, when the registered range could take the gain past the problem's measured yearly cost (for example markdown losses, where only the rise since last year is the measured problem)"
+    inputs:
+      - {id: cost_year, class: metric, unit: money, meaning: "the yearly cost the solution acts on"}
+      - {id: problem_metric, class: metric, unit: any}
+      - {id: cap_year, class: metric, unit: money, meaning: "capped by the client's own numbers: never more than the measured yearly cost of the problem (cap_year, D); the lever source line shows client_data_cap_label"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric*(1-min(b.cost_year*l.effect/100*l.adoption/100,b.cap_year)/b.cost_year)", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "min(b.cost_year*l.effect/100*l.adoption/100,b.cap_year)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money, note: "Lower cost, same sales"}
+
+  fs_cost_cut_pct_share:
+    label: "Cut part of a cost line by a share, shown per unit"
+    use_when: "only part of a cost line is affected (for example guest-room air-conditioning within the power bill)"
+    inputs:
+      - {id: cost_year, class: metric, unit: money, meaning: "the whole yearly cost line"}
+      - {id: units, class: metric, unit: count, meaning: "units the cost is spread over (for example rooms sold)"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+      - {id: share_in_scope, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.cost_year/b.units", after: "(b.cost_year-b.cost_year*l.share_in_scope/100*l.effect/100*l.adoption/100)/b.units", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "b.cost_year*l.share_in_scope/100*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_cost_cut_coverage:
+    label: "Cut a cost line; the problem figure shrinks with use"
+    use_when: "the problem figure is a share of work not tracked, which falls as more of the business uses the solution"
+    inputs:
+      - {id: cost_year, class: metric, unit: money}
+      - {id: problem_metric, class: metric, unit: pct, meaning: "share of work not tracked (for example paid hours with no job)"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+      - {id: coded_share, unit: pct, display: fixed, direction: higher_is_better, meaning: "share of the untracked work that gets tracked once people use the solution (for example hours that get a job code when crews clock in on the phone)"}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric*(1-l.coded_share/100*l.adoption/100)", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "b.cost_year*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_cost_points:
+    label: "Cut a cost by points of sales"
+    use_when: "the effect is measured in percentage points of sales (for example labour cost)"
+    inputs:
+      - {id: scope_sales, class: metric, unit: money, meaning: "sales the change applies to"}
+      - {id: total_sales, class: metric, unit: money, meaning: "all sales (the base of the problem percentage)"}
+      - {id: problem_metric, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric-b.scope_sales*l.effect/100*l.adoption/100/b.total_sales*100", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "b.scope_sales*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_cost_points_capped:
+    label: "Cut a cost by points of sales, never past the measured slack"
+    use_when: "as fs_cost_points, when the client's measured slack (for example extra staff hours on slow days) is smaller than the range could give"
+    inputs:
+      - {id: scope_sales, class: metric, unit: money}
+      - {id: total_sales, class: metric, unit: money}
+      - {id: problem_metric, class: metric, unit: pct}
+      - {id: cap_year, class: metric, unit: money, meaning: "capped by the client's own numbers: never more than the measured yearly cost of the problem (cap_year, D); the lever source line shows client_data_cap_label"}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric-min(b.scope_sales*l.effect/100*l.adoption/100,b.cap_year)/b.total_sales*100", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "min(b.scope_sales*l.effect/100*l.adoption/100,b.cap_year)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_margin_points:
+    label: "Win back margin points"
+    use_when: "the effect is percentage points of margin on some or all sales (prices, quotes, realization)"
+    inputs:
+      - {id: scope_sales, class: metric, unit: money}
+      - {id: total_sales, class: metric, unit: money}
+      - {id: problem_metric, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+      - {id: price_share, unit: pct, display: fixed, direction: higher_is_better, meaning: "share of the margin won back that comes through higher prices (counted as revenue)"}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric+b.scope_sales*l.effect/100*l.adoption/100/b.total_sales*100", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "b.scope_sales*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "o.gain*l.price_share/100", format: money}
+
+  fs_margin_points_capped:
+    label: "Win back margin points, never past the measured loss"
+    use_when: "as fs_margin_points, when the measured loss (for example parts sold below cost) is smaller than the range could give"
+    inputs:
+      - {id: scope_sales, class: metric, unit: money}
+      - {id: total_sales, class: metric, unit: money}
+      - {id: problem_metric, class: metric, unit: pct}
+      - {id: cap_year, class: metric, unit: money, meaning: "capped by the client's own numbers: never more than the measured yearly cost of the problem (cap_year, D); the lever source line shows client_data_cap_label"}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+      - {id: price_share, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric+min(b.scope_sales*l.effect/100*l.adoption/100,b.cap_year)/b.total_sales*100", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "min(b.scope_sales*l.effect/100*l.adoption/100,b.cap_year)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "o.gain*l.price_share/100", format: money}
+
+  fs_margin_points_loss:
+    label: "Win back margin points on loss-making accounts"
+    use_when: "the problem figure is a yearly loss (money) on a group of accounts"
+    inputs:
+      - {id: scope_sales, class: metric, unit: money, meaning: "sales of the loss-making accounts"}
+      - {id: problem_metric, class: metric, unit: money, meaning: "the yearly loss on them, as a positive amount"}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+      - {id: price_share, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric-b.scope_sales*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "b.scope_sales*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "o.gain*l.price_share/100", format: money}
+
+  fs_cash_speed_days:
+    label: "Get paid faster (days)"
+    use_when: "the effect is days cut from invoice to cash; only interest saved counts as profit"
+    inputs:
+      - {id: sales_year, class: metric, unit: money}
+      - {id: days_metric, class: metric, unit: days}
+      - {id: rate_on_cash, class: metric, unit: pct, meaning: "yearly interest rate on the working-capital borrowing the freed cash repays (D, from loan statements)"}
+    levers:
+      - {id: effect, unit: days, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.days_metric", after: "b.days_metric-l.effect*l.adoption/100", format: from_metric}
+      - {id: cash_once, label: "Cash freed once (not counted as profit)", formula: "b.sales_year/365*l.effect*l.adoption/100", format: money, note_key: cash_once_note}
+      - {id: gain, label: "Extra profit per year", formula: "o.cash_once*b.rate_on_cash/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_cash_speed_days_losses:
+    label: "Get paid faster (days), plus fewer losses"
+    use_when: "as fs_cash_speed_days, and a yearly loss (bad debts, credit notes) also falls"
+    inputs:
+      - {id: sales_year, class: metric, unit: money}
+      - {id: days_metric, class: metric, unit: days}
+      - {id: rate_on_cash, class: metric, unit: pct}
+      - {id: loss_year, class: metric, unit: money, meaning: "the yearly loss that faster follow-up reduces"}
+    levers:
+      - {id: effect, unit: days, display: slider, direction: higher_is_better}
+      - {id: loss_cut, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.days_metric", after: "b.days_metric-l.effect*l.adoption/100", format: from_metric}
+      - {id: cash_once, label: "Cash freed once (not counted as profit)", formula: "b.sales_year/365*l.effect*l.adoption/100", format: money, note_key: cash_once_note}
+      - {id: gain, label: "Extra profit per year", formula: "o.cash_once*b.rate_on_cash/100+b.loss_year*l.loss_cut/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_cash_speed_days_capped:
+    label: "Get paid faster (days), capped at the avoidable days, with fees that fall in step"
+    use_when: "only part of the wait can be influenced (for example days beyond agreed buyer terms)"
+    inputs:
+      - {id: sales_year, class: metric, unit: money}
+      - {id: days_metric, class: metric, unit: days}
+      - {id: days_avoidable, class: metric, unit: days, meaning: "days the client can influence (D)"}
+      - {id: rate_on_cash, class: metric, unit: pct}
+      - {id: loss_year, class: metric, unit: money, meaning: "yearly fees and charges caused by the avoidable delay"}
+    levers:
+      - {id: effect, unit: days, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.days_metric", after: "b.days_metric-min(l.effect,b.days_avoidable)*l.adoption/100", format: from_metric}
+      - {id: cash_once, label: "Cash freed once (not counted as profit)", formula: "b.sales_year*min(l.effect,b.days_avoidable)/365*l.adoption/100", format: money, note_key: cash_once_note}
+      - {id: gain, label: "Extra profit per year", formula: "o.cash_once*b.rate_on_cash/100+b.loss_year*min(l.effect,b.days_avoidable)/b.days_avoidable*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_balance_release:
+    label: "Free cash tied up in a balance (share), plus fewer losses"
+    use_when: "the effect is a percentage cut in a balance (receivables or stock) and a loss falls by a fixed share"
+    inputs:
+      - {id: balance, class: metric, unit: money, meaning: "the balance at period end (receivables or stock)"}
+      - {id: days_metric, class: metric, unit: days}
+      - {id: rate_on_cash, class: metric, unit: pct}
+      - {id: loss_year, class: metric, unit: money}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+      - {id: loss_cut, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.days_metric", after: "b.days_metric*(1-l.effect/100*l.adoption/100)", format: from_metric}
+      - {id: cash_once, label: "Cash freed once (not counted as profit)", formula: "b.balance*l.effect/100*l.adoption/100", format: money, note_key: cash_once_note}
+      - {id: gain, label: "Extra profit per year", formula: "o.cash_once*b.rate_on_cash/100+b.loss_year*l.loss_cut/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_balance_release_prop:
+    label: "Free cash tied up in a balance (share); losses fall in step"
+    use_when: "as fs_balance_release, but the loss (for example stock write-offs) falls by the same share as the balance"
+    inputs:
+      - {id: balance, class: metric, unit: money}
+      - {id: days_metric, class: metric, unit: days}
+      - {id: rate_on_cash, class: metric, unit: pct}
+      - {id: loss_year, class: metric, unit: money}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.days_metric", after: "b.days_metric*(1-l.effect/100*l.adoption/100)", format: from_metric}
+      - {id: cash_once, label: "Cash freed once (not counted as profit)", formula: "b.balance*l.effect/100*l.adoption/100", format: money, note_key: cash_once_note}
+      - {id: gain, label: "Extra profit per year", formula: "o.cash_once*b.rate_on_cash/100+b.loss_year*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}
+
+  fs_loss_points_capped:
+    label: "Cut a physical loss by points, never below the allowance"
+    use_when: "weight or material goes missing; the cut is in percentage points and stops at the agreed allowance"
+    inputs:
+      - {id: qty_year, class: metric, unit: count, meaning: "quantity bought per year (for example tonnes)"}
+      - {id: loss_pct, class: metric, unit: pct}
+      - {id: price_per_unit, class: metric, unit: money}
+      - {id: allowance_pct, class: fact, unit: pct, meaning: "the normal loss allowance the client works to (from a contract or the client's own norm)"}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.loss_pct", after: "max(b.allowance_pct,b.loss_pct-l.effect*l.adoption/100)", format: pct1}
+      - {id: gain, label: "Extra profit per year", formula: "b.qty_year*max(min(l.effect*l.adoption/100,b.loss_pct-b.allowance_pct),0)/100*b.price_per_unit", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money, note: "Less bought for the same sales"}
+
+  fs_capacity_hours:
+    label: "More good machine hours, sold up to the backlog"
+    use_when: "machines lose hours; extra hours sell only up to open orders, beyond that they only replace overtime"
+    inputs:
+      - {id: good_hours_year, class: metric, unit: hours}
+      - {id: oee_pct, class: metric, unit: pct}
+      - {id: backlog_hours, class: metric, unit: hours, meaning: "machine hours of open orders"}
+      - {id: margin_per_hour, class: metric, unit: money}
+      - {id: rev_per_hour, class: metric, unit: money}
+      - {id: overtime_hours_year, class: metric, unit: hours}
+      - {id: overtime_rate, class: metric, unit: money, meaning: "cost of one overtime hour"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.oee_pct", after: "b.oee_pct*(1+l.effect/100*l.adoption/100)", format: pct1}
+      - {id: extra_hours, label: "Extra good machine hours per year", formula: "b.good_hours_year*l.effect/100*l.adoption/100", format: number, unit_word: "hours"}
+      - {id: gain, label: "Extra profit per year", formula: "min(o.extra_hours,b.backlog_hours)*b.margin_per_hour+min(max(o.extra_hours-b.backlog_hours,0),b.overtime_hours_year)*b.overtime_rate", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "min(o.extra_hours,b.backlog_hours)*b.rev_per_hour", format: money}
+
+  fs_capacity_refill:
+    label: "Fewer empty slots, part refilled"
+    use_when: "booked slots are missed (no-shows); a share of the slots saved become extra visits"
+    inputs:
+      - {id: booked_year, class: metric, unit: count}
+      - {id: noshow_pct, class: metric, unit: pct}
+      - {id: rev_per_visit, class: metric, unit: money}
+      - {id: margin_per_visit, class: metric, unit: money}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+      - {id: fill_share, unit: pct, display: fixed, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.noshow_pct", after: "b.noshow_pct-l.effect*l.adoption/100", format: pct1}
+      - {id: visits, label: "Extra visits per year", formula: "b.booked_year*l.effect/100*l.adoption/100*l.fill_share/100", format: number, unit_word: "visits"}
+      - {id: revenue, label: "Revenue effect per year", formula: "o.visits*b.rev_per_visit", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.visits*b.margin_per_visit", format: money}
+
+  fs_channel_shift:
+    label: "Move sales from a costly channel to a cheaper one"
+    use_when: "a channel keeps a commission (for example online travel sites) and a direct channel costs less"
+    inputs:
+      - {id: channel_revenue, class: metric, unit: money}
+      - {id: costly_share_pct, class: metric, unit: pct}
+      - {id: costly_fee_pct, class: metric, unit: pct}
+      - {id: cheap_fee_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.costly_share_pct", after: "b.costly_share_pct-l.effect*l.adoption/100", format: pct1}
+      - {id: gain, label: "Extra profit per year", formula: "b.channel_revenue*l.effect/100*l.adoption/100*(b.costly_fee_pct-b.cheap_fee_pct)/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money, note: "Same bookings, lower commission"}
+
+  fs_revenue_lift_pct:
+    label: "Lift revenue by a share"
+    use_when: "the effect is a percentage rise in revenue with no extra capacity cost (for example room rates)"
+    inputs:
+      - {id: revenue_base, class: metric, unit: money}
+      - {id: unit_metric, class: metric, unit: money, meaning: "the revenue figure per unit shown before and after (for example revenue per available room)"}
+      - {id: cost_to_sell_pct, class: metric, unit: pct, meaning: "share of extra revenue that goes on selling costs"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.unit_metric", after: "b.unit_metric*(1+l.effect/100*l.adoption/100)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.revenue_base*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*(1-b.cost_to_sell_pct/100)", format: money}
+
+  fs_gap_share:
+    label: "Win back a share of a measured revenue gap"
+    use_when: "the evidence shows a measured yearly revenue gap (for example sold-out nights priced below last year's premium) that is smaller than the published effect sizes"
+    inputs:
+      - {id: gap_year, class: metric, unit: money, meaning: "the measured yearly revenue gap (D)"}
+      - {id: revenue_base, class: metric, unit: money}
+      - {id: unit_metric, class: metric, unit: money, meaning: "the revenue figure per unit shown before and after"}
+      - {id: cost_to_sell_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better, meaning: "share of the gap won back"}
+    outputs:
+      - {id: problem, before: "b.unit_metric", after: "b.unit_metric*(1+b.gap_year*l.effect/100*l.adoption/100/b.revenue_base)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.gap_year*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*(1-b.cost_to_sell_pct/100)", format: money}
+
+  fs_utilisation_points:
+    label: "Use idle capacity (points), part of the extra revenue costs money"
+    use_when: "capacity runs empty (for example empty truck km); filling it adds revenue and some running cost"
+    inputs:
+      - {id: total_km, class: metric, unit: count}
+      - {id: empty_pct, class: metric, unit: pct}
+      - {id: rev_per_loaded_km, class: metric, unit: money}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+      - {id: extra_cost_share, unit: pct, display: fixed, direction: lower_is_better}
+    outputs:
+      - {id: problem, before: "b.empty_pct", after: "b.empty_pct-l.effect*l.adoption/100", format: pct1}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.total_km*l.effect/100*l.adoption/100*b.rev_per_loaded_km", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*(1-l.extra_cost_share/100)", format: money}
+
+  fs_efficiency_points:
+    label: "Raise line efficiency (points); fewer paid minutes for the same output"
+    use_when: "output per paid minute rises (for example sewing-line efficiency)"
+    inputs:
+      - {id: making_cost_year, class: metric, unit: money}
+      - {id: efficiency_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pts, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.efficiency_pct", after: "b.efficiency_pct+l.effect*l.adoption/100", format: pct1}
+      - {id: gain, label: "Extra profit per year", formula: "b.making_cost_year*(1-b.efficiency_pct/(b.efficiency_pct+l.effect*l.adoption/100))", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money, note: "Freed line time is counted once, as lower cost"}
+
+  fs_revenue_kept_pct:
+    label: "Keep a share of revenue now lost"
+    use_when: "revenue leaks away (for example failed card payments); a share is kept, at gross margin"
+    inputs:
+      - {id: lost_revenue_year, class: metric, unit: money}
+      - {id: gross_margin_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.lost_revenue_year", after: "b.lost_revenue_year*(1-l.effect/100*l.adoption/100)", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.lost_revenue_year*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*b.gross_margin_pct/100", format: money}
+
+  fs_revenue_kept_rate:
+    label: "Keep a share of revenue now lost, shown as a retention rate"
+    use_when: "as fs_revenue_kept_pct, with the problem shown as a retention percentage"
+    inputs:
+      - {id: lost_revenue_year, class: metric, unit: money}
+      - {id: start_revenue, class: metric, unit: money}
+      - {id: retention_pct, class: metric, unit: pct}
+      - {id: gross_margin_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.retention_pct", after: "b.retention_pct+b.lost_revenue_year*l.effect/100*l.adoption/100/b.start_revenue*100", format: pct1}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.lost_revenue_year*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*b.gross_margin_pct/100", format: money}
+
+  fs_revenue_kept_share:
+    label: "Win back sales lost to empty shelves (estimated share of sales)"
+    use_when: "the lost revenue itself cannot be measured; it is an assumed share of sales (tag A, shown as such)"
+    inputs:
+      - {id: sales_year, class: metric, unit: money}
+      - {id: gross_margin_pct, class: metric, unit: pct}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+      - {id: lost_share, unit: pct, display: fixed, direction: lower_is_better, meaning: "assumed share of sales lost today (A)"}
+    outputs:
+      - {id: problem, before: "b.sales_year*l.lost_share/100", after: "b.sales_year*l.lost_share/100*(1-l.effect/100*l.adoption/100)", format: money, before_tag: A}
+      - {id: revenue, label: "Revenue effect per year", formula: "b.sales_year*l.lost_share/100*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "o.revenue*b.gross_margin_pct/100", format: money}
+
+  fs_billed_recovery:
+    label: "Recover revenue now written off"
+    use_when: "money already earned is written off (for example denied claims); recovered money is both revenue and profit"
+    inputs:
+      - {id: loss_year, class: metric, unit: money}
+      - {id: problem_metric, class: metric, unit: pct, meaning: "the rate that drives the write-off (for example the denial rate)"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric*(1-l.effect/100*l.adoption/100)", format: from_metric}
+      - {id: gain, label: "Extra profit per year", formula: "b.loss_year*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "o.gain", format: money}
+
+  fs_leak_recovery_pct:
+    label: "Stop money leaking from a channel (share of its sales)"
+    use_when: "fees, ads and short payments eat a channel's result (for example a marketplace)"
+    inputs:
+      - {id: base_year, class: metric, unit: money, meaning: "the channel's yearly sales"}
+      - {id: problem_metric, class: metric, unit: money, meaning: "the channel's yearly result after every cost (may be negative)"}
+    levers:
+      - {id: effect, unit: pct, display: slider, direction: higher_is_better}
+    outputs:
+      - {id: problem, before: "b.problem_metric", after: "b.problem_metric+b.base_year*l.effect/100*l.adoption/100", format: money}
+      - {id: gain, label: "Extra profit per year", formula: "b.base_year*l.effect/100*l.adoption/100", format: money}
+      - {id: revenue, label: "Revenue effect per year", formula: "0", format: money}

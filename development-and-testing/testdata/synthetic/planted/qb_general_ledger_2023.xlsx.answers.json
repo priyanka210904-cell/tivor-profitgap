@@ -1,0 +1,146 @@
+{
+  "doc": "qb_general_ledger_2023.xlsx",
+  "doc_type": "general_ledger",
+  "submission_file": "qb_general_ledger_2023.xlsx.submission.json",
+  "control_doc": false,
+  "n_errors": 4,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M3",
+      "description": "transpose two digits of an amount",
+      "record_indices": [
+        549
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": -807000,
+      "after": -800700,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "account_beginning_plus_sum_eq_ending",
+        "account_totals",
+        "grand_total",
+        "running_balance_chain",
+        "pl_vs_gl_by_month",
+        "sales_vs_gl_invoices",
+        "sales_vs_gl_total"
+      ],
+      "record_keys_submission": [
+        [
+          "4000",
+          "2023-09-14",
+          -800700,
+          "1052"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "4000",
+          "2023-09-14",
+          -807000,
+          "1052"
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M8",
+      "description": "change a control value",
+      "record_indices": [],
+      "control": "accounts[7000].ending_balance_cents",
+      "before": 352514,
+      "after": 325514,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "account_beginning_plus_sum_eq_ending",
+        "bs_net_income_vs_gl",
+        "tb_vs_gl_ending"
+      ],
+      "record_keys_submission": [],
+      "record_keys_truth": []
+    },
+    {
+      "id": "E3",
+      "mutation": "M6",
+      "description": "shift a date 1-5 days within the period",
+      "record_indices": [
+        601
+      ],
+      "field": [
+        "date",
+        null
+      ],
+      "before": "2023-08-31",
+      "after": "2023-08-28",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "6050",
+          "2023-08-28",
+          141667,
+          "JE-16"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "6050",
+          "2023-08-31",
+          141667,
+          "JE-16"
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        540
+      ],
+      "field": [
+        "memo",
+        null
+      ],
+      "before": null,
+      "after": "February rent - 418 Wharf St",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "4000",
+          "2023-08-02",
+          -1232675,
+          "1043"
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "4000",
+          "2023-08-02",
+          -1232675,
+          "1043"
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "account_beginning_plus_sum_eq_ending",
+    "account_totals",
+    "grand_total",
+    "running_balance_chain",
+    "bs_net_income_vs_gl",
+    "pl_vs_gl_by_month",
+    "sales_vs_gl_invoices",
+    "sales_vs_gl_total",
+    "tb_vs_gl_ending"
+  ]
+}

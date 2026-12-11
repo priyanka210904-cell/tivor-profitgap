@@ -1,0 +1,339 @@
+{
+  "doc": "credit_union_statement_feb2024.docx",
+  "status": "extracted",
+  "doc_type": "bank_statement",
+  "records": [
+    {
+      "date": "2024-02-01",
+      "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+      "amount_cents": 226845,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1471863
+    },
+    {
+      "date": "2024-02-01",
+      "description": "ACH DEBIT WHARF STREET PROP RENT",
+      "amount_cents": -425000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1046863
+    },
+    {
+      "date": "2024-02-02",
+      "description": "ACH CREDIT HARBOR FISH MARKET LLC PAYMENT",
+      "amount_cents": 415900,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1462763
+    },
+    {
+      "date": "2024-02-02",
+      "description": "ACH DEBIT INTUIT QUICKBOOKS ONLINE",
+      "amount_cents": -9000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1453763
+    },
+    {
+      "date": "2024-02-05",
+      "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+      "amount_cents": 400200,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1853963
+    },
+    {
+      "date": "2024-02-05",
+      "description": "ACH DEBIT CENTRAL MAINE POWER",
+      "amount_cents": -84317,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1769646
+    },
+    {
+      "date": "2024-02-06",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #899722",
+      "amount_cents": 240900,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2010546
+    },
+    {
+      "date": "2024-02-06",
+      "description": "SHARE DRAFT DRAFT #1043",
+      "amount_cents": -128650,
+      "group": null,
+      "check_number": "1043",
+      "balance_cents": 1881896
+    },
+    {
+      "date": "2024-02-07",
+      "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+      "amount_cents": 358900,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2240796
+    },
+    {
+      "date": "2024-02-08",
+      "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+      "amount_cents": 271700,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2512496
+    },
+    {
+      "date": "2024-02-09",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #706939",
+      "amount_cents": 271400,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2783896
+    },
+    {
+      "date": "2024-02-09",
+      "description": "ACH DEBIT COASTAL PACKAGING CO",
+      "amount_cents": -341250,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2442646
+    },
+    {
+      "date": "2024-02-12",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #132859",
+      "amount_cents": 328025,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2770671
+    },
+    {
+      "date": "2024-02-13",
+      "description": "ACH CREDIT MUNJOY HILL DELI PAYMENT",
+      "amount_cents": 89350,
+      "group": null,
+      "check_number": null,
+      "balance_cents": null
+    },
+    {
+      "date": "2024-02-13",
+      "description": "POS PURCHASE HANNAFORD #8211 PORTLAND ME",
+      "amount_cents": -18764,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2841257
+    },
+    {
+      "date": "2024-02-14",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #565140",
+      "amount_cents": 207395,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 3048652
+    },
+    {
+      "date": "2024-02-15",
+      "description": "ACH DEBIT ADP WAGE PAY",
+      "amount_cents": -987540,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2061112
+    },
+    {
+      "date": "2024-02-15",
+      "description": "ACH DEBIT ADP TAX",
+      "amount_cents": -151288,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1909824
+    },
+    {
+      "date": "2024-02-16",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #417232",
+      "amount_cents": 144500,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2054324
+    },
+    {
+      "date": "2024-02-16",
+      "description": "SHARE DRAFT DRAFT #1044",
+      "amount_cents": -64000,
+      "group": null,
+      "check_number": "1044",
+      "balance_cents": 1990324
+    },
+    {
+      "date": "2024-02-19",
+      "description": "ACH DEBIT ATLANTIC PRODUCE SUPPLY",
+      "amount_cents": -276400,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1713924
+    },
+    {
+      "date": "2024-02-20",
+      "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+      "amount_cents": 345350,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2059274
+    },
+    {
+      "date": "2024-02-20",
+      "description": "TRANSFER TO SHARE 0001 SAVINGS",
+      "amount_cents": -200000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 1859274
+    },
+    {
+      "date": "2024-02-21",
+      "description": "ACH CREDIT OLD PORT OYSTER HOUSE PAYMENT",
+      "amount_cents": 287050,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2146324
+    },
+    {
+      "date": "2024-02-21",
+      "description": "POS PURCHASE STAPLES 00412 S PORTLAND",
+      "amount_cents": -6421,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2139903
+    },
+    {
+      "date": "2024-02-22",
+      "description": "ACH CREDIT CASCO BAY GRILL PAYMENT",
+      "amount_cents": 116734,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2256637
+    },
+    {
+      "date": "2024-02-22",
+      "description": "ACH DEBIT PORTLAND WATER DISTRICT",
+      "amount_cents": -21437,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2235200
+    },
+    {
+      "date": "2024-02-23",
+      "description": "ACH CREDIT BAYSIDE BISTRO PAYMENT",
+      "amount_cents": 361147,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2596347
+    },
+    {
+      "date": "2024-02-23",
+      "description": "SHARE DRAFT DRAFT #1045",
+      "amount_cents": -97500,
+      "group": null,
+      "check_number": "1045",
+      "balance_cents": 2498847
+    },
+    {
+      "date": "2024-02-26",
+      "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+      "amount_cents": 225450,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2724297
+    },
+    {
+      "date": "2024-02-26",
+      "description": "ACH DEBIT MAINE BRINE & SPICE",
+      "amount_cents": -188225,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2536072
+    },
+    {
+      "date": "2024-02-27",
+      "description": "ACH CREDIT PINE STATE CATERING PAYMENT",
+      "amount_cents": 172100,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2708172
+    },
+    {
+      "date": "2024-02-27",
+      "description": "ACH DEBIT MERIDIAN CARD PAYMENT",
+      "amount_cents": -65000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2643172
+    },
+    {
+      "date": "2024-02-28",
+      "description": "ACH CREDIT FORE STREET MARKET PAYMENT",
+      "amount_cents": 180400,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2823572
+    },
+    {
+      "date": "2024-02-28",
+      "description": "TRANSFER FROM SHARE 0001 SAVINGS",
+      "amount_cents": 300000,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 3123572
+    },
+    {
+      "date": "2024-02-29",
+      "description": "REMOTE DEPOSIT MOBILE CHECK DEP #271990",
+      "amount_cents": 212500,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 3336072
+    },
+    {
+      "date": "2024-02-29",
+      "description": "DIVIDEND SHARE DRAFT DIVIDEND",
+      "amount_cents": 61,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 3336133
+    },
+    {
+      "date": "2024-02-29",
+      "description": "ACH DEBIT ADP WAGE PAY",
+      "amount_cents": -1012475,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2323658
+    },
+    {
+      "date": "2024-02-29",
+      "description": "ACH DEBIT ADP TAX",
+      "amount_cents": -154106,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2169552
+    },
+    {
+      "date": "2024-02-29",
+      "description": "FEE MONTHLY SERVICE CHARGE",
+      "amount_cents": -1500,
+      "group": null,
+      "check_number": null,
+      "balance_cents": 2168052
+    }
+  ],
+  "controls": {
+    "opening_balance_cents": 1245018,
+    "closing_balance_cents": 2168052,
+    "group_totals": {},
+    "daily_balances": []
+  },
+  "flags": [
+    {
+      "code": "missing_row_balance",
+      "detail": "table row 14 (02/13/2024 ACH CREDIT MUNJOY HILL DELI PAYMENT): Balance cell blank; balance_cents null"
+    }
+  ]
+}

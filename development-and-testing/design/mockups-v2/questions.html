@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your questions · Tivor Technology</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data2.js"></script>
+<script src="assets/app2.js" defer></script>
+<style>
+  /* questions.html page-local layout. Colours come only from tokens.css variables. */
+  .qh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .qh h1 { font: 700 26px/34px var(--font-sans); letter-spacing: -.01em; margin-top: 4px; }
+  .qh p { color: var(--ink-2); margin-top: 6px; max-width: 78ch; }
+  .qh__side { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .qh__side .select { width: 320px; }
+
+  .qgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .prog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .prog .pt--wide { grid-column: 1 / -1; }
+  .pt .checks .chip { white-space: normal; height: auto; min-height: 22px; padding-top: 3px; padding-bottom: 3px; line-height: 14px; }
+  .pt { border: 1px solid var(--line); border-radius: var(--r-2); padding: 12px 14px; min-width: 0; }
+  .pt__k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .pt__v { font: 500 22px/30px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .pt--assume { border: 1.5px dashed var(--ink); }
+  .pt--assume .pt__v { font-style: italic; }
+  .pt .checks { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+  .q { border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); scroll-margin-top: 72px; }
+  .q + .q { margin-top: 16px; }
+  .q.is-open { border-color: var(--ink); }
+  .q.is-assume { border: 1.5px dashed var(--ink); }
+  .q__head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 16px 20px 12px; }
+  .q__n { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--ink); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); }
+  .q.is-answered .q__n { background: var(--ink); color: var(--surface); }
+  .q__text { font: 600 16px/24px var(--font-sans); }
+  .q__by { font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px; }
+  .opt { position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 14px 16px 14px 48px; border: 1px solid var(--line-mid); border-radius: var(--r-2); background: var(--surface); color: var(--ink); min-width: 0; }
+  .opt:hover { border-color: var(--ink); }
+  .opt::before { content: ""; position: absolute; left: 16px; top: 16px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--surface); }
+  .opt[aria-checked="true"] { border: 2px solid var(--ink); padding: 13px 15px 13px 47px; background: var(--surface-2); }
+  .opt[aria-checked="true"]::before { left: 15px; top: 15px; background: radial-gradient(circle, var(--ink) 0 5px, var(--surface) 5.5px); }
+  .opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .opt__k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .opt__label { font: 600 14px/20px var(--font-sans); }
+  .opt__eff { display: block; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .opt__eff b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .opt__src { font: 400 11px/16px var(--font-mono); color: var(--ink-muted); }
+  .q__foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 20px 16px; margin-top: 12px; border-top: 1px solid var(--line); }
+  .q__foot .state { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+  .q__foot .state b { color: var(--ink); }
+  .q__note { padding: 0 20px 16px; }
+  .q__note .textarea { min-height: 64px; }
+
+  .savebar { position: sticky; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding: 14px 20px; border: 1px solid var(--ink); border-radius: var(--r-2); background: var(--surface); box-shadow: var(--shadow-2); }
+  .savebar p { font-size: 13px; line-height: 20px; color: var(--ink-2); flex: 1 1 280px; }
+  .savebar p b { color: var(--ink); }
+
+  .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 72px; }
+  .how li { font-size: 13px; line-height: 20px; }
+  .sumtbl td, .sumtbl th { font-size: 12px; }
+
+  @media (max-width: 1200px) {
+    .qgrid { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; }
+  }
+  @media (max-width: 900px) {
+    .qh { grid-template-columns: minmax(0, 1fr); }
+    .qh__side { align-items: flex-start; }
+    .qh__side .select { width: 100%; }
+    .prog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .prog .pt--wide { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .qh h1 { font-size: 22px; line-height: 30px; }
+    .prog { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pt { padding: 10px; }
+    .pt__v { font-size: 18px; line-height: 26px; }
+    .q__head { grid-template-columns: 32px minmax(0, 1fr); padding: 14px 16px 10px; }
+    .q__head > .chip, .q__head > .q__st { grid-column: 2; justify-self: start; }
+    .opts { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+    .q__foot { padding: 12px 16px 14px; }
+    .q__note { padding: 0 16px 14px; }
+    .savebar { padding: 12px 14px; }
+    .savebar .btn { flex: 1 1 auto; }
+  }
+
+  /* stacked rows on phones for the parity-gap tables (token variables only) */
+  @media (max-width: 720px) {
+    .stk thead { display: none; }
+    .stk, .stk tbody, .stk tr, .stk td { display: block; width: 100%; }
+    .stk tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .stk td { border: 0 !important; padding: 4px 0 !important; text-align: left !important; }
+    .stk td[data-l]::before { content: attr(data-l); display: block; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  }
+</style>
+</head>
+<body data-page="questions">
+<div class="app">
+  <aside id="ui-sidebar"></aside>
+  <div class="app__main">
+    <header id="ui-topbar"></header>
+    <main class="page" id="ui-main">
+
+      <header class="qh" id="qh"></header>
+
+      <div class="qgrid">
+        <div>
+          <div class="tabs mb-4" role="tablist" id="qtype" aria-label="What needs a person">
+            <button class="tab" role="tab" id="tab-q" aria-controls="pane-q" aria-selected="true" data-pane="q">Questions</button>
+            <button class="tab" role="tab" id="tab-labels" aria-controls="pane-labels" aria-selected="false" data-pane="labels">Labels</button>
+            <button class="tab" role="tab" id="tab-judge" aria-controls="pane-judge" aria-selected="false" data-pane="judge">Judgment calls</button>
+          </div>
+          <div id="pane-labels" role="tabpanel" aria-labelledby="tab-labels" hidden></div>
+          <div id="pane-judge" role="tabpanel" aria-labelledby="tab-judge" hidden></div>
+          <div id="pane-q" role="tabpanel" aria-labelledby="tab-q">
+          <div class="prog" id="prog"></div>
+          <div class="row row--wrap row--8 mb-4">
+            <div class="tabs tabs--pill" role="tablist" id="filter" aria-label="Filter questions">
+              <button class="tab" role="tab" aria-selected="true" data-f="all">All</button>
+              <button class="tab" role="tab" aria-selected="false" data-f="open">Unanswered</button>
+              <button class="tab" role="tab" aria-selected="false" data-f="done">Answered</button>
+              <button class="tab" role="tab" aria-selected="false" data-f="assume">Assumptions</button>
+            </div>
+          </div>
+          <div id="qs"></div>
+          <div class="savebar" id="savebar"></div>
+          </div>
+        </div>
+        <aside class="side" aria-label="How questions work">
+          <section class="card">
+            <div class="card__head"><h2>How these questions work</h2></div>
+            <div class="card__body">
+              <ol class="notes-list how">
+                <li><span><b>Code finds them.</b> Only things a person can answer: is this payment a salary or a purchase, is money from the sister company a loan or an investment.</span></li>
+                <li><span><b>Code computes both effects.</b> Every figure under an option comes from the locked model, not from a model's typing.</span></li>
+                <li><span><b>A tester on the other vendor checks the wording</b> for leading language and for a missing effect figure.</span></li>
+                <li><span><b>Unanswered questions still ship,</b> labelled ASSUMPTION on the dashboard and in the playbook, and listed for the reviewer at sign-off.</span></li>
+              </ol>
+            </div>
+          </section>
+          <section class="card card--flush">
+            <div class="card__head"><h2>Other jobs with questions</h2></div>
+            <div class="table-wrap"><table class="table table--dense sumtbl" id="others"><thead><tr><th>Job</th><th class="num">Open</th><th></th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('ui:ready', () => {
+  const PG2 = window.PG2 || {}, UI = window.UI || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const M = (h) => UI.modal('<div class="modal__panel" tabindex="-1">' + h + '</div>');
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const all = PG2.jobs || [];
+  const withQ = all.filter(j => (j.questions || []).length);
+  if (!withQ.length) { $('#ui-main').innerHTML = '<div class="empty"><p class="empty__title">No questions waiting</p><p class="empty__text">Code has not found anything only a person can answer.</p></div>'; return; }
+
+  const qp = new URLSearchParams(location.search);
+  const asked = (all.find(j => j.id === (qp.get('job') || qp.get('id'))));
+  if (asked && !(asked.questions || []).length) {
+    const st9 = (asked.steps || []).find(s => s.n === 9) || {};
+    $('#ui-main').innerHTML = `<div class="empty"><p class="empty__title">No questions for ${esc(asked.id)} yet</p><p class="empty__text">${st9.status === 'locked' ? 'Questions are found at step 9. This job is at step ' + esc(asked.currentStep) + '.' : 'Code found nothing that only a person can answer.'}</p><div class="btn-row mt-3"><a class="btn btn--secondary btn--sm" href="job.html?job=${encodeURIComponent(asked.id)}">Back to job</a>${withQ.map(j => `<a class="btn btn--ghost btn--sm" href="questions.html?job=${encodeURIComponent(j.id)}">${esc(j.id)}</a>`).join('')}</div></div>`;
+    return;
+  }
+  const waitingYou = (j) => (j.steps || []).some(s => s.n === 9 && s.status === 'waiting_you');
+  const job = withQ.find(j => j.id === (qp.get('job') || qp.get('id'))) || withQ.find(waitingYou) || withQ.find(j => j.questions.some(q => q.answer == null)) || withQ[0];
+  const client = (PG2.clients || []).find(c => c.id === job.clientId) || { name: job.clientId };
+  const cname = (j) => ((PG2.clients || []).find(c => c.id === j.clientId) || {}).name || j.clientId;
+  const users = PG2.users || [];
+  const userName = (u) => { if (u && typeof u === 'string' && PG2.userName) return PG2.userName(u); if (!u) return '—'; if (typeof u === 'object') return u.name || u.id; const x = users.find(v => v.id === u || v.name === u); return x ? x.name : u; };
+  const vend = (v) => !v ? '' : (['claude', 'chatgpt'].includes(v) && UI.vendor ? UI.vendor(v) : '<span class="chip chip--label chip--sm">' + esc(v) + '</span>');
+  const step9 = (job.steps || []).find(s => s.n === 9) || {};
+  const qs = job.questions;
+
+  // working copy of answers (mockup state); 'A' | 'B' | 'assumption' | null
+  const norm = (a) => a == null ? null : (String(a).toUpperCase() === 'A' || a === 'optionA') ? 'A' : (String(a).toUpperCase() === 'B' || a === 'optionB') ? 'B' : String(a).toLowerCase().startsWith('assum') ? 'assumption' : a;
+  const ans = {}; const notes = {};
+  qs.forEach(q => { ans[q.id] = q.answer == null && q.assumption ? 'assumption' : norm(q.answer); });
+  const openQ = (j) => j.questions.filter(q => q.answer == null && !q.assumption).length;
+  const assumedLabel = (q) => q.assumption && q['option' + q.assumption] ? 'option ' + q.assumption + ' (' + q['option' + q.assumption].label + ')' : '';
+  const saved = Object.assign({}, ans);
+
+  const effHTML = (o) => {
+    const e = o && o.effect;
+    if (e == null) return '<span class="opt__eff">No effect figure: the tester flags this.</span>';
+    if (typeof e === 'string') return `<span class="opt__eff">${esc(e).replace(/([−\-+]?[₹$][\d,.]+(?:\s?(?:L|Cr|k|K|M))?|[−\-+]?\d[\d,.]*%)/g, '<b>$1</b>')}</span>`;
+    if (typeof e === 'object') return `<span class="opt__eff">${Object.entries(e).map(([k, v]) => `${esc(k)}: <b>${esc(v)}</b>`).join('<br>')}</span>`;
+    return `<span class="opt__eff">${esc(e)}</span>`;
+  };
+
+  /* ---------- header ---------- */
+  $('#qh').innerHTML = `
+    <div>
+      <span class="eyebrow">Step 9 · ${esc(client.name)} · <span class="mono">${esc(job.id)}</span></span>
+      <h1>Your questions</h1>
+      <p>Code found what only a person can answer and computed what each answer does to the numbers. Answer them in one sitting. Anything you leave ships labelled <b>ASSUMPTION</b>.</p>
+      ${step9.status === 'passed' ? '<p><b>Step 9 has already passed for this job.</b> Changing an answer now re-opens step 9 and every later step that uses it.</p>' : ''}
+    </div>
+    <div class="qh__side">
+      <label class="sr-only" for="jobpick">Switch job</label>
+      <select class="select" id="jobpick">${withQ.map(j => `<option value="${esc(j.id)}" ${j.id === job.id ? 'selected' : ''}>${esc(j.id)} · ${esc(cname(j))} · ${openQ(j)} open</option>`).join('')}</select>
+      <a class="btn btn--secondary btn--sm" href="job.html?job=${encodeURIComponent(job.id)}#step-9">Back to job</a>
+    </div>`;
+  $('#jobpick').addEventListener('change', (e) => { location.href = 'questions.html?job=' + encodeURIComponent(e.target.value); });
+
+  /* ---------- parity gaps 5 and 6 (doc 74 §5.3): Labels (step 7) and Judgment calls (step 11) ---------- */
+  const money = (n) => UI.fmtMoney ? UI.fmtMoney(n, job.currency) : String(n);
+  const labs = ((PG2.labelQueue || {})[job.id] || []).slice().sort((a, b) => b.amount - a.amount);
+  const labPick = {}; labs.forEach(l => { labPick[l.id] = l.chosen; });
+  const renderLabels = () => {
+    const changed = labs.filter(l => labPick[l.id] !== l.chosen);
+    $('#pane-labels').innerHTML = labs.length ? `<p class="small muted mb-3">Step 7: labels where the three votes were not unanimous, largest money first. You can change a label until sign-off; code then recomputes from step 8. Same actions as <span class="mono">pg_label_queue</span> and <span class="mono">pg_label_decide</span> in chat.</p>
+      <div class="card card--flush"><div class="table-wrap" style="border:0"><table class="table stk"><thead><tr><th>Payee or payer</th><th class="num">Money</th><th>Votes</th><th>Label</th></tr></thead><tbody>${labs.map(l => `<tr><td data-l="Payee or payer"><b>${esc(l.name)}</b><span class="sub">${esc(l.txns)} transactions · ${esc(l.by)}</span></td><td class="num mono" data-l="Money">${money(l.amount)}</td><td class="small" data-l="Votes">${esc(l.votes)}</td>
+        <td data-l="Label"><div class="seg" role="radiogroup" aria-label="Label for ${esc(l.name)}">${l.options.map((o, i) => `<label><input type="radio" name="lab-${esc(l.id)}" value="${esc(o)}" data-lab="${esc(l.id)}" ${labPick[l.id] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>
+      <div class="card__foot row row--8" style="justify-content:space-between;flex-wrap:wrap"><span class="small">${changed.length ? '<b>' + changed.length + ' label change' + (changed.length > 1 ? 's' : '') + '</b> not saved.' : 'No changes.'}</span><button type="button" class="btn btn--primary btn--sm" id="lab-save" ${changed.length ? '' : 'aria-disabled="true"'}>Save label changes</button></div></div>`
+      : `<div class="empty"><p class="empty__title">No label disagreements for ${esc(job.id)}</p><p class="empty__text">Step 7 found no label where the three votes split, or it has not run yet.</p></div>`;
+  };
+  $('#pane-labels').addEventListener('change', (e) => { const r = e.target.closest('[data-lab]'); if (r) { labPick[r.dataset.lab] = r.value; renderLabels(); const f = $('#pane-labels [data-lab="' + r.dataset.lab + '"]:checked'); if (f) f.focus(); } });
+  $('#pane-labels').addEventListener('click', (e) => {
+    if (!e.target.closest('#lab-save')) return;
+    const ch = labs.filter(l => labPick[l.id] !== l.chosen);
+    if (!ch.length) { UI.toast('Change a label first.'); return; }
+    M(`<div class="modal__head"><h2 class="modal__title">Save ${ch.length} label change${ch.length > 1 ? 's' : ''}?</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+      <div class="modal__body"><ul class="notes-list">${ch.map(l => `<li><span><b>${esc(l.name)}</b>: ${esc(l.chosen)} → ${esc(labPick[l.id])} (${money(l.amount)})</span></li>`).join('')}</ul><p class="small muted mt-3">Logged as an override. Code recomputes from step 8 and the reviewer sees it on the sign-off list.</p></div>
+      <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-lab-ok>Save changes</button></div>`);
+  });
+  const issues = PG2.issues || [];
+  const mine = issues.filter(i => i.jobId === job.id);
+  const step11 = (job.steps || []).find(s => s.n === 11) || {};
+  const issueRows = (list) => `<div class="card card--flush"><div class="table-wrap" style="border:0"><table class="table stk"><thead><tr><th>Job</th><th>Red-team issue</th><th>Your judgment</th><th></th></tr></thead><tbody>${list.map(i => {
+      const j = all.find(x => x.id === i.jobId) || {}; const shipped = j.status === 'shipped';
+      return `<tr><td data-l="Job"><a class="mono" href="job.html?job=${encodeURIComponent(i.jobId)}#step-11">${esc(i.jobId)}</a></td><td data-l="Red-team issue">${esc(i.claim)}<span class="sub">${esc(i.raisedBy)}</span></td><td data-l="Your judgment">${esc(i.decision)}<span class="sub">${UI.chip('pass', 'Judged')} by ${esc(userName(i.by))}</span></td>
+        <td>${shipped ? '<span class="small muted">Shipped: locked</span>' : `<button type="button" class="btn btn--secondary btn--sm" data-judge="${esc(i.id)}">Change judgment</button>`}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+  const renderJudge = () => {
+    const others = issues.filter(i => i.jobId !== job.id);
+    $('#pane-judge').innerHTML = `<p class="small muted mb-3">Step 11: issues the red team raised that need a person. No model can close one. Same actions as <span class="mono">pg_issues</span> and <span class="mono">pg_issue_judge</span> in chat.</p>` +
+      (mine.length ? issueRows(mine) : `<div class="empty empty--sm mb-4"><p class="empty__title">No judgment calls for ${esc(job.id)} yet</p><p class="empty__text">Step 11 (red team) ${step11.status === 'passed' ? 'found nothing that needs a person' : 'has not run for this job'}. When it does, issues appear here.</p></div>`) +
+      (others.length ? `<h2 class="mt-4 mb-2" style="font-size:16px">Judgment calls on your other jobs</h2>` + issueRows(others) : '');
+  };
+  $('#pane-judge').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-judge]'); if (!b) return;
+    const i = issues.find(x => x.id === b.dataset.judge); if (!i) return;
+    M(`<div class="modal__head"><h2 class="modal__title">Change judgment on ${esc(i.id)}</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+      <div class="modal__body"><p><b>Issue:</b> ${esc(i.claim)}</p>
+        <div class="field mt-3"><label for="jd-pick">Your judgment</label><select class="select" id="jd-pick"><option>${esc(i.decision)}</option><option>Accept the issue: change the finding</option><option>Ship the area marked UNPROVEN</option></select></div>
+        <div class="field mt-3"><label for="jd-why">Reason (required)</label><textarea class="textarea" id="jd-why" rows="3"></textarea></div>
+        <p class="small muted mt-3">Changing a judgment re-runs step 11 checks and later steps for ${esc(i.jobId)}. Logged.</p></div>
+      <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Cancel</button><button class="btn btn--primary" type="button" data-judge-ok="${esc(i.id)}">Record judgment</button></div>`);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.modal [data-lab-ok]')) { labs.forEach(l => { l.chosen = labPick[l.id]; }); UI.closeModal(); renderLabels(); UI.toast('Label changes saved. Code recomputes from step 8.'); return; }
+    const jo = e.target.closest('.modal [data-judge-ok]');
+    if (jo) {
+      const why = document.getElementById('jd-why');
+      if (why && !why.value.trim()) { why.focus(); UI.toast('Add a reason first.'); return; }
+      const i = issues.find(x => x.id === jo.dataset.judgeOk); const pick = document.getElementById('jd-pick');
+      if (i && pick) { i.decision = pick.value; i.by = (PG2.me || {}).id || i.by; }
+      UI.closeModal(); renderJudge(); UI.toast('Judgment recorded for ' + (i ? i.id : 'issue') + '. Logged.');
+    }
+  });
+  document.getElementById('tab-labels').textContent = 'Labels (' + labs.length + ')';
+  document.getElementById('tab-judge').textContent = 'Judgment calls (' + mine.length + ')';
+  document.getElementById('tab-q').textContent = 'Questions (' + qs.length + ')';
+  $$('#qtype .tab').forEach(b => b.addEventListener('click', () => {
+    $$('#qtype .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    ['q', 'labels', 'judge'].forEach(k => { $('#pane-' + k).hidden = k !== b.dataset.pane; });
+  }));
+  renderLabels(); renderJudge();
+  if (/^#(labels|judge)$/.test(location.hash)) { const tb = $('#tab-' + location.hash.slice(1)); if (tb) tb.click(); }
+
+  /* ---------- others ---------- */
+  $('#others tbody').innerHTML = withQ.map(j => `<tr class="${j.id === job.id ? 'is-selected' : ''}"><td><a href="questions.html?job=${encodeURIComponent(j.id)}" class="mono">${esc(j.id)}</a><span class="sub">${esc(cname(j))}</span></td><td class="num">${openQ(j)}</td><td>${waitingYou(j) ? UI.chip('waiting', 'Step 9') : ''}</td></tr>`).join('');
+
+  /* ---------- progress ---------- */
+  const g9 = (step9.gate && step9.gate.checks) || [];
+  const renderProg = () => {
+    const n = qs.length, a = qs.filter(q => ans[q.id] === 'A' || ans[q.id] === 'B').length, as = qs.filter(q => ans[q.id] === 'assumption').length, open = n - a - as;
+    $('#prog').innerHTML = `
+      <div class="pt"><div class="pt__k">Answered</div><div class="pt__v">${a}<span class="muted">/${n}</span></div></div>
+      <div class="pt"><div class="pt__k">Open</div><div class="pt__v">${open}</div></div>
+      <div class="pt pt--assume"><div class="pt__k">Assumption</div><div class="pt__v">${as}</div>${open ? `<div class="small muted">${as + open} if saved now</div>` : ''}</div>
+      <div class="pt pt--wide"><div class="pt__k">Wording tester · ${esc((step9.tester || {}).who ? userName(step9.tester.who) : '')} ${vend((step9.tester || {}).vendor)}</div>
+        <div class="checks">${g9.length ? g9.map(c => UI.chip(c.pass === true ? 'pass' : c.pass === false ? 'fail' : 'pending', c.name)).join('') : UI.chip('pending', 'Neutral wording') + UI.chip('pending', 'Both effects shown') + UI.chip('pending', 'Effects from code')}</div></div>`;
+  };
+
+  /* ---------- questions ---------- */
+  const qHTML = (q, i) => {
+    const a = ans[q.id];
+    const who = saved[q.id] === a && q.answeredBy ? userName(q.answeredBy) : 'You';
+    const stateTxt = a === 'A' || a === 'B' ? `${esc(who)} chose <b>option ${a}</b>: ${esc((a === 'A' ? q.optionA : q.optionB).label)}.` : a === 'assumption' ? `<b>Left as an assumption.</b> It ships labelled ASSUMPTION${assumedLabel(q) ? ', using ' + esc(assumedLabel(q)) : ''} and is listed at sign-off.` : `<b>Not answered.</b> If left, it ships labelled ASSUMPTION.`;
+    const cls = a === 'A' || a === 'B' ? 'is-answered' : a === 'assumption' ? 'is-assume' : 'is-open';
+    const opt = (k, o) => `<button class="opt" type="button" role="radio" aria-checked="${a === k}" data-q="${esc(q.id)}" data-a="${k}" tabindex="${a === k || (a !== 'A' && a !== 'B' && k === 'A') ? 0 : -1}">
+        <span class="opt__k">Option ${k}</span><span class="opt__label">${esc(o && o.label)}</span>${effHTML(o)}<span class="opt__src">Effect computed by code from the locked model</span></button>`;
+    return `<article class="q ${cls}" id="q-${esc(q.id)}" data-state="${a === 'A' || a === 'B' ? 'done' : a === 'assumption' ? 'assume' : 'open'}">
+      <div class="q__head">
+        <span class="q__n">${i + 1}</span>
+        <div><h2 class="q__text" id="qt-${esc(q.id)}">${esc(q.text)}</h2>
+          <div class="q__by"><span class="mono">${esc(q.id)}</span> · written by ${esc((step9.worker || {}).who ? userName(step9.worker.who) : 'the question writer')} ${vend((step9.worker || {}).vendor)} · wording checked by ${esc((step9.tester || {}).who ? userName(step9.tester.who) : 'the tester')} ${vend((step9.tester || {}).vendor)}</div></div>
+        <span class="q__st">${a === 'A' || a === 'B' ? UI.chip('pass', 'Answered') : a === 'assumption' ? UI.chip('waiting', 'Assumption') : UI.chip('pending', 'Open')}</span>
+      </div>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-${esc(q.id)}">${opt('A', q.optionA)}${opt('B', q.optionB)}</div>
+      <div class="q__foot">
+        <span class="state">${stateTxt}</span><span class="spacer"></span>
+        ${a !== 'assumption' ? `<button class="btn btn--secondary btn--sm" type="button" data-assume="${esc(q.id)}">Leave as assumption</button>` : ''}
+        ${a != null ? `<button class="btn btn--ghost btn--sm" type="button" data-clear="${esc(q.id)}">Clear</button>` : ''}
+        <button class="btn btn--ghost btn--sm" type="button" data-note="${esc(q.id)}" aria-expanded="${notes[q.id] != null}">Add a note</button>
+      </div>
+      <div class="q__note" ${notes[q.id] != null ? '' : 'hidden'}><label class="sr-only" for="n-${esc(q.id)}">Note for ${esc(q.id)}</label><textarea class="textarea" id="n-${esc(q.id)}" data-notefor="${esc(q.id)}" placeholder="Why you chose this, for the reviewer and the client's fact file">${esc(notes[q.id] || '')}</textarea></div>
+    </article>`;
+  };
+  let filter = 'all';
+  const render = (focusSel) => {
+    $('#qs').innerHTML = qs.map(qHTML).join('');
+    applyFilter(); renderProg(); renderSave();
+    if (focusSel) { const el = $(focusSel); if (el) el.focus(); }
+  };
+  const applyFilter = () => { $$('#qs .q').forEach(el => { el.hidden = filter !== 'all' && el.dataset.state !== filter; }); };
+  const dirty = () => qs.some(q => ans[q.id] !== saved[q.id]) || Object.keys(notes).some(k => notes[k]);
+  const renderSave = () => {
+    const open = qs.filter(q => ans[q.id] == null).length;
+    const role = (PG2.me || {}).role;
+    const canAnswer = role !== 'reviewer';
+    $('#savebar').innerHTML = `<p>${dirty() ? '<b>Unsaved changes.</b> ' : ''}${open ? open + ' open question' + (open === 1 ? '' : 's') + ' will ship labelled ASSUMPTION.' : 'Every question has an answer or an assumption.'} Answers are logged with your name and time.</p>
+      ${canAnswer ? `<button class="btn btn--primary" type="button" id="save">Save answers</button>` : `<button class="btn" type="button" aria-disabled="true" data-reason="Reviewers sign off; analysts answer questions.">Save answers</button>`}`;
+  };
+
+  $('#qs').addEventListener('click', (e) => {
+    const o = e.target.closest('.opt');
+    if (o) { ans[o.dataset.q] = o.dataset.a; render(`.opt[data-q="${CSS.escape(o.dataset.q)}"][data-a="${o.dataset.a}"]`); return; }
+    const as = e.target.closest('[data-assume]');
+    if (as) { ans[as.dataset.assume] = 'assumption'; render(`#q-${CSS.escape(as.dataset.assume)} [data-clear]`); UI.toast('Marked as an assumption. It will be labelled on the dashboard and at sign-off.'); return; }
+    const cl = e.target.closest('[data-clear]');
+    if (cl) { ans[cl.dataset.clear] = null; render(`#q-${CSS.escape(cl.dataset.clear)} .opt`); return; }
+    const nb = e.target.closest('[data-note]');
+    if (nb) { const box = nb.closest('.q').querySelector('.q__note'); box.hidden = !box.hidden; nb.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) box.querySelector('textarea').focus(); }
+  });
+  $('#qs').addEventListener('input', (e) => { const t = e.target.closest('[data-notefor]'); if (t) { notes[t.dataset.notefor] = t.value; renderSave(); } });
+  // arrow keys inside each radiogroup
+  $('#qs').addEventListener('keydown', (e) => {
+    const o = e.target.closest('.opt'); if (!o) return;
+    if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault(); const k = o.dataset.a === 'A' ? 'B' : 'A'; ans[o.dataset.q] = k; render(`.opt[data-q="${CSS.escape(o.dataset.q)}"][data-a="${k}"]`);
+    }
+  });
+  $$('#filter .tab').forEach(b => b.addEventListener('click', () => { $$('#filter .tab').forEach(x => x.setAttribute('aria-selected', String(x === b))); filter = b.dataset.f; applyFilter(); }));
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#save')) {
+      const rows = qs.map((q, i) => { const a = ans[q.id]; return `<tr><td class="mono">${i + 1}</td><td>${esc(q.text)}</td><td>${a === 'A' || a === 'B' ? 'Option ' + a + ': ' + esc((a === 'A' ? q.optionA : q.optionB).label) : '<i>Assumption</i>'}</td></tr>`; }).join('');
+      M(`<div class="modal__head"><h2 class="modal__title">Save ${qs.length} answers for ${esc(job.id)}?</h2><button type="button" class="btn btn--ghost btn--icon" data-close aria-label="Close">✕</button></div>
+        <div class="modal__body"><div class="table-wrap"><table class="table table--dense"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p>Step 9's gate records every answer or default. The model is then recomputed by code for the answered areas.</p></div>
+        <div class="modal__foot"><button class="btn btn--secondary" type="button" data-close>Keep editing</button><button class="btn btn--primary" type="button" data-confirm>Save answers</button></div>`);
+      return;
+    }
+    if (e.target.closest('.modal [data-confirm]')) {
+      qs.forEach(q => { if (ans[q.id] == null) ans[q.id] = 'assumption'; saved[q.id] = ans[q.id]; });
+      Object.keys(notes).forEach(k => delete notes[k]);
+      UI.closeModal(); render(); UI.toast('Answers saved and logged. Code is recomputing the affected areas.'); return;
+    }
+    const gated = e.target.closest('#savebar .btn[aria-disabled="true"]');
+    if (gated) UI.toast(gated.dataset.reason);
+  });
+
+  render();
+});
+</script>
+</body>
+</html>

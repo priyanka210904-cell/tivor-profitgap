@@ -1,0 +1,8 @@
+{
+  "doc": "fx_sales_register.xlsx",
+  "checks": [
+    "grand_total_vs_records"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

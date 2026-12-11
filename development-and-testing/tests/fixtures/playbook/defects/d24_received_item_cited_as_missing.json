@@ -1,0 +1,23 @@
+{
+ "id": "d24_received_item_cited_as_missing",
+ "what": "An absence claim citing nr:bank_statement, but bank statements were received.",
+ "patches": [
+  {
+   "section": "s8",
+   "old": "We looked at who chases unpaid invoices today.",
+   "new": "The files cannot show who chases unpaid invoices today."
+  }
+ ],
+ "claims_add": {
+  "s8": [
+   {
+    "claim_id": "c9",
+    "sentence_ref": "markdown_with_placeholders:2",
+    "cites": [
+     "nr:bank_statement"
+    ],
+    "tag": "VERIFIED"
+   }
+  ]
+ }
+}

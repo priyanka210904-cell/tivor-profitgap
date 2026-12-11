@@ -1,0 +1,125 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-sample-in-sales-B",
+ "version": 1,
+ "format": "csv",
+ "doc_type": "sales_register",
+ "format_fingerprint": {
+  "producer": "Sales register with invoice lines (synthetic Indian sample)",
+  "doc_type": "sales_register",
+  "header_regex": "^Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total$"
+ },
+ "text": {
+  "delimiter": ",",
+  "quote_char": "\""
+ },
+ "regions": [
+  {
+   "id": "main",
+   "where": {
+    "sheet": "csv",
+    "range": "used"
+   },
+   "header_row_regex": "(?i)^invoice no,date,"
+  }
+ ],
+ "columns": {
+  "invoice_no": {
+   "col": {
+    "header_regex": "^Invoice No$"
+   }
+  },
+  "date": {
+   "col": {
+    "header_regex": "^Date$"
+   },
+   "format": "DD-MM-YYYY"
+  },
+  "customer": {
+   "col": {
+    "header_regex": "^Customer$"
+   }
+  },
+  "description": {
+   "col": {
+    "header_regex": "^Description$"
+   },
+   "line": true
+  },
+  "qty": {
+   "col": {
+    "header_regex": "^Qty$"
+   },
+   "line": true
+  },
+  "unit": {
+   "col": {
+    "header_regex": "^Unit$"
+   },
+   "line": true
+  },
+  "rate": {
+   "col": {
+    "header_regex": "^Rate$"
+   },
+   "line": true
+  },
+  "value": {
+   "col": {
+    "header_regex": "^Line Amount$"
+   },
+   "line": true
+  },
+  "amount": {
+   "col": {
+    "header_regex": "^Invoice Total$"
+   }
+  }
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "continuation": {
+  "when": {
+   "all": [
+    {
+     "field": "amount",
+     "op": "empty"
+    },
+    {
+     "field": "value",
+     "op": "nonempty"
+    }
+   ]
+  }
+ },
+ "control_rows": [
+  {
+   "name": "grand_total",
+   "when": {
+    "row_text_regex": "^GRAND TOTAL,"
+   },
+   "fields": {
+    "printed_grand_total": "amount"
+   },
+   "foots": "all"
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "row_text_regex": "^Invoice No,Date,"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "confirmed_by": null,
+ "tester_checklist_ref": null
+}

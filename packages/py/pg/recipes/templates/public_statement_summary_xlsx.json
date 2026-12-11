@@ -1,0 +1,330 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-public-fs-summary-A",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "financial_statements",
+  "format_fingerprint": {
+   "producer": "Annual report statement summary, one block per year (₹ crore)",
+   "header_regex": "^Particulars,Amount",
+   "doc_type": "financial_statements"
+  },
+  "regions": [
+   {
+    "id": "pl2024",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2024\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2024-03-31",
+     "period_start": "2023-04-01"
+    }
+   },
+   {
+    "id": "pl2025",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2025\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2025-03-31",
+     "period_start": "2024-04-01"
+    }
+   },
+   {
+    "id": "pl2026",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2026\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2026-03-31",
+     "period_start": "2025-04-01"
+    }
+   },
+   {
+    "id": "bs2024",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2024\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2024-03-31"
+    }
+   },
+   {
+    "id": "bs2025",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2025\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2025-03-31"
+    }
+   },
+   {
+    "id": "bs2026",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2026\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2026-03-31"
+    }
+   }
+  ],
+  "columns": {
+   "label": {
+    "col": 1
+   },
+   "value": {
+    "col": 2
+   }
+  },
+  "sign": {
+   "convention": "signed_amount"
+  },
+  "scale": {
+   "default": "crores"
+  },
+  "control_rows": [
+   {
+    "name": "revenue",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Revenue from operations$"
+    },
+    "fields": {
+     "revenue": "value"
+    }
+   },
+   {
+    "name": "net_income",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^(Net profit attributable to shareholders|Profit after tax)$"
+    },
+    "fields": {
+     "net_income": "value"
+    }
+   },
+   {
+    "name": "total_assets",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Total assets$"
+    },
+    "fields": {
+     "total_assets": "value"
+    }
+   },
+   {
+    "name": "total_equity",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Total equity$"
+    },
+    "fields": {
+     "total_equity": "value"
+    }
+   }
+  ],
+  "row_classes": [
+   {
+    "class": "informational",
+    "when": {
+     "label_regex": "^Total equity and liabilities$"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "foots": []
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-public-fs-summary-B",
+  "version": 1,
+  "format": "xlsx",
+  "doc_type": "financial_statements",
+  "format_fingerprint": {
+   "producer": "Annual report statement summary, one block per year (₹ crore) (reader B)",
+   "header_regex": "^Particulars,Amount",
+   "doc_type": "financial_statements"
+  },
+  "regions": [
+   {
+    "id": "pl2024",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2024\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2024-03-31",
+     "period_start": "2023-04-01"
+    }
+   },
+   {
+    "id": "pl2025",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2025\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2025-03-31",
+     "period_start": "2024-04-01"
+    }
+   },
+   {
+    "id": "pl2026",
+    "where": {
+     "sheet": "Income Statement",
+     "range": "used"
+    },
+    "start_regex": "^For the year ended 31 March 2026\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "income_statement",
+     "period_end": "2026-03-31",
+     "period_start": "2025-04-01"
+    }
+   },
+   {
+    "id": "bs2024",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2024\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2024-03-31"
+    }
+   },
+   {
+    "id": "bs2025",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2025\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2025-03-31"
+    }
+   },
+   {
+    "id": "bs2026",
+    "where": {
+     "sheet": "Balance Sheet",
+     "range": "used"
+    },
+    "start_regex": "^As at 31 March 2026\\b",
+    "header_row_regex": "^Particulars,Amount",
+    "set": {
+     "statement": "balance_sheet",
+     "period_end": "2026-03-31"
+    }
+   }
+  ],
+  "columns": {
+   "label": {
+    "col": 1
+   },
+   "value": {
+    "col": 2
+   }
+  },
+  "sign": {
+   "convention": "signed_amount"
+  },
+  "scale": {
+   "default": "crores"
+  },
+  "control_rows": [
+   {
+    "name": "revenue",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Revenue from operations$"
+    },
+    "fields": {
+     "revenue": "value"
+    }
+   },
+   {
+    "name": "net_income",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^(Net profit attributable to shareholders|Profit after tax)$"
+    },
+    "fields": {
+     "net_income": "value"
+    }
+   },
+   {
+    "name": "total_assets",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Total assets$"
+    },
+    "fields": {
+     "total_assets": "value"
+    }
+   },
+   {
+    "name": "total_equity",
+    "key": "period_end",
+    "when": {
+     "label_regex": "^Total equity$"
+    },
+    "fields": {
+     "total_equity": "value"
+    }
+   }
+  ],
+  "row_classes": [
+   {
+    "class": "informational",
+    "when": {
+     "label_regex": "^Total equity and liabilities$"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "foots": []
+ }
+}

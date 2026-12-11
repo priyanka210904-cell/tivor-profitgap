@@ -1,0 +1,31 @@
+{
+ "id": "d30_profit_without_owner_formula",
+ "what": "Section 11 discusses the margin before interest for FY2025 but leaves out the owner's own P/L for that year, which the locked model holds (R-103; Task E2, owner's rule 2026-11-21).",
+ "model_add": {
+  "metrics": [
+   [
+    "operating_margin",
+    "FY2025",
+    "61200.000000",
+    "money",
+    "derived",
+    "D"
+   ],
+   [
+    "owner_formula_result",
+    "FY2025",
+    "48300.000000",
+    "money",
+    "derived",
+    "D"
+   ]
+  ]
+ },
+ "patches": [
+  {
+   "section": "s11",
+   "old": "rests on a single file.\n",
+   "new": "rests on a single file. The margin before interest was {{m:operating_margin@FY2025}}.\n"
+  }
+ ]
+}

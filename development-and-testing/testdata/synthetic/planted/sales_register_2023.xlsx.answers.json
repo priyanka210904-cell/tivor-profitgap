@@ -1,0 +1,116 @@
+{
+  "doc": "sales_register_2023.xlsx",
+  "doc_type": "sales_register",
+  "submission_file": "sales_register_2023.xlsx.submission.json",
+  "control_doc": false,
+  "n_errors": 3,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M3",
+      "description": "transpose two digits of an amount",
+      "record_indices": [
+        11
+      ],
+      "field": [
+        "amount_cents",
+        null
+      ],
+      "before": 1073100,
+      "after": 1071300,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "grand_total_vs_records",
+        "months_sum_to_records",
+        "period_totals",
+        "sales_vs_gl_invoices",
+        "sales_vs_gl_total"
+      ],
+      "record_keys_submission": [
+        [
+          "1012",
+          null,
+          1071300
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "1012",
+          null,
+          1073100
+        ]
+      ]
+    },
+    {
+      "id": "E2",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        8
+      ],
+      "field": [
+        "customer",
+        null
+      ],
+      "before": "Eastern Prom Provisions",
+      "after": "Harbor Fish Market LLC",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "1009",
+          "2023-02-10",
+          410460
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "1009",
+          "2023-02-10",
+          410460
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        58
+      ],
+      "field": [
+        "customer",
+        null
+      ],
+      "before": "Harbor Fish Market LLC",
+      "after": "Deering Oaks Cafe",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "1058",
+          "2023-10-26",
+          1588770
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "1058",
+          "2023-10-26",
+          1588770
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "grand_total_vs_records",
+    "months_sum_to_records",
+    "period_totals",
+    "sales_vs_gl_invoices",
+    "sales_vs_gl_total"
+  ]
+}

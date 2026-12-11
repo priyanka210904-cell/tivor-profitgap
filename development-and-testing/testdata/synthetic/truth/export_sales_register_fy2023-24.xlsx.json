@@ -1,0 +1,884 @@
+{
+ "doc": "export_sales_register_fy2023-24.xlsx",
+ "status": "extracted",
+ "doc_type": "sales_register",
+ "currency_note": "invoices are billed in EUR, USD or INR; amounts below are in the invoice's own currency",
+ "records": [
+  {
+   "invoice_no": "DAF/EXP/001/23-24",
+   "date": "2023-04-03",
+   "date_printed": "03.04.2023",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "355557.00",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "355557.00"
+    },
+    {
+     "description": "Freight and insurance extra",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/002/23-24",
+   "date": "2023-04-15",
+   "date_printed": "15.04.2023",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "66144.45",
+   "fcl": 3,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "38941.45"
+    },
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "27203.00"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/003/23-24",
+   "date": "2023-04-20",
+   "date_printed": "20.04.2023",
+   "customer": "Aurelia Fine Foods BV",
+   "currency": "EUR",
+   "amount": "25968.25",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "25968.25"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/004/23-24",
+   "date": "2023-04-26",
+   "date_printed": "26.04.2023",
+   "customer": "Palmyra Retail Stores",
+   "currency": "INR",
+   "amount": "2166651.75",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "882207.20"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "1284444.55"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/005/23-24",
+   "date": "2023-05-02",
+   "date_printed": "02.05.2023",
+   "customer": "Northgate Grocers Ltd",
+   "currency": "USD",
+   "amount": "9067.30",
+   "fcl": 2,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "9067.30"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/006/23-24",
+   "date": "2023-05-11",
+   "date_printed": "11.05.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "32093.10",
+   "fcl": 1,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "32093.10"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/007/23-24",
+   "date": "2023-05-21",
+   "date_printed": "21.05.2023",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "13206.85",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "13206.85"
+    },
+    {
+     "description": "Shipping terms: FOB Chennai",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/008/23-24",
+   "date": "2023-06-02",
+   "date_printed": "02.06.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "15371.50",
+   "fcl": 2,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "15371.50"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/009/23-24",
+   "date": "2023-06-12",
+   "date_printed": "12.06.2023",
+   "customer": "Bayfront Pantry Co",
+   "currency": "USD",
+   "amount": "32672.75",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "17863.90"
+    },
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "14808.85"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/010/23-24",
+   "date": "2023-06-18",
+   "date_printed": "18.06.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "6303.90",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "6303.90"
+    },
+    {
+     "description": "Against advance received",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/011/23-24",
+   "date": "2023-06-26",
+   "date_printed": "26.06.2023",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "60384.20",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "24259.65"
+    },
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "36124.55"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/012/23-24",
+   "date": "2023-07-08",
+   "date_printed": "08.07.2023",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "845745.00",
+   "fcl": 1,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "845745.00"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/013/23-24",
+   "date": "2023-07-17",
+   "date_printed": "17.07.2023",
+   "customer": "Palmyra Retail Stores",
+   "currency": "INR",
+   "amount": "808260.20",
+   "fcl": 1,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "808260.20"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/014/23-24",
+   "date": "2023-07-26",
+   "date_printed": "26.07.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "15773.90",
+   "fcl": 3,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "15773.90"
+    },
+    {
+     "description": "Packing: 12 jars per carton",
+     "amount": null
+    },
+    {
+     "description": "Freight and insurance extra",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/015/23-24",
+   "date": "2023-07-30",
+   "date_printed": "30.07.2023",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "31312.75",
+   "fcl": 2,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "31312.75"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/016/23-24",
+   "date": "2023-08-04",
+   "date_printed": "04.08.2023",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "4329346.50",
+   "fcl": 1,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "388682.50"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "1774253.90"
+    },
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "2166410.10"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/017/23-24",
+   "date": "2023-08-11",
+   "date_printed": "11.08.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "39832.90",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "10513.60"
+    },
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "29319.30"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/018/23-24",
+   "date": "2023-08-19",
+   "date_printed": "19.08.2023",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "32109.60",
+   "fcl": 2,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "32109.60"
+    },
+    {
+     "description": "Against advance received",
+     "amount": null
+    },
+    {
+     "description": "Shipping terms: FOB Chennai",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/019/23-24",
+   "date": "2023-08-27",
+   "date_printed": "27.08.2023",
+   "customer": "Palmyra Retail Stores",
+   "currency": "INR",
+   "amount": "1808545.50",
+   "fcl": 1,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "202308.95"
+    },
+    {
+     "description": "Packing: 12 jars per carton",
+     "amount": null
+    },
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "1606236.55"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/020/23-24",
+   "date": "2023-09-05",
+   "date_printed": "05.09.2023",
+   "customer": "Bayfront Pantry Co",
+   "currency": "USD",
+   "amount": "10031.30",
+   "fcl": 2,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "10031.30"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/021/23-24",
+   "date": "2023-09-10",
+   "date_printed": "10.09.2023",
+   "customer": "Bayfront Pantry Co",
+   "currency": "USD",
+   "amount": "41563.60",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "41563.60"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/022/23-24",
+   "date": "2023-09-19",
+   "date_printed": "19.09.2023",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "64166.35",
+   "fcl": 1,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "24854.95"
+    },
+    {
+     "description": "Freight and insurance extra",
+     "amount": null
+    },
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "39311.40"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/023/23-24",
+   "date": "2023-09-25",
+   "date_printed": "25.09.2023",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "1498792.25",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "330988.85"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "1167803.40"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/024/23-24",
+   "date": "2023-10-06",
+   "date_printed": "06.10.2023",
+   "customer": "Bayfront Pantry Co",
+   "currency": "USD",
+   "amount": "39712.45",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "39712.45"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/025/23-24",
+   "date": "2023-10-15",
+   "date_printed": "15.10.2023",
+   "customer": "Coralstone Hypermarkets Pvt Ltd",
+   "currency": "INR",
+   "amount": "2595400.85",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "347538.75"
+    },
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "2247862.10"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/026/23-24",
+   "date": "2023-10-25",
+   "date_printed": "25.10.2023",
+   "customer": "Aurelia Fine Foods BV",
+   "currency": "EUR",
+   "amount": "76658.75",
+   "fcl": 2,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "35247.40"
+    },
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "35706.30"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "5705.05"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/027/23-24",
+   "date": "2023-11-04",
+   "date_printed": "04.11.2023",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "9050.50",
+   "fcl": 3,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "9050.50"
+    },
+    {
+     "description": "Container: 20 ft reefer",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/028/23-24",
+   "date": "2023-11-13",
+   "date_printed": "13.11.2023",
+   "customer": "Aurelia Fine Foods BV",
+   "currency": "EUR",
+   "amount": "8941.65",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "8941.65"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/029/23-24",
+   "date": "2023-11-22",
+   "date_printed": "22.11.2023",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "5652.15",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "5652.15"
+    },
+    {
+     "description": "Shipping terms: FOB Chennai",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/030/23-24",
+   "date": "2023-12-04",
+   "date_printed": "04.12.2023",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "3061728.15",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "1581291.65"
+    },
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "1480436.50"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/031/23-24",
+   "date": "2023-12-09",
+   "date_printed": "09.12.2023",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "20776.80",
+   "fcl": 2,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "8183.25"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "4285.10"
+    },
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "8308.45"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/032/23-24",
+   "date": "2023-12-16",
+   "date_printed": "16.12.2023",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "85435.10",
+   "fcl": 3,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "19549.95"
+    },
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "35393.30"
+    },
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "30491.85"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/033/23-24",
+   "date": "2023-12-26",
+   "date_printed": "26.12.2023",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "22891.25",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "22891.25"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/034/23-24",
+   "date": "2024-01-04",
+   "date_printed": "04.01.2024",
+   "customer": "Northgate Grocers Ltd",
+   "currency": "USD",
+   "amount": "11894.50",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "11894.50"
+    },
+    {
+     "description": "Against advance received",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/035/23-24",
+   "date": "2024-01-16",
+   "date_printed": "16.01.2024",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "465162.00",
+   "fcl": 1,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "465162.00"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/036/23-24",
+   "date": "2024-01-22",
+   "date_printed": "22.01.2024",
+   "customer": "Aurelia Fine Foods BV",
+   "currency": "EUR",
+   "amount": "21660.85",
+   "fcl": 2,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Gherkins in brine, 720 ml jars",
+     "amount": "11860.05"
+    },
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "9800.80"
+    },
+    {
+     "description": "Packing: 12 jars per carton",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/037/23-24",
+   "date": "2024-01-31",
+   "date_printed": "31.01.2024",
+   "customer": "Lindenhof Feinkost GmbH",
+   "currency": "EUR",
+   "amount": "37103.95",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "26246.95"
+    },
+    {
+     "description": "Dehydrated onion flakes",
+     "amount": "10857.00"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/038/23-24",
+   "date": "2024-02-09",
+   "date_printed": "09.02.2024",
+   "customer": "Hillcrest Spice Traders",
+   "currency": "INR",
+   "amount": "2115646.75",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "2115646.75"
+    },
+    {
+     "description": "Freight and insurance extra",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/039/23-24",
+   "date": "2024-02-13",
+   "date_printed": "13.02.2024",
+   "customer": "Brightwater Provisions GmbH",
+   "currency": "EUR",
+   "amount": "15861.80",
+   "fcl": 2,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Pickled jalapeno slices, 2 kg pouches",
+     "amount": "15861.80"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/040/23-24",
+   "date": "2024-02-23",
+   "date_printed": "23.02.2024",
+   "customer": "Coralstone Hypermarkets Pvt Ltd",
+   "currency": "INR",
+   "amount": "4539786.60",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "2397597.20"
+    },
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "2142189.40"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/041/23-24",
+   "date": "2024-03-01",
+   "date_printed": "01.03.2024",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "41925.50",
+   "fcl": 1,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "41925.50"
+    },
+    {
+     "description": "Freight and insurance extra",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/042/23-24",
+   "date": "2024-03-09",
+   "date_printed": "09.03.2024",
+   "customer": "Aurelia Fine Foods BV",
+   "currency": "EUR",
+   "amount": "10087.40",
+   "fcl": 3,
+   "rows": 1,
+   "lines": [
+    {
+     "description": "Gherkins in vinegar, 3 kg drums",
+     "amount": "10087.40"
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/043/23-24",
+   "date": "2024-03-20",
+   "date_printed": "20.03.2024",
+   "customer": "Sunvale Imports LLC",
+   "currency": "USD",
+   "amount": "24804.90",
+   "fcl": 2,
+   "rows": 3,
+   "lines": [
+    {
+     "description": "Tamarind concentrate, 400 g",
+     "amount": "15210.45"
+    },
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "9594.45"
+    },
+    {
+     "description": "Against advance received",
+     "amount": null
+    }
+   ]
+  },
+  {
+   "invoice_no": "DAF/EXP/044/23-24",
+   "date": "2024-03-28",
+   "date_printed": "28.03.2024",
+   "customer": "Bayfront Pantry Co",
+   "currency": "USD",
+   "amount": "22282.20",
+   "fcl": 2,
+   "rows": 2,
+   "lines": [
+    {
+     "description": "Mango pulp, 850 g tins",
+     "amount": "22282.20"
+    },
+    {
+     "description": "Container: 20 ft reefer",
+     "amount": null
+    }
+   ]
+  }
+ ],
+ "controls": {
+  "total_eur": "535508.55",
+  "total_usd": "415233.90",
+  "total_inr": "24590622.55",
+  "total_fcl": 80,
+  "rate_eur": "89.35",
+  "rate_usd": "82.65",
+  "value_in_inr_eur": "47847688.94",
+  "value_in_inr_usd": "34319081.84",
+  "value_in_inr_inr": "24590622.55",
+  "total_value_in_rs": "106757393.33"
+ },
+ "expected_flags": [
+  "Continuation rows (blank Invoice No, Date and Customer) belong to the invoice above; their amounts add to that invoice.",
+  "Each invoice's amount is in one currency column only; the VALUE IN INR row converts each currency total at the printed rate (rounded half up to the paisa); TOTAL VALUE IN RS. is the sum of that row."
+ ]
+}

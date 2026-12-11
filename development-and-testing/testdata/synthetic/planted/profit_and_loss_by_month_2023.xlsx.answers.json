@@ -1,0 +1,267 @@
+{
+  "doc": "profit_and_loss_by_month_2023.xlsx",
+  "doc_type": "profit_and_loss",
+  "submission_file": "profit_and_loss_by_month_2023.xlsx.submission.json",
+  "control_doc": false,
+  "n_errors": 5,
+  "errors": [
+    {
+      "id": "E1",
+      "mutation": "M8",
+      "description": "change a control value",
+      "record_indices": [],
+      "control": "net_income_period_cents[4]",
+      "before": 213329,
+      "after": 260470,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "net_income_per_period"
+      ],
+      "record_keys_submission": [],
+      "record_keys_truth": []
+    },
+    {
+      "id": "E2",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        9
+      ],
+      "field": [
+        "label",
+        null
+      ],
+      "before": "7000 Interest Expense",
+      "after": "7000 Misc Interest Expense",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "7000",
+          [
+            26894,
+            32673,
+            31488,
+            25210,
+            26641,
+            30290,
+            29377,
+            29316,
+            29922,
+            31793,
+            28485,
+            30425
+          ],
+          352514
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "7000",
+          [
+            26894,
+            32673,
+            31488,
+            25210,
+            26641,
+            30290,
+            29377,
+            29316,
+            29922,
+            31793,
+            28485,
+            30425
+          ],
+          352514
+        ]
+      ]
+    },
+    {
+      "id": "E3",
+      "mutation": "M11",
+      "description": "change a text field only",
+      "record_indices": [
+        3
+      ],
+      "field": [
+        "label",
+        null
+      ],
+      "before": "6050 Depreciation Expense",
+      "after": "6050 Misc Depreciation Expense",
+      "intended": "hidden",
+      "caught_by_code": false,
+      "code_checks_fired": [],
+      "record_keys_submission": [
+        [
+          "6050",
+          [
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667
+          ],
+          1700004
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "6050",
+          [
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667,
+            141667
+          ],
+          1700004
+        ]
+      ]
+    },
+    {
+      "id": "E4",
+      "mutation": "M10",
+      "description": "decimal slip x10 or /10",
+      "record_indices": [
+        5
+      ],
+      "field": [
+        "period_cents",
+        11
+      ],
+      "before": 1996762,
+      "after": 19967620,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "leaf_periods_sum_to_total",
+        "net_income_per_period",
+        "pl_vs_gl_by_month"
+      ],
+      "record_keys_submission": [
+        [
+          "6120",
+          [
+            2065172,
+            1954904,
+            2100470,
+            1979849,
+            1867312,
+            1937172,
+            1947018,
+            2108821,
+            1917544,
+            1951405,
+            2041129,
+            19967620
+          ],
+          23867558
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "6120",
+          [
+            2065172,
+            1954904,
+            2100470,
+            1979849,
+            1867312,
+            1937172,
+            1947018,
+            2108821,
+            1917544,
+            1951405,
+            2041129,
+            1996762
+          ],
+          23867558
+        ]
+      ]
+    },
+    {
+      "id": "E5",
+      "mutation": "M3",
+      "description": "transpose two digits of an amount",
+      "record_indices": [
+        7
+      ],
+      "field": [
+        "period_cents",
+        11
+      ],
+      "before": 100170,
+      "after": 100107,
+      "intended": "caught",
+      "caught_by_code": true,
+      "code_checks_fired": [
+        "leaf_periods_sum_to_total",
+        "net_income_per_period",
+        "pl_vs_gl_by_month"
+      ],
+      "record_keys_submission": [
+        [
+          "6310",
+          [
+            68684,
+            102449,
+            109295,
+            80303,
+            83401,
+            73937,
+            74260,
+            108912,
+            94188,
+            70888,
+            102681,
+            100107
+          ],
+          1069168
+        ]
+      ],
+      "record_keys_truth": [
+        [
+          "6310",
+          [
+            68684,
+            102449,
+            109295,
+            80303,
+            83401,
+            73937,
+            74260,
+            108912,
+            94188,
+            70888,
+            102681,
+            100170
+          ],
+          1069168
+        ]
+      ]
+    }
+  ],
+  "caught_by_code_combined": true,
+  "code_checks_fired_combined": [
+    "leaf_periods_sum_to_total",
+    "net_income_per_period",
+    "pl_vs_gl_by_month"
+  ]
+}

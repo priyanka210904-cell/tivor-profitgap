@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.checkEveryNumber.request.json",
+  "description": "jobs.checkEveryNumber request (item 110). Generated from the pydantic model in services/api/routes; unknown fields are refused (422 SCHEMA).",
+  "additionalProperties": false,
+  "properties": {
+    "on": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "on"
+  ],
+  "type": "object"
+}

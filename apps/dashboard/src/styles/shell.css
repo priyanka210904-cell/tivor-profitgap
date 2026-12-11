@@ -1,0 +1,69 @@
+/* The shell's own additions to dashboards.css. Tokens only (monochrome; status by glyph and word, never colour). */
+
+main#app { max-width: none; padding: 0; margin: 0; }
+.pgd-wrap { padding-bottom: 32px; }
+.pgd-state { padding-top: 48px; max-width: 640px; }
+.pgd-state .btn { display: inline-block; text-decoration: none; }
+
+/* A printed figure is a quiet button: the server's string, its tag, and "where this number came from" on click. */
+button.pgd-figbtn { background: none; color: inherit; border: 0; padding: 0 1px; font: inherit; font-family: var(--font-mono); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; border-radius: 2px; }
+button.pgd-figbtn:hover { background: none; text-decoration-style: solid; }
+.pgd-fig--a .pgd-fig__v { font-style: italic; }
+.pgd-fig--a { text-decoration-style: dashed; }
+.pgd-fig--nm { font-family: var(--font-mono); color: var(--ink-2); }
+.pgd-nm { font-family: var(--font-sans); font-size: 12px; }
+
+/* Period switch and scenario buttons. */
+.pgd-seg .pgd-seg__b[aria-checked="true"] { background: var(--action); color: var(--on-action); font-weight: 700; }
+.pgd-seg .pgd-seg__b[aria-checked="true"]::before { content: "\2713\00a0"; }
+.pgd-seg { overflow-x: auto; }
+
+/* Block 5 layouts (09 §7.3): the hero full width, then the recipe's columns; one column on a phone. */
+.pgd-evgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pgd-gap); }
+.pgd-evgrid--board, .pgd-evgrid--split { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pgd-evgrid--board .pgd-mod--hero { grid-column: span 2; }
+.pgd-evgrid .pgd-mod--hero, .pgd-evgrid .pgd-mod[data-width="full"] { grid-column: 1 / -1; }
+.pgd-evgrid--story { grid-template-columns: minmax(0, 1fr); }
+.pgd-evgrid--cockpit { display: grid; }   /* columns from .pgd-cockpit (dashboards.css): main 2fr, side 1fr */
+.pgd-mod--hero { border: 2px solid var(--line-strong); }
+.pgd-mod__eyebrow { font: 600 11px/16px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.pgd-mod__h { font: 600 16px/24px var(--font-sans); margin: 2px 0 0; }
+.pgd-mod__sub { color: var(--ink-2); font-size: 13px; line-height: 20px; margin: 4px 0 0; }
+.pgd-mod__finding { font-weight: 600; border-left: 3px solid var(--ink); padding-left: 10px; margin: 0; }
+.pgd-mod__body { min-width: 0; overflow-x: auto; }
+.pgd-svg { width: 100%; height: auto; display: block; }
+.pgd-empty { border: 1px dashed var(--line-mid); border-radius: var(--r-1); padding: 10px 12px; color: var(--ink-2); margin: 0; }
+.pgd-gaps { list-style: none; padding: 0; margin: var(--pgd-gap) 0 0; display: grid; gap: 8px; }
+.pgd-nums { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.pgd-nums__l { color: var(--ink-2); }
+.pgd-chart__nums { margin-top: 6px; }
+.pgd-cals { display: flex; flex-wrap: wrap; gap: 12px; }
+.pgd-cal { margin: 0; width: 190px; max-width: 100%; }
+
+/* Block 1 and the markdown of the checked panel. */
+.pgd-md h3, .pgd-md h4 { margin: 14px 0 6px; }
+.pgd-md p, .pgd-md ul { margin: 0 0 8px; }
+.pgd-mdrow { font-size: 13px; }
+.pgd-actions { list-style: none; padding: 0; display: grid; gap: 12px; }
+.pgd-action { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.pgd-action__rank { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 50%; font: 700 12px/1 var(--font-mono); }
+.pgd-proof__list { margin: 4px 0 0; padding-left: 20px; }
+.pgd-proof__where { color: var(--ink-2); font-size: 13px; }
+
+/* Block 7 sliders. */
+.pgd-lever__range { width: 100%; accent-color: var(--ink); }
+.pgd-outs { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; margin: 12px 0; }
+.pgd-outs dt { color: var(--ink-2); }
+.pgd-outs dd { margin: 0; text-align: right; }
+.pgd-proj__note { font-weight: 600; }
+.pgd-cta .btn { display: inline-block; text-decoration: none; }
+
+/* Drawer. */
+.pgd-where__list { padding-left: 18px; }
+.pgd-where__fig { font-size: 18px; }
+.pgd-selftest { margin: 12px 0; }
+
+@media (max-width: 720px) {
+  .pgd-evgrid, .pgd-evgrid--board, .pgd-evgrid--split { grid-template-columns: minmax(0, 1fr); }
+  .pgd-evgrid--board .pgd-mod--hero { grid-column: auto; }
+}

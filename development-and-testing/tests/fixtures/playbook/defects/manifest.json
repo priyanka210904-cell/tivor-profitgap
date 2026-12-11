@@ -1,0 +1,426 @@
+{
+ "_about": "Task B2/B3 (2026-11-20): planted-defect regression suite for the step-12 writer gate and the step-13 same-numbers check. Each entry names ONE pack identifier of the right kind: a refusal reason (02 §19.4), a tester finding kind (04 §6.7 closed list, second-request kinds, SCHEMAS §11.4) or a final-check id (04 §15). `see_also` lists other pack identifiers that also bear on it. `no_pack_code` is true only where none of the three exists (none at present). `stage`: writer = a patched writer draft through the step-12 gate; rendered = a mutation of the rendered copies (step 13); tester = a replayed tester case (tester_cases).",
+ "baseline": "baseline.json",
+ "defects": [
+  {
+   "id": "d01_typed_figure",
+   "file": "d01_typed_figure.json",
+   "lesson": "11",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "NUMERAL_SCAN"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "check_id",
+     "value": "N-1"
+    }
+   ]
+  },
+  {
+   "id": "d03a_superlative_no_cites",
+   "file": "d03a_superlative_no_cites.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Basis: 02 §19.4 row 422 (`invalid`): \"schema, field rules, …\" -> SCHEMA; the field rule is 04 §14.3 (direction and comparison words sit in a claim citing the metrics that prove them) and §14.4 first bullet (every claim cites a finding, metric or fact id). The tester half is d03b (tester_cases)."
+  },
+  {
+   "id": "d04_dropped_caveat",
+   "file": "d04_dropped_caveat.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "tester_finding_kind",
+    "value": "lost_caveat"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d05a_same_figure_two_strings",
+   "file": "d05a_same_figure_two_strings.json",
+   "lesson": "11",
+   "stage": "rendered",
+   "pack_id": {
+    "type": "check_id",
+    "value": "G6-2"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d05b_money_token_no_placeholder",
+   "file": "d05b_money_token_no_placeholder.json",
+   "lesson": "11",
+   "stage": "rendered",
+   "pack_id": {
+    "type": "check_id",
+    "value": "G6-2"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d06_selling_in_sections_1_to_11",
+   "file": "d06_selling_in_sections_1_to_11.json",
+   "lesson": "-",
+   "stage": "writer",
+   "pack_id": {
+    "type": "tester_finding_kind",
+    "value": "selling_out_of_place"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "check_id",
+     "value": "S-7"
+    }
+   ]
+  },
+  {
+   "id": "d07_internal_id_in_text",
+   "file": "d07_internal_id_in_text.json",
+   "lesson": "-",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "INTERNAL_ID_IN_TEXT"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "tester_finding_kind",
+     "value": "internal_id_in_text"
+    }
+   ]
+  },
+  {
+   "id": "d08_unredacted_account_number",
+   "file": "d08_unredacted_account_number.json",
+   "lesson": "15",
+   "stage": "writer",
+   "pack_id": {
+    "type": "check_id",
+    "value": "S-5"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d09_direction_contradicts_numbers",
+   "file": "d09_direction_contradicts_numbers.json",
+   "lesson": "8, 11",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "04 §14.3 assigns this to code; no refusal reason is named; 'direction' in 04 §6.7 is an extraction kind. Reason = registry/writer_rules.yaml reasons.direction, the Q-B3-2 default (owner can change)."
+  },
+  {
+   "id": "d10_cites_unknown_finding",
+   "file": "d10_cites_unknown_finding.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "EVIDENCE_UNCONFIRMED"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "refusal_reason",
+     "value": "SCHEMA"
+    }
+   ],
+   "note": "04 §14.4 first bullet. Reason = registry/writer_rules.yaml reasons.claim_cite, the Q-B3-3 default (owner can change; the alternative is SCHEMA, 02 §19.4 row 422 'field rules')."
+  },
+  {
+   "id": "d11_cites_withdrawn_finding",
+   "file": "d11_cites_withdrawn_finding.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "EVIDENCE_UNCONFIRMED"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "refusal_reason",
+     "value": "SCHEMA"
+    }
+   ],
+   "note": "04 §14.4 first bullet. Reason = registry/writer_rules.yaml reasons.claim_cite, the Q-B3-3 default (owner can change; the alternative is SCHEMA, 02 §19.4 row 422 'field rules')."
+  },
+  {
+   "id": "d12_section9_target_not_from_code",
+   "file": "d12_section9_target_not_from_code.json",
+   "lesson": "12",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "see_also": [
+    {
+     "type": "tester_finding_kind",
+     "value": "unsupported_claim"
+    }
+   ],
+   "note": "Reason = registry/writer_rules.yaml reasons.section9_target, the Q-B3-1 default (owner can change). The tester half stays d02_conflicting_targets_tester."
+  },
+  {
+   "id": "d13_cites_not_measurable_metric",
+   "file": "d13_cites_not_measurable_metric.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "EVIDENCE_UNCONFIRMED"
+   },
+   "no_pack_code": false,
+   "note": "04 §6.8 rule 1 and §14.4 first bullet: a metric must not be not_measurable. Reason = reasons.claim_cite (Q-B3-3 default)."
+  },
+  {
+   "id": "d14_increased_without_cites",
+   "file": "d14_increased_without_cites.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default). \"increased\" is in direction_words.up."
+  },
+  {
+   "id": "d15_declined_contradicts_numbers",
+   "file": "d15_declined_contradicts_numbers.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default)."
+  },
+  {
+   "id": "d16_dropped_contradicts_numbers",
+   "file": "d16_dropped_contradicts_numbers.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default)."
+  },
+  {
+   "id": "d17_jumped_contradicts_numbers",
+   "file": "d17_jumped_contradicts_numbers.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default). \"jumped\" is a draft entry of direction_words.up (pending_owner_approval, Q-E1b-2); judged from → to as the sentence names the periods (Task E1c)."
+  },
+  {
+   "id": "d18_peak_without_cites",
+   "file": "d18_peak_without_cites.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default). \"peak\" is a draft entry of direction_words.highest (pending_owner_approval, Q-E1b-2)."
+  },
+  {
+   "id": "d19_best_ever_without_cites",
+   "file": "d19_best_ever_without_cites.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default). \"best ever\" is a draft entry of direction_words.highest (pending_owner_approval, Q-E1b-2)."
+  },
+  {
+   "id": "d20_sales_doubled",
+   "file": "d20_sales_doubled.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "NUMERAL_SCAN"
+   },
+   "no_pack_code": false,
+   "note": "04 §14.3 step 4: \"doubled\" is a number word, refused by the numeral scan."
+  },
+  {
+   "id": "d21_a_third_of_the_cost",
+   "file": "d21_a_third_of_the_cost.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "NUMERAL_SCAN"
+   },
+   "no_pack_code": false,
+   "note": "04 §14.3 step 4: \"third\" before \"of\" is a fraction, refused by the numeral scan."
+  },
+  {
+   "id": "d22_target_figure_before_word",
+   "file": "d22_target_figure_before_word.json",
+   "lesson": "12",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.section9_target (Q-B3-1 default). The figure nearest the word is judged, before or after it."
+  },
+  {
+   "id": "d23_target_two_figures_mislabelled",
+   "file": "d23_target_two_figures_mislabelled.json",
+   "lesson": "12",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.section9_target (Q-B3-1 default)."
+  },
+  {
+   "id": "d24_received_item_cited_as_missing",
+   "file": "d24_received_item_cited_as_missing.json",
+   "lesson": "8",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "ABSENCE_CLAIM_FALSE"
+   },
+   "no_pack_code": false,
+   "note": "04 §12.3; SCHEMAS §11.5 cite forms: code checks nr: against the job's Not received line (served_world.not_received)."
+  },
+  {
+   "id": "d25_rose_from_higher_to_lower",
+   "file": "d25_rose_from_higher_to_lower.json",
+   "lesson": "6",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.direction (Q-B3-2 default). Task E1c: up/down are judged in the order the sentence names the periods (from → to)."
+  },
+  {
+   "id": "d26_grouped_account_number",
+   "file": "d26_grouped_account_number.json",
+   "lesson": "15",
+   "stage": "writer",
+   "pack_id": {
+    "type": "check_id",
+    "value": "S-5"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d27_mobile_number_not_masked",
+   "file": "d27_mobile_number_not_masked.json",
+   "lesson": "15",
+   "stage": "writer",
+   "pack_id": {
+    "type": "check_id",
+    "value": "S-5"
+   },
+   "no_pack_code": false,
+   "expect": "signoff_item"
+  },
+  {
+   "id": "d28_known_8_digit_account",
+   "file": "d28_known_8_digit_account.json",
+   "lesson": "15",
+   "stage": "writer",
+   "pack_id": {
+    "type": "check_id",
+    "value": "S-5"
+   },
+   "no_pack_code": false
+  },
+  {
+   "id": "d29_target_of_another_action",
+   "file": "d29_target_of_another_action.json",
+   "lesson": "12",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.target_action (Task E2 default). A1's own block stays in place, so only the target check can catch it."
+  },
+  {
+   "id": "d30_profit_without_owner_formula",
+   "file": "d30_profit_without_owner_formula.json",
+   "lesson": "9",
+   "stage": "writer",
+   "pack_id": {
+    "type": "refusal_reason",
+    "value": "SCHEMA"
+   },
+   "no_pack_code": false,
+   "note": "Reason = reasons.owner_formula (Task E2 default; R-103, 04 §14.4)."
+  }
+ ],
+ "tester_cases": [
+  {
+   "id": "d02_conflicting_targets_tester",
+   "file": "../../replay/write_test/d02_conflicting_targets_tester.json",
+   "lesson": "12",
+   "stage": "tester",
+   "pack_id": {
+    "type": "tester_finding_kind",
+    "value": "unsupported_claim"
+   },
+   "no_pack_code": false,
+   "waits_for": "AT-6.9",
+   "see_also": [
+    {
+     "type": "check_id",
+     "value": "S-4"
+    }
+   ],
+   "note": "Owner question Q-B3-1: should code refuse a section-9 figure described as a target unless it comes from {{tg:…}} or {{block:target_and_date:…}}?"
+  },
+  {
+   "id": "d03b_superlative_tester",
+   "file": "../../replay/write_test/d03b_superlative_tester.json",
+   "lesson": "8",
+   "stage": "tester",
+   "pack_id": {
+    "type": "tester_finding_kind",
+    "value": "unsupported_claim"
+   },
+   "no_pack_code": false,
+   "waits_for": "AT-6.9"
+  }
+ ]
+}

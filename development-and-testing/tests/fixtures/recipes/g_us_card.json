@@ -1,0 +1,95 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-card-A",
+ "version": 1,
+ "format": "pdf",
+ "doc_type": "credit_card_statement",
+ "format_fingerprint": {
+  "producer": "US business card statement (G-US synthetic)",
+  "doc_type": "credit_card_statement",
+  "header_regex": "^Trans date,Post date,Description,Amount$"
+ },
+ "sign": {
+  "convention": "signed_amount"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "transaction_date": {
+   "col": {
+    "header_regex": "^Trans date$"
+   },
+   "format": "MM/DD"
+  },
+  "date": {
+   "col": {
+    "header_regex": "^Post date$"
+   },
+   "format": "MM/DD"
+  },
+  "description": {
+   "col": {
+    "header_regex": "^Description$"
+   }
+  },
+  "amount": {
+   "col": {
+    "header_regex": "^Amount$"
+   }
+  }
+ },
+ "regions": [
+  {
+   "id": "transactions",
+   "where": {
+    "pages": "all"
+   },
+   "repeat_header": true,
+   "header_row_regex": "^Trans date,Post date,Description,Amount$"
+  }
+ ],
+ "year": {
+  "from_row_regex": "Billing period \\d{2}/\\d{2}/\\d{4} - \\d{2}/\\d{2}/\\d{4}"
+ },
+ "controls": {
+  "previous_balance": {
+   "label_regex": "^Previous balance"
+  },
+  "new_balance": {
+   "label_regex": "^New balance$"
+  }
+ },
+ "row_classes": [
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "pdf": {
+  "column_x": [
+   {
+    "field": "transaction_date",
+    "x0": "50",
+    "x1": "110"
+   },
+   {
+    "field": "date",
+    "x0": "110",
+    "x1": "180"
+   },
+   {
+    "field": "description",
+    "x0": "180",
+    "x1": "500"
+   },
+   {
+    "field": "amount",
+    "x0": "500",
+    "x1": "580"
+   }
+  ]
+ }
+}

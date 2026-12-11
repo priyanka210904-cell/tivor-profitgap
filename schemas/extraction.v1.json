@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pg.extraction.v1",
+  "title": "Reader output: one per file per reader (04-PIPELINE.md §6.1 and §6.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "job_id", "file_id", "file_sha256", "doc", "status", "doc_type", "currency", "scale_printed", "locale_used", "reader", "records", "controls", "coverage", "flags"],
+  "if": {"properties": {"doc_type": {"const": null}}, "required": ["doc_type"]},
+  "then": {"properties": {"status": {"const": "cannot_extract"}}},
+  "properties": {
+    "schema": {"const": "pg.extraction.v1"},
+    "job_id": {"type": "string"},
+    "file_id": {"type": "string"},
+    "file_sha256": {"type": "string"},
+    "doc": {"type": "string", "description": "File name as uploaded"},
+    "status": {"enum": ["extracted", "cannot_extract"], "description": "cannot_extract: empty records and controls, plus a flag saying why. Never guess."},
+    "doc_type": {"enum": ["bank_statement", "credit_card_statement", "account_ledger", "general_ledger", "trial_balance", "balance_sheet", "profit_and_loss", "financial_statements", "sales_register", "purchase_register", "payment_register", "government_tables", "sefa", "ageing", "payroll_register", null], "description": "null only when status is cannot_extract and no recipe named the type (a scan, an unknown layout): the type is never guessed."},
+    "currency": {"enum": ["INR", "USD"]},
+    "minor_per_major": {"type": "integer", "description": "Used only by the formatter"},
+    "scale_printed": {"enum": ["units", "thousands", "millions", "lakhs", "crores", "mixed"]},
+    "locale_used": {
+      "type": "object",
+      "required": ["country", "decimal", "grouping", "date_order", "fy_start"],
+      "properties": {
+        "country": {"enum": ["IN", "US"]},
+        "decimal": {"type": "string"},
+        "grouping": {"enum": ["2-2-3", "3-3"]},
+        "date_order": {"enum": ["DMY", "MDY", "YMD"]},
+        "fy_start": {"type": "string", "pattern": "^\\d{2}-\\d{2}$"}
+      }
+    },
+    "reader": {
+      "type": "object",
+      "required": ["role", "route", "engine", "engine_version"],
+      "properties": {
+        "role": {"enum": ["A", "B"]},
+        "route": {"enum": ["text_layer", "page_image", "cells", "twin", "connector"]},
+        "engine": {"type": "string"},
+        "engine_version": {"type": "string"},
+        "recipe": {"type": ["string", "null"]},
+        "session_ref": {"type": ["string", "null"]},
+        "model_self_report": {"type": ["string", "null"]}
+      }
+    },
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "controls": {"type": "object", "description": "Printed totals and balances the records must tie to, e.g. opening_balance, closing_balance", "additionalProperties": {"$ref": "#/$defs/value"}},
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "tables_found": {"type": "integer"}, "tables_assigned": {"type": "integer"},
+        "money_tokens": {"type": "integer"}, "money_tokens_assigned": {"type": "integer"},
+        "skipped": {"type": "array"}
+      }
+    },
+    "flags": {"type": "array", "items": {"$ref": "#/$defs/flag"}}
+  },
+  "$defs": {
+    "value": {"description": "Every read value is a string (or null when it cannot be proved). Never a JSON number.",
+              "anyOf": [{"type": "string"}, {"type": "null"}, {"type": "boolean"}, {"type": "array"}, {"type": "object"}]},
+    "locator": {
+      "description": "Exactly where the value is in the original file",
+      "type": "object",
+      "required": ["kind"],
+      "oneOf": [
+        {"properties": {"kind": {"const": "pdf"}, "page": {"type": "integer"}, "line": {"type": "integer"}, "bbox": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4}}, "required": ["kind", "page", "line"]},
+        {"properties": {"kind": {"const": "xlsx"}, "sheet": {"type": "string"}, "cell": {"type": "string"}, "row": {"type": "integer"}}, "required": ["kind", "sheet", "cell"]},
+        {"properties": {"kind": {"const": "csv"}, "line": {"type": "integer"}, "field": {"type": "integer"}}, "required": ["kind", "line", "field"]},
+        {"properties": {"kind": {"const": "docx"}, "part": {"type": "string"}, "path": {"type": "string"}}, "required": ["kind", "part", "path"]},
+        {"properties": {"kind": {"const": "xml"}, "xpath": {"type": "string"}}, "required": ["kind", "xpath"]}
+      ]
+    },
+    "record": {
+      "type": "object",
+      "required": ["record_id", "seq", "locator", "printed", "flags"],
+      "properties": {
+        "record_id": {"type": "string"},
+        "seq": {"type": "integer"},
+        "locator": {"$ref": "#/$defs/locator"},
+        "inventory_ids": {"type": "array", "items": {"type": "string"}},
+        "printed": {"type": "object", "description": "The exact printed characters for each field", "additionalProperties": {"type": "string"}},
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$", "description": "D115 (owner to confirm): the record's own currency, only when the file prints its records in several currency columns; its money fields are as printed in that currency, never converted by a reader. Absent: the envelope's currency. null: no amount, so no currency."}
+      },
+      "additionalProperties": {"$ref": "#/$defs/value", "description": "Doc-type fields (04 §6.3), e.g. date, description, amount, balance. Money as decimal strings."}
+    },
+    "flag": {
+      "type": "object",
+      "required": ["code", "detail"],
+      "properties": {
+        "code": {"type": "string"},
+        "locator": {"type": "object"},
+        "detail": {"type": "string"},
+        "record_id": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [{"if": {"properties": {"status": {"const": "extracted"}}, "required": ["status"]},
+             "then": {"properties": {"doc_type": {"type": "string"}}}}]
+}

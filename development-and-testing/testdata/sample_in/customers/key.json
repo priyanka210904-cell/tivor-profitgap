@@ -1,0 +1,787 @@
+{
+ "note": "export sales register add-on for the Indian sample (F6); values in rupees (usd_invoiced in dollars), from integer paise and cents; see generate.py",
+ "periods": {
+  "ALL": {
+   "credit_note_count": "7",
+   "credit_notes": "474375.50",
+   "invoiced": "92367251.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "5885437.00",
+    "Harbor Foods Inc": "54726302.25",
+    "Nilgiri Hotels Pvt Ltd": "15766417.00",
+    "Pacific Grocers Ltd": "15514719.75"
+   },
+   "sales_net": "91892876.00",
+   "usd_in_inr": "70241022.00",
+   "usd_invoiced": "843736.00"
+  },
+  "FY23-24": {
+   "credit_note_count": "2",
+   "credit_notes": "54537.00",
+   "invoiced": "22065905.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "1669779.00",
+    "Harbor Foods Inc": "10607881.50",
+    "Nilgiri Hotels Pvt Ltd": "4927935.00",
+    "Pacific Grocers Ltd": "4805772.75"
+   },
+   "sales_net": "22011368.25",
+   "usd_in_inr": "15413654.25",
+   "usd_invoiced": "185149.00"
+  },
+  "FY23-24Q1": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "5377179.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "651769.00",
+    "Harbor Foods Inc": "2279718.00",
+    "Nilgiri Hotels Pvt Ltd": "1217921.00",
+    "Pacific Grocers Ltd": "1227771.00"
+   },
+   "sales_net": "5377179.00",
+   "usd_in_inr": "3507489.00",
+   "usd_invoiced": "42132.00"
+  },
+  "FY23-24Q2": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "5160010.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "303707.00",
+    "Harbor Foods Inc": "2513650.50",
+    "Nilgiri Hotels Pvt Ltd": "1123373.00",
+    "Pacific Grocers Ltd": "1219279.50"
+   },
+   "sales_net": "5160010.00",
+   "usd_in_inr": "3732930.00",
+   "usd_invoiced": "44840.00"
+  },
+  "FY23-24Q3": {
+   "credit_note_count": "1",
+   "credit_notes": "21978.00",
+   "invoiced": "5746411.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "486097.00",
+    "Harbor Foods Inc": "2714116.50",
+    "Nilgiri Hotels Pvt Ltd": "1348397.00",
+    "Pacific Grocers Ltd": "1175823.00"
+   },
+   "sales_net": "5724433.50",
+   "usd_in_inr": "3889939.50",
+   "usd_invoiced": "46726.00"
+  },
+  "FY23-24Q4": {
+   "credit_note_count": "1",
+   "credit_notes": "32559.00",
+   "invoiced": "5782304.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "228206.00",
+    "Harbor Foods Inc": "3100396.50",
+    "Nilgiri Hotels Pvt Ltd": "1238244.00",
+    "Pacific Grocers Ltd": "1182899.25"
+   },
+   "sales_net": "5749745.75",
+   "usd_in_inr": "4283295.75",
+   "usd_invoiced": "51451.00"
+  },
+  "FY24-25": {
+   "credit_note_count": "2",
+   "credit_notes": "79259.75",
+   "invoiced": "26546441.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "1848282.00",
+    "Harbor Foods Inc": "14992492.50",
+    "Nilgiri Hotels Pvt Ltd": "4802319.00",
+    "Pacific Grocers Ltd": "4824087.75"
+   },
+   "sales_net": "26467181.25",
+   "usd_in_inr": "19816580.25",
+   "usd_invoiced": "238037.00"
+  },
+  "FY24-25Q1": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "6170683.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "680063.00",
+    "Harbor Foods Inc": "3180316.50",
+    "Nilgiri Hotels Pvt Ltd": "1163951.00",
+    "Pacific Grocers Ltd": "1146352.50"
+   },
+   "sales_net": "6170683.00",
+   "usd_in_inr": "4326669.00",
+   "usd_invoiced": "51972.00"
+  },
+  "FY24-25Q2": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "6548552.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "295796.00",
+    "Harbor Foods Inc": "3630782.25",
+    "Nilgiri Hotels Pvt Ltd": "1307040.00",
+    "Pacific Grocers Ltd": "1314933.75"
+   },
+   "sales_net": "6548552.00",
+   "usd_in_inr": "4945716.00",
+   "usd_invoiced": "59408.00"
+  },
+  "FY24-25Q3": {
+   "credit_note_count": "1",
+   "credit_notes": "29220.75",
+   "invoiced": "7072448.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "651562.00",
+    "Harbor Foods Inc": "3996166.50",
+    "Nilgiri Hotels Pvt Ltd": "1202776.00",
+    "Pacific Grocers Ltd": "1192722.75"
+   },
+   "sales_net": "7043227.25",
+   "usd_in_inr": "5188889.25",
+   "usd_invoiced": "62329.00"
+  },
+  "FY24-25Q4": {
+   "credit_note_count": "1",
+   "credit_notes": "50039.00",
+   "invoiced": "6754758.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "220861.00",
+    "Harbor Foods Inc": "4185227.25",
+    "Nilgiri Hotels Pvt Ltd": "1128552.00",
+    "Pacific Grocers Ltd": "1170078.75"
+   },
+   "sales_net": "6704719.00",
+   "usd_in_inr": "5355306.00",
+   "usd_invoiced": "64328.00"
+  },
+  "FY25-26": {
+   "credit_note_count": "2",
+   "credit_notes": "74178.75",
+   "invoiced": "33729104.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "1677205.00",
+    "Harbor Foods Inc": "22106704.50",
+    "Nilgiri Hotels Pvt Ltd": "4873852.00",
+    "Pacific Grocers Ltd": "4997164.50"
+   },
+   "sales_net": "33654926.00",
+   "usd_in_inr": "27103869.00",
+   "usd_invoiced": "325572.00"
+  },
+  "FY25-26Q1": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "7654401.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "639511.00",
+    "Harbor Foods Inc": "4583994.75",
+    "Nilgiri Hotels Pvt Ltd": "1290287.00",
+    "Pacific Grocers Ltd": "1140608.25"
+   },
+   "sales_net": "7654401.00",
+   "usd_in_inr": "5724603.00",
+   "usd_invoiced": "68764.00"
+  },
+  "FY25-26Q2": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "8440942.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "287553.00",
+    "Harbor Foods Inc": "5356471.50",
+    "Nilgiri Hotels Pvt Ltd": "1355944.00",
+    "Pacific Grocers Ltd": "1440974.25"
+   },
+   "sales_net": "8440942.75",
+   "usd_in_inr": "6797445.75",
+   "usd_invoiced": "81651.00"
+  },
+  "FY25-26Q3": {
+   "credit_note_count": "1",
+   "credit_notes": "30885.75",
+   "invoiced": "8501590.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "455893.00",
+    "Harbor Foods Inc": "5635525.50",
+    "Nilgiri Hotels Pvt Ltd": "1234932.00",
+    "Pacific Grocers Ltd": "1144354.50"
+   },
+   "sales_net": "8470705.00",
+   "usd_in_inr": "6779880.00",
+   "usd_invoiced": "81440.00"
+  },
+  "FY25-26Q4": {
+   "credit_note_count": "1",
+   "credit_notes": "43293.00",
+   "invoiced": "9132170.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "294248.00",
+    "Harbor Foods Inc": "6530712.75",
+    "Nilgiri Hotels Pvt Ltd": "992689.00",
+    "Pacific Grocers Ltd": "1271227.50"
+   },
+   "sales_net": "9088877.25",
+   "usd_in_inr": "7801940.25",
+   "usd_invoiced": "93717.00"
+  },
+  "FY26-27": {
+   "credit_note_count": "1",
+   "credit_notes": "266400.00",
+   "invoiced": "10025800.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "690171.00",
+    "Harbor Foods Inc": "7019223.75",
+    "Nilgiri Hotels Pvt Ltd": "1162311.00",
+    "Pacific Grocers Ltd": "887694.75"
+   },
+   "sales_net": "9759400.50",
+   "usd_in_inr": "7906918.50",
+   "usd_invoiced": "94978.00"
+  },
+  "FY26-27Q1": {
+   "credit_note_count": "1",
+   "credit_notes": "266400.00",
+   "invoiced": "10025800.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "690171.00",
+    "Harbor Foods Inc": "7019223.75",
+    "Nilgiri Hotels Pvt Ltd": "1162311.00",
+    "Pacific Grocers Ltd": "887694.75"
+   },
+   "sales_net": "9759400.50",
+   "usd_in_inr": "7906918.50",
+   "usd_invoiced": "94978.00"
+  },
+  "M2023-04": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1947209.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "390226.00",
+    "Harbor Foods Inc": "788877.00",
+    "Nilgiri Hotels Pvt Ltd": "378496.00",
+    "Pacific Grocers Ltd": "389610.00"
+   },
+   "sales_net": "1947209.00",
+   "usd_in_inr": "1178487.00",
+   "usd_invoiced": "14156.00"
+  },
+  "M2023-05": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1615720.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "801281.25",
+    "Nilgiri Hotels Pvt Ltd": "344410.00",
+    "Pacific Grocers Ltd": "470029.50"
+   },
+   "sales_net": "1615720.75",
+   "usd_in_inr": "1271310.75",
+   "usd_invoiced": "15271.00"
+  },
+  "M2023-06": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1814249.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "261543.00",
+    "Harbor Foods Inc": "689559.75",
+    "Nilgiri Hotels Pvt Ltd": "495015.00",
+    "Pacific Grocers Ltd": "368131.50"
+   },
+   "sales_net": "1814249.25",
+   "usd_in_inr": "1057691.25",
+   "usd_invoiced": "12705.00"
+  },
+  "M2023-07": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1695564.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "865467.00",
+    "Nilgiri Hotels Pvt Ltd": "451976.00",
+    "Pacific Grocers Ltd": "378121.50"
+   },
+   "sales_net": "1695564.50",
+   "usd_in_inr": "1243588.50",
+   "usd_invoiced": "14938.00"
+  },
+  "M2023-08": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1975214.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "303707.00",
+    "Harbor Foods Inc": "855560.25",
+    "Nilgiri Hotels Pvt Ltd": "318945.00",
+    "Pacific Grocers Ltd": "497002.50"
+   },
+   "sales_net": "1975214.75",
+   "usd_in_inr": "1352562.75",
+   "usd_invoiced": "16247.00"
+  },
+  "M2023-09": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1489230.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "792623.25",
+    "Nilgiri Hotels Pvt Ltd": "352452.00",
+    "Pacific Grocers Ltd": "344155.50"
+   },
+   "sales_net": "1489230.75",
+   "usd_in_inr": "1136778.75",
+   "usd_invoiced": "13655.00"
+  },
+  "M2023-10": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2102300.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "272037.00",
+    "Harbor Foods Inc": "968863.50",
+    "Nilgiri Hotels Pvt Ltd": "484361.00",
+    "Pacific Grocers Ltd": "377039.25"
+   },
+   "sales_net": "2102300.75",
+   "usd_in_inr": "1345902.75",
+   "usd_invoiced": "16167.00"
+  },
+  "M2023-11": {
+   "credit_note_count": "1",
+   "credit_notes": "21978.00",
+   "invoiced": "1667217.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "856143.00",
+    "Nilgiri Hotels Pvt Ltd": "371681.00",
+    "Pacific Grocers Ltd": "417415.50"
+   },
+   "sales_net": "1645239.50",
+   "usd_in_inr": "1273558.50",
+   "usd_invoiced": "15298.00"
+  },
+  "M2023-12": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1976893.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "214060.00",
+    "Harbor Foods Inc": "889110.00",
+    "Nilgiri Hotels Pvt Ltd": "492355.00",
+    "Pacific Grocers Ltd": "381368.25"
+   },
+   "sales_net": "1976893.25",
+   "usd_in_inr": "1270478.25",
+   "usd_invoiced": "15261.00"
+  },
+  "M2024-01": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1850022.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "996336.00",
+    "Nilgiri Hotels Pvt Ltd": "486138.00",
+    "Pacific Grocers Ltd": "367548.75"
+   },
+   "sales_net": "1850022.75",
+   "usd_in_inr": "1363884.75",
+   "usd_invoiced": "16383.00"
+  },
+  "M2024-02": {
+   "credit_note_count": "1",
+   "credit_notes": "32559.00",
+   "invoiced": "2013220.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "228206.00",
+    "Harbor Foods Inc": "1066932.00",
+    "Nilgiri Hotels Pvt Ltd": "327049.00",
+    "Pacific Grocers Ltd": "358474.50"
+   },
+   "sales_net": "1980661.50",
+   "usd_in_inr": "1425406.50",
+   "usd_invoiced": "17122.00"
+  },
+  "M2024-03": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1919061.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1037128.50",
+    "Nilgiri Hotels Pvt Ltd": "425057.00",
+    "Pacific Grocers Ltd": "456876.00"
+   },
+   "sales_net": "1919061.50",
+   "usd_in_inr": "1494004.50",
+   "usd_invoiced": "17946.00"
+  },
+  "M2024-04": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2216471.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "366817.00",
+    "Harbor Foods Inc": "1059606.00",
+    "Nilgiri Hotels Pvt Ltd": "421001.00",
+    "Pacific Grocers Ltd": "369047.25"
+   },
+   "sales_net": "2216471.25",
+   "usd_in_inr": "1428653.25",
+   "usd_invoiced": "17161.00"
+  },
+  "M2024-05": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1761028.25",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1031051.25",
+    "Nilgiri Hotels Pvt Ltd": "348026.00",
+    "Pacific Grocers Ltd": "381951.00"
+   },
+   "sales_net": "1761028.25",
+   "usd_in_inr": "1413002.25",
+   "usd_invoiced": "16973.00"
+  },
+  "M2024-06": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2193183.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "313246.00",
+    "Harbor Foods Inc": "1089659.25",
+    "Nilgiri Hotels Pvt Ltd": "394924.00",
+    "Pacific Grocers Ltd": "395354.25"
+   },
+   "sales_net": "2193183.50",
+   "usd_in_inr": "1485013.50",
+   "usd_invoiced": "17838.00"
+  },
+  "M2024-07": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "1927886.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1118796.75",
+    "Nilgiri Hotels Pvt Ltd": "428804.00",
+    "Pacific Grocers Ltd": "380286.00"
+   },
+   "sales_net": "1927886.75",
+   "usd_in_inr": "1499082.75",
+   "usd_invoiced": "18007.00"
+  },
+  "M2024-08": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2440487.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "295796.00",
+    "Harbor Foods Inc": "1264068.00",
+    "Nilgiri Hotels Pvt Ltd": "430824.00",
+    "Pacific Grocers Ltd": "449799.75"
+   },
+   "sales_net": "2440487.75",
+   "usd_in_inr": "1713867.75",
+   "usd_invoiced": "20587.00"
+  },
+  "M2024-09": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2180177.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1247917.50",
+    "Nilgiri Hotels Pvt Ltd": "447412.00",
+    "Pacific Grocers Ltd": "484848.00"
+   },
+   "sales_net": "2180177.50",
+   "usd_in_inr": "1732765.50",
+   "usd_invoiced": "20814.00"
+  },
+  "M2024-10": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2483584.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "312305.00",
+    "Harbor Foods Inc": "1365966.00",
+    "Nilgiri Hotels Pvt Ltd": "400885.00",
+    "Pacific Grocers Ltd": "404428.50"
+   },
+   "sales_net": "2483584.50",
+   "usd_in_inr": "1770394.50",
+   "usd_invoiced": "21266.00"
+  },
+  "M2024-11": {
+   "credit_note_count": "1",
+   "credit_notes": "29220.75",
+   "invoiced": "2029677.25",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1222443.00",
+    "Nilgiri Hotels Pvt Ltd": "376582.00",
+    "Pacific Grocers Ltd": "401431.50"
+   },
+   "sales_net": "2000456.50",
+   "usd_in_inr": "1623874.50",
+   "usd_invoiced": "19506.00"
+  },
+  "M2024-12": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2559186.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "339257.00",
+    "Harbor Foods Inc": "1407757.50",
+    "Nilgiri Hotels Pvt Ltd": "425309.00",
+    "Pacific Grocers Ltd": "386862.75"
+   },
+   "sales_net": "2559186.25",
+   "usd_in_inr": "1794620.25",
+   "usd_invoiced": "21557.00"
+  },
+  "M2025-01": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2264652.25",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1460704.50",
+    "Nilgiri Hotels Pvt Ltd": "392110.00",
+    "Pacific Grocers Ltd": "411837.75"
+   },
+   "sales_net": "2264652.25",
+   "usd_in_inr": "1872542.25",
+   "usd_invoiced": "22493.00"
+  },
+  "M2025-02": {
+   "credit_note_count": "1",
+   "credit_notes": "50039.00",
+   "invoiced": "2395559.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "220861.00",
+    "Harbor Foods Inc": "1354394.25",
+    "Nilgiri Hotels Pvt Ltd": "381737.00",
+    "Pacific Grocers Ltd": "388527.75"
+   },
+   "sales_net": "2345520.00",
+   "usd_in_inr": "1742922.00",
+   "usd_invoiced": "20936.00"
+  },
+  "M2025-03": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2094546.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1370128.50",
+    "Nilgiri Hotels Pvt Ltd": "354705.00",
+    "Pacific Grocers Ltd": "369713.25"
+   },
+   "sales_net": "2094546.75",
+   "usd_in_inr": "1739841.75",
+   "usd_invoiced": "20899.00"
+  },
+  "M2025-04": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2570911.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "252003.00",
+    "Harbor Foods Inc": "1498666.50",
+    "Nilgiri Hotels Pvt Ltd": "432547.00",
+    "Pacific Grocers Ltd": "387695.25"
+   },
+   "sales_net": "2570911.75",
+   "usd_in_inr": "1886361.75",
+   "usd_invoiced": "22659.00"
+  },
+  "M2025-05": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2329504.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1540458.00",
+    "Nilgiri Hotels Pvt Ltd": "449137.00",
+    "Pacific Grocers Ltd": "339909.75"
+   },
+   "sales_net": "2329504.75",
+   "usd_in_inr": "1880367.75",
+   "usd_invoiced": "22587.00"
+  },
+  "M2025-06": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2753984.50",
+   "net_by_customer": {
+    "Coastal Retail LLP": "387508.00",
+    "Harbor Foods Inc": "1544870.25",
+    "Nilgiri Hotels Pvt Ltd": "408603.00",
+    "Pacific Grocers Ltd": "413003.25"
+   },
+   "sales_net": "2753984.50",
+   "usd_in_inr": "1957873.50",
+   "usd_invoiced": "23518.00"
+  },
+  "M2025-07": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2727630.25",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1794120.75",
+    "Nilgiri Hotels Pvt Ltd": "442168.00",
+    "Pacific Grocers Ltd": "491341.50"
+   },
+   "sales_net": "2727630.25",
+   "usd_in_inr": "2285462.25",
+   "usd_invoiced": "27453.00"
+  },
+  "M2025-08": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "3038783.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "287553.00",
+    "Harbor Foods Inc": "1830584.25",
+    "Nilgiri Hotels Pvt Ltd": "446787.00",
+    "Pacific Grocers Ltd": "473859.00"
+   },
+   "sales_net": "3038783.25",
+   "usd_in_inr": "2304443.25",
+   "usd_invoiced": "27681.00"
+  },
+  "M2025-09": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2674529.25",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1731766.50",
+    "Nilgiri Hotels Pvt Ltd": "466989.00",
+    "Pacific Grocers Ltd": "475773.75"
+   },
+   "sales_net": "2674529.25",
+   "usd_in_inr": "2207540.25",
+   "usd_invoiced": "26517.00"
+  },
+  "M2025-10": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2989679.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "225267.00",
+    "Harbor Foods Inc": "1933231.50",
+    "Nilgiri Hotels Pvt Ltd": "401528.00",
+    "Pacific Grocers Ltd": "429653.25"
+   },
+   "sales_net": "2989679.75",
+   "usd_in_inr": "2362884.75",
+   "usd_invoiced": "28383.00"
+  },
+  "M2025-11": {
+   "credit_note_count": "1",
+   "credit_notes": "30885.75",
+   "invoiced": "2647772.00",
+   "net_by_customer": {
+    "Harbor Foods Inc": "1848982.50",
+    "Nilgiri Hotels Pvt Ltd": "437318.00",
+    "Pacific Grocers Ltd": "330585.75"
+   },
+   "sales_net": "2616886.25",
+   "usd_in_inr": "2179568.25",
+   "usd_invoiced": "26181.00"
+  },
+  "M2025-12": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2864139.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "230626.00",
+    "Harbor Foods Inc": "1853311.50",
+    "Nilgiri Hotels Pvt Ltd": "396086.00",
+    "Pacific Grocers Ltd": "384115.50"
+   },
+   "sales_net": "2864139.00",
+   "usd_in_inr": "2237427.00",
+   "usd_invoiced": "26876.00"
+  },
+  "M2026-01": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "3128618.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "2306857.50",
+    "Nilgiri Hotels Pvt Ltd": "388528.00",
+    "Pacific Grocers Ltd": "433233.00"
+   },
+   "sales_net": "3128618.50",
+   "usd_in_inr": "2740090.50",
+   "usd_invoiced": "32914.00"
+  },
+  "M2026-02": {
+   "credit_note_count": "1",
+   "credit_notes": "43293.00",
+   "invoiced": "3315901.00",
+   "net_by_customer": {
+    "Coastal Retail LLP": "294248.00",
+    "Harbor Foods Inc": "2196884.25",
+    "Nilgiri Hotels Pvt Ltd": "302039.00",
+    "Pacific Grocers Ltd": "479436.75"
+   },
+   "sales_net": "3272608.00",
+   "usd_in_inr": "2676321.00",
+   "usd_invoiced": "32148.00"
+  },
+  "M2026-03": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "2687650.75",
+   "net_by_customer": {
+    "Harbor Foods Inc": "2026971.00",
+    "Nilgiri Hotels Pvt Ltd": "302122.00",
+    "Pacific Grocers Ltd": "358557.75"
+   },
+   "sales_net": "2687650.75",
+   "usd_in_inr": "2385528.75",
+   "usd_invoiced": "28655.00"
+  },
+  "M2026-04": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "3697519.75",
+   "net_by_customer": {
+    "Coastal Retail LLP": "366544.00",
+    "Harbor Foods Inc": "2421326.25",
+    "Nilgiri Hotels Pvt Ltd": "494232.00",
+    "Pacific Grocers Ltd": "415417.50"
+   },
+   "sales_net": "3697519.75",
+   "usd_in_inr": "2836743.75",
+   "usd_invoiced": "34075.00"
+  },
+  "M2026-05": {
+   "credit_note_count": "1",
+   "credit_notes": "266400.00",
+   "invoiced": "2981372.50",
+   "net_by_customer": {
+    "Harbor Foods Inc": "2304526.50",
+    "Nilgiri Hotels Pvt Ltd": "316873.00",
+    "Pacific Grocers Ltd": "93573.00"
+   },
+   "sales_net": "2714972.50",
+   "usd_in_inr": "2398099.50",
+   "usd_invoiced": "28806.00"
+  },
+  "M2026-06": {
+   "credit_note_count": "0",
+   "credit_notes": "0.00",
+   "invoiced": "3346908.25",
+   "net_by_customer": {
+    "Coastal Retail LLP": "323627.00",
+    "Harbor Foods Inc": "2293371.00",
+    "Nilgiri Hotels Pvt Ltd": "351206.00",
+    "Pacific Grocers Ltd": "378704.25"
+   },
+   "sales_net": "3346908.25",
+   "usd_in_inr": "2672075.25",
+   "usd_invoiced": "32097.00"
+  }
+ },
+ "rate": {
+  "USD": "83.25"
+ }
+}

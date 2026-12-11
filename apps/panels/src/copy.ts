@@ -1,0 +1,68 @@
+// Every word the panels print that is not a served string (05 §3.2: one place per front end, so the banned-word scan
+// reads it). Figures never live here: every figure a panel shows is a display string served by code (15 §13.2).
+
+export const copy = {
+  title: "What's coming",
+  tabs: {
+    impacts: "Impacts and actions",
+    forecasts: "Forecasts",
+    tested: "How we tested this",
+    last: "Last time",
+    events: "Known events",
+    track: "Track record",
+  } as Record<string, string>,
+  actions: { open: "Open", proof: "See proof" } as Record<string, string>,
+  when: "When",
+  howLikely: "How likely",
+  howBig: "How big",
+  why: "Why",
+  proof: "Proof",
+  assumptions: "What we assumed",
+  whatToDo: "What you can do now",
+  who: "Who",
+  by: "By when",
+  strength: { strong: "Strong", moderate: "Moderate", weak: "Weak" } as Record<string, string>,
+  ifAllDone: "If all are done",
+  tryOther: "Try other values",
+  workItOut: "Work it out",
+  outOfRange: "That value is outside the range you can try.",
+  openOriginal: "Open the original",
+  openWeb: "Open in web",
+  scenarios: { cautious: "Cautious", expected: "Expected", ambitious: "Ambitious" } as Record<string, string>,
+  before: "Now",
+  after: "With this action",
+  workedOut: "Worked out by code from your locked numbers.",
+  notPromise: "A forecast, not a promise.",
+  history: "What happened",
+  range: { low: "Low", middle: "Middle", high: "High" },
+  rough: "rough",
+  basis: "Based on",
+  method: "How it was worked out",
+  cantFix: "What would help",
+  eventsUsed: "Events we took into account",
+  eventsKeptOut: "Events we left out",
+  addEvent: "Add a known event",
+  addEventAsk: "I want to add a known event to this job's forecast.",
+  noEvents: "No known events for this job.",
+  more: "Show more",
+  loading: "Loading…",
+  ended: "This panel's access has ended. Ask for the view again in the chat.",
+  refused: "Only an admin can see the track record.",
+  nothing: "Nothing to show yet.",
+} as const;
+
+// "How we tested this" (05 §6.4.7, 15 §8): the data-technical region. Technical words are allowed here, each with
+// its plain explanation, taken word for word from registry/forecast_rules.yaml `measures` (a test compares them).
+export const technical = {
+  heads: { method: "Method", typicalMiss: "Typical miss", mase: "MASE", missShare: "Miss share", inBand: "Range held",
+           intervalScore: "Interval score", origins: "Tests" },
+  notUsed: "not used",
+  wordsTitle: "Words you may see",
+  words: [
+    { word: "MASE", measure: "mase", plain: "How big the misses were compared with simply repeating the past" },
+    { word: "Miss share", measure: "miss_share", plain: "Typical miss as a share of the figure" },
+    { word: "Range held", measure: "coverage", plain: "How often the range held the real figure" },
+    { word: "Interval score", measure: "interval_score",
+      plain: "How tight the ranges were, with a penalty each time they missed" },
+  ],
+} as const;

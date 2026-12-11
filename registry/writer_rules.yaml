@@ -1,0 +1,105 @@
+# Step-12 writer gate: cite validation, direction and comparison words, section-9 targets (Task E1, 2026-11-20;
+# 04 §6.8 rule 1, §14.3, §14.4 first bullet, §17.1 section 9; 02 §19.4).
+# DEFAULTS, OWNER CAN CHANGE: the three reasons are the recommendations recorded for owner questions Q-B3-1 to
+# Q-B3-3 in build/notes/step12-owner-decisions.md, used until the owner answers. This file is the one place each
+# reason is set; every value must be in the closed reason list of 02 §19.4 (pg.render.problems.REASONS).
+status: approved        # owner, 2026-11-23 (PROGRESS §6.5: "approved as drafted"; direction words included)
+version: "0.1"
+
+reasons:
+  claim_cite: EVIDENCE_UNCONFIRMED     # Q-B3-3: a claim cite or action proof that is unknown, withdrawn, not
+                                       # measurable or not an active fact
+  direction: SCHEMA                    # Q-B3-2: a direction or comparison word with no proving metric, or one
+                                       # that contradicts the numbers
+  section9_target: SCHEMA              # Q-B3-1: a section-9 figure called a target that code did not compute
+  account_number: SCHEMA               # Task C (04 §15 S-5): a full account number in the writer's prose
+  party_alias_missing: SCHEMA          # Task C3: {{p:}} for a party with no stored alias is refused as the
+                                       # resolver refuses any id it cannot resolve (kind unknown_id; owner-
+                                       # confirmed 2026-11-21). Step 12 never makes or repairs an alias (D155)
+  owner_formula: SCHEMA                # Task E2 (owner-confirmed 2026-11-21; R-103): a section that discusses profit
+                                       # leaves out the owner's own P/L, or a flagged conflict is not stated
+  unknown_id: SCHEMA                   # a placeholder whose id the locked model, the Sources list or the block list
+                                       # does not hold (e.g. {{src:<file_id>:<place>}} for a place not in that file);
+                                       # the envelope carries the closed reason, the name stays as the problem's kind
+  part8_name: SCHEMA                   # part 8 written with the name part8_block refuses (talk_to_us since D152)
+  target_action: SCHEMA                # Task E2 (owner-confirmed 2026-11-21): an action's sentences show the target
+                                       # of another action ({{block:target_and_date:X}} or {{tg:T.…}}, 04 §12
+                                       # "one target per action")
+
+# Direction and comparison words (04 §14.3), by what code checks against the cited numbers:
+#   up / down          the cited metric's first-named period against its last-named one (the same metric, two
+#                      periods of one kind); with no such pair, the first figure of the sentence against the second
+#   more / less        the first figure of the sentence against the second
+#   highest / lowest   the latest cited period is the highest / lowest of every measurable period of that metric
+#   proof_only         must cite a proving metric; code cannot check a direction (owner question Q-E1-3)
+# "doubled", "halved", "tripled", "twice", "half" and fractions ("a third of") are NOT listed: they are number words
+# under 04 §14.3 step 4, refused by the numeral scan (NUMERAL_SCAN) before any direction check (Task E1b).
+# up / down compare only periods of the same kind (year with year, quarter with quarter, month with month), in the
+# order the sentence names them: the first-named period is "from", the last-named is "to" (Task E1c).
+# A sentence holding words of more than one group is checked for cites only (owner question Q-E1-4).
+# "record" alone is not listed: as a noun ("the bank records", "a record of payments") it is not a comparison;
+# the adjective uses below are (owner can extend).
+direction_words:
+  up: [rose, rise, rises, risen, rising, grew, grow, grows, grown, increased, increases, "up from",
+       jumped, jumps, surged, soared, climbed]                                     # second line: approved 2026-11-23
+  down: [fell, fallen, falling, declined, declines, decline, decreased, decreases, dropped, drops, "down from",
+         slumped, plunged, tumbled, slid]                                          # second line: approved 2026-11-23
+  more: [exceeded, exceeds, "higher than", "more than"]
+  less: ["lower than", "less than", "fewer than"]
+  highest: [highest, "record high", "record year", "record quarter", "record month", "record level",
+            peak, peaked, "best ever", "all-time high"]                            # second line: approved 2026-11-23
+  lowest: [lowest, "record low",
+           "worst ever", "all-time low"]                                           # second line: approved 2026-11-23
+  proof_only: [first-ever]
+
+# The draft words of Task E1c (owner question Q-E1b-2) were approved by the owner on 2026-11-23 (PROGRESS §6.5) and
+# left the `pending_owner_approval` list: jumped, jumps, surged, soared, climbed, slumped, plunged, tumbled, slid, peak,
+# peaked, "best ever", "all-time high", "worst ever", "all-time low".
+
+# Part 8 of a section-12 solution (the one-click "Request a quote" button; 04 §14.2 names it request_quote,
+# SCHEMAS §7 and write_playbook@v3 [6] named it talk_to_us). OWNER'S ANSWER 2026-11-23 (D152): renamed to
+# request_quote. `use` is the one name accepted; the other name in `names` is refused (SCHEMA, part8_name).
+part8_block:
+  use: request_quote
+  names: [request_quote, talk_to_us]
+
+# DEFAULTS, OWNER CAN CHANGE (Task E1b):
+#   equal_values        "rose" / "fell" between two equal values: mismatch (refused as contradicting the numbers)
+#                       | unproven (refused as not proved)                                     (owner question Q-E1-7)
+#   mixed_period_kinds  an up/down word comparing a year with a quarter or a month: refuse | ignore (owner question
+#                       Q-E1b-1)
+equal_values: mismatch
+mixed_period_kinds: refuse
+
+# Section-9 target rule (Q-B3-1 default): in these sections, the figure nearest a target word must come from
+# {{tg:…}} or {{block:target_and_date:…}}.
+target_rule:
+  sections: [s9]
+  words: [target, targets]
+
+# Account numbers (04 §14.4 "bank account numbers redacted", §15 S-5; 02 §12.2 provenance "account numbers masked").
+# Owner's answer of 2026-11-20 (Task C): print a fixed word plus the last four characters (copy.yaml
+# `account_number_masked`). Task C2: the job's KNOWN account numbers (the frozen files' `account` controls) are
+# masked first, matched ignoring spaces and dashes, at any length. DEFAULT, OWNER CAN CHANGE: any other run of
+# `min_digits` or more digits (same grouping rule) is a backstop: refused in the writer's prose
+# (reasons.account_number) and reported as S-5 in rendered output, never masked silently.
+account_numbers:
+  min_digits: 9
+  # Task C3 (owner-confirmed 2026-11-21): what an unknown run of min_digits+ digits does. `signoff` = left as
+  # printed, not an S-5 failure, listed on the sign-off "Things to look at" list (copy.yaml
+  # `account_number_signoff`); `refuse` = refused in the writer's prose and failed (S-5) in output. A KNOWN account
+  # number is always masked, and one still printed in full is always a hard S-5 failure, whatever this says.
+  unknown_run: signoff
+
+# Task E2 (R-103; 04 §14.4 "the owner's own P/L formula is shown where relevant and conflicts with the data are
+# noted"). Owner's rule, 2026-11-21: a section discusses profit when it cites one of `profit_metrics` (list: owner-
+# confirmed 2026-11-21; the margin ladder rows and their ratios, 04 §10.2). For each period it cites them for, the section
+# must also cite `owner_formula_result` for that period when the locked model has it measurable; and where the model
+# flags a conflict for that period (caveat `owner_formula_differs`, owner 2026-10-26), one sentence must cite both
+# `owner_formula_result` and `operating_margin` for that period. Refused with `reasons.owner_formula`.
+owner_formula:
+  metric: owner_formula_result
+  standard_metric: operating_margin
+  conflict_caveat: owner_formula_differs
+  profit_metrics: [contribution, contribution_pct, operating_margin, margin_before_interest_pct, pl_after_interest,
+                   margin_after_interest_pct]

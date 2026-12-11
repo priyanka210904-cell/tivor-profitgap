@@ -1,0 +1,337 @@
+# registry/industries/retail_ecom.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/retail_ecom.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/retail_ecom.js (structure; sample data only), docs/80-industries/retail_ecom.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: retail_ecom
+label: "Retail & e-commerce"
+version: 1
+research: "docs/80-industries/retail_ecom.md"
+design_spec: "design/dashboards/specs/retail_ecom.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Goods Co."
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [consumer]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["retail", "retailer", "shop", "store", "stores", "ecommerce", "e-commerce", "online store", "d2c", "marketplace seller", "boutique"]
+  fallback: generic
+
+look:
+  layout: board
+  motif:
+    pattern: vlines
+    pattern_drawn_as: vlines     # design/dashboards/assets/modules.js motifName()
+    glyph: bag
+    glyph_drawn_as: bag
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: small_multiples
+    modules: [lib.small_multiples]
+    spec_heroes: [s_sm_cat_margin, s_sm_cat_stock, s_sm_channel]   # the sample questions' heroes in the design spec
+    why: "Retail problems hide in one category, store or channel; a grid of small lines makes the odd one out stand out."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "order"
+  units: "orders"
+  item: "item"
+  items: "items"
+  store: "store"
+  stores: "stores"
+  channel: "channel"
+  channels: "channels"
+  customer: "customer"
+  customers: "customers"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: net_sales
+    status: new
+    label: "Net sales"
+    definition: "All stores, website and marketplace, after returns and discounts, before sales tax"
+    spec_id: net_sales
+  - metric: gross_margin_pct
+    status: new
+    label: "Gross margin"
+    definition: "Net sales minus cost of goods sold (including freight in and shrink), divided by net sales"
+    spec_id: gross_margin
+  - metric: stock_turns
+    status: new
+    label: "Stock turns"
+    definition: "Cost of goods sold divided by average stock at cost"
+    spec_id: turns
+  - metric: gmroi
+    status: new
+    label: "Gross margin return on stock (GMROI)"
+    spec_label: "Gross margin per $1 of stock"   # renamed: the label must not name one currency (packs serve INR and USD clients)
+    definition: "Gross margin divided by average stock at cost (GMROI)"
+    spec_id: gmroi
+  - metric: stock_over_180_days
+    status: new
+    label: "Stock older than six months"   # reworded 2026-12-01: no digits in labels (DTP-05)
+    definition: "Stock at cost not sold within 180 days of arriving, at period end"
+    spec_id: old_stock
+  - metric: online_return_rate
+    status: new
+    label: "Online return rate"
+    definition: "Website and marketplace returns divided by gross online sales (before returns)"
+    spec_id: return_rate
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: small_multiples
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_sm_cat_margin, module: lib.small_multiples, type: small_multiples, hero: true, params: {measure: gross_margin_pct, dimension: category}}
+  - {section: s_sm_cat_stock, module: lib.small_multiples, type: small_multiples, hero: true, params: {measure: weeks_of_stock, dimension: category}}
+  - {section: s_sm_channel, module: lib.small_multiples, type: small_multiples, hero: true, params: {measure: channel_profit, dimension: "store or channel"}}
+  - {section: s_gp_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: gross_profit}}
+  - {section: s_markdowns, module: lib.period_bars, type: bars, params: {measure: [markdown_loss], grain: month, compare: "PREV"}}
+  - {section: s_shrink, module: lib.target_bullet, type: bullet, params: {measure: shrink_pct, dimension: store, target_basis: efm_target}}
+  - {section: s_returns, module: lib.metric_trend, type: line, params: {measure: [online_return_rate], grain: month}}
+  - {section: s_price_gap, module: lib.ranked_by_item, type: hbars, params: {measure: price_gap_pts, dimension: category}}
+  - {section: s_cash_bridge, module: lib.cash_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_buy_vs_sell, module: lib.period_bars, type: bars, params: {measure: [stock_bought_at_cost, stock_sold_at_cost], grain: month}}
+  - {section: s_stock_change, module: lib.ranked_by_item, type: hbars, params: {measure: stock_value_change, dimension: category}}
+  - {section: s_ageing, module: lib.stock_ageing, type: stacked_bar}
+  - {section: s_cat_quadrant, module: lib.quadrant_segments, type: quadrant, params: {x: stock_turns, y: gross_margin_pct, dimension: category}}
+  - {section: s_mp_ladder, module: base.margin_ladder, type: ladder, params: {segment: "one channel"}}
+  - {section: s_mp_items, module: lib.ranked_by_item, type: hbars, params: {measure: channel_profit, dimension: category}}
+  - {section: s_web_funnel, module: lib.stage_funnel, type: funnel, params: {measure: web_visits, stages: [visits, "product views", baskets, orders]}}
+  - {section: s_mp_options, module: lib.options_table, type: table}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.monthly_in_out, lib.bank_vs_safe_level, lib.receivables_ageing, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: pos_sales_by_store_item_and_day
+    label: "POS sales by store, item and day"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["POS export (CSV/Excel)", "PDF summary"]
+    why: null
+    unlocks: [lib.small_multiples]
+  - record_id: website_orders_and_refunds
+    label: "Website orders and refunds"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Platform export (CSV)", "PDF report"]
+    why: null
+    unlocks: []
+  - record_id: marketplace_settlement_reports
+    label: "Marketplace settlement reports"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV", "PDF statements"]
+    why: null
+    unlocks: [lib.small_multiples]
+  - record_id: marketplace_ad_invoices
+    label: "Marketplace ad invoices"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV report", "PDF invoices"]
+    why: null
+    unlocks: []
+  - record_id: profit_and_loss
+    label: "Profit and loss (by channel if possible)"
+    doc_types: [profit_and_loss]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel from the books", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: stock_valuation_by_category_month_ends
+    label: "Stock valuation by category, month ends"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: [lib.small_multiples]
+  - record_id: stock_ageing_report
+    label: "Stock ageing report"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: year_end_stock_count_and_variances
+    label: "Year-end stock count and variances"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Signed count sheets (scan)"]
+    why: null
+    unlocks: []
+  - record_id: purchase_ledger_supplier_bills
+    label: "Purchase ledger / supplier bills"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel/CSV", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: price_change_log
+    label: "Price change log (original vs charged)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel/CSV", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements
+    label: "Bank statements"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["CSV/OFX", "PDF"]
+    why: null
+    unlocks: [lib.small_multiples]
+  - record_id: web_analytics_funnel
+    label: "Web analytics funnel"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV export", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: courier_rto_report
+    label: "Courier/RTO report (India)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV", "PDF"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists retail_ecom, and retail_ecom is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Thin cash"
+      metric_text: "Cash buffer days"
+      threshold_text: "< 19 days (typical small retailer [5])"
+      why: "Supplier payments go late in a slow month"
+      sources: ["https://www.jpmorganchase.com/institute/news-events/financial-health-of-usa-small-businesses-new-data"]
+      related_rule: rr_cash_runway
+      status: related_rule_exists
+    - name: "Old stock"
+      metric_text: "Stock older than 180 days ÷ all stock"
+      threshold_text: "> 20% (A, Tivor rule)"
+      why: "Usually clears only at deep markdowns"
+      sources: []
+      related_rule: rr_stock_ageing
+      status: related_rule_exists
+    - name: "Stock outruns sales"
+      metric_text: "Stock growth − sales growth"
+      threshold_text: "> 10 points a year (A)"
+      why: "Cash is going into stock"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Shrink"
+      metric_text: "Shrink % by store"
+      threshold_text: "> 1.6% (NRF average [1])"
+      why: "Theft or counting errors"
+      sources: ["https://nrf.com/media-center/press-releases/shrink-accounted-over-112-billion-industry-losses-2022-according-nrf"]
+      related_rule: null
+      status: proposed
+    - name: "Channel loss"
+      metric_text: "Channel profit after fees, ads and returns"
+      threshold_text: "< 0"
+      why: "Hidden inside total sales growth"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Returns"
+      metric_text: "Online return rate"
+      threshold_text: "> 16.9% (NRF 2024 expectation [2])"
+      why: "Erodes margin and stock accuracy"
+      sources: ["https://nrf.com/media-center/press-releases/nrf-and-happy-returns-report-2024-retail-returns-total-890-billion"]
+      related_rule: null
+      status: proposed
+    - name: "COD returns (India)"
+      metric_text: "RTO % of COD orders"
+      threshold_text: "> 20% (A; GoKwik average 20–25% [7])"
+      why: "Two-way shipping on no sale"
+      sources: ["https://yourstory.com/2024/03/d2c-expert-strategies-reducing-returns"]
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks:
+  - metric: online_return_rate
+    reference_value: "0.169"
+    unit: ratio
+    worse_when: above
+    country: US
+    scope: "expected share of all 2024 US retail sales returned (all channels, not online only)"
+    source: "https://nrf.com/media-center/press-releases/nrf-and-happy-returns-report-2024-retail-returns-total-890-billion"
+    research_ref: "docs/80-industries/retail_ecom.md §9 [2]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: net_sales, status: new, seen_in: [net_sales]}
+  - {id: gross_margin_pct, status: new, seen_in: [s_sm_cat_margin, s_cat_quadrant, gross_margin]}
+  - {id: stock_turns, status: new, seen_in: [s_cat_quadrant, turns]}
+  - {id: gmroi, status: new, seen_in: [gmroi]}
+  - {id: stock_over_180_days, status: new, seen_in: [old_stock]}
+  - {id: online_return_rate, status: new, seen_in: [s_returns, return_rate]}
+  - {id: weeks_of_stock, status: new, seen_in: [s_sm_cat_stock]}
+  - {id: channel_profit, status: new, seen_in: [s_sm_channel, s_mp_items]}
+  - {id: gross_profit, status: new, seen_in: [s_gp_bridge]}
+  - {id: markdown_loss, status: new, seen_in: [s_markdowns]}
+  - {id: shrink_pct, status: new, seen_in: [s_shrink]}
+  - {id: price_gap_pts, status: new, seen_in: [s_price_gap]}
+  - {id: operating_profit, status: new, seen_in: [s_cash_bridge]}
+  - {id: stock_bought_at_cost, status: new, seen_in: [s_buy_vs_sell]}
+  - {id: stock_sold_at_cost, status: new, seen_in: [s_buy_vs_sell]}
+  - {id: stock_value_change, status: new, seen_in: [s_stock_change]}
+  - {id: web_visits, status: new, seen_in: [s_web_funnel]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: stock_days
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

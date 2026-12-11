@@ -1,0 +1,120 @@
+# Transaction categories for step 7 (04-PIPELINE.md §9.3, §12.4). Approved by the owner (2026-11-27; confirmed
+# 2026-12-02, build/notes/registry-review-2026-12-02.md lb-1202). Production refuses real client jobs while any
+# registry file is `draft` (CLAUDE.md §9.2 item 101).
+status: approved        # owner, 2026-11-27; confirmed 2026-12-02 (lb-1202)
+version: "0.1"
+approved_by: owner
+approved_at: "2026-11-27"
+owner_changes:   # owner answers on build/notes/registry-review-labels-2026-11-27.md
+  - {date: "2026-11-27", decision: "5b", what: "GST or sales tax (sales_tax_paid) and income tax (income_tax_paid) are their own categories outside operating spend; payroll tax and TDS stay in; GST wording is sales_tax_paid, TDS stays taxes_paid"}
+  - {date: "2026-11-27", decision: "5c", what: "a lender payment out is principal only with the words PRINCIPAL, PRIN or LOAN REPAY(MENT) (5c-words); any other wording without INTEREST goes to a person as a label question (rule lender_unclear)"}
+  - {date: "2026-11-27", decision: "5b-us", what: "US tax payments (DEPT OF TAXATION, EFTPS, IRS USATAXPYMT) go to a person as a label question offering payroll tax, income tax and sales tax (rule tax_paid_us)"}
+  - {date: "2026-11-27", decision: "5d", what: "US categories added: card_settlements_in (own metric card_settlements_total, beside customer receipts), merchant_fees, payroll_tax; no wording rules yet, so the vote or a person picks them"}
+
+# direction: in | out | both.  operating: counts in operating spend.  variable: counts in contribution
+# (default variable list of 04 §12.4).  sensitive: always goes to the person queue (04 §9.2 item 5).
+categories:
+  # ---- money in ----
+  customer_receipts:     {direction: in,   operating: false, variable: false, sensitive: false, label: "Customer receipts (trade)"}
+  financing_in:          {direction: in,   operating: false, variable: false, sensitive: false, label: "Loans and financing in"}
+  related_party_in:      {direction: in,   operating: false, variable: false, sensitive: true,  label: "Related party in"}
+  government_receipts:   {direction: in,   operating: false, variable: false, sensitive: true,  label: "Government receipts (subsidy, incentive, grant)"}
+  tax_refunds:           {direction: in,   operating: false, variable: false, sensitive: false, label: "Tax refunds"}
+  side_sales:            {direction: in,   operating: false, variable: false, sensitive: false, label: "Side sales (non-core; owner confirms whether trade)"}
+  other_income:          {direction: in,   operating: false, variable: false, sensitive: false, label: "Interest received and other income"}
+  asset_sales:           {direction: in,   operating: false, variable: false, sensitive: false, label: "Asset sales"}
+  own_transfer_in:       {direction: in,   operating: false, variable: false, sensitive: false, label: "Own-account transfers in"}
+  card_settlements_in:   {direction: in,   operating: false, variable: false, sensitive: false, label: "Card or merchant settlements in"}
+  # ---- money out ----
+  raw_material:          {direction: out,  operating: true,  variable: true,  sensitive: false, label: "Raw material and stock purchases"}
+  packing:               {direction: out,  operating: true,  variable: true,  sensitive: false, label: "Packing"}
+  freight_out:           {direction: out,  operating: true,  variable: true,  sensitive: false, label: "Freight and logistics"}
+  labour_wages:          {direction: out,  operating: true,  variable: true,  sensitive: false, label: "Labour and wages"}
+  salaries:              {direction: out,  operating: true,  variable: false, sensitive: false, label: "Salaries"}
+  power_fuel:            {direction: out,  operating: true,  variable: true,  sensitive: false, label: "Power and fuel"}
+  repairs_maintenance:   {direction: out,  operating: true,  variable: false, sensitive: false, label: "Repairs and maintenance"}
+  rent:                  {direction: out,  operating: true,  variable: false, sensitive: false, label: "Rent"}
+  professional_fees:     {direction: out,  operating: true,  variable: false, sensitive: false, label: "Professional fees"}
+  insurance:             {direction: out,  operating: true,  variable: false, sensitive: false, label: "Insurance"}
+  bank_charges:          {direction: out,  operating: true,  variable: false, sensitive: false, label: "Bank charges"}
+  taxes_paid:            {direction: out,  operating: true,  variable: false, sensitive: false, label: "Other taxes paid (TDS, withholding and other taxes)"}
+  payroll_tax:           {direction: out,  operating: true,  variable: false, sensitive: false, label: "Payroll tax"}
+  sales_tax_paid:        {direction: out,  operating: false, variable: false, sensitive: false, label: "GST or sales tax paid over"}
+  income_tax_paid:       {direction: out,  operating: false, variable: false, sensitive: false, label: "Income tax paid"}
+  merchant_fees:         {direction: out,  operating: true,  variable: false, sensitive: false, label: "Card or merchant processing fees"}
+  interest_paid:         {direction: out,  operating: false, variable: false, sensitive: false, label: "Interest paid"}
+  loan_principal_repaid: {direction: out,  operating: false, variable: false, sensitive: false, label: "Loan principal repaid"}
+  related_party_out:     {direction: out,  operating: false, variable: false, sensitive: true,  label: "Related party out"}
+  owner_drawings:        {direction: out,  operating: false, variable: false, sensitive: true,  label: "Owner drawings"}
+  capital_spend:         {direction: out,  operating: false, variable: false, sensitive: false, label: "Capital spend"}
+  own_transfer_out:      {direction: out,  operating: false, variable: false, sensitive: false, label: "Own-account transfers out"}
+  other_out:             {direction: out,  operating: true,  variable: false, sensitive: false, label: "Other (each at most 5% of its parent)"}
+  # ---- either ----
+  unsorted_assumed:      {direction: both, operating: false, variable: false, sensitive: false, label: "Unsorted, assumed (a label question timed out; tagged A)"}
+  unknown:               {direction: both, operating: false, variable: false, sensitive: false, label: "Unknown (must be 0 above the money threshold)"}
+
+# Account classes for trial-balance and general-ledger accounts (owner decision A1 (a), 2026-10-16: a person
+# confirms each account's class with a `classification` fact (04 §8), into this list, which the owner approves).
+# DRAFT: drafted by the developer; usable on made-up data only until the owner reviews it (decision 21).
+# statement: pl (profit and loss) | bs (balance sheet). Ids never repeat a category id above (checked on load).
+account_classes:
+  revenue:              {statement: pl, label: "Revenue from sales"}
+  non_operating_income: {statement: pl, label: "Other income (interest received, gains)"}
+  cost_of_sales:        {statement: pl, label: "Cost of sales (materials, stock used, direct costs)"}
+  operating_expenses:   {statement: pl, label: "Operating expenses"}
+  finance_costs:        {statement: pl, label: "Interest and finance costs"}
+  tax_expense:          {statement: pl, label: "Income tax"}
+  depreciation_amortisation: {statement: pl, label: "Depreciation and amortisation"}   # owner 2026-11-24
+  bad_debts:            {statement: pl, label: "Bad debts written off"}                # owner 2026-11-24
+  bank:                 {statement: bs, label: "Cash and bank accounts"}
+  receivables:          {statement: bs, label: "Money customers owe (receivables)"}
+  inventory:            {statement: bs, label: "Stock (inventory)"}
+  work_in_progress:     {statement: bs, label: "Work in progress (unfinished jobs and goods)"}   # owner 2026-12-01
+  fixed_assets:         {statement: bs, label: "Equipment, property and other fixed assets"}
+  other_assets:         {statement: bs, label: "Other assets"}
+  payables:             {statement: bs, label: "Money owed to suppliers (payables)"}
+  loans:                {statement: bs, label: "Loans and borrowings"}
+  packing_credit_loan:  {statement: bs, label: "Packing-credit (export) loan"}   # owner decision 2026-10-17 (X-13)
+  other_liabilities:    {statement: bs, label: "Other liabilities (taxes due, accruals)"}
+  equity:               {statement: bs, label: "Owner's equity and retained earnings"}
+
+# How a counterparty name is taken from a bank narration and normalised (party keys, 02 §5.4 label_memory).
+# The pack does not fix this rule; this is the recorded default (PROGRESS.md "Defaults used").
+names:
+  narration_prefixes: ["ACH CREDIT", "ACH DEBIT", "WIRE IN", "WIRE OUT", "ONLINE TRANSFER", "BILL PAY", "CHECK", "POS",
+                       # Indian transfers (added 2026-10-14 with the Indian sample, testdata/sample_in)
+                       "NEFT CR", "NEFT DR", "RTGS CR", "RTGS DR", "IMPS CR", "IMPS DR", "UPI CR", "UPI DR",
+                       "NEFT", "RTGS", "IMPS", "UPI",
+                       # US bank wording (added 2026-10-28 with the golden corpus, testdata/synthetic/corpus)
+                       "ORIG CO NAME", "PURCHASE AUTHORIZED ON", "CARD PURCHASE", "BUSINESS TO BUSINESS ACH DEBIT"]
+  memo_keywords: ["REF", "INV", "INVOICE", "PMT", "MEMO", "ID", "ADVANCE", "PRINCIPAL", "INTEREST", "ADV",
+                  "ORIG"]   # US ACH: "Orig CO Name:<payee> Orig ID:..." (2026-10-28)
+  legal_suffixes: ["llc", "inc", "co", "corp", "corporation", "ltd", "limited", "pvt", "company", "lp", "llp"]
+
+# Hard rules, applied first, in order; the first match wins (04 §9.2 item 1).
+# `description_regex` is case-insensitive.  `fact` = a fact-file list the name must belong to.
+rules:
+  - {id: contra_out,        direction: out, description_regex: '\bTRANSFER TO (SAVINGS|ACCOUNT)\b|\bCONTRA\b', category: own_transfer_out}
+  - {id: contra_in,         direction: in,  description_regex: '\bTRANSFER FROM (SAVINGS|ACCOUNT)\b|\bCONTRA\b', category: own_transfer_in}
+  - {id: lender_interest,   direction: out, fact: lender, description_regex: '\bINTEREST\b', category: interest_paid}
+  - {id: lender_principal,  direction: out, fact: lender, description_regex: '\bPRINCIPAL\b|\bPRIN\b|\bLOAN REPAY(MENT)?\b', category: loan_principal_repaid}
+  # owner answer 5c (2026-11-27): any other lender payment out (EMI, instalment, charges, other wording) goes to a person
+  - {id: lender_unclear,    direction: out, fact: lender, ask: person, options: [loan_principal_repaid, interest_paid, bank_charges]}
+  - {id: lender_drawdown,   direction: in,  fact: lender, category: financing_in}
+  - {id: related_party_in,  direction: in,  fact: related_party, category: related_party_in}
+  - {id: related_party_out, direction: out, fact: related_party, category: related_party_out}
+  - {id: tax_refund_us,     direction: in,  description_regex: '\bIRS\b.*\bTAX REF\b|\bTAX REFUND\b', category: tax_refunds}
+  # owner answer 5b-us (2026-11-27): these US payments don't say which tax they are, so a person decides
+  - {id: tax_paid_us,       direction: out, description_regex: '\bDEPT OF TAXATION\b|\bEFTPS\b|\bIRS USATAXPYMT\b', ask: person, options: [payroll_tax, income_tax_paid, sales_tax_paid]}
+  - {id: sales_tax_paid_in, direction: out, description_regex: '\bGST\b', category: sales_tax_paid}
+  - {id: tax_paid_in,       direction: out, description_regex: '\bTDS\b', category: taxes_paid}
+  - {id: bank_charges,      direction: out, description_regex: '\bSERVICE CHARGE\b|\bMONTHLY FEE\b|\bWIRE FEE\b|\bBANK CHARGES?\b', category: bank_charges}
+  - {id: interest_ledger,   direction: out, description_regex: '\bINTEREST (PAID|CHARGE)\b', category: interest_paid}
+
+# X-17 composition lexicon (04 §9.5, widened by E2E C5). Scanned in every record whose category feeds
+# customer collections, revenue or operating spend; a hit opens a question.
+x17_lexicon:
+  common: [subsidy, grant, refund, interest, drawdown, loan, advance, "advance received", "customer advance", deposit, "on account", "part payment"]
+  IN: [meis, rodtep, "gst refund", "igst refund", "it refund"]
+  US: ["irs refund", ppp, erc, retainer, prepayment]
+x17_scope_categories: [customer_receipts]   # plus every category with operating: true, plus sales register lines

@@ -1,0 +1,314 @@
+# registry/industries/healthcare.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/healthcare.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/healthcare.js (structure; sample data only), docs/80-industries/healthcare.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: healthcare
+label: "Clinics & healthcare practices"
+version: 1
+research: "docs/80-industries/healthcare.md"
+design_spec: "design/dashboards/specs/healthcare.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Family Clinic PLLC"
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [social_healthcare_public, life_sciences]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["clinic", "clinics", "practice", "medical", "dental", "physiotherapy", "diagnostic", "hospital", "healthcare", "pediatrics", "family medicine"]
+  fallback: generic
+
+look:
+  layout: split
+  motif:
+    pattern: plus
+    pattern_drawn_as: plus     # design/dashboards/assets/modules.js motifName()
+    glyph: cross-stethoscope
+    glyph_drawn_as: cross
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: stacked_bar
+    modules: [lib.receivables_ageing, lib.mix_stacked]
+    spec_heroes: [s_ageing, s_slots, s_payer_paid]   # the sample questions' heroes in the design spec
+    why: "A practice is paid late and in part by many insurers; stacked bars by payer and age, by slot outcome or by claim outcome show where the money is stuck."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "visit"
+  units: "visits"
+  payer: "insurer"
+  payers: "insurers"
+  patient: "patient"
+  patients: "patients"
+  provider: "provider"
+  customer: "insurer"
+  customers: "insurers"
+  item: "service"
+  items: "services"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: days_sales_outstanding
+    status: new
+    label: "Days in A/R (money owed, in days of revenue)"
+    definition: "Money owed by insurers and patients at period end ÷ (net revenue for the period ÷ days in the period). Money owed may include tax; sales do not, so the days can read high"
+    spec_id: days_in_ar
+    spec_metric: days_in_ar       # owner, 2026-11-24: another name for the same figure
+  - metric: initial_denial_rate
+    status: new
+    label: "First-time denial rate"
+    definition: "Claims denied the first time they are sent ÷ claims sent"
+    spec_id: denial_rate
+  - metric: receivables_over_90_share
+    status: new_radar
+    label: "Owed for more than three months"   # reworded 2026-12-01: no digits in labels (DTP-05)
+    definition: "Money owed for more than 90 days ÷ all money owed"
+    spec_id: ar_over_90
+    spec_metric: ar_over_90_pct       # renamed, chapter 09 §4.3
+  - metric: net_revenue_per_visit
+    status: new
+    label: "Net revenue per visit"
+    definition: "(Charges − contracted insurer discounts) ÷ visits"
+    spec_id: revenue_per_visit
+  - metric: no_show_rate
+    status: new
+    label: "No-show rate"
+    definition: "No-shows ÷ (visits seen + no-shows)"
+    spec_id: no_show_rate
+  - metric: visits_per_provider_day
+    status: new
+    label: "Visits per provider per clinic day"
+    definition: "Visits seen ÷ (providers × clinic days)"
+    spec_id: visits_per_provider_day
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 2
+  hero_must_be_type: stacked_bar
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, hero: true, params: {dimension: payer}}
+  - {section: s_ar_trend, module: lib.metric_trend, type: line, params: {measure: [days_in_ar], grain: month}}
+  - {section: s_earned_collected, module: lib.collection_gap_bridge, type: waterfall}
+  - {section: s_denial_reasons, module: lib.ranked_by_reason, type: hbars, params: {measure: denied_claims_value, dimension: "denial reason"}}
+  - {section: s_payer_days, module: lib.target_bullet, type: bullet, params: {measure: days_to_pay_by_payer, dimension: payer, target_basis: efm_target}}
+  - {section: s_staff_hours, module: lib.period_bars, type: bars, params: {measure: [overtime_hours], grain: month, compare: "PREV"}}
+  - {section: s_slots, module: lib.mix_stacked, type: stacked_bar, hero: true, params: {axis: item, measure: appointment_slots, dimension: "slot outcome"}}
+  - {section: s_profit_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: operating_profit}}
+  - {section: s_noshow_heat, module: lib.grid_heatmap, type: heatmap, params: {measure: no_show_rate, rows: weekday, cols: "time of day"}}
+  - {section: s_noshow_trend, module: lib.metric_trend, type: line, params: {measure: [no_show_rate], grain: month}}
+  - {section: s_payer_rate, module: lib.ranked_by_party, type: hbars, params: {measure: net_revenue_per_visit, dimension: payer}}
+  - {section: s_payer_paid, module: lib.mix_stacked, type: stacked_bar, hero: true, params: {axis: party, measure: claims_value, dimension: "claim outcome"}}
+  - {section: s_quadrant, module: lib.quadrant_segments, type: quadrant, params: {x: initial_denial_rate, y: net_revenue_per_visit, dimension: payer}}
+  - {section: s_planb_reasons, module: lib.ranked_by_reason, type: hbars, params: {measure: denied_claims_value, dimension: "denial reason", filter: "one payer"}}
+  - {section: s_planb_table, module: lib.options_table, type: table}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.margin_ladder, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.cash_bridge, lib.monthly_in_out, lib.bank_vs_safe_level, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: a_r_ageing_by_payer
+    label: "A/R ageing by payer (period start and end)"
+    doc_types: [ageing]
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["PDF from the PM system", "Excel or CSV export"]
+    why: null
+    unlocks: [lib.receivables_ageing, lib.mix_stacked]
+  - record_id: charges_adjustments_and_payments_by_payer
+    label: "Charges, adjustments and payments by payer"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PM report PDF", "Excel export"]
+    why: null
+    unlocks: []
+  - record_id: claims_and_denials
+    label: "Claims and denials (with reason codes)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Clearinghouse CSV", "PDF summary"]
+    why: null
+    unlocks: [lib.receivables_ageing, lib.mix_stacked]
+  - record_id: insurer_payment_files
+    label: "Insurer payment files"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["835 file exported to Excel", "Remittance PDFs"]
+    why: null
+    unlocks: []
+  - record_id: scheduling_appointments_and_statuses
+    label: "Scheduling: appointments and statuses"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV export", "PDF daily schedules (sample months)"]
+    why: null
+    unlocks: [lib.receivables_ageing, lib.mix_stacked]
+  - record_id: payroll_register_with_overtime_hours
+    label: "Payroll register with overtime hours"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF payroll summary"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements
+    label: "Bank statements (operating and credit line)"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF", "Excel or CSV"]
+    why: null
+    unlocks: [lib.receivables_ageing, lib.mix_stacked]
+  - record_id: profit_and_loss_balance_sheet
+    label: "Profit and loss, balance sheet"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF", "QuickBooks or Xero export"]
+    why: null
+    unlocks: []
+  - record_id: payer_contracts_and_fee_schedules
+    label: "Payer contracts and fee schedules"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF", "Excel fee schedule"]
+    why: null
+    unlocks: []
+  - record_id: supplies_and_vaccine_ledger
+    label: "Supplies and vaccine ledger"
+    doc_types: [account_ledger]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF invoices"]
+    why: null
+    unlocks: []
+  - record_id: credit_balance_report
+    label: "Credit balance report"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel"]
+    why: null
+    unlocks: []
+  - record_id: patient_register_pharmacy_and_lab_sales_tpa_pm_j
+    label: "(India) Patient register, pharmacy and lab sales, TPA / PM-JAY claim status"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel from clinic software", "PDF reports"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists healthcare, and healthcare is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Credit line runway"
+      metric_text: "Undrawn credit ÷ monthly cash shortfall before borrowing"
+      threshold_text: "Under 13 weeks"
+      why: "Forecast (labelled) of running out of borrowing room"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Vaccine or drug write-offs"
+      metric_text: "Write-offs of temperature-sensitive stock"
+      threshold_text: "Any in the period"
+      why: "CDC guidance on monitoring storage [16]"
+      sources: ["https://www.cdc.gov/vaccines/hcp/storage-handling/index.html"]
+      related_rule: null
+      status: proposed
+    - name: "Patient credit balances"
+      metric_text: "Overpayments sitting on patient accounts"
+      threshold_text: "Any balance older than 60 days"
+      why: "May need refunding; compliance risk"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Second-worst payer"
+      metric_text: "Denial rate per payer"
+      threshold_text: "Above 1.2 × clinic average"
+      why: "Often the next payer to fix"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Provider slot loss"
+      metric_text: "Empty slots (no-show + late cancel + unbooked) per provider"
+      threshold_text: "Above 1.2 × clinic average"
+      why: "Paid capacity not used"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Reimbursement change"
+      metric_text: "Fee schedule change for a major payer"
+      threshold_text: "Any cut announced"
+      why: "Medicare 2025 cut of 2.83% [13]"
+      sources: ["https://www.aafp.org/pubs/fpm/blogs/gettingpaid/entry/2025-mpfs-rule.html"]
+      related_rule: null
+      status: proposed
+    - name: "Over-120 ageing"
+      metric_text: "A/R over 120 days ÷ total"
+      threshold_text: "Above 8.1% (concern above 12%)"
+      why: "Benchmark from MGMA/HFMA via [1]"
+      sources: ["https://www.adsc.com/blog/is-your-revenue-cycle-actually-healthy-the-numbers-that-matter-in-2026"]
+      related_rule: rr_receivables_ageing
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/healthcare.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: days_in_ar, status: new, seen_in: [s_ar_trend, days_in_ar]}
+  - {id: initial_denial_rate, status: new, seen_in: [s_quadrant, denial_rate]}
+  - {id: receivables_over_90_share, status: new_radar, seen_in: [ar_over_90]}
+  - {id: net_revenue_per_visit, status: new, seen_in: [s_payer_rate, s_quadrant, revenue_per_visit]}
+  - {id: no_show_rate, status: new, seen_in: [s_noshow_heat, s_noshow_trend, no_show_rate]}
+  - {id: visits_per_provider_day, status: new, seen_in: [visits_per_provider_day]}
+  - {id: denied_claims_value, status: new, seen_in: [s_denial_reasons, s_planb_reasons]}
+  - {id: days_to_pay_by_payer, status: new, seen_in: [s_payer_days]}
+  - {id: overtime_hours, status: new, seen_in: [s_staff_hours]}
+  - {id: appointment_slots, status: new, seen_in: [s_slots]}
+  - {id: operating_profit, status: new, seen_in: [s_profit_bridge]}
+  - {id: claims_value, status: new, seen_in: [s_denial_reasons, s_payer_paid, s_planb_reasons]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: days_sales_outstanding
+    grain: month
+    horizon: 6
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

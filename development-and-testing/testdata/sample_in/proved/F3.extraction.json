@@ -1,0 +1,445 @@
+{
+ "controls": {
+  "balance_side_positive": "Cr",
+  "closing_balance": "1182848.99",
+  "ledger_name": {
+   "locator": {
+    "field": 2,
+    "kind": "csv",
+    "line": 1
+   },
+   "printed": "Sai Agro Industries"
+  },
+  "opening_balance": "300000.00",
+  "total_credit": "3272847.55",
+  "total_debit": "2389998.56"
+ },
+ "coverage": {
+  "money_tokens": 14,
+  "money_tokens_assigned": 14,
+  "skipped": [],
+  "tables_assigned": 1,
+  "tables_found": 1
+ },
+ "currency": "INR",
+ "doc": "ledger_sai_agro_industries_FY23-24_to_FY26-27Q1.csv",
+ "doc_type": "account_ledger",
+ "file_id": "F3",
+ "file_sha256": "c0825e27acda8918deb7578cbb4e87c5738b8a3a4a08bc8706353917dad0c849",
+ "flags": [],
+ "job_id": "00000000-0000-4000-8000-0000000000a2",
+ "locale_used": {
+  "country": "IN",
+  "date_order": "DMY",
+  "decimal": ".",
+  "fy_start": "04-01",
+  "grouping": "3-2"
+ },
+ "minor_per_major": 100,
+ "reader": {
+  "engine": "sample-in-standin",
+  "engine_version": "1",
+  "model_self_report": null,
+  "recipe": null,
+  "role": "A",
+  "route": "cells",
+  "session_ref": null
+ },
+ "records": [
+  {
+   "credit": "301655.27",
+   "date": "2023-06-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 4
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "3,01,655.27",
+    "date": "15-06-2023",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V1",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0001",
+   "ref": null,
+   "seq": 1,
+   "voucher_no": "V1",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2023-06-25",
+   "debit": "372152.06",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 5
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-06-2023",
+    "debit": "3,72,152.06",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V2",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0002",
+   "ref": null,
+   "seq": 2,
+   "voucher_no": "V2",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "573688.24",
+   "date": "2023-12-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 6
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "5,73,688.24",
+    "date": "15-12-2023",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V3",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0003",
+   "ref": null,
+   "seq": 3,
+   "voucher_no": "V3",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2023-12-25",
+   "debit": "329458.53",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 7
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-12-2023",
+    "debit": "3,29,458.53",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V4",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0004",
+   "ref": null,
+   "seq": 4,
+   "voucher_no": "V4",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "424700.48",
+   "date": "2024-06-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 8
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "4,24,700.48",
+    "date": "15-06-2024",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V5",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0005",
+   "ref": null,
+   "seq": 5,
+   "voucher_no": "V5",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2024-06-25",
+   "debit": "349556.99",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 9
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-06-2024",
+    "debit": "3,49,556.99",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V6",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0006",
+   "ref": null,
+   "seq": 6,
+   "voucher_no": "V6",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "513485.81",
+   "date": "2024-12-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 10
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "5,13,485.81",
+    "date": "15-12-2024",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V7",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0007",
+   "ref": null,
+   "seq": 7,
+   "voucher_no": "V7",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2024-12-25",
+   "debit": "216040.89",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 11
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-12-2024",
+    "debit": "2,16,040.89",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V8",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0008",
+   "ref": null,
+   "seq": 8,
+   "voucher_no": "V8",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "390253.10",
+   "date": "2025-06-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 12
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "3,90,253.10",
+    "date": "15-06-2025",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V9",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0009",
+   "ref": null,
+   "seq": 9,
+   "voucher_no": "V9",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2025-06-25",
+   "debit": "381276.46",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 13
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-06-2025",
+    "debit": "3,81,276.46",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V10",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0010",
+   "ref": null,
+   "seq": 10,
+   "voucher_no": "V10",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "487657.33",
+   "date": "2025-12-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 14
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "4,87,657.33",
+    "date": "15-12-2025",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V11",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0011",
+   "ref": null,
+   "seq": 11,
+   "voucher_no": "V11",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2025-12-25",
+   "debit": "241546.56",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 15
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-12-2025",
+    "debit": "2,41,546.56",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V12",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0012",
+   "ref": null,
+   "seq": 12,
+   "voucher_no": "V12",
+   "voucher_type": "Payment"
+  },
+  {
+   "credit": "581407.32",
+   "date": "2026-06-15",
+   "debit": null,
+   "description": "REF 7001",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 6,
+    "kind": "csv",
+    "line": 16
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "credit": "5,81,407.32",
+    "date": "15-06-2026",
+    "description": "REF 7001",
+    "party": "Current account - bank",
+    "voucher_no": "V13",
+    "voucher_type": "Receipt"
+   },
+   "record_id": "F3-R0013",
+   "ref": null,
+   "seq": 13,
+   "voucher_no": "V13",
+   "voucher_type": "Receipt"
+  },
+  {
+   "credit": null,
+   "date": "2026-06-25",
+   "debit": "499967.07",
+   "description": "REF 7002",
+   "flags": [],
+   "is_composite": false,
+   "locator": {
+    "field": 5,
+    "kind": "csv",
+    "line": 17
+   },
+   "parent_record_id": null,
+   "party": "Current account - bank",
+   "printed": {
+    "date": "25-06-2026",
+    "debit": "4,99,967.07",
+    "description": "REF 7002",
+    "party": "Current account - bank",
+    "voucher_no": "V14",
+    "voucher_type": "Payment"
+   },
+   "record_id": "F3-R0014",
+   "ref": null,
+   "seq": 14,
+   "voucher_no": "V14",
+   "voucher_type": "Payment"
+  }
+ ],
+ "scale_printed": "units",
+ "schema": "pg.extraction.v1",
+ "status": "extracted"
+}

@@ -1,0 +1,11 @@
+{
+ "client_code": "C-DEMO-IN",
+ "client_id": "00000000-0000-4000-8000-0000000000c2",
+ "client_name": "Demo Exports Pvt Ltd (synthetic)",
+ "country": "IN",
+ "currency": "INR",
+ "fy_start_month": 4,
+ "is_synthetic": true,
+ "job_code": "J-DEMO-IN-0001",
+ "job_id": "00000000-0000-4000-8000-0000000000a2"
+}

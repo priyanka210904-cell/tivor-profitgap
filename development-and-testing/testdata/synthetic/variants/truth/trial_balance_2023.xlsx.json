@@ -1,0 +1,139 @@
+{
+ "doc": "trial_balance_2023.xlsx",
+ "status": "extracted",
+ "doc_type": "trial_balance",
+ "records": [
+  {
+   "account": "Sales",
+   "code": "4000",
+   "debit_cents": 0,
+   "credit_cents": 66068710
+  },
+  {
+   "account": "Cost of Goods Sold",
+   "code": "5000",
+   "debit_cents": 23580442,
+   "credit_cents": 0
+  },
+  {
+   "account": "Bank Fees",
+   "code": "6000",
+   "debit_cents": 30522,
+   "credit_cents": 0
+  },
+  {
+   "account": "Depreciation",
+   "code": "6050",
+   "debit_cents": 1700004,
+   "credit_cents": 0
+  },
+  {
+   "account": "Payroll Tax Expense",
+   "code": "6110",
+   "debit_cents": 1813590,
+   "credit_cents": 0
+  },
+  {
+   "account": "Wages and Salaries",
+   "code": "6120",
+   "debit_cents": 23673751,
+   "credit_cents": 0
+  },
+  {
+   "account": "Rent",
+   "code": "6200",
+   "debit_cents": 5100000,
+   "credit_cents": 0
+  },
+  {
+   "account": "Electricity",
+   "code": "6310",
+   "debit_cents": 993453,
+   "credit_cents": 0
+  },
+  {
+   "account": "Water",
+   "code": "6320",
+   "debit_cents": 129756,
+   "credit_cents": 0
+  },
+  {
+   "account": "Interest Expense",
+   "code": "7000",
+   "debit_cents": 344883,
+   "credit_cents": 0
+  },
+  {
+   "account": "Business Checking Account",
+   "code": "1000",
+   "debit_cents": 7088422,
+   "credit_cents": 0
+  },
+  {
+   "account": "Business Savings Account",
+   "code": "1010",
+   "debit_cents": 3000000,
+   "credit_cents": 0
+  },
+  {
+   "account": "Accounts Receivable",
+   "code": "1200",
+   "debit_cents": 5749185,
+   "credit_cents": 0
+  },
+  {
+   "account": "Inventory",
+   "code": "1300",
+   "debit_cents": 4811793,
+   "credit_cents": 0
+  },
+  {
+   "account": "Plant and Equipment",
+   "code": "1500",
+   "debit_cents": 8500000,
+   "credit_cents": 0
+  },
+  {
+   "account": "Less Accumulated Depreciation on Equipment",
+   "code": "1510",
+   "debit_cents": 0,
+   "credit_cents": 3400004
+  },
+  {
+   "account": "Accounts Payable",
+   "code": "2000",
+   "debit_cents": 0,
+   "credit_cents": 587998
+  },
+  {
+   "account": "Meridian Business Card",
+   "code": "2100",
+   "debit_cents": 0,
+   "credit_cents": 25601
+  },
+  {
+   "account": "Line of Credit",
+   "code": "2300",
+   "debit_cents": 0,
+   "credit_cents": 4000000
+  },
+  {
+   "account": "Opening Balance Equity",
+   "code": "3000",
+   "debit_cents": 0,
+   "credit_cents": 10000000
+  },
+  {
+   "account": "Retained Earnings",
+   "code": "3100",
+   "debit_cents": 0,
+   "credit_cents": 2433488
+  }
+ ],
+ "controls": {
+  "total_debit_cents": 86515801,
+  "total_credit_cents": 86515801
+ },
+ "flags": [],
+ "expected_flags": []
+}

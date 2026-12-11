@@ -1,0 +1,85 @@
+{
+  "doc": "fx_trial_balance.xlsx",
+  "status": "extracted",
+  "doc_type": "trial_balance",
+  "records": [
+    {
+      "account": "Business Checking",
+      "code": "1000",
+      "debit_cents": 508801,
+      "credit_cents": 0
+    },
+    {
+      "account": "Accounts Receivable",
+      "code": "1200",
+      "debit_cents": 378678,
+      "credit_cents": 0
+    },
+    {
+      "account": "Inventory",
+      "code": "1300",
+      "debit_cents": 267000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Less Accumulated Depreciation",
+      "code": "1510",
+      "debit_cents": 0,
+      "credit_cents": 50000
+    },
+    {
+      "account": "Accounts Payable",
+      "code": "2000",
+      "debit_cents": 0,
+      "credit_cents": 172000
+    },
+    {
+      "account": "Opening Balance Equity",
+      "code": "3000",
+      "debit_cents": 0,
+      "credit_cents": 500000
+    },
+    {
+      "account": "Retained Earnings",
+      "code": "3100",
+      "debit_cents": 0,
+      "credit_cents": 880000
+    },
+    {
+      "account": "Sales",
+      "code": "4000",
+      "debit_cents": 0,
+      "credit_cents": 252128
+    },
+    {
+      "account": "Cost of Goods Sold",
+      "code": "5000",
+      "debit_cents": 85000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Wages and Salaries",
+      "code": "6120",
+      "debit_cents": 610000,
+      "credit_cents": 0
+    },
+    {
+      "account": "Water",
+      "code": "6320",
+      "debit_cents": 1899,
+      "credit_cents": 0
+    },
+    {
+      "account": "Interest Expense",
+      "code": "7000",
+      "debit_cents": 2750,
+      "credit_cents": 0
+    }
+  ],
+  "controls": {
+    "total_debit_cents": 1854128,
+    "total_credit_cents": 1854128
+  },
+  "flags": [],
+  "expected_flags": []
+}

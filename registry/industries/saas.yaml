@@ -1,0 +1,333 @@
+# registry/industries/saas.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/saas.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/saas.js (structure; sample data only), docs/80-industries/saas.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: saas
+label: "SaaS & software"
+version: 1
+research: "docs/80-industries/saas.md"
+design_spec: "design/dashboards/specs/saas.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Cloud Inc."
+  country: US
+  currency: USD
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [tmt]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["saas", "software", "subscription", "cloud", "app", "platform company", "b2b software"]
+  fallback: generic
+
+look:
+  layout: split
+  motif:
+    pattern: grid
+    pattern_drawn_as: grid     # design/dashboards/assets/modules.js motifName()
+    glyph: cloud
+    glyph_drawn_as: cloud
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: cohort
+    modules: [lib.cohort_retention]
+    spec_heroes: [s_cohort, s_payback_cohort, s_plan_cohort]   # the sample questions' heroes in the design spec
+    why: "Subscription revenue is a promise kept over time; a cohort triangle shows which groups of customers keep paying."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "account"
+  units: "accounts"
+  recurring: "monthly recurring revenue (MRR)"
+  plan: "plan"
+  plans: "plans"
+  cohort: "customers who joined in the same quarter"
+  customer: "customer"
+  customers: "customers"
+  item: "plan"
+  items: "plans"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: arr
+    status: new
+    label: "Yearly recurring revenue"
+    definition: "Monthly recurring revenue at period end × 12"
+    spec_id: arr
+  - metric: net_revenue_retention
+    status: new
+    label: "Net revenue retention"
+    definition: "Revenue at period end from customers who were paying at the start, incl. upgrades, ÷ their revenue at the start"
+    spec_id: nrr
+  - metric: gross_revenue_retention
+    status: new
+    label: "Gross revenue retention"
+    definition: "Same customers, upgrades left out: revenue kept after customers leaving and moving down ÷ their revenue at the start"
+    spec_id: grr
+  - metric: cac_payback_months
+    status: new
+    label: "Months to earn back the cost to win"
+    definition: "Sales and marketing spend ÷ (new and upgrade monthly recurring revenue × gross margin)"
+    spec_id: cac_payback
+  - metric: saas_gross_margin_pct
+    status: new
+    label: "Gross margin"
+    definition: "Revenue minus hosting, support, onboarding and payment fees, ÷ revenue"
+    spec_id: gm
+  - metric: cash_cover_months
+    status: new
+    label: "Months of cash at the recent rate"
+    spec_label: "Cash runway"   # renamed: a runway is a forecast and may not sit in block 3 (11 §4.5)
+    definition: "Cash at period end ÷ average monthly net cash out over the last three months"
+    spec_id: runway
+    spec_metric: cash_runway_months       # renamed, chapter 09 §4.3
+    note: "a worked-out ratio of past figures (tag D), never called runway in block 3; the forecast version is fc_cash_runway in block 6 (11 §4.5)"
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 2
+  hero_must_be_type: cohort
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_cohort, module: lib.cohort_retention, type: cohort, hero: true, params: {measure: "revenue kept"}}
+  - {section: s_mrr_bridge, module: saas.mrr_bridge, type: waterfall}
+  - {section: s_churn_reasons, module: lib.ranked_by_reason, type: hbars, params: {measure: mrr_lost, dimension: reason}}
+  - {section: s_failed, module: lib.metric_trend, type: line, params: {measure: [card_failure_rate, card_recovery_rate], grain: month}}
+  - {section: s_area_plans, module: lib.mix_area, type: area, params: {measure: mrr, dimension: plan}}
+  - {section: s_funnel, module: lib.stage_funnel, type: funnel, params: {measure: trials_started, stages: [trials, qualified, won]}}
+  - {section: s_payback_cohort, module: lib.cohort_retention, type: cohort, hero: true, params: {measure: "cost earned back"}}
+  - {section: s_burn, module: lib.period_bars, type: bars, params: {measure: [net_cash_burn], grain: month}}
+  - {section: s_unit, module: lib.target_bullet, type: bullet, params: {measure: unit_economics, dimension: measure, target_basis: efm_target}}
+  - {section: s_ageing, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "customer size"}}
+  - {section: s_runway_note, module: lib.finding_note, type: finding}
+  - {section: s_plan_cohort, module: lib.cohort_retention, type: cohort, hero: true, params: {measure: "customers kept", filter: "one plan"}}
+  - {section: s_plans_table, module: lib.scorecard_table, type: table, params: {dimension: plan}}
+  - {section: s_starter_note, module: lib.finding_note, type: finding}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.sources_uses, base.margin_ladder, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.profit_bridge, lib.cash_bridge, lib.monthly_in_out, lib.bank_vs_safe_level]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: subscriptions_and_mrr_movements
+    label: "Subscriptions and MRR movements"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Billing system CSV export (customer level)", "MRR report PDF from the billing or analytics tool"]
+    why: null
+    unlocks: [lib.cohort_retention]
+  - record_id: charges_failures_and_recoveries
+    label: "Charges, failures and recoveries"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["Payments CSV export", "Monthly recovery report PDF (for example the billing tool's recovery overview)"]
+    why: null
+    unlocks: [lib.cohort_retention]
+  - record_id: bank_statements_all_accounts
+    label: "Bank statements, all accounts"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "CSV or Excel download"]
+    why: null
+    unlocks: [lib.cohort_retention]
+  - record_id: profit_and_loss_monthly_and_yearly
+    label: "Profit and loss, monthly and yearly"
+    doc_types: [profit_and_loss]
+    period: job_scope
+    priority: required
+    two_versions: ["Excel", "PDF"]
+    why: null
+    unlocks: []
+  - record_id: accounts_receivable_ageing
+    label: "Accounts receivable ageing"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF from the accounting software"]
+    why: null
+    unlocks: []
+  - record_id: new_customers_won
+    label: "New customers won (closed-won)"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CRM Excel export", "CRM CSV export"]
+    why: null
+    unlocks: []
+  - record_id: sales_and_marketing_spend_by_campaign
+    label: "Sales and marketing spend by campaign"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "Ad platform and agency invoices (PDF)"]
+    why: null
+    unlocks: []
+  - record_id: product_logins_usage_per_account
+    label: "Product logins / usage per account"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV export", "Usage summary PDF"]
+    why: null
+    unlocks: []
+  - record_id: support_tickets_per_account
+    label: "Support tickets per account"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["CSV export", "Help desk report PDF"]
+    why: null
+    unlocks: []
+  - record_id: contracts_with_end_dates
+    label: "Contracts with end dates (annual plans)"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF (digital)", "Excel list of contract dates"]
+    why: null
+    unlocks: []
+  - record_id: hosting_invoices
+    label: "Hosting invoices"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF invoices", "Billing CSV from the cloud account"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists saas, and saas is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "Short runway"
+      metric_text: "Cash ÷ average burn of the last 3 months"
+      threshold_text: "< 18 months"
+      why: "Raising money or cutting costs takes months; decide while there is room"
+      sources: []
+      related_rule: rr_cash_runway
+      status: related_rule_exists
+    - name: "Card failures rising"
+      metric_text: "First-try failure rate"
+      threshold_text: "> 7%, or up 3 months in a row"
+      why: "Unrescued failures become losses the customer never chose"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Low gross retention"
+      metric_text: "Gross revenue retention"
+      threshold_text: "< 90%"
+      why: "Below the private SaaS median of about 90% [2]"
+      sources: ["https://info.sapphireventures.com/2024-keybanc-capital-markets-and-sapphire-ventures-saas-survey"]
+      related_rule: null
+      status: proposed
+    - name: "Net retention below 100%"
+      metric_text: "Net revenue retention"
+      threshold_text: "< 100%"
+      why: "The existing base is shrinking; growth depends only on new sales"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Slow payback"
+      metric_text: "Months to earn back cost to win"
+      threshold_text: "> 24 months"
+      why: "Above the ~23-month median [3]"
+      sources: ["https://sapphireventures.com/press/keybanc-capital-markets-and-sapphire-ventures-private-saas-company-survey"]
+      related_rule: null
+      status: proposed
+    - name: "Old invoices"
+      metric_text: "Money owed > 60 days ÷ all money owed"
+      threshold_text: "> 15%"
+      why: "Earned money not in the bank"
+      sources: []
+      related_rule: rr_receivables_ageing
+      status: related_rule_exists
+    - name: "Margin slipping"
+      metric_text: "Gross margin change year on year"
+      threshold_text: "Down > 2 points"
+      why: "Hosting or support growing faster than revenue"
+      sources: []
+      related_rule: rr_margin_erosion
+      status: related_rule_exists
+    - name: "Plan spend mismatch"
+      metric_text: "A plan's share of sales and marketing ÷ its share of MRR"
+      threshold_text: "> 3 times"
+      why: "Spending to win revenue that does not stay"
+      sources: []
+      related_rule: null
+      status: proposed
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks:
+  - metric: gross_revenue_retention
+    reference_value: "0.90"
+    unit: ratio
+    worse_when: below
+    country: US
+    scope: "private SaaS median, 2024 survey"
+    source: "https://info.sapphireventures.com/2024-keybanc-capital-markets-and-sapphire-ventures-saas-survey"
+    research_ref: "docs/80-industries/saas.md §9 [2]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+  - metric: cac_payback_months
+    reference_value: "23"
+    unit: months
+    worse_when: above
+    country: US
+    scope: "private SaaS median cost-to-win payback, 2022 (2023 survey)"
+    source: "https://sapphireventures.com/press/keybanc-capital-markets-and-sapphire-ventures-private-saas-company-survey"
+    research_ref: "docs/80-industries/saas.md §9 [3]"
+    confirmed_by: "owner, 2026-11-27"
+    confirmed_at: null
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: arr, status: new, seen_in: [arr]}
+  - {id: net_revenue_retention, status: new, seen_in: [nrr]}
+  - {id: gross_revenue_retention, status: new, seen_in: [grr]}
+  - {id: cac_payback_months, status: new, seen_in: [cac_payback]}
+  - {id: saas_gross_margin_pct, status: new, seen_in: [gm]}
+  - {id: cash_cover_months, status: new, seen_in: [runway]}
+  - {id: mrr_lost, status: new, seen_in: [s_churn_reasons]}
+  - {id: card_failure_rate, status: new, seen_in: [s_failed]}
+  - {id: card_recovery_rate, status: new, seen_in: [s_failed]}
+  - {id: mrr, status: new, seen_in: [s_churn_reasons, s_area_plans]}
+  - {id: trials_started, status: new, seen_in: [s_funnel]}
+  - {id: net_cash_burn, status: new, seen_in: [s_burn]}
+  - {id: unit_economics, status: new, seen_in: [s_unit]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: net_revenue_retention
+    grain: quarter
+    horizon: 4
+    candidate_methods: [linear_trend, ets_level, ets_trend_damped, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

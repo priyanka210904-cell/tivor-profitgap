@@ -1,0 +1,30 @@
+{
+ "note": "Recorded person decisions on the label queue (synthetic; part B5).",
+ "decided_by": "00000000-0000-4000-8000-000000000002",
+ "answers": [
+  {
+   "party_key": "PK-0001",
+   "category": "customer_receipts",
+   "reason": null
+  },
+  {
+   "party_key": "PK-0006",
+   "category": "loan_principal_repaid",
+   "reason": null
+  },
+  {
+   "party_key": "PK-0012",
+   "category": "rent",
+   "reason": null
+  },
+  {
+   "party_key": "PK-0013",
+   "category": "freight_out",
+   "reason": null
+  },
+  {
+   "party_key": "PK-0012",
+   "is_person": "no"
+  }
+ ]
+}

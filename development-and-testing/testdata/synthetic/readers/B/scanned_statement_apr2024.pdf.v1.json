@@ -1,0 +1,21 @@
+{
+  "doc": "scanned_statement_apr2024.pdf",
+  "status": "cannot_extract",
+  "doc_type": "bank_statement",
+  "records": [],
+  "controls": {},
+  "flags": [
+    {
+      "code": "no_text_layer",
+      "detail": "1 page(s), 0 text characters, 1 embedded image(s) (producer: ScanSnap Manager); page is a scanned JPEG with no text layer, no fonts, no annotations. No OCR engine available (tesseract present: False). Amounts cannot be read by code, so none are output."
+    },
+    {
+      "code": "doc_type_from_visual_inspection",
+      "detail": "Rendered page 1 shows a Business Checking bank statement for April 2024 (account summary, transaction history with deposits/withdrawals/ending daily balance); doc_type set from that visual inspection only."
+    },
+    {
+      "code": "incomplete_document",
+      "detail": "Page header reads 'Page 1 of 5' but the file contains only 1 page; even with OCR the transaction history would be truncated (last visible date 4/5)."
+    }
+  ]
+}

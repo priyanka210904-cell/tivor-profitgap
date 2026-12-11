@@ -1,0 +1,23 @@
+{
+ "id": "d23_target_two_figures_mislabelled",
+ "what": "Section 9: two figures in one sentence; the one called the target is a plain metric, code's target figure sits further away.",
+ "patches": [
+  {
+   "section": "s9",
+   "old": "The owner chases every invoice past its due date each month.",
+   "new": "The target is {{m:days_receivable@FY2025}} days to get paid, and code's figure is {{tg:T-07.to}} by {{tg:T-07.by}}."
+  }
+ ],
+ "claims_add": {
+  "s9": [
+   {
+    "claim_id": "c9",
+    "sentence_ref": "markdown_with_placeholders:2",
+    "cites": [
+     "m:days_receivable@FY2025"
+    ],
+    "tag": "DERIVED"
+   }
+  ]
+ }
+}

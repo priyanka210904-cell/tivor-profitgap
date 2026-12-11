@@ -1,0 +1,11 @@
+{
+ "id": "d14_increased_without_cites",
+ "what": "A direction synonym in the list (\"increased\") with no proving figures.",
+ "patches": [
+  {
+   "section": "s3",
+   "old": "We looked at the price list for each customer group.",
+   "new": "Prices increased for each customer group."
+  }
+ ]
+}

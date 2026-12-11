@@ -1,0 +1,1376 @@
+{
+ "doc": "espey_FY2024_10K_converted.docx",
+ "status": "extracted",
+ "doc_type": "financial_statements",
+ "scale_printed": "units",
+ "records": [
+  {
+   "statement": "balance_sheet",
+   "label": "Cash and cash equivalents",
+   "section": "ASSETS",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 435197000
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cash and cash equivalents",
+   "section": "ASSETS",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 274875500
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Investment securities",
+   "section": "ASSETS",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1887863100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Investment securities",
+   "section": "ASSETS",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1196467300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Trade accounts receivable, less allowance for credit losses of $3,000",
+   "section": "ASSETS",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 663549000
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Trade accounts receivable, less allowance for credit losses of $3,000",
+   "section": "ASSETS",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 575528200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income tax receivable",
+   "section": "ASSETS",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income tax receivable",
+   "section": "ASSETS",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 3566600
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Raw materials",
+   "section": "Inventories:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 169344800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Raw materials",
+   "section": "Inventories:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 188970200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Work-in-process",
+   "section": "Inventories:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 164597300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Work-in-process",
+   "section": "Inventories:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 68130000
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Costs related to contracts in process",
+   "section": "Inventories:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1590458800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Costs related to contracts in process",
+   "section": "Inventories:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1731857900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total inventories",
+   "section": "Inventories:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1924400900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total inventories",
+   "section": "Inventories:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1988958100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax asset",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 89515400
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax asset",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Prepaid expenses and other current assets",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 323140200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Prepaid expenses and other current assets",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 428247700
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current assets",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5323665600
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current assets",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4467643400
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Property, plant and equipment, net",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 330627500
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Property, plant and equipment, net",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 282508900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total assets",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5654293100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total assets",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4750152300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accounts payable",
+   "section": "LIABILITIES AND STOCKHOLDERS' EQUITY",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 375120900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accounts payable",
+   "section": "LIABILITIES AND STOCKHOLDERS' EQUITY",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 121237500
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Salaries and wages",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 92816300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Salaries and wages",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 89074800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Vacation",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 51114400
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Vacation",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 68518800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Other",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 75755200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Other",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 54774700
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Payroll and other taxes withheld",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5686200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Payroll and other taxes withheld",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 6604200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Contract liabilities",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 904342200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Contract liabilities",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 808183800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income taxes payable",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 22060700
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income taxes payable",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current liabilities",
+   "section": "Accrued expenses:",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1526895900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current liabilities",
+   "section": "Accrued expenses:",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1148393800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax liabilities",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax liabilities",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 13782700
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1526895900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1162176500
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Authorized 10,000,000 shares; Issued 3,129,874 shares as of June 30, 2024 and 2023. Outstanding 2,733,958 and 2,702,633 shares as of June 30, 2024 and 2023, respectively (includes 211,487 and 233,645 Unearned ESOP Shares, respectively)",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 104329100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Authorized 10,000,000 shares; Issued 3,129,874 shares as of June 30, 2024 and 2023. Outstanding 2,733,958 and 2,702,633 shares as of June 30, 2024 and 2023, respectively (includes 211,487 and 233,645 Unearned ESOP Shares, respectively)",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 104329100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Capital in excess of par value",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 2393042800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Capital in excess of par value",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 2328324500
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accumulated other comprehensive gain (loss)",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 654400
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accumulated other comprehensive gain (loss)",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -242900
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Retained earnings",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 2600479000
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Retained earnings",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 2186772000
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "[unlabeled subtotal]",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5098505300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "[unlabeled subtotal]",
+   "section": "Common stock, par value $.33-1/3 per share",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4619182700
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Less:    Unearned ESOP shares",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": -386809300
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Less:    Unearned ESOP shares",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -427337800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cost of 395,916 and 427,241 shares of common stock in treasury as of June 30, 2024 and 2023, respectively",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": -584298800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cost of 395,916 and 427,241 shares of common stock in treasury as of June 30, 2024 and 2023, respectively",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -603869100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total stockholders' equity",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 4127397200
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total stockholders' equity",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 3587975800
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities and stockholders' equity",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5654293100
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities and stockholders' equity",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4750152300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net sales",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3873631900
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net sales",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 3559232300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Cost of sales",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 2808325900
+  },
+  {
+   "statement": "income_statement",
+   "label": "Cost of sales",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 2754178500
+  },
+  {
+   "statement": "income_statement",
+   "label": "Gross profit",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1065306000
+  },
+  {
+   "statement": "income_statement",
+   "label": "Gross profit",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 805053800
+  },
+  {
+   "statement": "income_statement",
+   "label": "Selling, general and administrative expenses",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 411360800
+  },
+  {
+   "statement": "income_statement",
+   "label": "Selling, general and administrative expenses",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 375052400
+  },
+  {
+   "statement": "income_statement",
+   "label": "Operating income",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 653945200
+  },
+  {
+   "statement": "income_statement",
+   "label": "Operating income",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 430001400
+  },
+  {
+   "statement": "income_statement",
+   "label": "Interest income",
+   "section": "Other income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 72829900
+  },
+  {
+   "statement": "income_statement",
+   "label": "Interest income",
+   "section": "Other income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 35961700
+  },
+  {
+   "statement": "income_statement",
+   "label": "Other",
+   "section": "Other income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 2726300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Other",
+   "section": "Other income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 4683600
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total other income",
+   "section": "Other income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 75556200
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total other income",
+   "section": "Other income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 40645300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Income before provision for income taxes",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 729501400
+  },
+  {
+   "statement": "income_statement",
+   "label": "Income before provision for income taxes",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 470646700
+  },
+  {
+   "statement": "income_statement",
+   "label": "Provision for income taxes",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 147987400
+  },
+  {
+   "statement": "income_statement",
+   "label": "Provision for income taxes",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 102933600
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net income",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 581514000
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net income",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367713100
+  },
+  {
+   "statement": "income_statement",
+   "label": "Unrealized gain (loss) on investment securities",
+   "section": "Other comprehensive income, net of tax:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 897300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Unrealized gain (loss) on investment securities",
+   "section": "Other comprehensive income, net of tax:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -49700
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total comprehensive income",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 582411300
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total comprehensive income",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367663400
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "section": "Net income per share:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 234,
+   "unit": "cents_per_share"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "section": "Net income per share:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 150,
+   "unit": "cents_per_share"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "section": "Net income per share:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 229,
+   "unit": "cents_per_share"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "section": "Net income per share:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 149,
+   "unit": "cents_per_share"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "section": "Weighted average number of shares outstanding:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": null,
+   "unit": "shares",
+   "value": 2489165
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "section": "Weighted average number of shares outstanding:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": null,
+   "unit": "shares",
+   "value": 2454856
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "section": "Weighted average number of shares outstanding:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": null,
+   "unit": "shares",
+   "value": 2536967
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "section": "Weighted average number of shares outstanding:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": null,
+   "unit": "shares",
+   "value": 2471016
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net income",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 581514000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net income",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367713100
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Stock-based compensation",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 28367300
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Stock-based compensation",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 22713200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Depreciation",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 45351700
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Depreciation",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 48492000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "ESOP compensation expense",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 43813600
+  },
+  {
+   "statement": "cash_flow",
+   "label": "ESOP compensation expense",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 36564600
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Deferred income tax benefit",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -103298100
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Deferred income tax benefit",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -4000200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Loss (gain) on disposal of property, plant and equipment",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 59000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Loss (gain) on disposal of property, plant and equipment",
+   "section": "Adjustments to reconcile net income to net cash provided by operating activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -250000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in trade accounts receivable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -88020800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in trade accounts receivable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -2210800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in income tax receivable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3566600
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in income tax receivable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -3566600
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in inventories",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 64557200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in inventories",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -132913200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in prepaid expenses and other current assets",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 105107500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in prepaid expenses and other current assets",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -328970300
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in accounts payable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 253883300
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in accounts payable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -86680200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in accrued salaries and wages",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3741500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in accrued salaries and wages",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 26356100
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in vacation accrual",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -17404400
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in vacation accrual",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 1880800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in other accrued expenses",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 20980500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in other accrued expenses",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -20480700
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in payroll and other taxes withheld",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -918000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in payroll and other taxes withheld",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 1075000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in contract liabilities",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 96158400
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in contract liabilities",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 469736400
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in income taxes payable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 22060700
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in income taxes payable",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -5472200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash provided by operating activities",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1059520000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash provided by operating activities",
+   "section": "Changes in assets and liabilities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 389987000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Additions to property, plant and equipment",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -516416500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Additions to property, plant and equipment",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -51201600
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from grant award",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 422872200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from grant award",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale of property, plant and equipment",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 15000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale of property, plant and equipment",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 250000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Purchase of investment securities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -2642398400
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Purchase of investment securities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -1590201400
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale/maturity of investment securities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1951900000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale/maturity of investment securities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 764562300
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in investing activities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -784027700
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in investing activities",
+   "section": "Cash Flows from Investing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -876590700
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Dividends paid on common stock",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -167807000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Dividends paid on common stock",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -48926800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from exercise of stock options",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 52636200
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from exercise of stock options",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 0,
+   "printed_as_dash": true
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in financing activities",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -115170800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in financing activities",
+   "section": "Cash Flows from Financing Activities:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -48926800
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in cash and cash equivalents",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 160321500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in cash and cash equivalents",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -535530500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, beginning of the year",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 274875500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, beginning of the year",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 810406000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, end of the year",
+   "section": null,
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 435197000
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, end of the year",
+   "section": null,
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 274875500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Income taxes paid",
+   "section": "Supplemental Schedule of Cash Flow Information:",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 225896500
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Income taxes paid",
+   "section": "Supplemental Schedule of Cash Flow Information:",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 115959500
+  }
+ ],
+ "controls": {
+  "2023-06-30": {
+   "total_assets": 4750152300,
+   "total_liabilities": 1162176500,
+   "total_equity": 3587975800,
+   "total_liabilities_and_equity": 4750152300,
+   "revenue": 3559232300,
+   "revenue_label": "Net sales",
+   "net_income": 367713100,
+   "eps_basic": 150,
+   "eps_diluted": 149,
+   "net_cash_operating": 389987000,
+   "net_cash_investing": -876590700,
+   "net_cash_financing": -48926800,
+   "net_change_in_cash": -535530500,
+   "cash_beginning": 810406000,
+   "cash_ending": 274875500
+  },
+  "2024-06-30": {
+   "total_assets": 5654293100,
+   "total_liabilities": 1526895900,
+   "total_equity": 4127397200,
+   "total_liabilities_and_equity": 5654293100,
+   "revenue": 3873631900,
+   "revenue_label": "Net sales",
+   "net_income": 581514000,
+   "eps_basic": 234,
+   "eps_diluted": 229,
+   "net_cash_operating": 1059520000,
+   "net_cash_investing": -784027700,
+   "net_cash_financing": -115170800,
+   "net_change_in_cash": 160321500,
+   "cash_beginning": 274875500,
+   "cash_ending": 435197000
+  }
+ },
+ "flags": [
+  {
+   "code": "unlabeled_line",
+   "detail": "balance_sheet: a subtotal row prints no label (section 'Common stock, par value $.33-1/3 per share'); stored with label \"[unlabeled subtotal]\""
+  },
+  {
+   "code": "scale",
+   "detail": "No \"in thousands/millions\" caption on any statement; amounts printed in whole dollars (e.g. 4,351,970) -> scale units."
+  },
+  {
+   "code": "period_start_derived",
+   "detail": "period_start derived from \"Years Ended June 30\" (start = prior June 30 + 1 day); not printed as a date."
+  },
+  {
+   "code": "dash_as_zero",
+   "detail": "Cells printed as an em dash stored as 0 with printed_as_dash=true."
+  },
+  {
+   "code": "comprehensive_income",
+   "detail": "Income statement is a combined \"Statements of Comprehensive Income\"; OCI lines and total comprehensive income included as printed."
+  },
+  {
+   "code": "share_counts",
+   "detail": "Weighted average share counts kept as records with unit=\"shares\", value_cents=null (not money)."
+  },
+  {
+   "code": "supplemental_cash_flow",
+   "detail": "Cash flow table includes \"Supplemental Schedule of Cash Flow Information: Income taxes paid\"; kept as a record with that section."
+  },
+  {
+   "code": "excluded",
+   "detail": "Statement of changes in stockholders' equity, notes, MD&A cash-flow summary table and quarterly data excluded per instruction."
+  }
+ ]
+}

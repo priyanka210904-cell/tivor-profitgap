@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts · Tivor Live</title>
+<meta name="description" content="Tivor Live Alerts: things that need attention now, each with its number, why it matters, proof and one next step, within a daily limit.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the alerts</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var VIEW = 'open';
+  var DONE = {}; // alert id -> 'snoozed' | 'closed' (sample, this page only)
+
+  function card(a, i) {
+    var gone = DONE[a.id];
+    return '<article class="lv-item' + (i === 0 ? ' lv-item--top' : '') + '" id="al-' + a.id + '" tabindex="-1" aria-labelledby="al-' + a.id + '-h">' +
+      '<div class="lv-item__head"><span class="lv-item__n" aria-hidden="true">' + (i + 1) + '</span><div>' +
+        '<span class="lv-kind' + (a.urgent ? ' lv-kind--urgent' : '') + '"><span class="lv-kind__g" aria-hidden="true">' + esc(a.glyph) + '</span>' + esc(a.kind) + (a.urgent ? ' · urgent: always shown' : '') + '</span>' +
+        '<h2 class="lv-item__h" id="al-' + a.id + '-h">' + esc(a.headline) + ' ' + LV.fig(a.fig, a.tag) + (a.figTail ? ' ' + esc(a.figTail) : '') + '</h2>' +
+        '<p class="lv-item__meta"><span>' + esc(a.since) + '</span>' + (a.repeat ? '<span>' + esc(a.repeat) + '</span>' : '') + '<span>Rule: ' + esc(a.rule) + '</span></p>' +
+      '</div></div>' +
+      '<div class="lv-item__body">' +
+        '<p><b>Why it matters:</b> ' + esc(a.why) + '</p>' +
+        (a.forecast ? '<div class="lv-assume"><b>Forecast, not a fact. It assumes:</b><ul>' + a.assumptions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<p class="lv-next">' + esc(a.next) + '</p><p class="lv-who">Who: ' + esc(a.owner) + '</p>' +
+        '<details class="lv-fold"><summary>How we know</summary><div>' + LV.proof(a.proof) +
+          '<p class="lv-xs lv-ink2">This alert exists because a rule you set fired on checked figures. The AI helper only wrote the words; code filled every number.</p></div></details>' +
+        (gone ? '<p class="lv-state">' + LV.st('ok', gone === 'snoozed' ? 'Snoozed (sample)' : 'Closed (sample)') + '</p>' :
+        '<div class="lv-actions-row">' +
+          (a.draft ? '<button type="button" class="btn btn--secondary btn--lg" data-act="draft" data-id="' + a.id + '">Draft the action</button>' : '') +
+          (a.link ? '<a href="' + a.link + '">Open where it is fixed</a>' : '') +
+          '<button type="button" class="lv-link" data-act="snooze" data-id="' + a.id + '"' + (a.urgent && LV.data().me.roles.indexOf('Site admin') < 0 ? ' disabled' : '') + '>Snooze</button>' +
+          '<button type="button" class="lv-link" data-act="closeal" data-id="' + a.id + '">Close</button>' +
+        '</div>') +
+      '</div></article>';
+  }
+
+  function render(d) {
+    var A = d.alerts;
+    var openN = A.open.length, snN = A.snoozed.length, clN = A.closed.length;
+    var body;
+    if (VIEW === 'open') {
+      body = '<div class="lv-cards">' + A.open.map(card).join('') + '</div>' +
+        '<section class="lv-sec" id="held" aria-labelledby="held-h"><div class="lv-sec__head"><h2 class="lv-h2" id="held-h">Held back today</h2><span class="lv-small lv-ink2">Shown tomorrow, or now if you open them</span></div>' +
+        '<p class="lv-ink2">To keep this page calm, only ' + 'three new alerts a day reach you. These were held back. Urgent kinds (an update held back, a source not updating for a day, cash below your floor within 14 days, a failed write) are never held back.</p>' +
+        '<div class="lv-rows">' + A.heldBack.map(function (h) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(h.headline) + '</b></div><div class="lv-row__side">' + LV.fig(h.fig, h.tag) + '</div></div>'; }).join('') + '</div></section>';
+    } else if (VIEW === 'snoozed') {
+      body = snN ? '<div class="lv-rows">' + A.snoozed.map(function (s) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(s.headline) + '</b><span class="lv-small lv-ink2">' + esc(s.until) + '. Reason: ' + esc(s.reason) + '</span></div><div class="lv-row__side">' + LV.fig(s.fig, s.tag) + '</div></div>'; }).join('') + '</div>'
+        : '<p class="lv-card lv-card--sunken">Nothing snoozed.</p>';
+    } else {
+      body = '<div class="lv-rows">' + A.closed.map(function (c) { return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(c.headline) + '</b><span class="lv-small lv-ink2">Closed by ' + esc(c.by) + ' on ' + esc(c.when) + '</span></div><div class="lv-row__side">' + LV.st(c.reason === 'Done' ? 'ok' : 'off', c.reason) + '</div></div>'; }).join('') + '</div>' +
+        '<p class="lv-small lv-ink2">If a rule is closed as “not useful” 3 times in 30 days, Admin offers your site admin a new limit, with the evidence. Code never changes a limit by itself.</p>';
+    }
+    return LV.head({ eyebrow: 'Alerts', title: 'Things that need attention now',
+        lede: 'Each alert has its number, why it matters, the proof and one next step. ' + esc(A.noise),
+        action: LV.big('Deal with the top alert', 'top') }) +
+      '<div class="lv-filter" role="group" aria-label="Show">' +
+        [['open', 'Open (' + openN + ')'], ['snoozed', 'Snoozed (' + snN + ')'], ['closed', 'Closed this week (' + clN + ')']].map(function (f) {
+          return '<button type="button" data-act="view" data-view="' + f[0] + '" aria-pressed="' + (VIEW === f[0]) + '">' + f[1] + '</button>';
+        }).join('') + '</div>' + body;
+  }
+
+  function find(id) { var r = null; LV.data().alerts.open.forEach(function (a) { if (a.id === id) { r = a; } }); return r; }
+  LV.on('view', function (el) { VIEW = el.getAttribute('data-view'); LV.rerender(); LV.$('[data-act="view"][data-view="' + VIEW + '"]').focus(); });
+  LV.on('top', function () {
+    if (VIEW !== 'open') { VIEW = 'open'; LV.rerender(); }
+    var f = LV.$('.lv-item'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); f.focus({ preventScroll: true }); }
+  });
+  LV.on('draft', function (el) {
+    var a = find(el.getAttribute('data-id'));
+    LV.modal({ title: 'Draft the action', body: '<p><b>' + esc(a.draft.type) + '</b></p><p>' + esc(a.draft.note) + '</p>' +
+      '<p class="lv-happens"><b>Then:</b> <span>The draft goes to Actions. A named approver approves or declines it on this website. Nothing is sent, paid or written before that.</span></p>',
+      ok: 'Go to Actions', onOk: function () { location.href = LV.$('a[href^="actions.html"]').getAttribute('href'); } });
+  });
+  LV.on('snooze', function (el) {
+    var id = el.getAttribute('data-id');
+    LV.reason({ title: 'Snooze this alert', legend: 'Until', choices: ['Tomorrow morning', 'In one week', 'Until the next update changes it'], label: 'Why are you snoozing it?', required: true, ok: 'Snooze',
+      onOk: function () { DONE[id] = 'snoozed'; LV.rerender(); LV.toast('Snoozed. It is in the activity log with your reason.'); } });
+  });
+  LV.on('closeal', function (el) {
+    var id = el.getAttribute('data-id');
+    LV.reason({ title: 'Close this alert', legend: 'Reason', choices: ['Done', 'Not useful', 'The data is wrong'], label: 'Note', ok: 'Close the alert',
+      onOk: function (r) { DONE[id] = 'closed'; LV.rerender(); LV.toast('Closed as “' + r + '”. Kept in the activity log.'); } });
+  });
+  LV.page('alerts', render, { title: 'Alerts', after: function () { if (location.hash === '#held') { var h = LV.$('#held'); if (h) { h.scrollIntoView(); } } } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+# registry/models.yaml  (DRAFT; 03 §10.3 "Model choice (within the job's one AI) — configuration, not code"; R-070, R-071)
+# CLAUDE.md W12 and §9.2 item 30: three tiers, judgment | standard | light (DDL enum model_tier_t), within the vendor
+# the worker uses. The names are defaults (owner can change). The server cannot force the model a worker picks in
+# their app: the brief states the tier, the submission records model_self_report, deny-listed names are refused,
+# and mismatches are flagged on the sign-off list. The deny list ("never": Fable 5.1, Haiku 4.5; ledger X-23)
+# lives in services/mcp/submit.py.
+status: approved        # owner, 2026-12-01 (build/notes/registry-review-remaining-drafts-2026-12-01.md, decision 2)
+version: "0.1"
+approved_by: owner
+approved_at: "2026-12-01"
+
+tiers:
+  judgment:
+    # scope, recipe meaning, diagnosis, analysis, attack, writing; radar, solution design, dashboard composition
+    claude: Opus 5.5 (high effort)
+    chatgpt: GPT-6 Astra (high)
+  standard:
+    # reading, testers, question wording, label votes, final visual check; build specs and follow-up plans
+    claude: Opus 5.5 or Sonnet 5.5
+    chatgpt: GPT-6.1 Sol
+  light:
+    # email drafts, intake first/last page check
+    claude: Sonnet 5.5 (low)
+    chatgpt: GPT-6 Luna, only after it passes the accuracy test set
+
+# Task kind -> tier: the "Class" column of the 03 §10.4 brief catalogue (forecast kinds also 03 §10.3).
+# A kind missing here is refused when posted.
+kinds:
+  checklist_email: light
+  checklist_test: standard
+  intake_test: light
+  scope: judgment
+  scope_blind: judgment
+  recipe: judgment
+  recipe_test: standard
+  read_b: standard
+  extraction_test: standard
+  resolve_third: standard
+  diagnose: judgment
+  freeze_test: standard
+  label_vote_1: standard
+  label_vote_2: standard
+  label_vote_3: standard
+  person_vote_1: standard       # step 7 person vote (part 4.6; harshan, labels/tasks.py)
+  person_vote_2: standard
+  person_vote_3: standard
+  label_test: standard
+  compute_test: standard
+  questions_write: standard
+  questions_test: standard
+  analyse: judgment
+  analyse_blind: judgment
+  radar: judgment
+  radar_test: standard
+  design_solution: judgment
+  solution_test: standard
+  build_spec: standard
+  forecast_write: judgment
+  forecast_test: standard
+  attack_story: judgment
+  attack_claims: judgment
+  analyst_reply: judgment
+  write_playbook: judgment
+  write_panel: judgment
+  write_test: standard
+  compose_dashboard: judgment
+  dashboard_test: standard
+  final_visual_test: standard
+  ship_email: light
+  ship_test: standard
+  followup_plan: standard
+  match_propose: judgment       # sub-step 8a match review (harshan, steps8a.py)
+  match_test: standard
+
+# Refused when a submission's `model_self_report` contains one of these (lower case, either spelling) (X-23).
+# Read by pg.labels.tasks; services/mcp/submit.py holds the same list.
+never: ["fable 5.1", "fable-5-1", "haiku 4.5", "haiku-4-5"]

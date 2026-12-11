@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="280 292 466 440" width="466" height="440" role="img" aria-label="Tivor">
+  <title>Tivor</title>
+  <!-- Vector recreation of the owner-supplied logo (tivor-logo-original.jpg). Replace with the master vector file when available. -->
+  <g fill="#111111">
+    <polygon points="296,357 393,302 503,364 406,420"/>
+    <polygon points="290,368 508,491 508,596 290,473"/>
+    <polygon points="405,548 508,606 508,720 405,662"/>
+    <polygon points="414,423 632,302 736,362 516,484"/>
+    <polygon points="518,488 621,430 621,666 518,722"/>
+    <polygon points="630,433 736,371 736,474 630,535"/>
+  </g>
+</svg>

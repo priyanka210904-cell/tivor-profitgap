@@ -1,0 +1,188 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-sbi-netbanking-statement-A",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: State Bank of India net-banking account statement download (tab-separated text saved as .xls; account details and 'Opening Balance as on' above the table, Debit/Credit columns, running balance, one footer line)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)^txn date,value date,description,ref no\\./cheque no\\.,branch code,debit,credit,balance,?$"
+  },
+  "text": {
+   "delimiter": "\t",
+   "quote_char": "\""
+  },
+  "regions": [
+   {
+    "id": "main",
+    "header_row_regex": "(?i)^txn date,value date,description,ref no\\./cheque no\\.,branch code,debit,credit,balance,?$"
+   }
+  ],
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^txn date$"
+    }
+   },
+   "value_date": {
+    "col": {
+     "header_regex": "(?i)^value date$"
+    },
+    "output": false
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^description$"
+    }
+   },
+   "reference": {
+    "col": {
+     "header_regex": "(?i)^ref no"
+    },
+    "output": false
+   },
+   "branch_code": {
+    "col": {
+     "header_regex": "(?i)^branch code$"
+    },
+    "output": false
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^debit$"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^credit$"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^balance$"
+    }
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "row_text_regex": "(?i)computer generated statement"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^opening balance as on"
+   }
+  }
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-sbi-netbanking-statement-B",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: State Bank of India net-banking account statement download (tab-separated text saved as .xls; account details and 'Opening Balance as on' above the table, Debit/Credit columns, running balance, one footer line) (reader B)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)txn\\s*date.*value\\s*date.*description.*ref\\s*no.*branch\\s*code.*debit.*credit.*balance"
+  },
+  "text": {
+   "delimiter": "\t",
+   "quote_char": "\""
+  },
+  "regions": [
+   {
+    "id": "main",
+    "header_row_regex": "(?i)txn\\s*date.*value\\s*date.*description.*ref\\s*no.*branch\\s*code.*debit.*credit.*balance"
+   }
+  ],
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^txn\\s*date$"
+    }
+   },
+   "value_date": {
+    "col": {
+     "header_regex": "(?i)^value\\s*date$"
+    },
+    "output": false
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^description$"
+    }
+   },
+   "reference": {
+    "col": {
+     "header_regex": "(?i)^ref\\s*no"
+    },
+    "output": false
+   },
+   "branch_code": {
+    "col": {
+     "header_regex": "(?i)^branch\\s*code$"
+    },
+    "output": false
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^debit$"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^credit$"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^balance$"
+    }
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "not_a_record",
+    "when": {
+     "row_text_regex": "(?i)computer generated statement"
+    }
+   },
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "controls": {
+   "opening_balance": {
+    "label_regex": "(?i)^opening balance as on"
+   }
+  }
+ }
+}

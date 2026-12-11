@@ -1,0 +1,8 @@
+# Everything a developer or CI test run needs: the runtime libraries plus the test tools.
+# Install with:  python app.py setup   (the server image installs requirements.txt only)
+-r requirements.txt
+pytest==9.1.1              # tests
+hypothesis==6.169.0        # property tests
+httpx==0.28.1              # Starlette's in-process TestClient (the MCP SDK also uses it at run time)
+ruff==0.11.0               # lint (python app.py lint); report-only for now
+mypy==1.15.0               # type check (python app.py typecheck); report-only for now

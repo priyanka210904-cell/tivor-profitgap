@@ -1,0 +1,23 @@
+{
+ "id": "d12_section9_target_not_from_code",
+ "what": "The code half of d02: section 9 calls a plain metric figure a target (04 §17.1 section 9: targets are computed by code).",
+ "patches": [
+  {
+   "section": "s9",
+   "old": "The owner chases every invoice past its due date each month.",
+   "new": "The owner chases every invoice past its due date each month, with a target of {{m:days_receivable@FY2025}} for days to get paid by {{tg:T-07.by}}."
+  }
+ ],
+ "claims_add": {
+  "s9": [
+   {
+    "claim_id": "c9",
+    "sentence_ref": "markdown_with_placeholders:2",
+    "cites": [
+     "m:days_receivable@FY2025"
+    ],
+    "tag": "DERIVED"
+   }
+  ]
+ }
+}

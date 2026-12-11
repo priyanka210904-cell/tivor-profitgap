@@ -1,0 +1,123 @@
+{
+ "template": "generic_tally_sales_register_xlsx",
+ "locale": "IN",
+ "fields": [
+  "date",
+  "invoice_no",
+  "customer",
+  "amount"
+ ],
+ "records": [
+  [
+   "2024-04-06",
+   "SI/24-25/001",
+   "SYNTH CUSTOMER NORTH",
+   "50217.30"
+  ],
+  [
+   "2024-04-06",
+   "SI/24-25/002",
+   "SYNTH TRADERS",
+   "83650.44"
+  ],
+  [
+   "2024-04-07",
+   "SI/24-25/003",
+   "SYNTH WHOLESALE CO",
+   "21396.20"
+  ],
+  [
+   "2024-04-09",
+   "SI/24-25/004",
+   "SYNTH EXPORTS LLP",
+   "54829.34"
+  ],
+  [
+   "2024-04-12",
+   "SI/24-25/005",
+   "SYNTH DISTRIBUTORS",
+   "88262.48"
+  ],
+  [
+   "2024-04-16",
+   "SI/24-25/006",
+   "SYNTH RETAIL MART",
+   "26008.24"
+  ],
+  [
+   "2024-04-21",
+   "SI/24-25/007",
+   "SYNTH CUSTOMER NORTH",
+   "59440.20"
+  ],
+  [
+   "2024-04-21",
+   "SI/24-25/008",
+   "SYNTH TRADERS",
+   "92873.34"
+  ],
+  [
+   "2024-04-22",
+   "SI/24-25/009",
+   "SYNTH WHOLESALE CO",
+   "30619.10"
+  ],
+  [
+   "2024-04-24",
+   "SI/24-25/010",
+   "SYNTH EXPORTS LLP",
+   "64052.24"
+  ],
+  [
+   "2024-04-27",
+   "SI/24-25/011",
+   "SYNTH DISTRIBUTORS",
+   "97485.38"
+  ],
+  [
+   "2024-05-01",
+   "SI/24-25/012",
+   "SYNTH RETAIL MART",
+   "35231.14"
+  ],
+  [
+   "2024-05-06",
+   "SI/24-25/013",
+   "SYNTH CUSTOMER NORTH",
+   "68663.10"
+  ],
+  [
+   "2024-05-06",
+   "SI/24-25/014",
+   "SYNTH TRADERS",
+   "6408.86"
+  ],
+  [
+   "2024-05-07",
+   "SI/24-25/015",
+   "SYNTH WHOLESALE CO",
+   "39842.00"
+  ],
+  [
+   "2024-05-09",
+   "SI/24-25/016",
+   "SYNTH EXPORTS LLP",
+   "73275.14"
+  ],
+  [
+   "2024-05-12",
+   "SI/24-25/017",
+   "SYNTH DISTRIBUTORS",
+   "11020.91"
+  ],
+  [
+   "2024-05-16",
+   "SI/24-25/018",
+   "SYNTH RETAIL MART",
+   "44454.05"
+  ]
+ ],
+ "controls": {
+  "printed_grand_total": "947729.46"
+ }
+}

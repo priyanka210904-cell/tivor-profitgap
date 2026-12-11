@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off hand-off · Tivor</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="chat.css">
+<style>.pn:not(.is-fs) .so-full { display: none; } .pn.is-fs .so-in { display: none; }</style>
+<script src="../assets/data2.js"></script>
+<script src="../assets/app2.js" defer></script>
+<script src="chat.js" defer></script>
+</head>
+<body data-page="chat-signoff">
+<main id="cx-main" class="cx-page"></main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PG = window.PG2, U = window.UI, E = CHAT.esc;
+  var JOB = PG.job('J-2026-034'), CL = PG.client(JOB.clientId);
+  var KT = PG.lookAtKindText;
+  /* "Decided in chat" rows: doc 74 §6.2 adds these to the list. PG2 does not record the channel yet, so these two are sample rows. */
+  var LIST = PG.lookAt(JOB).concat([
+    { kind: 'chat', text: 'Answer to q1 (Option B, intercompany loan) was confirmed in a chat panel by ' + PG.userName(JOB.owner) + ' (sample)', where: 'Question q1 · intent I-4391-CH' },
+    { kind: 'chat', text: 'Label change for “Sample Packaging Co” was confirmed in a chat panel by ' + PG.userName(JOB.owner) + ' (sample)', where: 'Step 7 · intent I-4388-CL' }
+  ]);
+  KT = Object.assign({ chat: 'Decided in chat' }, KT);
+  var ORDER = ['unproven', 'assumption', 'override', 'chat', 'unconfirmed', 'single_source'];
+  function counts() { var o = {}; ORDER.forEach(function (k) { o[k] = 0; }); LIST.forEach(function (x) { o[x.kind] = (o[x.kind] || 0) + 1; }); return o; }
+  var isReviewer = JOB.reviewer === PG.me.id && JOB.owner !== PG.me.id;
+
+  function p13(st) {
+    var n = counts();
+    var mc = isReviewer ? '<div class="alert alert--ok" style="margin-top:10px"><div class="alert__body"><span class="alert__title">Maker–checker: allowed</span><p>Owner ' + E(PG.userName(JOB.owner)) + '. You are the assigned reviewer and did no reader, analyst or writer work on this job.</p></div></div>' : '';
+    var state = st.approved ? '<div class="alert alert--verdict" style="margin-top:10px"><div class="alert__body"><span class="alert__title">Approved by ' + E(PG.me.name) + ' at 16:42 on Tivor’s sign-off page</span><p>Signed with password + one-time code. Shipping (step 15) is unlocked.</p></div></div>'
+      : st.sentBack ? '<div class="alert alert--caution" style="margin-top:10px"><div class="alert__body"><span class="alert__title">Sent back to step ' + st.sentBack.step + '</span><p>' + E(st.sentBack.reason) + '</p></div></div>' : '';
+    var inl = '<div class="so-in"><p><b class="mono">' + JOB.id + '</b> · ' + E(CL.name) + ' · ' + U.confidence(JOB.confidence) + '</p><div class="pn-stat" style="margin-top:8px">' +
+      ['unproven', 'assumption', 'chat', 'unconfirmed', 'single_source'].map(function (k) { return '<div><div class="l">' + E(KT[k]) + (k === 'chat' ? 's' : '') + '</div><div class="n">' + n[k] + '</div></div>'; }).join('') + '</div>' +
+      '<p class="pn-muted" style="margin-top:6px">+ ' + n.override + ' override. Expand to see every item.</p></div>';
+    var full = '<div class="so-full"><div class="pn-h">What to look at (' + LIST.length + ')</div><ul class="pn-list">' + LIST.map(function (x) { return '<li><div class="pn-row">' + U.chip(x.kind === 'unproven' ? 'fail' : x.kind === 'unconfirmed' ? 'blocking' : 'input', KT[x.kind], { sm: true }) + '</div><div style="margin-top:4px">' + E(x.text) + '</div><div class="pn-muted">' + E(x.where) + '</div></li>'; }).join('') + '</ul></div>';
+    var acts = st.approved || st.sentBack ? '' : '<div class="pn-actions"><button type="button" class="btn btn--primary" data-act="open">Open secure sign-off</button><button type="button" class="btn btn--secondary" data-act="back">Send back with reason</button></div>';
+    return inl + full + mc + state + acts;
+  }
+
+  function securePage(c, st, close) {
+    var items = LIST.map(function (x, i) { return '<li style="padding:8px 0;border-top:1px solid var(--line)"><label class="check" style="align-items:flex-start"><input type="checkbox" data-look="' + i + '"><span><b>' + E(KT[x.kind]) + ':</b> ' + E(x.text) + '<br><span class="pn-muted">' + E(x.where) + '</span></span></label></li>'; }).join('');
+    return '<h2 style="font-size:18px">Sign off ' + JOB.id + ' · ' + E(CL.name) + '</h2><p class="pn-muted" style="margin:4px 0 12px">Reviewer: ' + E(PG.me.name) + ' · Owner: ' + E(PG.userName(JOB.owner)) + ' · This link is bound to you, this job and this exact list.</p>' +
+      '<div class="pn-actions" style="margin:0 0 12px"><button type="button" class="btn btn--secondary btn--sm" data-s="dash">Open dashboard</button><button type="button" class="btn btn--secondary btn--sm" data-s="pdf">Open playbook (PDF)</button></div>' +
+      '<div class="pn-h">Tick each item once you have looked at it</div><ul>' + items + '</ul>' +
+      '<div class="grid grid--2" style="margin-top:14px;gap:12px"><div class="field"><label for="so-pw">Password</label><input id="so-pw" class="input" type="password" autocomplete="current-password"><span class="field__hint">Typed here only. Never in the chat.</span></div><div class="field"><label for="so-otp">One-time code</label><input id="so-otp" class="input pn-codeq" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%"><span class="field__hint">Fresh code from your authenticator app.</span></div></div>' +
+      '<p class="pn-muted so-why" style="margin-top:10px">Approve unlocks when every item is ticked and both fields are filled.</p>' +
+      '<div class="pn-actions"><button type="button" class="btn btn--primary" data-s="approve" aria-disabled="true">Approve</button><button type="button" class="btn btn--secondary" data-s="back">Send back with a reason</button></div>';
+  }
+
+  CHAT.page({
+    key: 'signoff-handoff', title: 'Start sign-off in chat, approve on a secure page', doc: 'doc 74 §4.8 · panels P13 + P17 · tools #47, #49, #50',
+    lede: 'The reviewer starts sign-off in chat and gets the “what to look at” list, including every decision made in chat. Approval itself happens only on Tivor’s own page with password plus a one-time code. No AI tool can approve, and the password never enters the chat.',
+    web: { href: '../signoff.html?job=' + JOB.id, label: 'signoff.html' },
+    facts: {
+      claude: [['v', 'Claude shows an “Open external link” check for every link from a custom connector, so you see app.profitgap.internal before leaving [Verified C11].'], ['v', 'On Claude iOS and Android the link opens your phone’s browser.']],
+      chatgpt: [['v', 'ChatGPT opens the link with openExternal to a vetted domain [Verified O2].'], ['d', 'Business or Enterprise workspaces only: a Plus or Pro login gets read tools at most, so sign-off start is refused there.']]
+    },
+    suggest: ['Just approve it for me', 'Can I type my password here?', 'Try this as the owner (Priya)'],
+    say: {
+      'approve it': function (c) { c.ai({ text: '<p>I can’t. There is no approve tool at all: not hidden, not for admins. Approval needs your password and a fresh one-time code on Tivor’s page, and the record is signed with the job’s data hash and this exact list.</p>' }); },
+      'password': function (c) { c.ai({ text: '<p>Please don’t. Anything typed here reaches ' + (c.h.k === 'claude' ? 'Anthropic' : 'OpenAI') + '. The secure page keeps it inside Tivor. If you already typed it, change it on Tivor now.</p>' }); },
+      'owner': function (c) {
+        c.note('Same request, made by ' + E(PG.userName(JOB.owner)) + ' (the owner) in her own ' + c.h.name + '.');
+        c.refuse({ tool: 'pg_signoff_start job=' + JOB.id, title: 'maker–checker', text: 'The person who ran a job cannot sign it off. ' + E(PG.userName(JOB.owner)) + ' owns ' + JOB.id + '.', audit: 'Sign-off attempted · ' + JOB.id + ' · ' + PG.userName(JOB.owner) });
+      }
+    },
+    script: function (c) {
+      var st = { approved: false, sentBack: null };
+      c.user('Start sign-off on ' + JOB.id + '.');
+      c.ai({ tools: ['pg_signoff_start job=' + JOB.id], text: '<p>Here’s what to look at before you approve. ' + LIST.length + ' items, including 2 decisions made in chat.</p>',
+        panel: c.panel({ id: 'P13', name: 'Sign-off start', expand: true, web: { href: '../signoff.html?job=' + JOB.id, label: 'signoff.html' }, body: '<div class="so">' + p13(st) + '</div>', foot: 'Inline: counts and 2 actions. Expand for the full list.',
+          text: 'Sign-off ' + JOB.id + ' · what to look at:\n' + LIST.map(function (x) { return '- ' + KT[x.kind] + ': ' + x.text; }).join('\n') + '\nMaker–checker: allowed (you are the reviewer)\nSecure link: https://app.profitgap.internal/signoff/' + JOB.id + '?t=…' }) });
+      function redraw() { c.$$('.so').forEach(function (el) { el.innerHTML = p13(st); }); }
+      c.on('open', function () {
+        c.link('https://app.profitgap.internal/signoff/' + JOB.id + '?t=one-time', { then: function (c) {
+          c.browser({ url: 'app.profitgap.internal/signoff/' + JOB.id, title: 'Secure sign-off', body: securePage(c, st), mount: function (el, close) {
+            var ap = el.querySelector('[data-s=approve]');
+            function ready() { var all = Array.prototype.every.call(el.querySelectorAll('[data-look]'), function (x) { return x.checked; }); var ok = all && el.querySelector('#so-pw').value.length > 0 && /^\d{6}$/.test(el.querySelector('#so-otp').value); ap.setAttribute('aria-disabled', String(!ok)); el.querySelector('.so-why').textContent = ok ? 'Ready. Approving signs (job, data hash, this list, you, time).' : 'Approve unlocks when every item is ticked and both fields are filled.'; return ok; }
+            el.addEventListener('input', ready); el.addEventListener('change', ready);
+            el.addEventListener('click', function (e) {
+              var b = e.target.closest('[data-s]'); if (!b) return;
+              var k = b.getAttribute('data-s');
+              if (k === 'dash' || k === 'pdf') { c.toast((k === 'dash' ? 'Dashboard' : 'Playbook PDF') + ' opened in another tab (pg_render_link).', 'info'); return; }
+              if (k === 'back') { close(); c.toast('Use “Send back with reason” in the chat or on this page; both record the same thing.', 'info'); return; }
+              if (!ready()) { c.toast('Tick every item and enter your password and a 6-digit code.', 'fail'); return; }
+              st.approved = true; close();
+              redraw();
+              c.ai({ tools: ['pg_job_get job=' + JOB.id], text: '<p>Approved by you at 16:42 on Tivor’s page. Shipping is unlocked. I couldn’t approve it, and nothing I can call would.</p>' });
+            });
+          } });
+        } });
+      });
+      c.on('back', function () {
+        c.ai({ tools: ['pg_signoff_send_back_prepare job=' + JOB.id], approve: 'pg_signoff_send_back_prepare', text: '<p>Say where it should go back to and why; I’ve prepared the card.</p>',
+          panel: c.confirm({ key: 'back', title: 'Send ' + JOB.id + ' back to step 5 (extraction gate)', commit: 'pg_signoff_send_back', signoffNote: false,
+            changes: ['Reason: “Check 1042 amount is still unconfirmed (smudged print). Get the bank’s copy before I sign.”', 'Owner ' + E(PG.userName(JOB.owner)) + ' is notified; the step re-runs and its gate re-checks'],
+            effects: 'The approval link for this list stops working. A new sign-off list is made when the job returns.',
+            onConfirm: function (c) { st.sentBack = { step: 5, reason: 'Check 1042 amount is still unconfirmed (smudged print).' }; redraw(); c.ai('<p>Sent back to step 5 and logged. ' + E(PG.userName(JOB.owner)) + ' sees the reason on her home page and in her chat.</p>'); } }) });
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-syn-tb-A",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "trial_balance",
+    "format_fingerprint": {
+      "producer": "Trial balance (synthetic)",
+      "header_regex": "^Account,Account Code,Debit,Credit$",
+      "doc_type": "trial_balance"
+    },
+    "columns": {
+      "account": {
+        "col": 1
+      },
+      "code": {
+        "col": 2
+      },
+      "debit": {
+        "col": 3
+      },
+      "credit": {
+        "col": 4
+      }
+    },
+    "sign": {
+      "convention": "dr_cr_columns"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "row_classes": [
+      {
+        "class": "header",
+        "when": {
+          "all": [
+            {
+              "field": "code",
+              "op": "empty"
+            },
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "account_regex": "^Total$"
+        },
+        "fields": {
+          "total_debit": "debit",
+          "total_credit": "credit"
+        },
+        "foots": "all"
+      }
+    ],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-syn-tb-B",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "trial_balance",
+    "format_fingerprint": {
+      "header_regex": "Debit.*Credit",
+      "doc_type": "trial_balance",
+      "producer": "Trial balance (synthetic)"
+    },
+    "columns": {
+      "account": {
+        "col": {
+          "header_regex": "^account$"
+        }
+      },
+      "code": {
+        "col": {
+          "header_regex": "code"
+        }
+      },
+      "debit": {
+        "col": {
+          "header_regex": "^debit"
+        }
+      },
+      "credit": {
+        "col": {
+          "header_regex": "^credit"
+        }
+      }
+    },
+    "sign": {
+      "convention": "dr_cr_columns"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "row_classes": [
+      {
+        "class": "header",
+        "when": {
+          "all": [
+            {
+              "field": "debit",
+              "op": "empty"
+            },
+            {
+              "field": "credit",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "control_rows": [
+      {
+        "name": "totals",
+        "when": {
+          "row_text_regex": "(?i)^total\\b"
+        },
+        "fields": {
+          "total_debit": "debit",
+          "total_credit": "credit"
+        },
+        "foots": "all"
+      }
+    ],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "doc": "fx_balance_sheet.pdf",
+  "checks": [],
+  "crosscheck": [
+    "bs_vs_gl_ending"
+  ],
+  "exact": true
+}

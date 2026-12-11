@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we build this? · Tivor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  /* build-check.html: Tivor engineering answers "Can we build this?". Colours only from tokens.css variables. */
+  .b-page { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; font-size: 16px; line-height: 26px; }
+  .b-col { max-width: 760px; }
+  .b-back { display: inline-block; margin-bottom: 24px; color: var(--ink-2); font-size: 15px; }
+  .b-page h1 { font: 700 32px/40px var(--font-sans); letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .b-lede { margin-top: 8px; color: var(--ink-2); max-width: 64ch; }
+  .b-meta { margin-top: 10px; color: var(--ink-2); font-size: 15px; line-height: 22px; }
+  .b-filter { display: inline-flex; border: 1px solid var(--line-mid); border-radius: var(--r-pill); padding: 3px; gap: 2px; margin-top: 28px; }
+  .b-filter button { border: 0; background: transparent; padding: 8px 16px; border-radius: var(--r-pill); font: 500 15px/20px var(--font-sans); color: var(--ink-2); cursor: pointer; }
+  .b-filter button[aria-pressed="true"] { background: var(--ink); color: var(--on-action); font-weight: 600; }
+  .b-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .b-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 20px 24px; border: 1px solid var(--line-mid); border-radius: var(--r-2); color: var(--ink); text-decoration: none; background: var(--surface); }
+  .b-row:hover { border-color: var(--ink); text-decoration: none; }
+  .b-row__name { font: 600 18px/26px var(--font-sans); overflow-wrap: anywhere; }
+  .b-row__sub { color: var(--ink-2); font-size: 15px; line-height: 22px; }
+  .b-row__st { font-weight: 600; font-size: 15px; text-align: right; }
+  .b-row__go { grid-column: 2; grid-row: 1; justify-self: end; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .b-empty { margin-top: 20px; padding: 28px; border: 1px dashed var(--line-mid); border-radius: var(--r-2); color: var(--ink-2); text-align: center; }
+  .b-sec { margin-top: 40px; }
+  .b-sec > h2 { font: 600 22px/30px var(--font-sans); margin-bottom: 12px; }
+  .b-card { border: 1px solid var(--line); border-radius: var(--r-2); padding: 24px; background: var(--surface); }
+  .b-card--strong { border: 2px solid var(--ink); }
+  .b-n { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 13px/1 var(--font-sans); vertical-align: 2px; }
+  .b-scale { list-style: none; margin: 0; padding: 0; }
+  .b-scale li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .b-scale li:first-child { border-top: 0; padding-top: 0; }
+  .b-scale b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+  .b-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+  .b-grid h3, .b-card h3 { font: 700 15px/22px var(--font-sans); }
+  .b-ul { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+  .b-ul li { padding: 2px 0; }
+  .b-none { color: var(--ink-2); margin-top: 6px; }
+  .b-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .b-opt { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px; border: 1px solid var(--line-mid); border-radius: var(--r-2); cursor: pointer; background: var(--surface); }
+  .b-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .b-opt b { font-size: 17px; line-height: 24px; }
+  .b-opt span { color: var(--ink-2); font-size: 14px; line-height: 20px; }
+  .b-opt::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); margin-bottom: 6px; }
+  .b-opt:has(input:checked) { border: 2px solid var(--ink); padding: 17px; }
+  .b-opt:has(input:checked)::before { background: radial-gradient(circle, var(--ink) 0 4px, transparent 5px); }
+  .b-opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .b-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+  .b-fields .b-full { grid-column: 1 / -1; }
+  .b-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+  .b-pair span { color: var(--ink-2); font-size: 14px; }
+  .b-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 24px; padding: 14px 16px; border: 1.5px dashed var(--ink); border-radius: var(--r-2); font-weight: 600; font-size: 15px; line-height: 22px; }
+  .b-note span[aria-hidden] { font-family: var(--font-glyph); }
+  .b-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .b-big { height: 52px; padding: 0 28px; font-size: 16px; border-radius: var(--r-2); }
+  .b-alert { margin-top: 14px; font-weight: 600; font-size: 15px; }
+  .b-alert:not(:empty)::before { content: "\2715\00a0"; font-family: var(--font-glyph); }
+  .b-sum { list-style: none; margin: 12px 0 0; padding: 0; }
+  .b-sum li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .b-sum li:first-child { border-top: 0; }
+  .b-sum span:first-child { color: var(--ink-2); font-size: 15px; }
+  .b-done { font: 700 20px/28px var(--font-sans); }
+  .b-done::before { content: "\2713\00a0"; font-family: var(--font-glyph); }
+  [hidden] { display: none !important; }
+  @media (max-width: 720px) {
+    .b-page { padding: 24px 16px 72px; }
+    .b-page h1 { font-size: 26px; line-height: 34px; }
+    .b-row { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .b-row__st { text-align: left; }
+    .b-row__go { grid-column: 1; grid-row: auto; justify-self: start; }
+    .b-card { padding: 18px 16px; }
+    .b-grid, .b-fields, .b-opts { grid-template-columns: minmax(0, 1fr); }
+    .b-big { width: 100%; }
+    .b-sum li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .b-filter { display: flex; }
+    .b-filter button { flex: 1 1 0; padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<main id="main" class="b-page" tabindex="-1">
+  <p class="muted">Loading…</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var rendered = false, PG, U, filter = 'waiting', showAll = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function q(n) { try { return new URLSearchParams(location.search).get(n); } catch (e) { return null; } }
+  function inr(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function money(n, cur) { return cur === 'USD' ? '$' + Number(n).toLocaleString('en-US') : inr(n); }
+
+  function render() {
+    if (rendered || !window.UI3 || !window.PG3) return;
+    rendered = true; PG = window.PG3; U = window.UI3;
+    var main = document.getElementById('main');
+    if (!U.isBuilder()) {
+      main.innerHTML = '<div class="b-col"><h1>Can we build this?</h1><div class="b-card b-card--strong" style="margin-top:24px"><p><b>Not allowed: only Tivor engineering answers build checks.</b></p><p class="b-meta">This attempt is saved in the activity log. Switch the demo to Builder or Admin to see this page.</p><p style="margin-top:16px"><a class="btn btn--primary b-big" href="home.html">Back to Home</a></p></div></div>';
+      return;
+    }
+    var id = q('id');
+    var bc = id && U.buildCheck(id);
+    if (bc) card(bc); else list();
+  }
+
+  /* ---------- the list ---------- */
+  function rowStatus(b) {
+    if (!b.answer) return 'Waiting';
+    return '✓ Answered by ' + b.answer.by + ': ' + U.ANSWER_WORDS[b.answer.key];
+  }
+  function list() {
+    var main = document.getElementById('main');
+    var all = (PG.buildChecks || []).slice();
+    // oldest first
+    var order = { bc4: 0, bc2: 1, bc3: 2, bc1: 3 };
+    all.sort(function (a, b) { return (order[a.id] || 0) - (order[b.id] || 0); });
+    var items = all.filter(function (b) { return filter === 'all' || (filter === 'waiting' ? !b.answer : !!b.answer); });
+    var shown = showAll ? items : items.slice(0, 7);
+    var n = { waiting: all.filter(function (b) { return !b.answer; }).length, answered: all.filter(function (b) { return !!b.answer; }).length };
+    var h = '<div class="b-col"><h1>Can we build this?</h1>' +
+      '<p class="b-lede">Each one is a fix we’d like to offer a client. Tell us if we can build it, and roughly what it takes. Only solutions you confirm are shown to the client.</p>' +
+      '<div class="b-filter" role="group" aria-label="Show build checks">' +
+        '<button type="button" data-f="waiting" aria-pressed="' + (filter === 'waiting') + '">Waiting (' + n.waiting + ')</button>' +
+        '<button type="button" data-f="answered" aria-pressed="' + (filter === 'answered') + '">Answered (' + n.answered + ')</button>' +
+        '<button type="button" data-f="all" aria-pressed="' + (filter === 'all') + '">All (' + all.length + ')</button></div>';
+    if (!shown.length) h += '<p class="b-empty">' + (filter === 'waiting' ? 'No build checks waiting. We’ll tell you when there’s a new one.' : 'Nothing here yet.') + '</p>';
+    else h += '<ul class="b-list">' + shown.map(function (b) {
+      return '<li><a class="b-row" href="build-check.html?id=' + esc(b.id) + '">' +
+        '<span><span class="b-row__name">' + esc(b.name) + '</span>' +
+        '<span class="b-row__sub" style="display:block">' + esc(b.industry) + ' · ' + esc(b.country) + '</span>' +
+        '<span class="b-row__sub" style="display:block">' + esc(U.kindsText(b.kinds)) + '</span>' +
+        '<span class="b-row__sub" style="display:block">Asked ' + esc(b.asked) + (b.answer ? '' : ' · answer by ' + esc(b.answerBy)) + (b.deliveryWaiting && !b.answer ? ' · A delivery is waiting for this' : '') + '</span></span>' +
+        '<span class="b-row__st">' + esc(rowStatus(b)) + '</span></a></li>';
+    }).join('') + '</ul>';
+    if (items.length > 7) h += '<p style="margin-top:12px"><button type="button" class="pg3-link" id="b-more">' + (showAll ? 'Show fewer' : 'Show ' + (items.length - 7) + ' more') + '</button></p>';
+    h += '</div>';
+    main.innerHTML = h;
+    [].forEach.call(main.querySelectorAll('[data-f]'), function (b) {
+      b.addEventListener('click', function () { filter = b.getAttribute('data-f'); showAll = false; list(); var f = document.querySelector('[data-f="' + filter + '"]'); if (f) f.focus(); });
+    });
+    var m = document.getElementById('b-more'); if (m) m.addEventListener('click', function () { showAll = !showAll; list(); });
+  }
+
+  /* ---------- one card ---------- */
+  function ul(items) { return items && items.length ? '<ul class="b-ul">' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="b-none">None.</p>'; }
+  function tag(t) { return '<span class="tag tag--' + esc(String(t).toLowerCase()) + '" title="' + ({ V: 'Verified to source', D: 'Worked out by code from verified numbers', A: 'Assumption' }[t] || '') + '"><span aria-hidden="true">' + esc(t) + '</span><span class="sr-only">' + ({ V: 'verified to source', D: 'worked out by code', A: 'assumption' }[t] || t) + '</span></span>'; }
+
+  function card(bc, editing) {
+    var main = document.getElementById('main');
+    var sol = U.solution(bc.solutionId);
+    var answered = !!bc.answer && !editing;
+    document.title = bc.name + ' · Can we build this? · Tivor';
+    var h = '<div class="b-col"><a class="b-back" href="build-check.html">← All build checks</a>';
+    h += '<h1>' + esc(bc.name) + '</h1>';
+    h += '<p class="b-meta">' + esc(bc.industry) + ' · ' + esc(bc.country) + ' · ' + esc(U.kindsText(bc.kinds)) + '</p>';
+    h += '<p class="b-meta">' + (bc.answer ? '✓ Answered by ' + esc(bc.answer.by) + ' on ' + esc(bc.answer.at) + '.' : 'Waiting for your answer. Asked ' + esc(bc.asked) + '. A delivery waits until ' + esc(bc.answerBy) + ' at the latest.') + '</p>';
+
+    h += '<section class="b-sec" aria-labelledby="b-h1"><h2 id="b-h1"><span class="b-n" aria-hidden="true">1</span>The problem</h2><div class="b-card"><p>' + esc(bc.problem) + '</p></div></section>';
+    h += '<section class="b-sec" aria-labelledby="b-h2"><h2 id="b-h2"><span class="b-n" aria-hidden="true">2</span>Size of the business</h2><div class="b-card"><ul class="b-scale">' +
+      bc.scale.map(function (s) { return '<li><span>' + esc(s.label) + '</span><b>' + esc(s.display) + ' ' + tag(s.tag) + '</b></li>'; }).join('') + '</ul></div></section>';
+    h += '<section class="b-sec" aria-labelledby="b-h3"><h2 id="b-h3"><span class="b-n" aria-hidden="true">3</span>What we’d build</h2><div class="b-card"><div class="b-grid">' +
+      '<div><h3>What it would do</h3>' + ul(bc.whatItDoes.map(esc)) + '</div>' +
+      '<div><h3>Who uses it</h3>' + ul(bc.users.map(function (u) { return '<b>' + esc(u.role) + ':</b> ' + esc(u.use); })) + '</div>' +
+      '<div><h3>Data in</h3>' + ul(bc.dataIn.map(function (d) { return '<b>' + esc(d.system) + ':</b> ' + esc(d.what); })) + '</div>' +
+      '<div><h3>Data out</h3>' + ul(bc.dataOut.map(function (d) { return esc(d.what) + ' → ' + esc(d.to); })) + '</div>' +
+      '<div><h3>Connections to their systems</h3>' + ul(bc.integrations.map(function (d) { return '<b>' + esc(d.system) + ':</b> ' + esc(d.direction) + ', by ' + esc(d.method); })) + '</div>' +
+      '<div><h3>Hardware</h3>' + ul(bc.hardware.map(function (d) { return '<b>' + esc(d.kind) + ':</b> ' + esc(d.what) + ''; })) + '</div>' +
+      '<div><h3>AI parts</h3>' + ul(bc.aiParts.map(function (d) { return esc(d.what) + '. <b>What a person approves:</b> ' + esc(d.approves) + '.'; })) + '</div>' +
+      '<div><h3>Not included</h3>' + ul(bc.notIncluded.map(esc)) + '</div>' +
+      '</div></div></section>';
+    h += '<section class="b-sec" aria-labelledby="b-h4"><h2 id="b-h4"><span class="b-n" aria-hidden="true">4</span>Questions for you</h2><div class="b-card">' + ul(bc.questions.map(esc)) + '</div></section>';
+    h += '<section class="b-sec" aria-labelledby="b-h5"><h2 id="b-h5"><span class="b-n" aria-hidden="true">5</span>Similar past builds and parts we can reuse</h2><div class="b-card"><div class="b-grid">' +
+      '<div><h3>Similar past builds</h3>' + (bc.reuse.past.length ? ul(bc.reuse.past.map(esc)) : '<p class="b-none">We didn’t find a similar build.</p>') + '</div>' +
+      '<div><h3>Parts we can reuse</h3>' + ul(bc.reuse.parts.map(esc)) + '</div></div></div></section>';
+
+    // 6. The answer
+    // The form wraps sections 6 to 8 and the button, so every field belongs to it.
+    h += (answered ? '' : '<form id="b-form" novalidate>') + '<section class="b-sec" aria-labelledby="b-h6"><h2 id="b-h6"><span class="b-n" aria-hidden="true">6</span>Your answer</h2>';
+    if (answered) {
+      var a = bc.answer;
+      h += '<div class="b-card b-card--strong"><p class="b-done">' + esc(U.ANSWER_WORDS[a.key]) + '</p><ul class="b-sum">' +
+        '<li><span>Weeks to go live</span><span>' + esc(a.weeks) + '</span></li>' +
+        '<li><span>Build cost</span><span>' + esc(a.costDisplay) + '</span></li>' +
+        '<li><span>Running cost per month</span><span>' + esc(a.runningDisplay) + '</span></li>' +
+        '<li><span>Team</span><span>' + esc(a.team) + '</span></li>' +
+        '<li><span>Risks</span><span>' + esc(a.risks) + '</span></li>' +
+        '<li><span>What we reuse</span><span>' + esc(a.reuse) + '</span></li>' +
+        '<li><span>Our recommendation was</span><span>' + esc(U.ANSWER_WORDS[bc.rec.pick]) + (a.key === bc.rec.pick ? ' (same as your answer)' : '') + '</span></li>' +
+        '<li><span>Answered by</span><span>' + esc(a.by) + ', ' + esc(a.at) + '</span></li></ul>' +
+        '<p class="b-meta" style="margin-top:14px">It’s on the Opportunities board, and the client’s dashboard will show this solution with your estimate once the job is approved.</p>' +
+        '<div class="b-actions"><button type="button" class="pg3-link" id="b-change">Change answer</button>' + (sol ? '<span class="b-meta" style="margin:0">You can change it until the job is delivered.</span>' : '') + '</div></div>';
+      h += '<details class="b-card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">What the AI recommended</summary><div style="margin-top:16px">' + U.recBlock(bc.rec, { label: U.ANSWER_WORDS[bc.rec.pick] }) + '</div></details>';
+      h += '</section></div>';
+      main.innerHTML = h;
+      document.getElementById('b-change').addEventListener('click', function () { card(bc, true); var f = document.querySelector('input[name="ans"]:checked') || document.querySelector('input[name="ans"]'); if (f) f.focus(); });
+      return;
+    }
+    var pre = editing && bc.answer ? bc.answer : null;
+    h += '<fieldset style="border:0;margin:0;padding:0"><legend class="sr-only">Can we build this?</legend><div class="b-opts">' +
+      [['yes', 'We build it, and supply and fit any hardware ourselves.'], ['not_now', 'We can’t take this on now. It won’t be shown to the client.']].map(function (o) {
+        return '<label class="b-opt"><input type="radio" name="ans" value="' + o[0] + '"' + (pre && pre.key === o[0] ? ' checked' : '') + '><b>' + esc(U.ANSWER_WORDS[o[0]]) + '</b><span>' + esc(o[1]) + '</span></label>';
+      }).join('') + '</div></fieldset>';
+    h += '<div style="margin-top:20px">' + U.recBlock(bc.rec, { label: U.ANSWER_WORDS[bc.rec.pick] }) + '</div>';
+    h += '</section>';
+
+    // 7. The estimate
+    var cur = bc.currency === 'USD' ? 'US dollars ($)' : 'rupees (₹)';
+    h += '<section class="b-sec" aria-labelledby="b-h7" id="b-est" hidden><h2 id="b-h7"><span class="b-n" aria-hidden="true">7</span>Your estimate</h2><div class="b-card"><div class="b-fields">' +
+      pair('wk', 'Weeks to go live', 'weeks', pre && pre.weeksLow, pre && pre.weeksHigh) +
+      pair('cost', 'Build cost, in ' + cur, cur.indexOf('$') > -1 ? '$' : '₹', pre && pre.costLow, pre && pre.costHigh) +
+      field('run', 'Running cost per month, in ' + cur, '<input id="b-run" inputmode="numeric" autocomplete="off" value="' + esc(pre ? pre.running : '') + '">') +
+      field('team', 'Team', '<input id="b-team" maxlength="120" placeholder="e.g. 1 developer and 1 part-time designer" value="' + esc(pre ? pre.team : '') + '">') +
+      field('risks', 'Risks', '<textarea id="b-risks" maxlength="300">' + esc(pre ? pre.risks : '') + '</textarea>', true) +
+      field('reuse', 'What we reuse', '<textarea id="b-reuse" maxlength="300">' + esc(pre ? pre.reuse : '') + '</textarea>', true) +
+      '</div></div></section>';
+    h += '<section class="b-sec" id="b-notnow" hidden><h2><span class="b-n" aria-hidden="true">7</span>Why not now?</h2><div class="b-card">' + field('why', 'Tell the team why (required)', '<textarea id="b-why" maxlength="300"></textarea>') + '</div></section>';
+    h += '<section class="b-sec" id="b-diff" hidden><h2><span class="b-n" aria-hidden="true">8</span>Tell us why you chose differently</h2><div class="b-card">' +
+      field('reason', 'Our recommendation was “' + U.ANSWER_WORDS[bc.rec.pick] + '”. Why did you choose differently? (required, 3 to 300 characters)', '<textarea id="b-reason" maxlength="300"></textarea>') + '</div></section>';
+    h += '<p class="b-note"><span aria-hidden="true">!</span><span>Only solutions you confirm are shown to the client. A “Not now” is never shown.</span></p>';
+    h += '<div class="b-actions"><button type="submit" class="btn btn--primary b-big">Send answer</button>' + (editing ? '<button type="button" class="pg3-link" id="b-cancel">Cancel</button>' : '') + '</div>';
+    h += '<p class="b-alert" id="b-alert" role="alert"></p></form></div>';
+    main.innerHTML = h;
+    wireForm(bc, editing);
+  }
+  function field(id, label, control, full) {
+    return '<div class="pg3-field' + (full ? ' b-full' : '') + '"><label for="b-' + id + '">' + esc(label) + '</label>' + control + '<span class="pg3-field__err" id="b-' + id + '-e"></span></div>';
+  }
+  function pair(id, label, unit, lo, hi) {
+    return '<div class="pg3-field"><span class="pg3-field__l" id="b-' + id + '-l">' + esc(label) + '</span><div class="b-pair">' +
+      '<input id="b-' + id + '-lo" inputmode="numeric" autocomplete="off" aria-labelledby="b-' + id + '-l b-' + id + '-lo-t" value="' + esc(lo == null ? '' : lo) + '"><span id="b-' + id + '-lo-t">from – to</span>' +
+      '<input id="b-' + id + '-hi" inputmode="numeric" autocomplete="off" aria-label="' + esc(label) + ', to" value="' + esc(hi == null ? '' : hi) + '"></div><span class="pg3-field__err" id="b-' + id + '-e"></span></div>';
+  }
+
+  function wireForm(bc, editing) {
+    var form = document.getElementById('b-form');
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+    function pick() { var r = form.querySelector('input[name="ans"]:checked'); return r ? r.value : null; }
+    function sync() {
+      var p = pick();
+      document.getElementById('b-est').hidden = p !== 'yes';
+      document.getElementById('b-notnow').hidden = p !== 'not_now';
+      document.getElementById('b-diff').hidden = !p || p === bc.rec.pick;
+    }
+    form.addEventListener('change', sync); sync();
+    var cancel = document.getElementById('b-cancel'); if (cancel) cancel.addEventListener('click', function () { card(bc); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      [].forEach.call(form.querySelectorAll('.pg3-field__err'), function (x) { x.textContent = ''; });
+      [].forEach.call(form.querySelectorAll('[aria-invalid]'), function (x) { x.removeAttribute('aria-invalid'); });
+      var errs = [];
+      function bad(id, inputId, msg) { var el = document.getElementById('b-' + id + '-e'); if (el && !el.textContent) el.textContent = msg; var i = document.getElementById(inputId); if (i) i.setAttribute('aria-invalid', 'true'); errs.push(inputId); }
+      var p = pick();
+      if (!p) { document.getElementById('b-alert').textContent = 'Pick an answer first: Yes, we can build it, or Not now.'; form.querySelector('input[name="ans"]').focus(); return; }
+      var d = /^\d+$/;
+      var est = {};
+      if (p === 'yes') {
+        [['wk', 'weeks'], ['cost', 'build cost']].forEach(function (x) {
+          var lo = val('b-' + x[0] + '-lo').replace(/,/g, ''), hi = val('b-' + x[0] + '-hi').replace(/,/g, '');
+          if (!d.test(lo) || !d.test(hi)) bad(x[0], 'b-' + x[0] + (d.test(lo) ? '-hi' : '-lo'), 'Type whole numbers for “from” and “to”.');
+          else if (+lo > +hi) bad(x[0], 'b-' + x[0] + '-lo', '“From” can’t be more than “to”.');
+          est[x[0]] = [+lo, +hi];
+        });
+        var run = val('b-run').replace(/,/g, '');
+        if (!d.test(run)) bad('run', 'b-run', 'Type the monthly running cost as a whole number.'); est.run = +run;
+        if (val('b-team').length < 3) bad('team', 'b-team', 'Say who would build it.');
+        if (val('b-risks').length < 3) bad('risks', 'b-risks', 'Name at least one risk, or write “None known”.');
+        if (val('b-reuse').length < 3) bad('reuse', 'b-reuse', 'Say what we reuse, or write “Nothing”.');
+      }
+      if (p === 'not_now' && val('b-why').length < 3) bad('why', 'b-why', 'Tell the team why not now.');
+      if (p !== bc.rec.pick) { var r = val('b-reason'); if (r.length < 3 || r.length > 300) bad('reason', 'b-reason', 'Tell us why you chose differently (3 to 300 characters).'); }
+      if (errs.length) { document.getElementById('b-alert').textContent = 'Please fix the ' + (errs.length === 1 ? 'item' : errs.length + ' items') + ' marked above.'; document.getElementById(errs[0]).focus(); return; }
+      document.getElementById('b-alert').textContent = '';
+      var words = U.ANSWER_WORDS[p];
+      var line = p === 'not_now' ? words + '. This solution will not be shown to the client.' :
+        words + ' · ' + est.wk[0] + '–' + est.wk[1] + ' weeks · ' + money(est.cost[0], bc.currency) + '–' + money(est.cost[1], bc.currency) + ' · ' + money(est.run, bc.currency) + ' a month. After this, the client can see this solution with your estimate, once the job is approved.';
+      U.modal('<p>' + esc(line) + '</p>', { title: 'Send this answer?', actions: [{ label: 'Go back' }, { label: 'Send answer', primary: true, onClick: function () { done(bc, p); } }] });
+    });
+  }
+  function done(bc, p) {
+    var main = document.getElementById('main');
+    var yes = p !== 'not_now';
+    main.innerHTML = '<div class="b-col"><a class="b-back" href="build-check.html">← All build checks</a><h1>' + esc(bc.name) + '</h1>' +
+      '<div class="b-card b-card--strong" style="margin-top:24px" tabindex="-1" id="b-ok"><p class="b-done">Answer saved.</p>' +
+      '<p style="margin-top:8px">' + (yes ? 'It’s on the Opportunities board, and the client’s dashboard will show this solution with your estimate once the job is approved.' : 'This solution will not be shown to the client. The person running the job has been told.') + '</p>' +
+      '<p class="b-meta">Your answer is in the activity log. You can change it until the job is delivered. (Demo: nothing is stored.)</p>' +
+      '<p style="margin-top:16px"><a class="btn btn--primary b-big" href="build-check.html">Back to all build checks</a></p></div></div>';
+    document.getElementById('b-ok').focus();
+    U.toast('Answer saved. (demo)');
+  }
+
+  document.addEventListener('ui:ready', render);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
+})();
+</script>
+</body>
+</html>

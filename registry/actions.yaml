@@ -1,0 +1,3210 @@
+# The action registry (02-ARCHITECTURE.md §19.1, §19.5; CLAUDE.md U7). One entry per action.
+# Generated once from the 02 §19.5 tables, then kept by hand. The parity test (tests/api/test_parity.py,
+# 02 §19.7) reads this file. Fields:
+#   class        normal | web_only | ai_only | client_facing (the only three exceptions, 02 §19.1)
+#   web          web control id = the data-action attribute the console puts on the control (<screen>#<control>)
+#   mcp / panel  03 §8 tool names (P -> H pairs) and 05 §11.4 panel; [] / null only with an exception
+#   permission   roles (union must intersect) + named server rules (each has a test)
+#   audit        audit_events.action written for every call and every refusal
+#   idempotent   writes need an Idempotency-Key header (02 §19.3)
+#   request / response   JSON Schemas in schemas/api/ (null until the action is built)
+#   phase2       which Phase-2 part builds it (G api, B auth, C uploads, D activity); null = a later phase
+#   api / api_excluded / doors_switch   Tivor Live only (17 §4); ignored by the team server
+
+- id: auth.csrf
+  class: web_only
+  exception: web_only
+  method: GET
+  path: /api/csrf
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: auth.csrf
+  idempotent: false
+  mcp: []
+  panel: null
+  web: "every-page#csrf"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: auth.password
+  class: web_only
+  exception: web_only
+  method: POST
+  path: /api/auth/password
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: anyone
+    roles: []
+    client_visible: false
+    rules: [anyone]
+  audit: auth.password
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "login#password"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: auth.totp
+  class: web_only
+  exception: web_only
+  method: POST
+  path: /api/auth/totp
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: anyone mid-sign-in
+    roles: []
+    client_visible: false
+    rules: [anyone]
+  audit: auth.totp
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "login#code"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: auth.enrol
+  class: web_only
+  exception: web_only
+  method: POST
+  path: /api/auth/enrol
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: invited person
+    roles: []
+    client_visible: false
+    rules: [invited_person]
+  audit: auth.enrol
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "login#enrol"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: auth.callback
+  class: web_only
+  exception: web_only
+  method: GET
+  path: /auth/callback
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: anyone
+    roles: []
+    client_visible: false
+    rules: [anyone]
+  audit: auth.callback
+  idempotent: false
+  mcp: []
+  panel: null
+  web: "login#callback"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: auth.logout
+  class: web_only
+  exception: web_only
+  method: POST
+  path: /api/logout
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: auth.logout
+  idempotent: true
+  mcp: []
+  chat_link: "pg_disconnect (a different action, ai.disconnect)"
+  panel: null
+  web: "avatar#sign-out"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: me.get
+  class: normal
+  exception: null
+  method: GET
+  path: /api/me
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: me.get
+  idempotent: false
+  mcp: [pg_whoami]
+  panel: C10
+  web: "avatar#me"
+  phase2: B
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: presence.checkin
+  class: normal
+  exception: null
+  method: POST
+  path: /api/presence
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: presence.checkin
+  idempotent: true
+  mcp: [pg_checkin_prepare, pg_checkin]
+  panel: C11
+  web: "every-page#heartbeat"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: home.get
+  class: normal
+  exception: null
+  method: GET
+  path: /api/home
+  rw: R
+  request: null
+  response: schemas/api/home.get.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: home.get
+  idempotent: false
+  mcp: [pg_home, pg_jobs_list]
+  panel: C1
+  web: "home#jobs"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/clients
+  rw: R
+  request: null
+  response: schemas/api/clients.list.response.json
+  permission:
+    who: "N, V, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: []
+  audit: clients.list
+  idempotent: false
+  mcp: [pg_clients_list]
+  panel: C14
+  web: "new-job#client-select"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.create
+  class: normal
+  exception: null
+  method: POST
+  path: /api/clients
+  rw: W
+  request: schemas/api/clients.create.request.json
+  response: schemas/api/clients.create.response.json
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: false
+    rules: []
+  audit: clients.create
+  idempotent: true
+  mcp: [pg_client_create_prepare, pg_client_create]
+  panel: C4
+  web: "new-job#save-client"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.dashboardStyles
+  class: normal
+  exception: null
+  method: GET
+  path: /api/clients/dashboard-styles
+  rw: R
+  request: null
+  response: schemas/api/clients.dashboardStyles.response.json
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: false
+    rules: []
+  audit: clients.dashboardStyles
+  idempotent: false
+  mcp: [pg_client_create_prepare]
+  panel: C4
+  web: "new-job#dashboard-style"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}"
+  rw: R
+  request: null
+  response: schemas/api/clients.get.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: clients.get
+  idempotent: false
+  mcp: [pg_client_get]
+  panel: C14
+  web: "settings-clients#open-client"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.update
+  class: normal
+  exception: null
+  method: PATCH
+  path: "/api/clients/{client_id}"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "A (industry stays once-only, R-008)"
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: clients.update
+  idempotent: true
+  mcp: [pg_client_update_prepare, pg_client_update]
+  panel: C4
+  web: "settings-clients#save-client"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: facts.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}/facts"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: facts.list
+  idempotent: false
+  mcp: [pg_client_get]
+  panel: C14
+  web: "settings-clients#facts"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: facts.add
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/facts"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: facts.add
+  idempotent: true
+  mcp: [pg_fact_add_prepare, pg_fact_add]
+  panel: C4
+  web: "settings-clients#add-fact"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: reviewers.candidates
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}/reviewers"
+  rw: R
+  request: null
+  response: schemas/api/reviewers.candidates.response.json
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: reviewers.candidates
+  idempotent: false
+  mcp: [pg_reviewer_candidates]
+  panel: C5
+  web: "new-job#reviewer-picker"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: checklist.draft
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/checklist"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: checklist.draft
+  idempotent: true
+  mcp: [pg_checklist_draft]
+  panel: C5
+  web: "new-job#draft-request-email"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: sources.catalog
+  class: normal
+  exception: null
+  method: GET
+  path: /api/sources
+  rw: R
+  request: null
+  response: schemas/api/sources.catalog.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: sources.catalog
+  idempotent: false
+  mcp: [pg_sources_catalog]
+  panel: C5
+  web: "new-job#what-we-can-read"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: connectors.status
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}/connectors"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: connectors.status
+  idempotent: false
+  mcp: [pg_connector_status]
+  panel: C14
+  web: "settings-clients#connected-records"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: connectLinks.create
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/connect-links"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: connectLinks.create
+  idempotent: true
+  mcp: [pg_connector_link_prepare, pg_connector_link_create]
+  panel: C4
+  web: "new-job#send-connect-link"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: connectors.revoke
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/connectors/{connector}/revoke"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: connectors.revoke
+  idempotent: true
+  mcp: [pg_connector_revoke_prepare, pg_connector_revoke]
+  panel: C4
+  web: "settings-clients#stop-connector"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: connectLinks.open
+  class: client_facing
+  exception: client_facing
+  method: GET
+  path: "/api/connect/{token}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: client
+    roles: []
+    client_visible: false
+    rules: [client_viewer]
+  audit: connectLinks.open
+  idempotent: false
+  mcp: []
+  panel: null
+  web: null
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.createDraft
+  class: web_only
+  exception: web_only
+  method: POST
+  path: /api/jobs/drafts
+  rw: W
+  request: schemas/api/jobs.createDraft.request.json
+  response: schemas/api/jobs.createDraft.response.json
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: [reviewers_can_start_jobs]
+  audit: jobs.createDraft
+  idempotent: true
+  mcp: []
+  chat_link: "pg_job_create first, files through pg_upload_link_create"
+  panel: null
+  web: "new-job#drop-area"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.create
+  class: normal
+  exception: null
+  method: POST
+  path: /api/jobs
+  rw: W
+  request: schemas/api/jobs.create.request.json
+  response: schemas/api/jobs.create.response.json
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: [reviewers_can_start_jobs, preflight, personal_plan_block, maker_checker]
+  audit: jobs.create
+  idempotent: true
+  mcp: [pg_job_create_prepare, pg_job_create]
+  panel: "C5 → C4"
+  web: "new-job#start"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}"
+  rw: R
+  request: null
+  response: schemas/api/jobs.get.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: jobs.get
+  idempotent: false
+  mcp: [pg_job_get, pg_files_list, pg_gate_status]
+  panel: C2
+  web: "job#view"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.technical
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/technical"
+  rw: R
+  request: null
+  response: schemas/api/jobs.technical.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: jobs.technical
+  idempotent: false
+  mcp: [pg_step_get]
+  panel: C2
+  web: "technical#view"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.filesComplete
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/files-complete"
+  rw: W
+  request: schemas/api/jobs.filesComplete.request.json
+  response: schemas/api/jobs.filesComplete.response.json
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner, files_present]
+  audit: jobs.filesComplete
+  idempotent: true
+  mcp: [pg_job_files_complete_prepare, pg_job_files_complete]
+  panel: C4
+  web: "job#files-complete"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.aiSwitch
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/ai-switch"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: jobs.aiSwitch
+  idempotent: true
+  mcp: [pg_job_ai_switch_prepare, pg_job_ai_switch]
+  panel: C4
+  web: "job#ai-switch"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: uploads.create
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/uploads"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: uploads.create
+  idempotent: true
+  mcp: [pg_upload_link_create]
+  panel: C6
+  web: "new-job#drop-area-file"
+  phase2: C
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: uploads.complete
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/uploads/{upload_id}/complete"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: uploader
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [uploader]
+  audit: uploads.complete
+  idempotent: true
+  mcp: []
+  panel: C6
+  web: "upload#complete"
+  phase2: C
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: uploads.remove
+  class: normal
+  exception: null
+  method: DELETE
+  path: "/api/files/{file_id}"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: uploads.remove
+  idempotent: true
+  mcp: [pg_file_remove_prepare, pg_file_remove]
+  panel: C4
+  web: "new-job#remove-file"
+  phase2: C
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: uploadLinks.create
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/upload-links"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: uploadLinks.create
+  idempotent: true
+  mcp: [pg_upload_link_create]
+  panel: C6
+  web: "job#upload-link"
+  phase2: C
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: uploadLinks.open
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/upload-links/{token}/open"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: link owner
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [job_owner, link_owner]
+  audit: uploadLinks.open
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "upload#open"
+  phase2: C
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: files.viewLink
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/files/{file_id}/view-link"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: files.viewLink
+  idempotent: true
+  mcp: [pg_file_view_link]
+  panel: "C7, C8"
+  web: "explore#open-file"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: intake.confirm
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/files/{file_id}/intake-confirm"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: intake.confirm
+  idempotent: true
+  mcp: [pg_intake_confirm_prepare, pg_intake_confirm]
+  panel: C3
+  web: "questions#intake-confirm"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: scope.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/scope"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: scope.get
+  idempotent: false
+  mcp: [pg_scope_get]
+  panel: C2
+  web: "job#scope"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: scope.confirm
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/scope"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: scope.confirm
+  idempotent: true
+  mcp: [pg_scope_confirm_prepare, pg_scope_confirm]
+  panel: C4
+  web: "job#scope-confirm"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: recipe.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/files/{file_id}/recipe"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: recipe.get
+  idempotent: false
+  mcp: [pg_recipe_get]
+  panel: C7
+  web: "questions#recipe"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: recipe.confirm
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/recipes/{recipe_id}/confirm"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: [job_owner]
+  audit: recipe.confirm
+  idempotent: true
+  mcp: [pg_recipe_confirm_prepare, pg_recipe_confirm]
+  panel: C3
+  web: "questions#recipe-confirm"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: recipe.map
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/files/{file_id}/column-map"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: recipe.map
+  idempotent: true
+  mcp: [pg_recipe_map_prepare, pg_recipe_map]
+  panel: C3
+  web: "questions#column-map"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: checks.detail
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/files/{file_id}/checks"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: checks.detail
+  idempotent: false
+  mcp: [pg_compare_readers, pg_compare_twins, pg_tester_findings]
+  panel: C7
+  web: "job#how-we-checked"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: verification.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/files/{file_id}/verification"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: verification.get
+  idempotent: false
+  mcp: [pg_verification_coverage]
+  panel: "C7, C2, C9"
+  web: "job#coverage"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.checkEveryNumber
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/check-every-number"
+  rw: W
+  request: schemas/api/jobs.checkEveryNumber.request.json
+  response: schemas/api/jobs.checkEveryNumber.response.json
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner, stage_lock]
+  audit: jobs.checkEveryNumber
+  idempotent: true
+  mcp: [pg_job_check_every_number_prepare, pg_job_check_every_number]
+  panel: C4
+  web: "job#check-every-number"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: recommendations.get
+  class: normal
+  exception: null
+  method: GET
+  path: /api/recommendations
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: recommendations.get
+  idempotent: false
+  mcp: [pg_recommendation_get]
+  panel: "C3, C7, C9, C8"
+  web: "questions#recommendation"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: evidence.open
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/recommendations/{rec_id}/evidence/{ordinal}/open"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: evidence.open
+  idempotent: true
+  mcp: [pg_evidence_open]
+  panel: "C3, C7, C9, C8"
+  web: "questions#proof-open"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: disagreements.resolve
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/disagreements/resolve"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: disagreements.resolve
+  idempotent: true
+  mcp: [pg_resolve_disagreement_prepare, pg_resolve_disagreement]
+  panel: "C7 → C4"
+  web: "questions#resolve-disagreement"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: escalation.decide
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/escalations/{escalation_id}/decide"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner; `send_back` (an extra try) also A"
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: [job_owner]
+  audit: escalation.decide
+  idempotent: true
+  mcp: [pg_escalation_decide_prepare, pg_escalation_decide]
+  panel: "C3 → C4"
+  web: "questions#decision"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: gate.decision
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/files/{file_id}/decision"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner; `send_back` also A"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: gate.decision
+  idempotent: true
+  mcp: [pg_gate_decision_prepare, pg_gate_decision]
+  panel: C3
+  web: "questions#file-decision"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: retry.request
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/retry"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: retry.request
+  idempotent: true
+  mcp: [pg_retry_prepare, pg_retry]
+  panel: C4
+  web: "technical#retry"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: freeze.redo
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/refreeze"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: freeze.redo
+  idempotent: true
+  mcp: [pg_freeze_prepare, pg_freeze]
+  panel: C4
+  web: "technical#refreeze"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: labels.queue
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/labels"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: labels.queue
+  idempotent: false
+  mcp: [pg_label_queue]
+  panel: C3
+  web: "questions#labels"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: labels.decide
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/labels"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, N"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: labels.decide
+  idempotent: true
+  mcp: [pg_label_decide_prepare, pg_label_decide]
+  panel: "C3 → C4"
+  web: "questions#label-decide"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: compute.status
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/compute"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: compute.status
+  idempotent: false
+  mcp: [pg_compute_status]
+  panel: C2
+  web: "technical#compute"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: questions.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/questions"
+  rw: R
+  request: null
+  response: schemas/api/questions.list.response.json
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: questions.list
+  idempotent: false
+  mcp: [pg_questions, pg_label_queue, pg_issues]
+  panel: C3
+  web: "questions#list"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: questions.answer
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/answers"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, N"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: questions.answer
+  idempotent: true
+  mcp: [pg_answer_prepare, pg_answer]
+  panel: "C3 → C4"
+  web: "questions#answer"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: matching.get                    # sub-step 8a (spec C7 #29 §8.3; approved 2026-10-22)
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/matching"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: members
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: matching.get
+  idempotent: false
+  mcp: [pg_matching_get]
+  panel: "C3, C8"
+  web: "job#payments"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: matching.reject                 # sub-step 8a (Q11 / D11; tool #138; approved 2026-10-22)
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/matching/{receipt_id}/reject"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, N"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: [job_owner]
+  audit: matching.reject
+  idempotent: true
+  mcp: [pg_match_reject_prepare, pg_match_reject]
+  panel: "C3 → C4"
+  web: "job#payments_reject"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: playbook.sections               # step 12 after its tries (Task H item 1; tool #139; owner OK 2026-11-22)
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/playbook/sections"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: members
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: playbook.sections
+  idempotent: false
+  mcp: [pg_playbook_sections_get]
+  panel: "C3"
+  web: "job#playbook_edit"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: playbook.editText               # step 12 after its tries (Task H item 1; tool #140; owner OK 2026-11-22)
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/playbook/sections/{section_id}"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: [job_owner]
+  audit: playbook.edit_text
+  idempotent: true
+  mcp: [pg_playbook_edit_text_prepare, pg_playbook_edit_text]
+  panel: "C3 → C4"
+  web: "job#playbook_edit_save"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: playbook.useAi                  # step 12 editing: let the AI write this try instead (J-2026-41D95A, 2026-12-03)
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/playbook/use-ai"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: [job_owner]
+  audit: playbook.use_ai
+  idempotent: true
+  mcp: [pg_playbook_use_ai_prepare, pg_playbook_use_ai]
+  panel: "C3 → C4"
+  web: "job#playbook_use_ai"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: analysis.release                # step 10 gate A01-A05 + S08 (PROGRESS D27; owner OK (a) 2026-11-20)
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/release-for-analysis"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "R or A, not the job owner (W3)"
+    roles: [admin, reviewer]
+    client_visible: true
+    rules: [maker_checker]
+  audit: analysis.release
+  idempotent: true
+  mcp: [pg_model_release_prepare, pg_model_release]
+  panel: "C3 → C4"
+  web: "job#release"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: questions.finish
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/questions/finish"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, N"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: questions.finish
+  idempotent: true
+  mcp: [pg_answer_prepare, pg_answer]
+  panel: C3
+  web: "questions#finish"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: issues.judge
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/issues/{issue_id}/judge"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: issues.judge
+  idempotent: true
+  mcp: [pg_issue_judge_prepare, pg_issue_judge]
+  panel: C3
+  web: "questions#judge"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: verify.query
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/verify"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: verify.query
+  idempotent: false
+  mcp: [pg_verify]
+  panel: C8
+  web: "explore#verify"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: finalCheck.status
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/final-checks"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: finalCheck.status
+  idempotent: false
+  mcp: [pg_final_check_status]
+  panel: C2
+  web: "technical#final-checks"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: signoff.view
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/signoff"
+  rw: R
+  request: null
+  response: schemas/api/signoff.view.response.json
+  permission:
+    who: "V, A, owner (sees \"someone else must approve\")"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: signoff.view
+  idempotent: false
+  mcp: [pg_signoff_start]
+  panel: C9
+  web: "signoff#view"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: signoff.approve
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/jobs/{job_id}/signoff/approve"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: eligible approver (§7.4)
+    roles: [admin, reviewer]
+    client_visible: true
+    rules: [eligible_approver]
+  audit: signoff.approve
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "signoff#approve"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: signoff.sendBack
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/signoff/send-back"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: eligible approver
+    roles: [admin, reviewer]
+    client_visible: true
+    rules: [eligible_approver]
+  audit: signoff.sendBack
+  idempotent: true
+  mcp: [pg_signoff_send_back_prepare, pg_signoff_send_back]
+  panel: "C9 → C4"
+  web: "signoff#send-back"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+# owner OK 2026-11-26 (W2 of the playbook plan): 02 names the page app./signoff/<token> but no action opens its link;
+# 02 §19.1 and §19.5 to list it (the owner edits the pack).
+- id: signoffLinks.open
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/signoff-links/{token}/open"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: link owner
+    roles: [admin, reviewer]
+    client_visible: false
+    rules: [link_owner, eligible_approver]
+  audit: signoffLinks.open
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "signoff-link#open"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: signoff.remind
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/signoff/remind"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: signoff.remind
+  idempotent: true
+  mcp: [pg_signoff_remind]
+  panel: C9
+  web: "job#remind-reviewer"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: outputs.links
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/outputs"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: outputs.links
+  idempotent: false
+  mcp: [pg_render_link, pg_client_email_link, pg_ship_status, pg_learn_status]
+  panel: C2
+  web: "job#results"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ai.status
+  class: normal
+  exception: null
+  method: GET
+  path: /api/ai
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: ai.status
+  idempotent: false
+  mcp: [pg_connection_status]
+  panel: C10
+  web: "settings-helpers#status"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ai.test
+  class: normal
+  exception: null
+  method: POST
+  path: /api/ai/test
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: ai.test
+  idempotent: true
+  mcp: [pg_connection_test]
+  panel: C10
+  web: "settings-helpers#test"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ai.instructions
+  class: normal
+  exception: null
+  method: GET
+  path: /api/ai/instructions
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: ai.instructions
+  idempotent: false
+  mcp: [pg_connect_instructions]
+  panel: C10
+  web: "settings-helpers#instructions"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ai.disconnect
+  class: normal
+  exception: null
+  method: POST
+  path: /api/ai/disconnect
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: ai.disconnect
+  idempotent: true
+  mcp: [pg_disconnect_prepare, pg_disconnect]
+  panel: C4
+  web: "settings-helpers#disconnect"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: aiWork.mine
+  class: normal
+  exception: null
+  method: GET
+  path: /api/ai-work
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: aiWork.mine
+  idempotent: false
+  mcp: [pg_tasks_list]
+  panel: C11
+  web: "settings-helpers#my-ai-work"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: aiWork.release
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/ai-work/{task_id}/release"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: lease holder
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [lease_holder]
+  audit: aiWork.release
+  idempotent: true
+  mcp: [pg_task_release]
+  panel: C11
+  web: "settings-helpers#hand-back"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: aiWork.releaseFor
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/team/{user_id}/ai-work/release"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: aiWork.releaseFor
+  idempotent: true
+  mcp: [pg_task_reassign_prepare, pg_task_reassign]
+  panel: "C12 → C4"
+  web: "settings-team#hand-back"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: team.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/team
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: team.list
+  idempotent: false
+  mcp: [pg_team_list]
+  panel: C12
+  web: "settings-team#list"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: team.invite
+  class: normal
+  exception: null
+  method: POST
+  path: /api/team/invites
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: team.invite
+  idempotent: true
+  mcp: [pg_team_change_prepare, pg_team_change]
+  panel: "C12 → C4"
+  web: "settings-team#invite"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: team.change
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/team/{user_id}"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: team.change
+  idempotent: true
+  mcp: [pg_team_change_prepare, pg_team_change]
+  panel: "C12 → C4"
+  web: "settings-team#change"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rules.get
+  class: normal
+  exception: null
+  method: GET
+  path: /api/rules
+  rw: R
+  request: null
+  response: schemas/api/rules.get.response.json
+  permission:
+    who: A (others read-only)
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: rules.get
+  idempotent: false
+  mcp: [pg_settings_get]
+  panel: C14
+  web: "settings-rules#view"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rules.update
+  class: normal
+  exception: null
+  method: PATCH
+  path: /api/rules
+  rw: W
+  request: schemas/api/rules.update.request.json
+  response: schemas/api/rules.update.response.json
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: [locked_rows]
+  audit: rules.update
+  idempotent: true
+  mcp: [pg_settings_change_prepare, pg_settings_change]
+  panel: "C14 → C4"
+  web: "settings-rules#save"
+  phase2: G
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: audit.query
+  class: normal
+  exception: null
+  method: GET
+  path: /api/audit
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: "A (others: own rows)"
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: audit.query
+  idempotent: false
+  mcp: [pg_audit_query]
+  panel: C13
+  web: "settings-activity#list"
+  phase2: D
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: audit.exportLink
+  class: normal
+  exception: null
+  method: POST
+  path: /api/audit/export
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: audit.exportLink
+  idempotent: true
+  mcp: [pg_audit_export_link]
+  panel: C13
+  web: "settings-activity#download"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: explore.search
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/explore/search"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: explore.search
+  idempotent: false
+  mcp: [pg_explore_ledger]
+  panel: C8
+  web: "explore#search"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: explore.record
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/explore/records/{record_id}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: explore.record
+  idempotent: false
+  mcp: [pg_provenance]
+  panel: C8
+  web: "explore#record"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: explore.figure
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/figures/{figure_id}/provenance"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: explore.figure
+  idempotent: false
+  mcp: [pg_provenance]
+  panel: C8
+  web: "explore#figure"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: explore.matches
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/explore/matches"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: explore.matches
+  idempotent: false
+  mcp: [pg_recon]
+  panel: C8
+  web: "explore#matches"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: asks.create
+  class: normal
+  exception: null
+  method: POST
+  path: /api/asks
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: asks.create
+  idempotent: true
+  mcp: []
+  panel: C8
+  web: "job#ask"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: asks.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/asks
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: asks.list
+  idempotent: false
+  mcp: [pg_asks_list]
+  panel: C8
+  web: "job#asks"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: problems.report
+  class: normal
+  exception: null
+  method: POST
+  path: /api/problems
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: problems.report
+  idempotent: true
+  mcp: [pg_report_problem]
+  panel: null
+  web: "avatar#report-problem"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: web.deepLink
+  class: normal
+  exception: null
+  method: null
+  path: null
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: web.deepLink
+  idempotent: false
+  mcp: [pg_open_in_web]
+  panel: all panels
+  web: "every-page#deep-link"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: panel.data
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/panel/{view}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: panel token
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [panel_token]
+  audit: panel.data
+  idempotent: false
+  mcp: []
+  panel: "C1–C14"
+  web: null
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: dashboards.get
+  class: client_facing
+  exception: client_facing
+  method: GET
+  path: "/v1/dashboards/{job_code}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: client viewer
+    roles: []
+    client_visible: false
+    rules: [client_viewer]
+  audit: dashboards.get
+  idempotent: false
+  mcp: []
+  panel: null
+  web: null
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: viewers.login
+  class: client_facing
+  exception: client_facing
+  method: POST
+  path: "/v1/viewer/auth/*"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: client viewer
+    roles: []
+    client_visible: false
+    rules: [client_viewer]
+  audit: viewers.login
+  idempotent: true
+  mcp: []
+  panel: null
+  web: null
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: viewers.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}/viewers"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: viewers.list
+  idempotent: false
+  mcp: [pg_viewers_list]
+  panel: C14
+  web: "settings-clients#viewers"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: viewers.invite
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/viewers"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: viewers.invite
+  idempotent: true
+  mcp: [pg_viewer_change_prepare, pg_viewer_change]
+  panel: "C14 → C4"
+  web: "settings-clients#invite-viewer"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: viewers.suspend
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/viewers/{viewer_id}/suspend"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: viewers.suspend
+  idempotent: true
+  mcp: [pg_viewer_change_prepare, pg_viewer_change]
+  panel: "C14 → C4"
+  web: "settings-clients#pause-viewer"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.delete
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/delete"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: clients.delete
+  idempotent: true
+  mcp: [pg_client_delete_prepare]
+  panel: C4
+  web: "settings-clients#delete"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.legalHold
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/legal-hold"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: clients.legalHold
+  idempotent: true
+  mcp: [pg_client_update_prepare, pg_client_update]
+  panel: C4
+  web: "settings-clients#legal-hold"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.dashboardStyle
+  class: normal
+  exception: null
+  method: PUT
+  path: "/api/clients/{client_id}/dashboard-style"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: clients.dashboardStyle
+  idempotent: true
+  mcp: [pg_client_update_prepare, pg_client_update]
+  panel: C4
+  web: "settings-clients#dashboard-style"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: clients.sources
+  class: normal
+  exception: null
+  method: PUT
+  path: "/api/clients/{client_id}/sources"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "N, A"
+    roles: [admin, analyst]
+    client_visible: true
+    rules: []
+  audit: clients.sources
+  idempotent: true
+  mcp: [pg_client_update_prepare, pg_client_update]
+  panel: C4
+  web: "settings-clients#sources"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: publications.withdraw
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/publication/withdraw"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "A, owner"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: publications.withdraw
+  idempotent: true
+  mcp: [pg_publication_withdraw_prepare, pg_publication_withdraw]
+  panel: C4
+  web: "job#take-down"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: jobs.cancel
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/cancel"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: jobs.cancel
+  idempotent: true
+  mcp: [pg_job_cancel_prepare, pg_job_cancel]
+  panel: C4
+  web: "job#cancel"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: paperwork.record
+  class: normal
+  exception: null
+  method: POST
+  path: /api/paperwork
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: paperwork.record
+  idempotent: true
+  mcp: [pg_paperwork_record_prepare, pg_paperwork_record]
+  panel: "C14 → C4"
+  web: "settings-paperwork#record"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: orgConnector.credentials
+  class: normal
+  exception: null
+  method: POST
+  path: /api/org-connector
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: orgConnector.credentials
+  idempotent: true
+  mcp: [pg_org_connector_prepare]
+  panel: C4
+  web: "settings-paperwork#ai-sign-in-setup"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: notifications.prefs
+  class: normal
+  exception: null
+  method: PUT
+  path: /api/me/notifications
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: self
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: [self]
+  audit: notifications.prefs
+  idempotent: true
+  mcp: [pg_notification_prefs_prepare, pg_notification_prefs]
+  panel: "C10 → C4"
+  web: "avatar#notifications"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: sites.standalone
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/clients/{client_id}/standalone-site"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: true
+    rules: []
+  audit: sites.standalone
+  idempotent: true
+  mcp: []
+  chat_link: "pg_open_in_web"
+  panel: null
+  web: "settings-clients#standalone-site"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: nextSteps.get
+  class: normal
+  exception: null
+  method: GET
+  path: /api/next-steps
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all (a builder sees build checks only)
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: next_steps.view
+  idempotent: false
+  mcp: [pg_next_steps]
+  panel: C18
+  web: "home#heads-up"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: modules.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/dashboard/modules"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: dashboard.modules_view
+  idempotent: false
+  mcp: [pg_modules_list]
+  panel: C15
+  web: "dashboard-editor#modules"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: dashboard.spec
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/dashboard/spec"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: dashboard.spec_view
+  idempotent: false
+  mcp: [pg_dashboard_spec_get]
+  panel: C15
+  web: "dashboard-editor#view"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: dashboard.edit
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/dashboard/edits"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, N on the job"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: dashboard.edit
+  idempotent: true
+  mcp: [pg_dashboard_edit_prepare, pg_dashboard_edit]
+  panel: "C15 → C4"
+  web: "dashboard-editor#save"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: solutions.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/solutions"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: solution.list_view
+  idempotent: false
+  mcp: [pg_solutions_list]
+  panel: C17
+  web: "job#solutions"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: solutions.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/solutions/{solution_id}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: solution.view
+  idempotent: false
+  mcp: [pg_solution_get]
+  panel: C17
+  web: "solution#view"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: projection.preview
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/solutions/{solution_id}/projection"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: projection.preview
+  idempotent: false
+  mcp: [pg_projection_preview]
+  panel: C17
+  web: "solution#projection"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: buildChecks.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/build-checks
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: "B, A"
+    roles: [admin, builder]
+    client_visible: false
+    rules: []
+  audit: build_check.list_view
+  idempotent: false
+  mcp: [pg_build_checks_list]
+  panel: C16
+  web: "build-check#list"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: buildChecks.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/build-checks/{build_check_id}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: "B, A"
+    roles: [admin, builder]
+    client_visible: false
+    rules: []
+  audit: build_check.view
+  idempotent: false
+  mcp: [pg_build_check_get]
+  panel: C16
+  web: "build-check#view"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: buildCheck.answer
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/build-checks/{build_check_id}/answer"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "B, A"
+    roles: [admin, builder]
+    client_visible: false
+    rules: []
+  audit: build_check.answer
+  idempotent: true
+  mcp: [pg_build_check_answer_prepare, pg_build_check_answer]
+  panel: "C16 → C4"
+  web: "build-check#answer"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: buildCheck.remind
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/build-checks/{build_check_id}/remind"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: [job_owner]
+  audit: build_check.remind
+  idempotent: true
+  mcp: [pg_build_check_remind]
+  panel: C16
+  web: "solution#remind"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: radar.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/radar"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: radar.view
+  idempotent: false
+  mcp: [pg_radar_list]
+  panel: C18
+  web: "job#radar"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: followups.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/followups
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: followup.list_view
+  idempotent: false
+  mcp: [pg_followups_list]
+  panel: C18
+  web: "job#followups"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: followup.done
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/followups/{followup_id}/done"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, A"
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: [job_owner]
+  audit: followup.done
+  idempotent: true
+  mcp: [pg_followup_done_prepare, pg_followup_done]
+  panel: "C18 → C4"
+  web: "home#followup-done"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: opportunities.list
+  class: normal
+  exception: null
+  method: GET
+  path: /api/opportunities
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: "A, B"
+    roles: [admin, builder]
+    client_visible: false
+    rules: []
+  audit: opportunity.list_view
+  idempotent: false
+  mcp: [pg_opportunities_list]
+  panel: C19
+  web: "opportunities#list"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/forecasts"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: forecast.list_view
+  idempotent: false
+  mcp: [pg_forecast_list]
+  panel: C20
+  web: "job#whats-coming"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/forecasts/{forecast_id}"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: forecast.view
+  idempotent: false
+  mcp: [pg_forecast_get]
+  panel: C20
+  web: "job#forecast"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.backtest
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/forecasts/{forecast_id}/backtest"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: forecast.backtest_view
+  idempotent: false
+  mcp: [pg_forecast_backtest_get]
+  panel: C20
+  web: "job#forecast-backtest"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.impacts
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/forecast-impacts"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: forecast.impacts_view
+  idempotent: false
+  mcp: [pg_forecast_impacts_list]
+  panel: C20
+  web: "job#forecast-impacts"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.actionPreview
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/forecast-impacts/{impact_id}/preview"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: forecast.preview
+  idempotent: false
+  mcp: [pg_forecast_action_preview]
+  panel: C20
+  web: "job#forecast-preview"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.eventAdd
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/forecast-events"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "owner, analyst on the job"
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: forecast.event_add
+  idempotent: true
+  mcp: [pg_forecast_event_add_prepare, pg_forecast_event_add]
+  panel: "C20 → C4"
+  web: "job#add-known-event"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.lastcheck
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/forecast-lastcheck"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: true
+    rules: []
+  audit: forecast.lastcheck_view
+  idempotent: false
+  mcp: [pg_forecast_lastcheck_get]
+  panel: C20
+  web: "job#forecast-lastcheck"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: forecasts.trackRecord
+  class: normal
+  exception: null
+  method: GET
+  path: /api/admin/forecast-track-record
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: forecast.track_record_view
+  idempotent: false
+  mcp: [pg_forecast_track_record]
+  panel: C20
+  web: "settings-rules#forecast-track-record"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: opportunity.update
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/opportunities/{opportunity_id}/stage"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: "A, B"
+    roles: [admin, builder]
+    client_visible: false
+    rules: []
+  audit: opportunity.update
+  idempotent: true
+  mcp: [pg_opportunity_update_prepare, pg_opportunity_update]
+  panel: "C19 → C4"
+  web: "opportunities#move"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+# 2026-11-19, owner OK (J-2026-F221E9): three person decisions the engine already reads, which had no door at all.
+# Web only for now; the chat (panel) door is a later step. Each is recorded and audited by the existing code.
+- id: xtest.go_ahead
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/jobs/{job_id}/go-ahead"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: facts.add
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "job#go-ahead-without-bank-records"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: facts.sales_rate
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/jobs/{job_id}/sales-rate"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: facts.add
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "job#sales-register-rate"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: analysis.sales_go_ahead
+  class: web_only
+  exception: web_only
+  method: POST
+  path: "/api/jobs/{job_id}/sales-go-ahead"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner
+    roles: [admin, analyst, reviewer]
+    client_visible: true
+    rules: [job_owner]
+  audit: facts.add
+  idempotent: true
+  mcp: []
+  panel: null
+  web: "job#go-ahead-without-sales-records"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rediagnosis.get
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/since-last-time"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: rediagnosis.view
+  idempotent: false
+  mcp: [pg_rediagnosis_get]
+  panel: C35
+  web: "job#since-last-time"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rediagnosis.plan
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/clients/{client_id}/rediagnosis"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: rediagnosis.plan_view
+  idempotent: false
+  mcp: [pg_rediagnosis_get]
+  panel: C35
+  web: "client-recheck#open"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rediagnosis.report
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/jobs/{job_id}/before-after"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: rediagnosis.report_view
+  idempotent: false
+  mcp: [pg_rediagnosis_report_get]
+  panel: C27
+  web: "job#before-after"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rediagnosis.restatementConfirm
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/jobs/{job_id}/restatements/confirm"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner, reviewer, A
+    roles: [admin, analyst, reviewer]
+    client_visible: false
+    rules: []
+  audit: rediagnosis.restatement_confirm
+  idempotent: true
+  mcp: [pg_rediagnosis_restatement_confirm_prepare, pg_rediagnosis_restatement_confirm]
+  panel: C35 → C4
+  web: "job#since-last-time"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: rediagnosis.restart
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/rediagnosis/restart"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: owner, A
+    roles: [admin, analyst]
+    client_visible: false
+    rules: []
+  audit: rediagnosis.restart
+  idempotent: true
+  mcp: [pg_rediagnosis_restart_prepare, pg_rediagnosis_restart]
+  panel: C35 → C4
+  web: "home#recheck-restart"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ext.sources.list
+  class: normal
+  exception: null
+  method: GET
+  path: "/api/external/sources"
+  rw: R
+  request: null
+  response: null
+  permission:
+    who: all
+    roles: [admin, analyst, reviewer, builder]
+    client_visible: false
+    rules: []
+  audit: ext.sources_view
+  idempotent: false
+  mcp: [pg_external_sources_list]
+  panel: C26
+  web: "settings#sources"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ext.refresh
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/external/sources/{source_id}/refresh"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: A
+    roles: [admin]
+    client_visible: false
+    rules: []
+  audit: ext.refresh
+  idempotent: true
+  mcp: [pg_external_refresh_prepare, pg_external_refresh]
+  panel: C26 → C4
+  web: "settings#source-refresh"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null
+- id: ext.register
+  class: normal
+  exception: null
+  method: POST
+  path: "/api/clients/{client_id}/references"
+  rw: W
+  request: null
+  response: null
+  permission:
+    who: N, A
+    roles: [admin, analyst]
+    client_visible: false
+    rules: []
+  audit: ext.register
+  idempotent: true
+  mcp: [pg_external_register_prepare, pg_external_register]
+  panel: C25 → C4
+  web: "job#reference-add"
+  phase2: null
+  api: false
+  api_excluded: null
+  doors_switch: null

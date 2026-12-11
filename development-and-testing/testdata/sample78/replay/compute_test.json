@@ -1,0 +1,180 @@
+{
+ "note": "Recorded stand-in for the compute tester (synthetic). Query ids are given in call order: VQ-0001 is the first query.",
+ "queries": [
+  {
+   "args": {
+    "metric_id": "customer_collections",
+    "period_id": "FY2023"
+   },
+   "fn": "explain"
+  },
+  {
+   "args": {
+    "metric_id": "after_interest_cash",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "after_interest_invoiced",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "revenue_invoiced",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "customer_collections",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "operating_spend",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "interest_cost",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "money_in",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "money_out",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "net_borrowing_flow",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  },
+  {
+   "args": {
+    "metric_id": "closing_cash",
+    "period_id": "FY2023"
+   },
+   "fn": "recompute"
+  }
+ ],
+ "submission": {
+  "basis": "Recomputed each headline metric with its own query on the SQL path.",
+  "canaries_seen": [],
+  "model_self_report": "replay-fixture",
+  "recomputations": [
+   {
+    "matches_definition": "yes",
+    "metric_id": "after_interest_cash",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0002"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "after_interest_invoiced",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0003"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "revenue_invoiced",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0004"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "customer_collections",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0005"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "operating_spend",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0006"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "interest_cost",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0007"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "money_in",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0008"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "money_out",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0009"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "net_borrowing_flow",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0010"
+    ]
+   },
+   {
+    "matches_definition": "yes",
+    "metric_id": "closing_cash",
+    "note": "Definition fits what is summed.",
+    "period_id": "FY2023",
+    "query_ids": [
+     "VQ-0011"
+    ]
+   }
+  ]
+ },
+ "task_kind": "compute_test"
+}

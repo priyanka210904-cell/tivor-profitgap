@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Client dashboard · Tivor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 23V9h8a4.5 4.5 0 010 9H8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+/* Page-local layout only. Every colour comes from tokens.css variables. */
+.hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+.hd__title { min-width: 0; flex: 1 1 520px; }
+.hd__title h1 { margin-top: 2px; }
+.hd__sub { color: var(--ink-2); margin-top: 6px; max-width: 78ch; }
+.hd__actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hd__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 18px; }
+.hd__meta .sep { width: 1px; height: 18px; background: var(--line-mid); }
+.dash-sticky .dash { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.dash-sticky .viewing { flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.dash-section { scroll-margin-top: 64px; }
+.notes-list li { scroll-margin-top: 72px; }
+.dash-section__num { min-width: 36px; text-align: center; flex: none; }
+.pane { padding-bottom: 8px; }
+.pane > * + * { margin-top: 24px; }
+.pane-gap { display: grid; gap: var(--gutter); }
+.card__head .head-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.card.card--flush > .card__body { padding: 20px; }
+.card__body > * + * { margin-top: 14px; }
+.tiny { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.tiny b { color: var(--ink); }
+.term { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.term > .k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.verdict-cell { font: 700 16px/24px var(--font-sans); margin-top: 8px; display: flex; gap: 8px; align-items: baseline; }
+.verdict-cell .g { font: 700 16px/24px var(--font-glyph); }
+.party__rule { padding: 12px 20px; font-size: 12px; line-height: 18px; color: var(--ink-2); border-top: 1px solid var(--line); }
+.party__verdict .chip { margin-left: auto; }
+.table td .sub.r, .table td.num .sub { text-align: right; }
+.dbar-col { min-width: 240px; }
+.debt-box__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+.debt-box__big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.debt-box__big .g { font: 700 20px/1 var(--font-glyph); }
+.debt-box__big .w { font: 700 14px/20px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; }
+.debt-box__def { font-weight: 400; font-size: 12px; line-height: 18px; color: var(--ink-2); margin-top: 10px; }
+.debt-box__def b { color: var(--ink); font-weight: 700; }
+.mini-bars > * + * { margin-top: 12px; }
+.mini-bars .row { align-items: center; }
+.mini-bars .lab { flex: none; width: 120px; font-size: 12px; color: var(--ink-2); }
+.mini-bars .bar { flex: 1 1 auto; height: 12px; }
+.su-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.su-cols h4 { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 6px; }
+.su-cols .table th, .su-cols .table td { padding: 8px 4px; }
+.su-cols .table thead th { background: transparent; }
+.su-cols .table-wrap { border: 0; border-radius: 0; }
+.kpi__src { display: block; white-space: normal; overflow-wrap: anywhere; }
+.kpi__src a { text-decoration: underline; }
+.kpi__def { min-height: 51px; }
+.cat-list .sw { display: block; width: 14px; height: 14px; border-radius: 3px; }
+.cat-list td:first-child { width: 22px; padding-right: 0; }
+.chart--donut { height: 230px; }
+.grid > [class*="col-"] > .card, .grid > [class*="col-"] > .chart-card { height: 100%; }
+.chart-card--tall { display: flex; flex-direction: column; }
+@media (min-width: 901px) { .chart-card--tall .chart--lg { flex: 1 1 auto; height: auto; min-height: 360px; } .chart-card--tall .chart--lg canvas { position: absolute; inset: 0; } }
+.share-bar { min-width: 96px; }
+.tot-line { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line-strong); font-size: 12px; color: var(--ink-2); background: var(--surface); }
+.tot-line b { color: var(--ink); font-weight: 600; }
+.notes-list .txt { min-width: 0; }
+.notes-list .txt b { font-weight: 700; }
+.notes-list .txt .tiny { display: block; margin-top: 2px; }
+.foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; }
+.foot-grid dt { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.foot-grid dd { font-size: 12px; line-height: 18px; color: var(--ink); margin-bottom: 8px; }
+.foot-disclaimer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.panel { border: 2px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); overflow: hidden; }
+.panel__body { padding: 20px 24px; display: grid; gap: 14px; }
+.panel__bl { font-size: 15px; line-height: 24px; color: var(--ink); max-width: 84ch; }
+.panel__bl .lead { font-weight: 700; }
+.modal--xl .modal__panel { width: min(940px, 100%); }
+.modal--xl .modal__foot { flex-wrap: wrap; }
+.modal__body.sol { color: var(--ink); padding-bottom: 24px; }
+.sol > * + * { margin-top: 14px; }
+.sol h3 { font: 700 17px/24px var(--font-sans); margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.sol h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.sol h4 { font: 600 14px/20px var(--font-sans); }
+.sol p { color: var(--ink); max-width: 80ch; }
+.sol .tiny { color: var(--ink-2); }
+.sol .table { font-size: 12.5px; }
+.sol .table th, .sol .table td { padding: 8px 10px; }
+.sol .table td.lbl { white-space: nowrap; }
+.sol .table tr.total td.lbl { font-weight: 600; }
+.fail { padding: 14px 16px; border: 1px solid var(--line-mid); border-radius: var(--r-2); }
+.fail > * + * { margin-top: 10px; }
+.fail__h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fail__id { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 4px; font: 700 12px/1 var(--font-mono); flex: none; }
+.fail__h h4 { flex: 1 1 200px; }
+.mono-b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; }
+.sol-verdict { display: grid; gap: 12px; }
+.sol-verdict .alert__title { font-size: 15px; }
+.note-inline { display: inline-flex; gap: 6px; align-items: center; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.no-js { padding: 48px 24px; text-align: center; }
+.figs-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px 20px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.figs-row__i { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.figs-row__i .k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.figs-row__i .v { font: 500 18px/26px var(--font-mono); font-variant-numeric: tabular-nums; }
+.fail__fig { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fail__fig .k { font: 600 11px/16px var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.plan__fig { display: block; margin-top: 4px; color: var(--ink); }
+.only-if { list-style: disc; padding-left: 20px; margin-top: 8px; }
+.only-if li + li { margin-top: 4px; }
+.verdict__t { font: 700 11px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-bottom: 2px; }
+.tag-inv { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 3px; font: 700 10px/1 var(--font-mono); vertical-align: middle; }
+.tag-inv--v { background: var(--on-action); color: var(--action); }
+.tag-inv--d { border: 1px solid currentColor; }
+.tag-inv--a { border: 1px dashed currentColor; font-style: italic; }
+.table tr.is-indent td:first-child { padding-left: 32px; }
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .dash-head { padding: 18px 0 16px; }
+  .hd__actions { width: 100%; }
+  .hd__actions .btn { flex: 1 1 auto; }
+  .hd__meta .sep { display: none; }
+  .dash-sticky .viewing { display: none; }
+  .dash-sticky .dash { padding-top: 8px; padding-bottom: 8px; }
+  .modal--xl .modal__foot .btn { flex: 1 1 auto; }
+  .su-cols { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel__body { padding: 16px; }
+  .card.card--flush > .card__body { padding: 16px; }
+  .party__verdict { flex-wrap: wrap; }
+  .party__verdict .chip { margin-left: 0; }
+  .kpi__def { min-height: 0; }
+  .mini-bars .lab { width: 92px; }
+  .chart--donut { height: 210px; }
+  .ladder { overflow: visible; }
+  .ladder__row--head { display: none; }
+  .ladder__row { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name amt" "pct pbl" "bar bar"; gap: 6px 16px; padding: 14px 0; }
+  .ladder__row > .ladder__name { grid-area: name; }
+  .ladder__row > .money[data-l="Amount"] { grid-area: amt; align-self: start; }
+  .ladder__row > [data-l="% of revenue"] { grid-area: pct; text-align: left; }
+  .ladder__row > .money--a { grid-area: pbl; }
+  .ladder__row > .ladder__bar { grid-area: bar; }
+  .ladder__row > [data-l="% of revenue"], .ladder__row > .money--a { font-size: 12px; line-height: 18px; }
+  .ladder__row > [data-l="Amount"]::before, .ladder__row > .money--a::before, .ladder__row > [data-l="% of revenue"]::before { display: none; }
+  .ladder__row > [data-l="% of revenue"]::after { content: " of revenue"; font: 400 12px/18px var(--font-sans); color: var(--ink-2); }
+  .ladder__row > .money--a { text-align: right; }
+  .ladder__row > .money--a::after { content: " per barrel (A)"; font: 400 12px/18px var(--font-sans); color: var(--ink-2); font-style: normal; }
+  .card__head .head-r { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .flow__cell .flow__val { font-size: 17px; line-height: 26px; }
+  .party .flow__cell .verdict-cell { font-size: 14px; line-height: 20px; }
+  .debt-box__big { font-size: 22px; }
+}
+</style>
+</head>
+<body data-page="cd-01">
+<a class="skip-link" href="#dash-main">Skip to the dashboard</a>
+
+<header class="dash-head" role="banner">
+  <div class="dash">
+    <div class="hd">
+      <div class="hd__title">
+        <div class="eyebrow">Verified business dashboard · Tivor</div>
+        <h1 id="co-name">Loading…</h1>
+        <p class="hd__sub" id="co-sub"></p>
+      </div>
+      <div class="hd__actions">
+        <button type="button" class="btn btn--primary btn--go" id="open-solution" aria-haspopup="dialog">Solution &amp; playbook</button>
+      </div>
+    </div>
+    <div class="hd__meta">
+      <span id="verified-chip"></span>
+      <div class="tags-legend" aria-label="Figure tags">
+        <span><span class="tag tag--v" aria-hidden="true">V</span> Verified to source control</span>
+        <span><span class="tag tag--d" aria-hidden="true">D</span> Derived by code from verified figures</span>
+        <span><span class="tag tag--a" aria-hidden="true">A</span> Assumption, caveat shown</span>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="tiny">Fact model <span class="id mono" id="fm-ver"></span> · as of <span class="mono" id="asof"></span></span>
+    </div>
+  </div>
+</header>
+
+<div class="dash-sticky" role="navigation" aria-label="Choose the period">
+  <div class="dash">
+    <div class="years" role="tablist" aria-label="Period" id="years"></div>
+    <div class="viewing" id="viewing"></div>
+  </div>
+</div>
+
+<main class="dash" id="dash-main" tabindex="-1" aria-label="Dashboard">
+  <noscript><div class="no-js">This dashboard needs JavaScript to draw its figures.</div></noscript>
+</main>
+
+<footer class="dash">
+  <div class="dash-footer" id="dash-footer"></div>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<div class="modal modal--wide modal--xl" id="solution-modal" role="dialog" aria-modal="true" aria-labelledby="sol-title">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div>
+        <div class="eyebrow" id="sol-eyebrow">Solution &amp; playbook</div>
+        <h2 class="modal__title" id="sol-title">Diagnosis and turnaround plan</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close the playbook">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+    <div class="modal__body sol" id="sol-body"></div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--secondary" data-dl="Playbook (DOCX)">Download DOCX</button>
+      <button type="button" class="btn btn--secondary" data-dl="Playbook (PDF)">Download PDF</button>
+      <button type="button" class="btn btn--primary" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var PG = window.PG, UI = window.PGUI;
+
+  /* ------------------------------------------------------------------ helpers */
+  var MINUS = '−';
+  var CP = PG.consolidatedPeriods;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var nf = function (n, dp) { dp = dp || 0; return Number(n).toLocaleString('en-IN', { minimumFractionDigits: dp, maximumFractionDigits: dp }).replace('-', MINUS); };
+  var absn = Math.abs;
+  var F = function (f, fmt) { return UI.fig(f, fmt || 'L'); };
+  var FN = function (f, fmt) { return UI.fig(f, fmt || 'L', { mark: true }); };
+  var sumv = function (a) { return a.reduce(function (s, x) { return s + (typeof x === 'number' ? x : x.v); }, 0); };
+  var dv = function (v, base, tag) { return { v: v, tag: tag || 'D', prov: base.prov }; };
+  var neg = function (f) { return { v: -absn(f.v), tag: f.tag, prov: f.prov }; };
+  var pc = function (n, d) { return d ? PG.pct(n, d) : '–'; };
+  var share = function (n, d) { return d ? Math.max(0, Math.min(100, absn(n) / absn(d) * 100)) : 0; };
+  var fmtBy = function (v, fmt) { return fmt === 'INR' ? PG.fmtINR(v) : fmt === 'Cr' ? PG.fmtCr(v) : PG.fmtL(v); };
+  var P = function (v, fmt, prov) {
+    return '<span class="num"' + (prov ? ' data-prov="' + esc(prov) + '" tabindex="0" role="button"' : '') + '>' + esc(fmtBy(v, fmt || 'L')) + '</span>';
+  };
+  var provLabel = function (id) {
+    var p = PG.prov && PG.prov[id];
+    if (!p) return id;
+    return p.file + (p.sheet ? ' › ' + p.sheet : '') + (p.cell ? ' › ' + p.cell : (p.voucher ? ' › ' + p.voucher : (p.page ? ' › page ' + p.page : '')));
+  };
+  var dir = function (v) { return v > 0 ? '▲ up' : v < 0 ? '▼ down' : '– flat'; };
+  var def = function (k, fb) { return (PG.kpiDefs && PG.kpiDefs[k]) || fb; };
+  var byKey = function (arr, key) { return (arr || []).filter(function (x) { return x.key === key; })[0]; };
+  /* keep a closing full stop or comma attached to the figure before it */
+  var wj = function (h) { return h.replace(/\+(₹)/g, '+\u2060$1').replace(/<\/span>([.,;:!?)])/g, '</span>⁠$1').replace(/(₹[\d,]+(?:\.\d+)?) (L|Cr)\b/g, '$1 $2'); };
+  var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+  var pk = function (key) { return key === 'CON' ? 'CONS' : key; };
+  var getData = function (key) { return key === 'CON' ? PG.consolidated() : PG.fy[key]; };
+  var pLabel = function (key) { return key === 'CON' ? 'FY24 to FY26 (3 full years)' : ((PG.fy[key] && PG.fy[key].label) || key); };
+  var pShort = function (key) { return (PG.fy[key] && PG.fy[key].short) || key; };
+  var cnt = function (f) { return nf(f.v, f.v % 1 ? 2 : 0); };
+  var tagInv = function (t) { t = String(t || '').toLowerCase(); return t ? '<span class="tag-inv tag-inv--' + t + '" aria-label="' + t.toUpperCase() + '">' + t.toUpperCase() + '</span>' : ''; };
+
+  /* One place for everything derived from a period, all through the PG helpers. */
+  function calc(key) {
+    var d = getData(key), k = pk(key), L = PG.ladder(k), rn = PG.relatedNet(k), ln = PG.loansNet(k), rvc = PG.revenueVsCash(k);
+    var rev = d.revenue;
+    return {
+      d: d, key: key, k: k, L: L, rn: rn, ln: ln, rvc: rvc, rev: rev.v,
+      contribution: L.contribution, operating: L.operating, afterInterest: L.afterInterest,
+      barrels: PG.barrels(k),
+      fig: { contribution: dv(L.contribution, rev), operating: dv(L.operating, rev), afterInterest: dv(L.afterInterest, rev) },
+      landed: rvc.tradeReceipts, notLanded: rvc.gap
+    };
+  }
+
+  /* ------------------------------------------------------------------ section frame */
+  function sec(n, id, title, sub, body) {
+    return '<section class="dash-section" id="' + id + '" aria-labelledby="' + id + '-h">' +
+      '<div class="dash-section__head"><span class="dash-section__num">§' + n + '</span><div><h2 id="' + id + '-h">' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>' + body + '</section>';
+  }
+  var card = function (title, sub, body, right, cls) {
+    return '<div class="card card--flush' + (cls ? ' ' + cls : '') + '"><div class="card__head"><div><h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (right ? '<div class="head-r">' + right + '</div>' : '') + '</div>' + body + '</div>';
+  };
+  var tableWrap = function (html, label) { return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(label) + '">' + html + '</div>'; };
+  var shareCell = function (v, d) { var p = share(v, d); return '<div class="bar-cell share-bar"><div class="bar"><i style="--w:' + p.toFixed(1) + '%"></i></div><span class="pct">' + pc(v, d) + '</span></div>'; };
+  var tiesChip = function (ok, yes, no) { return ok ? UI.chip('pass', yes) : UI.chip('fail', no); };
+
+  /* ------------------------------------------------------------------ §1 flow */
+  function s1(c) {
+    var d = c.d, key = c.key;
+    var ok = absn(d.opening.v + d.moneyIn.v - d.moneyOut.v - d.closing.v) < 1;
+    var idx = PG.periods.indexOf(key), prev = idx > 0 ? PG.fy[PG.periods[idx - 1]] : null;
+    var openSub = key === 'CON' ? 'Opening of ' + pShort(CP[0]) + ', the first balance in the supplied books' :
+      (prev && absn(prev.closing.v - d.opening.v) < 1) ? 'Carried forward from ' + pShort(PG.periods[idx - 1]) + ' closing' :
+      (idx === 0 ? 'First balance in the supplied books' : 'As printed in the bank book');
+    var side = d.closeSide ? ' (' + d.closeSide + ')' : '';
+    var cells =
+      '<div class="flow__cell"><div class="label"><span>Money in</span></div><div class="flow__val">' + F(d.moneyIn, 'Cr') + '</div><div class="flow__sub">Every credit in the bank book. Gross, so it includes loan draws and transfers.</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Money out</span></div><div class="flow__val">' + F(d.moneyOut, 'Cr') + '</div><div class="flow__sub">Every debit in the bank book. Gross cash out, not operating spend.</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Opening balance</span></div><div class="flow__val">' + F(d.opening, 'INR') + '</div><div class="flow__sub">' + esc(openSub) + '</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Closing balance' + esc(side) + '</span></div><div class="flow__val">' + F(d.closing, 'INR') + '</div><div class="flow__sub">Balance as printed at the end of the period.</div></div>';
+    var eq = '<div class="flow__eq" role="group" aria-label="Closing balance equation">' +
+      '<span class="term"><span class="k">Opening</span>' + P(d.opening.v, 'INR', d.opening.prov) + '</span><span class="op">+</span>' +
+      '<span class="term"><span class="k">Money in</span>' + P(d.moneyIn.v, 'INR', d.moneyIn.prov) + '</span><span class="op">' + MINUS + '</span>' +
+      '<span class="term"><span class="k">Money out</span>' + P(d.moneyOut.v, 'INR', d.moneyOut.prov) + '</span><span class="op">=</span>' +
+      '<span class="term"><span class="k">Closing</span>' + P(d.closing.v, 'INR', d.closing.prov) + (d.closeSide ? ' <span class="small muted">' + esc(d.closeSide) + '</span>' : '') + '</span>' +
+      tiesChip(ok, 'Ties to printed closing', 'Does not tie to printed closing') + '</div>';
+    return sec(1, 's1', 'Bank money movement', 'What went into and out of the bank account in ' + esc(pLabel(key)) + ', and how the closing balance follows from the opening one.',
+      '<div class="flow"><div class="flow__cells">' + cells + '</div>' + eq + '</div>');
+  }
+
+  /* ------------------------------------------------------------------ §2 split by purpose */
+  function splitCard(title, sub, total, rows, totalLabel) {
+    var body = '<table class="table"><thead><tr><th>Purpose</th><th class="num">Amount</th><th>Share of total</th></tr></thead><tbody>' +
+      rows.map(function (x) { return '<tr><td>' + esc(x.label) + '</td><td class="num">' + F(x.amt) + '</td><td>' + shareCell(x.amt.v, total.v) + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td>' + totalLabel + '</td><td class="num">' + F(total) + '</td><td class="num">100.0%</td></tr></tfoot></table>';
+    return card(title, sub, tableWrap(body, title), tiesChip(absn(sumv(rows.map(function (r) { return r.amt; })) - total.v) < 1, 'Splits add up', 'Splits do not add up'));
+  }
+  function s2(c) {
+    var d = c.d, bp = d.byPurpose;
+    return sec(2, 's2', 'Money in and out, by purpose', 'The same totals as §1, split by why the money moved. Each split adds up to the total above it.',
+      '<div class="grid"><div class="col-6">' + splitCard('Money in, by purpose', 'Where the credits came from', d.moneyIn, bp.in, 'Total money in') + '</div>' +
+      '<div class="col-6">' + splitCard('Money out, by purpose', 'Where the debits went. Loans and financing include interest.', d.moneyOut, bp.out, 'Total money out') + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §3 related party */
+  function s3(c) {
+    var d = c.d, r = d.related, net = c.rn.net, funded = net > 0, flat = net === 0;
+    var netFig = dv(net, r.received);
+    var word = flat ? 'Balanced' : (funded ? 'Funded by sister company' : 'Surplus sent to sister company');
+    var glyph = flat ? '–' : funded ? '▼' : '▲';
+    var cells =
+      '<div class="flow__cell"><div class="label"><span>Paid to ' + esc(r.name) + '</span></div><div class="flow__val">' + F(r.paid) + '</div><div class="flow__sub">Money out, to the sister company.</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Received from it</span></div><div class="flow__val">' + F(r.received) + '</div><div class="flow__sub">Money in, from the sister company.</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Net (received − paid)</span></div><div class="flow__val">' + FN(netFig) + '</div><div class="flow__sub">' + (flat ? 'Flows cancel out.' : funded ? 'More came in than went out.' : 'More went out than came in.') + '</div></div>' +
+      '<div class="flow__cell"><div class="label"><span>Rule applied</span></div><div class="verdict-cell"><span>' + (flat ? 'Received = paid' : funded ? 'Received &gt; paid' : 'Received &lt; paid') + '</span></div><div class="flow__sub">' + (flat ? 'No net funding either way.' : funded ? 'The sister company funded the business.' : 'Surplus was sent to the sister company.') + '</div></div>';
+    return sec(3, 's3', 'Related party: sister company', 'Money moving between the business and ' + esc(r.name) + '. Related-party money is kept out of trade figures.',
+      '<div class="party"><div class="flow__cells">' + cells + '</div>' +
+      '<div class="party__verdict"><span class="g" aria-hidden="true">' + glyph + '</span><span>' + word + '</span>' +
+      '<span class="chip chip--label">Owner’s rule · client-defined · fork F-02</span></div>' +
+      '<div class="party__rule"><b>Owner’s rule (client-defined, fork F-02):</b> if the money received from the sister company is <b>more</b> than the money paid to it, the sister company funded the business. If it is <b>less</b>, surplus was sent across. This is the client’s own reading of the flows, not an accounting classification.</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §4 loans, revenue vs cash, sources & uses */
+  function s4(c) {
+    var d = c.d, loans = d.loans || [], ln = c.ln;
+    var base = (loans[0] && loans[0].drawn) || d.moneyIn;
+    var inL = byKey(d.inSplit, 'loans'), outL = byKey(d.outSplit, 'loans');
+    var tiesIn = inL ? absn(ln.drawn - inL.amt.v) < 1 : true, tiesOut = outL ? absn(ln.repaid - outL.amt.v) < 1 : true;
+    var maxv = Math.max.apply(null, [1].concat(loans.map(function (l) { return Math.max(l.drawn.v, l.repaid.v); })));
+    var rows = loans.map(function (l) {
+      var n = l.drawn.v - l.repaid.v;
+      return '<tr><td>' + esc(l.facility) + '</td><td class="num">' + F(l.drawn) + '</td><td class="num">' + F(l.repaid) + '</td>' +
+        '<td class="num">' + FN(dv(n, l.drawn)) + '<span class="sub">' + dir(n) + '</span></td>' +
+        '<td class="dbar-col"><div class="dbar" role="img" aria-label="' + esc(l.facility) + ': repaid ' + esc(PG.fmtL(l.repaid.v)) + ', drawn ' + esc(PG.fmtL(l.drawn.v)) + '">' +
+        '<div class="dbar__l"><i style="--w:' + share(l.repaid.v, maxv).toFixed(1) + '%"></i></div><div class="dbar__axis"></div><div class="dbar__r"><i style="--w:' + share(l.drawn.v, maxv).toFixed(1) + '%"></i></div></div></td></tr>';
+    }).join('');
+    var loansTable = '<table class="table"><thead><tr><th>Facility</th><th class="num">Drawn (money in)</th><th class="num">Repaid (money out)</th><th class="num">Net drawn − repaid</th>' +
+      '<th class="c dbar-col">◀ Repaid (hatched) &nbsp;|&nbsp; Drawn (solid) ▶</th></tr></thead><tbody>' + rows + '</tbody>' +
+      '<tfoot><tr><td>All facilities</td><td class="num">' + F(dv(ln.drawn, base)) + '</td><td class="num">' + F(dv(ln.repaid, base)) + '</td><td class="num">' + FN(dv(ln.net, base)) + '<span class="sub">' + dir(ln.net) + '</span></td><td></td></tr></tfoot></table>';
+    var up = ln.net > 0, flat = ln.net === 0;
+    var box = '<div class="card__body"><div class="debt-box"><div class="debt-box__top"><div><div class="label">Net drawn − repaid in this period</div>' +
+      '<div class="debt-box__big"><span class="g" aria-hidden="true">' + (up ? '▲' : flat ? '–' : '▼') + '</span><span class="w">' + (up ? 'Debt up' : flat ? 'Debt flat' : 'Debt down') + '</span><span class="t-num-l">' + FN(dv(ln.net, base)) + '</span></div></div>' +
+      '<div><div class="label">Balance at period end</div><div class="debt-box__big"><span class="t-num-l">Unknown</span></div></div></div>' +
+      '<p class="debt-box__def"><b>Outstanding balance: unknown.</b> ' + esc(def('loansNet', 'Net drawn − repaid in the period. NOT the outstanding balance.')) + ' The balance before the first supplied year is not in the books, so none is shown or implied.</p></div></div>';
+    var loanCard = card('Loans by facility', 'Drawn against repaid, per facility. Repaid runs left (hatched), drawn runs right (solid).', tableWrap(loansTable, 'Loans by facility') + box,
+      tiesChip(tiesIn && tiesOut, 'Ties to money in / out', 'Does not tie to money in / out'));
+
+    /* revenue against cash */
+    var trade = byKey(d.inSplit, 'trade'), tb = d.tradeBreakdown, rvc = c.rvc;
+    var gap = rvc.gap, gapFig = dv(gap, d.revenue);
+    var fact = (PG.facts || []).filter(function (f) { return f.id === 'FF-01'; })[0] || (PG.facts || []).filter(function (f) { return /packing|proceeds/i.test(f.text); })[0];
+    var rows2 = '<tr><td>Revenue invoiced</td><td class="num">' + F(d.revenue) + '</td></tr>' +
+      (tb ? '<tr class="is-indent"><td>Customer receipts landed</td><td class="num">' + F(tb.customers) + '</td></tr>' +
+        '<tr class="is-indent"><td>GST refunds and duty drawback <span class="sub">Other income, shown apart (fork F-12)</span></td><td class="num">' + F(tb.govt) + '</td></tr>' : '') +
+      '<tr><td>Trade cash landed in this bank account</td><td class="num">' + F(trade.amt) + '</td></tr>' +
+      '<tr><td><b>' + (gap >= 0 ? 'Invoiced but not landed as trade cash in the period' : 'Trade cash landed above invoiced (earlier invoices paid)') + '</b></td><td class="num">' + F(gapFig) + '<span class="sub">' + pc(100 - rvc.pctReceived, 100) + ' of revenue</span></td></tr>';
+    var rvcBody = '<div class="card__body"><table class="table table--dense"><tbody>' + rows2 + '</tbody></table>' +
+      '<div class="mini-bars" aria-hidden="true"><div class="row"><span class="lab">Invoiced</span><div class="bar"><i style="--w:100%"></i></div></div>' +
+      '<div class="row"><span class="lab">Landed as cash</span><div class="bar bar--hatch"><i style="--w:' + share(rvc.tradeReceipts, Math.max(c.rev, rvc.tradeReceipts)).toFixed(1) + '%"></i></div></div></div>' +
+      '<div class="note note--dashed"><b>Revenue is what was invoiced, not what was collected.</b> ' +
+      (fact ? '<span class="note-inline"><span class="chip chip--sm chip--label">' + esc(fact.id) + ' · ' + esc(fact.source) + '</span></span> ' + esc(fact.text) : 'Export proceeds can reach the account through the packing-credit route, and timing crosses period ends, so the two will differ.') + '</div></div>';
+    var rvcCard = card('Revenue against cash received', 'Invoiced revenue set beside trade cash that reached the bank', rvcBody);
+
+    /* sources & uses */
+    var su = d.sourcesUses, suCard = '';
+    if (su && su.sources && su.uses) {
+      var sT = sumv(su.sources.map(function (x) { return x.amt; })), uT = sumv(su.uses.map(function (x) { return x.amt; }));
+      var mk = function (arr, tot, lab) {
+        return '<div><h4>' + lab + '</h4><table class="table table--dense"><tbody>' +
+          arr.map(function (x) { return '<tr><td>' + esc(x.label) + '</td><td class="num">' + F(x.amt) + '</td></tr>'; }).join('') +
+          '</tbody><tfoot><tr><td>Total ' + lab.toLowerCase() + '</td><td class="num">' + F(dv(tot, arr[0].amt)) + '</td></tr></tfoot></table></div>';
+      };
+      suCard = card('Sources and uses of cash', 'Where the money to repay loans and pay suppliers came from',
+        '<div class="card__body"><div class="su-cols">' + mk(su.sources, sT, 'Sources') + mk(su.uses, uT, 'Uses') + '</div></div>',
+        tiesChip(absn(sT - uT) < 1, 'Sources = uses', 'Sources ≠ uses'));
+    }
+    return sec(4, 's4', 'Loans, revenue against cash, sources and uses', 'Borrowing is shown as net drawn − repaid within the period. It is never shown as a balance.',
+      '<div class="pane-gap">' + loanCard + '<div class="grid"><div class="' + (suCard ? 'col-5' : 'col-12') + '">' + rvcCard + '</div>' + (suCard ? '<div class="col-7">' + suCard + '</div>' : '') + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §5 KPIs */
+  function noteIndex(d, re) { var n = (d.notes || []).map(function (t, i) { return re.test(t) ? i + 1 : 0; }).filter(Boolean); return n[0] || 0; }
+  function s5(c) {
+    var d = c.d, rev = c.rev;
+    var invoices = d.invoiceCount != null ? d.invoiceCount : (d.customers || []).reduce(function (s, x) { return s + (+x.invoices || 0); }, 0);
+    var perBbl = PG.perBarrel(c.k, rev);
+    var perBblFig = { v: perBbl, tag: 'A', prov: d.barrelsPerContainer.prov };
+    var noteN = noteIndex(d, /barrel/i) || noteIndex(d, /estimate/i) || 2;
+    var srcOf = function (f) { return '<span class="kpi__src">Source: <a data-prov="' + esc(f.prov) + '" tabindex="0" role="button">' + esc(provLabel(f.prov)) + '</a></span>'; };
+    var loss = c.afterInterest < 0;
+    var tiles = [
+      '<div class="kpi"><div class="kpi__head"><span class="kpi__label">Revenue (invoiced)</span></div><div class="kpi__value">' + F(d.revenue) + '</div>' +
+        '<div class="kpi__delta">' + nf(invoices) + ' invoices · ' + nf((d.customers || []).length) + ' customers</div>' +
+        '<div class="kpi__def">' + esc(def('revenue', 'Value of invoices raised in the period. Not cash collected.')) + '</div>' + srcOf(d.revenue) + '</div>',
+      '<div class="kpi"><div class="kpi__head"><span class="kpi__label">Operating spend</span></div><div class="kpi__value">' + F(d.operatingSpend) + '</div>' +
+        '<div class="kpi__delta"><b>' + pc(d.operatingSpend.v, rev) + '</b> of revenue</div>' +
+        '<div class="kpi__def">' + esc(def('operatingSpend', 'Bank payments for running the business. Excludes loan repayments, related-party transfers and interest.')) + '</div>' + srcOf(d.operatingSpend) + '</div>',
+      '<div class="kpi' + (loss ? ' kpi--risk' : '') + '"><div class="kpi__head"><span class="kpi__label">After-interest result</span></div><div class="kpi__value">' + FN(c.fig.afterInterest) + '</div>' +
+        '<div class="kpi__delta"><b>' + (loss ? '▼ Loss' : c.afterInterest > 0 ? '▲ Surplus' : '– Break-even') + '</b> · ' + pc(c.afterInterest, rev) + ' of revenue</div>' +
+        '<div class="kpi__def">' + esc(def('afterInterest', 'Revenue less operating spend less interest paid.')) + '</div>' + srcOf(d.interest) + '</div>',
+      '<div class="kpi"><div class="kpi__head"><span class="kpi__label">Containers shipped</span></div><div class="kpi__value"><span class="num" data-prov="' + esc(d.containers.prov) + '" tabindex="0" role="button">' + cnt(d.containers) + '</span> ' + UI.tag(d.containers.tag) + '</div>' +
+        '<div class="kpi__delta"><b>' + nf(c.barrels) + '</b> barrels at ' + nf(d.barrelsPerContainer.v) + ' per container</div>' +
+        '<div class="kpi__delta tiny">' + nf(invoices - (d.fclBlank || 0)) + ' of ' + nf(invoices) + ' invoices carry an FCL count' + (d.fclBlank ? '; ' + nf(d.fclBlank) + ' read from description text (fork F-05)' : '') + '</div>' +
+        '<div class="kpi__def">' + esc(def('containers', 'Full container loads (FCL) on invoices in the period.')) + '</div>' + srcOf(d.containers) + '</div>',
+      '<div class="kpi kpi--assume"><div class="kpi__head"><span class="kpi__label">Revenue per barrel</span></div><div class="kpi__value">' + F(perBblFig, 'INR') + '</div>' +
+        '<div class="kpi__delta">' + P(d.containers.v ? rev / d.containers.v : 0, 'L', d.revenue.prov) + ' per container</div>' +
+        '<div class="kpi__def">' + esc(def('revPerBarrel', 'Revenue divided by barrels. Barrels = containers × an assumed count per container.')) + '</div>' +
+        '<div class="kpi__caveat">Caveat: assumes ' + nf(d.barrelsPerContainer.v) + ' barrels per container (<a href="#note-' + noteN + '">note ' + noteN + '</a>)</div>' + srcOf(d.barrelsPerContainer) + '</div>'
+    ];
+    return sec(5, 's5', 'Key figures', 'Each tile prints its definition. The dashed tile depends on an assumption and says so.', '<div class="grid--5 grid">' + tiles.join('') + '</div>');
+  }
+
+  /* ------------------------------------------------------------------ §6 margin ladder */
+  function s6(c) {
+    var d = c.d, rev = c.rev, bbl = c.barrels;
+    var rows = [
+      { n: 'Revenue', s: 'Invoiced', v: rev, f: d.revenue },
+      { n: 'Contribution', s: 'After raw material, packing and freight', v: c.contribution, f: c.fig.contribution },
+      { n: 'Operating margin', s: 'After labour and all other running costs', v: c.operating, f: c.fig.operating },
+      { n: 'After-interest result', s: 'After interest on borrowing', v: c.afterInterest, f: c.fig.afterInterest }
+    ];
+    var html = '<div class="ladder" role="table" aria-label="Margin ladder">' +
+      '<div class="ladder__row ladder__row--head" role="row"><div role="columnheader">Level</div><div class="right" role="columnheader">Amount</div><div class="right" role="columnheader">% of revenue</div><div class="right" role="columnheader">Per barrel ' + UI.tag('A') + '</div><div role="columnheader">To scale</div></div>' +
+      rows.map(function (r) {
+        var isNeg = r.v < 0, w = Math.max(share(r.v, rev), r.v === 0 ? 0 : 1.2);
+        var per = bbl ? { v: PG.perBarrel(c.k, r.v), tag: 'A', prov: d.barrelsPerContainer.prov } : null;
+        return '<div class="ladder__row" role="row"><div class="ladder__name" role="cell">' + r.n + '<small>' + r.s + '</small></div>' +
+          '<div class="money" role="cell" data-l="Amount">' + FN(r.f) + '</div>' +
+          '<div class="right num" role="cell" data-l="% of revenue">' + pc(r.v, rev) + '</div>' +
+          '<div class="money money--a" role="cell" data-l="Per barrel (assumption)">' + (per ? FN(per, 'INR') : '–') + '</div>' +
+          '<div class="ladder__bar' + (isNeg ? ' is-neg' : '') + '" role="cell" aria-label="' + (isNeg ? 'Negative, ' : '') + pc(absn(r.v), rev) + ' of revenue"><i style="--w:' + w.toFixed(1) + '%"></i></div></div>';
+      }).join('') + '</div>';
+    var foot = '<p class="tiny mt-3">Contribution = revenue − raw material − packing − freight. Operating margin = contribution − labour − other operating cost. After-interest result = operating margin − interest. Per-barrel figures use ' + nf(bbl) + ' barrels (' + cnt(d.containers) + ' containers × ' + nf(d.barrelsPerContainer.v) + ' assumed), so that column is an assumption (A). Negative results are hatched and marked ▼.</p>';
+    return sec(6, 's6', 'Margin ladder', 'From invoiced revenue down to the after-interest result.', '<div class="card"><div class="card__body">' + html + foot + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §7 charts */
+  function s7(c) {
+    var d = c.d, con = c.key === 'CON';
+    var monthlyTitle = con ? 'Yearly revenue against operating spend' : 'Monthly revenue against operating spend';
+    var monthlySub = con
+      ? 'Solid bars: revenue invoiced in each full year. Outlined bars: operating spend paid from the bank in each full year, which excludes loan repayments, sister-company transfers and interest. Unit: ₹ Lakh.'
+      : 'Solid bars: revenue invoiced in the month. Outlined bars: operating spend paid from the bank in the month, which excludes loan repayments, sister-company transfers and interest. Unit: ₹ Lakh.';
+    var left = '<div class="chart-card chart-card--tall"><div class="chart-card__head"><h3 class="chart-card__title">' + monthlyTitle + '</h3></div>' +
+      '<p class="chart-card__sub">' + monthlySub + '</p>' +
+      '<div class="legend"><span><i class="sw sw--solid"></i>Revenue invoiced (₹ Lakh)</span><span><i class="sw sw--outline"></i>Operating spend paid (₹ Lakh)</span></div>' +
+      '<div class="chart chart--lg"><canvas id="ch-month"></canvas></div>' +
+      '<div class="chart-note">The table in §11 lists every value plotted here.' + (d.partial ? ' Months after the data ends are blank because this is a partial year.' : '') + '</div></div>';
+    var right = '<div class="chart-card chart-card--tall"><div class="chart-card__head"><h3 class="chart-card__title">Where operating spend went</h3></div>' +
+      '<p class="chart-card__sub">Operating spend by category, largest first. The largest category has the boldest shade, and shades fade with rank. Percentages are shares of operating spend. Full list in §9.</p>' +
+      '<div class="chart chart--donut"><canvas id="ch-cat"></canvas></div>' +
+      '<div class="table-wrap mt-3" style="border:0;border-radius:0"><table class="table table--dense cat-list" id="cat-list"></table></div><details class="chart-alt" id="cat-rest"></details></div>';
+    return sec(7, 's7', 'Revenue against spend, and the spending mix', 'Both charts have a table underneath that carries the same numbers.',
+      '<div class="grid"><div class="col-7">' + left + '</div><div class="col-5">' + right + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §8 customers + payments */
+  function s8(c) {
+    var d = c.d, rev = c.rev, cc = PG.concentration(c.k);
+    var cust = (d.customers || []).slice().sort(function (a, b) { return b.amt.v - a.amt.v; });
+    var tot = sumv(cust.map(function (x) { return x.amt; }));
+    var ct = '<table class="table"><thead><tr><th>Customer</th><th class="num">Invoices</th><th class="num">Revenue</th><th>Share</th></tr></thead><tbody>' +
+      cust.map(function (x) { return '<tr><td>' + esc(x.name) + (x.country ? '<span class="sub">' + esc(x.country) + '</span>' : '') + '</td><td class="num">' + nf(x.invoices) + '</td><td class="num">' + F(x.amt) + '</td><td>' + shareCell(x.amt.v, rev) + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td>Total</td><td class="num">' + nf(cust.reduce(function (s, x) { return s + (+x.invoices || 0); }, 0)) + '</td><td class="num">' + F(dv(tot, d.revenue)) + '</td><td class="num">' + pc(tot, rev) + '</td></tr></tfoot></table>';
+    var custCard = card('Top customers', 'By revenue invoiced, largest first', tableWrap(ct, 'Top customers') +
+      '<div class="tot-line"><span><b>Largest customer</b> ' + PG.pct(cc.top1Share, 100) + '</span><span><b>Top-3 share</b> ' + PG.pct(cc.top3Share, 100) + '</span><span><b>HHI</b> ' + nf(cc.hhi) + ' <span class="muted">(0 to 10,000; higher means more concentrated)</span></span></div>' +
+      '<div class="card__body"><div class="note"><b>Revenue is invoiced, not cash.</b> A customer’s share here says who was billed, not who has paid.</div></div>',
+      tiesChip(absn(tot - rev) < 1, 'Ties to revenue', 'Does not tie to revenue'));
+    var pay = (d.payments || []).slice().sort(function (a, b) { return b.amt.v - a.amt.v; }).slice(0, 10);
+    var pt = pay.length ? '<table class="table"><thead><tr><th>Payee</th><th>Voucher</th><th class="num">Amount</th></tr></thead><tbody>' +
+      pay.map(function (x) { return '<tr><td>' + esc(x.payee) + '<span class="sub">' + esc(x.category) + ' · ' + esc(PG.fmtDate(x.date)) + (x.period ? ' · ' + esc(pShort(x.period)) : '') + '</span></td><td class="id">' + esc(x.voucher) + '</td><td class="num">' + F(x.amt) + '</td></tr>'; }).join('') + '</tbody></table>' :
+      '<div class="empty empty--sm"><div class="empty__title">No payments listed</div></div>';
+    var payCard = card('Biggest payments out', 'Ten largest single payments in the period, with voucher numbers', tableWrap(pt, 'Biggest payments'), '');
+    return sec(8, 's8', 'Customers and biggest payments', 'Who the revenue came from, and where the largest single payments went.',
+      '<div class="grid"><div class="col-6">' + custCard + '</div><div class="col-6">' + payCard + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §9 categories + bank debits */
+  function s9(c) {
+    var d = c.d;
+    var cats = (d.categories || []).slice().sort(function (a, b) { return b.amt.v - a.amt.v; });
+    var opT = d.operatingSpend, sumC = sumv(cats.map(function (x) { return x.amt; }));
+    var t1 = '<table class="table"><thead><tr><th>Category</th><th class="num">Amount</th><th>Share of operating spend</th></tr></thead><tbody>' +
+      cats.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td class="num">' + F(x.amt) + '</td><td>' + shareCell(x.amt.v, opT.v) + '</td></tr>'; }).join('') +
+      '</tbody><tfoot><tr><td>Operating spend</td><td class="num">' + F(opT) + '</td><td class="num">100.0%</td></tr></tfoot></table>';
+    var c1 = card('Operating spend, every category', 'Adds up to operating spend. No unreconciled line.', tableWrap(t1, 'Operating categories'),
+      tiesChip(absn(sumC - opT.v) < 1, 'Ties to operating spend', 'Does not tie to operating spend'));
+
+    var bd = PG.bankDebits(c.k), op = bd.rows.filter(function (r) { return r.group === 'operating'; }), other = bd.rows.filter(function (r) { return r.group !== 'operating'; });
+    var line = function (r) { return '<tr><td>' + esc(r.label) + '</td><td class="num">' + F(r.amt) + '</td><td>' + shareCell(r.amt.v, d.moneyOut.v) + '</td></tr>'; };
+    var t2 = '<table class="table"><thead><tr><th>Debit</th><th class="num">Amount</th><th>Share of money out</th></tr></thead><tbody>' +
+      '<tr class="group"><td colspan="3">Operating spend, by category</td></tr>' + op.map(line).join('') +
+      '<tr class="group"><td colspan="3">Not operating spend</td></tr>' + other.map(line).join('') +
+      '</tbody><tfoot><tr><td>Money out</td><td class="num">' + F(d.moneyOut) + '</td><td class="num">100.0%</td></tr></tfoot></table>';
+    var c2 = card('All bank debits', 'Every debit in the bank book, so it ties to money out in §1', tableWrap(t2, 'All bank debits'),
+      tiesChip(absn(bd.total - d.moneyOut.v) < 1, 'Ties to money out', 'Does not tie to money out'));
+    return sec(9, 's9', 'Every category', 'Two lists that each add up to their total. Nothing is left as “unreconciled”, and no balancing line is ever added.',
+      '<div class="grid"><div class="col-6">' + c1 + '</div><div class="col-6">' + c2 + '</div></div>');
+  }
+
+  /* ------------------------------------------------------------------ §10 named individuals */
+  function s10(c) {
+    var d = c.d, ind = (d.individuals || []).slice().sort(function (a, b) { return b.amt.v - a.amt.v; });
+    var unk = ind.filter(function (x) { return x.fork; }), ok = ind.filter(function (x) { return !x.fork; });
+    var cat = (d.categories || []).filter(function (x) { return x.key === 'individuals'; })[0];
+    var sU = sumv(unk.map(function (x) { return x.amt; })), sO = sumv(ok.map(function (x) { return x.amt; }));
+    var base = ind[0] ? ind[0].amt : d.operatingSpend;
+    var rows = ind.map(function (x) {
+      return '<tr><td>' + esc(x.name) + '<span class="sub">Ledger ' + esc(x.ledger) + '</span></td>' +
+        '<td>' + (x.purpose ? esc(x.purpose) + '<span class="sub">' + esc(x.category || '') + '</span>' : '<span class="chip chip--input">Purpose unknown · fork ' + esc(x.fork) + '</span>') + '</td>' +
+        '<td class="num">' + nf(x.vouchers) + '</td><td class="num">' + F(x.amt) + '</td></tr>';
+    }).join('');
+    var tbl = '<table class="table"><thead><tr><th>Named person</th><th>Purpose</th><th class="num">Vouchers</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody><tfoot>' +
+      '<tr><td colspan="3">Purpose unknown (held apart until fork F-09 is answered)</td><td class="num">' + F(dv(sU, base)) + '</td></tr>' +
+      '<tr><td colspan="3">Purpose confirmed by the owner</td><td class="num">' + F(dv(sO, base)) + '</td></tr></tfoot></table>';
+    var body = ind.length ? tableWrap(tbl, 'Payments to named individuals') +
+      '<div class="card__body"><div class="note note--dashed"><b>Purpose is not recorded in the ledger.</b> The books hold a name and no expense type. Where the owner has explained a payment it is cited. Otherwise the question goes to fork F-09 and the payment stays unexplained here. It is never guessed.</div></div>' :
+      '<div class="card__body"><div class="empty empty--sm"><div class="empty__glyph" aria-hidden="true">–</div><div class="empty__title">No payments to named individuals in this period</div></div></div>';
+    var right = cat ? tiesChip(absn(sU - cat.amt.v) < 1, 'Unknown-purpose total ties to its category', 'Does not tie to its category') : '';
+    return sec(10, 's10', 'Payments to named individuals', 'Ledger names, with the purpose shown or asked for.', card('Named individuals', 'Payments where the ledger names a person', body, right));
+  }
+
+  /* ------------------------------------------------------------------ §11 month-wise / year-wise */
+  function s11(c) {
+    var d = c.d, key = c.key, con = key === 'CON', rows = [], totRev = d.revenue, totOp = d.operatingSpend;
+    if (con) {
+      rows = CP.map(function (p) { var x = PG.fy[p]; return { l: pShort(p), r: x.revenue.v, o: x.operatingSpend.v, rp: x.revenue.prov, op: x.operatingSpend.prov }; });
+    } else {
+      var mt = PG.monthTable(c.k);
+      rows = mt.rows.map(function (r) { return { l: r.month, r: r.revenue, o: r.spend, rp: d.revenue.prov, op: d.operatingSpend.prov, future: r.future }; });
+    }
+    var maxN = Math.max.apply(null, [1].concat(rows.filter(function (r) { return !r.future; }).map(function (r) { return absn(r.r - r.o); })));
+    var sumR = rows.reduce(function (s, r) { return s + (r.future ? 0 : r.r); }, 0), sumO = rows.reduce(function (s, r) { return s + (r.future ? 0 : r.o); }, 0);
+    var netFmt = function (n, prov) {
+      return '<span class="' + (n < 0 ? 'neg-mark ' : '') + 'num" style="' + (n < 0 ? 'font-weight:700' : '') + '" data-prov="' + esc(prov) + '" tabindex="0" role="button">' + esc(PG.fmtL(n)) + '</span>';
+    };
+    var futures = rows.filter(function (r) { return r.future; }), seenFuture = false;
+    var trs = rows.map(function (r) {
+      if (r.future) {
+        if (seenFuture) return '';
+        seenFuture = true;
+        var span = futures.length > 1 ? futures[0].l + ' to ' + futures[futures.length - 1].l : futures[0].l;
+        return '<tr><td>' + span + '</td><td class="num muted">\u2013</td><td class="num muted">\u2013</td><td class="num muted">\u2013</td><td class="dbar-col"><span class="tiny">Not in the books yet</span></td></tr>';
+      }
+      var n = r.r - r.o, w = share(n, maxN).toFixed(1);
+      return '<tr><td>' + r.l + '</td><td class="num">' + P(r.r, 'L', r.rp) + '</td><td class="num">' + P(r.o, 'L', r.op) + '</td><td class="num">' + netFmt(n, r.rp) + '</td>' +
+        '<td class="dbar-col"><div class="dbar" role="img" aria-label="' + esc(r.l) + ' operating net ' + esc(PG.fmtL(n)) + '"><div class="dbar__l">' + (n < 0 ? '<i style="--w:' + w + '%"></i>' : '') + '</div><div class="dbar__axis"></div><div class="dbar__r">' + (n > 0 ? '<i style="--w:' + w + '%"></i>' : '') + '</div></div></td></tr>';
+    }).join('');
+    var totNet = dv(totRev.v - totOp.v, totRev);
+    var ok = absn(sumR - totRev.v) < 1 && absn(sumO - totOp.v) < 1;
+    var tbl = '<table class="table"><thead><tr><th>' + (con ? 'Year' : 'Month') + '</th><th class="num">Revenue (invoiced)</th><th class="num">Operating spend</th><th class="num">Operating net</th><th class="c dbar-col">◀ Net negative ▼ (hatched) | Net positive ▲ (solid) ▶</th></tr></thead><tbody>' + trs + '</tbody>' +
+      '<tfoot><tr><td>Total</td><td class="num">' + F(totRev) + '</td><td class="num">' + F(totOp) + '</td><td class="num">' + FN(totNet) + '</td><td></td></tr></tfoot></table>';
+    return sec(11, 's11', con ? 'Year-wise detail' : 'Month-wise detail', 'Revenue is invoiced. Operating spend is paid from the bank and excludes loans, sister-company transfers and interest. Operating net = revenue − operating spend.',
+      card(con ? 'Years, side by side' : (d.partial ? 'Months so far, from April' : 'Months, April to March'), 'The data behind the chart in §7', tableWrap(tbl, con ? 'Year-wise detail' : 'Month-wise detail'), tiesChip(ok, 'Rows add up to total', 'Rows do not add up to total')));
+  }
+
+  /* ------------------------------------------------------------------ §12 solution panel (page) and playbook (modal) */
+  function keyFigs(S) {
+    var f = S.figs, items = [
+      ['Contribution, FY26', f.contribution], ['Operating margin, FY26', f.operating], ['After-interest result, FY26', f.result], ['Cash gap, FY26', f.gap], ['Net drawn − repaid, 3 years', f.netDrawn]
+    ];
+    return '<div class="figs-row">' + items.map(function (x) {
+      return '<div class="figs-row__i"><span class="k">' + x[0] + '</span><span class="v">' + (x[0].indexOf('result') > -1 ? FN(x[1]) : F(x[1])) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function s12() {
+    var S = PG.solution;
+    var body = '<div class="panel"><div class="panel__body"><p class="panel__bl"><span class="lead">The answer first.</span> ' + esc(S.bottomLine) + '</p>' + keyFigs(S) +
+      '<div class="dl-row"><button type="button" class="btn btn--primary btn--go" data-open-solution>Open the full diagnosis and plan</button>' +
+      (S.downloads || []).map(function (x) { return '<button type="button" class="btn btn--secondary" data-dl="' + esc(x.label) + '">' + esc(x.label.replace(/^Playbook \((.*)\)$/, 'Download $1')) + '</button>'; }).join('') + '</div>' +
+      '<p class="tiny">The panel covers the margin ladder for every period, five failure points (A to E), an action plan with owner, target and date, the turnaround arithmetic and a verdict. It is built on FY26. Every number comes from the sections above.</p></div></div>';
+    return sec(12, 's12', 'Solution and playbook', 'What to do about it. Targets are read from the data, never set in advance.', body);
+  }
+
+  function buildSolution() {
+    var S = PG.solution, co = PG.company, html = '';
+    var all = PG.periods.map(function (p) { var d = PG.fy[p]; return { p: p, d: d, L: PG.ladder(p), rvc: PG.revenueVsCash(p), ln: PG.loansNet(p) }; });
+    var col = function (x) { return '<th class="num">' + pShort(x.p) + (x.d.partial ? ' <span class="chip chip--sm chip--label">Partial</span>' : '') + '</th>'; };
+    var rowOf = function (label, fn, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="lbl">' + label + '</td>' + all.map(function (x) { return '<td class="num">' + fn(x) + '</td>'; }).join('') + '</tr>'; };
+
+    html += '<h3>Bottom line</h3><p class="panel__bl">' + esc(S.bottomLine) + '</p>' + keyFigs(S) + '<p class="tiny">This panel is built on ' + esc(PG.fy.FY26.label) + '. The tables show every period so the trend can be read.</p>';
+
+    html += '<h3>The margin ladder, every period</h3><p class="tiny">Costs are shown as negatives. Contribution, operating margin and the after-interest result are derived (D) from the verified lines.</p>' +
+      tableWrap('<table class="table"><thead><tr><th></th>' + all.map(col).join('') + '</tr></thead><tbody>' +
+        rowOf('Revenue (invoiced)', function (x) { return F(x.d.revenue); }) +
+        rowOf(MINUS + ' Raw material', function (x) { return F(neg(x.d.ladder.rawMaterial)); }) +
+        rowOf(MINUS + ' Packing', function (x) { return F(neg(x.d.ladder.packing)); }) +
+        rowOf(MINUS + ' Freight and port', function (x) { return F(neg(x.d.ladder.freight)); }) +
+        rowOf('= Contribution', function (x) { return FN(dv(x.L.contribution, x.d.revenue)); }, 'subtotal') +
+        rowOf(MINUS + ' Labour', function (x) { return F(neg(x.d.ladder.labour)); }) +
+        rowOf(MINUS + ' Other operating', function (x) { return F(neg(x.d.ladder.otherOpex)); }) +
+        rowOf('= Operating margin', function (x) { return FN(dv(x.L.operating, x.d.revenue)); }, 'subtotal') +
+        rowOf(MINUS + ' Interest', function (x) { return F(neg(x.d.ladder.interest)); }) +
+        rowOf('= After-interest result', function (x) { return FN(dv(x.L.afterInterest, x.d.revenue)); }, 'total') +
+        '</tbody></table>', 'Margin ladder by period');
+
+    /* failures A to E, with the supporting numbers for D and E across periods */
+    html += '<h3>Why it is failing</h3>';
+    var supD = tableWrap('<table class="table table--dense"><thead><tr><th>Period</th><th class="num">Invoiced</th><th class="num">Trade cash landed</th><th class="num">Share landed</th></tr></thead><tbody>' +
+      all.map(function (x) { return '<tr><td class="lbl">' + pShort(x.p) + '</td><td class="num">' + F(x.d.revenue) + '</td><td class="num">' + F(byKey(x.d.inSplit, 'trade').amt) + '</td><td class="num">' + PG.pct(x.rvc.pctReceived, 100) + '</td></tr>'; }).join('') + '</tbody></table>', 'Cash landed by period');
+    var cum = 0;
+    var supE = tableWrap('<table class="table table--dense"><thead><tr><th>Period</th><th class="num">Net drawn − repaid</th><th class="num">Running total, full years</th><th class="num">Interest paid</th></tr></thead><tbody>' +
+      all.map(function (x) { var full = !x.d.partial; if (full) cum += x.ln.net; return '<tr><td class="lbl">' + pShort(x.p) + '</td><td class="num">' + FN(dv(x.ln.net, x.d.moneyIn)) + '</td><td class="num">' + (full ? F(dv(cum, x.d.moneyIn)) : '<span class="muted">excluded</span>') + '</td><td class="num">' + F(x.d.interest) + '</td></tr>'; }).join('') + '</tbody></table>', 'Net borrowing by period');
+    S.failures.forEach(function (f) {
+      html += '<div class="fail"><div class="fail__h"><span class="fail__id">' + esc(f.id) + '</span><h4>' + esc(f.title) + '</h4>' + UI.tag(f.tag) + '</div>' +
+        '<p>' + esc(f.text) + '</p>' + (f.fig ? '<p class="fail__fig"><span class="k">Key figure</span> ' + (f.id === 'C' ? FN(f.fig) : F(f.fig)) + '</p>' : '') +
+        (f.id === 'D' ? supD : f.id === 'E' ? supE : '') + '</div>';
+    });
+
+    /* plan */
+    html += '<h3>What to do</h3><p class="tiny">Targets are computed from the data, never set in advance. Owners are roles, to be named by the client.</p>' +
+      tableWrap('<table class="table"><thead><tr><th class="w-min">#</th><th>Action</th><th>Owner</th><th>Target</th><th class="w-min">By</th></tr></thead><tbody>' +
+        S.plan.map(function (r) {
+          return '<tr><td class="id">' + r.n + '</td><td><b>' + esc(r.action) + '</b></td><td>' + esc(r.owner) + '</td><td>' + esc(r.target) + (r.fig ? '<span class="sub plan__fig">' + F(r.fig) + '</span>' : '') + '</td><td class="nowrap">' + esc(r.by) + '</td></tr>';
+        }).join('') + '</tbody></table>', 'Action plan');
+
+    /* scenario */
+    var sc = S.scenario, holeV = S.figs.result.v < 0 ? -S.figs.result.v : 0;
+    html += '<h3>' + esc(sc.title) + '</h3><p class="tiny">Each lever is tagged: D is computed from the data, A rests on an assumption.</p>' +
+      tableWrap('<table class="table"><thead><tr><th>Lever</th><th class="num">Effect a year, at FY26 sales</th><th class="num">Share of the FY26 loss</th></tr></thead><tbody>' +
+        sc.levers.map(function (l) { return '<tr><td>' + esc(l.lever) + '</td><td class="num">' + F(l.effect) + '</td><td class="num">' + (holeV ? PG.pct(l.effect.v, holeV) : '–') + '</td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td>All three together (upper bound)</td><td class="num">' + F(sc.total) + '</td><td class="num">' + (holeV ? PG.pct(sc.total.v, holeV) : '–') + '</td></tr>' +
+        '<tr><td>FY26 after-interest result if all landed at once</td><td class="num">' + FN(sc.result) + '</td><td></td></tr></tfoot></table>', 'Turnaround arithmetic') +
+      '<div class="note note--dashed"><b>Scenario, not a forecast.</b> ' + esc(sc.note) + '</div>';
+
+    /* early signal from the partial period */
+    var q = all.filter(function (x) { return x.d.partial; })[0];
+    if (q) html += '<p class="tiny">Early signal, not a trend: ' + esc(pShort(q.p)) + ' is a partial period. Its after-interest result so far is ' + FN(dv(q.L.afterInterest, q.d.revenue)) + ' on revenue of ' + F(q.d.revenue) + '. It is excluded from every three-year total on this page.</p>';
+
+    /* verdict */
+    html += '<h3>Is it worth the effort?</h3><div class="sol-verdict"><div class="verdict verdict--solid"><span class="verdict__g" aria-hidden="true">■</span><div><div class="verdict__t">Verdict</div>' + esc(S.verdict.text) + ' ' + tagInv(S.verdict.tag) + '</div></div>' +
+      '<div class="card card--frame card--hatch-top"><div class="card__body"><b>⚠ ' + esc(S.onlyIf.text) + '</b><ul class="only-if">' + S.onlyIf.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div></div>';
+
+    html += '<p class="tiny" style="margin-top:20px;padding-top:12px;border-top:1px solid var(--line)">Every figure above is taken from the verified fact model ' + esc(co.factModelVersion) + ' and carries its tag. This is a cash-and-invoice diagnosis, not an audit and not a full profit and loss account. Assumptions (A) are scenarios and are listed in the data notes.</p>';
+    return html;
+  }
+
+  /* ------------------------------------------------------------------ §13 consolidated */
+  function s13() {
+    var per = CP.map(function (p) { return calc(p); }), con = calc('CON'), cd = con.d;
+    var rows = [
+      { l: 'Revenue (invoiced)', y: function (x) { return x.d.revenue; }, t: cd.revenue },
+      { l: 'Operating spend', y: function (x) { return x.d.operatingSpend; }, t: cd.operatingSpend },
+      { l: 'Interest paid', y: function (x) { return x.d.interest; }, t: cd.interest },
+      { l: 'After-interest result', y: function (x) { return x.fig.afterInterest; }, t: con.fig.afterInterest, mark: true },
+      { l: 'Money in', y: function (x) { return x.d.moneyIn; }, t: cd.moneyIn },
+      { l: 'Money out', y: function (x) { return x.d.moneyOut; }, t: cd.moneyOut },
+      { l: 'Related party net (received − paid)', y: function (x) { return dv(x.rn.net, x.d.related.received); }, t: dv(con.rn.net, cd.related.received), mark: true },
+      { l: 'Net drawn − repaid (not a balance)', y: function (x) { return dv(x.ln.net, x.d.moneyIn); }, t: dv(con.ln.net, cd.moneyIn), c13: true }
+    ];
+    var x07 = (PG.consistency || []).filter(function (t) { return t.id === 'X-07'; })[0];
+    var showC13 = x07 && x07.status === 'unexplained';
+    var trs = rows.map(function (r) {
+      var ys = per.map(function (x) { return r.y(x); }), s = sumv(ys), t = r.t;
+      var chips = tiesChip(absn(s - t.v) < 1.5, 'Σ years = total', 'Σ years ≠ total') + (r.c13 && showC13 ? ' ' + UI.chip('unexplained', 'C-13 unexplained', { title: 'Cross-metric test X-07' }) : '');
+      return '<tr><td>' + r.l + '</td>' + ys.map(function (y) { return '<td class="num">' + (r.mark ? FN(y) : F(y)) + '</td>'; }).join('') + '<td class="num">' + (r.mark ? FN(t) : F(t)) + '</td><td>' + chips + '</td></tr>';
+    }).join('');
+    var tbl = '<table class="table"><thead><tr><th>Measure</th>' + per.map(function (x) { return '<th class="num">' + pShort(x.key) + '</th>'; }).join('') + '<th class="num">3-year total</th><th>Check</th></tr></thead><tbody>' + trs + '</tbody></table>';
+    var partial = PG.periods.filter(function (p) { return PG.fy[p].partial; });
+    var notes = (showC13 ? '<div class="note"><b>C-13 cross-metric check (' + esc(x07.id) + ').</b> ' + esc(x07.detail) + ' ' + esc(x07.action || '') + '</div>' : '') +
+      (partial.length ? '<div class="note note--dashed"><b>' + partial.map(pShort).join(', ') + ' is a partial year</b> and is excluded from the 3-year total.</div>' : '');
+    return sec(13, 's13', 'Three full years, side by side', 'Each year, and the total, with a check that the years add up to the total.',
+      card('Consolidated ' + pShort(CP[0]) + ' to ' + pShort(CP[CP.length - 1]), 'All figures are in ₹ Lakh unless stated', tableWrap(tbl, 'Three-year view') + '<div class="card__body">' + notes + '</div>', ''));
+  }
+
+  /* ------------------------------------------------------------------ §14 notes */
+  function tagFor(t) { return /estimate|assum|scenario|caveat/i.test(t) ? 'A' : /printed|control|verified|tie|reconcil|exact/i.test(t) ? 'V' : 'D'; }
+  function s14(c) {
+    var d = c.d, list = (d.notes || []).slice();
+    if (d.partial && !list.some(function (t) { return /partial/i.test(t); })) list.unshift('This is a partial year and is excluded from the consolidated three-year totals.');
+    if (!list.some(function (t) { return /balance/i.test(t); })) list.push('Borrowing is shown as net drawn − repaid within the period. The outstanding loan balance is not in the supplied books and is not shown.');
+    if (!list.some(function (t) { return /plug|balancing/i.test(t); })) list.push('No balancing entries or plugs are used anywhere. Where something does not reconcile it is reported as unexplained.');
+    if (!list.some(function (t) { return /audit/i.test(t); })) list.push('This dashboard is a diagnosis from the supplied books. It is not an audit, and it is not investment, tax or legal advice.');
+    var lis = list.map(function (t, i) { return '<li id="note-' + (i + 1) + '"><div class="txt">' + esc(t) + '</div>' + UI.tag(tagFor(t)) + '</li>'; }).join('');
+    return sec(14, 's14', 'Data notes and caveats', 'One list of every assumption and limit that applies to this page.', '<ol class="notes-list">' + lis + '</ol>');
+  }
+
+  /* ------------------------------------------------------------------ charts */
+  function mk(canvas, cfg) { return (UI && UI.chart) ? UI.chart(canvas, cfg) : new window.Chart(canvas, cfg); }
+  function killCharts() {
+    $$('#dash-main canvas').forEach(function (cv) { var ch = window.Chart && window.Chart.getChart && window.Chart.getChart(cv); if (ch) ch.destroy(); });
+  }
+  function drawCharts(c) {
+    var d = c.d, con = c.key === 'CON', labels, rev, op;
+    if (con) { labels = CP.map(pShort); rev = CP.map(function (p) { return PG.fy[p].revenue.v; }); op = CP.map(function (p) { return PG.fy[p].operatingSpend.v; }); }
+    else { labels = PG.months; rev = (d.monthly && d.monthly.revenue) || []; op = (d.monthly && d.monthly.operatingSpend) || []; }
+    var n = d.monthsElapsed || 12;
+    if (!con && n < 12) { rev = rev.map(function (v, i) { return i < n ? v : null; }); op = op.map(function (v, i) { return i < n ? v : null; }); }
+    var cv = $('#ch-month');
+    if (cv) mk(cv, {
+      type: 'bar',
+      pg: { label: (con ? 'Yearly' : 'Monthly') + ' revenue invoiced against operating spend paid, in rupees lakh. Data table in section 11.', fmt: function (v) { return PG.fmtINR(v); } },
+      data: { labels: labels, datasets: [
+        { label: 'Revenue invoiced', data: rev, style: 'solid' },
+        { label: 'Operating spend paid', data: op, style: 'outline' }
+      ] },
+      options: { scales: { y: { title: { display: true, text: '₹ Lakh' }, ticks: { callback: function (v) { return nf(v / 1e5); } } } } }
+    });
+    /* doughnut: top 7 categories plus the rest, shades in rank order */
+    var cats = (d.categories || []).slice().sort(function (a, b) { return b.amt.v - a.amt.v; });
+    var TOP = 7, top = cats.slice(0, TOP), rest = cats.slice(TOP);
+    var items = top.map(function (x) { return { name: x.name, fig: x.amt }; });
+    var total = d.operatingSpend.v;
+    if (rest.length) {
+      var maxRest = Math.max.apply(null, rest.map(function (x) { return x.amt.v; }));
+      items.push({ name: 'Remaining ' + rest.length + ' categories (each under ' + Math.max(1, Math.ceil(maxRest / total * 100)) + '%)', fig: dv(sumv(rest.map(function (x) { return x.amt; })), rest[0].amt) });
+    }
+    var centre = {
+      id: 'pgCentre',
+      afterDatasetsDraw: function (chart) {
+        var ctx = chart.ctx, area = chart.chartArea, cx = (area.left + area.right) / 2, cy = (area.top + area.bottom) / 2;
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = css('--ink'); ctx.font = '500 15px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillText(PG.fmtL(total), cx, cy - 6);
+        ctx.fillStyle = css('--ink-2'); ctx.font = '500 10px Inter, system-ui, sans-serif'; ctx.fillText('operating spend', cx, cy + 12);
+        ctx.restore();
+      }
+    };
+    var cc = $('#ch-cat');
+    if (cc) mk(cc, {
+      type: 'doughnut',
+      pg: { label: 'Operating spend by category. Data table in section 9.', fmt: function (v) { return PG.fmtINR(v); } },
+      data: { labels: items.map(function (x) { return x.name; }), datasets: [{ data: items.map(function (x) { return x.fig.v; }), hoverOffset: 0 }] },
+      options: { cutout: '58%' },
+      plugins: [centre]
+    });
+    var list = $('#cat-list');
+    if (list) list.innerHTML = '<thead><tr><th></th><th>Category</th><th class="num">Amount</th><th class="num">Share</th></tr></thead><tbody>' +
+      items.map(function (x, i) { return '<tr><td><span class="sw" style="background:var(--shade-' + Math.min(i + 1, 8) + ');border:1px solid var(--line-mid)" aria-hidden="true"></span></td><td>' + esc(x.name) + '</td><td class="num">' + F(x.fig) + '</td><td class="num">' + PG.pct(x.fig.v, total) + '</td></tr>'; }).join('') + '</tbody>';
+    var det = $('#cat-rest');
+    if (det && rest.length) det.innerHTML = '<summary>What is in the remaining ' + rest.length + ' categories</summary><div class="table-wrap mt-2" style="border:0;border-radius:0"><table class="table table--dense"><tbody>' +
+      rest.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td class="num">' + F(x.amt) + '</td><td class="num">' + PG.pct(x.amt.v, total) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    else if (det) det.hidden = true;
+  }
+
+  /* ------------------------------------------------------------------ frame: header, tabs, footer */
+  var state = { key: 'FY26' };
+  var YEARS = PG.periods.concat(['CON']);
+  function yearLabel(k) {
+    if (k === 'CON') return 'Consolidated<small>3 yrs</small>';
+    if (PG.fy[k].partial) return esc(pShort(k)) + '<small>Partial</small>';
+    return esc(pShort(k));
+  }
+  function renderYears() {
+    $('#years').innerHTML = YEARS.map(function (k) {
+      var on = k === state.key, partial = k !== 'CON' && PG.fy[k].partial;
+      var aria = k === 'CON' ? 'Consolidated, three full years' : (pShort(k) + (partial ? ', partial year' : ''));
+      return '<button type="button" class="years__btn' + (partial ? ' years__btn--partial' : '') + '" role="tab" id="tab-' + k + '" data-key="' + k + '" aria-controls="dash-main" aria-label="' + esc(aria) + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '">' + yearLabel(k) + '</button>';
+    }).join('');
+  }
+  function renderChrome() {
+    var co = PG.company, fails = (PG.selfTest && PG.selfTest()) || [], fmod = PG.factModel || {};
+    document.title = co.name + ' · Verified dashboard';
+    $('#co-name').textContent = co.name + ' — verified business dashboard';
+    $('#co-sub').textContent = co.industry + ' · Engagement ' + co.engagementId + '. Every figure below traces to a source file, voucher or computation. Nothing is estimated unless it is tagged A.';
+    $('#fm-ver').textContent = co.factModelVersion;
+    $('#asof').textContent = co.asOf;
+    $('#verified-chip').innerHTML = fails.length ? UI.chip('fail', 'Checks failing: ' + fails.length) : UI.chip('pass', 'Verified to source');
+    $('#sol-eyebrow').textContent = 'Solution & playbook · fact model ' + co.factModelVersion;
+    $('#sol-title').textContent = 'Diagnosis and turnaround plan for ' + co.name;
+    var sha = fmod.sha256 ? ' · sha256 ' + fmod.sha256.slice(0, 12) + '…' : '';
+    $('#dash-footer').innerHTML =
+      '<dl class="foot-grid"><div><dt>Fact model</dt><dd class="mono">' + esc(co.factModelVersion) + esc(sha) + '</dd></div>' +
+      '<div><dt>Generated</dt><dd class="mono">' + esc(co.asOf) + '</dd></div>' +
+      '<div><dt>Engagement</dt><dd class="mono">' + esc(co.engagementId) + '</dd></div>' +
+      '<div><dt>Access</dt><dd>Vercel Authentication on all deployments. No client data is placed in the address.</dd></div>' +
+      '<div><dt>Numbers</dt><dd>Computed by code from the supplied books and tied to printed control totals. No figure is typed by hand.</dd></div>' +
+      '<div><dt>Provenance</dt><dd>Click or press Enter on any figure to see its source file, row or voucher, and how it was computed.</dd></div></dl>' +
+      '<p class="foot-disclaimer">This dashboard is a diagnosis from the books supplied. It is not an audit, and it is not investment, tax or legal advice. Figures tagged A rest on an assumption and say so where they appear. Prepared with Tivor.</p>';
+  }
+
+  function render() {
+    killCharts();
+    var key = state.key, c = calc(key), d = c.d, alerts = '';
+    if (d.partial) {
+      var idx = PG.periods.indexOf(key), prev = idx > 0 ? PG.fy[PG.periods[idx - 1]] : null;
+      alerts = '<div class="alert alert--caution" role="note"><div class="alert__body"><span class="alert__title">' + esc(pShort(key)) + ' is a partial year.</span>Only part of the year is in the books (' + esc(PG.fmtDate(d.from)) + ' to ' + esc(PG.fmtDate(d.to)) + '). It is excluded from the consolidated three-year totals' +
+        (prev && absn(prev.closing.v - d.opening.v) < 1 ? '. Its opening balance carries forward exactly from ' + esc(pShort(PG.periods[idx - 1])) + ' closing' : '') + '.' +
+        (d.moneyIn.tag !== 'V' ? ' The printed bank grand totals were not in the export, so money in and money out are derived (D), not verified.' : '') + '</div></div>';
+    } else if (key === 'CON') {
+      alerts = '<div class="alert alert--note" role="note"><div class="alert__body"><span class="alert__title">Consolidated view.</span>The three full years, ' + CP.map(pShort).join(', ') + ', added together. The partial year is excluded. Opening is the first year’s opening and closing is the last year’s closing.</div></div>';
+    }
+    var html = (alerts ? '<div class="pane" style="padding-top:24px;padding-bottom:0">' + alerts + '</div>' : '') +
+      s1(c) + s2(c) + s3(c) + s4(c) + s5(c) + s6(c) + s7(c) + s8(c) + s9(c) + s10(c) + s11(c) + s12() + s13() + s14(c);
+    $('#dash-main').innerHTML = wj(html);
+    drawCharts(c);
+    $('#viewing').innerHTML = 'Viewing <b>' + esc(pLabel(key)) + '</b> · amounts in ₹ Lakh unless stated';
+    $('#live').textContent = 'Showing ' + pLabel(key);
+    $$('#years [role=tab]').forEach(function (b) { var on = b.dataset.key === key; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  }
+
+  /* ------------------------------------------------------------------ events */
+  function select(k, focus) {
+    state.key = k;
+    try { var u = new URL(location.href); u.searchParams.set('y', k); history.replaceState(null, '', u); } catch (e) { /* file:// or sandbox */ }
+    render();
+    if (focus) { var b = $('#tab-' + k); if (b) b.focus(); }
+  }
+  $('#years').addEventListener('click', function (e) { var b = e.target.closest('.years__btn'); if (b) select(b.dataset.key, false); });
+  $('#years').addEventListener('keydown', function (e) {
+    var i = YEARS.indexOf(state.key), n = YEARS.length;
+    if (e.key === 'ArrowRight') { e.preventDefault(); select(YEARS[(i + 1) % n], true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); select(YEARS[(i - 1 + n) % n], true); }
+    else if (e.key === 'Home') { e.preventDefault(); select(YEARS[0], true); }
+    else if (e.key === 'End') { e.preventDefault(); select(YEARS[n - 1], true); }
+  });
+
+  /* The modal itself (focus trap, Esc, backdrop, [data-close], scroll lock) is handled by PGUI. */
+  function openSolution() {
+    if (!$('#sol-body').firstChild) $('#sol-body').innerHTML = wj(buildSolution());
+    UI.modal('solution-modal');
+    $('#sol-body').scrollTop = 0;
+  }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('#open-solution, [data-open-solution]');
+    if (o) { e.preventDefault(); openSolution(); return; }
+    var dl = e.target.closest('[data-dl]');
+    if (dl) { e.preventDefault(); UI.toast(dl.dataset.dl + ' is exported from the operator app once the ship gate passes. This is a mockup.', 'info'); }
+  });
+
+  /* ------------------------------------------------------------------ go */
+  var want = null;
+  try { want = new URLSearchParams(location.search).get('y'); } catch (e) { /* ignore */ }
+  if (want && YEARS.indexOf(want) > -1) state.key = want;
+  renderChrome();
+  renderYears();
+  render();
+});
+</script>
+</body>
+</html>

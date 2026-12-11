@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivor Screens</title>
+<meta name="description" content="All Tivor screens in one place, with one line on what each is for.">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="assets/data3.js"></script>
+<script src="assets/app3.js" defer></script>
+<style>
+  .ix-head h1 { font-size: 32px; line-height: 40px; }
+  .ix-head p { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
+  .ix-sec h2 { font-size: 15px; line-height: 20px; color: var(--ink-muted); font-weight: 600; margin-bottom: 8px; }
+  .ix-demo { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface-2); }
+  .ix-demo p { flex: 1 1 320px; color: var(--ink-2); font-size: 15px; }
+  .ix-foot { font-size: 14px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<main class="pg3-page">
+  <div class="ix-head">
+    <h1>Tivor screens</h1>
+    <p>Every screen of the simple version, in the order a job usually goes. Click any one to open it.</p>
+  </div>
+
+  <section class="ix-sec" aria-labelledby="ix-flow">
+    <h2 id="ix-flow">A job, start to finish</h2>
+    <div class="pg3-list">
+      <a href="login.html"><span><b>Sign in</b><span>Email, password, then a 6-digit code.</span></span><i aria-hidden="true">→</i></a>
+      <a href="home.html"><span><b>Home</b><span>What we need from you, and your jobs at a glance.</span></span><i aria-hidden="true">→</i></a>
+      <a href="new-job.html"><span><b>New job</b><span>Pick the client, describe the problem, add the files.</span></span><i aria-hidden="true">→</i></a>
+      <a href="job.html?id=j2"><span><b>A job</b><span>Where it is in the 5 stages, your files, and how we checked them.</span></span><i aria-hidden="true">→</i></a>
+      <a href="questions.html?job=j3"><span><b>Questions</b><span>One quick question at a time about numbers we could not place.</span></span><i aria-hidden="true">→</i></a>
+      <a href="signoff.html?job=j4"><span><b>Approve</b><span>A short summary, what to look at, then approve and deliver.</span></span><i aria-hidden="true">→</i></a>
+      <a href="job.html?id=j5"><span><b>Delivered job</b><span>Open the dashboard or download the playbook.</span></span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <section class="ix-sec" aria-labelledby="ix-team">
+    <h2 id="ix-team">Solutions, dashboards and follow-ups (added 2 Oct 2026)</h2>
+    <div class="pg3-list">
+      <a href="home.html"><span><b>Home: Heads-up and next steps</b><span>At most 3 things worth a look, each with its number and proof, and a suggested next step on every job.</span></span><i aria-hidden="true">→</i></a>
+      <a href="job.html?id=j4"><span><b>A job with solutions</b><span>“Solutions: 2 proposed · 1 waiting for engineering”, and what the client will see.</span></span><i aria-hidden="true">→</i></a>
+      <a href="solution.html?id=s_dye"><span><b>One solution</b><span>The 8-part story, the projection with sliders, and where engineering’s answer stands.</span></span><i aria-hidden="true">→</i></a>
+      <a href="build-check.html"><span><b>Can we build this? (builders)</b><span>Tivor engineering’s list. Switch the demo to Builder.</span></span><i aria-hidden="true">→</i></a>
+      <a href="build-check.html?id=bc1"><span><b>One build check</b><span>The problem, what we’d build, the AI’s view with proof, and the answer form.</span></span><i aria-hidden="true">→</i></a>
+      <a href="dashboard-editor.html?job=j3"><span><b>Change the dashboard</b><span>Move, rename, remove or add sections, with a live preview. The reviewer sees every change.</span></span><i aria-hidden="true">→</i></a>
+      <a href="playbook-editor.html"><span><b>Edit the playbook</b><span>When the playbook did not pass its checks: change one section at a time; figures come from the checked numbers.</span></span><i aria-hidden="true">→</i></a>
+      <a href="signoff.html?job=j4"><span><b>Approve, with solutions</b><span>Which solutions the client will see, which wait for engineering, and the dashboard changes.</span></span><i aria-hidden="true">→</i></a>
+      <a href="job.html?id=j5#followups"><span><b>Follow-ups after delivery</b><span>30, 60 and 90-day check-ins, a plan date that passed, and a forecast near its limit.</span></span><i aria-hidden="true">→</i></a>
+      <a href="opportunities.html"><span><b>Opportunities (admins and builders)</b><span>Fixes engineering confirmed, by stage, with the projected value and the next step.</span></span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <section class="ix-sec" aria-labelledby="ix-set">
+    <h2 id="ix-set">Settings</h2>
+    <div class="pg3-list">
+      <a href="settings.html"><span><b>Settings</b><span>Connect Claude and ChatGPT, your team, clients, simple rules and the activity log.</span></span><i aria-hidden="true">→</i></a>
+      <a href="settings.html#rules"><span><b>Rules</b><span>Includes how long delivery waits for engineering, Heads-up on or off, follow-ups, and the “Request a quote” link.</span></span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <div class="ix-demo">
+    <p>This is a demo. To see what other people see, open the round button at the top right and pick Admin, Analyst, Reviewer or Builder.</p>
+    <button type="button" class="btn btn--primary btn--lg pg3-big" id="ix-start">Start at Home</button>
+  </div>
+
+  <p class="ix-foot">Sample data only. All names are made up.</p>
+</main>
+<script>
+  document.getElementById('ix-start').addEventListener('click', function () { location.href = 'home.html'; });
+</script>
+</body>
+</html>

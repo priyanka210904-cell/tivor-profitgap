@@ -1,0 +1,50 @@
+{
+ "_generated": "generated from config/grammar_source.v1.yaml by development-and-testing/scripts/make_grammars.py; do not edit",
+ "version": 1,
+ "source": "CLAUDE.md §9.3",
+ "token": "[A-Za-z0-9-]+",
+ "forms": {
+  "fy_in": {
+   "pattern": "^FY(\\d{2})-(\\d{2})(?:Q([1-4]))?$",
+   "countries": [
+    "IN"
+   ],
+   "example": "FY24-25",
+   "label": "FY ‹start_yyyy›-‹end_yy›"
+  },
+  "fy_us": {
+   "pattern": "^FY(\\d{4})(?:Q([1-4]))?$",
+   "countries": [
+    "US"
+   ],
+   "example": "FY2025",
+   "label": "FY ‹yyyy›",
+   "label_off_cycle": "FY ‹yyyy› (ends ‹Mon yyyy›)"
+  },
+  "quarter": {
+   "pattern": "^FY(?:\\d{4}|\\d{2}-\\d{2})Q[1-4]$",
+   "example": "FY26-27Q1",
+   "label": "Q‹n› ‹fy label›"
+  },
+  "month": {
+   "pattern": "^M(\\d{4})-(\\d{2})$",
+   "example": "M2026-04",
+   "label": "‹Mon yyyy›"
+  },
+  "week": {
+   "pattern": "^W(\\d{4})-(\\d{2})$",
+   "example": "W2026-46",
+   "label": "week of ‹d Mon yyyy›",
+   "live_only": true
+  }
+ },
+ "special": {
+  "all": "ALL",
+  "latest_quarter": "LATESTQ"
+ },
+ "rules": [
+  "Indian clients use the two-digit form; US and calendar clients the four-digit form; a client never mixes both.",
+  "The resolver refuses an id that does not match the client's form.",
+  "A week id is Tivor Live only; the resolver refuses it in a Tivor Technology job."
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "tivor",
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  }
+}

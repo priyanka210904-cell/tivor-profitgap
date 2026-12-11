@@ -1,0 +1,290 @@
+{
+  "ap_ledger_coastal_packaging_2023.docx": {
+    "agree": true,
+    "matched": 44,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "balance_sheet_2023.pdf": {
+    "agree": true,
+    "matched": 12,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "credit_union_statement_feb2024.docx": {
+    "agree": true,
+    "matched": 40,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "meridian_card_statement_may2024.pdf": {
+    "agree": false,
+    "matched": 49,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": [
+      {
+        "path": "summary_lines_cents.payments_and_other_credits",
+        "a": -421580,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.balance_transfer_activity",
+        "a": 0,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.cash_advance_activity",
+        "a": 0,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.purchases_and_adjustments",
+        "a": 709290,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.fees_charged",
+        "a": 9500,
+        "b": null
+      },
+      {
+        "path": "summary_lines_cents.interest_charged",
+        "a": 4137,
+        "b": null
+      }
+    ]
+  },
+  "pacific_business_checking_apr2024.pdf": {
+    "agree": true,
+    "matched": 109,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "profit_and_loss_by_month_2023.xlsx": {
+    "agree": true,
+    "matched": 10,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "qb_general_ledger_2023.xlsx": {
+    "agree": true,
+    "matched": 684,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "sales_register_2023.xlsx": {
+    "agree": true,
+    "matched": 73,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "scanned_statement_apr2024.pdf": {
+    "agree": true,
+    "matched": 0,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  },
+  "summit_checking_statement_dec2023.pdf": {
+    "agree": false,
+    "matched": 86,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [
+      {
+        "key": [
+          "2024-01-10",
+          -259440,
+          "1042"
+        ],
+        "a_index": 29,
+        "b_index": 29,
+        "field": "description",
+        "a": "Check 1042 ^",
+        "b": "1042 ^"
+      },
+      {
+        "key": [
+          "2024-01-10",
+          -68159,
+          "1044"
+        ],
+        "a_index": 30,
+        "b_index": 30,
+        "field": "description",
+        "a": "Check 1044 * ^",
+        "b": "1044 * ^"
+      },
+      {
+        "key": [
+          "2024-01-09",
+          -227002,
+          "1045"
+        ],
+        "a_index": 31,
+        "b_index": 31,
+        "field": "description",
+        "a": "Check 1045 ^",
+        "b": "1045 ^"
+      },
+      {
+        "key": [
+          "2023-12-28",
+          -38687,
+          "1046"
+        ],
+        "a_index": 32,
+        "b_index": 32,
+        "field": "description",
+        "a": "Check 1046 ^",
+        "b": "1046 ^"
+      },
+      {
+        "key": [
+          "2024-01-10",
+          -207183,
+          "1047"
+        ],
+        "a_index": 33,
+        "b_index": 33,
+        "field": "description",
+        "a": "Check 1047 ^",
+        "b": "1047 ^"
+      },
+      {
+        "key": [
+          "2024-01-09",
+          -96640,
+          "1048"
+        ],
+        "a_index": 34,
+        "b_index": 34,
+        "field": "description",
+        "a": "Check 1048 ^",
+        "b": "1048 ^"
+      },
+      {
+        "key": [
+          "2023-12-28",
+          -373966,
+          "1051"
+        ],
+        "a_index": 35,
+        "b_index": 35,
+        "field": "description",
+        "a": "Check 1051 * ^",
+        "b": "1051 * ^"
+      },
+      {
+        "key": [
+          "2023-12-20",
+          -312297,
+          "1052"
+        ],
+        "a_index": 36,
+        "b_index": 36,
+        "field": "description",
+        "a": "Check 1052 ^",
+        "b": "1052 ^"
+      },
+      {
+        "key": [
+          "2024-01-09",
+          -60467,
+          "1053"
+        ],
+        "a_index": 37,
+        "b_index": 37,
+        "field": "description",
+        "a": "Check 1053 ^",
+        "b": "1053 ^"
+      },
+      {
+        "key": [
+          "2024-01-16",
+          -360253,
+          "1054"
+        ],
+        "a_index": 38,
+        "b_index": 38,
+        "field": "description",
+        "a": "Check 1054 ^",
+        "b": "1054 ^"
+      },
+      {
+        "key": [
+          "2024-01-03",
+          -21440,
+          "1057"
+        ],
+        "a_index": 39,
+        "b_index": 39,
+        "field": "description",
+        "a": "Check 1057 * ^",
+        "b": "1057 * ^"
+      },
+      {
+        "key": [
+          "2023-12-22",
+          -79751,
+          "1060"
+        ],
+        "a_index": 40,
+        "b_index": 40,
+        "field": "description",
+        "a": "Check 1060 * ^",
+        "b": "1060 * ^"
+      },
+      {
+        "key": [
+          "2024-01-08",
+          -253422,
+          "1062"
+        ],
+        "a_index": 41,
+        "b_index": 41,
+        "field": "description",
+        "a": "Check 1062 * ^",
+        "b": "1062 * ^"
+      },
+      {
+        "key": [
+          "2024-01-04",
+          -343808,
+          "1063"
+        ],
+        "a_index": 42,
+        "b_index": 42,
+        "field": "description",
+        "a": "Check 1063 ^",
+        "b": "1063 ^"
+      }
+    ],
+    "control_diffs": []
+  },
+  "trial_balance_2023.xlsx": {
+    "agree": true,
+    "matched": 21,
+    "only_a": [],
+    "only_b": [],
+    "field_diffs": [],
+    "control_diffs": []
+  }
+}

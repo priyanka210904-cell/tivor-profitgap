@@ -1,0 +1,326 @@
+{
+  "doc": "fx_general_ledger.xlsx",
+  "status": "extracted",
+  "doc_type": "general_ledger",
+  "records": [
+    {
+      "account": "1000 Checking",
+      "date": "2023-01-15",
+      "type": "Check",
+      "num": "2101",
+      "name": "ADP",
+      "memo": "Wages",
+      "amount_cents": 123450,
+      "balance_cents": 700000
+    },
+    {
+      "account": "1000 Checking",
+      "date": "2023-01-20",
+      "type": "Payment",
+      "num": null,
+      "name": "Bayside Bistro",
+      "memo": "Inv 1001",
+      "amount_cents": -300000,
+      "balance_cents": 823450
+    },
+    {
+      "account": "1000 Checking",
+      "date": "2023-01-31",
+      "type": "Expense",
+      "num": null,
+      "name": "Seacoast Bank",
+      "memo": "LOC interest",
+      "amount_cents": -2750,
+      "balance_cents": 820700
+    },
+    {
+      "account": "1000 Checking",
+      "date": "2023-02-20",
+      "type": "Expense",
+      "num": null,
+      "name": "Portland Water District",
+      "memo": "Water",
+      "amount_cents": -1899,
+      "balance_cents": 818801
+    },
+    {
+      "account": "1000 Checking",
+      "date": "2023-02-28",
+      "type": "Check",
+      "num": "2102",
+      "name": "ADP",
+      "memo": "Wages",
+      "amount_cents": -310000,
+      "balance_cents": 508801
+    },
+    {
+      "account": "1200 Accounts Receivable (A/R)",
+      "date": "2023-01-05",
+      "type": "Invoice",
+      "num": "1001",
+      "name": "Bayside Bistro",
+      "memo": "Pickles 12 cs",
+      "amount_cents": 123450,
+      "balance_cents": 373450
+    },
+    {
+      "account": "1200 Accounts Receivable (A/R)",
+      "date": "2023-01-10",
+      "type": "Invoice",
+      "num": "1002",
+      "name": "Casco Bay Grill",
+      "memo": "Brine",
+      "amount_cents": 87500,
+      "balance_cents": 460950
+    },
+    {
+      "account": "1200 Accounts Receivable (A/R)",
+      "date": "2023-01-20",
+      "type": "Payment",
+      "num": null,
+      "name": "Bayside Bistro",
+      "memo": "Inv 1001",
+      "amount_cents": -123450,
+      "balance_cents": 337500
+    },
+    {
+      "account": "1200 Accounts Receivable (A/R)",
+      "date": "2023-02-03",
+      "type": "Invoice",
+      "num": "1003",
+      "name": "Fore Street Market",
+      "memo": "Relish 4 cs",
+      "amount_cents": 45678,
+      "balance_cents": 383178
+    },
+    {
+      "account": "1200 Accounts Receivable (A/R)",
+      "date": "2023-02-14",
+      "type": "Credit Memo",
+      "num": "CM-1004",
+      "name": "Bayside Bistro",
+      "memo": "Return",
+      "amount_cents": -4500,
+      "balance_cents": 378678
+    },
+    {
+      "account": "1300 Inventory Asset",
+      "date": "2023-01-31",
+      "type": "Journal Entry",
+      "num": "JE-01",
+      "name": null,
+      "memo": "COGS January",
+      "amount_cents": -60000,
+      "balance_cents": 240000
+    },
+    {
+      "account": "1300 Inventory Asset",
+      "date": "2023-02-15",
+      "type": "Bill",
+      "num": "INV-7781",
+      "name": "Coastal Packaging Co.",
+      "memo": "PO 7781",
+      "amount_cents": 52000,
+      "balance_cents": 292000
+    },
+    {
+      "account": "1300 Inventory Asset",
+      "date": "2023-02-28",
+      "type": "Journal Entry",
+      "num": "JE-02",
+      "name": null,
+      "memo": "COGS February",
+      "amount_cents": -25000,
+      "balance_cents": 267000
+    },
+    {
+      "account": "2000 Accounts Payable (A/P)",
+      "date": "2023-02-15",
+      "type": "Bill",
+      "num": "INV-7781",
+      "name": "Coastal Packaging Co.",
+      "memo": "PO 7781",
+      "amount_cents": -52000,
+      "balance_cents": -172000
+    },
+    {
+      "account": "4000 Sales",
+      "date": "2023-01-05",
+      "type": "Invoice",
+      "num": "1001",
+      "name": "Bayside Bistro",
+      "memo": "Pickles 12 cs",
+      "amount_cents": -123450,
+      "balance_cents": -123450
+    },
+    {
+      "account": "4000 Sales",
+      "date": "2023-01-10",
+      "type": "Invoice",
+      "num": "1002",
+      "name": "Casco Bay Grill",
+      "memo": "Brine",
+      "amount_cents": -87500,
+      "balance_cents": -210950
+    },
+    {
+      "account": "4000 Sales",
+      "date": "2023-02-03",
+      "type": "Invoice",
+      "num": "1003",
+      "name": "Fore Street Market",
+      "memo": "Relish 4 cs",
+      "amount_cents": -45678,
+      "balance_cents": -256628
+    },
+    {
+      "account": "4000 Sales",
+      "date": "2023-02-14",
+      "type": "Credit Memo",
+      "num": "CM-1004",
+      "name": "Bayside Bistro",
+      "memo": "Return",
+      "amount_cents": 4500,
+      "balance_cents": -252128
+    },
+    {
+      "account": "5000 Cost of Goods Sold",
+      "date": "2023-01-31",
+      "type": "Journal Entry",
+      "num": "JE-01",
+      "name": null,
+      "memo": "COGS January",
+      "amount_cents": 60000,
+      "balance_cents": 60000
+    },
+    {
+      "account": "5000 Cost of Goods Sold",
+      "date": "2023-02-28",
+      "type": "Journal Entry",
+      "num": "JE-02",
+      "name": null,
+      "memo": "COGS February",
+      "amount_cents": 25000,
+      "balance_cents": 85000
+    },
+    {
+      "account": "6120 Wages",
+      "date": "2023-01-15",
+      "type": "Check",
+      "num": "2101",
+      "name": "ADP",
+      "memo": "Wages",
+      "amount_cents": 300000,
+      "balance_cents": 300000
+    },
+    {
+      "account": "6120 Wages",
+      "date": "2023-02-28",
+      "type": "Check",
+      "num": "2102",
+      "name": "ADP",
+      "memo": "Wages",
+      "amount_cents": 310000,
+      "balance_cents": 610000
+    },
+    {
+      "account": "6320 Water",
+      "date": "2023-02-20",
+      "type": "Expense",
+      "num": null,
+      "name": "Portland Water District",
+      "memo": "Water",
+      "amount_cents": 1899,
+      "balance_cents": 1899
+    },
+    {
+      "account": "7000 Interest Expense",
+      "date": "2023-01-31",
+      "type": "Expense",
+      "num": null,
+      "name": "Seacoast Bank",
+      "memo": "LOC interest",
+      "amount_cents": 2750,
+      "balance_cents": 2750
+    }
+  ],
+  "controls": {
+    "accounts": [
+      {
+        "account": "1000 Checking",
+        "beginning_balance_cents": 1000000,
+        "total_cents": -491199,
+        "ending_balance_cents": 508801
+      },
+      {
+        "account": "1200 Accounts Receivable (A/R)",
+        "beginning_balance_cents": 250000,
+        "total_cents": 128678,
+        "ending_balance_cents": 378678
+      },
+      {
+        "account": "1300 Inventory Asset",
+        "beginning_balance_cents": 300000,
+        "total_cents": -33000,
+        "ending_balance_cents": 267000
+      },
+      {
+        "account": "1510 Accumulated Depreciation",
+        "beginning_balance_cents": -50000,
+        "total_cents": 0,
+        "ending_balance_cents": -50000
+      },
+      {
+        "account": "2000 Accounts Payable (A/P)",
+        "beginning_balance_cents": -120000,
+        "total_cents": -52000,
+        "ending_balance_cents": -172000
+      },
+      {
+        "account": "3000 Opening Balance Equity",
+        "beginning_balance_cents": -500000,
+        "total_cents": 0,
+        "ending_balance_cents": -500000
+      },
+      {
+        "account": "3100 Retained Earnings",
+        "beginning_balance_cents": -880000,
+        "total_cents": 0,
+        "ending_balance_cents": -880000
+      },
+      {
+        "account": "4000 Sales",
+        "beginning_balance_cents": 0,
+        "total_cents": -252128,
+        "ending_balance_cents": -252128
+      },
+      {
+        "account": "5000 Cost of Goods Sold",
+        "beginning_balance_cents": 0,
+        "total_cents": 85000,
+        "ending_balance_cents": 85000
+      },
+      {
+        "account": "6120 Wages",
+        "beginning_balance_cents": 0,
+        "total_cents": 610000,
+        "ending_balance_cents": 610000
+      },
+      {
+        "account": "6320 Water",
+        "beginning_balance_cents": 0,
+        "total_cents": 1899,
+        "ending_balance_cents": 1899
+      },
+      {
+        "account": "7000 Interest Expense",
+        "beginning_balance_cents": 0,
+        "total_cents": 2750,
+        "ending_balance_cents": 2750
+      }
+    ],
+    "grand_total_cents": 0
+  },
+  "flags": [],
+  "expected_flags": []
+}

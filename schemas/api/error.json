@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/error.json",
+  "description": "The one error envelope for web and MCP (02 §19.4; CLAUDE.md §9.2 item 60), with the closed reason list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "fix",
+        "retryable",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "session_expired",
+            "refused",
+            "not_found",
+            "changed",
+            "invalid",
+            "rate_limited",
+            "server"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "SESSION_EXPIRED",
+            "REFUSED_SCOPE",
+            "REFUSED_IP",
+            "REFUSED_DOOR_OFF",
+            "REFUSED_FLAG",
+            "REFUSED_ACTION_TYPE",
+            "NOT_MEMBER",
+            "REFUSED_ROLE",
+            "REFUSED_MAKER_CHECKER",
+            "REFUSED_PLAN",
+            "REFUSED_PRESENCE",
+            "REFUSED_STAGE_LOCKED",
+            "REFUSED_SAME_SESSION",
+            "REFUSED_SAME_ROUTE",
+            "REFUSED_CANARY",
+            "REFUSED_PREFER_OTHER_PERSON",
+            "REFUSED_LEASE_CAP",
+            "REFUSED_BUDGET",
+            "REFUSED_WRONG_AI",
+            "REFUSED_MODEL",
+            "REFUSED_PREFLIGHT",
+            "REFUSED_SECOND_WRITER",
+            "REFUSED_LEGAL_HOLD",
+            "JOB_BUSY",
+            "LEASE_EXPIRED",
+            "RETRY_LIMIT",
+            "INTENT_EXPIRED",
+            "NONCE_MISSING",
+            "NOT_FOUND",
+            "VERSION_MOVED",
+            "DUPLICATE_FILE",
+            "DRAFT_EXISTS",
+            "SCHEMA",
+            "NUMERAL_SCAN",
+            "LOCATOR_MISMATCH",
+            "IDEMPOTENCY_KEY_REUSED",
+            "EVIDENCE_UNCONFIRMED",
+            "COVERAGE_INCOMPLETE",
+            "SOLUTION_NOT_TESTED",
+            "ASSUMPTION_IN_HEADLINE",
+            "INTERNAL_ID_IN_TEXT",
+            "OPEN_READING_AS_FACT",
+            "ABSENCE_CLAIM_FALSE",
+            "MATCH_NOT_TIED",
+            "MATCH_DEDUCTION_NOT_RECORD",
+            "MATCH_DEDUCTION_WRONG_KIND",
+            "MATCH_DEDUCTION_REUSED",
+            "MATCH_INVOICE_OVERDRAWN",
+            "MATCH_PARTY_UNLINKED",
+            "MATCH_CURRENCY_NO_RECORD",
+            "MATCH_RECEIPT_NOT_ELIGIBLE",
+            "MATCH_TOO_MANY_INVOICES",
+            "MATCH_ALLOCATION_MISSTATED",
+            "INPUTS_NOT_READY",
+            "RATE_LIMITED",
+            "QUEUE_EMPTY",
+            "QUOTA_EXCEEDED",
+            "INTERNAL"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "audit_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

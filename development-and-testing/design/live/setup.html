@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site setup · Tivor Live</title>
+<meta name="description" content="Tivor Live site setup: install, connect, first full check, business map, first dashboard and playbook, AI helpers on. Honest status for each step.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the setup steps</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var SEL = null;
+  var STEPS = {
+    deploy: { n: 1, t: 'Set up the site', stage: 'L2', what: 'Your own copy of Live is installed in your cloud account, or on a small server in your office. Your IT team runs the install with your own access, with Tivor on a call. Afterwards Tivor can only read health counts, and you can take even that away.', time: '1 to 3 days in a cloud account; 1 to 2 days on site for an office server [est]', fails: 'The install is undone. Nothing else in your account is touched. Then it is fixed and the checks run again.' },
+    connect: { n: 2, t: 'Connect your systems', stage: 'L3', what: 'You sign in to each system yourself and allow read-only access. Live reads changes as they happen and re-reads everything every night.', time: 'Half a day to a day per system; 1 to 3 weeks for a custom database feed [est]', fails: 'The system shows “Not connected” with the exact reason. You can send exports by upload instead.' },
+    proof: { n: 3, t: 'First full check', stage: 'L4', what: 'Three years of history plus this year so far go through the four checks. Anything that cannot be proved waits for a person to decide.', time: '1 to 3 days, including your decisions [est]', fails: 'Nothing is shown as checked until it is. A person decides anything that will not add up.' },
+    map: { n: 4, t: 'Business map', stage: 'L5', what: 'Code builds the map of your customers, orders, invoices and the rest, then checks that it adds up to your books. You confirm it.', time: 'Half a day to 2 days [est]', fails: 'A difference is shown as a gap with its exact size. It is never forced to match.' },
+    baseline: { n: 5, t: 'First dashboard and playbook', stage: 'L6', what: 'Tivor answers your first question with a checked dashboard and a turnaround playbook, signed off by a second person who did not do the work. Its actions fill your Plan.', time: '2 to 4 hours of work to “ready for sign-off”, plus review time [est]', fails: 'Sent back with the exact problem, like every Tivor job.' },
+    helpers: { n: 6, t: 'AI helpers on', stage: 'L7', what: 'You set alert limits, budgets and who approves what. Each AI helper first runs for 5 to 10 working days where only you and the Tivor analyst see its output.', time: '1 day to set up; 5 to 10 working days of trial [est]', fails: 'A helper that fails its trial stays in trial with the failing cases listed. The others can go live.' }
+  };
+  var WORD = { done: ['ok', 'Done'], run: ['run', 'In progress'], wait: ['wait', 'Not started'], bad: ['bad', 'Blocked'] };
+
+  function render(d) {
+    var steps = d.setup.steps;
+    if (!SEL || !steps.some(function (s) { return s.id === SEL; })) {
+      SEL = (steps.filter(function (s) { return s.state !== 'done'; })[0] || steps[steps.length - 1]).id;
+    }
+    var cur = steps.filter(function (s) { return s.id === SEL; })[0], meta = STEPS[cur.id];
+    var allDone = steps.every(function (s) { return s.state === 'done'; });
+    var action = allDone ? LV.big('Open the Briefing', 'go', ' data-href="briefing.html"') : LV.big('Review the trial week', 'go', ' data-href="agents.html"');
+    return LV.head({ eyebrow: 'Site setup · ' + esc(d.setup.shape), title: allDone ? 'Your site is set up' : 'Setting up your site', lede: esc(d.setup.live) + '.', action: action }) +
+      '<ol class="su-steps" aria-label="Setup steps">' + steps.map(function (s) {
+        var m = STEPS[s.id], w = WORD[s.state];
+        return '<li class="su-step"><button type="button" data-act="step" data-id="' + s.id + '"' + (s.id === SEL ? ' aria-current="step"' : '') + '>' +
+          '<span class="su-step__n">Step ' + m.n + '</span><span class="su-step__t">' + esc(m.t) + '</span>' + LV.st(w[0], w[1]) + '</button></li>';
+      }).join('') + '</ol>' +
+      '<section class="lv-card lv-sec" aria-labelledby="st-h">' +
+        '<div class="ah-top"><h2 class="lv-h2" id="st-h">Step ' + meta.n + ': ' + esc(meta.t) + '</h2>' + LV.st(WORD[cur.state][0], WORD[cur.state][1] + ' · ' + cur.date) + '</div>' +
+        '<p>' + esc(meta.what) + '</p>' +
+        '<dl class="lv-kv"><dt>Who</dt><dd>' + esc(cur.who) + '</dd><dt>How long</dt><dd>' + esc(meta.time) + '</dd><dt>If something fails</dt><dd>' + esc(meta.fails) + '</dd></dl>' +
+        '<h3 class="lv-h3">Must pass before the next step</h3>' +
+        '<ul class="su-checks">' + cur.checks.map(function (c) {
+          return '<li><span>' + (c[1] === true ? '✓' : c[1] === false ? '✕' : '…') + '</span><span><b>' + esc(c[0]) + '</b></span>' +
+            '<span class="su-checks__why">' + esc(c[2] || (c[1] === true ? 'Passed.' : c[1] === false ? 'Not passed.' : 'Still running.')) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<p class="lv-xs lv-ink2">Each step is done one way and checked a different way, by another person or another method, and a rule in code decides whether it may move on. <span class="lv-tech" data-technical>(' + esc(meta.stage) + ' · worker / tester / ' + (meta.stage === 'L6' ? 'team-edition gates G0…G15' : 'gate LG' + meta.stage.slice(1)) + ')</span></p>' +
+        '<div class="lv-links">' + LV.techBtn() + '<a href="workflow.html#' + esc(meta.stage.toLowerCase()) + '">This step in the full workflow</a></div>' +
+      '</section>' +
+      '<div class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span><b>How long setup takes.</b> Setup takes 8 to 12 weeks, from the first connected system to the full set-up.</span></div>' +
+      '<p class="lv-small lv-ink2">Before step 1 come a fit check and the agreement (data terms, where the site runs, who approves what). They are on paper, not in this app. <a href="workflow.html">See the whole start-to-end workflow</a>.</p>';
+  }
+  LV.on('step', function (el) { SEL = el.getAttribute('data-id'); LV.rerender(); var b = LV.$('[data-act="step"][data-id="' + SEL + '"]'); if (b) { b.focus(); } });
+  LV.on('go', function (el) { var a = document.createElement('a'); a.href = el.getAttribute('data-href'); document.body.appendChild(a); LV.fixLinks(document.body); location.href = a.getAttribute('href'); });
+  LV.page('setup', render, { title: 'Site setup' });
+})();
+</script>
+</body>
+</html>

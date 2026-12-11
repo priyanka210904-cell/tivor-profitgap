@@ -1,0 +1,16 @@
+{
+ "id": "d28_known_8_digit_account",
+ "what": "An 8-digit account the job knows (below the generic 9-digit backstop): it must still be masked.",
+ "patches": [
+  {
+   "section": "s11",
+   "old": "rests on a single file.\n",
+   "new": "rests on a single file. A transfer reads \"transfer from account 12345678\".\n"
+  }
+ ],
+ "expect_output": {
+  "masked": true,
+  "shows": "ending 5678",
+  "hides": "12345678"
+ }
+}

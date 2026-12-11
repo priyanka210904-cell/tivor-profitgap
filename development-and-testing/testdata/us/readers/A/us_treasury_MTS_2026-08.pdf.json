@@ -1,0 +1,4019 @@
+{
+ "doc": "us_treasury_MTS_2026-08.pdf",
+ "status": "extracted",
+ "doc_type": "government_tables",
+ "scale_printed": "millions",
+ "records": [
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 32677000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "326,770"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 58422000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "584,220"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 25745000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "257,450"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 30175400000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "301,754"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 66851700000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "668,517"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 36676300000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "366,763"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 45441500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "454,415"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 54114600000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "541,146"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 8673200000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "86,732"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 51329400000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "513,294"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 64193500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "641,935"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 12864000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "128,640"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 29642400000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "296,424"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 60344100000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "603,441"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 30701700000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "307,017"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 36764500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "367,645"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 52817400000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "528,174"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 16052800000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "160,528"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 85016900000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "850,169"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 59176900000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "591,769"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": -25840000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "-258,400"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 37122900000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "371,229"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 68688100000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "686,881"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 31565200000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "315,652"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 52644500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "526,445"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 49943600000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "499,436"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": -2701000000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "-27,010"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 33849200000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "338,492"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 62963500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "629,635"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 29114300000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "291,143"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 34431500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "344,315"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 68910700000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "689,107"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 34479200000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "344,792"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "September",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 54366300000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "543,663"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "September",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 34572500000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "345,725"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "September",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": -19793800000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "-197,938"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 523461600000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "5,234,616"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 700998600000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "7,009,986"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 177536900000000,
+   "row_path": [
+    "FY 2025"
+   ],
+   "page": 5,
+   "printed": "1,775,369"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 40437100000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "404,371"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 68870400000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "688,704"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "October",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 28433300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "284,333"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 33600200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "336,002"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 50927900000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "509,279"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "November",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 17327700000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "173,277"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 48438400000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "484,384"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 62913600000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "629,136"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "December",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 14475200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "144,752"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 56005200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "560,052"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 65466700000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "654,667"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "January",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 9461500000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "94,615"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 31312200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "313,122"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 62062300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "620,623"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "February",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 30750100000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "307,501"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 38486300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "384,863"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 54896300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "548,963"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "March",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 16410000000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "164,100"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": -21502400000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "-215,024"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 83734300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "837,343"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "April",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 62231900000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "622,319"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 29264800000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "292,648"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 33551200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "335,512"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "May",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 62816000000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "628,160"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 12030500000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "120,305"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 49576100000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "495,761"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "June",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 61606700000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "616,067"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 43228600000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "432,286"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 33401000000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "334,010"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "July",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 76629600000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "766,296"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 16679700000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "166,797"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 36003300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "360,033"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "August",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 52683000000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "526,830"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Receipts",
+   "value_cents": 484545200000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "4,845,452"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Outlays",
+   "value_cents": 681104300000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "6,811,043"
+  },
+  {
+   "table": "Table 1",
+   "line_label": "Year-to-Date",
+   "line_number": null,
+   "column": "Deficit/Surplus (-)",
+   "value_cents": 196559100000000,
+   "row_path": [
+    "FY 2026"
+   ],
+   "page": 5,
+   "printed": "1,965,591"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Individual Income Taxes",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 17904000000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "179,040"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Individual Income Taxes",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 254799800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "2,547,998"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Individual Income Taxes",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 235763100000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "2,357,631"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Individual Income Taxes",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 262989900000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "2,629,899"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corporation Income Taxes",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 194800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "1,948"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corporation Income Taxes",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 29485700000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "294,857"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corporation Income Taxes",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 38961400000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "389,614"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corporation Income Taxes",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 39864000000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "398,640"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (Off-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 10374700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "103,747"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (Off-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 122953700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "1,229,537"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (Off-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 118360700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "1,183,607"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (Off-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 136765500000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "1,367,655"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (On-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 3170700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "31,707"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (On-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 37736700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "377,367"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (On-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 36960000000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "369,600"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Employment and General Retirement (On-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 41925800000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "419,258"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Unemployment Insurance",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 435600000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "4,356"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Unemployment Insurance",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 4864100000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "48,641"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Unemployment Insurance",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 5330100000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "53,301"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Unemployment Insurance",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 5377700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "53,777"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Retirement",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 72400000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "724"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Retirement",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 773600000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "7,736"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Retirement",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 785000000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "7,850"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Retirement",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 912500000000,
+   "row_path": [
+    "Budget Receipts",
+    "Social Insurance and Retirement Receipts:"
+   ],
+   "page": 8,
+   "printed": "9,125"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Excise Taxes",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 829900000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "8,299"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Excise Taxes",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 9292100000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "92,921"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Excise Taxes",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 9315700000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "93,157"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Excise Taxes",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 10558800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "105,588"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Estate and Gift Taxes",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 202800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "2,028"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Estate and Gift Taxes",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 3603400000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "36,034"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Estate and Gift Taxes",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 2642700000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "26,427"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Estate and Gift Taxes",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 3579500000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "35,795"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Customs Duties",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1283600000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "12,836"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Customs Duties",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 16730800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "167,308"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Customs Duties",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 16519100000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "165,191"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Customs Duties",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 40605900000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "406,059"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Miscellaneous Receipts",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1534800000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "15,348"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Miscellaneous Receipts",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 4305400000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "43,054"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Miscellaneous Receipts",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 4457500000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "44,575"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Miscellaneous Receipts",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 4990900000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "49,909"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Receipts",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 36003300000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "360,033"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Receipts",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 484545200000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "4,845,452"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Receipts",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 469095300000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "4,690,953"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Receipts",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 547570500000000,
+   "row_path": [
+    "Budget Receipts"
+   ],
+   "page": 8,
+   "printed": "5,475,705"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 25628600000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "256,286"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 361591600000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "3,615,916"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 350734700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "3,507,347"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 410805000000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "4,108,050"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 10374700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "103,747"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 122953700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "1,229,537"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 118360700000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "1,183,607"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 136765500000000,
+   "row_path": [
+    "Budget Receipts",
+    "Total Receipts"
+   ],
+   "page": 8,
+   "printed": "1,367,655"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Legislative Branch",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 63400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "634"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Legislative Branch",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 647100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "6,471"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Legislative Branch",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 642000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "6,420"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Legislative Branch",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 849900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "8,499"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Judicial Branch",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 76500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "765"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Judicial Branch",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 914000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "9,140"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Judicial Branch",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 887500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "8,875"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Judicial Branch",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 1037500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "10,375"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Agriculture",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1404600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "14,046"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Agriculture",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 20229300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "202,293"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Agriculture",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 21419400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "214,194"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Agriculture",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 23884100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "238,841"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Commerce",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 153100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,531"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Commerce",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 1300000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "13,000"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Commerce",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 2824500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "28,245"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Commerce",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2117000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "21,170"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Defense--Military Programs",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 6792300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "67,923"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Defense--Military Programs",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 83263300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "832,633"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Defense--Military Programs",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 79696400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "796,964"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Defense--Military Programs",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 91370500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "913,705"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Education",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 838900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "8,389"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Education",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 6132700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "61,327"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Education",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 13999700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "139,997"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Education",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 6218800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "62,188"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Energy",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 448800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "4,488"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Energy",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 4746700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "47,467"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Energy",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 4763400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "47,634"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Energy",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 5964100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "59,641"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Health and Human Services",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 9749000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "97,490"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Health and Human Services",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 182237800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,822,378"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Health and Human Services",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 176978600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,769,786"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Health and Human Services",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 203598000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "2,035,980"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Homeland Security",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1069800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "10,698"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Homeland Security",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 9822200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "98,222"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Homeland Security",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 10452000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "104,520"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Homeland Security",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 11634100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "116,341"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Housing and Urban Development",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 487300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "4,873"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Housing and Urban Development",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 6168700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "61,687"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Housing and Urban Development",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 4619700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "46,197"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Housing and Urban Development",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 7603100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "76,031"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of the Interior",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -84600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-846"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of the Interior",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 1283200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "12,832"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of the Interior",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 1892100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "18,921"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of the Interior",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2429200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "24,292"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Justice",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 463700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "4,637"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Justice",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 4130700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "41,307"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Justice",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 4031100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "40,311"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Justice",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 5151600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "51,516"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Labor",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 405100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "4,051"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Labor",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 5135800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "51,358"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Labor",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 5430600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "54,306"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Labor",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 7157900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "71,579"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of State",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 236700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "2,367"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of State",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 2489200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "24,892"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of State",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 2619200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "26,192"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of State",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 3535100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "35,351"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Transportation",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1159900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "11,599"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Transportation",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 10959500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "109,595"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Transportation",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 10925000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "109,250"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Transportation",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 13154500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "131,545"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest on Treasury Debt Securities (Gross)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 9776900000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "97,769"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest on Treasury Debt Securities (Gross)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 126736200000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "1,267,362"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest on Treasury Debt Securities (Gross)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 112434400000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "1,124,344"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest on Treasury Debt Securities (Gross)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 130125500000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "1,301,255"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1518500000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "15,185"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 25295600000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "252,956"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 27195300000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "271,953"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 22142800000000,
+   "row_path": [
+    "Budget Outlays",
+    "Department of the Treasury:"
+   ],
+   "page": 8,
+   "printed": "221,428"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Veterans Affairs",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 3501000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "35,010"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Veterans Affairs",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 39505900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "395,059"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Veterans Affairs",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 35933300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "359,333"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Department of Veterans Affairs",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 43975200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "439,752"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corps of Engineers",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 119600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,196"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corps of Engineers",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 1090000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "10,900"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corps of Engineers",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 1200500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "12,005"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Corps of Engineers",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 809900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "8,099"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Defense Civil Programs",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -94900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-949"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Defense Civil Programs",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 5745800000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "57,458"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Defense Civil Programs",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 7563700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "75,637"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other Defense Civil Programs",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 7695000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "76,950"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Environmental Protection Agency",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 204500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "2,045"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Environmental Protection Agency",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 1598300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "15,983"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Environmental Protection Agency",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 3550500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "35,505"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Environmental Protection Agency",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2232300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "22,323"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Executive Office of the President",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 7300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "73"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Executive Office of the President",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -116600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-1,166"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Executive Office of the President",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -50500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-505"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Executive Office of the President",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": -32700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-327"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "General Services Administration",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -22700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-227"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "General Services Administration",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -106400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-1,064"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "General Services Administration",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -24300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-243"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "General Services Administration",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 176000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,760"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "International Assistance Programs",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 385400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "3,854"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "International Assistance Programs",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 2119500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "21,195"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "International Assistance Programs",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 1906100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "19,061"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "International Assistance Programs",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2447700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "24,477"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Aeronautics and Space Administration",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 180900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,809"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Aeronautics and Space Administration",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 2121600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "21,216"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Aeronautics and Space Administration",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 2226400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "22,264"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Aeronautics and Space Administration",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2462900000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "24,629"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Science Foundation",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 90700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "907"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Science Foundation",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 795200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "7,952"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Science Foundation",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 888000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "8,880"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "National Science Foundation",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 1047300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "10,473"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Office of Personnel Management",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 1060000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "10,600"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Office of Personnel Management",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 12428700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "124,287"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Office of Personnel Management",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 11701100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "117,011"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Office of Personnel Management",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 13254200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "132,542"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Small Business Administration",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 17100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "171"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Small Business Administration",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 1168000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "11,680"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Small Business Administration",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 74100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "741"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Small Business Administration",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 1214200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "12,142"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Social Security Administration",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 14173200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "141,732"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Social Security Administration",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 158672500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,586,725"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Social Security Administration",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 151259700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,512,597"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Social Security Administration",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 174581100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "1,745,811"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Independent Agencies",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -21100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-211"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Independent Agencies",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 399200000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "3,992"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Independent Agencies",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 1516500000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "15,165"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Independent Agencies",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 2105700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "21,057"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Allowances",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": -2600000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-26"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -925200000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-9,252"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -21594100000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-215,941"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -18293800000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-182,938"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Interest",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": -20343400000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-203,434"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -552500000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-5,525"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -14215300000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-142,153"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -13836100000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-138,361"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Other",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": -15553100000000,
+   "row_path": [
+    "Budget Outlays",
+    "Undistributed Offsetting Receipts:"
+   ],
+   "page": 8,
+   "printed": "-155,531"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Outlays",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 52683000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "526,830"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Outlays",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 681104300000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "6,811,043"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Outlays",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 666426000000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "6,664,260"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Total Outlays",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 754043400000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "7,540,434"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 38791700000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "387,917"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 543021900000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "5,430,219"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 536522900000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "5,365,229"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 600868500000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "6,008,685"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": 13891300000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "138,913"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": 138082400000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "1,380,824"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": 129903100000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "1,299,031"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Budget | Estimates | Full Fiscal | Year",
+   "value_cents": 153174900000000,
+   "row_path": [
+    "Budget Outlays",
+    "Total Outlays"
+   ],
+   "page": 8,
+   "printed": "1,531,749"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Surplus (+) or Deficit (-)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -16679700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-166,797"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Surplus (+) or Deficit (-)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -196559100000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-1,965,591"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "Surplus (+) or Deficit (-)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -197330700000000,
+   "row_path": [
+    "Budget Outlays"
+   ],
+   "page": 8,
+   "printed": "-1,973,307"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -13163100000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-131,631"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -181430400000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-1,814,304"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(On-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -185788300000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-1,857,883"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "This | Month",
+   "value_cents": -3516600000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-35,166"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Current | Fiscal Year | to Date",
+   "value_cents": -15128700000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-151,287"
+  },
+  {
+   "table": "Table 3",
+   "line_label": "(Off-Budget)",
+   "line_number": null,
+   "column": "Comparable | Prior Period | Year to Date",
+   "value_cents": -11542400000000,
+   "row_path": [
+    "Budget Outlays",
+    "Surplus (+) or Deficit (-)"
+   ],
+   "page": 8,
+   "printed": "-115,424"
+  }
+ ],
+ "controls": {
+  "Table 1": {
+   "FY 2025 Year-to-Date": {
+    "Receipts": 523461600000000,
+    "Outlays": 700998600000000,
+    "Deficit/Surplus (-)": 177536900000000
+   },
+   "FY 2026 Year-to-Date": {
+    "Receipts": 484545200000000,
+    "Outlays": 681104300000000,
+    "Deficit/Surplus (-)": 196559100000000
+   }
+  },
+  "Table 3": {
+   "This | Month": {
+    "total_receipts": 36003300000000,
+    "total_outlays": 52683000000000,
+    "surplus_deficit": -16679700000000,
+    "receipts_on_budget": 25628600000000,
+    "receipts_off_budget": 10374700000000,
+    "outlays_on_budget": 38791700000000,
+    "outlays_off_budget": 13891300000000,
+    "surplus_on_budget": -13163100000000,
+    "surplus_off_budget": -3516600000000
+   },
+   "Current | Fiscal Year | to Date": {
+    "total_receipts": 484545200000000,
+    "total_outlays": 681104300000000,
+    "surplus_deficit": -196559100000000,
+    "receipts_on_budget": 361591600000000,
+    "receipts_off_budget": 122953700000000,
+    "outlays_on_budget": 543021900000000,
+    "outlays_off_budget": 138082400000000,
+    "surplus_on_budget": -181430400000000,
+    "surplus_off_budget": -15128700000000
+   },
+   "Comparable | Prior Period | Year to Date": {
+    "total_receipts": 469095300000000,
+    "total_outlays": 666426000000000,
+    "surplus_deficit": -197330700000000,
+    "receipts_on_budget": 350734700000000,
+    "receipts_off_budget": 118360700000000,
+    "outlays_on_budget": 536522900000000,
+    "outlays_off_budget": 129903100000000,
+    "surplus_on_budget": -185788300000000,
+    "surplus_off_budget": -11542400000000
+   },
+   "Budget | Estimates | Full Fiscal | Year": {
+    "total_receipts": 547570500000000,
+    "total_outlays": 754043400000000,
+    "surplus_deficit": null,
+    "receipts_on_budget": 410805000000000,
+    "receipts_off_budget": 136765500000000,
+    "outlays_on_budget": 600868500000000,
+    "outlays_off_budget": 153174900000000,
+    "surplus_on_budget": null,
+    "surplus_off_budget": null
+   }
+  }
+ },
+ "flags": [
+  {
+   "code": "footnote_marker_skipped",
+   "detail": "Table 1: superscript '1' at x=398.4,y=296.0 treated as footnote reference, not a value"
+  },
+  {
+   "code": "footnote_marker_skipped",
+   "detail": "Table 3: superscript '1' at x=377.0,y=320.9 treated as footnote reference, not a value"
+  },
+  {
+   "code": "footnote_marker_skipped",
+   "detail": "Table 3: superscript '2' at x=377.0,y=360.1 treated as footnote reference, not a value"
+  }
+ ],
+ "tables": {
+  "Table 1": {
+   "title": "Table 1. Summary of Receipts, Outlays, and the Deficit/Surplus of the U.S. Government, Fiscal Years 2025 and 2026, by Month",
+   "columns": [
+    "Receipts",
+    "Outlays",
+    "Deficit/Surplus (-)"
+   ],
+   "stub_header": "Period"
+  },
+  "Table 3": {
+   "title": "Table 3. Summary of Receipts and Outlays of the U.S. Government, August 2026 and Other Periods",
+   "columns": [
+    "This | Month",
+    "Current | Fiscal Year | to Date",
+    "Comparable | Prior Period | Year to Date",
+    "Budget | Estimates | Full Fiscal | Year"
+   ],
+   "stub_header": "Classification"
+  }
+ },
+ "checks": [
+  {
+   "check": "T1 FY 2025 sum of months = Year-to-Date [Receipts]",
+   "lhs_cents": 523461500000000,
+   "rhs_cents": 523461600000000,
+   "diff_cents": -100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2025 sum of months = Year-to-Date [Outlays]",
+   "lhs_cents": 700998600000000,
+   "rhs_cents": 700998600000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2025 sum of months = Year-to-Date [Deficit/Surplus (-)]",
+   "lhs_cents": 177536900000000,
+   "rhs_cents": 177536900000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2025 October: Outlays - Receipts = Deficit",
+   "lhs_cents": 25745000000000,
+   "rhs_cents": 25745000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 November: Outlays - Receipts = Deficit",
+   "lhs_cents": 36676300000000,
+   "rhs_cents": 36676300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 December: Outlays - Receipts = Deficit",
+   "lhs_cents": 8673100000000,
+   "rhs_cents": 8673200000000,
+   "diff_cents": -100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 January: Outlays - Receipts = Deficit",
+   "lhs_cents": 12864100000000,
+   "rhs_cents": 12864000000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 February: Outlays - Receipts = Deficit",
+   "lhs_cents": 30701700000000,
+   "rhs_cents": 30701700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 March: Outlays - Receipts = Deficit",
+   "lhs_cents": 16052900000000,
+   "rhs_cents": 16052800000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 April: Outlays - Receipts = Deficit",
+   "lhs_cents": -25840000000000,
+   "rhs_cents": -25840000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 May: Outlays - Receipts = Deficit",
+   "lhs_cents": 31565200000000,
+   "rhs_cents": 31565200000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 June: Outlays - Receipts = Deficit",
+   "lhs_cents": -2700900000000,
+   "rhs_cents": -2701000000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 July: Outlays - Receipts = Deficit",
+   "lhs_cents": 29114300000000,
+   "rhs_cents": 29114300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 August: Outlays - Receipts = Deficit",
+   "lhs_cents": 34479200000000,
+   "rhs_cents": 34479200000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 September: Outlays - Receipts = Deficit",
+   "lhs_cents": -19793800000000,
+   "rhs_cents": -19793800000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2025 Year-to-Date: Outlays - Receipts = Deficit",
+   "lhs_cents": 177537000000000,
+   "rhs_cents": 177536900000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 sum of months = Year-to-Date [Receipts]",
+   "lhs_cents": 484545300000000,
+   "rhs_cents": 484545200000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2026 sum of months = Year-to-Date [Outlays]",
+   "lhs_cents": 681104400000000,
+   "rhs_cents": 681104300000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2026 sum of months = Year-to-Date [Deficit/Surplus (-)]",
+   "lhs_cents": 196559000000000,
+   "rhs_cents": 196559100000000,
+   "diff_cents": -100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2026 October: Outlays - Receipts = Deficit",
+   "lhs_cents": 28433300000000,
+   "rhs_cents": 28433300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 November: Outlays - Receipts = Deficit",
+   "lhs_cents": 17327700000000,
+   "rhs_cents": 17327700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 December: Outlays - Receipts = Deficit",
+   "lhs_cents": 14475200000000,
+   "rhs_cents": 14475200000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 January: Outlays - Receipts = Deficit",
+   "lhs_cents": 9461500000000,
+   "rhs_cents": 9461500000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 February: Outlays - Receipts = Deficit",
+   "lhs_cents": 30750100000000,
+   "rhs_cents": 30750100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 March: Outlays - Receipts = Deficit",
+   "lhs_cents": 16410000000000,
+   "rhs_cents": 16410000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 April: Outlays - Receipts = Deficit",
+   "lhs_cents": -21502400000000,
+   "rhs_cents": -21502400000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 May: Outlays - Receipts = Deficit",
+   "lhs_cents": 29264800000000,
+   "rhs_cents": 29264800000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 June: Outlays - Receipts = Deficit",
+   "lhs_cents": 12030600000000,
+   "rhs_cents": 12030500000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 July: Outlays - Receipts = Deficit",
+   "lhs_cents": 43228600000000,
+   "rhs_cents": 43228600000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 August: Outlays - Receipts = Deficit",
+   "lhs_cents": 16679700000000,
+   "rhs_cents": 16679700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 Year-to-Date: Outlays - Receipts = Deficit",
+   "lhs_cents": 196559100000000,
+   "rhs_cents": 196559100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 sum of Budget Receipts lines = Total Receipts [This | Month]",
+   "lhs_cents": 36003300000000,
+   "rhs_cents": 36003300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 sum of Budget Outlays lines = Total Outlays [This | Month]",
+   "lhs_cents": 52683200000000,
+   "rhs_cents": 52683000000000,
+   "diff_cents": 200000000,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 receipts_on_budget + receipts_off_budget = total_receipts [This | Month]",
+   "lhs_cents": 36003300000000,
+   "rhs_cents": 36003300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 outlays_on_budget + outlays_off_budget = total_outlays [This | Month]",
+   "lhs_cents": 52683000000000,
+   "rhs_cents": 52683000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 surplus_on_budget + surplus_off_budget = surplus_deficit [This | Month]",
+   "lhs_cents": -16679700000000,
+   "rhs_cents": -16679700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 Total Receipts - Total Outlays = Surplus/Deficit [This | Month]",
+   "lhs_cents": -16679700000000,
+   "rhs_cents": -16679700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 on-budget receipts - outlays = on-budget surplus [This | Month]",
+   "lhs_cents": -13163100000000,
+   "rhs_cents": -13163100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 off-budget receipts - outlays = off-budget surplus [This | Month]",
+   "lhs_cents": -3516600000000,
+   "rhs_cents": -3516600000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 sum of Budget Receipts lines = Total Receipts [Current | Fiscal Year | to Date]",
+   "lhs_cents": 484545300000000,
+   "rhs_cents": 484545200000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 sum of Budget Outlays lines = Total Outlays [Current | Fiscal Year | to Date]",
+   "lhs_cents": 681104300000000,
+   "rhs_cents": 681104300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 receipts_on_budget + receipts_off_budget = total_receipts [Current | Fiscal Year | to Date]",
+   "lhs_cents": 484545300000000,
+   "rhs_cents": 484545200000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 outlays_on_budget + outlays_off_budget = total_outlays [Current | Fiscal Year | to Date]",
+   "lhs_cents": 681104300000000,
+   "rhs_cents": 681104300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 surplus_on_budget + surplus_off_budget = surplus_deficit [Current | Fiscal Year | to Date]",
+   "lhs_cents": -196559100000000,
+   "rhs_cents": -196559100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 Total Receipts - Total Outlays = Surplus/Deficit [Current | Fiscal Year | to Date]",
+   "lhs_cents": -196559100000000,
+   "rhs_cents": -196559100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 on-budget receipts - outlays = on-budget surplus [Current | Fiscal Year | to Date]",
+   "lhs_cents": -181430300000000,
+   "rhs_cents": -181430400000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 off-budget receipts - outlays = off-budget surplus [Current | Fiscal Year | to Date]",
+   "lhs_cents": -15128700000000,
+   "rhs_cents": -15128700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 sum of Budget Receipts lines = Total Receipts [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": 469095300000000,
+   "rhs_cents": 469095300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 sum of Budget Outlays lines = Total Outlays [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": 666426100000000,
+   "rhs_cents": 666426000000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 receipts_on_budget + receipts_off_budget = total_receipts [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": 469095400000000,
+   "rhs_cents": 469095300000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 outlays_on_budget + outlays_off_budget = total_outlays [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": 666426000000000,
+   "rhs_cents": 666426000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 surplus_on_budget + surplus_off_budget = surplus_deficit [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": -197330700000000,
+   "rhs_cents": -197330700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 Total Receipts - Total Outlays = Surplus/Deficit [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": -197330700000000,
+   "rhs_cents": -197330700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 on-budget receipts - outlays = on-budget surplus [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": -185788200000000,
+   "rhs_cents": -185788300000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 off-budget receipts - outlays = off-budget surplus [Comparable | Prior Period | Year to Date]",
+   "lhs_cents": -11542400000000,
+   "rhs_cents": -11542400000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 sum of Budget Receipts lines = Total Receipts [Budget | Estimates | Full Fiscal | Year]",
+   "lhs_cents": 547570500000000,
+   "rhs_cents": 547570500000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 sum of Budget Outlays lines = Total Outlays [Budget | Estimates | Full Fiscal | Year]",
+   "lhs_cents": 754043400000000,
+   "rhs_cents": 754043400000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 3
+  },
+  {
+   "check": "T3 receipts_on_budget + receipts_off_budget = total_receipts [Budget | Estimates | Full Fiscal | Year]",
+   "lhs_cents": 547570500000000,
+   "rhs_cents": 547570500000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T3 outlays_on_budget + outlays_off_budget = total_outlays [Budget | Estimates | Full Fiscal | Year]",
+   "lhs_cents": 754043400000000,
+   "rhs_cents": 754043400000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 1
+  },
+  {
+   "check": "T1 FY 2026 August Receipts = T3 This Month",
+   "lhs_cents": 36003300000000,
+   "rhs_cents": 36003300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2026 Year-to-Date Receipts = T3 Current FYTD",
+   "lhs_cents": 484545200000000,
+   "rhs_cents": 484545200000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2026 August Outlays = T3 This Month",
+   "lhs_cents": 52683000000000,
+   "rhs_cents": 52683000000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2026 Year-to-Date Outlays = T3 Current FYTD",
+   "lhs_cents": 681104300000000,
+   "rhs_cents": 681104300000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2026 August Deficit = -(T3 This Month Surplus)",
+   "lhs_cents": 16679700000000,
+   "rhs_cents": 16679700000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2026 YTD Deficit = -(T3 Current FYTD Surplus)",
+   "lhs_cents": 196559100000000,
+   "rhs_cents": 196559100000000,
+   "diff_cents": 0,
+   "ties": true,
+   "rounding_tolerance_millions": 0
+  },
+  {
+   "check": "T1 FY 2025 Oct-Aug Receipts = T3 Comparable Prior Period YTD",
+   "lhs_cents": 469095200000000,
+   "rhs_cents": 469095300000000,
+   "diff_cents": -100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  },
+  {
+   "check": "T1 FY 2025 Oct-Aug Outlays = T3 Comparable Prior Period YTD",
+   "lhs_cents": 666426100000000,
+   "rhs_cents": 666426000000000,
+   "diff_cents": 100000000,
+   "ties": true,
+   "rounding_tolerance_millions": 6
+  }
+ ]
+}

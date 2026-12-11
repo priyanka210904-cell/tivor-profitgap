@@ -1,0 +1,46 @@
+{
+ "answers": [
+  {
+   "category": "customer_receipts",
+   "party_key": "PK-0004",
+   "reason": null
+  },
+  {
+   "category": "raw_material",
+   "party_key": "PK-0005",
+   "reason": null
+  },
+  {
+   "category": "owner_drawings",
+   "party_key": "PK-0006",
+   "reason": null
+  },
+  {
+   "category": "taxes_paid",
+   "party_key": "PK-0011",
+   "reason": null
+  },
+  {
+   "category": "capital_spend",
+   "party_key": "PK-0012",
+   "reason": null
+  },
+  {
+   "category": "side_sales",
+   "party_key": "PK-0014",
+   "reason": null
+  },
+  {
+   "category": "insurance",
+   "party_key": "PK-0016",
+   "reason": null
+  },
+  {
+   "category": "power_fuel",
+   "party_key": "PK-0024",
+   "reason": null
+  }
+ ],
+ "decided_by": "00000000-0000-4000-8000-000000000002",
+ "note": "Recorded person decisions on the label queue (synthetic). OAKMONT AUCTION HOUSE is left unanswered."
+}

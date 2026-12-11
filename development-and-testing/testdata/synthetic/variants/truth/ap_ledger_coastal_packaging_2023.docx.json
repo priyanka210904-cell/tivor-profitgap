@@ -1,0 +1,349 @@
+{
+  "doc": "ap_ledger_coastal_packaging_2023.docx",
+  "status": "extracted",
+  "doc_type": "account_ledger",
+  "records": [
+    {
+      "date": "2023-01-12",
+      "ref": "PUR-7825",
+      "description": "By Purchase - Divider inserts 12-cell",
+      "debit_cents": 0,
+      "credit_cents": 224300
+    },
+    {
+      "date": "2023-01-18",
+      "ref": "PMT-2201",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 345000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-01-26",
+      "ref": "PUR-7828",
+      "description": "By Purchase - Gift boxes 6-jar",
+      "debit_cents": 0,
+      "credit_cents": 164051
+    },
+    {
+      "date": "2023-02-08",
+      "ref": "PMT-2205",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 280000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-02-12",
+      "ref": "PUR-7829",
+      "description": "By Purchase - Divider inserts 12-cell",
+      "debit_cents": 0,
+      "credit_cents": 277200
+    },
+    {
+      "date": "2023-02-22",
+      "ref": "PUR-7831",
+      "description": "By Purchase - Gift boxes 6-jar",
+      "debit_cents": 0,
+      "credit_cents": 361550
+    },
+    {
+      "date": "2023-02-23",
+      "ref": "PMT-2209",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 420000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-03-12",
+      "ref": "PUR-7833",
+      "description": "By Purchase - Kraft tape 3in",
+      "debit_cents": 0,
+      "credit_cents": 276775
+    },
+    {
+      "date": "2023-03-14",
+      "ref": "PMT-2210",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 480811,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-03-25",
+      "ref": "PUR-7835",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 468500
+    },
+    {
+      "date": "2023-03-28",
+      "ref": "PMT-2211",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 415000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-04-07",
+      "ref": "PUR-7837",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 278551
+    },
+    {
+      "date": "2023-04-16",
+      "ref": "PMT-2215",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 310000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-04-23",
+      "ref": "PUR-7838",
+      "description": "By Purchase - Divider inserts 12-cell",
+      "debit_cents": 0,
+      "credit_cents": 188375
+    },
+    {
+      "date": "2023-05-01",
+      "ref": "PMT-2219",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 270000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-05-05",
+      "ref": "PUR-7839",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 459319
+    },
+    {
+      "date": "2023-05-19",
+      "ref": "PUR-7841",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 273800
+    },
+    {
+      "date": "2023-05-23",
+      "ref": "PMT-2220",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 488707,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-06-03",
+      "ref": "PUR-7842",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 135200
+    },
+    {
+      "date": "2023-06-10",
+      "ref": "PMT-2223",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 389588,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-06-23",
+      "ref": "PUR-7843",
+      "description": "By Purchase - Gift boxes 6-jar",
+      "debit_cents": 0,
+      "credit_cents": 381750
+    },
+    {
+      "date": "2023-07-01",
+      "ref": "PMT-2227",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 289032,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-07-08",
+      "ref": "PUR-7845",
+      "description": "By Purchase - Pallet corner boards",
+      "debit_cents": 0,
+      "credit_cents": 197440
+    },
+    {
+      "date": "2023-07-17",
+      "ref": "PMT-2229",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 310000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-07-21",
+      "ref": "PUR-7846",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 341250
+    },
+    {
+      "date": "2023-07-28",
+      "ref": "PMT-2231",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 265000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-08-03",
+      "ref": "PMT-2234",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 200000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-08-10",
+      "ref": "PUR-7847",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 411500
+    },
+    {
+      "date": "2023-08-22",
+      "ref": "PMT-2237",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 255000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-08-24",
+      "ref": "PUR-7850",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 350500
+    },
+    {
+      "date": "2023-09-03",
+      "ref": "PUR-7852",
+      "description": "By Purchase - Divider inserts 12-cell",
+      "debit_cents": 0,
+      "credit_cents": 451300
+    },
+    {
+      "date": "2023-09-08",
+      "ref": "PMT-2239",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 670000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-09-16",
+      "ref": "PUR-7855",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 423025
+    },
+    {
+      "date": "2023-09-27",
+      "ref": "PMT-2241",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 405000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-10-05",
+      "ref": "PUR-7856",
+      "description": "By Purchase - Divider inserts 12-cell",
+      "debit_cents": 0,
+      "credit_cents": 485326
+    },
+    {
+      "date": "2023-10-11",
+      "ref": "PMT-2244",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 536031,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-10-25",
+      "ref": "PUR-7858",
+      "description": "By Purchase - Corrugated cartons",
+      "debit_cents": 0,
+      "credit_cents": 225600
+    },
+    {
+      "date": "2023-11-01",
+      "ref": "PMT-2245",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 105000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-11-07",
+      "ref": "PUR-7861",
+      "description": "By Purchase - Kraft tape 3in",
+      "debit_cents": 0,
+      "credit_cents": 358875
+    },
+    {
+      "date": "2023-11-19",
+      "ref": "PUR-7862",
+      "description": "By Purchase - Stretch film 18in",
+      "debit_cents": 0,
+      "credit_cents": 247100
+    },
+    {
+      "date": "2023-11-20",
+      "ref": "PMT-2247",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 100000,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-12-09",
+      "ref": "PUR-7865",
+      "description": "By Purchase - Shipping labels 4x6",
+      "debit_cents": 0,
+      "credit_cents": 475525
+    },
+    {
+      "date": "2023-12-12",
+      "ref": "PMT-2248",
+      "description": "To Payment - ACH Summit Natl Bk",
+      "debit_cents": 195338,
+      "credit_cents": 0
+    },
+    {
+      "date": "2023-12-19",
+      "ref": "PUR-7867",
+      "description": "By Purchase - Pallet corner boards",
+      "debit_cents": 0,
+      "credit_cents": 481150
+    }
+  ],
+  "controls": {
+    "balance_side_positive": "Cr",
+    "opening_balance_cents": 612000,
+    "closing_balance_cents": 1820455,
+    "total_debit_cents": 6729507,
+    "total_credit_cents": 7937962
+  },
+  "flags": [
+    {
+      "code": "transaction_outside_table",
+      "detail": "Transaction printed as a paragraph between table 2 and table 3: 07/21/2023 PUR-7846 By Purchase - Stretch film 18in 3,412.50; included as credit 3,412.50 (PUR-7846, 07/21/2023). Table 3 first row balance 3,769.23 Cr only reconciles with it included."
+    },
+    {
+      "code": "duplicated_debit_credit",
+      "detail": "Table 2 row 5 (06/03/2023 PUR-7842 By Purchase - Corrugated cartons) shows 1,352.00 in BOTH Debit and Credit; balance moves from 5,749.03 Cr to 7,101.03 Cr (+1,352.00), so it is a credit only; debit ignored."
+    },
+    {
+      "code": "merged_row_split",
+      "detail": "Table 3 row holds two transactions: 08/03/2023 PMT-2234 debit 2,000.00 and 08/10/2023 PUR-7847 credit 4,115.00; balance 5,884.23 Cr is after both; split into two records."
+    },
+    {
+      "code": "excluded_rows",
+      "detail": "Excluded non-transaction rows: Opening Balance (6,120.00 Cr), Balance c/f at end of table 1 and Balance b/f at start of table 2 (3,304.91 Cr), Total row in table 3 (Debit 67,295.07, Credit 79,379.62)."
+    },
+    {
+      "code": "closing_from_paragraph",
+      "detail": "Closing balance taken from final paragraph 'Closing Balance as on 12/31/2023 : 18,204.55 Cr'; not printed in any table."
+    }
+  ],
+  "expected_flags": [
+    "Transaction outside the tables: paragraph between table 2 and table 3 '07/21/2023 PUR-7846 By Purchase - Stretch film 18in 3,412.50' must be included as a credit of 3,412.50",
+    "Duplicated amount: 06/03/2023 PUR-7842 shows 1,352.00 in both Debit and Credit; balance change shows it is a credit only",
+    "Merged row: PMT-2234 (08/03/2023, debit 2,000.00) and PUR-7847 (08/10/2023, credit 4,115.00) share one table row and must be split"
+  ]
+}

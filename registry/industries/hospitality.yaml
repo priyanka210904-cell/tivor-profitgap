@@ -1,0 +1,321 @@
+# registry/industries/hospitality.yaml  (DRAFT, change B of build/CHANGE-SPEC-2026-10-02b.md)
+# Written with build/09-DASHBOARD-TEMPLATES.md §4. Copied to registry/industries/hospitality.yaml in Phase 1 (CLAUDE.md §9.2 item 129).
+# Built from: design/dashboards/specs/hospitality.js (structure; sample data only), docs/80-industries/hospitality.md (research, cited),
+# design/dashboards/SPEC.md §2 (pack table). Production refuses real client jobs while `status` is draft.
+# Conventions: as registry/modules.yaml (decimals are quoted strings; titles have no digit; KPI definitions hold fixed
+# constants only, never a client figure or date; no banned word in any text a person reads).
+
+schema_version: 1
+status: approved        # owner, 2026-11-27 (relayed in chat)
+approved_by: owner
+approved_at: "2026-11-27"
+drafted_by: "Claude Code, with build/09-DASHBOARD-TEMPLATES.md"
+drafted_on: "2026-10-02"
+
+id: hospitality
+label: "Hotels & hospitality"
+version: 1
+research: "docs/80-industries/hospitality.md"
+design_spec: "design/dashboards/specs/hospitality.js"
+sample_client:            # made-up; design, Figma and tests only
+  name: "Sample Harbour Hotel"
+  country: IN
+  currency: INR
+
+# How the pack is suggested at client creation (chapter 09 §4.5). The person confirms; fallback is generic.
+selection:
+  suggest_for_groups: [travel_logistics_infrastructure, consumer]   # keys of registry/industries.yaml (key names proposed, chapter 09 §4.5)
+  match_keywords: ["hotel", "hotels", "resort", "homestay", "guest house", "lodge", "hospitality", "motel", "inn"]
+  fallback: generic
+
+look:
+  layout: story
+  motif:
+    pattern: waves
+    pattern_drawn_as: waves     # design/dashboards/assets/modules.js motifName()
+    glyph: key-bed
+    glyph_drawn_as: bed
+  accent_colour: null    # monochrome (U4); one token could add an accent later (default, owner can change)
+  hero:
+    type: flow
+    modules: [lib.channel_flow, base.sources_uses]
+    spec_heroes: [s_flow_channels, s_cash_flow]   # the sample questions' heroes in the design spec
+    why: "A hotel sells the same room through many channels; a flow from gross bookings through commissions to net shows what each channel really keeps."
+
+# Words the pack uses in titles and findings ({token} in module titles). From the design spec, plus the
+# standard tokens customer(s) and item(s) (chapter 09 §4.4).
+vocabulary:
+  unit: "room night"
+  units: "room nights"
+  guest: "guest"
+  guests: "guests"
+  place: "hotel"
+  rooms: "rooms"   # 2026-12-01: was the sample hotel's room count; no digits in vocabulary (DTP-05)
+  customer: "guest"
+  customers: "guests"
+  item: "booking channel"
+  items: "booking channels"
+
+# The KPI set (block 3). The composer picks 4 to 6 that are proved. `metric` is the canonical id (chapter 09 §4.3);
+# `spec_metric` is the id used in the design spec. `label` is this pack's wording (needs display_name_by_pack, §4.3).
+# 09 DTP-54: the one after-interest result shown in headlines; any other after-interest figure is shown with its
+# difference explained (owner 2026-12-03, key-numbers-proposed-2026-12-03.yaml: cash basis for every pack).
+primary_result_metric: after_interest_cash
+
+kpis:
+  - metric: occupancy_pct
+    status: new
+    label: "Occupancy"
+    definition: "Room nights sold ÷ room nights available"
+    spec_id: occupancy
+  - metric: adr
+    status: new
+    label: "Average room rate (ADR)"
+    definition: "Room revenue ÷ room nights sold"
+    spec_id: adr
+  - metric: revpar
+    status: new
+    label: "Revenue per available room (RevPAR)"
+    definition: "Room revenue ÷ room nights available"
+    spec_id: revpar
+  - metric: net_revpar
+    status: new
+    label: "Net RevPAR"
+    definition: "(Room revenue − commissions − paid boosts − payment fees) ÷ room nights available"
+    spec_id: net_revpar
+  - metric: goppar
+    status: new
+    label: "Gross operating profit per available room (GOPPAR)"
+    definition: "Gross operating profit ÷ room nights available"
+    spec_id: goppar
+  - metric: acquisition_cost_pct
+    status: new
+    label: "Cost to sell a room"
+    definition: "(Commissions + paid boosts + payment fees) ÷ room revenue"
+    spec_id: cost_to_sell
+
+composition:
+  max_modules: 8                 # default, owner can change (setting dashboard_max_modules)
+  min_modules: 1
+  hero_must_be_type: flow
+  hero_fallback: "the module that best answers the most important branch, with the reason in basis (compose_dashboard@v1 [5])"
+
+# Every module this pack may use, bound to the design spec section it was drawn from. A section of the spec maps to
+# exactly one entry; base modules not listed here are still allowed (see also_allowed).
+module_pool:
+  - {section: s_flow_channels, module: lib.channel_flow, type: flow, hero: true}
+  - {section: s_cash_flow, module: base.sources_uses, type: flow, hero: true}
+  - {section: s_gop_bridge, module: lib.profit_bridge, type: waterfall, params: {measure: gross_operating_profit}}
+  - {section: s_ota_share, module: lib.metric_trend, type: line, params: {measure: [ota_share], grain: month}}
+  - {section: s_net_night, module: lib.ranked_by_item, type: hbars, params: {measure: net_revenue_per_room_night, dimension: "booking channel"}}
+  - {section: s_power, module: lib.period_bars, type: bars, params: {measure: [power_cost], grain: month, compare: "PREV"}}
+  - {section: s_ladder, module: base.margin_ladder, type: ladder, params: {per_unit: "occupied room"}}
+  - {section: s_cash_month, module: lib.monthly_in_out, type: bars}
+  - {section: s_loan_cover, module: lib.metric_trend, type: line, params: {measure: [loan_cover_ratio], grain: month}}
+  - {section: s_dues, module: lib.receivables_ageing, type: stacked_bar, params: {dimension: "customer type"}}
+  - {section: s_payout_days, module: lib.target_bullet, type: bullet, params: {measure: days_to_collect_by_type, dimension: "customer type", target_basis: efm_target}}
+  - {section: s_heat, module: lib.grid_heatmap, type: heatmap, params: {measure: occupancy_pct, rows: weekday, cols: month}}
+  - {section: s_full_nights, module: lib.period_bars, type: bars, params: {measure: [sold_out_nights], grain: month}}
+  - {section: s_rate_bands, module: lib.ranked_by_item, type: hbars, params: {measure: adr_change, dimension: "demand band"}}
+  - {section: s_annex, module: lib.options_table, type: table}
+also_allowed: [base.money_purpose, base.related_party, base.loans_by_facility, base.revenue_vs_cash, base.monthly_revenue_spend, base.expense_categories, base.top_customers, base.biggest_payments, base.bank_debits, base.payments_to_individuals, base.month_wise_table, lib.cash_bridge, lib.bank_vs_safe_level, lib.finding_note]   # base and common modules with default bindings
+
+# Records needed at intake (11 §5.2 reads this key). Two versions from the research data checklist. `why` copy is
+# written by 05; doc_types empty = "accepted and stored; used once supported" (11 MR-12).
+records_needed:
+  - record_id: profit_and_loss_balance_sheet
+    label: "Profit and loss, balance sheet"
+    doc_types: [profit_and_loss, balance_sheet]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF (signed accounts)", "Tally export (Excel or XML)"]
+    why: null
+    unlocks: [lib.channel_flow, base.sources_uses]
+  - record_id: general_ledger
+    label: "General ledger (commission, power, payroll, GST groups)"
+    doc_types: [general_ledger, payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Tally Excel export", "PDF ledger printout"]
+    why: null
+    unlocks: []
+  - record_id: bank_statements
+    label: "Bank statements (all accounts, including overdraft)"
+    doc_types: [bank_statement]
+    period: job_scope
+    priority: required
+    two_versions: ["PDF from the bank", "Excel or CSV download"]
+    why: null
+    unlocks: [lib.channel_flow, base.sources_uses]
+  - record_id: pms_night_audit_daily_occupancy
+    label: "PMS night audit / daily occupancy (rooms sold, ADR)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["PDF reports", "Excel or CSV export"]
+    why: null
+    unlocks: [lib.channel_flow, base.sources_uses]
+  - record_id: channel_manager_booking_export
+    label: "Channel manager booking export (source, gross, cancellations)"
+    doc_types: []
+    period: job_scope
+    priority: strongly_recommended
+    two_versions: ["CSV", "PDF summary report"]
+    why: null
+    unlocks: [lib.channel_flow, base.sources_uses]
+  - record_id: online_travel_site_invoices_and_payout_statement
+    label: "Online travel site invoices and payout statements"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "CSV or Excel from the extranet"]
+    why: null
+    unlocks: []
+  - record_id: debtors_ageing_and_receipts_register
+    label: "Debtors ageing and receipts register"
+    doc_types: [ageing]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF printout"]
+    why: null
+    unlocks: []
+  - record_id: payroll_register
+    label: "Payroll register (by department)"
+    doc_types: [payroll_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["Excel", "PDF payslip summary"]
+    why: null
+    unlocks: []
+  - record_id: electricity_and_fuel_bills
+    label: "Electricity and fuel bills"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF bills", "Excel bill log"]
+    why: null
+    unlocks: []
+  - record_id: gst_returns_and_purchase_register
+    label: "GST returns and purchase register"
+    doc_types: [purchase_register]
+    period: job_scope
+    priority: optional
+    two_versions: ["GSTR PDFs", "Excel purchase register"]
+    why: null
+    unlocks: []
+  - record_id: loan_statements_and_repayment_schedules
+    label: "Loan statements and repayment schedules"
+    doc_types: []
+    period: job_scope
+    priority: optional
+    two_versions: ["PDF", "Excel schedule"]
+    why: null
+    unlocks: []
+  - record_id: quotes_for_planned_works
+    label: "Quotes for planned works (annex, renovation)"
+    doc_types: []
+    period: latest
+    priority: optional
+    two_versions: ["PDF", "Excel cost sheet"]
+    why: null
+    unlocks: []
+
+# Radar: the rules live only in registry/radar_rules.yaml (selection by applies_when.industries). The research
+# proposals below are NOT active rules: each needs a rule entry, a source and owner approval (chapter 09 §4.7).
+# related_rule names the closest existing rule; its threshold and wording may differ from the research row.
+radar:
+  rules_file: "registry/radar_rules.yaml"
+  selection: "every enabled rule whose applies_when.industries is all or lists hospitality, and hospitality is not in exclude_industries"
+  pack_rule_proposals:
+    - name: "GST input credit lost"
+      metric_text: "Input GST on purchases after 22 Sep 2025 for hotels with rooms ≤ ₹7,500"
+      threshold_text: "Any amount > 0.5% of revenue"
+      why: "Became a cost under the new rate structure [5]"
+      sources: ["https://djubo.com/blog/gst-reforms-2025-hotels-restaurants"]
+      related_rule: null
+      status: proposed
+    - name: "Channel cancellations"
+      metric_text: "Cancellation rate, online travel sites vs direct"
+      threshold_text: "Online travel sites ≥ 1.5 × direct"
+      why: "Cloudbeds data shows 21.8% vs 10.6% across independents [10]; held rooms go unsold"
+      sources: ["https://www.asianhospitality.com/otas-vs-direct-bookings-independent-hotels-report/"]
+      related_rule: null
+      status: proposed
+    - name: "Slow corporate accounts"
+      metric_text: "Corporate dues over 60 days"
+      threshold_text: "> 10% of corporate billing, or any account over 90 days"
+      why: "Recovery falls with age"
+      sources: []
+      related_rule: rr_dso_drift
+      status: related_rule_exists
+    - name: "Payout gaps"
+      metric_text: "Online travel site payouts short or disputed over 60 days"
+      threshold_text: "Any amount"
+      why: "Short payments are lost if not disputed quickly [4]"
+      sources: ["https://blog.axisrooms.com/hotel-ota-reconciliation-india/"]
+      related_rule: null
+      status: proposed
+    - name: "Overdraft use"
+      metric_text: "Lowest month-end bank balance"
+      threshold_text: "Below zero, or within 20% of the overdraft limit"
+      why: "Early warning for capital spending paid from daily cash"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Power creep"
+      metric_text: "Power per occupied room vs last year"
+      threshold_text: "+5% or more"
+      why: "Usually equipment or controls, not prices alone"
+      sources: []
+      related_rule: null
+      status: proposed
+    - name: "Seasonal loan cover"
+      metric_text: "Operating cash ÷ loan payments, by month"
+      threshold_text: "Below 1.0 for 2+ months"
+      why: "Forecast risk for next monsoon (labelled forecast)"
+      sources: []
+      related_rule: rr_loan_service_gap
+      status: related_rule_exists
+
+# Benchmarks for rr_industry_benchmark (off). Values as reported in the research file; confirmed_by stays null
+# until the owner confirms; the rule also needs a range, not one value (11 O-12).
+benchmarks: []   # no KPI benchmark with a citable source in docs/80-industries/hospitality.md
+
+# Metric ids this pack draws (KPIs and module measures). exists = 04 §10.2; new_radar = proposed in
+# radar_rules.yaml; new = proposed here for metrics.yaml (04 owns), defined from the design spec section that uses it.
+metrics_needed:
+  - {id: occupancy_pct, status: new, seen_in: [s_heat, occupancy]}
+  - {id: adr, status: new, seen_in: [s_rate_bands, adr]}
+  - {id: revpar, status: new, seen_in: [revpar]}
+  - {id: net_revpar, status: new, seen_in: [net_revpar]}
+  - {id: goppar, status: new, seen_in: [goppar]}
+  - {id: acquisition_cost_pct, status: new, seen_in: [cost_to_sell]}
+  - {id: gross_operating_profit, status: new, seen_in: [s_gop_bridge]}
+  - {id: ota_share, status: new, seen_in: [s_ota_share]}
+  - {id: net_revenue_per_room_night, status: new, seen_in: [s_net_night]}
+  - {id: power_cost, status: new, seen_in: [s_power]}
+  - {id: loan_cover_ratio, status: new, seen_in: [s_loan_cover]}
+  - {id: days_to_collect_by_type, status: new, seen_in: [s_payout_days]}
+  - {id: sold_out_nights, status: new, seen_in: [s_full_nights]}
+  - {id: adr_change, status: new, seen_in: [s_rate_bands]}
+
+# Owner feature C3 (What's coming): KPIs code may forecast for block 5b and impact rule fi_pack_kpi_breach[*]
+# (15 §4.2; integration edit 15 §18). Starter proposals [est]; each needs a sourced limit, confirmed by the owner, before
+# its impact rule runs (limit: null until then). Methods are ids of registry/forecast_rules.yaml `methods`.
+forecastable_kpis:
+  - metric: occupancy_pct
+    grain: month
+    horizon: 6
+    candidate_methods: [seasonal_naive, seasonal_naive_growth, ets_seasonal, ets_level, naive]
+    range_form: additive
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed
+  - metric: adr
+    grain: month
+    horizon: 6
+    candidate_methods: [seasonal_naive, seasonal_naive_growth, ets_seasonal, ets_level, naive]
+    range_form: relative
+    max_mae: null                 # set from the back-test gate (15 §5.9) once a sample run exists
+    limit: null                   # {value, direction, source, confirmed_by} after the owner confirms a cited source
+    status: proposed

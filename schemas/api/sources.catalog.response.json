@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/sources.catalog.response.json",
+  "description": "sources.catalog response: the canonical data-type table in order (01 §3.2, 05 §5.7) and the two-versions sentence verbatim (CLAUDE.md §9.2 item 106).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "types",
+    "twoVersions"
+  ],
+  "properties": {
+    "types": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "n",
+          "title",
+          "exactInputs",
+          "extensions",
+          "readable",
+          "status",
+          "short",
+          "why"
+        ],
+        "properties": {
+          "key": {
+            "enum": [
+              "direct",
+              "bankfeed",
+              "export",
+              "document",
+              "scan"
+            ]
+          },
+          "n": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "exactInputs": {
+            "type": "string"
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "readable": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "twoVersions": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "sales_register",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-export-sales-A",
+    "format_fingerprint": {
+      "producer": "Export sales register, EUR / USD / INR columns (synthetic)",
+      "header_regex": "^Invoice No,Invoice Date,Customer Name,Description,Value Euro,Value USD,INR,No of FCL$",
+      "doc_type": "sales_register"
+    },
+    "columns": {
+      "invoice_no": {
+        "col": 1
+      },
+      "date": {
+        "col": 2,
+        "format": "DD.MM.YYYY"
+      },
+      "customer": {
+        "col": 3
+      },
+      "description": {
+        "col": 4,
+        "output": false
+      },
+      "amount_eur": {
+        "col": 5,
+        "as": "amount",
+        "currency": "EUR"
+      },
+      "amount_usd": {
+        "col": 6,
+        "as": "amount",
+        "currency": "USD"
+      },
+      "amount_inr": {
+        "col": 7,
+        "as": "amount",
+        "currency": "INR"
+      },
+      "fcl": {
+        "col": 8,
+        "output": false
+      }
+    },
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "invoice_no",
+            "op": "empty"
+          },
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "customer",
+            "op": "empty"
+          },
+          {
+            "field": "amount",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "sum": [
+        "amount"
+      ]
+    },
+    "control_rows": [
+      {
+        "name": "currency_column_totals",
+        "when": {
+          "description_regex": "^TOTAL$"
+        },
+        "fields": {
+          "printed_grand_total": "amount"
+        },
+        "foots": "all"
+      },
+      {
+        "name": "value_in_inr",
+        "into": "conversion",
+        "when": {
+          "description_regex": "^VALUE IN INR( |$)"
+        },
+        "fields": {
+          "converted": "amount"
+        },
+        "rates": {
+          "field": "description",
+          "to_regex": "^VALUE IN (?P<to>[A-Z]{3})\\b",
+          "regex": "\\b(?P<currency>[A-Z]{3}) @ (?P<rate>[0-9]+(?:\\.[0-9]+)?)"
+        }
+      },
+      {
+        "name": "total_value_in_rs",
+        "into": "conversion",
+        "when": {
+          "description_regex": "^TOTAL VALUE IN RS\\.$"
+        },
+        "fields": {
+          "converted_total": "amount_inr"
+        }
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "nonempty"
+            },
+            {
+              "field": "amount",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "empty"
+            },
+            {
+              "field": "amount",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "format": "xlsx",
+    "doc_type": "sales_register",
+    "sign": {
+      "convention": "signed_amount"
+    },
+    "scale": {
+      "default": "units"
+    },
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-export-sales-B",
+    "format_fingerprint": {
+      "header_regex": "(?i)invoice no.*customer.*value euro.*value usd.*inr",
+      "doc_type": "sales_register",
+      "producer": "Export sales register, EUR / USD / INR columns (synthetic)"
+    },
+    "columns": {
+      "invoice_no": {
+        "col": {
+          "header_regex": "^invoice no"
+        }
+      },
+      "date": {
+        "col": {
+          "header_regex": "^invoice date$"
+        }
+      },
+      "customer": {
+        "col": {
+          "header_regex": "^customer"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^description$"
+        },
+        "output": false
+      },
+      "amount_eur": {
+        "col": {
+          "header_regex": "euro"
+        },
+        "as": "amount",
+        "currency": "EUR"
+      },
+      "amount_usd": {
+        "col": {
+          "header_regex": "usd"
+        },
+        "as": "amount",
+        "currency": "USD"
+      },
+      "amount_inr": {
+        "col": {
+          "header_regex": "^inr$"
+        },
+        "as": "amount",
+        "currency": "INR"
+      },
+      "fcl": {
+        "col": {
+          "header_regex": "fcl"
+        },
+        "output": false
+      }
+    },
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "invoice_no",
+            "op": "empty"
+          },
+          {
+            "field": "customer",
+            "op": "empty"
+          },
+          {
+            "field": "amount",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "sum": [
+        "amount"
+      ]
+    },
+    "control_rows": [
+      {
+        "name": "column_totals",
+        "when": {
+          "row_text_regex": "(?i)^,*total,"
+        },
+        "fields": {
+          "printed_grand_total": "amount"
+        },
+        "foots": "all"
+      },
+      {
+        "name": "converted",
+        "into": "conversion",
+        "when": {
+          "row_text_regex": "(?i)^,*value in inr"
+        },
+        "fields": {
+          "converted": "amount"
+        },
+        "rates": {
+          "field": "description",
+          "to_regex": "(?i)value in (?P<to>[a-z]{3})",
+          "regex": "(?P<currency>[A-Z]{3})\\s*@\\s*(?P<rate>\\d[\\d.]*\\d)"
+        }
+      },
+      {
+        "name": "grand_in_rupees",
+        "into": "conversion",
+        "when": {
+          "row_text_regex": "(?i)^,*total value in rs"
+        },
+        "fields": {
+          "converted_total": "amount_inr"
+        }
+      }
+    ],
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "nonempty"
+            },
+            {
+              "field": "amount",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "invoice_no",
+              "op": "empty"
+            },
+            {
+              "field": "amount",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ]
+  }
+}

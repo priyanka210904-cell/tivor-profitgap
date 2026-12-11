@@ -1,0 +1,14 @@
+{
+  "name": "@tivor/ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small helpers shared by the console and the dashboard.",
+  "exports": {
+    ".": "./index.ts",
+    "./base.css": "./base.css",
+    "./console.css": "./console.css",
+    "./assets/tivor-logo.svg": "./assets/tivor-logo.svg"
+  },
+  "dependencies": { "@tivor/tokens": "workspace:*" }
+}

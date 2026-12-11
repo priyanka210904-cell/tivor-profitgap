@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output validation · Tivor</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-10 page-local layout only. Every colour comes from tokens.css variables. */
+  .section { margin-top: 32px; }
+  .section:first-of-type { margin-top: 24px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
+  .sec-head h2 { font: 600 16px/24px var(--font-sans); }
+  .sec-head p { font-size: 12px; line-height: 18px; color: var(--ink-2); }
+
+  .page-head__actions .btn[data-reason]::after { left: auto; right: 0; top: calc(100% + 8px); bottom: auto; transform: translateY(-4px); }
+  .page-head__actions .btn[data-reason]:hover::after, .page-head__actions .btn[data-reason]:focus-visible::after { transform: none; }
+
+  .fm { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fm > div { padding: 14px 18px; border-right: 1px solid var(--line); min-width: 0; }
+  .fm > div:last-child { border-right: 0; }
+  .fm .v { font: 500 15px/24px var(--font-mono); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fm .s { font-size: 12px; line-height: 17px; color: var(--ink-2); margin-top: 2px; }
+  .fm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-sunken); border-radius: var(--r-2) var(--r-2) 0 0; }
+  .fm-head b { font-weight: 700; }
+
+  .chk .id { font-weight: 600; }
+  .chk td.ck { font-weight: 600; max-width: 340px; }
+  .chk td.ev { color: var(--ink-2); max-width: 520px; }
+  .chk tr.is-fail td.ev, .chk tr.is-blocked td.ev { color: var(--ink); }
+  .chk tr.is-fail td.ck, .chk tr.is-blocked td.ck { font-weight: 700; }
+  .chk .res { width: 1%; white-space: nowrap; }
+  .tbl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .tbl-head .cnt { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; }
+  .tbl-head .cnt b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+
+  .fix { border: 2px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); overflow: hidden; }
+  .fix + .fix { margin-top: 16px; }
+  .fix__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .fix__head h3 { font: 600 15px/22px var(--font-sans); flex: 1 1 260px; }
+  .fix__body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .fix__body p { font-size: 13px; line-height: 20px; }
+  .fix__acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .fix .note { margin: 0; }
+
+  .o7 td.m { font-weight: 600; }
+  .blk-link { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; }
+  .o7 td.x { color: var(--ink-muted); font-family: var(--font-sans); }
+  .o7 td.bad { font-weight: 700; box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-sunken); }
+  .o7 .hint { display: block; font: 400 11px/16px var(--font-sans); color: var(--ink-muted); }
+
+  .ship { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; padding: 18px 22px; border: 2px solid var(--line-strong); border-radius: var(--r-2); background: var(--surface); }
+  .ship--ok { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); }
+  .ship__t { font: 700 16px/24px var(--font-sans); }
+  .ship p { font-size: 13px; line-height: 20px; color: var(--ink-2); margin-top: 2px; max-width: 68ch; }
+  .ship .btn[data-reason]::after { left: auto; right: 0; transform: translateY(4px); }
+  .ship .btn[data-reason]:hover::after, .ship .btn[data-reason]:focus-visible::after { transform: none; }
+  .reset { font-size: 12px; color: var(--ink-2); }
+
+  @media (max-width: 1200px) { .fm { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fm > div { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 720px) {
+    .fm { grid-template-columns: minmax(0, 1fr); } .fm > div { border-right: 0; }
+    /* Checklist rows stack: ID, check and result on one line, evidence beneath. */
+    .chk thead { display: none; }
+    .chk, .chk tbody { display: block; width: 100%; }
+    .chk tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); align-items: start; }
+    .chk tr.is-fail, .chk tr.is-blocked { box-shadow: inset 3px 0 0 var(--ink); background: var(--surface-sunken); }
+    .chk tr.is-fail td, .chk tr.is-blocked td { background: none; box-shadow: none !important; }
+    .chk td { display: block; padding: 0; border: 0; max-width: none !important; width: auto; }
+    .chk td.id { grid-column: 1; grid-row: 1; padding-top: 2px; }
+    .chk td.ck { grid-column: 2; grid-row: 1; }
+    .chk td.res { grid-column: 3; grid-row: 1; width: auto; }
+    .chk td.ev { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body data-page="op-10">
+<div class="app">
+  <aside id="pg-sidebar"></aside>
+  <div class="app__main">
+    <header id="pg-topbar"></header>
+    <main class="page" id="pg-main">
+
+      <header class="page-head">
+        <div class="page-head__text">
+          <span class="eyebrow">Stage 11 · Output validation</span>
+          <h1>Output validation</h1>
+          <p>The last gate before anything reaches the client. Every check reads the frozen fact model, never the dashboard it feeds. One failing check blocks shipping.</p>
+        </div>
+        <div class="page-head__actions" id="head-actions"></div>
+      </header>
+
+      <section aria-labelledby="h-fm">
+        <div class="card card--flush">
+          <div class="fm-head"><span id="h-fm"><b>Frozen fact model</b> · read-only during validation</span><span id="fm-chip"></span></div>
+          <div class="fm" id="fm"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="h-chk">
+        <div class="sec-head"><h2 id="h-chk">Checklist O1 to O9</h2><p>Fixes change presentation only. No number can be edited here.</p></div>
+        <div class="card card--flush">
+          <div class="tbl-head" id="tbl-head"></div>
+          <div class="table-wrap">
+            <table class="table chk">
+              <thead><tr><th class="w-min">ID</th><th>Check</th><th>Evidence</th><th class="res">Result</th></tr></thead>
+              <tbody id="chk-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fixes" aria-labelledby="h-fix" hidden>
+        <div class="sec-head"><h2 id="h-fix">How to fix what is failing</h2><p>Presentation changes only</p></div>
+        <div id="fix-list"></div>
+      </section>
+
+      <section class="section" aria-labelledby="h-o7">
+        <div class="sec-head"><h2 id="h-o7">O7 · Cross-artifact spot check</h2><p id="o7-sub"></p></div>
+        <div class="card card--flush">
+          <div class="table-wrap">
+            <table class="table o7">
+              <thead><tr><th>Figure</th><th class="num">Fact model</th><th class="num">Dashboard</th><th class="num">DOCX playbook</th><th class="num">PDF playbook</th><th class="res">Match</th></tr></thead>
+              <tbody id="o7-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="ship" id="ship"></div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', () => {
+  const PG = window.PG, UI = window.PGUI;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => Number(n).toLocaleString('en-IN');
+  const CORE = ['pass', 'fail', 'blocked', 'running', 'pending', 'na', 'input'];
+  const chip = (state, text) => CORE.includes(state) ? UI.chip(state, text)
+    : `<span class="chip chip--${state}">${esc(text)}</span>`;
+
+  const val = (PG.validation || []).map(v => Object.assign({}, v));
+  const fm = PG.factModel || {};
+  const xa = PG.crossArtifact || { rows: [] };
+  const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1]} ${m[1]}` : (iso || '—'); };
+
+  /* ---- local state (this screen only) -------------------------------------- */
+  const fixed = new Set();         // failing checks fixed by a presentation change
+  const stateOf = v => (v.status === 'fail' && fixed.has(v.id)) ? 'pass' : v.status;
+  const evidenceOf = v => (v.status === 'fail' && fixed.has(v.id))
+    ? 'Fixed by a presentation change and re-checked on the frozen fact model. No number was touched.' : (v.evidence || '');
+  const where = v => /red-team/i.test(v.check) ? ['op-08-analysis.html', 'Open the red-team panel'] : /fork/i.test(v.check) ? ['op-09-forks.html', 'Open the forks queue'] : null;
+
+  /* ---- fact-model strip ------------------------------------------------------ */
+  function renderFM() {
+    const c = PG.company, sha = fm.sha256 || '';
+    $('#fm').innerHTML = `
+      <div><div class="label">Version</div><div class="v">${esc(fm.version || c.factModelVersion)}</div><div class="s">Build ${esc(fm.build || '—')} · ${esc(fm.registry || '')}</div></div>
+      <div><div class="label">Frozen at</div><div class="v">${esc((fm.frozenAt || '').slice(11, 16) || '—')}</div><div class="s">${esc(fmtDate(fm.frozenAt || c.asOf))}</div></div>
+      <div><div class="label">sha256</div><div class="v" title="${esc(sha)}">${esc(sha.slice(0, 10))}…${esc(sha.slice(-6))}</div><div class="s">Same in all four outputs</div></div>
+      <div><div class="label">Metrics</div><div class="v">${N(fm.metrics || 0)}</div><div class="s">${esc(fm.forksApplied != null ? fm.forksApplied + ' forks applied · ' + fm.forksOpen + ' open' : '')}</div></div>
+      <div><div class="label">Source records</div><div class="v">${N(fm.records || (PG.extraction || {}).records || 0)}</div><div class="s">Reconciled to control totals</div></div>`;
+    $('#fm-chip').innerHTML = chip('pass', 'Frozen');
+  }
+
+  /* ---- table ------------------------------------------------------------------ */
+  function counts() {
+    const s = val.map(stateOf);
+    return { pass: s.filter(x => x === 'pass').length, fail: s.filter(x => x === 'fail').length, blocked: s.filter(x => x === 'blocked').length, all: s.length };
+  }
+  const resChip = st => st === 'pass' ? chip('pass', 'Pass') : st === 'fail' ? chip('fail', 'Fail') : chip('blocked', 'Blocked');
+
+  function renderTable() {
+    const c = counts();
+    $('#chk-body').innerHTML = val.map(v => {
+      const st = stateOf(v), w = st === 'blocked' ? where(v) : null;
+      return `<tr class="${st === 'fail' ? 'is-fail' : st === 'blocked' ? 'is-blocked' : ''}">
+        <td class="id">${esc(v.id)}</td>
+        <td class="ck">${esc(v.check)}</td>
+        <td class="ev">${esc(evidenceOf(v))}${w ? `<br><a class="blk-link" href="${w[0]}">${w[1]}</a>` : ''}</td>
+        <td class="res">${resChip(st)}</td>
+      </tr>`;
+    }).join('');
+    $('#tbl-head').innerHTML = `
+      <div class="cnt"><span><b>${c.pass}</b> of <b>${c.all}</b> pass</span><span><b>${c.fail}</b> failing</span><span><b>${c.blocked}</b> blocked</span></div>
+      <div class="btn-row">${fixed.size ? `<button type="button" class="btn btn--ghost btn--sm reset" id="reset">Reset this view</button>` : ''}</div>`;
+    const rs = $('#reset');
+    if (rs) rs.addEventListener('click', () => { fixed.clear(); renderAll(); });
+  }
+
+  /* ---- fix panel (presentation only) --------------------------------------------- */
+  function renderFixes() {
+    const bad = val.filter(v => stateOf(v) === 'fail');
+    $('#fixes').hidden = bad.length === 0;
+    $('#fix-list').innerHTML = bad.map(v => {
+      const acts = (v.fix && v.fix.length) ? v.fix : [{ label: 'Re-run this check', kind: 'presentation' }];
+      return `<div class="fix">
+        <div class="fix__head"><span class="id" style="font-weight:700">${esc(v.id)}</span><h3>${esc(v.check)}</h3>${chip('fail', 'Fail')}</div>
+        <div class="fix__body">
+          <p>${esc(v.evidence)}</p>
+          <div class="fix__acts">${acts.map(a => `<button type="button" class="btn btn--secondary" data-fix="${esc(v.id)}">${esc(a.label)}</button>`).join('')}</div>
+          <div class="note"><b>Presentation only.</b> These actions change wording, placement and tags. They never edit a number, and the fact model stays frozen.</div>
+        </div></div>`;
+    }).join('');
+    document.querySelectorAll('[data-fix]').forEach(b => b.addEventListener('click', () => {
+      fixed.add(b.dataset.fix); renderAll();
+      UI.toast(`${b.dataset.fix} fixed by a presentation change and re-checked. The fact model is untouched.`, 'info');
+    }));
+  }
+
+  /* ---- O7 matrix ------------------------------------------------------------------------ */
+  function renderO7() {
+    const o7 = val.find(v => /cross-artifact/i.test(v.check));
+    const st = o7 ? stateOf(o7) : 'blocked';
+    const rows = xa.rows || [];
+    const nMatch = rows.filter(r => r.match).length;
+    $('#o7-sub').textContent = `${rows.length} figures shown here · ${(o7 && o7.evidence) || ''}`;
+    $('#o7-body').innerHTML = rows.map(r => `<tr>
+      <td class="m">${esc(r.label)}</td>
+      <td class="num">${esc(r.factModel)}</td>
+      <td class="num">${esc(r.dashboard)}</td>
+      <td class="num ${r.match ? '' : 'bad'}">${esc(r.docx)}</td>
+      <td class="num">${esc(r.pdf)}</td>
+      <td class="res">${st === 'blocked' ? chip('blocked', 'Blocked') : r.match ? chip('pass', 'Match') : chip('fail', 'Mismatch')}</td>
+    </tr>`).join('');
+  }
+
+  /* ---- ship gate ------------------------------------------------------------------------ */
+  function renderShip() {
+    const c = counts(), ok = c.pass === c.all && c.all > 0;
+    const bad = c.all - c.pass;
+    const reason = `${bad} of ${c.all} checks not passing (${c.fail} failing, ${c.blocked} blocked). Shipping stays locked until all ${c.all} pass.`;
+    const btn = ok
+      ? `<a class="btn btn--primary btn--go btn--lg" href="op-11-deliver.html">Ship to delivery</a>`
+      : `<button type="button" class="btn btn--gated btn--lg" aria-disabled="true" data-reason="${esc(reason)}">Ship · ${bad} ${bad === 1 ? 'check' : 'checks'} not passing</button>`;
+    $('#ship').className = 'ship' + (ok ? ' ship--ok' : '');
+    $('#ship').innerHTML = `
+      <div><div class="ship__t">${ok ? `All ${c.all} checks pass` : `Shipping is blocked · ${bad} of ${c.all} checks not passing`}</div>
+        <p>${ok ? 'The dashboard and playbook match the frozen fact model. Delivery needs a fresh sign-in.' : 'Nothing is sent to the client until every check passes. There is no override button.'}</p></div>${btn}`;
+    $('#head-actions').innerHTML = `<a class="btn btn--secondary" href="op-09-forks.html">Judgment forks</a>` + (ok
+      ? `<a class="btn btn--primary btn--go" href="op-11-deliver.html">Ship to delivery</a>`
+      : `<button type="button" class="btn btn--gated" aria-disabled="true" data-reason="${esc(reason)}">Ship</button>`);
+    document.querySelectorAll('.btn--gated').forEach(b => b.addEventListener('click', e => { e.preventDefault(); UI.toast(reason, 'fail'); }));
+  }
+
+  function renderAll() { renderTable(); renderFixes(); renderO7(); renderShip(); }
+  renderFM(); renderAll();
+});
+</script>
+</body>
+</html>

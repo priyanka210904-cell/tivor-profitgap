@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · Tivor</title>
+<meta name="description" content="Monochrome tokens and components for the Tivor operator app and client dashboard.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* Page-local layout only. Every colour is a token from tokens.css. */
+  .ds { max-width: 1120px; margin: 0 auto; }
+  .ds-sec { padding: 48px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .ds-sec:first-child { border-top: 0; padding-top: 0; }
+  .ds-sec__head { margin-bottom: 24px; }
+  .ds-sec__head p { color: var(--ink-2); margin-top: 6px; max-width: 74ch; }
+  .ds-h { display: flex; align-items: center; gap: 12px; margin: 36px 0 12px; font: 600 12px/18px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .ds-h::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  .ds-h:first-of-type { margin-top: 0; }
+  .ds-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: var(--gutter); }
+  .ds-h code, .demo__cap code { text-transform: none; letter-spacing: 0; }
+  .demo { border: 1px solid var(--line); border-radius: var(--r-2); padding: 24px; background: var(--surface); min-width: 0; }
+  .demo--sunken { background: var(--surface-sunken); }
+  .demo--flush { padding: 0; overflow: hidden; }
+  .demo__cap { display: block; margin-bottom: 12px; font: 600 11px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  .cls { margin-top: 12px; font: 400 12px/18px var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .cls code { border: 0; padding: 0; background: none; font-size: 1em; color: var(--ink); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+  .swatch { border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; background: var(--surface); }
+  .swatch__chip { height: 64px; border-bottom: 1px solid var(--line); }
+  .swatch__meta { padding: 8px 10px 10px; font-size: 12px; line-height: 17px; }
+  .swatch__meta b { display: block; font: 600 12px/17px var(--font-mono); }
+  .swatch__meta span { display: block; color: var(--ink-2); font-family: var(--font-mono); font-size: 11px; line-height: 17px; }
+  .swatch__meta .swatch__use { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); font-family: var(--font-sans); font-size: 12px; color: var(--ink); }
+  .shade-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line-mid); border-radius: var(--r-1); overflow: hidden; }
+  .shade-row > div { height: 56px; display: flex; align-items: flex-end; padding: 6px 8px; font: 600 11px/1 var(--font-mono); }
+  .spec-row { display: grid; grid-template-columns: 148px minmax(0, 1fr) 190px; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .spec-row:last-child { border-bottom: 0; }
+  .spec-row__k { font: 500 12px/18px var(--font-mono); color: var(--ink-2); }
+  .spec-row__m { font: 400 12px/18px var(--font-mono); color: var(--ink-muted); text-align: right; }
+  .space-row { display: grid; grid-template-columns: 84px 56px minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px 0; font: 500 12px/18px var(--font-mono); }
+  .space-row i { display: block; height: 14px; background: var(--ink); border-radius: 2px; }
+  .radius-box { height: 72px; border: 1px solid var(--ink); display: grid; place-items: center; font: 600 12px/1 var(--font-mono); background: var(--surface); }
+  .stroke-box { padding: 16px; min-height: 96px; background: var(--surface); }
+  .stroke-box b { display: block; margin-bottom: 4px; }
+  .stroke-box small { color: var(--ink-2); display: block; }
+  .colgrid > div { height: 40px; background: var(--surface-sunken); border: 1px solid var(--line-mid); border-radius: 4px; display: grid; place-items: center; font: 500 11px/1 var(--font-mono); color: var(--ink-2); }
+  .anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .anat > div { min-width: 0; }
+  .pat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+  .pat-grid figure { text-align: center; font: 500 11px/16px var(--font-mono); color: var(--ink-2); }
+  .pat-grid canvas { width: 100%; height: 56px; border: 1px solid var(--ink); border-radius: 4px; margin-bottom: 4px; }
+  .menu-demo { position: relative; height: 268px; }
+  .menu-demo .menu { position: absolute; left: 0; top: 0; }
+  .toc-h { padding: 14px 10px 4px; font: 600 11px/16px var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .toc-h:first-of-type { padding-top: 6px; }
+  .sidebar .nav__item { height: 32px; font-size: 13px; }
+  .fig-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .kv-row:last-child { border-bottom: 0; }
+  .ok-cell { display: flex; align-items: center; gap: 8px; }
+  .hue-audit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .rule-list { display: grid; gap: 12px; counter-reset: rule; }
+  .rule-list li { counter-increment: rule; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); }
+  .rule-list li::before { content: counter(rule); font: 600 12px/20px var(--font-mono); text-align: center; border: 1px solid var(--ink); border-radius: 4px; height: 20px; }
+  .sr-note { font-size: 12px; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    .spec-row__m { text-align: left; }
+  }
+  @media (max-width: 720px) {
+    .demo { padding: 16px; }
+    .shade-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .space-row { grid-template-columns: 64px 44px minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body data-page="design-system">
+<a class="skip-link" href="#ds-main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="ds-toc" aria-label="Contents">
+    <a class="brand" href="design-system.html" aria-label="Tivor design system"><span class="brand__mark" aria-hidden="true">PG</span><span class="brand__name">Tivor<small>Design system v1.0</small></span></a>
+    <nav class="nav" aria-label="Sections" id="ds-nav">
+      <div class="toc-h">Foundations</div>
+      <a class="nav__item" href="#s-intro"><span>Principles</span></a>
+      <a class="nav__item" href="#s-colour"><span>Colour and contrast</span></a>
+      <a class="nav__item" href="#s-type"><span>Type</span></a>
+      <a class="nav__item" href="#s-numbers"><span>Numbers and units</span></a>
+      <a class="nav__item" href="#s-space"><span>Space, shape, grid</span></a>
+      <a class="nav__item" href="#s-stroke"><span>Stroke and pattern</span></a>
+      <div class="toc-h">Components</div>
+      <a class="nav__item" href="#c-buttons"><span>Buttons</span></a>
+      <a class="nav__item" href="#c-chips"><span>Status chips</span></a>
+      <a class="nav__item" href="#c-tags"><span>Confidence tags</span></a>
+      <a class="nav__item" href="#c-inputs"><span>Inputs</span></a>
+      <a class="nav__item" href="#c-drop"><span>File drop</span></a>
+      <a class="nav__item" href="#c-table"><span>Tables and provenance</span></a>
+      <a class="nav__item" href="#c-kpi"><span>KPI, flow, stats</span></a>
+      <a class="nav__item" href="#c-bars"><span>Bars and meters</span></a>
+      <a class="nav__item" href="#c-alerts"><span>Alerts and empty</span></a>
+      <a class="nav__item" href="#c-nav"><span>Navigation</span></a>
+      <a class="nav__item" href="#c-overlays"><span>Overlays</span></a>
+      <a class="nav__item" href="#c-charts"><span>Charts</span></a>
+      <div class="toc-h">Practice</div>
+      <a class="nav__item" href="#s-a11y"><span>Accessibility rules</span></a>
+    </nav>
+    <div class="sidebar__foot">Source of truth<br><span class="mono">assets/tokens.css</span><br>Spec <span class="mono">docs/20-ui-design.md</span></div>
+  </aside>
+
+  <div class="app__main">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button type="button" class="icon-btn hamburger" data-nav-toggle aria-label="Open navigation" aria-controls="ds-toc" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <nav class="crumbs" aria-label="Breadcrumb"><span>Tivor</span><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">Design system</span></nav>
+      </div>
+      <div class="topbar__right">
+        <div class="seg" role="radiogroup" aria-label="Colour theme">
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="theme" value="auto"><span>System</span></label>
+        </div>
+        <a class="btn btn--secondary btn--sm hide-mobile" href="op-02-engagements.html">Operator app</a>
+      </div>
+    </header>
+
+    <main class="page" id="ds-main">
+    <div class="ds">
+
+      <!-- ================= PRINCIPLES ================= -->
+      <section class="ds-sec" id="s-intro">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Tivor · monochrome v1.0</span>
+          <h1 class="mt-1">Design system</h1>
+          <p class="lede">Black, white and greys only. Every status, direction and confidence level is carried by at least two channels that survive greyscale: weight, fill, stroke, pattern, glyph and words. Every page in this mockup set uses these tokens and components, and nothing else.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card card--pad"><h3>Numbers are evidence</h3><p class="ink-2 mt-2">Every figure is set in IBM Plex Mono with a V, D or A tag and opens its lineage. A number you cannot trace does not ship.</p></div>
+          <div class="card card--pad"><h3>Status without colour</h3><p class="ink-2 mt-2">Pass is a solid black chip with a tick. Fail is a 2 px outline with a cross. Blocked adds a hatched strip. Words are always present.</p></div>
+          <div class="card card--pad"><h3>Nothing silently greyed</h3><p class="ink-2 mt-2">A blocked action is dashed with ⊘ and says why. There is no control that adds a balancing entry, anywhere.</p></div>
+        </div>
+        <h2 class="ds-h">Page skeleton</h2>
+        <div class="ds-2">
+          <div class="demo demo--sunken">
+            <span class="demo__cap">Operator page</span>
+<pre><code>&lt;body data-page="op-07"&gt;
+  &lt;div class="app"&gt;
+    &lt;aside id="pg-sidebar"&gt;&lt;/aside&gt;
+    &lt;div class="app__main"&gt;
+      &lt;header id="pg-topbar"&gt;&lt;/header&gt;
+      &lt;main class="page" id="pg-main"&gt; … &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+          </div>
+          <div class="demo demo--sunken">
+            <span class="demo__cap">Load order and boot</span>
+<pre><code>&lt;link rel="stylesheet" href="assets/tokens.css"&gt;
+&lt;script src=".../Chart.js/4.4.1/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="assets/data.js"&gt;&lt;/script&gt;
+&lt;script src="assets/app.js" defer&gt;&lt;/script&gt;
+
+document.addEventListener('pg:ready', () =&gt; {
+  // shell is rendered; PG and PGUI are ready
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COLOUR ================= -->
+      <section class="ds-sec" id="s-colour">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Foundations</span>
+          <h2>Colour and contrast</h2>
+          <p>Twelve grey primitives, then semantic tokens that swap in dark mode. Grey 400 is chrome only. Grey 500 is the lightest text allowed on white, at 4.74 : 1.</p>
+        </div>
+        <h3 class="ds-h">Greyscale primitives</h3>
+        <div class="swatches" id="prim-swatches" role="list" aria-label="Greyscale primitives"></div>
+
+        <h3 class="ds-h">Semantic tokens (live, follows the theme control)</h3>
+        <div class="table-wrap"><table class="table table--dense" id="sem-table">
+          <thead><tr><th class="w-min">Swatch</th><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead><tbody></tbody></table></div>
+
+        <h3 class="ds-h">Chart tokens</h3>
+        <div class="ds-2">
+          <div class="demo">
+            <span class="demo__cap">Series (bars and lines)</span>
+            <div class="legend" style="margin-bottom:0">
+              <span><i class="sw sw--solid"></i>Series 1: solid ink</span>
+              <span><i class="sw sw--outline"></i>Series 2: paper with 1.5 px outline</span>
+              <span><i class="sw sw--hatch"></i>Series 3: hatch</span>
+              <span><i class="sw sw--dot"></i>Series 4: dots</span>
+            </div>
+          </div>
+          <div class="demo">
+            <span class="demo__cap">Doughnut shades in rank order</span>
+            <div class="shade-row" id="shade-row" aria-label="Eight chart shades, darkest first"></div>
+          </div>
+        </div>
+
+        <h3 class="ds-h">Live contrast check</h3>
+        <div class="table-wrap"><table class="table table--dense" id="contrast-table">
+          <thead><tr><th>Pair</th><th class="num">Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+
+        <h3 class="ds-h">Monochrome audit (live)</h3>
+        <div class="demo">
+          <div class="hue-audit"><span id="hue-chip"></span><span id="hue-text" class="ink-2"></span></div>
+          <p class="sr-note mt-2">Scans every colour literal in the loaded stylesheets and requires red = green = blue. Rules that read a token through <code>var()</code> inherit the token check.</p>
+        </div>
+      </section>
+
+      <!-- ================= TYPE ================= -->
+      <section class="ds-sec" id="s-type">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Foundations</span>
+          <h2>Type</h2>
+          <p>Inter for all text. IBM Plex Mono with tabular figures for every number, ID, cell reference and voucher.</p>
+        </div>
+        <div class="demo">
+          <div class="spec-row"><div class="spec-row__k">.t-display</div><div class="t-display">Where did the cash go?</div><div class="spec-row__m">40 / 48 · 700 · Inter</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-h1 · h1</div><div class="t-h1">Reconciliation gate</div><div class="spec-row__m">28 / 36 · 700</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-h2 · h2</div><div class="t-h2">Money in, split by purpose</div><div class="spec-row__m">20 / 28 · 600</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-h3 · h3</div><div class="t-h3">Related party in and out</div><div class="spec-row__m">16 / 24 · 600</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-body</div><div class="t-body">Revenue is what was invoiced in the year. It is not the cash that landed in the bank.</div><div class="spec-row__m">14 / 22 · 400</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-small</div><div class="t-small">Source: Sales_Register_FY26.xlsx › Invoices › G52</div><div class="spec-row__m">12 / 18 · 400</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-label</div><div class="t-label">Closing balance</div><div class="spec-row__m">11 / 16 · 600 · caps +4 %</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-num-xl</div><div class="t-num-xl" id="fx-xl">₹4,01,48,760</div><div class="spec-row__m">32 / 40 · 500 · Plex Mono</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-num-l</div><div class="t-num-l" id="fx-l">₹401.5 L</div><div class="spec-row__m">24 / 32 · 400</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-num-m</div><div class="t-num-m" id="fx-m">−₹8,21,615</div><div class="spec-row__m">14 / 20 · 400</div></div>
+          <div class="spec-row"><div class="spec-row__k">.t-num-s</div><div class="t-num-s">P-DS-05 · G52 · sha256 …7be20d41</div><div class="spec-row__m">12 / 16 · 400</div></div>
+        </div>
+      </section>
+
+      <!-- ================= NUMBERS ================= -->
+      <section class="ds-sec" id="s-numbers">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Foundations</span>
+          <h2>Numbers and units</h2>
+          <p>Indian digit grouping, a true minus sign (U+2212), and a unit on every figure. Money is right-aligned. Totals sit in semibold mono above a 1 px black rule. All output below is produced live by <code>PGUI.fmt</code>.</p>
+        </div>
+        <div class="ds-2">
+          <div class="table-wrap"><table class="table" id="fmt-table">
+            <thead><tr><th class="num">Rupees</th><th class="num">fmtINR</th><th class="num">fmtL</th><th class="num">fmtCr</th></tr></thead><tbody></tbody></table></div>
+          <div class="demo">
+            <span class="demo__cap">Alignment and totals</span>
+            <table class="table table--dense" id="align-table" style="min-width:0">
+              <thead><tr><th>Source of cash</th><th class="num">₹</th></tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+            <p class="cls"><code>.money</code> right-aligned · <code>tfoot</code> or <code>tr.total</code> rule · <code>.neg-mark</code> adds ▼ · <code>.pos-mark</code> adds ▲ · <code>.unit</code> small unit</p>
+          </div>
+        </div>
+        <div class="grid grid--3 mt-5">
+          <div class="demo"><span class="demo__cap">Negative</span><div class="fig-line"><span class="num neg-mark" id="fx-neg">−₹8.2<span class="unit">L</span></span><span class="muted small">▼ and a minus sign, never colour</span></div></div>
+          <div class="demo"><span class="demo__cap">Positive change</span><div class="fig-line"><span class="num pos-mark" id="fx-pos">₹106.1<span class="unit">L</span></span><span class="muted small">▲ plus the word “up”</span></div></div>
+          <div class="demo"><span class="demo__cap">Assumption</span><div class="fig-line"><span class="num num--a" id="fx-pb">₹16,729<span class="unit">per barrel</span></span><span class="muted small">italic + A tag</span></div></div>
+        </div>
+      </section>
+
+      <!-- ================= SPACE ================= -->
+      <section class="ds-sec" id="s-space">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Foundations</span>
+          <h2>Space, shape, grid</h2>
+          <p>A 4 pt base. Operator grid is 1440 wide with a 248 sidebar, 32 margin and 24 gutter. The dashboard grid is 12 columns with a 1200 maximum.</p>
+        </div>
+        <div class="ds-2">
+          <div class="demo">
+            <span class="demo__cap">Spacing scale</span>
+            <div id="space-scale"></div>
+          </div>
+          <div class="stack stack--24">
+            <div class="demo">
+              <span class="demo__cap">Radius</span>
+              <div class="grid grid--3 grid--tight">
+                <div><div class="radius-box" style="border-radius:var(--r-1)">6</div><div class="small ink-2 mt-2">Controls</div></div>
+                <div><div class="radius-box" style="border-radius:var(--r-2)">8</div><div class="small ink-2 mt-2">Cards</div></div>
+                <div><div class="radius-box" style="border-radius:var(--r-pill)">999</div><div class="small ink-2 mt-2">Chips</div></div>
+              </div>
+            </div>
+            <div class="demo">
+              <span class="demo__cap">12-column grid (<code>.grid</code> + <code>.col-n</code>)</span>
+              <div class="grid colgrid" style="gap:8px" aria-hidden="true">
+                <div class="col-3">3</div><div class="col-3">3</div><div class="col-6">6</div>
+                <div class="col-4">4</div><div class="col-8">8</div>
+                <div class="col-12">12</div>
+              </div>
+              <p class="cls">Breakpoints: <code>1200</code> hides breadcrumbs · <code>900</code> sidebar becomes a drawer · <code>720</code> gutter 16, grid collapses to 4 columns.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STROKE ================= -->
+      <section class="ds-sec" id="s-stroke">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Foundations</span>
+          <h2>Stroke and pattern</h2>
+          <p>Line weight and style are a vocabulary. A reader who cannot see colour still reads the state.</p>
+        </div>
+        <div class="grid grid--4">
+          <div class="card stroke-box"><b>1 px hairline</b><small>Neutral container or divider.</small></div>
+          <div class="card stroke-box" style="border:1.5px dashed var(--ink-muted)"><b>1.5 px dashed</b><small>Drop zone, pending, needs input, assumption.</small></div>
+          <div class="card stroke-box" style="border:2px solid var(--line-strong)"><b>2 px black</b><small>Fail, blocked, verdict at risk.</small></div>
+          <div class="card stroke-box" style="box-shadow:inset 3px 0 0 var(--ink)"><b>3 px left bar</b><small>The current item in a list or stepper.</small></div>
+        </div>
+        <div class="grid grid--3 mt-5">
+          <div class="demo"><span class="demo__cap"><code>.strip</code> · blocked banner edge</span><div class="strip" style="border-bottom:2px solid var(--line-strong)"></div></div>
+          <div class="demo"><span class="demo__cap"><code>.hatch</code> · negative or repaid</span><div class="hatch" style="height:32px;border:1px solid var(--ink)"></div></div>
+          <div class="demo"><span class="demo__cap"><code>.hatch--soft</code> · drag-over</span><div class="hatch--soft" style="height:32px;border:1px solid var(--line-mid)"></div></div>
+        </div>
+        <h3 class="ds-h">Pattern fills for charts (<code>PGUI.pattern(i)</code>)</h3>
+        <div class="pat-grid" id="pat-grid"></div>
+      </section>
+
+      <!-- ================= BUTTONS ================= -->
+      <section class="ds-sec" id="c-buttons">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Buttons</h2>
+          <p>Primary is black. Secondary is an outline. Ghost is underlined text. Destructive is a 2 px outline with ⚠ and always asks for typed confirmation. A blocked action is never silently greyed: it is dashed, carries ⊘, and shows the reason on hover and focus.</p>
+        </div>
+        <div class="demo">
+          <span class="demo__cap">Kinds</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--go">Primary</button>
+            <button type="button" class="btn btn--secondary">Secondary</button>
+            <button type="button" class="btn btn--ghost">Ghost</button>
+            <button type="button" class="btn btn--destructive" id="btn-destructive">Destructive</button>
+            <button type="button" class="btn btn--gated" data-reason="Blocked: 2 of 5 control totals do not reconcile. Resolve them on the gate screen first.">Start analysis</button>
+            <button type="button" class="btn" disabled>Disabled</button>
+          </div>
+          <p class="cls">Classes: <code>.btn--primary</code> <code>.btn--secondary</code> <code>.btn--ghost</code> <code>.btn--destructive</code> <code>.btn--gated</code> (or <code>aria-disabled="true"</code>) · <code>.btn--go</code> adds →</p>
+          <hr class="divider">
+          <span class="demo__cap">Sizes and icon button</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm">Small</button>
+            <button type="button" class="btn btn--primary">Default 36</button>
+            <button type="button" class="btn btn--primary btn--lg">Large 44</button>
+            <button type="button" class="btn btn--secondary btn--icon" aria-label="Copy reference"><svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          </div>
+          <hr class="divider">
+          <span class="demo__cap">Focus ring</span>
+          <p class="ink-2">Tab to any control: 2 px ink outline with a 2 px offset, on light and on dark. <button type="button" class="btn btn--secondary btn--sm" style="outline:2px solid var(--ink);outline-offset:2px;margin-left:8px">Forced focus</button></p>
+        </div>
+      </section>
+
+      <!-- ================= CHIPS ================= -->
+      <section class="ds-sec" id="c-chips">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Status chips</h2>
+          <p>Every state differs from every other on at least two non-colour channels. The label is always overridable, for example “Ties to money out”.</p>
+        </div>
+        <div class="table-wrap"><table class="table" id="chip-table">
+          <thead><tr><th>State</th><th>Chip</th><th>Fill</th><th>Stroke</th><th>Glyph</th><th>Weight</th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="ds-2 mt-5">
+          <div class="demo"><span class="demo__cap">Sizes</span><div class="row row--wrap row--8" id="chip-sizes"></div></div>
+          <div class="demo"><span class="demo__cap">Custom labels via <code>PGUI.chip(state, text)</code></span><div class="row row--wrap row--8" id="chip-custom"></div></div>
+        </div>
+      </section>
+
+      <!-- ================= TAGS ================= -->
+      <section class="ds-sec" id="c-tags">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Confidence tags</h2>
+          <p>V is a solid square: tied to a control total. D is an outline: computed in code from verified inputs. A is dashed and italic: rests on an unconfirmed input, and must show a caveat wherever it appears.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="demo"><span class="demo__cap">Compact</span><div class="row row--16"><span id="tg-v"></span><span id="tg-d"></span><span id="tg-a"></span></div><p class="cls"><code>PGUI.tag('V')</code></p></div>
+          <div class="demo"><span class="demo__cap">With label</span><div class="row row--wrap row--8" id="tg-labels"></div><p class="cls"><code>PGUI.tag('V', {label:true})</code></p></div>
+          <div class="demo"><span class="demo__cap">Legend</span><div class="tags-legend" id="tg-legend"></div></div>
+        </div>
+        <div class="demo mt-5">
+          <span class="demo__cap">In use: <code>PGUI.fig(figure, 'L' | 'Cr' | 'INR' | 'num')</code>. Hover for the tooltip, press Enter or click to open the drawer.</span>
+          <div class="grid grid--3" id="fig-demos"></div>
+        </div>
+      </section>
+
+      <!-- ================= INPUTS ================= -->
+      <section class="ds-sec" id="c-inputs">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Inputs</h2>
+          <p>Default is a 1 px grey outline. Focus is 2 px black. An error is 2 px black plus a bold “✕ message” that states the rule and the count. Disabled is dashed and sunken and says why.</p>
+        </div>
+        <div class="ds-2">
+          <div class="demo stack stack--24">
+            <div class="field"><label for="i-def">Client legal name <span class="field__req">required</span></label><input id="i-def" class="input" placeholder="Sample Exporter Pvt Ltd"><span class="field__hint">As printed on the balance sheet.</span></div>
+            <div class="field"><label for="i-foc">Focus (forced for display)</label><input id="i-foc" class="input" value="Sample Exporter Pvt Ltd" style="border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)"><span class="field__hint">Real focus looks the same.</span></div>
+            <div class="field is-error"><label for="i-err">Problem statement</label><textarea id="i-err" class="textarea" style="min-height:72px">Cash is tight.</textarea><span class="field__err">Needs at least 20 characters. This has 14, so 6 more.</span><span class="field__hint">Minimum 20 characters. Stored verbatim, immutable.</span></div>
+            <div class="field"><label for="i-dis">Accounting system</label><input id="i-dis" class="input" disabled value="Locked at intake"><span class="field__hint">Disabled: changing the system after upload would invalidate the column mapping.</span></div>
+            <div class="field"><label for="i-lock">Fact model sha256</label><input id="i-lock" class="input input--mono is-locked" readonly value="9c1f3ab7e0d2…41d8"><span class="field__hint">Read-only, monospaced.</span></div>
+          </div>
+          <div class="demo stack stack--24">
+            <div class="field"><label for="i-ta">Verbatim problem <span class="counter" id="ta-count">0 / min 20</span></label><textarea id="i-ta" class="textarea" placeholder="Describe the problem in the owner’s own words."></textarea></div>
+            <div class="field"><label for="i-sel">Industry family</label><select id="i-sel" class="select"><option>Consumer — Agro &amp; food exports</option><option>Advanced industries</option><option>Travel, logistics &amp; infrastructure</option></select></div>
+            <div class="field"><span class="label">Turnover band</span>
+              <div class="seg seg--full seg--scroll" role="radiogroup" aria-label="Turnover band">
+                <label><input type="radio" name="tb" value="1"><span>&lt; ₹1 Cr</span></label><label><input type="radio" name="tb" value="2"><span>₹1–5 Cr</span></label><label><input type="radio" name="tb" value="3" checked><span>₹5–25 Cr</span></label><label><input type="radio" name="tb" value="4"><span>₹25–100 Cr</span></label><label><input type="radio" name="tb" value="5"><span>&gt; ₹100 Cr</span></label>
+              </div></div>
+            <div class="field"><span class="label">Suggested problems (multi-select)</span>
+              <div class="pills" id="pill-demo">
+                <button type="button" class="pill" aria-pressed="true">Cash is always tight</button>
+                <button type="button" class="pill" aria-pressed="false">Margins are shrinking</button>
+                <button type="button" class="pill" aria-pressed="false">Debt keeps rising</button>
+                <button type="button" class="pill pill--dashed" aria-pressed="false">Something else</button>
+              </div></div>
+            <div class="row row--24 row--wrap">
+              <label class="check"><input type="checkbox" checked> Checked</label>
+              <label class="check"><input type="checkbox"> Unchecked</label>
+              <label class="check"><input type="checkbox" id="cb-ind"> Indeterminate</label>
+              <label class="check"><input type="checkbox" disabled> Disabled</label>
+            </div>
+            <div class="row row--24 row--wrap">
+              <label class="radio"><input type="radio" name="rd" checked> Option A</label>
+              <label class="radio"><input type="radio" name="rd"> Option B</label>
+              <label class="switch"><input type="checkbox" id="sw-demo" checked><span class="switch__state" id="sw-state">On</span> Vercel Authentication</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DROP ================= -->
+      <section class="ds-sec" id="c-drop">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>File drop and file rows</h2>
+          <p>Idle is a dashed 1.5 px box that lists accepted and rejected formats and the limits. Drag-over turns solid with a hatch. A rejected row is 2 px, says why in plain words, and offers export steps.</p>
+        </div>
+        <div class="ds-2">
+          <div class="stack stack--16">
+            <div class="drop"><svg class="drop__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div class="drop__title">Drop Excel or Word exports here</div><div>or <button type="button" class="btn btn--ghost">choose files</button></div><div class="drop__rules"><span>Accepted: .xlsx .xls .csv .docx</span><span>Rejected: .pdf, images, scans, .doc</span><span>25 MB per file · 15 files</span></div></div>
+            <div class="drop is-over"><div class="drop__title">Release to upload</div><div class="drop__rules"><span>Drag-over state: 2 px solid, hatched</span></div></div>
+          </div>
+          <div>
+            <div class="filerow"><span class="filerow__ico">xlsx</span><div style="min-width:0"><div class="filerow__name">Sales_Register_FY26.xlsx</div><div class="filerow__meta">212 rows · <span class="id">sha 7be20d41</span></div></div><span id="fr-pass"></span><span></span></div>
+            <div class="filerow filerow--running"><span class="filerow__ico">docx</span><div style="min-width:0"><div class="filerow__name">Bank_Book_FY25.docx</div><div class="filerow__meta">Parsing paragraphs and tables</div><div class="bar bar--slim"><i style="--w:62%"></i></div></div><span id="fr-run"></span><span></span></div>
+            <div class="filerow filerow--rejected"><span class="filerow__ico">pdf</span><div style="min-width:0"><div class="filerow__name">Bank_Statement_FY24.pdf</div><div class="filerow__meta">1.8 MB</div></div><span id="fr-fail"></span><span class="btn-row"><button type="button" class="btn btn--secondary btn--sm">Show export steps</button></span><div class="filerow__why"><strong>PDF is not accepted.</strong> A PDF can hide merged rows and glued numbers that no total will reveal. Export the ledger from Tally as Excel (Alt+E), then upload that.</div></div>
+            <div class="filerow filerow--input"><span class="filerow__ico">xlsx</span><div style="min-width:0"><div class="filerow__name">Debtors_Ageing.xlsx</div><div class="filerow__meta">Column “Qty (Drums)” could not be matched</div></div><span id="fr-input"></span><span class="btn-row"><button type="button" class="btn btn--secondary btn--sm">Map columns</button></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TABLE ================= -->
+      <section class="ds-sec" id="c-table">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Tables and provenance</h2>
+          <p>Mono numbers, right-aligned. Hover or focus a figure for the tooltip: value, tag, file › sheet › cell, function and version. Enter or click opens the full drawer. A failing row is sunken with a bold delta and a 3 px bar.</p>
+        </div>
+        <div class="card card--flush">
+          <div class="card__head"><div><h3>Control totals, FY 2025-26</h3><p>Tolerance is the larger of ₹1 and 0.001 %. No row has a balancing action.</p></div><span id="tbl-chip"></span></div>
+          <div class="table-wrap"><table class="table table--dense" id="ctl-table">
+            <thead><tr><th class="w-min">ID</th><th>Control</th><th class="num">Expected</th><th class="num">Actual (Σ)</th><th class="num">Δ</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="card card--flush">
+            <div class="card__head"><h3>Row states and variants</h3></div>
+            <div class="table-wrap"><table class="table table--dense" id="state-table">
+              <thead><tr><th>Ledger</th><th class="num">₹</th><th>State</th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card card--pad">
+            <h3>Open the drawer</h3>
+            <p class="ink-2 mt-2">The provenance drawer is reachable from any number on any screen. Try one that has a formula and lineage, then one with an assumption.</p>
+            <div class="btn-row mt-4">
+              <button type="button" class="btn btn--secondary" id="pv-1">Money in · V</button>
+              <button type="button" class="btn btn--secondary" id="pv-2">After-interest · D</button>
+              <button type="button" class="btn btn--secondary" id="pv-3">Revenue per barrel · A</button>
+            </div>
+            <p class="cls">API: <code>PGUI.openProvenance('P-…', figure?)</code> · any <code>[data-prov]</code> opens it</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KPI ================= -->
+      <section class="ds-sec" id="c-kpi">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>KPI tiles, flow box, stats</h2>
+          <p>A KPI tile always prints its definition and its source. The assumption variant has a dashed border and an italic value, and carries the caveat inline.</p>
+        </div>
+        <div class="grid grid--4" id="kpi-row"></div>
+        <h3 class="ds-h">Stat flow box</h3>
+        <div class="flow" id="flow-box"></div>
+        <h3 class="ds-h">Stats, verdict, and net-debt box</h3>
+        <div class="grid grid--4">
+          <div class="stat"><div class="stat__n">1,284</div><div class="stat__l">Records</div><div class="stat__s">Receipt vouchers read</div></div>
+          <div class="stat stat--dashed"><div class="stat__n">3</div><div class="stat__l">Paragraph records</div><div class="stat__s">Found outside any table</div></div>
+          <div class="stat stat--frame"><div class="stat__n">2</div><div class="stat__l">Controls failing</div><div class="stat__s">Gate stays blocked</div></div>
+          <div class="stat stat--sunken"><div class="stat__n">0</div><div class="stat__l">Plugs</div><div class="stat__s">0 manual edits</div></div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="debt-box"><div class="label">Net drawn − repaid, FY 2025-26</div><div class="debt-box__big mt-1"><span class="pos-mark" id="fx-net">₹106.1<span class="unit">L</span></span> DEBT UP</div><div class="small ink-2 mt-2" style="font-weight:400">Outstanding balance: unknown. This is not the balance.</div></div>
+          <div class="stack stack--12">
+            <div class="verdict verdict--solid"><span class="verdict__g" aria-hidden="true">■</span><span>Verdict: the year ended below break-even after interest.</span></div>
+            <div class="verdict"><span class="verdict__g" aria-hidden="true">⚠</span><span>Only if the packing-credit routing fact (F-04) is confirmed.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BARS ================= -->
+      <section class="ds-sec" id="c-bars">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Bars, ladder and meter</h2>
+          <p>Direction is carried by side, pattern, arrow and word. Repaid is hatched to the left, drawn is solid to the right. Negative results are hatched with ▼.</p>
+        </div>
+        <div class="ds-2">
+          <div class="card card--flush"><div class="card__head"><h3>Share bars</h3></div><div class="table-wrap"><table class="table table--dense" id="share-table"><thead><tr><th>Purpose</th><th class="num">₹</th><th>Share</th></tr></thead><tbody></tbody></table></div></div>
+          <div class="card"><div class="card__head"><h3>Loans by facility, diverging</h3><span class="chip chip--ink">DEBT UP ▲</span></div><div class="card__body" id="dbar-box"></div></div>
+        </div>
+        <div class="card card--pad mt-5">
+          <div class="ladder" id="ladder-box"></div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="demo"><span class="demo__cap">Meter with threshold tick · above threshold</span>
+            <div class="row row--8"><span class="mono small" style="width:96px">Cash &amp; WC</span><div class="meter" style="flex:1;margin-top:14px;margin-bottom:4px"><div class="meter__fill" style="--w:78%"></div><div class="meter__tick" style="--t:45%" data-label="0.45"></div></div><span class="mono small">0.78</span></div></div>
+          <div class="demo"><span class="demo__cap">Below threshold · hatched, dashed row, unticked</span>
+            <div class="row row--8"><span class="mono small" style="width:96px">Inventory</span><div class="meter meter--below" style="flex:1;margin-top:14px;margin-bottom:4px"><div class="meter__fill" style="--w:31%"></div><div class="meter__tick" style="--t:45%" data-label="0.45"></div></div><span class="mono small">0.31</span></div></div>
+        </div>
+      </section>
+
+      <!-- ================= ALERTS ================= -->
+      <section class="ds-sec" id="c-alerts">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Alerts and empty states</h2>
+          <p>Each alert has its own glyph and stroke: info ⓘ, note —, ok ✓ with a bar, caution ⚠ dashed, block ⊘ with a hatched strip, verdict ■ in black.</p>
+        </div>
+        <div class="stack stack--12">
+          <div class="alert alert--info"><div class="alert__body"><span class="alert__title">Information</span>Documents are validated as they arrive, not at the end.</div></div>
+          <div class="alert alert--note"><div class="alert__body"><span class="alert__title">Note</span>Revenue here means invoiced, not cash received.</div></div>
+          <div class="alert alert--ok"><div class="alert__body"><span class="alert__title">Reconciled</span>All 5 control totals tie within tolerance.</div></div>
+          <div class="alert alert--caution"><div class="alert__body"><span class="alert__title">Assumption in a headline</span>Revenue per barrel uses 80 barrels per container, which is not verified.</div><div class="alert__actions"><button type="button" class="btn btn--secondary btn--sm">Add caveat</button></div></div>
+          <div class="alert alert--block"><div class="alert__body"><span class="alert__title">Gate blocked: 2 of 5 controls do not reconcile</span><p>Nothing proceeds unverified. A flag clears only by re-extraction or a logged operator decision. There is no “add balancing entry” action.</p></div><div class="alert__actions"><button type="button" class="btn btn--secondary btn--sm">Request control page</button><button type="button" class="btn btn--secondary btn--sm">Send to fork</button></div></div>
+          <div class="alert alert--verdict"><div class="alert__body"><span class="alert__title">Verdict</span>The business earns before interest but not after it.</div></div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="empty"><div class="empty__glyph" aria-hidden="true">○</div><div class="empty__title">No engagements match</div><div class="empty__text">Clear a filter, or start a new engagement from a problem statement.</div><button type="button" class="btn btn--secondary">Clear filters</button></div>
+          <div class="empty empty--sm"><div class="empty__glyph" aria-hidden="true">⊘</div><div class="empty__title">Control document missing</div><div class="empty__text">FY24 has no printed grand total. Request the control page from the client.</div></div>
+        </div>
+      </section>
+
+      <!-- ================= NAV ================= -->
+      <section class="ds-sec" id="c-nav">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Navigation</h2>
+          <p>The pipeline stepper has five states, each with its own glyph and weight: ● done, ◉ current with a 3 px bar, ? needs input with an INPUT tag, ⊘ blocked with a BLOCKED tag, ○ not started.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="demo demo--sunken" style="padding:12px">
+            <span class="demo__cap" style="padding:0 8px">Stepper (vertical)</span>
+            <ol class="stepper" style="--x:0">
+              <li class="step step--done"><a href="#c-nav"><span class="step__glyph"></span><span class="step__n">01</span><span class="step__t"><span class="step__name">Intake</span></span></a></li>
+              <li class="step step--current"><a href="#c-nav"><span class="step__glyph"></span><span class="step__n">02</span><span class="step__t"><span class="step__name">Scoping</span></span></a></li>
+              <li class="step step--input"><a href="#c-nav"><span class="step__glyph"></span><span class="step__n">04</span><span class="step__t"><span class="step__name">Documents</span><span class="step__tag">Input</span></span></a></li>
+              <li class="step step--blocked"><a href="#c-nav"><span class="step__glyph"></span><span class="step__n">06</span><span class="step__t"><span class="step__name">Reconcile</span><span class="step__tag">Blocked</span></span></a></li>
+              <li class="step step--todo"><a href="#c-nav"><span class="step__glyph"></span><span class="step__n">08</span><span class="step__t"><span class="step__name">Analysis</span></span></a></li>
+            </ol>
+          </div>
+          <div class="demo demo--sunken" style="padding:12px">
+            <span class="demo__cap" style="padding:0 8px">Sidebar items</span>
+            <nav class="nav" aria-label="Demo">
+              <a class="nav__item" href="#c-nav"><svg class="nav__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Default</span></a>
+              <a class="nav__item is-active" href="#c-nav" aria-current="page"><svg class="nav__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Active</span><span class="count">6</span></a>
+              <a class="nav__item" href="#c-nav"><svg class="nav__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>With count</span><span class="count count--outline">2</span></a>
+            </nav>
+            <p class="cls" style="padding:0 8px">Also: <span class="kbd">⌘K</span> <code>.kbd</code></p>
+          </div>
+          <div class="demo" style="padding:16px">
+            <span class="demo__cap">Breadcrumb</span>
+            <nav class="crumbs" style="display:flex" aria-label="Demo breadcrumb"><a href="#c-nav">Engagements</a><span class="crumbs__sep" aria-hidden="true">›</span><a href="#c-nav">Sample Exporter</a><span class="crumbs__sep" aria-hidden="true">›</span><span aria-current="page">06–07 Reconciliation</span></nav>
+            <hr class="divider">
+            <span class="demo__cap">Horizontal stepper (compact)</span>
+            <div class="stepper-h">
+              <div class="step step--done"><a href="#c-nav"><span class="step__glyph"></span><span class="step__t"><span class="step__name">Intake</span></span></a></div>
+              <div class="step step--blocked"><a href="#c-nav"><span class="step__glyph"></span><span class="step__t"><span class="step__name">Gate</span></span></a></div>
+              <div class="step step--todo"><a href="#c-nav"><span class="step__glyph"></span><span class="step__t"><span class="step__name">Ship</span></span></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="demo">
+            <span class="demo__cap">Tabs</span>
+            <div class="tabs" role="tablist" aria-label="Demo tabs" id="tabs-demo">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="tp-1" id="t-1" type="button">Model routing</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="tp-2" id="t-2" tabindex="-1" type="button">Accounts <span class="count count--outline">3</span></button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="tp-3" id="t-3" tabindex="-1" type="button">Connectors</button>
+            </div>
+            <div class="tabpanel" id="tp-1" role="tabpanel" aria-labelledby="t-1"><p class="ink-2">Selected tab: bold, with a 3 px underline. Arrow keys move between tabs.</p></div>
+            <div class="tabpanel" id="tp-2" role="tabpanel" aria-labelledby="t-2" hidden><p class="ink-2">Accounts panel.</p></div>
+            <div class="tabpanel" id="tp-3" role="tabpanel" aria-labelledby="t-3" hidden><p class="ink-2">Connectors panel.</p></div>
+            <hr class="divider">
+            <span class="demo__cap">Pill tabs (year selector)</span>
+            <div class="years" role="tablist" aria-label="Year">
+              <button class="years__btn" role="tab" aria-selected="false" type="button">FY24</button>
+              <button class="years__btn" role="tab" aria-selected="false" type="button">FY25</button>
+              <button class="years__btn" role="tab" aria-selected="true" type="button">FY26</button>
+              <button class="years__btn years__btn--partial" role="tab" aria-selected="false" type="button">Q1 FY27<small>partial</small></button>
+              <button class="years__btn" role="tab" aria-selected="false" type="button">Consolidated 3 yrs</button>
+            </div>
+          </div>
+          <div class="stack stack--12">
+            <details class="acc" open><summary>Accordion, open</summary><div class="acc__body">A + or − marks state. The summary is a native control, so it works from the keyboard.</div></details>
+            <details class="acc"><summary>Accordion, closed</summary><div class="acc__body">Hidden content.</div></details>
+            <div class="demo menu-demo" style="padding:0;border:0;background:none">
+              <div class="menu" role="menu" aria-label="Menu example">
+                <div class="menu__label">Switch engagement</div>
+                <button type="button" class="menu__item" role="menuitemradio" aria-checked="true" aria-current="true">Sample Exporter Pvt Ltd <span class="id">ENG-2026-014</span></button>
+                <button type="button" class="menu__item" role="menuitemradio" aria-checked="false">Northline Foods LLP <span class="id">ENG-2026-011</span></button>
+                <div class="menu__sep"></div>
+                <a class="menu__item" href="#c-nav" role="menuitem">All engagements</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OVERLAYS ================= -->
+      <section class="ds-sec" id="c-overlays">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Overlays: drawer, modal, toast, tooltip, palette</h2>
+          <p>Drawer and modal trap focus, close on Esc, and return focus to what opened them. On a phone the drawer becomes a bottom sheet.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card card--pad"><h3>Provenance drawer</h3><p class="ink-2 mt-2">560 wide, 2 px left rule, 40 % black scrim.</p><div class="btn-row mt-4"><button type="button" class="btn btn--primary" id="ov-drawer">Open drawer</button></div><p class="cls"><code>PGUI.openProvenance</code></p></div>
+          <div class="card card--pad"><h3>Modal</h3><p class="ink-2 mt-2">A declared <code>.modal</code> opened by id, and a danger dialog with a typed confirmation.</p><div class="btn-row mt-4"><button type="button" class="btn btn--secondary" data-modal="m-demo">Open modal</button><button type="button" class="btn btn--destructive" id="ov-danger">Danger dialog</button></div><p class="cls"><code>PGUI.modal(id)</code> · <code>PGUI.dialog({…})</code></p></div>
+          <div class="card card--pad"><h3>Toast</h3><p class="ink-2 mt-2">Bottom-left, announced politely. Failure adds an inset outline.</p><div class="btn-row mt-4"><button type="button" class="btn btn--secondary btn--sm" data-toast="ok">OK</button><button type="button" class="btn btn--secondary btn--sm" data-toast="info">Info</button><button type="button" class="btn btn--secondary btn--sm" data-toast="warn">Warn</button><button type="button" class="btn btn--secondary btn--sm" data-toast="fail">Fail</button></div><p class="cls"><code>PGUI.toast(text, kind)</code></p></div>
+        </div>
+        <div class="grid grid--3 mt-5">
+          <div class="card card--pad"><h3>Tooltip</h3><p class="ink-2 mt-2">Any <code>[data-tip]</code>, on hover and on focus.</p><div class="btn-row mt-4"><button type="button" class="btn btn--secondary" data-tip="Tooltips show on hover and keyboard focus, never on hover alone.">Hover or focus me</button></div></div>
+          <div class="card card--pad"><h3>Command palette</h3><p class="ink-2 mt-2">Search engagements, pages and figures. Press <span class="kbd">⌘K</span> or <span class="kbd">Ctrl K</span> anywhere.</p><div class="btn-row mt-4"><button type="button" class="btn btn--secondary" data-open-palette>Open palette</button></div></div>
+          <div class="card card--pad"><h3>Provenance tooltip</h3><p class="ink-2 mt-2">Hover a figure:</p><div class="mt-3" id="tip-demo"></div></div>
+        </div>
+      </section>
+
+      <!-- ================= CHARTS ================= -->
+      <section class="ds-sec" id="c-charts">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Components</span>
+          <h2>Charts</h2>
+          <p>Chart.js with greyscale defaults, a mono axis, and pattern fills. Series 1 is solid, series 2 is outlined, and further series use hatch and dots. Every chart has a data table beside it, and the subtitle defines each series exactly. Values below are ₹ Lakh, sample data.</p>
+        </div>
+        <div class="ds-2">
+          <div class="chart-card">
+            <div class="chart-card__head"><h3 class="chart-card__title">Monthly revenue vs operating spend</h3></div>
+            <p class="chart-card__sub">Revenue is invoiced in the month. Operating spend is bank debits excluding loans, related party and interest. ₹ Lakh, FY 2025-26.</p>
+            <div class="legend"><span><i class="sw sw--solid"></i>Revenue (invoiced)</span><span><i class="sw sw--outline"></i>Operating spend</span></div>
+            <div class="chart"><canvas id="ch-month"></canvas></div>
+            <details class="chart-alt"><summary>Data table</summary><div class="table-wrap mt-2"><table class="table table--dense" id="alt-month"></table></div></details>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card__head"><h3 class="chart-card__title">Where operating spend went</h3></div>
+            <p class="chart-card__sub">Categories in rank order, darkest first. Each slice shows its share; the list gives the rupees. Sums to <span id="fx-cat-total">₹382.8 L</span>.</p>
+            <div class="grid grid--2 keep" style="align-items:center;gap:16px">
+              <div class="chart chart--square" style="height:240px"><canvas id="ch-cat"></canvas></div>
+              <ul id="cat-list" style="display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:12px;min-width:0"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="ds-2 mt-5">
+          <div class="chart-card">
+            <div class="chart-card__head"><h3 class="chart-card__title">Interest fell while net borrowing rose</h3></div>
+            <p class="chart-card__sub">Solid line with dots: interest paid. Dashed line with squares: net drawn − repaid. These two should not move apart, so the metric is flagged C-13 and renamed, never called “debt”. ₹ Lakh.</p>
+            <div class="legend"><span><i class="sw sw--line"></i>Interest paid ●</span><span><i class="sw sw--dash"></i>Net drawn − repaid ■</span></div>
+            <div class="chart chart--sm"><canvas id="ch-line"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card__head"><h3 class="chart-card__title">Legend swatches</h3></div>
+            <p class="chart-card__sub">Use <code>.legend</code> with <code>.sw--solid</code>, <code>--outline</code>, <code>--hatch</code>, <code>--dot</code>, <code>--line</code>, <code>--dash</code> and <code>--s1…s8</code>.</p>
+            <div class="legend"><span><i class="sw sw--solid"></i>Solid</span><span><i class="sw sw--outline"></i>Outline</span><span><i class="sw sw--hatch"></i>Hatch (negative, repaid)</span><span><i class="sw sw--dot"></i>Dots</span></div>
+            <div class="legend"><span><i class="sw sw--s1"></i>1</span><span><i class="sw sw--s2"></i>2</span><span><i class="sw sw--s3"></i>3</span><span><i class="sw sw--s4"></i>4</span><span><i class="sw sw--s5"></i>5</span><span><i class="sw sw--s6"></i>6</span><span><i class="sw sw--s7"></i>7</span><span><i class="sw sw--s8"></i>8</span></div>
+            <div class="chart-note">Config shorthand: <code>{ label, data, style: 'solid' | 'outline' | 'hatch' | 'dots' | 'dash' }</code> and <code>pg: { prefix, unit, dp, yLabel, label, endLabels }</code>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A11Y ================= -->
+      <section class="ds-sec" id="s-a11y">
+        <div class="ds-sec__head">
+          <span class="eyebrow">Practice</span>
+          <h2>Accessibility rules</h2>
+          <p>WCAG 2.2 success criterion 1.4.1 says colour is not the only visual means of conveying information. The rules below follow from it.</p>
+        </div>
+        <ol class="rule-list">
+          <li><div><strong>Nothing relies on colour.</strong> Every state has a word and at least one more channel: glyph, weight, stroke, fill or pattern.</div></li>
+          <li><div><strong>Text is at least 4.5 : 1.</strong> Grey 500 on white is the lightest allowed text. Grey 400 is for disabled chrome only.</div></li>
+          <li><div><strong>Focus is always visible.</strong> A 2 px ink outline with a 2 px offset, in both themes.</div></li>
+          <li><div><strong>Overlays trap focus.</strong> Drawer and modal close on Esc and return focus to their opener.</div></li>
+          <li><div><strong>Hover content is also reachable by focus and tap.</strong> The provenance tooltip appears on keyboard focus; on touch, a tap opens the drawer.</div></li>
+          <li><div><strong>Every chart has a data table</strong> and a subtitle that defines each series and its unit.</div></li>
+          <li><div><strong>Motion respects the user.</strong> With reduced motion on, transitions and chart animation are switched off.</div></li>
+          <li><div><strong>Print is black and white.</strong> Hatches and dashes survive a monochrome printer; the sidebar, buttons and overlays drop out.</div></li>
+        </ol>
+      </section>
+
+    </div>
+    </main>
+  </div>
+  <div class="nav-scrim" data-nav-close></div>
+</div>
+
+<!-- declared modal, opened by id -->
+<div class="modal" id="m-demo" hidden>
+  <div class="modal__panel">
+    <div class="modal__head"><h2 class="modal__title">Re-run extraction for FY25?</h2><button type="button" class="icon-btn" data-close aria-label="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal__body"><p>Extraction re-reads all 1,911 payment vouchers from <span class="mono">Bank_Book_FY25.docx</span>. Existing results are kept until the new run passes its control totals.</p><div class="note"><b>Logged.</b> The operator, time and reason are written to the audit log.</div></div>
+    <div class="modal__foot"><button type="button" class="btn btn--secondary" data-close>Cancel</button><button type="button" class="btn btn--primary btn--go" data-close>Re-run extraction</button></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = PGUI.esc, MINUS = '−';
+  var setHTML = function (sel, h) { var e = $(sel); if (e) e.innerHTML = h; };
+
+  /* ---- fixtures (fictional Sample Exporter Pvt Ltd, FY 2025-26; consistent with docs/20-ui-design.md §4) ---- */
+  var F26 = window.PG && PG.fy && PG.fy.FY26 ? PG.fy.FY26 : null;
+  var LAD26 = F26 ? PG.ladder('FY26') : null;
+  var FX = {
+    opening:  { v: F26 ? F26.opening.v : 3118207,   tag: 'V', prov: 'P-DS-01' },
+    moneyIn:  { v: F26 ? F26.moneyIn.v : 84263915,  tag: 'V', prov: 'P-DS-02' },
+    moneyOut: { v: F26 ? F26.moneyOut.v : 84009388, tag: 'V', prov: 'P-DS-03' },
+    closing:  { v: F26 ? F26.closing.v : 3372734,   tag: 'V', prov: 'P-DS-04' },
+    revenue:  { v: F26 ? F26.revenue.v : 40148760,  tag: 'V', prov: 'P-DS-05' },
+    opSpend:  { v: F26 ? F26.operatingSpend.v : 38281245, tag: 'D', prov: 'P-DS-06' },
+    interest: { v: F26 ? F26.interest.v : 2689130,  tag: 'V', prov: 'P-DS-07' },
+    afterInt: { v: LAD26 ? LAD26.afterInterest : -821615, tag: 'D', prov: 'P-DS-08' },
+    containers: { v: F26 ? F26.containers.v : 30,   tag: 'V', prov: 'P-DS-09' }
+  };
+  FX.perBarrel = { v: Math.round(FX.revenue.v / (FX.containers.v * 80)), tag: 'A', prov: 'P-DS-10' };
+  var BANK = 'Bank_Book_FY26.docx', SALES = 'Sales_Register_FY26.xlsx';
+  var PROV = {
+    'P-DS-01': { file: BANK, sheet: null, cell: null, voucher: null, page: 1, sha: 'a3f91c0e', rule: null, records: 1, note: 'Opening balance as printed on page 1 of the bank book.' },
+    'P-DS-02': { file: BANK, sheet: null, cell: null, voucher: null, page: 14, sha: 'a3f91c0e', rule: 'TALLY-02', records: 1284, note: 'Sum of 1,284 receipt vouchers. Ties to the printed grand total on page 14.' },
+    'P-DS-03': { file: BANK, sheet: null, cell: null, voucher: null, page: 14, sha: 'a3f91c0e', rule: 'TALLY-07', records: 1911, note: 'Sum of 1,911 payment vouchers. 14 vouchers had the number glued to the amount and were split by rule.' },
+    'P-DS-04': { file: BANK, sheet: null, cell: null, voucher: null, page: 15, sha: 'a3f91c0e', rule: 'TALLY-08', records: 1, note: 'Closing balance is printed only in a paragraph on page 15.' },
+    'P-DS-05': { file: SALES, sheet: 'Invoices', cell: 'G52', voucher: null, page: null, sha: '7be20d41', rule: 'XLS-01', records: 212, note: 'A stray duplicate in the totals row was excluded from the SUM range.' },
+    'P-DS-06': { file: BANK, sheet: null, cell: null, voucher: null, page: 14, sha: 'a3f91c0e', rule: null, records: 1468, note: 'Payment vouchers excluding loans, related party and interest.' },
+    'P-DS-07': { file: BANK, sheet: null, cell: null, voucher: 'PV-2291', page: 11, sha: 'a3f91c0e', rule: null, records: 12, note: 'Interest debited by the lender across 12 months.' },
+    'P-DS-08': { file: BANK, sheet: null, cell: null, voucher: null, page: null, sha: 'a3f91c0e', rule: null, records: 0, note: 'Computed from revenue, operating spend and interest.' },
+    'P-DS-09': { file: SALES, sheet: 'Invoices', cell: 'K52', voucher: null, page: null, sha: '7be20d41', rule: 'XLS-03', records: 212, note: 'FCL was blank on 6 invoices; container count read from the description text.' },
+    'P-DS-10': { file: SALES, sheet: 'Invoices', cell: 'K52', voucher: null, page: null, sha: '7be20d41', rule: null, records: 212, note: 'Uses 80 barrels per container. That figure is the owner’s estimate, not a verified count.' }
+  };
+  Object.keys(PROV).forEach(function (k) { PGUI.registerProv(k, PROV[k]); });
+  setHTML('#fx-xl', PGUI.fmt.INR(FX.revenue.v)); setHTML('#fx-l', PGUI.fmt.L(FX.revenue.v)); setHTML('#fx-m', PGUI.fmt.INR(FX.afterInt.v));
+  setHTML('#fx-neg', PGUI.fmt.L(FX.afterInt.v).replace(/^(.*)\sL$/, '$1') + '<span class="unit">L</span>');
+  setHTML('#fx-pb', PGUI.fmt.INR(FX.perBarrel.v) + '<span class="unit">per barrel</span>');
+  setHTML('#fx-cat-total', PGUI.fmt.L(FX.opSpend.v));
+  var NET26 = PG.loansNet('FY26').net, NETL = PGUI.fmt.L(NET26).replace(/^(.*)\sL$/, '$1') + '<span class="unit">L</span>';
+  setHTML('#fx-pos', NETL); setHTML('#fx-net', NETL);
+  [['opening', 'The balance at the start of the period, as printed in the bank book.'],
+   ['moneyIn', 'All money that entered the bank account in the period: loans and financing, related party, and trade.'],
+   ['moneyOut', 'All money that left the bank account in the period: loans and financing, related party, trade and interest.'],
+   ['closing', 'Opening balance plus money in minus money out. Must equal the printed closing balance.'],
+   ['revenue', 'What was invoiced in the period. It is not the cash that landed in the bank.'],
+   ['opSpend', 'Bank payments for running the business: raw material, packing, freight, labour and overheads. Excludes loans, related party and interest.'],
+   ['interest', 'Interest debited by lenders in the period.'],
+   ['afterInt', 'Revenue minus operating spend minus interest. Negative means the year lost money after interest.'],
+   ['containers', 'Containers shipped in the period, read from the sales register.'],
+   ['perBarrel', 'Revenue divided by barrels shipped. Barrels are containers times 80, which is an assumption.']].forEach(function (d) { PGUI.registerDef(d[0], d[1]); });
+  var M = function (k, label, extra) { var o = { metric: k, label: label }; if (extra) for (var x in extra) o[x] = extra[x]; return o; };
+
+  /* ---- Colour ---- */
+  var PRIM = [['g0', '#FFFFFF', '1.0', '21.0', 'Page, cards'], ['g50', '#FAFAFA', '1.04', '20.1', 'Sunken rows'], ['g100', '#F5F5F5', '1.09', '19.3', 'Sidebar, table head'], ['g200', '#E6E6E6', '1.25', '16.8', 'Hairlines'], ['g300', '#D4D4D4', '1.48', '14.2', 'Strong lines, blocked chip fill'], ['g400', '#A3A3A3', '2.52', '8.3', 'Disabled chrome only'], ['g500', '#737373', '4.74', '4.43', 'Muted text (lightest allowed)'], ['g600', '#525252', '7.81', '2.69', 'Secondary text'], ['g700', '#404040', '10.4', '2.03', 'Chart series 2'], ['g800', '#262626', '15.1', '1.39', 'Hover on black'], ['g900', '#171717', '17.9', '1.17', 'Ink, primary text'], ['g1000', '#000000', '21.0', '1.0', 'Primary action, PASS fill']];
+  setHTML('#prim-swatches', PRIM.map(function (p) {
+    return '<div class="swatch" role="listitem"><div class="swatch__chip" style="background:var(--' + p[0] + ')"></div><div class="swatch__meta"><b>--' + p[0] + '</b><span>' + p[1] + '</span><span>White ' + p[2] + ' : 1</span><span>Black ' + p[3] + ' : 1</span><span class="swatch__use">' + esc(p[4]) + '</span></div></div>';
+  }).join(''));
+  var SEM = [['--surface', '#FFFFFF', '#0A0A0A', 'Page and card background'], ['--surface-2', '#FAFAFA', '#101010', 'Sunken rows, footers'], ['--surface-sunken', '#F5F5F5', '#171717', 'Sidebar, table head'], ['--ink', '#171717', '#F5F5F5', 'Primary text'], ['--ink-2', '#525252', '#A3A3A3', 'Secondary text'], ['--ink-muted', '#737373', '#8A8A8A', 'Muted text'], ['--line', '#E6E6E6', '#262626', 'Hairline'], ['--line-mid', '#D4D4D4', '#404040', 'Control stroke'], ['--line-strong', '#000000', '#FFFFFF', 'Fail, blocked, verdict strokes'], ['--action', '#000000', '#FFFFFF', 'Primary action fill'], ['--on-action', '#FFFFFF', '#000000', 'Text on action'], ['--action-hover', '#262626', '#D4D4D4', 'Action hover'], ['--disabled', '#A3A3A3', '#525252', 'Disabled chrome, never text'], ['--fill-strong', '#D4D4D4', '#404040', 'Blocked chip fill'], ['--tip-bg', '#171717', '#F5F5F5', 'Tooltip and toast background'], ['--tip-fg', '#FFFFFF', '#0A0A0A', 'Tooltip and toast text']];
+  setHTML('#sem-table tbody', SEM.map(function (s) {
+    return '<tr><td><span style="display:block;width:44px;height:24px;border:1px solid var(--line-mid);border-radius:4px;background:var(' + s[0] + ')"></span></td><td class="id">' + s[0] + '</td><td class="mono small">' + s[1] + '</td><td class="mono small">' + s[2] + '</td><td>' + esc(s[3]) + '</td></tr>';
+  }).join(''));
+  setHTML('#shade-row', [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<div style="background:var(--shade-' + i + ');color:' + (i <= 4 ? '#fff' : '#000') + '">' + i + '</div>'; }).join(''));
+
+  function cssHex(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lumHex(h) { var m = /^#([0-9a-f]{6})$/i.exec(h); if (!m) return null; var n = parseInt(m[1], 16); return 0.2126 * lin(n >> 16 & 255) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255); }
+  function ratio(a, b) { var la = lumHex(a), lb = lumHex(b); if (la == null || lb == null) return null; var hi = Math.max(la, lb), lo = Math.min(la, lb); return (hi + 0.05) / (lo + 0.05); }
+  function renderContrast() {
+    var pairs = [['Ink on surface', '--ink', '--surface', 4.5], ['Secondary text on surface', '--ink-2', '--surface', 4.5], ['Muted text on surface', '--ink-muted', '--surface', 4.5], ['Muted text on sunken (use ink-2 here)', '--ink-muted', '--surface-sunken', 4.5], ['Text on action', '--on-action', '--action', 4.5], ['Tooltip text on tooltip', '--tip-fg', '--tip-bg', 4.5], ['Strong line on surface (non-text)', '--line-strong', '--surface', 3]];
+    setHTML('#contrast-table tbody', pairs.map(function (p) {
+      var r = ratio(cssHex(p[1]), cssHex(p[2])), ok = r != null && r >= p[3];
+      return '<tr><td>' + esc(p[0]) + '</td><td class="num">' + (r == null ? '—' : r.toFixed(2) + ' : 1') + '</td><td class="mono small">≥ ' + p[3] + ' : 1</td><td>' + PGUI.chip(ok ? 'pass' : 'fail', ok ? 'Pass' : 'Below') + '</td></tr>';
+    }).join(''));
+  }
+  function audit() {
+    var scanned = 0, bad = [], blocked = false;
+    function check(str) {
+      var re = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g, m;
+      while ((m = re.exec(str))) {
+        var t = m[0], r, g, b;
+        scanned++;
+        if (/^hsl/i.test(t)) { if (!/hsla?\(\s*[\d.]+(deg)?\s*[, ]\s*0%/.test(t)) bad.push(t); continue; }
+        if (t.charAt(0) === '#') {
+          var h = t.slice(1); if (h.length === 3 || h.length === 4) h = h.split('').map(function (c) { return c + c; }).join('');
+          r = h.slice(0, 2); g = h.slice(2, 4); b = h.slice(4, 6);
+          if (!(r.toLowerCase() === g.toLowerCase() && g.toLowerCase() === b.toLowerCase())) bad.push(t);
+        } else {
+          var n = t.replace(/^rgba?\(/i, '').replace(/\)$/, '').split(/[\s,\/]+/).filter(Boolean);
+          if (!(n[0] === n[1] && n[1] === n[2])) bad.push(t);
+        }
+      }
+    }
+    function walk(rules) { Array.prototype.forEach.call(rules, function (r) { if (r.type === 4 || r.type === 12) walk(r.cssRules); else if (r.type === 1) check(r.cssText); }); }
+    Array.prototype.forEach.call(document.styleSheets, function (s) { try { walk(s.cssRules); } catch (e) { blocked = true; } });
+    if (blocked && !scanned) { setHTML('#hue-chip', PGUI.chip('input', 'Needs http')); setHTML('#hue-text', 'Stylesheet rules are not readable from a file:// page. Serve the folder over http to run the audit.'); return; }
+    setHTML('#hue-chip', PGUI.chip(bad.length ? 'fail' : 'pass', bad.length ? bad.length + ' with a hue' : '0 with a hue'));
+    setHTML('#hue-text', scanned + ' colour literals scanned across ' + document.styleSheets.length + ' stylesheets. ' + (bad.length ? 'Offenders: ' + bad.slice(0, 6).join(', ') : 'Every one is a neutral grey or black or white.'));
+  }
+  renderContrast(); audit();
+
+  /* ---- Numbers ---- */
+  var samples = [FX.revenue.v, FX.afterInt.v, FX.closing.v, FX.moneyIn.v, 123456789012, 0, 999, -1450];
+  setHTML('#fmt-table tbody', samples.map(function (n) { return '<tr><td class="num">' + PGUI.fmt.num(n, 0) + '</td><td class="num">' + esc(PGUI.fmt.INR(n)) + '</td><td class="num">' + esc(PGUI.fmt.L(n)) + '</td><td class="num">' + esc(PGUI.fmt.Cr(n)) + '</td></tr>'; }).join(''));
+  setHTML('#align-table tbody', [['Loans and financing', F26 ? F26.inSplit[0].amt.v : 43190000], ['Related party', F26 ? F26.inSplit[1].amt.v : 12740000], ['Trade and operations', F26 ? F26.inSplit[2].amt.v : 28333915]].map(function (r) { return '<tr><td>' + r[0] + '</td><td class="num">' + PGUI.fmt.num(r[1], 0) + '</td></tr>'; }).join(''));
+  setHTML('#align-table tfoot', '<tr><td>Money in</td><td class="num">' + PGUI.fmt.num(FX.moneyIn.v, 0) + '</td></tr>');
+  setHTML('#space-scale', [['--sp-0', 0], ['--sp-1', 4], ['--sp-2', 8], ['--sp-3', 12], ['--sp-4', 16], ['--sp-5', 24], ['--sp-6', 32], ['--sp-7', 48], ['--sp-8', 64]].map(function (s) { return '<div class="space-row"><span>' + s[0] + '</span><span class="muted">' + s[1] + ' px</span><i style="width:' + Math.max(s[1], 1) + 'px' + (s[1] === 0 ? ';opacity:.25' : '') + '"></i></div>'; }).join(''));
+
+  /* ---- Pattern gallery ---- */
+  var patNames = ['0 · solid ink', '1 · paper + outline', '2 · hatch', '3 · dots', '4 · grid', '5 · hatch back', '6 · mid grey', '7 · cross-hatch'];
+  setHTML('#pat-grid', patNames.map(function (n, i) { return '<figure><canvas id="pat-' + i + '" role="img" aria-label="Pattern ' + n + '"></canvas>' + n + '</figure>'; }).join(''));
+  function drawPatterns() {
+    var dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    patNames.forEach(function (n, i) {
+      var c = $('#pat-' + i); if (!c) return;
+      var w = c.clientWidth || 112, h = c.clientHeight || 56;
+      c.width = w * dpr; c.height = h * dpr;
+      var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.fillStyle = PGUI.pattern(i); x.fillRect(0, 0, w, h);
+    });
+  }
+  drawPatterns();
+
+  /* ---- Chips ---- */
+  var chipRows = [
+    ['pass', 'Solid black', 'None', '✓', 'Regular'], ['fail', 'Paper', '2 px black', '✕', 'Bold'], ['blocked', 'Grey 300', '2 px black', '⊘', 'Bold'], ['input', 'Paper', '1.5 px dashed', '?', 'Semibold'],
+    ['running', 'Light grey', '1 px grey', '◐', 'Semibold'], ['pending', 'Paper', '1 px grey', '○', 'Regular, muted'], ['unexplained', 'Paper', '2 px black', '!', 'Bold'], ['na', 'None', 'None', '–', 'Regular, muted'],
+    ['found', 'Paper', '2 px black', '●', 'Bold'], ['checked', 'Paper', '1 px grey', '✓', 'Regular'], ['label', 'Light grey', '1 px hairline', 'none', 'Semibold, caps'], ['ink', 'Solid black', 'None', 'none', 'Semibold, caps']
+  ];
+  var chipText = { input: 'Needs input', na: 'N/A', label: 'Tier 0', ink: 'Verdict' };
+  setHTML('#chip-table tbody', chipRows.map(function (r) { return '<tr><td class="id">' + r[0] + '</td><td>' + PGUI.chip(r[0], chipText[r[0]]) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>'; }).join(''));
+  setHTML('#chip-sizes', PGUI.chip('pass', 'Small', { cls: 'chip--sm' }) + PGUI.chip('pass', 'Default') + PGUI.chip('pass', 'Large', { cls: 'chip--lg' }) + PGUI.chip('blocked', 'Small', { cls: 'chip--sm' }) + PGUI.chip('blocked', 'Large', { cls: 'chip--lg' }));
+  setHTML('#chip-custom', PGUI.chip('pass', 'Ties to money out') + PGUI.chip('pass', 'Σ years = total') + PGUI.chip('unexplained', 'C-13 unexplained') + PGUI.chip('label', 'Partial mode') + PGUI.chip('fail', 'Refused · anti-plug') + PGUI.chip('running', '62%'));
+  setHTML('#fr-pass', PGUI.chip('pass', 'Pass')); setHTML('#fr-run', PGUI.chip('running', '62%')); setHTML('#fr-fail', PGUI.chip('fail', 'Rejected')); setHTML('#fr-input', PGUI.chip('input', 'Needs input'));
+
+  /* ---- Tags and figures ---- */
+  setHTML('#tg-v', PGUI.tag('V')); setHTML('#tg-d', PGUI.tag('D')); setHTML('#tg-a', PGUI.tag('A'));
+  setHTML('#tg-labels', PGUI.tag('V', { label: true }) + PGUI.tag('D', { label: true }) + PGUI.tag('A', { label: true }));
+  setHTML('#tg-legend', '<span>' + PGUI.tag('V') + ' verified to source control</span><span>' + PGUI.tag('D') + ' derived in code</span><span>' + PGUI.tag('A') + ' assumption, caveat required</span>');
+  setHTML('#fig-demos',
+    '<div><div class="label">Verified · ₹ Lakh</div><div class="mt-2">' + PGUI.fig(FX.moneyIn, 'L', M('moneyIn', 'Money in · FY 2025-26')) + '</div></div>' +
+    '<div><div class="label">Derived · ₹ Crore</div><div class="mt-2">' + PGUI.fig(FX.revenue, 'Cr', M('revenue', 'Revenue · FY 2025-26')) + '</div></div>' +
+    '<div><div class="label">Derived, negative · exact ₹</div><div class="mt-2">' + PGUI.fig(FX.afterInt, 'INR', M('afterInterest', 'After-interest result · FY 2025-26', { mark: true })) + '</div></div>');
+  setHTML('#tip-demo', PGUI.fig(FX.closing, 'INR', M('closing', 'Closing balance · FY 2025-26')));
+
+  /* ---- Controls table ---- */
+  var CTL = [
+    ['C-01', 'Bank book FY26|closing balance', FX.closing.v, FX.closing.v], ['C-02', 'Sales register FY26|grand total', FX.revenue.v, FX.revenue.v],
+    ['C-03', 'Bank book FY26|total receipts', FX.moneyIn.v, FX.moneyIn.v], ['C-04', 'Bank book FY25|grand total', 76343937, 76329512], ['C-05', 'Bank book FY24|grand total', null, 65293525]
+  ];
+  var nFail = 0;
+  setHTML('#ctl-table tbody', CTL.map(function (c) {
+    var miss = c[2] == null, d = miss ? null : c[3] - c[2], tol = miss ? 0 : Math.max(1, Math.abs(c[2]) * 0.00001), ok = !miss && Math.abs(d) <= tol;
+    if (!ok) nFail++;
+    return '<tr' + (ok ? '' : ' class="is-fail"') + '><td class="id">' + c[0] + '</td><td>' + esc(c[1].split('|')[0]) + '<span class="sub">' + esc(c[1].split('|')[1]) + '</span></td><td class="num">' + (miss ? '<span class="muted">not printed</span>' : PGUI.fmt.num(c[2], 0)) + '</td><td class="num">' + PGUI.fmt.num(c[3], 0) + '</td><td class="num delta' + (ok ? '' : ' is-fail') + '">' + (miss ? '—' : (d === 0 ? '0' : PGUI.fmt.num(d, 0))) + '</td><td>' + (ok ? PGUI.chip('pass', 'Pass') : miss ? PGUI.chip('fail', 'Control missing') : PGUI.chip('fail', 'Does not tie')) + '</td></tr>';
+  }).join(''));
+  setHTML('#tbl-chip', PGUI.chip(nFail ? 'blocked' : 'pass', nFail ? nFail + ' failing · gate blocked' : 'Gate open'));
+
+  setHTML('#state-table tbody',
+    '<tr class="group"><td colspan="3">Group row</td></tr>' +
+    '<tr><td>Raw material</td><td class="num">' + PGUI.fig({ v: 20240000, tag: 'D' }, 'INR') + '</td><td>Default</td></tr>' +
+    '<tr class="is-selected"><td>Packing</td><td class="num">5,860,000</td><td>Selected</td></tr>' +
+    '<tr class="is-fail"><td>Freight</td><td class="num delta is-fail">' + MINUS + '14,425</td><td>Failing</td></tr>' +
+    '<tr class="subtotal"><td>Subtotal</td><td class="num">27,086,000</td><td></td></tr>' +
+    '<tr class="is-indent"><td>Indented child</td><td class="num">1,200,000</td><td></td></tr>' +
+    '<tr class="total"><td>Total</td><td class="num">28,286,000</td><td></td></tr>');
+
+  /* ---- Drawer demo buttons ---- */
+  var realFY = window.PG && PG.fy && PG.fy.FY26 ? PG.fy.FY26 : null;
+  $('#pv-1').addEventListener('click', function () {
+    if (realFY && realFY.moneyIn && realFY.moneyIn.prov) PGUI.openProvenance(realFY.moneyIn.prov, { v: realFY.moneyIn.v, tag: realFY.moneyIn.tag, label: 'Money in · FY 2025-26', metric: 'moneyIn', period: 'FY26', fmt: 'L' });
+    else PGUI.openProvenance(FX.moneyIn.prov, Object.assign({ v: FX.moneyIn.v, tag: 'V', fmt: 'L' }, M('moneyIn', 'Money in · FY 2025-26')));
+  });
+  $('#pv-2').addEventListener('click', function () {
+    if (realFY && realFY.ladder && realFY.revenue && PG.fy.FY26.revenue.prov) PGUI.openProvenance(PG.fy.FY26.revenue.prov, { v: PG.fy.FY26.revenue.v, tag: PG.fy.FY26.revenue.tag, label: 'Revenue · FY 2025-26', metric: 'revenue', period: 'FY26', fmt: 'L' });
+    else PGUI.openProvenance(FX.afterInt.prov, Object.assign({ v: FX.afterInt.v, tag: 'D', fmt: 'L' }, M('afterInterest', 'After-interest result · FY 2025-26')));
+  });
+  $('#pv-3').addEventListener('click', function () { PGUI.openProvenance(FX.perBarrel.prov, Object.assign({ v: FX.perBarrel.v, tag: 'A', fmt: 'INR' }, M('revPerBarrel', 'Revenue per barrel · FY 2025-26'))); });
+  $('#ov-drawer').addEventListener('click', function () { $('#pv-1').click(); });
+
+  /* ---- KPI + flow ---- */
+  setHTML('#kpi-row',
+    '<div class="kpi"><div class="kpi__head"><span class="kpi__label">Revenue (invoiced)</span>' + PGUI.tag('V') + '</div><div class="kpi__value">' + PGUI.fig(FX.revenue, 'L', M('revenue', 'Revenue · FY 2025-26', { tag: false })) + '</div><div class="kpi__delta"><b>▲ up</b> 6.1 % on FY25</div><div class="kpi__def">What was invoiced in the year, not cash received.</div><div class="kpi__src">Source: <a href="#c-kpi" data-prov="P-DS-05" data-v="' + FX.revenue.v + '" data-tag="V" data-fmt="L" data-metric="revenue" data-label="Revenue · FY 2025-26">Sales_Register_FY26 › G52</a></div></div>' +
+    '<div class="kpi"><div class="kpi__head"><span class="kpi__label">Operating spend</span>' + PGUI.tag('D') + '</div><div class="kpi__value">' + PGUI.fig(FX.opSpend, 'L', M('operatingSpend', 'Operating spend · FY 2025-26', { tag: false })) + '</div><div class="kpi__delta"><b>▲ up</b> 3.4 % on FY25</div><div class="kpi__def">Bank payments to run the business, excluding loans, related party and interest.</div><div class="kpi__src">Source: <a href="#c-kpi" data-prov="P-DS-06" data-v="' + FX.opSpend.v + '" data-tag="D" data-fmt="L" data-metric="operatingSpend" data-label="Operating spend · FY 2025-26">Bank_Book_FY26 › p.14</a></div></div>' +
+    '<div class="kpi kpi--risk"><div class="kpi__head"><span class="kpi__label">After-interest result</span>' + PGUI.tag('D') + '</div><div class="kpi__value">' + PGUI.fig(FX.afterInt, 'L', M('afterInterest', 'After-interest result · FY 2025-26', { mark: true, tag: false })) + '</div><div class="kpi__delta"><b>▼ loss</b> after paying ' + PGUI.fmt.L(FX.interest.v) + ' interest</div><div class="kpi__def">Revenue minus operating spend minus interest.</div><div class="kpi__src">Source: <a href="#c-kpi" data-prov="P-DS-08" data-v="' + FX.afterInt.v + '" data-tag="D" data-fmt="L" data-metric="afterInterest" data-label="After-interest result · FY 2025-26">computed › 3 inputs</a></div></div>' +
+    '<div class="kpi kpi--assume"><div class="kpi__head"><span class="kpi__label">Revenue per barrel</span>' + PGUI.tag('A') + '</div><div class="kpi__value">' + PGUI.fig(FX.perBarrel, 'INR', M('revPerBarrel', 'Revenue per barrel · FY 2025-26', { tag: false })) + '</div><div class="kpi__caveat">Caveat: assumes 80 barrels per container (note 2).</div><div class="kpi__def">Revenue divided by containers × 80.</div><div class="kpi__src">Source: <a href="#c-kpi" data-prov="P-DS-10" data-v="' + FX.perBarrel.v + '" data-tag="A" data-fmt="INR" data-metric="revPerBarrel" data-label="Revenue per barrel · FY 2025-26">owner assumption</a></div></div>');
+  var cell = function (lab, f, key, sub) { return '<div class="flow__cell"><div class="label"><span>' + lab + '</span>' + PGUI.tag(f.tag) + '</div><div class="flow__val">' + PGUI.fig(f, 'L', M(key, lab + ' · FY 2025-26', { tag: false })) + '</div><div class="flow__sub">' + sub + '</div></div>'; };
+  setHTML('#flow-box', '<div class="flow__cells">' + cell('Opening', FX.opening, 'opening', 'Printed, page 1') + cell('Money in', FX.moneyIn, 'moneyIn', '1,284 receipts') + cell('Money out', FX.moneyOut, 'moneyOut', '1,911 payments') + cell('Closing', FX.closing, 'closing', 'Printed, page 15') + '</div>' +
+    '<div class="flow__eq"><span class="num">' + PGUI.fmt.num(FX.opening.v, 0) + '</span><span class="op">+</span><span class="num">' + PGUI.fmt.num(FX.moneyIn.v, 0) + '</span><span class="op">−</span><span class="num">' + PGUI.fmt.num(FX.moneyOut.v, 0) + '</span><span class="op">=</span><span class="num">' + PGUI.fmt.num(FX.opening.v + FX.moneyIn.v - FX.moneyOut.v, 0) + '</span>' + PGUI.chip(FX.opening.v + FX.moneyIn.v - FX.moneyOut.v === FX.closing.v ? 'pass' : 'fail', 'Ties to printed closing') + '</div>');
+
+  /* ---- Bars ---- */
+  var SPL = [['Loans and financing', F26.inSplit[0].amt.v], ['Related party', F26.inSplit[1].amt.v], ['Trade and operations', F26.inSplit[2].amt.v]], splTot = SPL.reduce(function (s, r) { return s + r[1]; }, 0);
+  setHTML('#share-table tbody', SPL.map(function (r) { var p = r[1] / splTot * 100; return '<tr><td>' + r[0] + '</td><td class="num">' + PGUI.fmt.num(r[1], 0) + '</td><td><div class="bar-cell"><div class="bar"><i style="--w:' + p.toFixed(1) + '%"></i></div><span class="pct">' + PGUI.fmt.pct(p, null, 1) + '</span></div></td></tr>'; }).join('') +
+    '<tr class="total"><td>Money in</td><td class="num">' + PGUI.fmt.num(splTot, 0) + '</td><td><div class="bar-cell"><div class="bar bar--hatch"><i style="--w:100%"></i></div><span class="pct">100.0%</span></div></td></tr>');
+  var LN = F26.loans.filter(function (l) { return l.drawn.v || l.repaid.v; }).slice(0, 3).map(function (l) { return [l.facility, l.drawn.v, l.repaid.v]; }), mx = Math.max.apply(null, LN.map(function (l) { return Math.max(l[1], l[2]); }));
+  setHTML('#dbar-box', '<div class="row row--between small ink-2 mb-2"><span>◀ Repaid (hatched)</span><span>Drawn (solid) ▶</span></div>' + LN.map(function (r) {
+    var net = r[1] - r[2];
+    return '<div class="mb-4"><div class="row row--between small mb-2"><b>' + r[0] + '</b><span class="mono ' + (net >= 0 ? 'pos-mark' : 'neg-mark') + '">' + (net < 0 ? MINUS : '') + PGUI.fmt.num(Math.abs(net), 0) + ' net</span></div><div class="dbar"><div class="dbar__l"><i style="--w:' + (r[2] / mx * 100).toFixed(1) + '%"></i></div><div class="dbar__axis"></div><div class="dbar__r"><i style="--w:' + (r[1] / mx * 100).toFixed(1) + '%"></i></div></div>' +
+      '<div class="row row--between small mono ink-2 mt-1"><span>' + PGUI.fmt.num(r[2], 0) + '</span><span>' + PGUI.fmt.num(r[1], 0) + '</span></div></div>';
+  }).join('') + '<div class="note note--dashed">Net drawn − repaid is not the outstanding balance. Balance: unknown.</div>');
+  var LAD = [['Revenue', 'invoiced', FX.revenue.v, 100, 'V'], ['Contribution', 'revenue less raw material, packing, freight', LAD26 ? LAD26.contribution : 0, 0, 'D'], ['Operating margin', 'contribution less labour and overheads', LAD26 ? LAD26.operating : 0, 0, 'D'], ['After interest', 'operating margin less interest', FX.afterInt.v, 0, 'D']], BARRELS = FX.containers.v * 80;
+  setHTML('#ladder-box', '<div class="ladder__row ladder__row--head"><span>Step</span><span class="right">₹ Lakh</span><span class="right">% of revenue</span><span class="right">Per barrel <span class="tag tag--a" style="margin-left:4px">A</span></span><span>To scale</span></div>' + LAD.map(function (r) {
+    var pctv = r[2] / FX.revenue.v * 100, neg = r[2] < 0, w = Math.min(100, Math.abs(pctv));
+    return '<div class="ladder__row"><div class="ladder__name">' + r[0] + '<small>' + r[1] + '</small></div><div class="money"><span class="num' + (neg ? ' neg-mark' : '') + '">' + PGUI.fmt.L(r[2]).replace(/^(.*)\sL$/, '$1') + '</span></div><div class="money">' + PGUI.fmt.pct(pctv, null, 1) + '</div><div class="money"><span class="num num--a">' + PGUI.fmt.INR(Math.round(r[2] / BARRELS)) + '</span></div><div class="ladder__bar' + (neg ? ' is-neg' : '') + '"><i style="--w:' + Math.max(w, 2) + '%"></i></div></div>';
+  }).join(''));
+
+  /* ---- Tabs (keyboard) ---- */
+  var tabs = $$('#tabs-demo .tab');
+  function selTab(t) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; }); t.focus(); }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { selTab(t); }); t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); selTab(tabs[(i + 1) % tabs.length]); } else if (e.key === 'ArrowLeft') { e.preventDefault(); selTab(tabs[(i - 1 + tabs.length) % tabs.length]); } }); });
+  $$('.years .years__btn').forEach(function (b) { b.addEventListener('click', function () { $$('.years .years__btn').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); }); });
+
+  /* ---- Inputs behaviour ---- */
+  var ta = $('#i-ta'), tc = $('#ta-count');
+  var updCount = function () { var n = ta.value.length; tc.textContent = n + ' / min 20'; tc.classList.toggle('is-short', n > 0 && n < 20); };
+  ta.addEventListener('input', updCount); updCount();
+  $$('#pill-demo .pill').forEach(function (p) { p.addEventListener('click', function () { p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); }); });
+  $('#cb-ind').indeterminate = true;
+  $('#sw-demo').addEventListener('change', function (e) { $('#sw-state').textContent = e.target.checked ? 'On' : 'Off'; });
+
+  /* ---- Overlays ---- */
+  $('#ov-danger').addEventListener('click', function () { dangerDialog(); });
+  $('#btn-destructive').addEventListener('click', function () { dangerDialog(); });
+  function dangerDialog() {
+    PGUI.dialog({ title: 'Take the dashboard down?', danger: true, typed: 'TAKE DOWN', body: '<p>The live URL stops working for everyone. The files and the audit log are kept, and you can redeploy later.</p>', actions: [{ label: 'Cancel', kind: 'secondary', value: false }, { label: 'Take down', kind: 'destructive', value: true }] })
+      .then(function (v) { if (v) PGUI.toast('Dashboard taken down. Logged as deploy.down by op:aswin.', 'ok'); });
+  }
+  var TT = { ok: 'Reference copied: P-DS-02', info: 'Opening Bank_Book_FY26.docx at page 14. The viewer is not part of this mockup.', warn: 'Revenue per barrel needs a caveat before it can be a headline.', fail: 'Refused: an analysis agent cannot dismiss a does-not-reconcile flag.' };
+  $$('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { PGUI.toast(TT[b.getAttribute('data-toast')], b.getAttribute('data-toast')); }); });
+
+  /* ---- Charts ---- */
+  var MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+  var REV = F26 ? F26.monthly.revenue.map(function (v) { return Math.round(v / 1e4) / 10; }) : [], OPS = F26 ? F26.monthly.operatingSpend.map(function (v) { return Math.round(v / 1e4) / 10; }) : [];
+  var sum = function (a) { return Math.round(a.reduce(function (s, v) { return s + v; }, 0) * 10) / 10; };
+  PGUI.chart($('#ch-month'), { type: 'bar', data: { labels: MONTHS, datasets: [{ label: 'Revenue (invoiced)', data: REV, style: 'solid' }, { label: 'Operating spend', data: OPS, style: 'outline' }] }, pg: { prefix: '₹', unit: 'L', dp: 1, yLabel: '₹ Lakh', label: 'Monthly revenue against operating spend, FY 2025-26, in rupees lakh' } });
+  setHTML('#alt-month', '<thead><tr><th>Month</th><th class="num">Revenue ₹ L</th><th class="num">Operating spend ₹ L</th></tr></thead><tbody>' + MONTHS.map(function (m, i) { return '<tr><td>' + m + '</td><td class="num">' + REV[i].toFixed(1) + '</td><td class="num">' + OPS[i].toFixed(1) + '</td></tr>'; }).join('') + '</tbody><tfoot><tr><td>Total</td><td class="num">' + sum(REV).toFixed(1) + '</td><td class="num">' + sum(OPS).toFixed(1) + '</td></tr></tfoot>');
+  var CATS = (function () {
+    var g = F26 ? F26.ladder : null, L5 = function (x) { return Math.round(x / 1e4) / 10; };
+    if (!g) return [];
+    var rest = F26.categories.filter(function (c) { return c.group === 'otherOpex'; });
+    var pf = rest.filter(function (c) { return /Power/.test(c.name); })[0], rm = rest.filter(function (c) { return /Repairs/.test(c.name); })[0], ind = rest.filter(function (c) { return c.key === 'individuals'; })[0];
+    var other = g.otherOpex.v - pf.amt.v - rm.amt.v - ind.amt.v;
+    return [['Raw material', L5(g.rawMaterial.v)], ['Packing', L5(g.packing.v)], ['Freight and port', L5(g.freight.v)], ['Labour', L5(g.labour.v)], ['Power and fuel', L5(pf.amt.v)], ['Repairs', L5(rm.amt.v)], ['Named individuals (purpose unconfirmed)', L5(ind.amt.v)], ['Other operating', L5(other)]];
+  })(), catTot = sum(CATS.map(function (c) { return c[1]; }));
+  PGUI.chart($('#ch-cat'), { type: 'doughnut', data: { labels: CATS.map(function (c) { return c[0]; }), datasets: [{ data: CATS.map(function (c) { return c[1]; }) }] }, pg: { prefix: '₹', unit: 'L', dp: 1, label: 'Operating spend by category, rupees lakh, total ' + catTot.toFixed(1) } });
+  setHTML('#cat-list', CATS.map(function (c, i) { return '<li class="row row--8"><i class="sw sw--s' + (i + 1) + '"></i><span style="flex:1;min-width:0">' + c[0] + '</span><span class="mono">' + c[1].toFixed(1) + '</span><span class="mono ink-2" style="width:44px;text-align:right">' + (c[1] / catTot * 100).toFixed(1) + '%</span></li>'; }).join('') + '<li class="row row--8" style="border-top:1px solid var(--line-strong);padding-top:6px;font-weight:600"><i class="sw" style="visibility:hidden"></i><span style="flex:1;min-width:0">Total</span><span class="mono">' + catTot.toFixed(1) + '</span><span class="mono" style="width:44px;text-align:right">100.0%</span></li>');
+  PGUI.chart($('#ch-line'), { type: 'line', data: { labels: ['FY24', 'FY25', 'FY26'], datasets: [{ label: 'Interest paid', data: ['FY24', 'FY25', 'FY26'].map(function (k) { return Math.round(PG.fy[k].interest.v / 1e4) / 10; }), style: 'line' }, { label: 'Net drawn − repaid', data: ['FY24', 'FY25', 'FY26'].map(function (k) { return Math.round(PG.loansNet(k).net / 1e4) / 10; }), style: 'dash' }] }, pg: { prefix: '₹', unit: 'L', dp: 1, yLabel: '₹ Lakh', endLabels: true, beginAtZero: false, label: 'Interest paid fell from ' + PG.fmtL(PG.fy.FY25.interest.v) + ' in FY25 to ' + PG.fmtL(PG.fy.FY26.interest.v) + ' in FY26 while net drawn minus repaid rose from ' + PG.fmtL(PG.loansNet('FY25').net) + ' to ' + PG.fmtL(PG.loansNet('FY26').net) } });
+
+  /* ---- Theme control ---- */
+  var themeRadios = $$('input[name="theme"]');
+  var syncTheme = function () { var t = PGUI.getTheme(); themeRadios.forEach(function (r) { r.checked = r.value === t; }); };
+  themeRadios.forEach(function (r) { r.addEventListener('change', function () { PGUI.setTheme(r.value); }); });
+  syncTheme();
+  var onTheme = function () { setTimeout(function () { renderContrast(); drawPatterns(); }, 60); };
+  document.addEventListener('pg:theme', function () { syncTheme(); onTheme(); });
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme); } catch (e) { }
+
+  /* ---- TOC scroll spy ---- */
+  var links = $$('#ds-nav a[href^="#"]'), secs = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+  function spy() {
+    var y = window.scrollY + 120, cur = secs[0];
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s; });
+    links.forEach(function (a) { var on = $(a.getAttribute('href')) === cur; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+ "areas": [
+  {
+   "area_id": "M1",
+   "can_answer": "The problem statement matches the profitability trigger of working hard with no profit. No files have been received yet, so the files cannot answer anything yet; once a profit and loss statement arrives, this area would look at where margin is lost by product, customer and cost line.",
+   "cannot_answer": "With no files received, nothing about margins, cost structure or which products or customers lose money can be determined yet (CANNOT_DETERMINE: profit and loss statement, sales by product and customer).",
+   "fit": "strong"
+  },
+  {
+   "area_id": "M2",
+   "can_answer": "The problem statement matches the cash trigger of no cash left at the end. No files have been received yet; once a balance sheet, ledgers and bank statements arrive, this area would look at where cash is tied up in receivables, stock and payables, and at loan repayments and owner drawings.",
+   "cannot_answer": "With no files received, the gap between profit and cash, debtor and stock days, and cash outflows cannot be determined yet (CANNOT_DETERMINE: balance sheet, receivables and payables ageing, bank statements, stock records).",
+   "fit": "strong"
+  }
+ ],
+ "basis": "Based on the problem slice 66c3d997 (profit and cash triggers), the file list slice 470b159d (no files yet) and the area list slice bc8db703.",
+ "documents_that_would_help": [
+  "Profit and loss statements for the recent financial years",
+  "Balance sheets for the same years",
+  "Sales register by product and by customer",
+  "Receivables ageing report",
+  "Payables ageing report",
+  "Stock or inventory records",
+  "Bank statements",
+  "Loan schedules and owner drawings records",
+  "Price lists and cost sheets"
+ ],
+ "notes": {
+  "injection_suspect": "no",
+  "text": "No crisis signal in the problem statement, so Turnaround was not included. No files received yet, so both areas rest on the problem statement alone."
+ },
+ "problem_sentence": "The business reports steady work through the year but finds little or no profit and no cash left at year end, and wants to understand why."
+}

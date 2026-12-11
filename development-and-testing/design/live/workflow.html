@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start-to-end workflow · Tivor Live</title>
+<meta name="description" content="Tivor Live from first talk to renewal: fifteen stages, each done one way, checked a different way, and allowed to move on only by a rule in code. Includes the daily loop.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the workflow</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This page needs JavaScript to draw the workflow.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  // Source: build/12-LIVE-EDITION.md §2 (L0–L14). Plain words; technical names only in data-technical spans.
+  // Each: id, title, line, time, who (worker), check (tester), pass (gate), sees, fails, tech
+  var PHASES = [
+    { id: 'once', kind: 'once', title: 'Once: setting up', line: 'Happens one time, from the first talk to the AI helpers being switched on.', stages: [
+      { id: 'L0', t: 'Is Live a fit?', line: 'Which questions, which systems, where it would run.', time: '1–3 weeks of calendar time [est]',
+        who: 'The Tivor lead fills in the fit form with your sponsor. No client data goes into any AI at this stage.',
+        check: 'A second Tivor person reviews the form against the fit checklist.',
+        pass: 'Form complete. Every system can be connected or has a dated plan. The place to run it is allowed. A sponsor and a site admin are named.',
+        sees: 'One page: what Live would do for you, and what it will never do (move money, message customers, delete records).',
+        fails: 'We recommend a one-off Tivor diagnosis instead, with the reason.', tech: 'live_fit.v1 · gate LG0' },
+      { id: 'L1', t: 'Agreement, data terms and site plan', line: 'Papers signed; every choice about your site written down.', time: '2–6 weeks [est]',
+        who: 'The Tivor owner drafts the site plan from the fit form. Code renders it.',
+        check: 'Your IT team reviews and signs the site plan. Lawyers on both sides review the data terms.',
+        pass: 'Every paper signed and recorded. How long data is kept is chosen. For Indian clients, the note on where AI requests are served is accepted. An approver is named for each kind of draft. A maintenance window is set.',
+        sees: 'The site plan on one page, with every choice and who approved it.',
+        fails: 'A missing paper stops setup. If the AI note is not accepted, Live runs with the AI helpers off.', tech: 'site_plan.v1 · gate LG1' },
+      { id: 'L2', t: 'Set up the site', line: 'Your own copy of Live, in your cloud account or on an office server.', time: '1–3 days [est]',
+        who: 'Your IT team runs the install with your own access (or racks the server), with the Tivor operator on a call. Afterwards Tivor can only read health counts.',
+        check: 'Automatic site checks run from outside and inside the site. Your IT team confirms that Tivor cannot get in without your secret ID, and that Tivor’s access cannot be widened.',
+        pass: 'Secure address works. Data is encrypted with your key. The first backup is restored. Only allowed outside addresses can be reached. Your offline recovery kit is handed over. The activity log is intact.',
+        sees: 'Admin: a “Site ready” checklist, each item with a tick or a cross and one line of why.',
+        fails: 'The install is undone, fixed and run again. The site plan never changes quietly.', tech: 'Terraform + Helm (run by client IT), or the appliance installer · conformance LV-01…LV-13 · gate LG2' },
+      { id: 'L3', t: 'Connect your systems', line: 'Read-only access, kept up to date as things change.', time: 'Half a day to a day per system [est]',
+        who: 'Your site admin signs in to each system and allows read-only access. Code makes the first read.',
+        check: 'Code reads the same totals a second way, and your own exported report is the second version.',
+        pass: 'The first read lands. The two readings agree. Change signals are genuine. Access is the least each system allows.',
+        sees: 'Sources: “Connected”, “Waiting for you” or “Not connected” with the reason and the next step.',
+        fails: 'Shown as not connected, with the reason. You can send exports by upload instead.', tech: 'webhook to wake, cursor to fetch, nightly reconcile · gate LG3' },
+      { id: 'L4', t: 'First full check', line: 'Three years of history through the same four checks.', time: '1–3 days [est]',
+        who: 'Code runs the four checks on every system and every period.',
+        check: 'A fresh AI session on your own AI account compares the figures with your exported reports or page images.',
+        pass: 'Every money check passes, or a person decides. The two separate calculations match exactly. The numbers are locked as the first checked version.',
+        sees: 'Trust labels in words on Sources, and “Send a second version” under anything read from one version.',
+        fails: 'Tried again, then a person decides with our recommendation. Nothing unproved is ever shown as checked.', tech: 'snapshot 1 · team gates G5, G6, G8 · gate LG4' },
+      { id: 'L5', t: 'Business map', line: 'Your things and how they link, added back up to your books.', time: 'Half a day to 2 days [est]',
+        who: 'Code builds the map. An AI helper writes a plain summary with gaps that code fills.',
+        check: 'Code adds the map back up to your books: invoices to sales, open invoices to what customers owe, loans to the loan accounts.',
+        pass: 'Every add-up passes or is shown with its exact gap. Payroll and personal details are marked. Your site admin confirms the map.',
+        sees: 'Explore, with the add-up results and one “Confirm the map” button.',
+        fails: 'Fixed in code with a test, or shown as a gap. Never forced to match.', tech: 'tie-outs · pl_map_confirm_prepare → pl_map_confirm · gate LG5' },
+      { id: 'L6', t: 'First dashboard and playbook', line: 'Your first question answered by a full Tivor job, run on your site.', time: '2–4 hours to ready, plus review [est]',
+        who: 'A Tivor analyst runs the same 16-step Tivor job on your site, on the question you choose.',
+        check: 'Every step is checked a different way, as in every Tivor job. A second Tivor person signs off with a password and a one-time code.',
+        pass: 'All the usual Tivor checks, plus those for the dashboard, the “also worth your attention” items and the fixes Tivor engineering confirmed.',
+        sees: 'Briefing: “Your first dashboard and playbook are ready.” Plan fills with the playbook’s actions.',
+        fails: 'As in every Tivor job: sent back with the exact problem.', tech: 'job mode · G0–G15 + G10a, G10b, G12b' },
+      { id: 'L7', t: 'AI helpers on', line: 'Limits, budgets and approvers set; a trial week first.', time: '1 day, then 5–10 working days of trial [est]',
+        who: 'Your site admin sets alert limits, budgets and who approves what, with the Tivor analyst.',
+        check: 'Code replays the last 30 days to see that each alert would have fired where it should and stayed within the daily limit. Each AI helper passes its test cases during the trial week.',
+        pass: 'Settings valid. The replay accepted by your site admin. Every helper passed its trial. An approver for every kind of draft. “Act within limits” off unless chosen with a one-time code.',
+        sees: 'AI helpers: “On”, “Trying it out (only you can see its output)” or “Off”.',
+        fails: 'That helper stays in its trial with the failing cases listed. The others can go live.', tech: 'shadow mode · back-test · helper eval set · gate LG7' }
+    ] },
+    { id: 'loop', kind: 'loop', title: 'Every day, week and month', line: 'Runs on every update and every schedule. The daily loop is drawn below.', stages: [
+      { id: 'L8', t: 'The daily loop', line: 'Six small steps on every update, plus Ask whenever someone asks. Each has its own rule to pass.', time: 'Minutes after a change; Briefing by 07:00 [est]',
+        who: 'Code, and the AI helpers that watch, explain, write the Briefing and draft actions.',
+        check: 'Each step is checked a different way: a nightly full re-read, a fresh AI session on a daily sample, two separate calculations, and checklists read by a fresh session.',
+        pass: 'Only checked updates are published. Alerts and the Briefing carry a number, proof and a next step, within the daily limit. Every action is approved by a named person on the website.',
+        sees: 'The Briefing each morning, Alerts when something needs you, Actions waiting for approval, and “as of” on every screen.',
+        fails: 'A failing update from one system is held back on its own; the other systems still update, and that system’s figures stay as of their last good update until a person decides. If your AI account is down, the Briefing uses fixed sentences written by code.', tech: 'L8a–L8g · gates LG8a…LG8g · pl_sync_issue_decide', sub: true },
+      { id: 'L9', t: 'Weekly and monthly', line: 'Plan progress, fresh forecasts and the monthly review pack.', time: 'Mondays 07:00; within 2 working days of month close [est]',
+        who: 'The advisor (plan), the forecaster (forecasts, always labelled) and the Briefing writer (weekly and monthly packs).',
+        check: 'Fresh AI sessions with checklists. The refreshed dashboard is checked by code and a separate check; no person signs it off, and it says so.',
+        pass: 'As the daily loop. A suggested next step enters the Plan only when a person accepts it; a different choice records their reason.',
+        sees: 'Plan with each action’s progress, and a monthly review item in the Briefing.',
+        fails: 'A month not yet closed in your books is labelled “figures will move”.', tech: 'advisor, forecaster, briefing_writer · live_answer → live_answer_test · gate LG9' },
+      { id: 'L9b', t: 'A fresh look at the business', line: 'Every quarter, or when most plan actions are done, Live offers a new dashboard and playbook.', time: 'As a first diagnosis: 2–4 hours of clock time plus review [est]',
+        who: 'Your site admin accepts or declines the offer. If accepted, a Tivor analyst runs the same checked steps as the first dashboard, on your current numbers.',
+        check: 'The same separate checks as the first dashboard and playbook.',
+        pass: 'Signed off on the website by a Tivor reviewer who did not run the job. Nothing starts without your site admin.',
+        sees: 'A new dashboard and playbook. Finished plan actions stay as history; new actions join the Plan.',
+        fails: 'As the first dashboard: problems go to a named person with the exact reason.', tech: 'L9b · rediagnosis trigger in scout_rules.yaml · L6 job mode' }
+    ] },
+    { id: 'each', kind: 'each', title: 'For each problem that keeps coming back', line: 'Gently, with proof, and only if Tivor engineering can really build the fix.', stages: [
+      { id: 'L10', t: 'Spot it and prepare a possible fix', line: 'Same problem again and again, even though people are working on it.', time: 'Up to 1 hour of AI time [est]',
+        who: 'The solution scout. It prepares a fix through the same solution steps as Tivor: design, a separate check, then a question for Tivor engineering.',
+        check: 'A fresh AI session with a checklist: the story is in order, not abrupt, and follows the proof.',
+        pass: 'No typed numbers, no prices or sales words in AI text, only listed formulas and ranges. At most 4 ideas a month. Your site admin approves the note, field by field, before it leaves the site.',
+        sees: 'Nothing about building yet. The problem itself is already in Alerts and Plan, with “Why this keeps coming back” in the Plan.',
+        fails: 'Dropped and logged. A note your site admin refuses stays inside the site.', tech: 'solution_scout · live_design_solution → live_solution_test → live_build_spec · outbound packet · gate LG10' },
+      { id: 'L11', t: 'Tivor engineering checks it; you decide', line: '“Yes, we can build it” or “not now”, with an estimate kept inside Tivor.', time: 'Answer within 2 working days [est]',
+        who: 'A Tivor engineer answers, with weeks, a cost range, a monthly running cost, the team, risks and what is reused.',
+        check: 'Code checks the answer is complete; a reason is needed when it differs from our recommendation. Logged on both sides.',
+        pass: 'Only a “yes” reaches you. The projection uses your checked numbers and listed assumptions; the price never shows (it comes with your quote). “Projection, not a promise” is always shown.',
+        sees: 'Solutions: problem first, the 8-part story and the projection. “Request a quote” or “Not now”.',
+        fails: '“Not now” keeps it inside. The fix without software stays in your Plan.', tech: 'pg_build_check_answer_prepare → pg_build_check_answer (#118) · gate LG11' },
+      { id: 'L12', t: 'Tivor builds it into Live', line: 'An app, an AI helper, a connection, or sensors and hardware.', time: 'The engineer’s estimate, plus one maintenance window',
+        who: 'Tivor engineers, under a separate statement of work.',
+        check: 'Tivor tests it on a copy of your site. Your team runs its own acceptance check. Any new data passes the same four checks first.',
+        pass: 'The update is signed and checked on your site. Site checks pass. Any new kind of draft has its checks, limits, approvers and undo. Your site admin approves with a one-time code. It installs in your window and goes back by itself if a check fails.',
+        sees: 'Admin, Updates: “Ready to install. What changes: …”',
+        fails: 'Back to the last good version. The acceptance test stays open.', tech: 'signed release · conformance suite · gate LG12' },
+      { id: 'L13', t: 'Measure what really changed', line: 'Projected next to measured, every month.', time: 'Monthly, with the review pack',
+        who: 'Code works out every figure. The explainer writes the words.',
+        check: 'A fresh AI session with a checklist: measured, not projected; no claim of cause.',
+        pass: 'Every figure from checked measures. “Measured change, not proof of cause” always shown. A measured figure is never replaced by a projected one.',
+        sees: 'Solutions: “Projected ‹x› · Measured so far ‹y› · since ‹date›”, with a small chart of both.',
+        fails: 'A figure your records cannot measure is shown as such, never estimated.', tech: 'realised_value · gate LG13' }
+    ] },
+    { id: 'end', kind: 'end', title: 'At the end of each term', line: 'Renew and grow, or leave with everything.', stages: [
+      { id: 'L14', t: 'Renewal, more systems, or leaving', line: 'Back to step L3, L7 or L10, or a clean exit.', time: 'Export within 5 working days of the request [est]',
+        who: 'The Tivor owner and your sponsor. Your IT team for leaving.',
+        check: 'Your IT team checks the export against the list of file fingerprints, with its own tool.',
+        pass: 'Export verified. Every Tivor access removed, proved by a test that now fails. Tivor’s copies deleted within 35 days, with a certificate.',
+        sees: 'Admin, Your data: export status, the list, and the date Tivor’s access ends.',
+        fails: 'A failed export is done again. Access stays until you confirm the export, unless you ask for it to end at once.', tech: 'Parquet export + manifest · gate LG14' }
+    ] }
+  ];
+  var DAILY = [
+    ['L8a', 'Read the changes', 'Code fetches what changed; a nightly full re-read catches anything missed.', 'Duplicates dropped; every record keeps its source.'],
+    ['L8b', 'Check and publish', 'The four checks on each system’s update, at one cut-off time; a fresh AI session checks a daily sample.', 'All money checks pass, or that system’s update is held back until a person decides.'],
+    ['L8c', 'Work out the measures', 'Two separate calculations of every measure.', 'They match exactly.'],
+    ['L8d', 'Watch and explain', 'Rules raise alerts; AI helpers write the words with gaps for figures.', 'No typed numbers, plain words, proof confirmed, daily limit.'],
+    ['L8e', 'Write the Briefing', 'One calm page from items that already passed.', 'As above, plus “as of” and the trust label. No selling.'],
+    ['L8f', 'Draft actions', 'The operator drafts; code re-checks every amount, again at approval and again just before writing.', 'A named person approves on the website; done only when your books confirm.'],
+    ['L8g', 'Answer a question', 'When someone asks: the explainer picks sections and writes words with gaps; code fills every figure.', 'A separate check confirms it answers the question. Marked “Not reviewed by a person”.']
+  ];
+
+  function chip(s, kind) { return '<a class="wf-map__chip' + (kind === 'loop' ? ' wf-map__chip--loop' : kind === 'each' ? ' wf-map__chip--each' : '') + '" href="#' + s.id.toLowerCase() + '"><b>' + s.id + '</b> ' + esc(s.t) + '</a>'; }
+  function stage(s) {
+    return '<details class="wf-stage" open id="' + s.id.toLowerCase() + '"><summary><span class="wf-stage__id">' + s.id + '</span><span class="wf-stage__t">' + esc(s.t) + '<small>' + esc(s.line) + '</small></span><span class="wf-stage__time">' + esc(s.time) + '</span></summary>' +
+      '<div class="wf-stage__body"><div class="wf-trio">' +
+        '<div><h4>Does the work <span class="lv-tech" data-technical>(worker)</span></h4><p>' + esc(s.who) + '</p></div>' +
+        '<div><h4>Checked a different way <span class="lv-tech" data-technical>(tester)</span></h4><p>' + esc(s.check) + '</p></div>' +
+        '<div><h4>Must pass to move on <span class="lv-tech" data-technical>(gate, in code)</span></h4><p>' + esc(s.pass) + '</p></div>' +
+      '</div><dl class="lv-kv wf-extra"><dt>What you see</dt><dd>' + esc(s.sees) + '</dd><dt>If it fails</dt><dd>' + esc(s.fails) + '</dd></dl>' +
+      (s.sub ? '<p class="lv-small"><a href="#daily">The daily steps are drawn below.</a></p>' : '') +
+      '<p class="lv-tech lv-techbox" data-technical>' + esc(s.tech) + '</p></div></details>';
+  }
+  function loopSvg() {
+    var LOOP = DAILY.filter(function (d) { return d[0] !== 'L8g'; });  // L8g (Ask) runs on demand, outside the circle
+    var cx = 240, cy = 210, r = 150, n = LOOP.length, out = '';
+    var pts = LOOP.map(function (d, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    pts.forEach(function (p, i) {
+      var q = pts[(i + 1) % n];
+      var dx = q[0] - p[0], dy = q[1] - p[1], len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+      var t = Math.min(Math.abs(ux) > 1e-6 ? 82 / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-6 ? 32 / Math.abs(uy) : 1e9);
+      var sx = p[0] + ux * t, sy = p[1] + uy * t, ex = q[0] - ux * t, ey = q[1] - uy * t;
+      out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" class="ln" marker-end="url(#wf-ah)"/>';
+    });
+    pts.forEach(function (p, i) {
+      var d = LOOP[i];
+      out += '<rect x="' + (p[0] - 76) + '" y="' + (p[1] - 26) + '" width="152" height="52" rx="10" class="' + (i === n - 1 ? 'bx--strong' : 'bx') + '"/>' +
+        '<text x="' + p[0] + '" y="' + (p[1] - 6) + '" text-anchor="middle" class="t-mono">' + d[0] + '</text>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + 12) + '" text-anchor="middle" class="t-m t-b">' + esc(d[1]) + '</text>';
+    });
+    out += '<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" class="t-m t-b">Every update</text>' +
+      '<text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" class="t-s">A failed check holds the</text>' +
+      '<text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle" class="t-s">update back. Yesterday’s</text>' +
+      '<text x="' + cx + '" y="' + (cy + 38) + '" text-anchor="middle" class="t-s">checked figures stay.</text>';
+    return '<svg class="lv-svg" viewBox="0 0 480 420" role="img" aria-labelledby="wf-lt wf-ld"><title id="wf-lt">The daily loop</title><desc id="wf-ld">Six steps in a circle: read the changes, check and publish, work out the measures, watch and explain, write the Briefing, draft actions. Then back to reading the changes.</desc>' +
+      '<defs><marker id="wf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>' + out + '</svg>';
+  }
+
+  function render() {
+    var map = PHASES.map(function (p) {
+      return '<div class="wf-row wf-row--' + p.kind + '"><span class="wf-row__k">' + esc(p.title) + '</span><div class="wf-map">' +
+        p.stages.map(function (s) { return chip(s, p.kind); }).join('<span class="wf-map__arrow" aria-hidden="true">→</span>') +
+        (p.kind === 'loop' ? '<span class="wf-map__arrow" aria-hidden="true">↻ repeats</span>' : '') +
+        (p.kind === 'end' ? '<span class="wf-map__arrow" aria-hidden="true">→ back to L3, L7 or L10, or the end</span>' : '') + '</div></div>';
+    }).join('<div class="wf-down" aria-hidden="true">↓</div>');
+    return LV.head({ eyebrow: 'Tivor Live · design', title: 'From first talk to renewal',
+        lede: 'Fifteen stages, L0 to L14. Every stage has the same shape: one way of doing the work, a different way of checking it, and a rule in code that decides whether it may move on. Nothing moves on because an AI said so.',
+        action: '<a class="btn btn--primary lv-big" href="setup.html">See a site being set up</a>' }) +
+      '<section class="lv-sec" aria-labelledby="shape-h"><h2 class="lv-h2" id="shape-h">The shape of every stage</h2>' +
+        '<div class="wf-trio wf-trio--legend"><div><h4>Does the work</h4><p>A person, code or an AI helper.</p></div><div><h4>Checked a different way</h4><p>A different person, a different source, a different method, or a fresh AI session with a checklist.</p></div><div><h4>Must pass to move on</h4><p>A rule in code. If it fails: try again with the evidence, then a named person gets the exact problem.</p></div></div>' +
+        '<p class="lv-links">' + LV.techBtn() + '<span class="lv-small lv-ink2">Shows the build names (for developers) next to the plain words.</span></p></section>' +
+      '<p class="lv-links"><button type="button" class="lv-link lv-link--sm" data-act="fold" data-open="0">Close every stage</button><button type="button" class="lv-link lv-link--sm" data-act="fold" data-open="1">Open every stage</button></p>' +
+      '<section class="lv-sec" aria-labelledby="ov-h"><h2 class="lv-h2" id="ov-h">The whole flow at a glance</h2><div class="wf-overview">' + map + '</div>' +
+        '<p class="wf-legend"><span><i></i>Once</span><span><i class="s"></i>Repeats every day, week and month</span><span><i class="d"></i>For each problem that keeps coming back</span></p></section>' +
+      PHASES.map(function (p) {
+        return '<section class="lv-sec wf-phase wf-phase--' + p.kind + '" aria-labelledby="ph-' + p.id + '"><div class="wf-phase__h"><h2 class="lv-h2" id="ph-' + p.id + '">' + esc(p.title) + '</h2><span class="lv-ink2">' + esc(p.line) + '</span></div>' +
+          '<div class="lv-cards">' + p.stages.map(stage).join('') + '</div>' +
+          (p.id === 'loop' ? '<div class="wf-loop" id="daily">' + loopSvg() + '<ol class="wf-daily">' + DAILY.map(function (d) { return '<li><b>' + d[0] + ' ' + esc(d[1]) + '</b><span>' + esc(d[2]) + '</span><span class="lv-small"><b>Must pass:</b> ' + esc(d[3]) + '</span></li>'; }).join('') + '</ol></div>' : '') +
+          '</section>';
+      }).join('') +
+      '<div class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span>Every time above is an estimate; the pilot will measure them. Setup takes 8 to 12 weeks, flat (owner decision C7 #12). Nothing on this page has been built or run yet. Source: build/12-LIVE-EDITION.md, section 2.</span></div>';
+  }
+  LV.on('fold', function (el) { var o = el.getAttribute('data-open') === '1'; LV.$all('details.wf-stage').forEach(function (d) { d.open = o; }); });
+  LV.page('workflow', render, { title: 'Start-to-end workflow', noSite: true, after: function () {
+    var h = location.hash && document.getElementById(location.hash.slice(1));
+    if (h && h.tagName === 'DETAILS') { h.open = true; h.scrollIntoView(); }
+  } });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.wf-map__chip');
+    if (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { t.open = true; } }
+  });
+})();
+</script>
+</body>
+</html>

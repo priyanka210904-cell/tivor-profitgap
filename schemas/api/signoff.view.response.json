@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/signoff.view.response.json",
+  "description": "signoff.view response (05 §6.6; 04 §16): who may approve, the \"Things to look at\" list built by code with its recommendations, and the hashes signoff.approve must send back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jobId",
+    "code",
+    "clientName",
+    "owner",
+    "reviewer",
+    "approverRule",
+    "canSignOff",
+    "blockedReason",
+    "ready",
+    "items",
+    "honestLine",
+    "tickRequired",
+    "groups",
+    "recommendation",
+    "reasonRequired",
+    "approvalWaitReason",
+    "efmSha256",
+    "lookListSha256"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "clientName": {
+      "type": "string"
+    },
+    "owner": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reviewer": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "approverRule": {
+      "enum": [
+        "any_eligible",
+        "assigned_only",
+        "admins_only"
+      ]
+    },
+    "canSignOff": {
+      "type": "boolean"
+    },
+    "blockedReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ready": {
+      "type": "boolean"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "glyph",
+          "title",
+          "why",
+          "group",
+          "n",
+          "rec",
+          "noRecommendation"
+        ],
+        "properties": {
+          "glyph": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "n": {
+            "type": "string"
+          },
+          "noRecommendation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rec": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "strength",
+              "why",
+              "recommend",
+              "backToStep"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "strength": {
+                "enum": [
+                  "strong",
+                  "moderate",
+                  "weak"
+                ]
+              },
+              "why": {
+                "type": "string"
+              },
+              "recommend": {
+                "enum": [
+                  "approve",
+                  "send_back"
+                ]
+              },
+              "backToStep": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "honestLine": {
+      "type": "string"
+    },
+    "tickRequired": {
+      "type": "boolean"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "n",
+          "title",
+          "count",
+          "note"
+        ],
+        "properties": {
+          "n": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "count": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "text",
+        "why",
+        "proof",
+        "backToStep"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "approve",
+            "send_back"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "proof": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "backToStep": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reasonRequired": {
+      "type": "boolean"
+    },
+    "approvalWaitReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "efmSha256": {
+      "type": "string"
+    },
+    "lookListSha256": {
+      "type": "string"
+    }
+  }
+}

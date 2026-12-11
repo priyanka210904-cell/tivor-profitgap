@@ -1,0 +1,17 @@
+{
+ "note": "Recorded stand-in (synthetic). Only the lender needs a vote here.",
+ "submission": {
+  "basis": "The repayment lines go to the lender named.",
+  "canaries_seen": [],
+  "model_self_report": "replay-fixture",
+  "votes": [
+   {
+    "category": "loan_principal_repaid",
+    "party_key": "PK-0010",
+    "party_name": "STATE BANK OF INDIA",
+    "reason_quote": "STATE BANK OF INDIA"
+   }
+  ]
+ },
+ "task_kind": "label_vote_1"
+}

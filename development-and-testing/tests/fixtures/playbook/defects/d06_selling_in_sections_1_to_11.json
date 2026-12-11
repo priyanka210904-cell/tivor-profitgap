@@ -1,0 +1,11 @@
+{
+ "id": "d06_selling_in_sections_1_to_11",
+ "what": "Selling in a fixed section (NN-10).",
+ "patches": [
+  {
+   "section": "s5",
+   "old": "We looked at how quickly customers pay their invoices.",
+   "new": "Software could chase customers for their invoices."
+  }
+ ]
+}

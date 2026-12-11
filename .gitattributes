@@ -1,0 +1,9 @@
+* text=auto eol=lf
+services/mcp/pack/* -text
+prompts/*.md -text
+# Registry and registry seeds are compared byte for byte (test_contracts, item 129): always LF, never
+# left to auto-detection.
+*.yaml text eol=lf
+*.yml text eol=lf
+# Client test files are kept byte for byte as supplied (provenance hashes the original): never converted.
+development-and-testing/testdata/us/corpus/* -text

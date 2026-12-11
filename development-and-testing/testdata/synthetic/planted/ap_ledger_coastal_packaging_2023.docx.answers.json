@@ -1,0 +1,10 @@
+{
+  "doc": "ap_ledger_coastal_packaging_2023.docx",
+  "doc_type": "account_ledger",
+  "submission_file": "ap_ledger_coastal_packaging_2023.docx.submission.json",
+  "control_doc": true,
+  "n_errors": 0,
+  "errors": [],
+  "caught_by_code_combined": false,
+  "code_checks_fired_combined": []
+}

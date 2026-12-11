@@ -1,0 +1,2195 @@
+{
+ "doc": "tea_check_register_FY2023_Q.pdf",
+ "status": "extracted",
+ "doc_type": "payment_register",
+ "scale_printed": "units",
+ "records": [
+  {
+   "payee": "Q2 LIMITED PARTNERSHIP",
+   "date": "2023-07-20",
+   "amount_cents": 984400,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "Q2 LIMITED PARTNERSHIP",
+   "date": "2023-08-28",
+   "amount_cents": 1756800,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUALTRICS LLC",
+   "date": "2023-03-06",
+   "amount_cents": 99800,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-09-07",
+   "amount_cents": 6774747,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-09-08",
+   "amount_cents": 1536198,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-09-09",
+   "amount_cents": 5674686,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-09-21",
+   "amount_cents": 138748000,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-09-28",
+   "amount_cents": 4341800,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-10-12",
+   "amount_cents": 10085765,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-10-14",
+   "amount_cents": 1270111,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-10-17",
+   "amount_cents": 6359265,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-10-21",
+   "amount_cents": 108037400,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-03",
+   "amount_cents": 262184,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-07",
+   "amount_cents": 506798,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-14",
+   "amount_cents": 6782418,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-17",
+   "amount_cents": 3840337,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-22",
+   "amount_cents": 2080900,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-11-30",
+   "amount_cents": 652309,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-12-02",
+   "amount_cents": 216329,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-12-05",
+   "amount_cents": 21247495,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-12-06",
+   "amount_cents": 9458765,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-12-16",
+   "amount_cents": 3365975,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2022-12-21",
+   "amount_cents": 3098600,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-01-09",
+   "amount_cents": 8086804,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-01-10",
+   "amount_cents": 96669,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-01-18",
+   "amount_cents": 2593048,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-02-03",
+   "amount_cents": 8632466,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-02-06",
+   "amount_cents": 1594644,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-01",
+   "amount_cents": 2782788,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-09",
+   "amount_cents": 9646413,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-13",
+   "amount_cents": 80399,
+   "reference": null,
+   "other": {
+    "page": 1
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-20",
+   "amount_cents": 5759532,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-22",
+   "amount_cents": 3616400,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-03-30",
+   "amount_cents": 1209975,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-03",
+   "amount_cents": 147173,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-05",
+   "amount_cents": 10297323,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-07",
+   "amount_cents": 36950,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-10",
+   "amount_cents": 599522,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-13",
+   "amount_cents": 178485,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-14",
+   "amount_cents": 3224432,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-04-21",
+   "amount_cents": 2071700,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-03",
+   "amount_cents": 6476119,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-04",
+   "amount_cents": 2030714,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-05",
+   "amount_cents": 174960,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-08",
+   "amount_cents": 606883,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-10",
+   "amount_cents": 3508599,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-05-23",
+   "amount_cents": 2016200,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-06-07",
+   "amount_cents": 9510492,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-06-08",
+   "amount_cents": 998226,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-06-21",
+   "amount_cents": 3906791,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-06-23",
+   "amount_cents": 160818,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-06-28",
+   "amount_cents": 3509137,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-07-13",
+   "amount_cents": 8615962,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-07-18",
+   "amount_cents": 1294465,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-07-21",
+   "amount_cents": 2197700,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-08-03",
+   "amount_cents": 6758889,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-08-08",
+   "amount_cents": 79581,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-08-18",
+   "amount_cents": 1013071,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUANAH ISD",
+   "date": "2023-08-23",
+   "amount_cents": 50659000,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2022-09-26",
+   "amount_cents": 157500,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2022-09-28",
+   "amount_cents": 577500,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2022-10-07",
+   "amount_cents": 157500,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2022-11-04",
+   "amount_cents": 131250,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-02-09",
+   "amount_cents": 630000,
+   "reference": null,
+   "other": {
+    "page": 2
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-03-23",
+   "amount_cents": 157500,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-04-06",
+   "amount_cents": 420000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-07-27",
+   "amount_cents": 315000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-03",
+   "amount_cents": 5315500,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-09",
+   "amount_cents": 1090000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-10",
+   "amount_cents": 2180000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-16",
+   "amount_cents": 9580000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-17",
+   "amount_cents": 7402500,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUAVERED",
+   "date": "2023-08-23",
+   "amount_cents": 3270000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-09-02",
+   "amount_cents": 28653293,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-09-06",
+   "amount_cents": 600000,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-09-08",
+   "amount_cents": 31047253,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-09-21",
+   "amount_cents": 112588200,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-09-26",
+   "amount_cents": 1432500,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-07",
+   "amount_cents": 4684391,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-11",
+   "amount_cents": 4031959,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-12",
+   "amount_cents": 32391,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-13",
+   "amount_cents": 2650392,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-18",
+   "amount_cents": 6948836,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-21",
+   "amount_cents": 92364100,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-10-28",
+   "amount_cents": 5942043,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-11-04",
+   "amount_cents": 468808,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-11-17",
+   "amount_cents": 5389848,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-11-22",
+   "amount_cents": 50425600,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-12-07",
+   "amount_cents": 4889739,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-12-08",
+   "amount_cents": 1515100,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-12-20",
+   "amount_cents": 17571287,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2022-12-21",
+   "amount_cents": 5708100,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-01-06",
+   "amount_cents": 30460568,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-01-18",
+   "amount_cents": 2957517,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-01-23",
+   "amount_cents": 1863200,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-02-08",
+   "amount_cents": 5380219,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-02-22",
+   "amount_cents": 1863200,
+   "reference": null,
+   "other": {
+    "page": 3
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-03-08",
+   "amount_cents": 4200239,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-03-22",
+   "amount_cents": 13432554,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-03-30",
+   "amount_cents": 10170865,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-03-31",
+   "amount_cents": 7760172,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-04-03",
+   "amount_cents": 21156007,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-04-14",
+   "amount_cents": 5965068,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-04-21",
+   "amount_cents": 38245600,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-05-04",
+   "amount_cents": 547500,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-05-10",
+   "amount_cents": 3978522,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-05-16",
+   "amount_cents": 2902688,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-05-23",
+   "amount_cents": 26498500,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-06-12",
+   "amount_cents": 12056432,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-06-20",
+   "amount_cents": 3427224,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-06-21",
+   "amount_cents": 55921572,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-06-23",
+   "amount_cents": 4811226,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-07-21",
+   "amount_cents": 63208500,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-04",
+   "amount_cents": 37239417,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-08",
+   "amount_cents": 261400,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-10",
+   "amount_cents": 795100,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-14",
+   "amount_cents": 329436,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-17",
+   "amount_cents": 70000,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUEEN CITY ISD",
+   "date": "2023-08-23",
+   "amount_cents": 80535525,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUICKBASE INC",
+   "date": "2023-06-23",
+   "amount_cents": 6955200,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-09",
+   "amount_cents": 2559502,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-13",
+   "amount_cents": 59710470,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-15",
+   "amount_cents": 3902503,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-21",
+   "amount_cents": 321310800,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-28",
+   "amount_cents": 69223300,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-09-30",
+   "amount_cents": 359524,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-07",
+   "amount_cents": 106282747,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-10",
+   "amount_cents": 1230000,
+   "reference": null,
+   "other": {
+    "page": 4
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-12",
+   "amount_cents": 30048660,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-13",
+   "amount_cents": 20596675,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-19",
+   "amount_cents": 13035423,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-21",
+   "amount_cents": 263576100,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-10-31",
+   "amount_cents": 147900,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-11-01",
+   "amount_cents": 143900,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-11-04",
+   "amount_cents": 29543980,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-11-07",
+   "amount_cents": 21816283,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-11-10",
+   "amount_cents": 620000,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-11-22",
+   "amount_cents": 130832600,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-07",
+   "amount_cents": 14238875,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-08",
+   "amount_cents": 6677700,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-09",
+   "amount_cents": 100000,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-13",
+   "amount_cents": 35223961,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-15",
+   "amount_cents": 78467532,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-16",
+   "amount_cents": 1436150,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-21",
+   "amount_cents": 15633000,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-27",
+   "amount_cents": 1172200,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2022-12-28",
+   "amount_cents": 12040583,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-05",
+   "amount_cents": 532454,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-13",
+   "amount_cents": 32355379,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-18",
+   "amount_cents": 11266580,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-19",
+   "amount_cents": 21976770,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-23",
+   "amount_cents": 16257792,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-01-27",
+   "amount_cents": 1316000,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-02-08",
+   "amount_cents": 21610482,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-02-13",
+   "amount_cents": 43067596,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-02-22",
+   "amount_cents": 5102900,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-03-01",
+   "amount_cents": 10203665,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-03-07",
+   "amount_cents": 28337659,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-03-09",
+   "amount_cents": 8828396,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-03-22",
+   "amount_cents": 18245400,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-03-24",
+   "amount_cents": 11948949,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-04-03",
+   "amount_cents": 651559,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-04-07",
+   "amount_cents": 33224341,
+   "reference": null,
+   "other": {
+    "page": 5
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-04-11",
+   "amount_cents": 9213236,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-04-14",
+   "amount_cents": 12520913,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-04-21",
+   "amount_cents": 73273200,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-05-05",
+   "amount_cents": 33030006,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-05-10",
+   "amount_cents": 9367916,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-05-17",
+   "amount_cents": 14363670,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-05-23",
+   "amount_cents": 51792500,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-06-21",
+   "amount_cents": 115557729,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-06-22",
+   "amount_cents": 19100478,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-06-23",
+   "amount_cents": 30000000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-06-27",
+   "amount_cents": 3146576,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-06-28",
+   "amount_cents": 17193266,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-07-12",
+   "amount_cents": 104504,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-07-21",
+   "amount_cents": 118418600,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-08-04",
+   "amount_cents": 1749957,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINLAN ISD",
+   "date": "2023-08-23",
+   "amount_cents": 144623200,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINN COMMERCIAL SERVICES LLC",
+   "date": "2022-12-15",
+   "amount_cents": 261000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINN COMMERCIAL SERVICES LLC",
+   "date": "2023-03-23",
+   "amount_cents": 174000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINN COMMERCIAL SERVICES LLC",
+   "date": "2023-06-02",
+   "amount_cents": 300000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUINN COMMERCIAL SERVICES LLC",
+   "date": "2023-08-10",
+   "amount_cents": 87000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-09-15",
+   "amount_cents": 98615,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-09-21",
+   "amount_cents": 165463600,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-09-28",
+   "amount_cents": 33339100,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-10-12",
+   "amount_cents": 7826509,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-10-14",
+   "amount_cents": 1031350,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-10-21",
+   "amount_cents": 146306733,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-11-17",
+   "amount_cents": 9138779,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-11-21",
+   "amount_cents": 76500,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-11-22",
+   "amount_cents": 73734000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-12-07",
+   "amount_cents": 8382406,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-12-08",
+   "amount_cents": 5809000,
+   "reference": null,
+   "other": {
+    "page": 6
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-12-16",
+   "amount_cents": 720000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-12-21",
+   "amount_cents": 7282300,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2022-12-27",
+   "amount_cents": 351200,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-11",
+   "amount_cents": 11514941,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-12",
+   "amount_cents": 753000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-18",
+   "amount_cents": 5778565,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-23",
+   "amount_cents": 2377000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-24",
+   "amount_cents": 35372429,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-01-27",
+   "amount_cents": 102000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-02-15",
+   "amount_cents": 8505982,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-02-22",
+   "amount_cents": 2377000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-03",
+   "amount_cents": 351685,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-22",
+   "amount_cents": 8499200,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-24",
+   "amount_cents": 8395241,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-27",
+   "amount_cents": 13226941,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-28",
+   "amount_cents": 11183443,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-03-31",
+   "amount_cents": 690000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-04-04",
+   "amount_cents": 350414,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-04-14",
+   "amount_cents": 8420559,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-04-21",
+   "amount_cents": 49119500,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-01",
+   "amount_cents": 3017646,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-03",
+   "amount_cents": 2002319,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-05",
+   "amount_cents": 2078000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-10",
+   "amount_cents": 8982600,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-17",
+   "amount_cents": 5087501,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-05-23",
+   "amount_cents": 34055400,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-08",
+   "amount_cents": 3517251,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-15",
+   "amount_cents": 1200000,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-16",
+   "amount_cents": 232155,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-20",
+   "amount_cents": 4871337,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-21",
+   "amount_cents": 67518600,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-06-28",
+   "amount_cents": 8943582,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-07-06",
+   "amount_cents": 3407520,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-07-12",
+   "amount_cents": 910667,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-07-21",
+   "amount_cents": 81029400,
+   "reference": null,
+   "other": {
+    "page": 7
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-07-24",
+   "amount_cents": 6015522,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-08-03",
+   "amount_cents": 1421900,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-08-08",
+   "amount_cents": 10178660,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-08-10",
+   "amount_cents": 659115,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUITMAN ISD",
+   "date": "2023-08-23",
+   "amount_cents": 103852795,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUORUM REPORT",
+   "date": "2022-10-18",
+   "amount_cents": 72000,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QUORUM REPORT",
+   "date": "2022-11-17",
+   "amount_cents": 72000,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QWEST COMMUNICATIONS COMPANY LLC",
+   "date": "2022-09-01",
+   "amount_cents": 3230,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QWEST COMMUNICATIONS COMPANY LLC",
+   "date": "2022-10-03",
+   "amount_cents": 1270,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QWEST COMMUNICATIONS COMPANY LLC",
+   "date": "2022-11-01",
+   "amount_cents": 832,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  },
+  {
+   "payee": "QWEST COMMUNICATIONS COMPANY LLC",
+   "date": "2022-11-30",
+   "amount_cents": 1587,
+   "reference": null,
+   "other": {
+    "page": 8
+   }
+  }
+ ],
+ "controls": {
+  "per_payee_totals": {
+   "Q2 LIMITED PARTNERSHIP": 2741200,
+   "QUALTRICS LLC": 99800,
+   "QUANAH ISD": 498512412,
+   "QUAVERED": 31384250,
+   "QUEEN CITY ISD": 812982091,
+   "QUICKBASE INC": 6955200,
+   "QUINLAN ISD": 2158312041,
+   "QUINN COMMERCIAL SERVICES LLC": 822000,
+   "QUITMAN ISD": 975559962,
+   "QUORUM REPORT": 144000,
+   "QWEST COMMUNICATIONS COMPANY LLC": 6919
+  },
+  "sum_of_printed_payee_totals_cents_computed": 4487519875,
+  "title": "TEA FY2023 Payments - Vendors Beginning with \"Q\""
+ },
+ "flags": [
+  {
+   "code": "no_reference_printed",
+   "detail": "Register prints only payee, payment date and amount; no check/warrant numbers, so reference is null."
+  },
+  {
+   "code": "no_grand_total_printed",
+   "detail": "Only per-payee totals are printed; no overall register total."
+  }
+ ]
+}

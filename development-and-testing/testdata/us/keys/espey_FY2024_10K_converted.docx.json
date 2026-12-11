@@ -1,0 +1,1656 @@
+{
+ "doc": "espey_FY2024_10K_converted.docx",
+ "status": "extracted",
+ "doc_type": "financial_statements",
+ "scale_printed": "units",
+ "key_source": "Values: SEC XBRL companyfacts API https://data.sec.gov/api/xbrl/companyfacts/CIK0000033533.json (Espey Mfg. & Electronics Corp., CIK 0000033533), filtered to accn == '0001174947-24-001099' (Form 10-K, FYE 2024-06-30, filed 2024-09-27), matched by concept + period (start/end). Line membership, labels, column placement and printed sign: inline-XBRL tags (ix:nonFraction) in the face-statement tables of the primary document https://www.sec.gov/Archives/edgar/data/33533/000117494724001099/esp-20240630.htm (Balance Sheets; Statements of Comprehensive Income; Statements of Cash Flows). All 139 us-gaap facts on the face statements matched the API value exactly; 11 facts use company-extension (esp:) concepts which the companyfacts API does not carry, so those values come from the iXBRL tags in the same filing. Cross-checked: every non-zero key value appears with the same sign in the converted .docx tables and (by absolute value) in Financial_Report.xlsx.",
+ "match_notes": "Match reader records to key by statement + period_end (+ period_start for income/cash flow) + value_cents; label is secondary (fuzzy). Document prints whole US dollars (scale 'units'), so the tolerance is |reader - key| < 50 cents (0.5 of the printed unit of $1), i.e. effectively exact to the dollar. EPS records carry unit 'cents_per_share' (2.34 -> 234). value_cents uses the PRINTED sign (parentheses = negative), which can differ from the XBRL sign (e.g. 'Increase in trade accounts receivable (880,208)' is +880,208 in XBRL); the field xbrl_concept is for audit only. Records with optional=true (printed dashes as 0, the unlabeled equity subtotal, supplemental 'Income taxes paid') should neither be required nor penalized. Net income appears on both the income statement and the cash flow statement; both are keyed. 'Cash and cash equivalents, beginning of the year' is keyed in the cash flow column of the year it begins (period_end = FY end), although XBRL tags it as an instant at the prior year end. Income statement in this filing is a Statement of Comprehensive Income: OCI lines and Total comprehensive income are keyed under income_statement. Share counts (weighted average shares, shares authorized/issued/outstanding, treasury and ESOP share counts, allowance amount in label text) are not keyed as records; a reader emitting them as records should not be penalized nor credited.",
+ "records": [
+  {
+   "statement": "balance_sheet",
+   "label": "Cash and cash equivalents",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 435197000,
+   "printed": "4,351,970",
+   "xbrl_concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cash and cash equivalents",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 274875500,
+   "printed": "2,748,755",
+   "xbrl_concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Investment securities",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1887863100,
+   "printed": "18,878,631",
+   "xbrl_concept": "us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Investment securities",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1196467300,
+   "printed": "11,964,673",
+   "xbrl_concept": "us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Trade accounts receivable, less allowance for credit losses of $3,000",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 663549000,
+   "printed": "6,635,490",
+   "xbrl_concept": "us-gaap:AccountsReceivableNetCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Trade accounts receivable, less allowance for credit losses of $3,000",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 575528200,
+   "printed": "5,755,282",
+   "xbrl_concept": "us-gaap:AccountsReceivableNetCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income tax receivable",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income tax receivable",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 3566600,
+   "printed": "35,666",
+   "xbrl_concept": "us-gaap:IncomeTaxesReceivable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Raw materials",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 169344800,
+   "printed": "1,693,448",
+   "xbrl_concept": "us-gaap:InventoryRawMaterials",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Raw materials",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 188970200,
+   "printed": "1,889,702",
+   "xbrl_concept": "us-gaap:InventoryRawMaterials",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Work-in-process",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 164597300,
+   "printed": "1,645,973",
+   "xbrl_concept": "us-gaap:InventoryWorkInProcess",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Work-in-process",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 68130000,
+   "printed": "681,300",
+   "xbrl_concept": "us-gaap:InventoryWorkInProcess",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Costs related to contracts in process",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1590458800,
+   "printed": "15,904,588",
+   "xbrl_concept": "us-gaap:InventoryForLongTermContractsOrPrograms",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Costs related to contracts in process",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1731857900,
+   "printed": "17,318,579",
+   "xbrl_concept": "us-gaap:InventoryForLongTermContractsOrPrograms",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total inventories",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1924400900,
+   "printed": "19,244,009",
+   "xbrl_concept": "us-gaap:InventoryNet",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total inventories",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1988958100,
+   "printed": "19,889,581",
+   "xbrl_concept": "us-gaap:InventoryNet",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax asset",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 89515400,
+   "printed": "895,154",
+   "xbrl_concept": "esp:DeferredTaxAssetsCurrent",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax asset",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Prepaid expenses and other current assets",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 323140200,
+   "printed": "3,231,402",
+   "xbrl_concept": "us-gaap:PrepaidExpenseAndOtherAssetsCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Prepaid expenses and other current assets",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 428247700,
+   "printed": "4,282,477",
+   "xbrl_concept": "us-gaap:PrepaidExpenseAndOtherAssetsCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current assets",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5323665600,
+   "printed": "53,236,656",
+   "xbrl_concept": "us-gaap:AssetsCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current assets",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4467643400,
+   "printed": "44,676,434",
+   "xbrl_concept": "us-gaap:AssetsCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Property, plant and equipment, net",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 330627500,
+   "printed": "3,306,275",
+   "xbrl_concept": "us-gaap:PropertyPlantAndEquipmentNet",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Property, plant and equipment, net",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 282508900,
+   "printed": "2,825,089",
+   "xbrl_concept": "us-gaap:PropertyPlantAndEquipmentNet",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total assets",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5654293100,
+   "printed": "56,542,931",
+   "xbrl_concept": "us-gaap:Assets",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total assets",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4750152300,
+   "printed": "47,501,523",
+   "xbrl_concept": "us-gaap:Assets",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accounts payable",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 375120900,
+   "printed": "3,751,209",
+   "xbrl_concept": "us-gaap:AccountsPayableCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accounts payable",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 121237500,
+   "printed": "1,212,375",
+   "xbrl_concept": "us-gaap:AccountsPayableCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Salaries and wages",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 92816300,
+   "printed": "928,163",
+   "xbrl_concept": "us-gaap:AccruedSalariesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Salaries and wages",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 89074800,
+   "printed": "890,748",
+   "xbrl_concept": "us-gaap:AccruedSalariesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Vacation",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 51114400,
+   "printed": "511,144",
+   "xbrl_concept": "us-gaap:AccruedVacationCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Vacation",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 68518800,
+   "printed": "685,188",
+   "xbrl_concept": "us-gaap:AccruedVacationCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Other",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 75755200,
+   "printed": "757,552",
+   "xbrl_concept": "us-gaap:OtherEmployeeRelatedLiabilitiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Other",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 54774700,
+   "printed": "547,747",
+   "xbrl_concept": "us-gaap:OtherEmployeeRelatedLiabilitiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Payroll and other taxes withheld",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5686200,
+   "printed": "56,862",
+   "xbrl_concept": "us-gaap:AccruedPayrollTaxesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Payroll and other taxes withheld",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 6604200,
+   "printed": "66,042",
+   "xbrl_concept": "us-gaap:AccruedPayrollTaxesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Contract liabilities",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 904342200,
+   "printed": "9,043,422",
+   "xbrl_concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Contract liabilities",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 808183800,
+   "printed": "8,081,838",
+   "xbrl_concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income taxes payable",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 22060700,
+   "printed": "220,607",
+   "xbrl_concept": "us-gaap:TaxesPayableCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Income taxes payable",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current liabilities",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1526895900,
+   "printed": "15,268,959",
+   "xbrl_concept": "us-gaap:LiabilitiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total current liabilities",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1148393800,
+   "printed": "11,483,938",
+   "xbrl_concept": "us-gaap:LiabilitiesCurrent",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax liabilities",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Deferred tax liabilities",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 13782700,
+   "printed": "137,827",
+   "xbrl_concept": "esp:DeferredTaxLiability",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 1526895900,
+   "printed": "15,268,959",
+   "xbrl_concept": "us-gaap:Liabilities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 1162176500,
+   "printed": "11,621,765",
+   "xbrl_concept": "us-gaap:Liabilities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Authorized 10,000,000 shares; Issued 3,129,874 shares as of June 30, 2024 and 2023. Outstanding 2,733,958 and 2,702,633 shares as of June 30, 2024 and 2023, respectively (includes 211,487 and 233,645 Unearned ESOP Shares, respectively)",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 104329100,
+   "printed": "1,043,291",
+   "xbrl_concept": "us-gaap:CommonStockValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Authorized 10,000,000 shares; Issued 3,129,874 shares as of June 30, 2024 and 2023. Outstanding 2,733,958 and 2,702,633 shares as of June 30, 2024 and 2023, respectively (includes 211,487 and 233,645 Unearned ESOP Shares, respectively)",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 104329100,
+   "printed": "1,043,291",
+   "xbrl_concept": "us-gaap:CommonStockValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Capital in excess of par value",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 2393042800,
+   "printed": "23,930,428",
+   "xbrl_concept": "us-gaap:AdditionalPaidInCapitalCommonStock",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Capital in excess of par value",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 2328324500,
+   "printed": "23,283,245",
+   "xbrl_concept": "us-gaap:AdditionalPaidInCapitalCommonStock",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accumulated other comprehensive gain (loss)",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 654400,
+   "printed": "6,544",
+   "xbrl_concept": "us-gaap:AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Accumulated other comprehensive gain (loss)",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -242900,
+   "printed": "(2,429)",
+   "xbrl_concept": "us-gaap:AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Retained earnings",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 2600479000,
+   "printed": "26,004,790",
+   "xbrl_concept": "us-gaap:RetainedEarningsAccumulatedDeficit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Retained earnings",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 2186772000,
+   "printed": "21,867,720",
+   "xbrl_concept": "us-gaap:RetainedEarningsAccumulatedDeficit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "(unlabeled subtotal: total before ESOP and treasury deductions)",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5098505300,
+   "printed": "50,985,053",
+   "xbrl_concept": "esp:TotalStockholdersEquityBeforyEsopAndTreasuryStock",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)",
+   "optional": true,
+   "note": "unlabeled subtotal row in printed statement"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "(unlabeled subtotal: total before ESOP and treasury deductions)",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4619182700,
+   "printed": "46,191,827",
+   "xbrl_concept": "esp:TotalStockholdersEquityBeforyEsopAndTreasuryStock",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)",
+   "optional": true,
+   "note": "unlabeled subtotal row in printed statement"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Less: Unearned ESOP shares",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": -386809300,
+   "printed": "(3,868,093)",
+   "xbrl_concept": "esp:UnearnedEsopSharesCost",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Less: Unearned ESOP shares",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -427337800,
+   "printed": "(4,273,378)",
+   "xbrl_concept": "esp:UnearnedEsopSharesCost",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cost of 395,916 and 427,241 shares of common stock in treasury as of June 30, 2024 and 2023, respectively",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": -584298800,
+   "printed": "(5,842,988)",
+   "xbrl_concept": "us-gaap:TreasuryStockValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Cost of 395,916 and 427,241 shares of common stock in treasury as of June 30, 2024 and 2023, respectively",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": -603869100,
+   "printed": "(6,038,691)",
+   "xbrl_concept": "us-gaap:TreasuryStockValue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total stockholders' equity",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 4127397200,
+   "printed": "41,273,972",
+   "xbrl_concept": "us-gaap:StockholdersEquity",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total stockholders' equity",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 3587975800,
+   "printed": "35,879,758",
+   "xbrl_concept": "us-gaap:StockholdersEquity",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities and stockholders' equity",
+   "period_end": "2024-06-30",
+   "period_start": null,
+   "value_cents": 5654293100,
+   "printed": "56,542,931",
+   "xbrl_concept": "us-gaap:LiabilitiesAndStockholdersEquity",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "balance_sheet",
+   "label": "Total liabilities and stockholders' equity",
+   "period_end": "2023-06-30",
+   "period_start": null,
+   "value_cents": 4750152300,
+   "printed": "47,501,523",
+   "xbrl_concept": "us-gaap:LiabilitiesAndStockholdersEquity",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net sales",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3873631900,
+   "printed": "38,736,319",
+   "xbrl_concept": "us-gaap:Revenues",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net sales",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 3559232300,
+   "printed": "35,592,323",
+   "xbrl_concept": "us-gaap:Revenues",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Cost of sales",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 2808325900,
+   "printed": "28,083,259",
+   "xbrl_concept": "us-gaap:CostOfRevenue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Cost of sales",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 2754178500,
+   "printed": "27,541,785",
+   "xbrl_concept": "us-gaap:CostOfRevenue",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Gross profit",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1065306000,
+   "printed": "10,653,060",
+   "xbrl_concept": "us-gaap:GrossProfit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Gross profit",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 805053800,
+   "printed": "8,050,538",
+   "xbrl_concept": "us-gaap:GrossProfit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Selling, general and administrative expenses",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 411360800,
+   "printed": "4,113,608",
+   "xbrl_concept": "us-gaap:SellingGeneralAndAdministrativeExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Selling, general and administrative expenses",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 375052400,
+   "printed": "3,750,524",
+   "xbrl_concept": "us-gaap:SellingGeneralAndAdministrativeExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Operating income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 653945200,
+   "printed": "6,539,452",
+   "xbrl_concept": "us-gaap:OperatingIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Operating income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 430001400,
+   "printed": "4,300,014",
+   "xbrl_concept": "us-gaap:OperatingIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Interest income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 72829900,
+   "printed": "728,299",
+   "xbrl_concept": "us-gaap:InvestmentIncomeInterest",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Interest income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 35961700,
+   "printed": "359,617",
+   "xbrl_concept": "us-gaap:InvestmentIncomeInterest",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Other",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 2726300,
+   "printed": "27,263",
+   "xbrl_concept": "us-gaap:OtherNonoperatingIncome",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Other",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 4683600,
+   "printed": "46,836",
+   "xbrl_concept": "us-gaap:OtherNonoperatingIncome",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total other income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 75556200,
+   "printed": "755,562",
+   "xbrl_concept": "us-gaap:OtherNonoperatingIncomeExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total other income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 40645300,
+   "printed": "406,453",
+   "xbrl_concept": "us-gaap:OtherNonoperatingIncomeExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Income before provision for income taxes",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 729501400,
+   "printed": "7,295,014",
+   "xbrl_concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Income before provision for income taxes",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 470646700,
+   "printed": "4,706,467",
+   "xbrl_concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Provision for income taxes",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 147987400,
+   "printed": "1,479,874",
+   "xbrl_concept": "us-gaap:IncomeTaxExpenseBenefit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Provision for income taxes",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 102933600,
+   "printed": "1,029,336",
+   "xbrl_concept": "us-gaap:IncomeTaxExpenseBenefit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 581514000,
+   "printed": "5,815,140",
+   "xbrl_concept": "us-gaap:NetIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Net income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367713100,
+   "printed": "3,677,131",
+   "xbrl_concept": "us-gaap:NetIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Unrealized gain (loss) on investment securities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 897300,
+   "printed": "8,973",
+   "xbrl_concept": "us-gaap:OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Unrealized gain (loss) on investment securities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -49700,
+   "printed": "(497)",
+   "xbrl_concept": "us-gaap:OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total comprehensive income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 582411300,
+   "printed": "5,824,113",
+   "xbrl_concept": "us-gaap:ComprehensiveIncomeNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Total comprehensive income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367663400,
+   "printed": "3,676,634",
+   "xbrl_concept": "us-gaap:ComprehensiveIncomeNetOfTax",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 234,
+   "unit": "cents_per_share",
+   "printed": "2.34",
+   "xbrl_concept": "us-gaap:EarningsPerShareBasic",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Basic",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 150,
+   "unit": "cents_per_share",
+   "printed": "1.50",
+   "xbrl_concept": "us-gaap:EarningsPerShareBasic",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 229,
+   "unit": "cents_per_share",
+   "printed": "2.29",
+   "xbrl_concept": "us-gaap:EarningsPerShareDiluted",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "income_statement",
+   "label": "Diluted",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 149,
+   "unit": "cents_per_share",
+   "printed": "1.49",
+   "xbrl_concept": "us-gaap:EarningsPerShareDiluted",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net income",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 581514000,
+   "printed": "5,815,140",
+   "xbrl_concept": "us-gaap:NetIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net income",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 367713100,
+   "printed": "3,677,131",
+   "xbrl_concept": "us-gaap:NetIncomeLoss",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Stock-based compensation",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 28367300,
+   "printed": "283,673",
+   "xbrl_concept": "us-gaap:ShareBasedCompensation",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Stock-based compensation",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 22713200,
+   "printed": "227,132",
+   "xbrl_concept": "us-gaap:ShareBasedCompensation",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Depreciation",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 45351700,
+   "printed": "453,517",
+   "xbrl_concept": "us-gaap:Depreciation",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Depreciation",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 48492000,
+   "printed": "484,920",
+   "xbrl_concept": "us-gaap:Depreciation",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "ESOP compensation expense",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 43813600,
+   "printed": "438,136",
+   "xbrl_concept": "us-gaap:EmployeeStockOwnershipPlanESOPCompensationExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "ESOP compensation expense",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 36564600,
+   "printed": "365,646",
+   "xbrl_concept": "us-gaap:EmployeeStockOwnershipPlanESOPCompensationExpense",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Deferred income tax benefit",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -103298100,
+   "printed": "(1,032,981)",
+   "xbrl_concept": "us-gaap:DeferredIncomeTaxExpenseBenefit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Deferred income tax benefit",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -4000200,
+   "printed": "(40,002)",
+   "xbrl_concept": "us-gaap:DeferredIncomeTaxExpenseBenefit",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Loss (gain) on disposal of property, plant and equipment",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 59000,
+   "printed": "590",
+   "xbrl_concept": "us-gaap:GainLossOnSaleOfPropertyPlantEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Loss (gain) on disposal of property, plant and equipment",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -250000,
+   "printed": "(2,500)",
+   "xbrl_concept": "us-gaap:GainLossOnSaleOfPropertyPlantEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in trade accounts receivable",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -88020800,
+   "printed": "(880,208)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in trade accounts receivable",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -2210800,
+   "printed": "(22,108)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccountsReceivable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in income tax receivable",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3566600,
+   "printed": "35,666",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInIncomeTaxesReceivable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in income tax receivable",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -3566600,
+   "printed": "(35,666)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInIncomeTaxesReceivable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in inventories",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 64557200,
+   "printed": "645,572",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInInventories",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in inventories",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -132913200,
+   "printed": "(1,329,132)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInInventories",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in prepaid expenses and other current assets",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 105107500,
+   "printed": "1,051,075",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Decrease (increase) in prepaid expenses and other current assets",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -328970300,
+   "printed": "(3,289,703)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in accounts payable",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 253883300,
+   "printed": "2,538,833",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccountsPayable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in accounts payable",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -86680200,
+   "printed": "(866,802)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccountsPayable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in accrued salaries and wages",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 3741500,
+   "printed": "37,415",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccruedSalaries",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in accrued salaries and wages",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 26356100,
+   "printed": "263,561",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccruedSalaries",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in vacation accrual",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -17404400,
+   "printed": "(174,044)",
+   "xbrl_concept": "esp:IncreaseDecreaseInVacationAccrual",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in vacation accrual",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 1880800,
+   "printed": "18,808",
+   "xbrl_concept": "esp:IncreaseDecreaseInVacationAccrual",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in other accrued expenses",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 20980500,
+   "printed": "209,805",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInOtherAccruedLiabilities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in other accrued expenses",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -20480700,
+   "printed": "(204,807)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInOtherAccruedLiabilities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in payroll and other taxes withheld",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -918000,
+   "printed": "(9,180)",
+   "xbrl_concept": "esp:IncreasedecreaseInPayrollAndOtherTaxesWithheld",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "(Decrease) increase in payroll and other taxes withheld",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 1075000,
+   "printed": "10,750",
+   "xbrl_concept": "esp:IncreasedecreaseInPayrollAndOtherTaxesWithheld",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in contract liabilities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 96158400,
+   "printed": "961,584",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInContractWithCustomerLiability",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase in contract liabilities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 469736400,
+   "printed": "4,697,364",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInContractWithCustomerLiability",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in income taxes payable",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 22060700,
+   "printed": "220,607",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccruedIncomeTaxesPayable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in income taxes payable",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -5472200,
+   "printed": "(54,722)",
+   "xbrl_concept": "us-gaap:IncreaseDecreaseInAccruedIncomeTaxesPayable",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash provided by operating activities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1059520000,
+   "printed": "10,595,200",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash provided by operating activities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 389987000,
+   "printed": "3,899,870",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Additions to property, plant and equipment",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -516416500,
+   "printed": "(5,164,165)",
+   "xbrl_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Additions to property, plant and equipment",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -51201600,
+   "printed": "(512,016)",
+   "xbrl_concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from grant award",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 422872200,
+   "printed": "4,228,722",
+   "xbrl_concept": "esp:ProceedsFromGrantAward",
+   "value_source": "iXBRL tag in primary document (company extension concept; not in companyfacts API)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from grant award",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale of property, plant and equipment",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 15000,
+   "printed": "150",
+   "xbrl_concept": "us-gaap:ProceedsFromSaleOfPropertyPlantAndEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale of property, plant and equipment",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 250000,
+   "printed": "2,500",
+   "xbrl_concept": "us-gaap:ProceedsFromSaleOfPropertyPlantAndEquipment",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Purchase of investment securities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -2642398400,
+   "printed": "(26,423,984)",
+   "xbrl_concept": "us-gaap:PaymentsToAcquireInvestments",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Purchase of investment securities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -1590201400,
+   "printed": "(15,902,014)",
+   "xbrl_concept": "us-gaap:PaymentsToAcquireInvestments",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale/maturity of investment securities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 1951900000,
+   "printed": "19,519,000",
+   "xbrl_concept": "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from sale/maturity of investment securities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 764562300,
+   "printed": "7,645,623",
+   "xbrl_concept": "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in investing activities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -784027700,
+   "printed": "(7,840,277)",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in investing activities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -876590700,
+   "printed": "(8,765,907)",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Dividends paid on common stock",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -167807000,
+   "printed": "(1,678,070)",
+   "xbrl_concept": "us-gaap:PaymentsOfDividendsCommonStock",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Dividends paid on common stock",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -48926800,
+   "printed": "(489,268)",
+   "xbrl_concept": "us-gaap:PaymentsOfDividendsCommonStock",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from exercise of stock options",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 52636200,
+   "printed": "526,362",
+   "xbrl_concept": "us-gaap:ProceedsFromRepurchaseOfEquity",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Proceeds from exercise of stock options",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 0,
+   "printed": "\u2014",
+   "xbrl_concept": null,
+   "value_source": "printed dash in primary document (no XBRL fact)",
+   "optional": true,
+   "note": "printed as dash; reader may omit or give 0"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in financing activities",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": -115170800,
+   "printed": "(1,151,708)",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Net cash used in financing activities",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -48926800,
+   "printed": "(489,268)",
+   "xbrl_concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in cash and cash equivalents",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 160321500,
+   "printed": "1,603,215",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Increase (decrease) in cash and cash equivalents",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": -535530500,
+   "printed": "(5,355,305)",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, beginning of the year",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 274875500,
+   "printed": "2,748,755",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, beginning of the year",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 810406000,
+   "printed": "8,104,060",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, end of the year",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 435197000,
+   "printed": "4,351,970",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Cash and cash equivalents, end of the year",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 274875500,
+   "printed": "2,748,755",
+   "xbrl_concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "value_source": "companyfacts API (accn match)"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Income taxes paid",
+   "period_end": "2024-06-30",
+   "period_start": "2023-07-01",
+   "value_cents": 225896500,
+   "printed": "2,258,965",
+   "xbrl_concept": "us-gaap:IncomeTaxesPaidNet",
+   "value_source": "companyfacts API (accn match)",
+   "optional": true,
+   "note": "supplemental disclosure printed at foot of cash flow statement"
+  },
+  {
+   "statement": "cash_flow",
+   "label": "Income taxes paid",
+   "period_end": "2023-06-30",
+   "period_start": "2022-07-01",
+   "value_cents": 115959500,
+   "printed": "1,159,595",
+   "xbrl_concept": "us-gaap:IncomeTaxesPaidNet",
+   "value_source": "companyfacts API (accn match)",
+   "optional": true,
+   "note": "supplemental disclosure printed at foot of cash flow statement"
+  }
+ ],
+ "controls": {
+  "balance_sheet": {
+   "2024-06-30": {
+    "total_assets": 5654293100,
+    "total_liabilities": 1526895900,
+    "total_equity": 4127397200,
+    "total_liabilities_and_equity": 5654293100
+   },
+   "2023-06-30": {
+    "total_assets": 4750152300,
+    "total_liabilities": 1162176500,
+    "total_equity": 3587975800,
+    "total_liabilities_and_equity": 4750152300
+   }
+  },
+  "income_statement": {
+   "2024-06-30": {
+    "revenue": 3873631900,
+    "net_income": 581514000,
+    "eps_basic": 234,
+    "eps_diluted": 229
+   },
+   "2023-06-30": {
+    "revenue": 3559232300,
+    "net_income": 367713100,
+    "eps_basic": 150,
+    "eps_diluted": 149
+   }
+  },
+  "cash_flow": {
+   "2024-06-30": {
+    "net_cash_operating": 1059520000,
+    "net_cash_investing": -784027700,
+    "net_cash_financing": -115170800,
+    "net_change_in_cash": 160321500,
+    "cash_beginning": 274875500,
+    "cash_ending": 435197000
+   },
+   "2023-06-30": {
+    "net_cash_operating": 389987000,
+    "net_cash_investing": -876590700,
+    "net_cash_financing": -48926800,
+    "net_change_in_cash": -535530500,
+    "cash_beginning": 810406000,
+    "cash_ending": 274875500
+   }
+  }
+ },
+ "flags": [
+  {
+   "code": "excluded_share_counts",
+   "detail": "Weighted average shares basic/diluted for both years not keyed (not money)."
+  },
+  {
+   "code": "label_embedded_numbers",
+   "detail": "Numbers inside label text (allowance $3,000; 10,000,000 authorized; 3,129,874 issued; outstanding/ESOP/treasury share counts) not keyed."
+  },
+  {
+   "code": "comprehensive_income_statement",
+   "detail": "Face statement is 'Statements of Comprehensive Income'; OCI lines included under income_statement."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "template": "generic_tally_trial_balance_xlsx",
+ "locale": "IN",
+ "fields": [
+  "account",
+  "debit",
+  "credit"
+ ],
+ "records": [
+  [
+   "Capital Account",
+   "0",
+   "1480271.29"
+  ],
+  [
+   "Loans (Liability)",
+   "0",
+   "975875.32"
+  ],
+  [
+   "Current Liabilities",
+   "0",
+   "531455.43"
+  ],
+  [
+   "Fixed Assets",
+   "387035.54",
+   "0"
+  ],
+  [
+   "Investments",
+   "1041320.65",
+   "0"
+  ],
+  [
+   "Current Assets",
+   "596900.76",
+   "0"
+  ],
+  [
+   "Sales Accounts",
+   "0",
+   "951185.87"
+  ],
+  [
+   "Purchase Accounts",
+   "806765.98",
+   "0"
+  ],
+  [
+   "Direct Expenses",
+   "362345.09",
+   "0"
+  ],
+  [
+   "Indirect Expenses",
+   "1016630.20",
+   "0"
+  ],
+  [
+   "Indirect Incomes",
+   "0",
+   "272210.31"
+  ]
+ ],
+ "controls": {
+  "total_debit": "4210998.22",
+  "total_credit": "4210998.22"
+ }
+}

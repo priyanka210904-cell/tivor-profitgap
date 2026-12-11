@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Tivor Live</title>
+<meta name="description" content="Tivor Live Sources: the connections to your systems, when each last updated, the four checks in plain words and the trust label.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the sources</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var FIXED = false;
+
+  function source(s) {
+    var stKind = s.status === 'look' ? 'look' : (s.status === 'off' ? 'off' : 'ok');
+    return '<article class="lv-card' + (s.status === 'look' && !FIXED ? ' lv-card--strong' : '') + '" id="src-' + s.id + '" aria-labelledby="src-' + s.id + '-h">' +
+      '<div class="ah-top"><div><h2 class="lv-h3" id="src-' + s.id + '-h">' + esc(s.name) + '</h2><p class="lv-small lv-ink2">' + esc(s.what) + '</p></div>' + LV.st(stKind, s.statusWord) + '</div>' +
+      '<p class="lv-small"><b>Last update:</b> ' + esc(s.last) + '</p>' +
+      '<p>' + LV.trust(s.trust, true) + '</p>' +
+      (s.restricted ? '<p class="lv-small">Payroll figures: shown only to people with the Payroll flag. ' + (LV.data().me.noFlag === 'Payroll' ? LV.restricted() : '') + '</p>' : '') +
+      '<details class="lv-fold"' + (s.status === 'look' && !FIXED ? ' open' : '') + '><summary>The four checks</summary><div><ul class="su-checks">' +
+        s.checks.map(function (c) { return '<li><span>' + (c[1] === true ? '✓' : c[1] === false ? '!' : '–') + '</span><span><b>' + esc(c[0]) + '</b></span><span class="su-checks__why">' + esc(c[2]) + '</span></li>'; }).join('') +
+      '</ul></div></details>' +
+      (s.note ? '<p class="lv-small lv-ink2">' + esc(s.note) + '</p>' : '') +
+      '<div class="lv-links"><button type="button" class="lv-link lv-link--sm" data-act="sync" data-name="' + esc(s.name) + '">Read it again now</button><button type="button" class="lv-link lv-link--sm" data-act="upload" data-name="' + esc(s.name) + '">Send a file for this source</button></div>' +
+      '</article>';
+  }
+
+  function render(d) {
+    var S = d.sources;
+    var top = S.issue && !FIXED
+      ? '<section class="lv-sec" aria-labelledby="top-h"><div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b id="top-h">' + esc(S.top.title) + '</b><span>' + esc(S.top.text) + ' Until it is fixed, figures from that system stay as of their last good update. Nothing unchecked reaches any screen.</span></div></div></section>'
+      : '<section class="lv-sec"><div class="lv-note"><span class="lv-note__i" aria-hidden="true">i</span><span><b>' + esc(S.top.title) + '.</b> ' + esc(S.top.text) + '</span></div></section>';
+    return LV.head({ eyebrow: 'Sources', title: 'Where the numbers come from',
+        lede: 'Every update from your systems passes the same four checks as an uploaded file. An update that fails is held back, and yesterday’s checked figures stay on screen.',
+        action: LV.big(S.issue && !FIXED ? 'Fix the top problem' : (d.trust === 'single' ? 'Send a second version' : 'Add a source'), S.issue && !FIXED ? 'fix' : 'upload') }) +
+      top +
+      '<div class="lv-grid2">' + S.list.map(source).join('') + '</div>' +
+      '<section class="lv-sec" aria-labelledby="up-h"><h2 class="lv-h2" id="up-h">Recent files</h2>' +
+        '<p class="lv-note lv-note--solid"><span class="lv-note__i" aria-hidden="true">2</span><span><b>Best results: send two versions of the same records, for example the bank statement as PDF and Excel, or Tally as PDF and Excel. We compare the two. In our tests, this comparison caught the errors that survived every other check.</b></span></p>' +
+        '<div class="lv-rows">' + S.uploads.map(function (u) {
+          return '<div class="lv-row"><div class="lv-row__main"><b class="lv-wrap-any">' + esc(u.name) + (u.pair ? ' + ' + esc(u.pair) : '') + '</b><span class="lv-small lv-ink2">' + esc(u.when) + (u.pair ? '' : ' · one version only') + '</span></div><div class="lv-row__side"><span class="lv-small">' + esc(u.result) + '</span></div></div>';
+        }).join('') + '</div>' +
+        '<p class="lv-small lv-ink2">Files never go through a chat. They go straight to your site, here or by a 30-minute upload link.</p></section>' +
+      '<details class="lv-fold" data-technical><summary>Technical details</summary><div class="lv-small"><p>Cloud sites wake on a change signal (webhook); office servers poll every 15 minutes. Each fetch runs from a stored cursor up to an as-of cutoff, and a full re-read runs every night. Checks run per source batch: a failing batch is held back on its own, other sources still publish, and later batches of that source wait behind it. Only a person resolves it: send_back, exclude_batch or mark_unproven (pl_sync_issue_decide, 12-LIVE-EDITION L8a, L8b).</p></div></details>';
+  }
+
+  LV.on('fix', function () {
+    var S = LV.data().sources;
+    LV.modal({ title: S.issue.title, body: LV.rec(S.issue, { decide: true }) +
+      '<fieldset class="lv-choices"><legend>Your choice</legend>' + S.issue.options.map(function (o) { return '<label><input type="radio" name="fx" value="' + o.k + '"' + (o.k === S.issue.pick ? ' checked' : '') + '> ' + o.k + '. ' + esc(o.text) + '</label>'; }).join('') + '</fieldset>' +
+      '<p class="lv-small lv-ink2">Only a person decides this. Nothing is decided by itself, however long it waits. You can also <button type="button" class="lv-link lv-link--sm" data-act="upload" data-name="Job and shop-floor system">send an export of the two orders</button> as a second version.</p>' +
+      '<div class="lv-field"><label for="fx-r">Reason (needed if you leave the update out, or choose differently from our recommendation)</label><textarea id="fx-r" class="lv-textarea"></textarea><span class="lv-err" id="fx-e" role="alert"></span></div>',
+      ok: 'Save my choice', onOk: function (m) {
+        var v = LV.$('input[name="fx"]:checked', m).value, r = LV.$('#fx-r', m).value.trim();
+        if ((v !== S.issue.pick || v === 'B') && !r) { LV.$('#fx-e', m).textContent = v === 'B' ? 'Please say why this update is left out.' : 'Please say why you chose differently.'; return false; }
+        FIXED = true; LV.rerender();
+        LV.toast(v === 'A' ? 'Saved. We will read this update again once the two orders are re-saved.' : v === 'B' ? 'Saved. This update is left out; your reason is in the activity log.' : 'Saved. Two orders are marked “Couldn’t verify” and listed in the activity log.');
+      } });
+  });
+  LV.on('sync', function (el) { LV.toast('Asked ' + el.getAttribute('data-name') + ' for a fresh update. At most once every 15 minutes.'); });
+  LV.on('upload', function (el) {
+    LV.modal({ title: 'Send a file', body: '<p>' + (el.getAttribute('data-name') ? 'For: <b>' + esc(el.getAttribute('data-name')) + '</b>' : 'Choose the source when you send it.') + '</p>' +
+      '<p>Drop files here, or make a 30-minute upload link for someone else.</p><div class="lv-card lv-card--dashed" style="text-align:center;padding:28px">Drop files here (sample mockup: nothing is uploaded)</div>' +
+      '<p class="lv-small lv-ink2">Best results: send two versions of the same records, for example PDF and Excel.</p>' });
+  });
+  LV.page('sources', render, { title: 'Sources' });
+})();
+</script>
+</body>
+</html>

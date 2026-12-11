@@ -1,0 +1,13 @@
+{
+ "id": "d05a_same_figure_two_strings",
+ "what": "The same (metric, period, format) printed as two different strings: the PDF copy's net result in the P&L FY2025 string differs in its last digit from the DOCX copy's.",
+ "stage": "rendered",
+ "artefact_patches": [
+  {
+   "artefact": "pdf",
+   "op": "alter_figure",
+   "figure": "{{m:pl_net_result@FY2025}}",
+   "section": "s2"
+  }
+ ]
+}

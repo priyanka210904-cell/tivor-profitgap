@@ -1,0 +1,79 @@
+{
+ "doc": "town_of_lowell_VT_single_audit_FY2024.pdf",
+ "status": "extracted",
+ "doc_type": "sefa",
+ "scale_printed": "units",
+ "period_end": "2024-12-31",
+ "records": [
+  {
+   "aln": "97.036",
+   "program": "Disaster Grants - Public Assistance (Presidentially Declared Disasters)",
+   "federal_agency": "U.S. Department of Homeland Security",
+   "pass_through": "State of Vermont - Department of Public Safety",
+   "amount_cents": 1082400,
+   "other": {
+    "pass_through_entity_identifying_number": "02140-84720-081",
+    "passed_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "20.205",
+   "program": "Highway Planning and Construction",
+   "federal_agency": "U.S. Department of Transportation",
+   "pass_through": "State of Vermont - Agency of Transportation",
+   "amount_cents": 69513600,
+   "other": {
+    "pass_through_entity_identifying_number": "08100-ER0136",
+    "passed_to_subrecipients_cents": 0
+   }
+  },
+  {
+   "aln": "21.019",
+   "program": "COVID 19-Coronavirus Relief Fund",
+   "federal_agency": "U.S. Department of the Treasury",
+   "pass_through": null,
+   "amount_cents": 6697100,
+   "other": {
+    "pass_through_entity_identifying_number": null,
+    "passed_to_subrecipients_cents": 0
+   }
+  }
+ ],
+ "controls": {
+  "total_federal_expenditures_cents": 77293100,
+  "total_passed_to_subrecipients_cents": 0,
+  "agency_subtotals": {
+   "U.S. Department of Homeland Security": {
+    "total_federal_expenditures_cents": 1082400,
+    "passed_to_subrecipients_cents": 0
+   },
+   "U.S. Department of Transportation": {
+    "total_federal_expenditures_cents": 69513600,
+    "passed_to_subrecipients_cents": 0
+   },
+   "U.S. Department of the Treasury": {
+    "total_federal_expenditures_cents": 6697100,
+    "passed_to_subrecipients_cents": 0
+   }
+  },
+  "identities_checked": {
+   "lines_sum_to_total": true,
+   "lines_sum_to_each_agency_subtotal": true,
+   "agency_subtotals_sum_to_total": true
+  }
+ },
+ "flags": [
+  {
+   "code": "aln_doubt",
+   "detail": "21.019 (Coronavirus Relief Fund) shown as a direct Treasury program; ALN kept as printed. Its amount equals 'ARPA Reserve Expenses' in Schedule 1, suggesting ARPA Coronavirus State and Local Fiscal Recovery Funds (ALN 21.027) may be the correct listing."
+  },
+  {
+   "code": "scope",
+   "detail": "Only SEFA (Schedule 2, PDF page 37) extracted per client instruction; rest of audit report ignored. Scale: whole dollars."
+  },
+  {
+   "code": "basis",
+   "detail": "Note B: SEFA expenditures reported on the cash basis."
+  }
+ ]
+}

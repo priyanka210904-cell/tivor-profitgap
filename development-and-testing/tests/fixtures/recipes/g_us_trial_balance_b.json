@@ -1,0 +1,78 @@
+{
+ "schema": "pg.recipe.v1",
+ "recipe_id": "R-gus-tb-B",
+ "version": 1,
+ "format": "xlsx",
+ "doc_type": "trial_balance",
+ "format_fingerprint": {
+  "producer": "QuickBooks trial balance (G-US synthetic)",
+  "doc_type": "trial_balance",
+  "header_regex": "Debit.*Credit"
+ },
+ "sign": {
+  "convention": "dr_cr_columns"
+ },
+ "scale": {
+  "default": "units"
+ },
+ "confirmed_by": null,
+ "tester_checklist_ref": null,
+ "columns": {
+  "account": {
+   "col": 1
+  },
+  "debit": {
+   "col": {
+    "header_regex": "(?i)^debit"
+   }
+  },
+  "credit": {
+   "col": {
+    "header_regex": "(?i)^credit"
+   }
+  }
+ },
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "all": [
+     {
+      "field": "debit",
+      "op": "empty"
+     },
+     {
+      "field": "credit",
+      "op": "empty"
+     }
+    ]
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "control_rows": [
+  {
+   "name": "totals",
+   "when": {
+    "row_text_regex": "(?i)^total\\b"
+   },
+   "fields": {
+    "total_debit": "debit",
+    "total_credit": "credit"
+   },
+   "foots": "all"
+  }
+ ],
+ "regions": [
+  {
+   "id": "table",
+   "where": {
+    "sheet": "Trial Balance",
+    "range": "used"
+   }
+  }
+ ]
+}

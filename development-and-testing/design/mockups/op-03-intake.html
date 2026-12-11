@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake · Tivor</title>
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/tokens.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js" defer></script>
+<style>
+  /* OP-03 page-local layout. Colours come from tokens.css variables only. */
+  .intake { align-items: start; }
+  .intake__side { position: sticky; top: calc(var(--topbar-h) + 24px); }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; }
+  .sec-head__n { font: 500 12px/1 var(--font-mono); color: var(--ink-2); border: 1px solid var(--line-mid); border-radius: 4px; padding: 4px 6px; }
+  .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 20px; }
+  .form-grid .span-3 { grid-column: 1 / -1; }
+  .form-grid .span-2 { grid-column: span 2; }
+  .ta-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .lock-note { display: inline-flex; align-items: center; gap: 6px; }
+  .lock-note svg { width: 14px; height: 14px; flex: none; }
+  .seg-scroll { overflow-x: auto; max-width: 100%; }
+  .urg small { display: block; font-size: 11px; opacity: .85; font-weight: 500; }
+  .seg-scroll .seg--full { min-width: 520px; }
+  .seg.seg--urg span { height: auto; min-height: 46px; padding: 6px 16px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .seg.seg--urg small { display: block; }
+  .crisis-note { display: none; margin-top: 8px; }
+  .crisis-note.is-on { display: block; }
+  .chips-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pill { text-align: left; }
+  .check-list { display: flex; flex-direction: column; }
+  .check-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .check-list li:last-child { border-bottom: 0; }
+  .check-list .k { min-width: 0; }
+  .check-list .k small { display: block; color: var(--ink-2); font-size: 12px; line-height: 16px; }
+  .hint-list { display: flex; flex-direction: column; gap: 8px; }
+  .hint-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+  .hint-list .id { font-weight: 600; }
+  .footbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 1100px) {
+    .intake > .col-8, .intake > .col-4 { grid-column: 1 / -1; }
+    .intake__side { position: static; }
+  }
+  @media (max-width: 720px) {
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-grid .span-2 { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body data-page="op-03">
+  <div class="app">
+    <aside id="pg-sidebar"></aside>
+    <div class="app__main">
+      <header id="pg-topbar"></header>
+      <main class="page" id="pg-main">
+
+        <div class="page-head">
+          <div class="page-head__text">
+            <span class="eyebrow">Stage 1 of 13 · Intake</span>
+            <h1>Intake</h1>
+            <p>Capture the problem exactly as the owner says it, then the few facts that route the work. Nothing here is a number the documents will provide.</p>
+          </div>
+          <div class="page-head__actions">
+            <button type="button" class="btn btn--secondary" id="btn-draft">Save draft</button>
+            <button type="button" class="btn btn--primary btn--go" id="btn-continue">Continue to scoping</button>
+          </div>
+        </div>
+
+        <div class="grid intake">
+          <div class="col-8 stack stack--24">
+
+            <!-- 1. Problem in their words -->
+            <section class="card" aria-labelledby="h-problem">
+              <div class="card__head">
+                <div class="sec-head"><span class="sec-head__n">1</span><h2 id="h-problem">The problem, in their words</h2></div>
+                <span class="chip chip--label">Verbatim</span>
+              </div>
+              <div class="card__body stack stack--12">
+                <div class="field" id="f-problem">
+                  <label for="problem">What is the owner’s problem?</label>
+                  <textarea class="textarea textarea--lg" id="problem" rows="6" placeholder="Describe your problem in your own words. Don't worry about business terms." aria-describedby="problem-hint problem-err"></textarea>
+                  <div class="ta-foot">
+                    <span class="field__hint lock-note" id="problem-hint">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      Minimum 20 characters. Stored verbatim and never overwritten once saved.
+                    </span>
+                    <span class="counter" id="problem-count" aria-live="polite">0 characters · min 20</span>
+                  </div>
+                  <div class="field__err" id="problem-err" role="alert"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Suggested chips -->
+            <section class="card" aria-labelledby="h-chips">
+              <div class="card__head">
+                <div class="sec-head"><span class="sec-head__n">2</span><h2 id="h-chips">Suggested problems</h2></div>
+                <span class="small muted"><span class="mono" id="chip-count">0</span> of 19 selected</span>
+              </div>
+              <div class="card__body">
+                <p class="small ink-2 mb-4">Pick any that sound right. Each adds its wording to the box above, which you can still edit. The tag shows the module it usually points to; the final routing is worked out later from everything you record.</p>
+                <div class="pills" id="chips" role="group" aria-label="Suggested problem statements"></div>
+              </div>
+            </section>
+
+            <!-- 3. Structured fields -->
+            <section class="card" aria-labelledby="h-biz">
+              <div class="card__head">
+                <div class="sec-head"><span class="sec-head__n">3</span><h2 id="h-biz">About the business</h2></div>
+                <span class="small muted">All fields are required</span>
+              </div>
+              <div class="card__body">
+                <div class="form-grid">
+                  <div class="field" id="f-family"><label for="family">Industry family</label><select class="select" id="family"></select><div class="field__err">Choose the industry family.</div></div>
+                  <div class="field" id="f-sub"><label for="sub">Sub-industry</label><select class="select" id="sub"></select><div class="field__err">Choose the sub-industry.</div></div>
+                  <div class="field" id="f-model"><label for="model">Business model</label><select class="select" id="model"></select><div class="field__err">Choose the business model.</div></div>
+
+                  <div class="field" id="f-entity"><label for="entity">Entity type</label><select class="select" id="entity"></select><div class="field__err">Choose the entity type.</div></div>
+                  <div class="field" id="f-fy"><label for="fy">Financial year end</label><select class="select" id="fy"></select><div class="field__err">Choose the year end.</div></div>
+                  <div class="field" id="f-cur"><label for="cur">Reporting currency</label><select class="select" id="cur"></select><div class="field__err">Choose the currency.</div></div>
+
+                  <div class="field span-3" id="f-turn">
+                    <span class="label" id="l-turn" style="text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink)">Turnover band</span>
+                    <div class="seg-scroll"><div class="seg" role="radiogroup" aria-labelledby="l-turn" id="turnover"></div></div>
+                    <div class="field__hint">Annual sales in ₹ crore (1 Cr = 10 million). A band is enough; the documents give the exact figure.</div>
+                    <div class="field__err">Choose the turnover band.</div>
+                  </div>
+
+                  <div class="field span-3" id="f-acct">
+                    <span class="label" id="l-acct" style="text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink)">Accounting system</span>
+                    <div class="pills" role="radiogroup" aria-labelledby="l-acct" id="accounting"></div>
+                    <div class="field__hint">Decides which export steps we show when documents are requested.</div>
+                    <div class="field__err">Choose the accounting system.</div>
+                  </div>
+
+                  <div class="field span-3" id="f-urg">
+                    <span class="label" id="l-urg" style="text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink)">Urgency</span>
+                    <div class="seg-scroll"><div class="seg seg--urg seg--full" role="radiogroup" aria-labelledby="l-urg" id="urgency"></div></div>
+                    <div class="note note--dashed crisis-note" id="crisis-note"><b>Crisis</b> adds Turnaround (M11) automatically and moves the cash documents to the top of the request.</div>
+                    <div class="field__err">Choose the urgency.</div>
+                  </div>
+                  <div class="field span-3" id="f-exp">
+                    <span class="label" id="l-exp" style="text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink)">Has exports</span>
+                    <div class="row row--wrap" style="--gap:12px">
+                      <label class="switch"><input type="checkbox" id="exports" role="switch" aria-labelledby="l-exp"><span class="switch__state" id="exports-state">No</span></label>
+                      <span class="field__hint">Turns on foreign-currency handling.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="footbar">
+              <span class="small muted" id="foot-status" aria-live="polite">Draft not saved yet.</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary" id="btn-draft-2">Save draft</button>
+                <button type="button" class="btn btn--primary btn--go" id="btn-continue-2">Continue to scoping</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-4 intake__side stack stack--24" aria-label="Intake summary">
+            <section class="card">
+              <div class="card__head">
+                <h3>Intake checklist</h3>
+                <span id="done-chip"></span>
+              </div>
+              <div class="card__body">
+                <ul class="check-list" id="checklist"></ul>
+              </div>
+              <div class="card__foot">The engagement can move to scoping only when every line reads Pass.</div>
+            </section>
+
+            <section class="card">
+              <div class="card__head"><h3>Where the chips point</h3></div>
+              <div class="card__body">
+                <ul class="hint-list" id="hints"></ul>
+                <p class="small muted mt-4" id="hints-note"></p>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('pg:ready', function () {
+  'use strict';
+  var I = (window.PG && PG.intake) || {};
+  var CO = (window.PG && PG.company) || {};
+
+  /* ---------- static taxonomy (spec §4.2, §4.3, §6) ---------- */
+  var CHIPS = [
+    ['I\u2019m working hard but there\u2019s no profit', 'M1'],
+    ['There\u2019s never enough cash in the bank', 'M2'],
+    ['My costs keep rising and I don’t know where', 'M4'],
+    ['I don\u2019t know if I\u2019m charging enough', 'M3'],
+    ['Customers pay me very late', 'M2'],
+    ['My debt keeps growing', 'M2 / M11'],
+    ['Sales are flat or falling', 'M5'],
+    ['I depend on too few customers', 'M9'],
+    ['My factory wastes too much material', 'M6'],
+    ['I don\u2019t know which product actually makes money', 'M1 / M3'],
+    ['I want to expand but don\u2019t know if I can afford it', 'M8 / M2'],
+    ['I might not survive the next 6 months', 'M11'],
+    ['I want to raise money or sell the business', 'M12'],
+    ['My team feels too big / too small', 'M7'],
+    ['I\u2019m losing orders to competitors on price', 'M3 / M5'],
+    ['I want to enter a new market or country', 'M8'],
+    ['Should I buy software or automate something?', 'M10'],
+    ['Buyers are asking for certifications I don\u2019t have', 'M13'],
+    ['Something else', null]
+  ];
+  var MOD = { M1:'Profitability diagnostic', M2:'Cash & working capital', M3:'Pricing', M4:'Cost reduction', M5:'Growth & sales engine', M6:'Factory & supply chain', M7:'Organisation & people', M8:'Strategy / where to play', M9:'Risk & concentration', M10:'Digital & automation', M11:'Turnaround / distress', M12:'M&A / valuation / fundraise', M13:'Sustainability & compliance' };
+  if (window.PG && Array.isArray(PG.modules)) PG.modules.forEach(function (m) { if (m && m.id && m.name) MOD[m.id] = m.name; });
+
+  var FAMILIES = {
+    'Financial Services': ['NBFC', 'Insurance broking', 'Fintech'],
+    'Advanced Industries': ['Engineering', 'Auto components', 'Electronics', 'Machinery'],
+    'Energy & Materials': ['Chemicals', 'Plastics', 'Metals', 'Mining'],
+    'Consumer & Retail': ['Agro & food processing', 'Agro & food exports', 'FMCG', 'Textiles', 'Retail'],
+    'Healthcare & Life Sciences': ['Pharma', 'Medical devices', 'Diagnostics'],
+    'Technology, Media & Telecom': ['IT services', 'SaaS', 'Media'],
+    'Travel, Transport & Logistics': ['Freight', 'Warehousing', 'Logistics'],
+    'Private Capital': ['PE / VC', 'Family office'],
+    'Public & Social Sector': ['Government', 'NGO', 'Co-operatives'],
+    'Real Estate & Construction': ['Contracting', 'Building materials', 'Real estate']
+  };
+  var MODELS = ['Manufacturer', 'Exporter', 'Importer', 'Trader', 'Distributor', 'Retailer', 'Service'];
+  var ENTITIES = ['Proprietorship', 'Partnership', 'LLP', 'Pvt Ltd', 'Ltd'];
+  var TURNOVER = ['<₹1 Cr', '₹1–5 Cr', '₹5–25 Cr', '₹25–100 Cr', '>₹100 Cr'];
+  var ACCOUNTING = ['Tally', 'Zoho Books', 'Busy', 'QuickBooks', 'Marg', 'SAP', 'Excel only', 'Other'];
+  var FYS = ['31 March', '31 December', 'Other'];
+  var CURS = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'Other'];
+  var URG = [['Exploring', 'Curious, no deadline'], ['Planning', 'Decision in a quarter'], ['Urgent', 'Decision in weeks'], ['Crisis', 'Cash risk now']];
+
+  /* ---------- helpers ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9₹]+/g, '').replace(/₹/g, ''); }
+  function pick(opts, v, fuzzy) {
+    if (v == null || v === '') return null;
+    var n = norm(v), i;
+    for (i = 0; i < opts.length; i++) if (norm(opts[i]) === n) return opts[i];
+    if (fuzzy) for (i = 0; i < opts.length; i++) { var o = norm(opts[i]); if (o.indexOf(n) === 0 || n.indexOf(o) === 0) return opts[i]; }
+    return null;
+  }
+  function chipHtml(state, text) { return (window.PGUI && PGUI.chip) ? PGUI.chip(state, text) : '<span class="chip chip--' + state + '">' + esc(text) + '</span>'; }
+  function toast(t, k) { if (window.PGUI && PGUI.toast) PGUI.toast(t, k); }
+  function hrefFor(id, fb) { var n = (window.PGUI && PGUI.nav) || []; for (var i = 0; i < n.length; i++) if (n[i].id === id && n[i].href) return n[i].href; return fb; }
+
+  /* ---------- initial values from PG.intake (fallbacks derive from PG.company / spec defaults) ---------- */
+  var famRaw = I.industry || CO.industry || '', subRaw = '';
+  var parts = String(famRaw).split(/\s[—–-]\s/);
+  if (parts.length > 1) { famRaw = parts[0]; subRaw = parts.slice(1).join(' — '); }
+  var famNames = Object.keys(FAMILIES);
+  var famVal = pick(famNames, I.industryFamily || famRaw, true) || (famRaw ? famRaw : '');
+  var subOpts = FAMILIES[famVal] || [];
+  var subVal = pick(subOpts, I.subIndustry || subRaw, true);
+  if (!subVal && (I.subIndustry || subRaw)) {
+    var toks = norm(I.subIndustry || subRaw), best = null, bs = 0;
+    var words = String(I.subIndustry || subRaw).toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    subOpts.forEach(function (o) { var s = words.filter(function (w) { return o.toLowerCase().indexOf(w) > -1; }).length; if (s > bs) { bs = s; best = o; } });
+    subVal = best; void toks;
+  }
+  var modelVal = pick(MODELS, I.businessModel, true) || (/export/i.test(String(CO.industry || '') + ' ' + String(I.industry || '')) ? 'Exporter' : '');
+  var entityVal = pick(ENTITIES, I.entityType, true) || (/pvt\.? ?ltd/i.test(CO.name || '') ? 'Pvt Ltd' : (/\bllp\b/i.test(CO.name || '') ? 'LLP' : ''));
+  var turnVal = pick(TURNOVER, I.turnoverBand) || I.turnoverBand || '';
+  var acctVal = pick(ACCOUNTING, I.accountingSystem, true) || I.accountingSystem || '';
+  var fyVal = pick(FYS, I.financialYearEnd, true) || '31 March';
+  var curVal = pick(CURS, I.reportingCurrency || CO.currency) || 'INR';
+  var urgVal = pick(URG.map(function (u) { return u[0]; }), I.urgency, true) || '';
+  var expVal = (typeof I.hasExports === 'boolean') ? I.hasExports : /export/i.test(String(CO.industry || '') + ' ' + String(I.industry || ''));
+  var selChips = (I.chips || []).map(function (c) { return typeof c === 'string' ? c : (c && (c.text || c.label || c.name)) || ''; });
+
+  /* ---------- render controls ---------- */
+  function fillSelect(el, opts, val, placeholder) {
+    var list = opts.slice();
+    if (val && list.indexOf(val) < 0) list.unshift(val);
+    el.innerHTML = '<option value="">' + esc(placeholder) + '</option>' + list.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+  }
+  fillSelect($('family'), famNames, famVal, 'Choose…');
+  function refreshSub(keep) {
+    var f = $('family').value, o = FAMILIES[f] || [];
+    fillSelect($('sub'), o, keep ? subVal : '', f ? 'Choose…' : 'Choose the family first');
+    $('sub').disabled = !f;
+  }
+  refreshSub(true);
+  fillSelect($('model'), MODELS, modelVal, 'Choose…');
+  fillSelect($('entity'), ENTITIES, entityVal, 'Choose…');
+  fillSelect($('fy'), FYS, fyVal, 'Choose…');
+  fillSelect($('cur'), CURS, curVal, 'Choose…');
+
+  function segHtml(name, opts, val, withSub) {
+    return opts.map(function (o, i) {
+      var label = Array.isArray(o) ? o[0] : o, sub = Array.isArray(o) ? o[1] : '';
+      var id = name + '-' + i;
+      return '<label for="' + id + '"><input type="radio" name="' + name + '" id="' + id + '" value="' + esc(label) + '"' + (label === val ? ' checked' : '') + '><span>' +
+        (withSub ? '<b style="font-weight:inherit">' + esc(label) + '</b><small>' + esc(sub) + '</small>' : esc(label)) + '</span></label>';
+    }).join('');
+  }
+  var turnList = TURNOVER.slice(); if (turnVal && turnList.indexOf(turnVal) < 0) turnList.unshift(turnVal);
+  $('turnover').innerHTML = segHtml('turnover', turnList, turnVal, false);
+  $('urgency').innerHTML = segHtml('urgency', URG, urgVal, true);
+
+  var acctList = ACCOUNTING.slice(); if (acctVal && acctList.indexOf(acctVal) < 0) acctList.unshift(acctVal);
+  $('accounting').innerHTML = acctList.map(function (a) {
+    return '<button type="button" class="pill' + (a === acctVal ? ' is-on' : '') + '" role="radio" aria-checked="' + (a === acctVal) + '" data-v="' + esc(a) + '">' + esc(a) + '</button>';
+  }).join('');
+
+  var exp = $('exports'); exp.checked = !!expVal; $('exports-state').textContent = exp.checked ? 'Yes' : 'No';
+
+  /* chips */
+  var problem = $('problem');
+  problem.value = I.problemText || '';
+  $('chips').innerHTML = CHIPS.map(function (c, i) {
+    var on = selChips.some(function (s) { return norm(s) === norm(c[0]); });
+    return '<button type="button" class="pill' + (c[1] ? '' : ' pill--dashed') + '" data-i="' + i + '" aria-pressed="' + on + '">' + esc(c[0]) + (c[1] ? ' <span class="pill__mod">' + esc(c[1]) + '</span>' : '') + '</button>';
+  }).join('');
+
+  /* ---------- state + summary ---------- */
+  function selectedChips() { return Array.prototype.map.call(document.querySelectorAll('#chips .pill[aria-pressed="true"]'), function (b) { return CHIPS[+b.getAttribute('data-i')]; }); }
+  function val(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function accVal() { var b = document.querySelector('#accounting .pill.is-on'); return b ? b.getAttribute('data-v') : ''; }
+
+  var showErrors = false;
+  function checks() {
+    var len = problem.value.trim().length;
+    return [
+      { id: 'f-problem', k: 'Problem in their words', s: len >= 20 ? 'Verbatim, ' + len + ' characters' : (len ? 'Needs ' + (20 - len) + ' more characters' : 'Empty'), ok: len >= 20 },
+      { id: 'f-family', k: 'Industry', s: ($('family').value && $('sub').value) ? $('family').value + ' · ' + $('sub').value : 'Family and sub-industry', ok: !!($('family').value && $('sub').value) },
+      { id: 'f-model', k: 'Business', s: ($('model').value && $('entity').value) ? $('model').value + ' · ' + $('entity').value : 'Model and entity type', ok: !!($('model').value && $('entity').value) },
+      { id: 'f-turn', k: 'Turnover band', s: val('turnover') || 'Not chosen', ok: !!val('turnover') },
+      { id: 'f-acct', k: 'Accounting system', s: accVal() || 'Not chosen', ok: !!accVal() },
+      { id: 'f-urg', k: 'Urgency', s: val('urgency') || 'Not chosen', ok: !!val('urgency') }
+    ];
+  }
+  function render() {
+    var len = problem.value.trim().length, short = len < 20;
+    var cnt = $('problem-count');
+    cnt.textContent = len.toLocaleString('en-IN') + (len === 1 ? ' character' : ' characters') + ' · min 20';
+    cnt.classList.toggle('is-short', short);
+
+    var cs = checks(), done = cs.filter(function (c) { return c.ok; }).length;
+    $('checklist').innerHTML = cs.map(function (c) {
+      return '<li><span class="k">' + esc(c.k) + '<small>' + esc(c.s) + '</small></span>' + chipHtml(c.ok ? 'pass' : 'input', c.ok ? 'Pass' : 'Needs input') + '</li>';
+    }).join('');
+    $('done-chip').innerHTML = chipHtml(done === cs.length ? 'pass' : 'input', done + ' of ' + cs.length);
+
+    /* field error state (only after a failed Continue) */
+    var ids = { 'f-problem': cs[0].ok, 'f-family': !!$('family').value, 'f-sub': !!$('sub').value, 'f-model': !!$('model').value, 'f-entity': !!$('entity').value, 'f-fy': !!$('fy').value, 'f-cur': !!$('cur').value, 'f-turn': !!val('turnover'), 'f-acct': !!accVal(), 'f-urg': !!val('urgency') };
+    Object.keys(ids).forEach(function (k) { $(k).classList.toggle('is-error', showErrors && !ids[k]); });
+    $('problem-err').textContent = showErrors && !cs[0].ok ? 'Write at least 20 characters. Now: ' + len + '.' : '';
+
+    /* chips -> module hints */
+    var sc = selectedChips(), count = {}, order = [];
+    sc.forEach(function (c) { if (!c[1]) return; c[1].split(' / ').forEach(function (m) { if (!count[m]) { count[m] = 0; order.push(m); } count[m]++; }); });
+    var urg = val('urgency');
+    if (urg === 'Crisis' && !count.M11) { count.M11 = 0; order.push('M11'); }
+    order.sort(function (a, b) { return (count[b] - count[a]) || (parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10)); });
+    $('hints').innerHTML = order.length ? order.map(function (m) {
+      var auto = (m === 'M11' && urg === 'Crisis' && !count[m]);
+      return '<li><span class="id">' + m + '</span><span>' + esc(MOD[m] || m) + '</span><span class="chip chip--sm ' + (auto ? 'chip--input' : 'chip--label') + '">' + (auto ? 'Auto-added' : count[m] + (count[m] === 1 ? ' chip' : ' chips')) + '</span></li>';
+    }).join('') : '<li class="muted" style="display:block">No suggested problem selected yet.</li>';
+    $('hints-note').textContent = 'These are hints only. Modules are worked out at Stage 3 from the text, the answers to the scoping questions and the urgency, and you confirm them.';
+    $('chip-count').textContent = sc.length;
+    $('crisis-note').classList.toggle('is-on', urg === 'Crisis');
+  }
+
+  /* ---------- events ---------- */
+  var lastSaved = null;
+  function markDirty() { $('foot-status').textContent = lastSaved ? 'Unsaved changes since ' + lastSaved + '.' : 'Draft not saved yet.'; }
+
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.pill'); if (!b) return;
+    var c = CHIPS[+b.getAttribute('data-i')], on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    if (c[1]) { /* chip wording goes into the box; it stays editable */
+      var t = problem.value, line = c[0];
+      if (on && norm(t).indexOf(norm(line)) < 0) problem.value = t.trim() ? t.replace(/\s+$/, '') + '\n' + line + '.' : line + '.';
+      if (!on) problem.value = t.split('\n').filter(function (l) { return norm(l) !== norm(line); }).join('\n');
+    } else if (on) { problem.focus(); }
+    render(); markDirty();
+  });
+  $('accounting').addEventListener('click', function (e) {
+    var b = e.target.closest('.pill'); if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#accounting .pill'), function (p) { var o = p === b; p.classList.toggle('is-on', o); p.setAttribute('aria-checked', o); });
+    render(); markDirty();
+  });
+  $('family').addEventListener('change', function () { refreshSub(false); render(); markDirty(); });
+  ['sub', 'model', 'entity', 'fy', 'cur'].forEach(function (id) { $(id).addEventListener('change', function () { render(); markDirty(); }); });
+  document.querySelectorAll('input[name="turnover"], input[name="urgency"]').forEach(function (r) { r.addEventListener('change', function () { render(); markDirty(); }); });
+  problem.addEventListener('input', function () { render(); markDirty(); });
+  exp.addEventListener('change', function () { $('exports-state').textContent = exp.checked ? 'Yes' : 'No'; markDirty(); });
+
+  function save() {
+    var d = new Date(), hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    lastSaved = hh + ':' + mm;
+    $('foot-status').textContent = 'Draft saved at ' + lastSaved + '.';
+    toast('Draft saved. The problem text is stored verbatim.', 'ok');
+  }
+  function proceed() {
+    showErrors = true; render();
+    var bad = document.querySelector('.field.is-error');
+    if (bad) {
+      var f = bad.querySelector('textarea, select, input, button');
+      bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (f) f.focus({ preventScroll: true });
+      toast('Intake is incomplete. ' + document.querySelectorAll('.field.is-error').length + ' field(s) need an answer.', 'fail');
+      return;
+    }
+    toast('Intake saved. Opening scoping.', 'ok');
+    setTimeout(function () { location.href = hrefFor('op-04', 'op-04-scoping.html'); }, 500);
+  }
+  $('btn-draft').addEventListener('click', save); $('btn-draft-2').addEventListener('click', save);
+  $('btn-continue').addEventListener('click', proceed); $('btn-continue-2').addEventListener('click', proceed);
+
+  render();
+});
+</script>
+</body>
+</html>

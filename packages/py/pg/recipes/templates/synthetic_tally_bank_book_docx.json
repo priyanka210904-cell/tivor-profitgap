@@ -1,0 +1,404 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "in_out_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-tally-bankbook-docx-A",
+    "format": "docx",
+    "format_fingerprint": {
+      "producer": "Tally Bank Book (synthetic)",
+      "doc_type": "bank_statement",
+      "header_regex": "^Date,,Particulars,Vch Type,Vch No\\.,Debit,Credit$"
+    },
+    "regions": [
+      {
+        "id": "book",
+        "header_row_regex": "^Date,,Particulars,Vch Type,Vch No\\.,Debit,Credit$",
+        "end_regex": ",Closing Balance,"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "DD-Mon-YY",
+        "carry_down": true
+      },
+      "by_to": {
+        "col": 2,
+        "output": false
+      },
+      "description": {
+        "col": 3
+      },
+      "voucher_type": {
+        "col": 4
+      },
+      "ref": {
+        "col": 5
+      },
+      "amount_in": {
+        "col": 6
+      },
+      "amount_out": {
+        "col": 7
+      }
+    },
+    "row_classes": [
+      {
+        "class": "total",
+        "when": {
+          "all": [
+            {
+              "field": "date",
+              "op": "empty"
+            },
+            {
+              "field": "by_to",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "amount_in",
+              "op": "nonempty"
+            },
+            {
+              "field": "amount_out",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "by_to",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "amount_in",
+              "op": "empty"
+            },
+            {
+              "field": "amount_out",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "by_to",
+            "op": "empty"
+          },
+          {
+            "field": "voucher_type",
+            "op": "empty"
+          },
+          {
+            "field": "ref",
+            "op": "empty"
+          },
+          {
+            "field": "amount_in",
+            "op": "empty"
+          },
+          {
+            "field": "amount_out",
+            "op": "empty"
+          },
+          {
+            "field": "description",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "foots": [
+      {
+        "total_row_class": "total",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "amount_in",
+          "amount_out"
+        ]
+      }
+    ],
+    "controls": {
+      "closing_balance": {
+        "label_regex": "^Closing Balance$"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "opening_cr",
+        "when": {
+          "all": [
+            {
+              "description_regex": "^Opening Balance$"
+            },
+            {
+              "field": "amount_out",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "amount_out"
+        }
+      },
+      {
+        "name": "opening_dr",
+        "when": {
+          "all": [
+            {
+              "description_regex": "^Opening Balance$"
+            },
+            {
+              "field": "amount_in",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "amount_in"
+        }
+      }
+    ]
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "version": 1,
+    "doc_type": "bank_statement",
+    "sign": {
+      "convention": "in_out_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null,
+    "recipe_id": "R-syn-tally-bankbook-docx-B",
+    "format": "docx",
+    "format_fingerprint": {
+      "doc_type": "bank_statement",
+      "header_regex": "(?i)particulars.*vch type.*debit.*credit",
+      "producer": "Tally Bank Book (synthetic)"
+    },
+    "regions": [
+      {
+        "id": "book",
+        "header_row_regex": "(?i)^date,.*particulars.*credit$",
+        "end_regex": "(?i)closing balance"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        },
+        "format": "DD-Mon-YY",
+        "carry_down": true
+      },
+      "description": {
+        "col": {
+          "header_regex": "^particulars$"
+        }
+      },
+      "voucher_type": {
+        "col": {
+          "header_regex": "^vch type$"
+        }
+      },
+      "ref": {
+        "col": {
+          "header_regex": "^vch no"
+        }
+      },
+      "amount_in": {
+        "col": {
+          "header_regex": "^debit$"
+        }
+      },
+      "amount_out": {
+        "col": {
+          "header_regex": "^credit$"
+        }
+      }
+    },
+    "row_classes": [
+      {
+        "class": "total",
+        "when": {
+          "all": [
+            {
+              "field": "date",
+              "op": "empty"
+            },
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "amount_in",
+              "op": "nonempty"
+            },
+            {
+              "field": "amount_out",
+              "op": "nonempty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "informational",
+        "when": {
+          "all": [
+            {
+              "field": "description",
+              "op": "empty"
+            },
+            {
+              "field": "amount_in",
+              "op": "empty"
+            },
+            {
+              "field": "amount_out",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "continuation": {
+      "when": {
+        "all": [
+          {
+            "field": "date",
+            "op": "empty"
+          },
+          {
+            "field": "ref",
+            "op": "empty"
+          },
+          {
+            "field": "amount_in",
+            "op": "empty"
+          },
+          {
+            "field": "amount_out",
+            "op": "empty"
+          },
+          {
+            "field": "description",
+            "op": "nonempty"
+          }
+        ]
+      },
+      "join": [
+        "description"
+      ]
+    },
+    "foots": [
+      {
+        "total_row_class": "total",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "amount_in",
+          "amount_out"
+        ]
+      }
+    ],
+    "controls": {
+      "closing_balance": {
+        "label_regex": "(?i)^closing balance$"
+      }
+    },
+    "control_rows": [
+      {
+        "name": "opening_credit_side",
+        "when": {
+          "all": [
+            {
+              "description_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "amount_out",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "amount_out"
+        }
+      },
+      {
+        "name": "opening_debit_side",
+        "when": {
+          "all": [
+            {
+              "description_regex": "(?i)^opening balance$"
+            },
+            {
+              "field": "amount_in",
+              "op": "nonempty"
+            }
+          ]
+        },
+        "fields": {
+          "opening_balance": "amount_in"
+        }
+      }
+    ]
+  }
+}

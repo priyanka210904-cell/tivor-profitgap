@@ -1,0 +1,276 @@
+{
+ "_about": "A clean writer draft (sections s1 to s11) for the synthetic job of tests/render/render_world.py (US, USD, made-up figures and names; CLAUDE.md S6, §9.2 items 56 and 81). Every defect file patches this draft. M-00 rule (06 §6.5): this baseline must pass the step-12 code gate with no problem, or the run stops.",
+ "caveats": [
+  {
+   "claim_id": "c1",
+   "text": "Sales invoiced for the latest quarter rests on a single file."
+  }
+ ],
+ "quote_corpus": [
+  "NEFT to account 004512345678",
+  "NEFT to account 0045 1234 5678",
+  "call the depot on 9876543210",
+  "transfer from account 12345678"
+ ],
+ "served_world": {
+  "_about": "What the writer chain of this fixture job is served besides the draft (Task B2): fed to the production builders chain_text, fact_file_text and task_line, as _section_spec does. findings = the attacked findings served (withdrawn ones are not served, as package._findings drops them); withdrawn_findings = findings step 11 withdrew, kept here only so d11 can name one. not_received / record_schema (Task E1b): the Not received line and record schema the job serves (pg.analysis.step10_data shape); bank statements, the general ledger and the sales register were received.",
+  "version": 1,
+  "storyline": [],
+  "findings": [
+   {
+    "finding_id": "F1",
+    "tag": "DERIVED",
+    "claim_template_with_placeholders": "Days to get paid stood at {{m:days_receivable@FY2025}}.",
+    "cites": [
+     "m:days_receivable@FY2025"
+    ]
+   }
+  ],
+  "recommendations": [],
+  "actions": [
+   {
+    "action_id": "A1",
+    "owner_role": "Owner",
+    "target_metric": "days_receivable",
+    "by": "T-07.by"
+   }
+  ],
+  "levers": [],
+  "client_facts": [],
+  "withdrawn_findings": [
+   {
+    "finding_id": "F2",
+    "withdrawn_in": "step 11",
+    "tag": "DERIVED",
+    "claim_template_with_placeholders": "Prices for the largest customer group were set below cost.",
+    "cites": [
+     "m:contribution_pct@FY2025"
+    ]
+   }
+  ],
+  "not_received": [
+   {
+    "item_id": "account_ledger",
+    "what": "account ledger records"
+   },
+   {
+    "item_id": "ageing",
+    "what": "ageing records"
+   },
+   {
+    "item_id": "balance_sheet",
+    "what": "balance sheet records"
+   },
+   {
+    "item_id": "credit_card_statement",
+    "what": "credit card statement records"
+   },
+   {
+    "item_id": "financial_statements",
+    "what": "financial statements records"
+   },
+   {
+    "item_id": "government_tables",
+    "what": "government tables records"
+   },
+   {
+    "item_id": "payment_register",
+    "what": "payment register records"
+   },
+   {
+    "item_id": "payroll_register",
+    "what": "payroll register records"
+   },
+   {
+    "item_id": "profit_and_loss",
+    "what": "profit and loss records"
+   },
+   {
+    "item_id": "purchase_register",
+    "what": "purchase register records"
+   },
+   {
+    "item_id": "sefa",
+    "what": "sefa records"
+   },
+   {
+    "item_id": "trial_balance",
+    "what": "trial balance records"
+   }
+  ],
+  "record_schema": {
+   "bank_statement": [
+    "amount",
+    "amount_in",
+    "amount_out",
+    "balance",
+    "check_number",
+    "credit",
+    "date",
+    "debit",
+    "description",
+    "dr_cr",
+    "group",
+    "label",
+    "row_text"
+   ],
+   "general_ledger": [
+    "account",
+    "amount",
+    "amount_in",
+    "amount_out",
+    "balance",
+    "credit",
+    "date",
+    "debit",
+    "description",
+    "dr_cr",
+    "label",
+    "memo",
+    "name",
+    "num",
+    "row_text",
+    "type"
+   ],
+   "sales_register": [
+    "amount",
+    "amount_in",
+    "amount_out",
+    "credit",
+    "customer",
+    "date",
+    "debit",
+    "description",
+    "dr_cr",
+    "invoice_no",
+    "label",
+    "lines",
+    "qty",
+    "rate",
+    "row_text",
+    "unit",
+    "units_from_text",
+    "value"
+   ]
+  },
+  "account_numbers": [
+   "004512345678",
+   "12345678"
+  ]
+ },
+ "sections": {
+  "s1": {
+   "markdown_with_placeholders": "## The bottom line\n\nSales invoiced rose from {{m:revenue_invoiced@FY2024}} to {{m:revenue_invoiced@FY2025}}, and contribution as a share of sales was {{m:contribution_pct@FY2025}}. If raw-material purchases (cash) stay at this level, the yearly cost is {{m:raw_material_spend@FY2025}}.\n\n## The plan\n\n- Owner: chase every invoice past its due date.\n- {{block:target_and_date:A1}}\n- Why: days to get paid stood at {{m:days_receivable@FY2025}}, which ties up cash.\n- Proof: {{src:Sales!G50}} and days to get paid of {{m:days_receivable@FY2025}}.\n- Strength: moderate.\n- Against this: some customers may have agreed longer terms by phone.\n- What would change this: a list of the agreed terms for each customer.\n",
+   "claims": [
+    {
+     "claim_id": "c1",
+     "sentence_ref": "markdown_with_placeholders:2",
+     "cites": [
+      "m:revenue_invoiced@FY2024",
+      "m:revenue_invoiced@FY2025",
+      "m:contribution_pct@FY2025"
+     ],
+     "tag": "DERIVED"
+    },
+    {
+     "claim_id": "c2",
+     "sentence_ref": "markdown_with_placeholders:3",
+     "cites": [
+      "m:raw_material_spend@FY2025"
+     ],
+     "tag": "ASSUMPTION"
+    },
+    {
+     "claim_id": "c3",
+     "sentence_ref": "markdown_with_placeholders:7",
+     "cites": [
+      "m:days_receivable@FY2025"
+     ],
+     "tag": "DERIVED"
+    },
+    {
+     "claim_id": "c4",
+     "sentence_ref": "markdown_with_placeholders:8",
+     "cites": [
+      "m:days_receivable@FY2025"
+     ],
+     "tag": "DERIVED"
+    }
+   ],
+   "actions": [
+    {
+     "action_id": "A1",
+     "rec_id": "R-1",
+     "sentence_ref": "markdown_with_placeholders:5",
+     "why_sentence_ref": "markdown_with_placeholders:7",
+     "proof_refs": [
+      "days_receivable@FY2025"
+     ],
+     "strength": "moderate",
+     "counter_evidence_sentence_ref": "markdown_with_placeholders:10",
+     "would_change_sentence_ref": "markdown_with_placeholders:11",
+     "order": "1"
+    }
+   ]
+  },
+  "s2": {
+   "markdown_with_placeholders": "## What went wrong\n\nThe year closed with a net result in the P&L of {{m:pl_net_result@FY2025}}.\n",
+   "claims": [
+    {
+     "claim_id": "c5",
+     "sentence_ref": "markdown_with_placeholders:2",
+     "cites": [
+      "m:pl_net_result@FY2025"
+     ],
+     "tag": "VERIFIED"
+    }
+   ],
+   "actions": []
+  },
+  "s3": {
+   "markdown_with_placeholders": "## Prices\n\nWe looked at the price list for each customer group.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s4": {
+   "markdown_with_placeholders": "## Buying\n\nWe looked at what each supplier charges for the same goods.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s5": {
+   "markdown_with_placeholders": "## Money\n\nWe looked at how quickly customers pay their invoices.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s6": {
+   "markdown_with_placeholders": "## The delivery round\n\nWe looked at how orders reach customers.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s7": {
+   "markdown_with_placeholders": "## Sales\n\nWe looked at which customers buy again.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s8": {
+   "markdown_with_placeholders": "## People\n\nWe looked at who chases unpaid invoices today.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s9": {
+   "markdown_with_placeholders": "## The roadmap\n\nThe owner chases every invoice past its due date each month.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s10": {
+   "markdown_with_placeholders": "## Rules\n\nNever ship an order to a customer whose invoices are past due.\n",
+   "claims": [],
+   "actions": []
+  },
+  "s11": {
+   "markdown_with_placeholders": "## Caveats\n\nSales invoiced for the latest quarter rests on a single file.\n",
+   "claims": [],
+   "actions": []
+  }
+ }
+}

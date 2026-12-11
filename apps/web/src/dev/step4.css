@@ -1,0 +1,17 @@
+.s4-editors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.s4-editors label { display: flex; flex-direction: column; gap: var(--sp-1); font-weight: 600; }
+.s4-editors textarea { font-family: var(--font-mono); font-size: 12px; font-weight: 400; }
+.s4-scroll { overflow-x: auto; }
+.s4-scroll td { font-size: 13px; vertical-align: top; }
+.s4-id { display: block; font-size: 10px; color: var(--ink-muted); font-family: var(--font-mono); }
+.s4-money { font-family: var(--font-mono); background: var(--surface-sunken); }
+.s4-date { font-family: var(--font-mono); }
+.s4-diff td { background: var(--surface-sunken); font-weight: 600; }
+.s4-pre { font-size: 12px; background: var(--surface-sunken); padding: var(--sp-2); overflow-x: auto; }
+.s5-ev { font-size: 11px; white-space: pre-wrap; word-break: break-word; }
+.s4-step { border: 1px solid var(--line); border-radius: var(--r-1); padding: var(--sp-2); margin: var(--sp-1) 0; }
+.s4-step > summary { cursor: pointer; font-weight: 600; }
+.s5-page { display: block; max-width: 100%; border: 1px solid var(--line); margin: var(--sp-2) 0; }
+.s5-list { max-height: 260px; overflow-y: auto; }
+.s5-box { width: 100%; font-family: var(--font-mono); font-size: 12px; }
+.s5-secondary { background: var(--surface); color: var(--ink-1, inherit); border: 1px solid var(--line); }

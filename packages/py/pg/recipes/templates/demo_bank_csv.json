@@ -1,0 +1,222 @@
+{
+  "recipe_a": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-demo-bank-csv-A",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "bank_statement",
+    "format_fingerprint": {
+      "producer": "Demo Community Bank (synthetic)",
+      "doc_type": "bank_statement",
+      "header_regex": "^Date,Description,Withdrawal,Deposit,Balance$"
+    },
+    "text": {
+      "delimiter": ",",
+      "quote_char": "\""
+    },
+    "regions": [
+      {
+        "id": "main",
+        "where": {
+          "sheet": "csv",
+          "range": "used"
+        },
+        "header_row_regex": "^Date,Description,"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": 1,
+        "format": "MM/DD/YYYY"
+      },
+      "description": {
+        "col": 2
+      },
+      "amount_out": {
+        "col": 3
+      },
+      "amount_in": {
+        "col": 4
+      },
+      "balance": {
+        "col": 5
+      }
+    },
+    "sign": {
+      "convention": "in_out_columns",
+      "brackets_negative": true,
+      "trailing_minus": false,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "row_classes": [
+      {
+        "class": "not_a_record",
+        "when": {
+          "description_regex": "\\(as per details\\)"
+        }
+      },
+      {
+        "class": "total",
+        "when": {
+          "description_regex": "^Total$"
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "^Total$",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "amount_out",
+          "amount_in"
+        ]
+      }
+    ],
+    "controls": {
+      "opening_balance": {
+        "label_regex": "^Opening Balance$"
+      },
+      "closing_balance": {
+        "label_regex": "^Closing Balance$"
+      }
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  },
+  "recipe_b": {
+    "schema": "pg.recipe.v1",
+    "recipe_id": "R-demo-bank-csv-B",
+    "version": 1,
+    "format": "csv",
+    "doc_type": "bank_statement",
+    "format_fingerprint": {
+      "producer": "Demo Community Bank (synthetic)",
+      "doc_type": "bank_statement",
+      "header_regex": "Withdrawal.*Deposit.*Balance"
+    },
+    "regions": [
+      {
+        "id": "main",
+        "where": {
+          "sheet": "csv",
+          "range": "used"
+        },
+        "header_row_regex": "Date.*Balance"
+      }
+    ],
+    "columns": {
+      "date": {
+        "col": {
+          "header_regex": "^date$"
+        }
+      },
+      "description": {
+        "col": {
+          "header_regex": "^desc"
+        }
+      },
+      "amount_out": {
+        "col": {
+          "header_regex": "^withdraw"
+        }
+      },
+      "amount_in": {
+        "col": {
+          "header_regex": "^deposit"
+        }
+      },
+      "balance": {
+        "col": {
+          "header_regex": "^balance$"
+        }
+      }
+    },
+    "sign": {
+      "convention": "in_out_columns",
+      "brackets_negative": true,
+      "trailing_minus": true,
+      "unicode_minus": true
+    },
+    "scale": {
+      "default": "units"
+    },
+    "date_blocks": {
+      "pattern": "none"
+    },
+    "row_classes": [
+      {
+        "class": "total",
+        "when": {
+          "all": [
+            {
+              "field": "date",
+              "op": "empty"
+            },
+            {
+              "description_regex": "(?i)total"
+            }
+          ]
+        }
+      },
+      {
+        "class": "not_a_record",
+        "when": {
+          "all": [
+            {
+              "field": "amount_in",
+              "op": "empty"
+            },
+            {
+              "field": "amount_out",
+              "op": "empty"
+            },
+            {
+              "field": "balance",
+              "op": "empty"
+            }
+          ]
+        }
+      },
+      {
+        "class": "record",
+        "when": "default"
+      }
+    ],
+    "foots": [
+      {
+        "total_row_class": "total",
+        "label_regex": "(?i)total",
+        "sums": "records_since_previous_total",
+        "fields": [
+          "amount_out",
+          "amount_in"
+        ]
+      }
+    ],
+    "controls": {
+      "opening_balance": {
+        "label_regex": "(?i)^opening"
+      },
+      "closing_balance": {
+        "label_regex": "(?i)^closing"
+      }
+    },
+    "voucher_series": [],
+    "skip": [],
+    "confirmed_by": null,
+    "tester_checklist_ref": null
+  }
+}

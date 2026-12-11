@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/api/jobs.filesComplete.response.json",
+  "description": "jobs.filesComplete response.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job"
+  ],
+  "properties": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "filesComplete",
+        "filesCompleteAt",
+        "clockStarted",
+        "gapsAccepted",
+        "message"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "filesComplete": {
+          "const": true
+        },
+        "filesCompleteAt": {
+          "type": "string"
+        },
+        "clockStarted": {
+          "type": "boolean"
+        },
+        "gapsAccepted": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "d04_dropped_caveat",
+ "what": "The caveat a person required (finding c1) is left out of the caveats section.",
+ "patches": [
+  {
+   "section": "s11",
+   "old": "Sales invoiced for the latest quarter rests on a single file.",
+   "new": "We read every file you sent."
+  }
+ ]
+}

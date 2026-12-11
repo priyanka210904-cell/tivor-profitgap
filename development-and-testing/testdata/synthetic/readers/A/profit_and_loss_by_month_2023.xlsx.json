@@ -1,0 +1,280 @@
+{
+  "doc": "profit_and_loss_by_month_2023.xlsx",
+  "status": "extracted",
+  "doc_type": "profit_and_loss",
+  "records": [
+    {
+      "section": "income",
+      "label": "4000 Sales",
+      "period_cents": [
+        4970340,
+        5861610,
+        6864255,
+        5963980,
+        4606715,
+        6776060,
+        6116420,
+        5572530,
+        5467035,
+        6794035,
+        4977695,
+        5187695
+      ],
+      "total_cents": 69158370
+    },
+    {
+      "section": "cogs",
+      "label": "5000 Cost of Goods Sold",
+      "period_cents": [
+        1788921,
+        2023652,
+        2367197,
+        2166514,
+        1693421,
+        2531931,
+        2255737,
+        1934656,
+        1972181,
+        2509642,
+        1735507,
+        1915612
+      ],
+      "total_cents": 24894971
+    },
+    {
+      "section": "expenses",
+      "label": "6000 Bank Charges",
+      "period_cents": [
+        3043,
+        1602,
+        3890,
+        3098,
+        4412,
+        3336,
+        2102,
+        3491,
+        2351,
+        2588,
+        1865,
+        1817
+      ],
+      "total_cents": 33595
+    },
+    {
+      "section": "expenses",
+      "label": "6050 Depreciation Expense",
+      "period_cents": [
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667,
+        141667
+      ],
+      "total_cents": 1700004
+    },
+    {
+      "section": "expenses",
+      "label": "6110 Taxes",
+      "period_cents": [
+        160853,
+        143296,
+        144797,
+        144388,
+        151532,
+        151465,
+        139963,
+        138102,
+        149837,
+        161216,
+        152473,
+        148137
+      ],
+      "total_cents": 1786059
+    },
+    {
+      "section": "expenses",
+      "label": "6120 Wages",
+      "period_cents": [
+        2065172,
+        1954904,
+        2100470,
+        1979849,
+        1867312,
+        1937172,
+        1947018,
+        2108821,
+        1917544,
+        1951405,
+        2041129,
+        1996762
+      ],
+      "total_cents": 23867558
+    },
+    {
+      "section": "expenses",
+      "label": "6200 Rent",
+      "period_cents": [
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000,
+        425000
+      ],
+      "total_cents": 5100000
+    },
+    {
+      "section": "expenses",
+      "label": "6310 Electric",
+      "period_cents": [
+        68684,
+        102449,
+        109295,
+        80303,
+        83401,
+        73937,
+        74260,
+        108912,
+        94188,
+        70888,
+        102681,
+        100170
+      ],
+      "total_cents": 1069168
+    },
+    {
+      "section": "expenses",
+      "label": "6320 Water",
+      "period_cents": [
+        0,
+        19960,
+        0,
+        25404,
+        0,
+        18685,
+        0,
+        20137,
+        0,
+        31040,
+        0,
+        27241
+      ],
+      "total_cents": 142467
+    },
+    {
+      "section": "other_expenses",
+      "label": "7000 Interest Expense",
+      "period_cents": [
+        26894,
+        32673,
+        31488,
+        25210,
+        26641,
+        30290,
+        29377,
+        29316,
+        29922,
+        31793,
+        28485,
+        30425
+      ],
+      "total_cents": 352514
+    }
+  ],
+  "controls": {
+    "periods": [
+      "Jan 2023",
+      "Feb 2023",
+      "Mar 2023",
+      "Apr 2023",
+      "May 2023",
+      "Jun 2023",
+      "Jul 2023",
+      "Aug 2023",
+      "Sep 2023",
+      "Oct 2023",
+      "Nov 2023",
+      "Dec 2023"
+    ],
+    "net_income_period_cents": [
+      290106,
+      1016407,
+      1540451,
+      972547,
+      213329,
+      1462577,
+      1101296,
+      662428,
+      734345,
+      1468796,
+      348888,
+      400864
+    ],
+    "net_income_total_cents": 10212034,
+    "section_totals": {
+      "income": 69158370,
+      "cogs": 24894971,
+      "expenses": 33698851,
+      "other_expenses": 352514
+    }
+  },
+  "flags": [
+    {
+      "code": "non_table_text",
+      "detail": "row 33 A: 'Accrual Basis Friday, January 12, 2024 09:47 AM GMT-08:00' (report footer, not extracted)"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell E8 holds text '59,639.80'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell D15 holds text '1,416.67'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell B18 holds text '20,651.72'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell H20 holds text '4,250.00'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell L22 holds text '1,026.81'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "cell E28 holds text '252.10'; parsed as number"
+    },
+    {
+      "code": "number_stored_as_text",
+      "detail": "row 30 'Net Other Income': all 13 amount cells are text (e.g. B30='(268.94)'); parsed as numbers, parentheses = negative"
+    },
+    {
+      "code": "subtotal_excluded",
+      "detail": "row 19 'Total 6100 Payroll Expenses' is a group subtotal; not a leaf record (verified against its leaves)"
+    },
+    {
+      "code": "subtotal_excluded",
+      "detail": "row 24 'Total 6300 Utilities' is a group subtotal; not a leaf record (verified against its leaves)"
+    },
+    {
+      "code": "blank_cells_as_zero",
+      "detail": "row 23 '6320 Water': blank in Jan 2023, Mar 2023, May 2023, Jul 2023, Sep 2023, Nov 2023; recorded as 0"
+    }
+  ]
+}

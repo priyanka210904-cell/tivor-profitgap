@@ -1,0 +1,16 @@
+{
+ "id": "d26_grouped_account_number",
+ "what": "A known account number printed in groups (spaces), quoted from a record.",
+ "patches": [
+  {
+   "section": "s11",
+   "old": "rests on a single file.\n",
+   "new": "rests on a single file. A receipt reads \"NEFT to account 0045 1234 5678\".\n"
+  }
+ ],
+ "expect_output": {
+  "masked": true,
+  "shows": "ending 5678",
+  "hides": "0045 1234 5678"
+ }
+}

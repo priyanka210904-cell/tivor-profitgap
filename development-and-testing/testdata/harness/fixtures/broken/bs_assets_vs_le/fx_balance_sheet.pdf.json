@@ -1,0 +1,55 @@
+{
+  "doc": "fx_balance_sheet.pdf",
+  "status": "extracted",
+  "doc_type": "balance_sheet",
+  "records": [
+    {
+      "section": "assets",
+      "label": "1000 Checking",
+      "amount_cents": 508801
+    },
+    {
+      "section": "assets",
+      "label": "1200 Accounts Receivable (A/R)",
+      "amount_cents": 378678
+    },
+    {
+      "section": "assets",
+      "label": "1300 Inventory Asset",
+      "amount_cents": 267000
+    },
+    {
+      "section": "assets",
+      "label": "1510 Accumulated Depreciation",
+      "amount_cents": -50000
+    },
+    {
+      "section": "liabilities",
+      "label": "2000 Accounts Payable (A/P)",
+      "amount_cents": 172000
+    },
+    {
+      "section": "equity",
+      "label": "3000 Opening Balance Equity",
+      "amount_cents": 500000
+    },
+    {
+      "section": "equity",
+      "label": "3100 Retained Earnings",
+      "amount_cents": 880000
+    },
+    {
+      "section": "equity",
+      "label": "Net Income",
+      "amount_cents": -447521
+    }
+  ],
+  "controls": {
+    "total_assets_cents": 1104480,
+    "total_liabilities_cents": 172000,
+    "total_equity_cents": 932479,
+    "total_liabilities_and_equity_cents": 1104479
+  },
+  "flags": [],
+  "expected_flags": []
+}

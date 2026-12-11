@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivor Live · design mockups</title>
+<meta name="description" content="Tivor Live: what it is, the ten apps, the start-to-end workflow, the architecture and two sample sites. Clickable HTML mockups with sample data only.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the page</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>These mockups need JavaScript.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var APPS = [
+    ['briefing.html', 'Briefing', 'One calm page each morning: what changed and why, with proof.', 'Open what needs you'],
+    ['forecast.html', 'What’s coming', 'Forecasts as ranges with their track record, the risks coming and actions to take now.', 'Deal with the nearest risk'],
+    ['ask.html', 'Ask', 'A question in, a one-line answer and dashboard sections out.', 'Ask'],
+    ['explore.html', 'Explore', 'The business map: your things and how they link.', 'Search'],
+    ['alerts.html', 'Alerts', 'What needs attention now, within a daily limit.', 'Deal with the top alert'],
+    ['actions.html', 'Actions', 'Drafts waiting for a person. Nothing happens without approval.', 'Approve'],
+    ['plan.html', 'Plan', 'The playbook’s actions: owner, date, status, measured against target.', 'Update progress'],
+    ['solutions.html', 'Solutions', 'Build with Tivor: confirmed fixes, explained gently, with a projection.', 'Request a quote'],
+    ['sources.html', 'Sources', 'Connections to your systems, last update, the four checks.', 'Fix the top problem'],
+    ['admin.html', 'Admin', 'Where it runs, people, AI account, updates, support access, activity log.', 'One per section']
+  ];
+  var DESIGN = [
+    ['workflow.html', 'Start-to-end workflow', 'Fifteen stages, L0 to L14, each done one way, checked another way, passed by a rule in code. Plus the daily loop.'],
+    ['architecture.html', 'How it is built', 'One site per client, the parts inside it, and the only three things that cross its edge.'],
+    ['setup.html', 'Site setup', 'Install, connect, first full check, business map, first dashboard, AI helpers on. With honest status.'],
+    ['agents.html', 'AI helpers', 'The nine helpers: what each watches, what it may do, its runs and approvals.']
+  ];
+  var TWELVE = [
+    'Live is Tivor that stays switched on: it keeps your numbers checked every day, not once.',
+    'It runs at your site: in your own cloud account or on one small office server. One copy per client.',
+    'Every update from your systems passes the same checks as an uploaded file, or it is held back.',
+    'A business map joins your customers, orders, invoices, products, shipments, staff, machines and loans.',
+    'Code makes every number. The AI picks what to show and writes words with gaps that code fills.',
+    'Nine AI helpers watch, explain, forecast, try “what if”, suggest, draft, look for lasting fixes and write the Briefing.',
+    'They may read, explain and warn on their own. They never change anything on their own.',
+    'They run on your own cloud AI account. Tivor holds no AI keys.',
+    'Your staff can also use Live from their own Claude or ChatGPT business apps, always as a person.',
+    'It speaks first, but only with a number, proof and a next step, and only a few times a day.',
+    'When a problem keeps coming back, it explains why, then shows how software could fix it, with a projection. Only fixes Tivor engineering confirmed are shown.',
+    'Tivor gets in only when you invite it, for a set time, and every visit is in your own log.'
+  ];
+  function render() {
+    var D = window.LVD;
+    return '<section class="lv-hero"><span class="lv-eyebrow">Tivor Live · design mockups</span><h1>Tivor that stays switched on, at your site</h1>' +
+        '<p class="lv-lede">Tivor Live of Tivor. It connects to your systems, keeps every number checked each day, puts AI helpers on top that warn early and draft actions for people to approve, and ends by proposing software Tivor can build, gently and with proof.</p>' +
+        '<div class="lv-actions-row" style="margin-top:18px"><a class="btn btn--primary lv-big" href="briefing.html">Open the sample site</a><a href="workflow.html">See the start-to-end workflow</a></div></section>' +
+      '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>Design only. Nothing in Live has been built or run yet.</b><span class="lv-small">These are clickable mockups with made-up companies, people and figures. Buttons show what would happen; nothing is sent anywhere. Times and costs on these pages are estimates. Source: build/12-LIVE-EDITION.md.</span></div></div>' +
+      '<section class="lv-sec" aria-labelledby="sites-h"><h2 class="lv-h2" id="sites-h">Two sample sites</h2><p class="lv-ink2">Switch between them at the top of any app.</p><div class="lv-grid2">' +
+        ['us', 'in'].map(function (k) {
+          var d = D[k];
+          return '<div class="lv-card"><p class="lv-eyebrow">' + esc(d.flagLabel) + ' · ' + esc(d.pack.label) + '</p><h3 class="lv-h3">' + esc(d.name) + '</h3>' +
+            '<p class="lv-small">' + esc(d.setup.shape) + ' · ' + esc(d.setup.live) + '</p><p>' + LV.trust(d.trust) + '</p>' +
+            '<p class="lv-links"><a href="briefing.html?co=' + k + '" data-keep>Open its Briefing</a><a href="setup.html?co=' + k + '" data-keep>How it was set up</a></p></div>';
+        }).join('') + '</div></section>' +
+      '<section class="lv-sec" aria-labelledby="apps-h"><h2 class="lv-h2" id="apps-h">The ten apps</h2><p class="lv-ink2">Each has one job and one main button.</p><div class="lv-tiles">' +
+        APPS.map(function (a) { return '<a class="lv-tile" href="' + a[0] + '"><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span><i>Main button: ' + esc(a[3]) + '</i></a>'; }).join('') + '</div></section>' +
+      '<section class="lv-sec" aria-labelledby="des-h"><h2 class="lv-h2" id="des-h">How it works</h2><div class="lv-grid2">' +
+        DESIGN.map(function (a) { return '<a class="lv-tile" href="' + a[0] + '"><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span></a>'; }).join('') + '</div></section>' +
+      '<section class="lv-sec" aria-labelledby="tw-h"><h2 class="lv-h2" id="tw-h">Live in twelve lines</h2><ol class="lv-twelve">' + TWELVE.map(function (t) { return '<li><span>' + esc(t) + '</span></li>'; }).join('') + '</ol></section>' +
+      '<section class="lv-sec" aria-labelledby="nv-h"><h2 class="lv-h2" id="nv-h">What Live never does</h2><ul class="lv-ticks lv-ticks--x"><li>Move money, pay or transfer.</li><li>Send a message to a customer, supplier or member of staff.</li><li>Delete records.</li><li>Install software without your approval.</li><li>Let an AI helper approve anything, or type a number.</li></ul>' +
+        '<p class="lv-small lv-ink2">On every screen these helpers are called “AI helpers”. The words people see follow the Tivor plain-words list.</p></section>';
+  }
+  LV.page('index', render, { title: 'About', noSite: true, after: function () {
+    // the two site links choose a site on purpose: keep their own co value
+    LV.$all('a[data-keep]').forEach(function (a) { var h = a.getAttribute('href'); a.addEventListener('click', function () { try { localStorage.setItem('lv-co', h.split('co=')[1]); } catch (e) { /* ignore */ } }); });
+  } });
+})();
+</script>
+</body>
+</html>

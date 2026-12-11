@@ -1,0 +1,40 @@
+# The system-to-exports table of 04 step 0: for each system or source a client has (client_sources), the TWO
+# versions of the same records to ask for. DRAFT: drafted by Claude Code (CLAUDE.md §9.2 item 101); the owner
+# approves it, and production refuses real client jobs while it is a draft. The owner can extend it.
+# `formats`: the words a checklist line must use to name each version (the gate checks one word of each).
+status: approved        # owner, 2026-12-01 (build/notes/registry-review-remaining-drafts-2026-12-01.md, decision 2)
+version: "0.1"
+approved_by: owner
+approved_at: "2026-12-01"
+
+formats:
+  pdf:   {say: "PDF", words: ["pdf"]}
+  excel: {say: "Excel", words: ["excel", "xlsx", "spreadsheet"]}
+  csv:   {say: "CSV", words: ["csv"]}
+  excel_or_csv: {say: "Excel or CSV download", words: ["excel", "csv", "download", "spreadsheet"]}
+  tally_xml_or_excel: {say: "Tally Excel or XML export", words: ["excel", "xml", "export"]}
+  bank_download: {say: "Excel, CSV, OFX or QFX download", words: ["excel", "csv", "ofx", "qfx", "qbo", "download"]}
+  xbrl_or_excel: {say: "Excel or XBRL file", words: ["excel", "xbrl"]}
+  tax_return: {say: "PDF print, or the GST or sales-tax return", words: ["pdf", "return", "gst", "sales tax", "sales-tax"]}
+  provider_pdf: {say: "the payroll provider's PDF report", words: ["pdf", "report"]}
+  digital: {say: "any digital version", words: ["digital"]}
+
+# by system key first (client_sources.system), then by kind (client_sources.kind)
+systems:
+  tally:        {record: "Tally day book and ledgers", format_1: tally_xml_or_excel, format_2: pdf}
+  quickbooks:   {record: "QuickBooks general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  xero:         {record: "Xero general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  zoho:         {record: "Zoho Books general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  netsuite:     {record: "NetSuite general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  sage_intacct: {record: "Sage Intacct general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  freshbooks:   {record: "FreshBooks general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  gusto:        {record: "Gusto payroll register", format_1: excel_or_csv, format_2: provider_pdf}      # owner, 2026-12-01 (US payroll)
+  adp:          {record: "ADP payroll register", format_1: excel_or_csv, format_2: provider_pdf}        # owner, 2026-12-01 (US payroll)
+kinds:
+  accounting:        {record: "accounting reports: general ledger, trial balance, profit and loss and balance sheet", format_1: excel_or_csv, format_2: pdf}
+  bank:              {record: "bank statements", format_1: bank_download, format_2: pdf}
+  card:              {record: "card statements", format_1: bank_download, format_2: pdf}
+  sales_register:    {record: "sales register", format_1: excel, format_2: tax_return}
+  payroll:           {record: "payroll register", format_1: excel_or_csv, format_2: provider_pdf}
+  annual_statements: {record: "annual statements", format_1: xbrl_or_excel, format_2: pdf}
+  other:             {record: "other records", format_1: digital}            # one version only: any digital copy

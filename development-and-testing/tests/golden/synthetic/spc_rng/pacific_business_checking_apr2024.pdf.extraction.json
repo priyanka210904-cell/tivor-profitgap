@@ -1,0 +1,4448 @@
+{
+ "schema": "pg.extraction.v1",
+ "job_id": "GOLDEN-SYN",
+ "file_id": "pacific_business_checking_apr2024",
+ "file_sha256": "da2cc3c5802d6c79bd14fd494863987468fb15c56b154d550d4a1a4bfc1ccd6e",
+ "doc": "pacific_business_checking_apr2024.pdf",
+ "status": "extracted",
+ "doc_type": "bank_statement",
+ "currency": "USD",
+ "minor_per_major": 100,
+ "scale_printed": "units",
+ "locale_used": {
+  "country": "US",
+  "decimal": ".",
+  "grouping": "3-3",
+  "date_order": "MDY",
+  "fy_start": "01-01"
+ },
+ "reader": {
+  "role": "A",
+  "route": "cells",
+  "engine": "A:pdfminer",
+  "engine_version": "20260107",
+  "recipe": "R-syn-checking-A@1",
+  "session_ref": null,
+  "model_self_report": null
+ },
+ "records": [
+  {
+   "record_id": "R-0001",
+   "seq": 1,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 21,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Square Inc 240401P2 L22048536999829 Harbor & Pine Provis",
+    "amount_in": "2,502.18"
+   },
+   "cells": {
+    "date": "C000042",
+    "description": "C000043",
+    "amount_in": "C000044"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Square Inc 240401P2 L22048536999829 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2502.18",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000042",
+    "C000043",
+    "C000044"
+   ]
+  },
+  {
+   "record_id": "R-0002",
+   "seq": 2,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Mobile Deposit : Ref Number :418281480259",
+    "amount_in": "3,211.25"
+   },
+   "cells": {
+    "date": "C000045",
+    "description": "C000046",
+    "amount_in": "C000047"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418281480259",
+   "balance": null,
+   "amount": "3211.25",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000045",
+    "C000046",
+    "C000047"
+   ]
+  },
+  {
+   "record_id": "R-0003",
+   "seq": 3,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 23,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Purchase authorized on 03/31 Uline *Shipping Supp 800-295-5510",
+    "amount_out": "336.03",
+    "description#2": "WI S440702370083033 Card 2291"
+   },
+   "cells": {
+    "date": "C000048",
+    "description": "C000049",
+    "amount_out": "C000050",
+    "description#2": "C000051"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Purchase authorized on 03/31 Uline *Shipping Supp 800-295-5510 WI S440702370083033 Card 2291",
+   "balance": null,
+   "amount": "-336.03",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000048",
+    "C000049",
+    "C000050",
+    "C000051"
+   ]
+  },
+  {
+   "record_id": "R-0004",
+   "seq": 4,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Purchase authorized on 03/29 Penske Truck Leasing Portland ME",
+    "amount_out": "501.34",
+    "description#2": "S305339770476866 Card 2291"
+   },
+   "cells": {
+    "date": "C000052",
+    "description": "C000053",
+    "amount_out": "C000054",
+    "description#2": "C000055"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Purchase authorized on 03/29 Penske Truck Leasing Portland ME S305339770476866 Card 2291",
+   "balance": null,
+   "amount": "-501.34",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000052",
+    "C000053",
+    "C000054",
+    "C000055"
+   ]
+  },
+  {
+   "record_id": "R-0005",
+   "seq": 5,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Purchase authorized on 03/29 Home Depot #2402 Portland ME",
+    "amount_out": "84.11",
+    "description#2": "S331342310379009 Card 2291"
+   },
+   "cells": {
+    "date": "C000056",
+    "description": "C000057",
+    "amount_out": "C000058",
+    "description#2": "C000059"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Purchase authorized on 03/29 Home Depot #2402 Portland ME S331342310379009 Card 2291",
+   "balance": null,
+   "amount": "-84.11",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000056",
+    "C000057",
+    "C000058",
+    "C000059"
+   ]
+  },
+  {
+   "record_id": "R-0006",
+   "seq": 6,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 29,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/1",
+    "description": "Purchase authorized on 03/30 Home Depot #2402 Portland ME",
+    "amount_out": "522.79",
+    "balance": "27,426.58",
+    "description#2": "S457504674111959 Card 2291"
+   },
+   "cells": {
+    "date": "C000060",
+    "description": "C000061",
+    "amount_out": "C000062",
+    "balance": "C000063",
+    "description#2": "C000064"
+   },
+   "flags": [],
+   "date": "2024-04-01",
+   "check_number": null,
+   "description": "Purchase authorized on 03/30 Home Depot #2402 Portland ME S457504674111959 Card 2291",
+   "balance": "27426.58",
+   "amount": "-522.79",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000060",
+    "C000061",
+    "C000062",
+    "C000063",
+    "C000064"
+   ]
+  },
+  {
+   "record_id": "R-0007",
+   "seq": 7,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 31,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/2",
+    "description": "Square Inc 240402P2 L27751120814851 Harbor & Pine Provis",
+    "amount_in": "838.13"
+   },
+   "cells": {
+    "date": "C000065",
+    "description": "C000066",
+    "amount_in": "C000067"
+   },
+   "flags": [],
+   "date": "2024-04-02",
+   "check_number": null,
+   "description": "Square Inc 240402P2 L27751120814851 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "838.13",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000065",
+    "C000066",
+    "C000067"
+   ]
+  },
+  {
+   "record_id": "R-0008",
+   "seq": 8,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/2",
+    "description": "Purchase authorized on 04/01 Pemaquid Farms Produ Bristol ME",
+    "amount_out": "273.96",
+    "description#2": "S489297436657096 Card 2291"
+   },
+   "cells": {
+    "date": "C000068",
+    "description": "C000069",
+    "amount_out": "C000070",
+    "description#2": "C000071"
+   },
+   "flags": [],
+   "date": "2024-04-02",
+   "check_number": null,
+   "description": "Purchase authorized on 04/01 Pemaquid Farms Produ Bristol ME S489297436657096 Card 2291",
+   "balance": null,
+   "amount": "-273.96",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000068",
+    "C000069",
+    "C000070",
+    "C000071"
+   ]
+  },
+  {
+   "record_id": "R-0009",
+   "seq": 9,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/2",
+    "check_number": "3301",
+    "description": "Check",
+    "amount_out": "3,585.01",
+    "balance": "24,405.74"
+   },
+   "cells": {
+    "date": "C000072",
+    "check_number": "C000073",
+    "description": "C000074",
+    "amount_out": "C000075",
+    "balance": "C000076"
+   },
+   "flags": [],
+   "date": "2024-04-02",
+   "check_number": "3301",
+   "description": "Check",
+   "balance": "24405.74",
+   "amount": "-3585.01",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000072",
+    "C000073",
+    "C000074",
+    "C000075",
+    "C000076"
+   ]
+  },
+  {
+   "record_id": "R-0010",
+   "seq": 10,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 35,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/3",
+    "description": "Square Inc 240403P2 L27507668825074 Harbor & Pine Provis",
+    "amount_in": "2,267.36"
+   },
+   "cells": {
+    "date": "C000077",
+    "description": "C000078",
+    "amount_in": "C000079"
+   },
+   "flags": [],
+   "date": "2024-04-03",
+   "check_number": null,
+   "description": "Square Inc 240403P2 L27507668825074 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2267.36",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000077",
+    "C000078",
+    "C000079"
+   ]
+  },
+  {
+   "record_id": "R-0011",
+   "seq": 11,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/3",
+    "description": "Purchase authorized on 04/02 Intuit *Qbooks Onlin 800-286-6800",
+    "amount_out": "239.43",
+    "description#2": "CA S367964126069289 Card 2291"
+   },
+   "cells": {
+    "date": "C000080",
+    "description": "C000081",
+    "amount_out": "C000082",
+    "description#2": "C000083"
+   },
+   "flags": [],
+   "date": "2024-04-03",
+   "check_number": null,
+   "description": "Purchase authorized on 04/02 Intuit *Qbooks Onlin 800-286-6800 CA S367964126069289 Card 2291",
+   "balance": null,
+   "amount": "-239.43",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000080",
+    "C000081",
+    "C000082",
+    "C000083"
+   ]
+  },
+  {
+   "record_id": "R-0012",
+   "seq": 12,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 38,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/3",
+    "description": "Purchase authorized on 04/02 Penske Truck Leasing Portland ME",
+    "amount_out": "492.59",
+    "description#2": "S469501579816617 Card 2291"
+   },
+   "cells": {
+    "date": "C000084",
+    "description": "C000085",
+    "amount_out": "C000086",
+    "description#2": "C000087"
+   },
+   "flags": [],
+   "date": "2024-04-03",
+   "check_number": null,
+   "description": "Purchase authorized on 04/02 Penske Truck Leasing Portland ME S469501579816617 Card 2291",
+   "balance": null,
+   "amount": "-492.59",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000084",
+    "C000085",
+    "C000086",
+    "C000087"
+   ]
+  },
+  {
+   "record_id": "R-0013",
+   "seq": 13,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/3",
+    "check_number": "3302",
+    "description": "Check",
+    "amount_out": "2,832.56",
+    "balance": "23,108.52"
+   },
+   "cells": {
+    "date": "C000088",
+    "check_number": "C000089",
+    "description": "C000090",
+    "amount_out": "C000091",
+    "balance": "C000092"
+   },
+   "flags": [],
+   "date": "2024-04-03",
+   "check_number": "3302",
+   "description": "Check",
+   "balance": "23108.52",
+   "amount": "-2832.56",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000088",
+    "C000089",
+    "C000090",
+    "C000091",
+    "C000092"
+   ]
+  },
+  {
+   "record_id": "R-0014",
+   "seq": 14,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 41,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "description": "Square Inc 240404P2 L22188547514243 Harbor & Pine Provis",
+    "amount_in": "753.32"
+   },
+   "cells": {
+    "date": "C000093",
+    "description": "C000094",
+    "amount_in": "C000095"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": null,
+   "description": "Square Inc 240404P2 L22188547514243 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "753.32",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000093",
+    "C000094",
+    "C000095"
+   ]
+  },
+  {
+   "record_id": "R-0015",
+   "seq": 15,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "description": "Mobile Deposit : Ref Number :418235312051",
+    "amount_in": "4,182.11"
+   },
+   "cells": {
+    "date": "C000096",
+    "description": "C000097",
+    "amount_in": "C000098"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418235312051",
+   "balance": null,
+   "amount": "4182.11",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000096",
+    "C000097",
+    "C000098"
+   ]
+  },
+  {
+   "record_id": "R-0016",
+   "seq": 16,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "check_number": "3303",
+    "description": "Check",
+    "amount_out": "1,744.07"
+   },
+   "cells": {
+    "date": "C000099",
+    "check_number": "C000100",
+    "description": "C000101",
+    "amount_out": "C000102"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": "3303",
+   "description": "Check",
+   "balance": null,
+   "amount": "-1744.07",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000099",
+    "C000100",
+    "C000101",
+    "C000102"
+   ]
+  },
+  {
+   "record_id": "R-0017",
+   "seq": 17,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "description": "Purchase authorized on 04/02 Uline *Shipping Supp 800-295-5510",
+    "amount_out": "310.09",
+    "description#2": "WI S419733025761498 Card 2291"
+   },
+   "cells": {
+    "date": "C000103",
+    "description": "C000104",
+    "amount_out": "C000105",
+    "description#2": "C000106"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": null,
+   "description": "Purchase authorized on 04/02 Uline *Shipping Supp 800-295-5510 WI S419733025761498 Card 2291",
+   "balance": null,
+   "amount": "-310.09",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000103",
+    "C000104",
+    "C000105",
+    "C000106"
+   ]
+  },
+  {
+   "record_id": "R-0018",
+   "seq": 18,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 46,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "description": "Central Maine Power Elec Bill 240404 7826797692 Harbor & Pine",
+    "amount_out": "433.78",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000107",
+    "description": "C000108",
+    "amount_out": "C000109",
+    "description#2": "C000110"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": null,
+   "description": "Central Maine Power Elec Bill 240404 7826797692 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "-433.78",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000107",
+    "C000108",
+    "C000109",
+    "C000110"
+   ]
+  },
+  {
+   "record_id": "R-0019",
+   "seq": 19,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 48,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/4",
+    "description": "Purchase authorized on 04/03 Paypal *Etsyinc 402-935-7733 CA",
+    "amount_out": "456.39",
+    "balance": "25,099.62",
+    "description#2": "S425947002396874 Card 2291"
+   },
+   "cells": {
+    "date": "C000111",
+    "description": "C000112",
+    "amount_out": "C000113",
+    "balance": "C000114",
+    "description#2": "C000115"
+   },
+   "flags": [],
+   "date": "2024-04-04",
+   "check_number": null,
+   "description": "Purchase authorized on 04/03 Paypal *Etsyinc 402-935-7733 CA S425947002396874 Card 2291",
+   "balance": "25099.62",
+   "amount": "-456.39",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000111",
+    "C000112",
+    "C000113",
+    "C000114",
+    "C000115"
+   ]
+  },
+  {
+   "record_id": "R-0020",
+   "seq": 20,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "description": "Square Inc 240405P2 L28588325901321 Harbor & Pine Provis",
+    "amount_in": "903.86"
+   },
+   "cells": {
+    "date": "C000116",
+    "description": "C000117",
+    "amount_in": "C000118"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": null,
+   "description": "Square Inc 240405P2 L28588325901321 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "903.86",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000116",
+    "C000117",
+    "C000118"
+   ]
+  },
+  {
+   "record_id": "R-0021",
+   "seq": 21,
+   "locator": {
+    "kind": "pdf",
+    "page": 1,
+    "line": 51,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "description": "Purchase authorized on 04/04 Webstaurantstore 717-392-7472 PA",
+    "amount_out": "594.90",
+    "description#2": "S471372459767850 Card 2291"
+   },
+   "cells": {
+    "date": "C000119",
+    "description": "C000120",
+    "amount_out": "C000121",
+    "description#2": "C000122"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": null,
+   "description": "Purchase authorized on 04/04 Webstaurantstore 717-392-7472 PA S471372459767850 Card 2291",
+   "balance": null,
+   "amount": "-594.90",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000119",
+    "C000120",
+    "C000121",
+    "C000122"
+   ]
+  },
+  {
+   "record_id": "R-0022",
+   "seq": 22,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 6,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0q4z7kLt Business",
+    "amount_out": "2,000.00",
+    "description#2": "Market Rate xxxxxx4471"
+   },
+   "cells": {
+    "date": "C000140",
+    "description": "C000141",
+    "amount_out": "C000142",
+    "description#2": "C000143"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": null,
+   "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0q4z7kLt Business Market Rate xxxxxx4471",
+   "balance": null,
+   "amount": "-2000.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000140",
+    "C000141",
+    "C000142",
+    "C000143"
+   ]
+  },
+  {
+   "record_id": "R-0023",
+   "seq": 23,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "description": "Unitil Gas Svc Payment 240405 6808788782 Harbor & Pine Provis",
+    "amount_out": "288.24"
+   },
+   "cells": {
+    "date": "C000144",
+    "description": "C000145",
+    "amount_out": "C000146"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": null,
+   "description": "Unitil Gas Svc Payment 240405 6808788782 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "-288.24",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000144",
+    "C000145",
+    "C000146"
+   ]
+  },
+  {
+   "record_id": "R-0024",
+   "seq": 24,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "check_number": "3305",
+    "description": "Check",
+    "amount_out": "895.86"
+   },
+   "cells": {
+    "date": "C000147",
+    "check_number": "C000148",
+    "description": "C000149",
+    "amount_out": "C000150"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": "3305",
+   "description": "Check",
+   "balance": null,
+   "amount": "-895.86",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000147",
+    "C000148",
+    "C000149",
+    "C000150"
+   ]
+  },
+  {
+   "record_id": "R-0025",
+   "seq": 25,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 10,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/5",
+    "check_number": "3306",
+    "description": "Check",
+    "amount_out": "2,942.82",
+    "balance": "19,281.66"
+   },
+   "cells": {
+    "date": "C000151",
+    "check_number": "C000152",
+    "description": "C000153",
+    "amount_out": "C000154",
+    "balance": "C000155"
+   },
+   "flags": [],
+   "date": "2024-04-05",
+   "check_number": "3306",
+   "description": "Check",
+   "balance": "19281.66",
+   "amount": "-2942.82",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000151",
+    "C000152",
+    "C000153",
+    "C000154",
+    "C000155"
+   ]
+  },
+  {
+   "record_id": "R-0026",
+   "seq": 26,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/8",
+    "description": "Square Inc 240408P2 L24648921047537 Harbor & Pine Provis",
+    "amount_in": "3,182.89"
+   },
+   "cells": {
+    "date": "C000156",
+    "description": "C000157",
+    "amount_in": "C000158"
+   },
+   "flags": [],
+   "date": "2024-04-08",
+   "check_number": null,
+   "description": "Square Inc 240408P2 L24648921047537 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "3182.89",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000156",
+    "C000157",
+    "C000158"
+   ]
+  },
+  {
+   "record_id": "R-0027",
+   "seq": 27,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 12,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/8",
+    "description": "Mobile Deposit : Ref Number :418214901656",
+    "amount_in": "950.28"
+   },
+   "cells": {
+    "date": "C000159",
+    "description": "C000160",
+    "amount_in": "C000161"
+   },
+   "flags": [],
+   "date": "2024-04-08",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418214901656",
+   "balance": null,
+   "amount": "950.28",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000159",
+    "C000160",
+    "C000161"
+   ]
+  },
+  {
+   "record_id": "R-0028",
+   "seq": 28,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/8",
+    "description": "Purchase authorized on 04/06 Hannaford #8231 Portland ME",
+    "amount_out": "597.44",
+    "balance": "22,817.39",
+    "description#2": "S359514932666445 Card 2291"
+   },
+   "cells": {
+    "date": "C000162",
+    "description": "C000163",
+    "amount_out": "C000164",
+    "balance": "C000165",
+    "description#2": "C000166"
+   },
+   "flags": [],
+   "date": "2024-04-08",
+   "check_number": null,
+   "description": "Purchase authorized on 04/06 Hannaford #8231 Portland ME S359514932666445 Card 2291",
+   "balance": "22817.39",
+   "amount": "-597.44",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000162",
+    "C000163",
+    "C000164",
+    "C000165",
+    "C000166"
+   ]
+  },
+  {
+   "record_id": "R-0029",
+   "seq": 29,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Square Inc 240409P2 L23042924138831 Harbor & Pine Provis",
+    "amount_in": "575.38"
+   },
+   "cells": {
+    "date": "C000167",
+    "description": "C000168",
+    "amount_in": "C000169"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Square Inc 240409P2 L23042924138831 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "575.38",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000167",
+    "C000168",
+    "C000169"
+   ]
+  },
+  {
+   "record_id": "R-0030",
+   "seq": 30,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 16,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Mobile Deposit : Ref Number :418219775715",
+    "amount_in": "1,368.05"
+   },
+   "cells": {
+    "date": "C000170",
+    "description": "C000171",
+    "amount_in": "C000172"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418219775715",
+   "balance": null,
+   "amount": "1368.05",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000170",
+    "C000171",
+    "C000172"
+   ]
+  },
+  {
+   "record_id": "R-0031",
+   "seq": 31,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 Sysco Northern New E Westbrook ME",
+    "amount_out": "114.98",
+    "description#2": "S391488874271762 Card 2291"
+   },
+   "cells": {
+    "date": "C000173",
+    "description": "C000174",
+    "amount_out": "C000175",
+    "description#2": "C000176"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 Sysco Northern New E Westbrook ME S391488874271762 Card 2291",
+   "balance": null,
+   "amount": "-114.98",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000173",
+    "C000174",
+    "C000175",
+    "C000176"
+   ]
+  },
+  {
+   "record_id": "R-0032",
+   "seq": 32,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 19,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Atlantic Glass",
+    "amount_out": "8,559.68",
+    "description#2": "Containers Inc Srf# Gw00000018013870 Trn#240409068253 Rfb#",
+    "description#3": "Inv 88401"
+   },
+   "cells": {
+    "date": "C000177",
+    "description": "C000178",
+    "amount_out": "C000179",
+    "description#2": "C000180",
+    "description#3": "C000181"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Atlantic Glass Containers Inc Srf# Gw00000018013870 Trn#240409068253 Rfb# Inv 88401",
+   "balance": null,
+   "amount": "-8559.68",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000177",
+    "C000178",
+    "C000179",
+    "C000180",
+    "C000181"
+   ]
+  },
+  {
+   "record_id": "R-0033",
+   "seq": 33,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 Irving Oil 2316 Westbrook ME",
+    "amount_out": "155.05",
+    "description#2": "S322001320861870 Card 2291"
+   },
+   "cells": {
+    "date": "C000182",
+    "description": "C000183",
+    "amount_out": "C000184",
+    "description#2": "C000185"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 Irving Oil 2316 Westbrook ME S322001320861870 Card 2291",
+   "balance": null,
+   "amount": "-155.05",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000182",
+    "C000183",
+    "C000184",
+    "C000185"
+   ]
+  },
+  {
+   "record_id": "R-0034",
+   "seq": 34,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 Aubuchon Hardware 118 Windham",
+    "amount_out": "196.96",
+    "description#2": "ME S449959859056194 Card 2291"
+   },
+   "cells": {
+    "date": "C000186",
+    "description": "C000187",
+    "amount_out": "C000188",
+    "description#2": "C000189"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 Aubuchon Hardware 118 Windham ME S449959859056194 Card 2291",
+   "balance": null,
+   "amount": "-196.96",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000186",
+    "C000187",
+    "C000188",
+    "C000189"
+   ]
+  },
+  {
+   "record_id": "R-0035",
+   "seq": 35,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 26,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Wire Trans Svc Charge - Sequence: 240409068253 Srf#",
+    "amount_out": "30.00",
+    "description#2": "Gw00000018013870 Trn#240409068253 Rfb# Inv"
+   },
+   "cells": {
+    "date": "C000190",
+    "description": "C000191",
+    "amount_out": "C000192",
+    "description#2": "C000193"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Wire Trans Svc Charge - Sequence: 240409068253 Srf# Gw00000018013870 Trn#240409068253 Rfb# Inv",
+   "balance": null,
+   "amount": "-30.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000190",
+    "C000191",
+    "C000192",
+    "C000193"
+   ]
+  },
+  {
+   "record_id": "R-0036",
+   "seq": 36,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 28,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Portland Water Dist Water Bill 240409 3255492674 Harbor & Pine",
+    "amount_out": "94.12",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000194",
+    "description": "C000195",
+    "amount_out": "C000196",
+    "description#2": "C000197"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Portland Water Dist Water Bill 240409 3255492674 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "-94.12",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000194",
+    "C000195",
+    "C000196",
+    "C000197"
+   ]
+  },
+  {
+   "record_id": "R-0037",
+   "seq": 37,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 Staples 00412 South Portland ME",
+    "amount_out": "455.45",
+    "description#2": "S362932304124302 Card 2291"
+   },
+   "cells": {
+    "date": "C000198",
+    "description": "C000199",
+    "amount_out": "C000200",
+    "description#2": "C000201"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 Staples 00412 South Portland ME S362932304124302 Card 2291",
+   "balance": null,
+   "amount": "-455.45",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000198",
+    "C000199",
+    "C000200",
+    "C000201"
+   ]
+  },
+  {
+   "record_id": "R-0038",
+   "seq": 38,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 USPS PO 2245210101 Portland ME",
+    "amount_out": "192.42",
+    "description#2": "S327727908455021 Card 2291"
+   },
+   "cells": {
+    "date": "C000202",
+    "description": "C000203",
+    "amount_out": "C000204",
+    "description#2": "C000205"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 USPS PO 2245210101 Portland ME S327727908455021 Card 2291",
+   "balance": null,
+   "amount": "-192.42",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000202",
+    "C000203",
+    "C000204",
+    "C000205"
+   ]
+  },
+  {
+   "record_id": "R-0039",
+   "seq": 39,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/9",
+    "description": "Purchase authorized on 04/08 USPS PO 2245210101 Portland ME",
+    "amount_out": "283.91",
+    "balance": "14,678.25",
+    "description#2": "S374188175635792 Card 2291"
+   },
+   "cells": {
+    "date": "C000206",
+    "description": "C000207",
+    "amount_out": "C000208",
+    "balance": "C000209",
+    "description#2": "C000210"
+   },
+   "flags": [],
+   "date": "2024-04-09",
+   "check_number": null,
+   "description": "Purchase authorized on 04/08 USPS PO 2245210101 Portland ME S374188175635792 Card 2291",
+   "balance": "14678.25",
+   "amount": "-283.91",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000206",
+    "C000207",
+    "C000208",
+    "C000209",
+    "C000210"
+   ]
+  },
+  {
+   "record_id": "R-0040",
+   "seq": 40,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "description": "Square Inc 240410P2 L26470455974599 Harbor & Pine Provis",
+    "amount_in": "2,337.46"
+   },
+   "cells": {
+    "date": "C000211",
+    "description": "C000212",
+    "amount_in": "C000213"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": null,
+   "description": "Square Inc 240410P2 L26470455974599 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2337.46",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000211",
+    "C000212",
+    "C000213"
+   ]
+  },
+  {
+   "record_id": "R-0041",
+   "seq": 41,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "description": "Mobile Deposit : Ref Number :418292432149",
+    "amount_in": "4,376.07"
+   },
+   "cells": {
+    "date": "C000214",
+    "description": "C000215",
+    "amount_in": "C000216"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418292432149",
+   "balance": null,
+   "amount": "4376.07",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000214",
+    "C000215",
+    "C000216"
+   ]
+  },
+  {
+   "record_id": "R-0042",
+   "seq": 42,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 38,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "description": "Purchase authorized on 04/09 Aubuchon Hardware 118 Windham",
+    "amount_out": "118.92",
+    "description#2": "ME S402139674026576 Card 2291"
+   },
+   "cells": {
+    "date": "C000217",
+    "description": "C000218",
+    "amount_out": "C000219",
+    "description#2": "C000220"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": null,
+   "description": "Purchase authorized on 04/09 Aubuchon Hardware 118 Windham ME S402139674026576 Card 2291",
+   "balance": null,
+   "amount": "-118.92",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000217",
+    "C000218",
+    "C000219",
+    "C000220"
+   ]
+  },
+  {
+   "record_id": "R-0043",
+   "seq": 43,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "check_number": "3307",
+    "description": "Check",
+    "amount_out": "1,789.31"
+   },
+   "cells": {
+    "date": "C000221",
+    "check_number": "C000222",
+    "description": "C000223",
+    "amount_out": "C000224"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": "3307",
+   "description": "Check",
+   "balance": null,
+   "amount": "-1789.31",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000221",
+    "C000222",
+    "C000223",
+    "C000224"
+   ]
+  },
+  {
+   "record_id": "R-0044",
+   "seq": 44,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 41,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "description": "Purchase authorized on 04/09 The Ups Store 4417 Portland ME",
+    "amount_out": "229.36",
+    "description#2": "S396942245723126 Card 2291"
+   },
+   "cells": {
+    "date": "C000225",
+    "description": "C000226",
+    "amount_out": "C000227",
+    "description#2": "C000228"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": null,
+   "description": "Purchase authorized on 04/09 The Ups Store 4417 Portland ME S396942245723126 Card 2291",
+   "balance": null,
+   "amount": "-229.36",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000225",
+    "C000226",
+    "C000227",
+    "C000228"
+   ]
+  },
+  {
+   "record_id": "R-0045",
+   "seq": 45,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "check_number": "3309",
+    "description": "Check",
+    "amount_out": "1,565.63"
+   },
+   "cells": {
+    "date": "C000229",
+    "check_number": "C000230",
+    "description": "C000231",
+    "amount_out": "C000232"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": "3309",
+   "description": "Check",
+   "balance": null,
+   "amount": "-1565.63",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000229",
+    "C000230",
+    "C000231",
+    "C000232"
+   ]
+  },
+  {
+   "record_id": "R-0046",
+   "seq": 46,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/10",
+    "description": "Purchase authorized on 04/09 Home Depot #2402 Portland ME",
+    "amount_out": "464.59",
+    "balance": "17,223.97",
+    "description#2": "S399484466687880 Card 2291"
+   },
+   "cells": {
+    "date": "C000233",
+    "description": "C000234",
+    "amount_out": "C000235",
+    "balance": "C000236",
+    "description#2": "C000237"
+   },
+   "flags": [],
+   "date": "2024-04-10",
+   "check_number": null,
+   "description": "Purchase authorized on 04/09 Home Depot #2402 Portland ME S399484466687880 Card 2291",
+   "balance": "17223.97",
+   "amount": "-464.59",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000233",
+    "C000234",
+    "C000235",
+    "C000236",
+    "C000237"
+   ]
+  },
+  {
+   "record_id": "R-0047",
+   "seq": 47,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 46,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/11",
+    "description": "Square Inc 240411P2 L20687160831791 Harbor & Pine Provis",
+    "amount_in": "1,205.36"
+   },
+   "cells": {
+    "date": "C000238",
+    "description": "C000239",
+    "amount_in": "C000240"
+   },
+   "flags": [],
+   "date": "2024-04-11",
+   "check_number": null,
+   "description": "Square Inc 240411P2 L20687160831791 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "1205.36",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000238",
+    "C000239",
+    "C000240"
+   ]
+  },
+  {
+   "record_id": "R-0048",
+   "seq": 48,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/11",
+    "check_number": "3310",
+    "description": "Check",
+    "amount_out": "1,103.07"
+   },
+   "cells": {
+    "date": "C000241",
+    "check_number": "C000242",
+    "description": "C000243",
+    "amount_out": "C000244"
+   },
+   "flags": [],
+   "date": "2024-04-11",
+   "check_number": "3310",
+   "description": "Check",
+   "balance": null,
+   "amount": "-1103.07",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000241",
+    "C000242",
+    "C000243",
+    "C000244"
+   ]
+  },
+  {
+   "record_id": "R-0049",
+   "seq": 49,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 48,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/11",
+    "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240411",
+    "amount_out": "9,136.56",
+    "balance": "8,189.70",
+    "description#2": "94650001 Harbor & Pine"
+   },
+   "cells": {
+    "date": "C000245",
+    "description": "C000246",
+    "amount_out": "C000247",
+    "balance": "C000248",
+    "description#2": "C000249"
+   },
+   "flags": [],
+   "date": "2024-04-11",
+   "check_number": null,
+   "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240411 94650001 Harbor & Pine",
+   "balance": "8189.70",
+   "amount": "-9136.56",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000245",
+    "C000246",
+    "C000247",
+    "C000248",
+    "C000249"
+   ]
+  },
+  {
+   "record_id": "R-0050",
+   "seq": 50,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/12",
+    "description": "Square Inc 240412P2 L26117467988571 Harbor & Pine Provis",
+    "amount_in": "2,179.87"
+   },
+   "cells": {
+    "date": "C000250",
+    "description": "C000251",
+    "amount_in": "C000252"
+   },
+   "flags": [],
+   "date": "2024-04-12",
+   "check_number": null,
+   "description": "Square Inc 240412P2 L26117467988571 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2179.87",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000250",
+    "C000251",
+    "C000252"
+   ]
+  },
+  {
+   "record_id": "R-0051",
+   "seq": 51,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 51,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/12",
+    "check_number": "3311",
+    "description": "Check",
+    "amount_out": "2,578.56"
+   },
+   "cells": {
+    "date": "C000253",
+    "check_number": "C000254",
+    "description": "C000255",
+    "amount_out": "C000256"
+   },
+   "flags": [],
+   "date": "2024-04-12",
+   "check_number": "3311",
+   "description": "Check",
+   "balance": null,
+   "amount": "-2578.56",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000253",
+    "C000254",
+    "C000255",
+    "C000256"
+   ]
+  },
+  {
+   "record_id": "R-0052",
+   "seq": 52,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 52,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/12",
+    "description": "Business to Business ACH Debit - Cmp Payroll Tax 240412",
+    "amount_out": "2,610.84",
+    "description#2": "94650001 Harbor & Pine"
+   },
+   "cells": {
+    "date": "C000257",
+    "description": "C000258",
+    "amount_out": "C000259",
+    "description#2": "C000260"
+   },
+   "flags": [],
+   "date": "2024-04-12",
+   "check_number": null,
+   "description": "Business to Business ACH Debit - Cmp Payroll Tax 240412 94650001 Harbor & Pine",
+   "balance": null,
+   "amount": "-2610.84",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000257",
+    "C000258",
+    "C000259",
+    "C000260"
+   ]
+  },
+  {
+   "record_id": "R-0053",
+   "seq": 53,
+   "locator": {
+    "kind": "pdf",
+    "page": 2,
+    "line": 54,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/12",
+    "description": "Purchase authorized on 04/11 Restaurant Depot Portland ME",
+    "amount_out": "338.11",
+    "description#2": "S350925611938755 Card 2291"
+   },
+   "cells": {
+    "date": "C000261",
+    "description": "C000262",
+    "amount_out": "C000263",
+    "description#2": "C000264"
+   },
+   "flags": [],
+   "date": "2024-04-12",
+   "check_number": null,
+   "description": "Purchase authorized on 04/11 Restaurant Depot Portland ME S350925611938755 Card 2291",
+   "balance": null,
+   "amount": "-338.11",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000261",
+    "C000262",
+    "C000263",
+    "C000264"
+   ]
+  },
+  {
+   "record_id": "R-0054",
+   "seq": 54,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 6,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/12",
+    "description": "Verizon Wireless Payments 240412 4547172557 Harbor & Pine",
+    "amount_out": "235.45",
+    "balance": "4,606.61",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000282",
+    "description": "C000283",
+    "amount_out": "C000284",
+    "balance": "C000285",
+    "description#2": "C000286"
+   },
+   "flags": [],
+   "date": "2024-04-12",
+   "check_number": null,
+   "description": "Verizon Wireless Payments 240412 4547172557 Harbor & Pine Provis",
+   "balance": "4606.61",
+   "amount": "-235.45",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000282",
+    "C000283",
+    "C000284",
+    "C000285",
+    "C000286"
+   ]
+  },
+  {
+   "record_id": "R-0055",
+   "seq": 55,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 8,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/15",
+    "description": "Square Inc 240415P2 L25621344519757 Harbor & Pine Provis",
+    "amount_in": "3,298.19"
+   },
+   "cells": {
+    "date": "C000287",
+    "description": "C000288",
+    "amount_in": "C000289"
+   },
+   "flags": [],
+   "date": "2024-04-15",
+   "check_number": null,
+   "description": "Square Inc 240415P2 L25621344519757 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "3298.19",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000287",
+    "C000288",
+    "C000289"
+   ]
+  },
+  {
+   "record_id": "R-0056",
+   "seq": 56,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/15",
+    "description": "Bayside Grocers Co-Op ACH Pmt 240415 Inv4237 Harbor & Pine",
+    "amount_in": "1,498.50",
+    "description#2": "Provisions"
+   },
+   "cells": {
+    "date": "C000290",
+    "description": "C000291",
+    "amount_in": "C000292",
+    "description#2": "C000293"
+   },
+   "flags": [],
+   "date": "2024-04-15",
+   "check_number": null,
+   "description": "Bayside Grocers Co-Op ACH Pmt 240415 Inv4237 Harbor & Pine Provisions",
+   "balance": null,
+   "amount": "1498.50",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000290",
+    "C000291",
+    "C000292",
+    "C000293"
+   ]
+  },
+  {
+   "record_id": "R-0057",
+   "seq": 57,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/15",
+    "description": "Purchase authorized on 04/12 Intuit *Qbooks Onlin 800-286-6800",
+    "amount_out": "371.36",
+    "description#2": "CA S459661911790944 Card 2291"
+   },
+   "cells": {
+    "date": "C000294",
+    "description": "C000295",
+    "amount_out": "C000296",
+    "description#2": "C000297"
+   },
+   "flags": [],
+   "date": "2024-04-15",
+   "check_number": null,
+   "description": "Purchase authorized on 04/12 Intuit *Qbooks Onlin 800-286-6800 CA S459661911790944 Card 2291",
+   "balance": null,
+   "amount": "-371.36",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000294",
+    "C000295",
+    "C000296",
+    "C000297"
+   ]
+  },
+  {
+   "record_id": "R-0058",
+   "seq": 58,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/15",
+    "description": "Purchase authorized on 04/12 Irving Oil 2316 Westbrook ME",
+    "amount_out": "147.97",
+    "description#2": "S324739469160857 Card 2291"
+   },
+   "cells": {
+    "date": "C000298",
+    "description": "C000299",
+    "amount_out": "C000300",
+    "description#2": "C000301"
+   },
+   "flags": [],
+   "date": "2024-04-15",
+   "check_number": null,
+   "description": "Purchase authorized on 04/12 Irving Oil 2316 Westbrook ME S324739469160857 Card 2291",
+   "balance": null,
+   "amount": "-147.97",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000298",
+    "C000299",
+    "C000300",
+    "C000301"
+   ]
+  },
+  {
+   "record_id": "R-0059",
+   "seq": 59,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/15",
+    "description": "Purchase authorized on 04/12 Webstaurantstore 717-392-7472 PA",
+    "amount_out": "59.58",
+    "balance": "8,824.39",
+    "description#2": "S314380079762896 Card 2291"
+   },
+   "cells": {
+    "date": "C000302",
+    "description": "C000303",
+    "amount_out": "C000304",
+    "balance": "C000305",
+    "description#2": "C000306"
+   },
+   "flags": [],
+   "date": "2024-04-15",
+   "check_number": null,
+   "description": "Purchase authorized on 04/12 Webstaurantstore 717-392-7472 PA S314380079762896 Card 2291",
+   "balance": "8824.39",
+   "amount": "-59.58",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000302",
+    "C000303",
+    "C000304",
+    "C000305",
+    "C000306"
+   ]
+  },
+  {
+   "record_id": "R-0060",
+   "seq": 60,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/16",
+    "description": "Square Inc 240416P2 L29433759198349 Harbor & Pine Provis",
+    "amount_in": "564.19"
+   },
+   "cells": {
+    "date": "C000307",
+    "description": "C000308",
+    "amount_in": "C000309"
+   },
+   "flags": [],
+   "date": "2024-04-16",
+   "check_number": null,
+   "description": "Square Inc 240416P2 L29433759198349 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "564.19",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000307",
+    "C000308",
+    "C000309"
+   ]
+  },
+  {
+   "record_id": "R-0061",
+   "seq": 61,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 18,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/16",
+    "description": "Old Port Fine Foods ACH Pmt 240416 Inv4147 Harbor & Pine",
+    "amount_in": "2,936.65",
+    "description#2": "Provisions"
+   },
+   "cells": {
+    "date": "C000310",
+    "description": "C000311",
+    "amount_in": "C000312",
+    "description#2": "C000313"
+   },
+   "flags": [],
+   "date": "2024-04-16",
+   "check_number": null,
+   "description": "Old Port Fine Foods ACH Pmt 240416 Inv4147 Harbor & Pine Provisions",
+   "balance": null,
+   "amount": "2936.65",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000310",
+    "C000311",
+    "C000312",
+    "C000313"
+   ]
+  },
+  {
+   "record_id": "R-0062",
+   "seq": 62,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 20,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/16",
+    "description": "WT Fed#04417 Granite State Bank /Org=Seacoast Specialty Foods",
+    "amount_in": "13,398.17",
+    "description#2": "Inc Srf# 0000611090 Trn#240416046788 Rfb# PO 7781"
+   },
+   "cells": {
+    "date": "C000314",
+    "description": "C000315",
+    "amount_in": "C000316",
+    "description#2": "C000317"
+   },
+   "flags": [],
+   "date": "2024-04-16",
+   "check_number": null,
+   "description": "WT Fed#04417 Granite State Bank /Org=Seacoast Specialty Foods Inc Srf# 0000611090 Trn#240416046788 Rfb# PO 7781",
+   "balance": null,
+   "amount": "13398.17",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000314",
+    "C000315",
+    "C000316",
+    "C000317"
+   ]
+  },
+  {
+   "record_id": "R-0063",
+   "seq": 63,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/16",
+    "description": "Purchase authorized on 04/15 Shopify* 218839104 Shopify.Com ON",
+    "amount_out": "623.73",
+    "balance": "25,099.67",
+    "description#2": "S364028431682571 Card 2291"
+   },
+   "cells": {
+    "date": "C000318",
+    "description": "C000319",
+    "amount_out": "C000320",
+    "balance": "C000321",
+    "description#2": "C000322"
+   },
+   "flags": [],
+   "date": "2024-04-16",
+   "check_number": null,
+   "description": "Purchase authorized on 04/15 Shopify* 218839104 Shopify.Com ON S364028431682571 Card 2291",
+   "balance": "25099.67",
+   "amount": "-623.73",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000318",
+    "C000319",
+    "C000320",
+    "C000321",
+    "C000322"
+   ]
+  },
+  {
+   "record_id": "R-0064",
+   "seq": 64,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/17",
+    "description": "Square Inc 240417P2 L27078721613486 Harbor & Pine Provis",
+    "amount_in": "1,549.48"
+   },
+   "cells": {
+    "date": "C000323",
+    "description": "C000324",
+    "amount_in": "C000325"
+   },
+   "flags": [],
+   "date": "2024-04-17",
+   "check_number": null,
+   "description": "Square Inc 240417P2 L27078721613486 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "1549.48",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000323",
+    "C000324",
+    "C000325"
+   ]
+  },
+  {
+   "record_id": "R-0065",
+   "seq": 65,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/17",
+    "description": "Purchase authorized on 04/16 Tractor Supply #1871 Brunswick ME",
+    "amount_out": "587.72",
+    "balance": "26,061.43",
+    "description#2": "S359887964925802 Card 2291"
+   },
+   "cells": {
+    "date": "C000326",
+    "description": "C000327",
+    "amount_out": "C000328",
+    "balance": "C000329",
+    "description#2": "C000330"
+   },
+   "flags": [],
+   "date": "2024-04-17",
+   "check_number": null,
+   "description": "Purchase authorized on 04/16 Tractor Supply #1871 Brunswick ME S359887964925802 Card 2291",
+   "balance": "26061.43",
+   "amount": "-587.72",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000326",
+    "C000327",
+    "C000328",
+    "C000329",
+    "C000330"
+   ]
+  },
+  {
+   "record_id": "R-0066",
+   "seq": 66,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 27,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "description": "Square Inc 240418P2 L22477184352744 Harbor & Pine Provis",
+    "amount_in": "1,967.57"
+   },
+   "cells": {
+    "date": "C000331",
+    "description": "C000332",
+    "amount_in": "C000333"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": null,
+   "description": "Square Inc 240418P2 L22477184352744 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "1967.57",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000331",
+    "C000332",
+    "C000333"
+   ]
+  },
+  {
+   "record_id": "R-0067",
+   "seq": 67,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 28,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "description": "Mobile Deposit : Ref Number :418207337348",
+    "amount_in": "3,557.37"
+   },
+   "cells": {
+    "date": "C000334",
+    "description": "C000335",
+    "amount_in": "C000336"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418207337348",
+   "balance": null,
+   "amount": "3557.37",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000334",
+    "C000335",
+    "C000336"
+   ]
+  },
+  {
+   "record_id": "R-0068",
+   "seq": 68,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 29,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "description": "Online Transfer to Harbor & Pine Savings Ref #Ib096441uf Business",
+    "amount_out": "1,500.00",
+    "description#2": "Market Rate xxxxxx4471"
+   },
+   "cells": {
+    "date": "C000337",
+    "description": "C000338",
+    "amount_out": "C000339",
+    "description#2": "C000340"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": null,
+   "description": "Online Transfer to Harbor & Pine Savings Ref #Ib096441uf Business Market Rate xxxxxx4471",
+   "balance": null,
+   "amount": "-1500.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000337",
+    "C000338",
+    "C000339",
+    "C000340"
+   ]
+  },
+  {
+   "record_id": "R-0069",
+   "seq": 69,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 31,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "check_number": "3312",
+    "description": "Check",
+    "amount_out": "557.20"
+   },
+   "cells": {
+    "date": "C000341",
+    "check_number": "C000342",
+    "description": "C000343",
+    "amount_out": "C000344"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": "3312",
+   "description": "Check",
+   "balance": null,
+   "amount": "-557.20",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000341",
+    "C000342",
+    "C000343",
+    "C000344"
+   ]
+  },
+  {
+   "record_id": "R-0070",
+   "seq": 70,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "description": "Purchase authorized on 04/16 Pemaquid Farms Produ Bristol ME",
+    "amount_out": "499.27",
+    "description#2": "S427976578178697 Card 2291"
+   },
+   "cells": {
+    "date": "C000345",
+    "description": "C000346",
+    "amount_out": "C000347",
+    "description#2": "C000348"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": null,
+   "description": "Purchase authorized on 04/16 Pemaquid Farms Produ Bristol ME S427976578178697 Card 2291",
+   "balance": null,
+   "amount": "-499.27",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000345",
+    "C000346",
+    "C000347",
+    "C000348"
+   ]
+  },
+  {
+   "record_id": "R-0071",
+   "seq": 71,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 34,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/18",
+    "description": "Spectrum Business Cable Pmt 240418 4356874064 Harbor & Pine",
+    "amount_out": "159.99",
+    "balance": "28,869.91",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000349",
+    "description": "C000350",
+    "amount_out": "C000351",
+    "balance": "C000352",
+    "description#2": "C000353"
+   },
+   "flags": [],
+   "date": "2024-04-18",
+   "check_number": null,
+   "description": "Spectrum Business Cable Pmt 240418 4356874064 Harbor & Pine Provis",
+   "balance": "28869.91",
+   "amount": "-159.99",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000349",
+    "C000350",
+    "C000351",
+    "C000352",
+    "C000353"
+   ]
+  },
+  {
+   "record_id": "R-0072",
+   "seq": 72,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "Square Inc 240419P2 L29199785253724 Harbor & Pine Provis",
+    "amount_in": "2,176.42"
+   },
+   "cells": {
+    "date": "C000354",
+    "description": "C000355",
+    "amount_in": "C000356"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "Square Inc 240419P2 L29199785253724 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2176.42",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000354",
+    "C000355",
+    "C000356"
+   ]
+  },
+  {
+   "record_id": "R-0073",
+   "seq": 73,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "Mobile Deposit : Ref Number :418282025008",
+    "amount_in": "2,700.71"
+   },
+   "cells": {
+    "date": "C000357",
+    "description": "C000358",
+    "amount_in": "C000359"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418282025008",
+   "balance": null,
+   "amount": "2700.71",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000357",
+    "C000358",
+    "C000359"
+   ]
+  },
+  {
+   "record_id": "R-0074",
+   "seq": 74,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 38,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "Kennebec Natural Mkt ACH Pmt 240419 Inv4301 Harbor & Pine",
+    "amount_in": "2,996.29",
+    "description#2": "Provisions"
+   },
+   "cells": {
+    "date": "C000360",
+    "description": "C000361",
+    "amount_in": "C000362",
+    "description#2": "C000363"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "Kennebec Natural Mkt ACH Pmt 240419 Inv4301 Harbor & Pine Provisions",
+   "balance": null,
+   "amount": "2996.29",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000360",
+    "C000361",
+    "C000362",
+    "C000363"
+   ]
+  },
+  {
+   "record_id": "R-0075",
+   "seq": 75,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 40,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "ME Revenue Svcs Sales Tax 240419 0091849138 Harbor & Pine",
+    "amount_out": "2,714.67",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000364",
+    "description": "C000365",
+    "amount_out": "C000366",
+    "description#2": "C000367"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "ME Revenue Svcs Sales Tax 240419 0091849138 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "-2714.67",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000364",
+    "C000365",
+    "C000366",
+    "C000367"
+   ]
+  },
+  {
+   "record_id": "R-0076",
+   "seq": 76,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "Purchase authorized on 04/18 Tractor Supply #1871 Brunswick ME",
+    "amount_out": "602.99",
+    "description#2": "S324427596053378 Card 2291"
+   },
+   "cells": {
+    "date": "C000368",
+    "description": "C000369",
+    "amount_out": "C000370",
+    "description#2": "C000371"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "Purchase authorized on 04/18 Tractor Supply #1871 Brunswick ME S324427596053378 Card 2291",
+   "balance": null,
+   "amount": "-602.99",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000368",
+    "C000369",
+    "C000370",
+    "C000371"
+   ]
+  },
+  {
+   "record_id": "R-0077",
+   "seq": 77,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 44,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/19",
+    "description": "Maine Mutual Ins Premium 240419 6058916079 Harbor & Pine",
+    "amount_out": "1,120.00",
+    "balance": "32,305.67",
+    "description#2": "Provis"
+   },
+   "cells": {
+    "date": "C000372",
+    "description": "C000373",
+    "amount_out": "C000374",
+    "balance": "C000375",
+    "description#2": "C000376"
+   },
+   "flags": [],
+   "date": "2024-04-19",
+   "check_number": null,
+   "description": "Maine Mutual Ins Premium 240419 6058916079 Harbor & Pine Provis",
+   "balance": "32305.67",
+   "amount": "-1120.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000372",
+    "C000373",
+    "C000374",
+    "C000375",
+    "C000376"
+   ]
+  },
+  {
+   "record_id": "R-0078",
+   "seq": 78,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 46,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/22",
+    "description": "Square Inc 240422P2 L27555972122942 Harbor & Pine Provis",
+    "amount_in": "3,585.22"
+   },
+   "cells": {
+    "date": "C000377",
+    "description": "C000378",
+    "amount_in": "C000379"
+   },
+   "flags": [],
+   "date": "2024-04-22",
+   "check_number": null,
+   "description": "Square Inc 240422P2 L27555972122942 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "3585.22",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000377",
+    "C000378",
+    "C000379"
+   ]
+  },
+  {
+   "record_id": "R-0079",
+   "seq": 79,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/22",
+    "description": "Purchase authorized on 04/19 Aubuchon Hardware 118 Windham",
+    "amount_out": "295.37",
+    "description#2": "ME S312222236200916 Card 2291"
+   },
+   "cells": {
+    "date": "C000380",
+    "description": "C000381",
+    "amount_out": "C000382",
+    "description#2": "C000383"
+   },
+   "flags": [],
+   "date": "2024-04-22",
+   "check_number": null,
+   "description": "Purchase authorized on 04/19 Aubuchon Hardware 118 Windham ME S312222236200916 Card 2291",
+   "balance": null,
+   "amount": "-295.37",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000380",
+    "C000381",
+    "C000382",
+    "C000383"
+   ]
+  },
+  {
+   "record_id": "R-0080",
+   "seq": 80,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 49,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/22",
+    "description": "Amex Epayment ACH Pmt 240422 W9148 Harbor & Pine Provis",
+    "amount_out": "2,722.09"
+   },
+   "cells": {
+    "date": "C000384",
+    "description": "C000385",
+    "amount_out": "C000386"
+   },
+   "flags": [],
+   "date": "2024-04-22",
+   "check_number": null,
+   "description": "Amex Epayment ACH Pmt 240422 W9148 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "-2722.09",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000384",
+    "C000385",
+    "C000386"
+   ]
+  },
+  {
+   "record_id": "R-0081",
+   "seq": 81,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 50,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/22",
+    "description": "Purchase authorized on 04/19 Webstaurantstore 717-392-7472 PA",
+    "amount_out": "386.80",
+    "balance": "32,486.63",
+    "description#2": "S481167923840355 Card 2291"
+   },
+   "cells": {
+    "date": "C000387",
+    "description": "C000388",
+    "amount_out": "C000389",
+    "balance": "C000390",
+    "description#2": "C000391"
+   },
+   "flags": [],
+   "date": "2024-04-22",
+   "check_number": null,
+   "description": "Purchase authorized on 04/19 Webstaurantstore 717-392-7472 PA S481167923840355 Card 2291",
+   "balance": "32486.63",
+   "amount": "-386.80",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000387",
+    "C000388",
+    "C000389",
+    "C000390",
+    "C000391"
+   ]
+  },
+  {
+   "record_id": "R-0082",
+   "seq": 82,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 52,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/23",
+    "description": "Square Inc 240423P2 L23404862680071 Harbor & Pine Provis",
+    "amount_in": "1,115.31"
+   },
+   "cells": {
+    "date": "C000392",
+    "description": "C000393",
+    "amount_in": "C000394"
+   },
+   "flags": [],
+   "date": "2024-04-23",
+   "check_number": null,
+   "description": "Square Inc 240423P2 L23404862680071 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "1115.31",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000392",
+    "C000393",
+    "C000394"
+   ]
+  },
+  {
+   "record_id": "R-0083",
+   "seq": 83,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 53,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/23",
+    "description": "Rockland Harbor Deli ACH Pmt 240423 Inv4309 Harbor & Pine",
+    "amount_in": "3,127.32",
+    "description#2": "Provisions"
+   },
+   "cells": {
+    "date": "C000395",
+    "description": "C000396",
+    "amount_in": "C000397",
+    "description#2": "C000398"
+   },
+   "flags": [],
+   "date": "2024-04-23",
+   "check_number": null,
+   "description": "Rockland Harbor Deli ACH Pmt 240423 Inv4309 Harbor & Pine Provisions",
+   "balance": null,
+   "amount": "3127.32",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000395",
+    "C000396",
+    "C000397",
+    "C000398"
+   ]
+  },
+  {
+   "record_id": "R-0084",
+   "seq": 84,
+   "locator": {
+    "kind": "pdf",
+    "page": 3,
+    "line": 55,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/23",
+    "description": "Online Transfer From Harbor & Pine Savings Ref #Ib0rygZWfQ",
+    "amount_in": "3,000.00",
+    "balance": "39,729.26",
+    "description#2": "Business Market Rate xxxxxx4471"
+   },
+   "cells": {
+    "date": "C000399",
+    "description": "C000400",
+    "amount_in": "C000401",
+    "balance": "C000402",
+    "description#2": "C000403"
+   },
+   "flags": [],
+   "date": "2024-04-23",
+   "check_number": null,
+   "description": "Online Transfer From Harbor & Pine Savings Ref #Ib0rygZWfQ Business Market Rate xxxxxx4471",
+   "balance": "39729.26",
+   "amount": "3000.00",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000399",
+    "C000400",
+    "C000401",
+    "C000402",
+    "C000403"
+   ]
+  },
+  {
+   "record_id": "R-0085",
+   "seq": 85,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 6,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Square Inc 240424P2 L23301362646733 Harbor & Pine Provis",
+    "amount_in": "2,236.55"
+   },
+   "cells": {
+    "date": "C000421",
+    "description": "C000422",
+    "amount_in": "C000423"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Square Inc 240424P2 L23301362646733 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2236.55",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000421",
+    "C000422",
+    "C000423"
+   ]
+  },
+  {
+   "record_id": "R-0086",
+   "seq": 86,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 7,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Seacoast Gourmet Dist ACH Pmt 240424 Inv4139 Harbor & Pine",
+    "amount_in": "2,451.71",
+    "description#2": "Provisions"
+   },
+   "cells": {
+    "date": "C000424",
+    "description": "C000425",
+    "amount_in": "C000426",
+    "description#2": "C000427"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Seacoast Gourmet Dist ACH Pmt 240424 Inv4139 Harbor & Pine Provisions",
+   "balance": null,
+   "amount": "2451.71",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000424",
+    "C000425",
+    "C000426",
+    "C000427"
+   ]
+  },
+  {
+   "record_id": "R-0087",
+   "seq": 87,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 9,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Purchase authorized on 04/23 Penske Truck Leasing Portland ME",
+    "amount_out": "222.73",
+    "description#2": "S462888795210898 Card 2291"
+   },
+   "cells": {
+    "date": "C000428",
+    "description": "C000429",
+    "amount_out": "C000430",
+    "description#2": "C000431"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Purchase authorized on 04/23 Penske Truck Leasing Portland ME S462888795210898 Card 2291",
+   "balance": null,
+   "amount": "-222.73",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000428",
+    "C000429",
+    "C000430",
+    "C000431"
+   ]
+  },
+  {
+   "record_id": "R-0088",
+   "seq": 88,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 11,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Purchase authorized on 04/23 USPS PO 2245210101 Portland ME",
+    "amount_out": "398.94",
+    "description#2": "S314014334185611 Card 2291"
+   },
+   "cells": {
+    "date": "C000432",
+    "description": "C000433",
+    "amount_out": "C000434",
+    "description#2": "C000435"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Purchase authorized on 04/23 USPS PO 2245210101 Portland ME S314014334185611 Card 2291",
+   "balance": null,
+   "amount": "-398.94",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000432",
+    "C000433",
+    "C000434",
+    "C000435"
+   ]
+  },
+  {
+   "record_id": "R-0089",
+   "seq": 89,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 13,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Wire Trans Svc Charge - Sequence: 240424090911 Srf#",
+    "amount_out": "30.00",
+    "description#2": "Gw00000014683900 Trn#240424090911 Rfb# Inv"
+   },
+   "cells": {
+    "date": "C000436",
+    "description": "C000437",
+    "amount_out": "C000438",
+    "description#2": "C000439"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Wire Trans Svc Charge - Sequence: 240424090911 Srf# Gw00000014683900 Trn#240424090911 Rfb# Inv",
+   "balance": null,
+   "amount": "-30.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000436",
+    "C000437",
+    "C000438",
+    "C000439"
+   ]
+  },
+  {
+   "record_id": "R-0090",
+   "seq": 90,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 15,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Purchase authorized on 04/23 Restaurant Depot Portland ME",
+    "amount_out": "14.49",
+    "description#2": "S459924085158322 Card 2291"
+   },
+   "cells": {
+    "date": "C000440",
+    "description": "C000441",
+    "amount_out": "C000442",
+    "description#2": "C000443"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Purchase authorized on 04/23 Restaurant Depot Portland ME S459924085158322 Card 2291",
+   "balance": null,
+   "amount": "-14.49",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000440",
+    "C000441",
+    "C000442",
+    "C000443"
+   ]
+  },
+  {
+   "record_id": "R-0091",
+   "seq": 91,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 17,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Purchase authorized on 04/22 Irving Oil 2316 Westbrook ME",
+    "amount_out": "447.78",
+    "description#2": "S499755024424952 Card 2291"
+   },
+   "cells": {
+    "date": "C000444",
+    "description": "C000445",
+    "amount_out": "C000446",
+    "description#2": "C000447"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Purchase authorized on 04/22 Irving Oil 2316 Westbrook ME S499755024424952 Card 2291",
+   "balance": null,
+   "amount": "-447.78",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000444",
+    "C000445",
+    "C000446",
+    "C000447"
+   ]
+  },
+  {
+   "record_id": "R-0092",
+   "seq": 92,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 19,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Downeast Cucumber",
+    "amount_out": "6,946.09",
+    "description#2": "Growers LLC Srf# Gw00000014683900 Trn#240424090911 Rfb# Inv",
+    "description#3": "88679"
+   },
+   "cells": {
+    "date": "C000448",
+    "description": "C000449",
+    "amount_out": "C000450",
+    "description#2": "C000451",
+    "description#3": "C000452"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "WT Fed#06321 Bank of Casco Bay /Ftr/Bnf=Downeast Cucumber Growers LLC Srf# Gw00000014683900 Trn#240424090911 Rfb# Inv 88679",
+   "balance": null,
+   "amount": "-6946.09",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000448",
+    "C000449",
+    "C000450",
+    "C000451",
+    "C000452"
+   ]
+  },
+  {
+   "record_id": "R-0093",
+   "seq": 93,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 22,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/24",
+    "description": "Purchase authorized on 04/23 Google *Gsuite_Harbo 650-253-0000",
+    "amount_out": "339.35",
+    "balance": "36,018.14",
+    "description#2": "CA S391958690905191 Card 2291"
+   },
+   "cells": {
+    "date": "C000453",
+    "description": "C000454",
+    "amount_out": "C000455",
+    "balance": "C000456",
+    "description#2": "C000457"
+   },
+   "flags": [],
+   "date": "2024-04-24",
+   "check_number": null,
+   "description": "Purchase authorized on 04/23 Google *Gsuite_Harbo 650-253-0000 CA S391958690905191 Card 2291",
+   "balance": "36018.14",
+   "amount": "-339.35",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000453",
+    "C000454",
+    "C000455",
+    "C000456",
+    "C000457"
+   ]
+  },
+  {
+   "record_id": "R-0094",
+   "seq": 94,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 24,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/25",
+    "description": "Square Inc 240425P2 L23812026022525 Harbor & Pine Provis",
+    "amount_in": "1,855.61"
+   },
+   "cells": {
+    "date": "C000458",
+    "description": "C000459",
+    "amount_in": "C000460"
+   },
+   "flags": [],
+   "date": "2024-04-25",
+   "check_number": null,
+   "description": "Square Inc 240425P2 L23812026022525 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "1855.61",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000458",
+    "C000459",
+    "C000460"
+   ]
+  },
+  {
+   "record_id": "R-0095",
+   "seq": 95,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 25,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/25",
+    "description": "Mobile Deposit : Ref Number :418228777236",
+    "amount_in": "742.24"
+   },
+   "cells": {
+    "date": "C000461",
+    "description": "C000462",
+    "amount_in": "C000463"
+   },
+   "flags": [],
+   "date": "2024-04-25",
+   "check_number": null,
+   "description": "Mobile Deposit : Ref Number :418228777236",
+   "balance": null,
+   "amount": "742.24",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000461",
+    "C000462",
+    "C000463"
+   ]
+  },
+  {
+   "record_id": "R-0096",
+   "seq": 96,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 26,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/25",
+    "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240425",
+    "amount_out": "8,704.26",
+    "description#2": "94650001 Harbor & Pine"
+   },
+   "cells": {
+    "date": "C000464",
+    "description": "C000465",
+    "amount_out": "C000466",
+    "description#2": "C000467"
+   },
+   "flags": [],
+   "date": "2024-04-25",
+   "check_number": null,
+   "description": "Business to Business ACH Debit - Cmp Payroll Payroll 240425 94650001 Harbor & Pine",
+   "balance": null,
+   "amount": "-8704.26",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000464",
+    "C000465",
+    "C000466",
+    "C000467"
+   ]
+  },
+  {
+   "record_id": "R-0097",
+   "seq": 97,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 28,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/25",
+    "description": "Purchase authorized on 04/24 Shopify* 218839104 Shopify.Com ON",
+    "amount_out": "603.75",
+    "description#2": "S390785091582849 Card 2291"
+   },
+   "cells": {
+    "date": "C000468",
+    "description": "C000469",
+    "amount_out": "C000470",
+    "description#2": "C000471"
+   },
+   "flags": [],
+   "date": "2024-04-25",
+   "check_number": null,
+   "description": "Purchase authorized on 04/24 Shopify* 218839104 Shopify.Com ON S390785091582849 Card 2291",
+   "balance": null,
+   "amount": "-603.75",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000468",
+    "C000469",
+    "C000470",
+    "C000471"
+   ]
+  },
+  {
+   "record_id": "R-0098",
+   "seq": 98,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 30,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/25",
+    "description": "Purchase authorized on 04/24 Staples 00412 South Portland ME",
+    "amount_out": "413.14",
+    "balance": "28,894.84",
+    "description#2": "S482683333699718 Card 2291"
+   },
+   "cells": {
+    "date": "C000472",
+    "description": "C000473",
+    "amount_out": "C000474",
+    "balance": "C000475",
+    "description#2": "C000476"
+   },
+   "flags": [],
+   "date": "2024-04-25",
+   "check_number": null,
+   "description": "Purchase authorized on 04/24 Staples 00412 South Portland ME S482683333699718 Card 2291",
+   "balance": "28894.84",
+   "amount": "-413.14",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000472",
+    "C000473",
+    "C000474",
+    "C000475",
+    "C000476"
+   ]
+  },
+  {
+   "record_id": "R-0099",
+   "seq": 99,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 32,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/26",
+    "description": "Square Inc 240426P2 L28584275124159 Harbor & Pine Provis",
+    "amount_in": "2,106.90"
+   },
+   "cells": {
+    "date": "C000477",
+    "description": "C000478",
+    "amount_in": "C000479"
+   },
+   "flags": [],
+   "date": "2024-04-26",
+   "check_number": null,
+   "description": "Square Inc 240426P2 L28584275124159 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2106.90",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000477",
+    "C000478",
+    "C000479"
+   ]
+  },
+  {
+   "record_id": "R-0100",
+   "seq": 100,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 33,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/26",
+    "description": "Business to Business ACH Debit - Cmp Payroll Tax 240426",
+    "amount_out": "2,419.59",
+    "description#2": "94650001 Harbor & Pine"
+   },
+   "cells": {
+    "date": "C000480",
+    "description": "C000481",
+    "amount_out": "C000482",
+    "description#2": "C000483"
+   },
+   "flags": [],
+   "date": "2024-04-26",
+   "check_number": null,
+   "description": "Business to Business ACH Debit - Cmp Payroll Tax 240426 94650001 Harbor & Pine",
+   "balance": null,
+   "amount": "-2419.59",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000480",
+    "C000481",
+    "C000482",
+    "C000483"
+   ]
+  },
+  {
+   "record_id": "R-0101",
+   "seq": 101,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 35,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/26",
+    "check_number": "3314",
+    "description": "Check",
+    "amount_out": "1,235.10",
+    "balance": "27,347.05"
+   },
+   "cells": {
+    "date": "C000484",
+    "check_number": "C000485",
+    "description": "C000486",
+    "amount_out": "C000487",
+    "balance": "C000488"
+   },
+   "flags": [],
+   "date": "2024-04-26",
+   "check_number": "3314",
+   "description": "Check",
+   "balance": "27347.05",
+   "amount": "-1235.10",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000484",
+    "C000485",
+    "C000486",
+    "C000487",
+    "C000488"
+   ]
+  },
+  {
+   "record_id": "R-0102",
+   "seq": 102,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 36,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/29",
+    "description": "Square Inc 240429P2 L20570922312723 Harbor & Pine Provis",
+    "amount_in": "3,163.37"
+   },
+   "cells": {
+    "date": "C000489",
+    "description": "C000490",
+    "amount_in": "C000491"
+   },
+   "flags": [],
+   "date": "2024-04-29",
+   "check_number": null,
+   "description": "Square Inc 240429P2 L20570922312723 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "3163.37",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000489",
+    "C000490",
+    "C000491"
+   ]
+  },
+  {
+   "record_id": "R-0103",
+   "seq": 103,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 37,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/29",
+    "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0zsGGRFG",
+    "amount_out": "1,500.00",
+    "description#2": "Business Market Rate xxxxxx4471"
+   },
+   "cells": {
+    "date": "C000492",
+    "description": "C000493",
+    "amount_out": "C000494",
+    "description#2": "C000495"
+   },
+   "flags": [],
+   "date": "2024-04-29",
+   "check_number": null,
+   "description": "Online Transfer to Harbor & Pine Savings Ref #Ib0zsGGRFG Business Market Rate xxxxxx4471",
+   "balance": null,
+   "amount": "-1500.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000492",
+    "C000493",
+    "C000494",
+    "C000495"
+   ]
+  },
+  {
+   "record_id": "R-0104",
+   "seq": 104,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 39,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/29",
+    "description": "Purchase authorized on 04/26 Hannaford #8231 Portland ME",
+    "amount_out": "270.68",
+    "description#2": "S457689603260529 Card 2291"
+   },
+   "cells": {
+    "date": "C000496",
+    "description": "C000497",
+    "amount_out": "C000498",
+    "description#2": "C000499"
+   },
+   "flags": [],
+   "date": "2024-04-29",
+   "check_number": null,
+   "description": "Purchase authorized on 04/26 Hannaford #8231 Portland ME S457689603260529 Card 2291",
+   "balance": null,
+   "amount": "-270.68",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000496",
+    "C000497",
+    "C000498",
+    "C000499"
+   ]
+  },
+  {
+   "record_id": "R-0105",
+   "seq": 105,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 41,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/29",
+    "check_number": "3316",
+    "description": "Check",
+    "amount_out": "3,228.70",
+    "balance": "25,511.04"
+   },
+   "cells": {
+    "date": "C000500",
+    "check_number": "C000501",
+    "description": "C000502",
+    "amount_out": "C000503",
+    "balance": "C000504"
+   },
+   "flags": [],
+   "date": "2024-04-29",
+   "check_number": "3316",
+   "description": "Check",
+   "balance": "25511.04",
+   "amount": "-3228.70",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000500",
+    "C000501",
+    "C000502",
+    "C000503",
+    "C000504"
+   ]
+  },
+  {
+   "record_id": "R-0106",
+   "seq": 106,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 42,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/30",
+    "description": "Square Inc 240430P2 L20337818514846 Harbor & Pine Provis",
+    "amount_in": "2,074.16"
+   },
+   "cells": {
+    "date": "C000505",
+    "description": "C000506",
+    "amount_in": "C000507"
+   },
+   "flags": [],
+   "date": "2024-04-30",
+   "check_number": null,
+   "description": "Square Inc 240430P2 L20337818514846 Harbor & Pine Provis",
+   "balance": null,
+   "amount": "2074.16",
+   "group": "deposits_credits",
+   "inventory_ids": [
+    "C000505",
+    "C000506",
+    "C000507"
+   ]
+  },
+  {
+   "record_id": "R-0107",
+   "seq": 107,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 43,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/30",
+    "description": "Purchase authorized on 04/29 Pemaquid Farms Produ Bristol ME",
+    "amount_out": "167.77",
+    "description#2": "S341018359475806 Card 2291"
+   },
+   "cells": {
+    "date": "C000508",
+    "description": "C000509",
+    "amount_out": "C000510",
+    "description#2": "C000511"
+   },
+   "flags": [],
+   "date": "2024-04-30",
+   "check_number": null,
+   "description": "Purchase authorized on 04/29 Pemaquid Farms Produ Bristol ME S341018359475806 Card 2291",
+   "balance": null,
+   "amount": "-167.77",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000508",
+    "C000509",
+    "C000510",
+    "C000511"
+   ]
+  },
+  {
+   "record_id": "R-0108",
+   "seq": 108,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 45,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/30",
+    "description": "Purchase authorized on 04/29 Irving Oil 2316 Westbrook ME",
+    "amount_out": "452.94",
+    "description#2": "S345133484950835 Card 2291"
+   },
+   "cells": {
+    "date": "C000512",
+    "description": "C000513",
+    "amount_out": "C000514",
+    "description#2": "C000515"
+   },
+   "flags": [],
+   "date": "2024-04-30",
+   "check_number": null,
+   "description": "Purchase authorized on 04/29 Irving Oil 2316 Westbrook ME S345133484950835 Card 2291",
+   "balance": null,
+   "amount": "-452.94",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000512",
+    "C000513",
+    "C000514",
+    "C000515"
+   ]
+  },
+  {
+   "record_id": "R-0109",
+   "seq": 109,
+   "locator": {
+    "kind": "pdf",
+    "page": 4,
+    "line": 47,
+    "field": 1
+   },
+   "printed": {
+    "date": "4/30",
+    "description": "Monthly Service Fee",
+    "amount_out": "14.00",
+    "balance": "26,950.49"
+   },
+   "cells": {
+    "date": "C000516",
+    "description": "C000517",
+    "amount_out": "C000518",
+    "balance": "C000519"
+   },
+   "flags": [],
+   "date": "2024-04-30",
+   "check_number": null,
+   "description": "Monthly Service Fee",
+   "balance": "26950.49",
+   "amount": "-14.00",
+   "group": "withdrawals_debits",
+   "inventory_ids": [
+    "C000516",
+    "C000517",
+    "C000518",
+    "C000519"
+   ]
+  }
+ ],
+ "controls": {
+  "opening_balance": "23157.42",
+  "closing_balance": "26950.49",
+  "daily_balances": [
+   {
+    "date": "2024-04-01",
+    "balance": "27426.58"
+   },
+   {
+    "date": "2024-04-02",
+    "balance": "24405.74"
+   },
+   {
+    "date": "2024-04-03",
+    "balance": "23108.52"
+   },
+   {
+    "date": "2024-04-04",
+    "balance": "25099.62"
+   },
+   {
+    "date": "2024-04-05",
+    "balance": "19281.66"
+   },
+   {
+    "date": "2024-04-08",
+    "balance": "22817.39"
+   },
+   {
+    "date": "2024-04-09",
+    "balance": "14678.25"
+   },
+   {
+    "date": "2024-04-10",
+    "balance": "17223.97"
+   },
+   {
+    "date": "2024-04-11",
+    "balance": "8189.70"
+   },
+   {
+    "date": "2024-04-12",
+    "balance": "4606.61"
+   },
+   {
+    "date": "2024-04-15",
+    "balance": "8824.39"
+   },
+   {
+    "date": "2024-04-16",
+    "balance": "25099.67"
+   },
+   {
+    "date": "2024-04-17",
+    "balance": "26061.43"
+   },
+   {
+    "date": "2024-04-18",
+    "balance": "28869.91"
+   },
+   {
+    "date": "2024-04-19",
+    "balance": "32305.67"
+   },
+   {
+    "date": "2024-04-22",
+    "balance": "32486.63"
+   },
+   {
+    "date": "2024-04-23",
+    "balance": "39729.26"
+   },
+   {
+    "date": "2024-04-24",
+    "balance": "36018.14"
+   },
+   {
+    "date": "2024-04-25",
+    "balance": "28894.84"
+   },
+   {
+    "date": "2024-04-26",
+    "balance": "27347.05"
+   },
+   {
+    "date": "2024-04-29",
+    "balance": "25511.04"
+   },
+   {
+    "date": "2024-04-30",
+    "balance": "26950.49"
+   }
+  ],
+  "group_totals": {
+   "deposits_credits": "92935.50",
+   "withdrawals_debits": "-89142.43"
+  },
+  "_cells": {
+   "opening_balance": "C000018",
+   "closing_balance": "C000028",
+   "daily_balances.0": "C000063",
+   "daily_balances.1": "C000076",
+   "daily_balances.2": "C000092",
+   "daily_balances.3": "C000114",
+   "daily_balances.4": "C000155",
+   "daily_balances.5": "C000165",
+   "daily_balances.6": "C000209",
+   "daily_balances.7": "C000236",
+   "daily_balances.8": "C000248",
+   "daily_balances.9": "C000285",
+   "daily_balances.10": "C000305",
+   "daily_balances.11": "C000321",
+   "daily_balances.12": "C000329",
+   "daily_balances.13": "C000352",
+   "daily_balances.14": "C000375",
+   "daily_balances.15": "C000390",
+   "daily_balances.16": "C000402",
+   "daily_balances.17": "C000456",
+   "daily_balances.18": "C000475",
+   "daily_balances.19": "C000488",
+   "daily_balances.20": "C000504",
+   "daily_balances.21": "C000519",
+   "deposits_credits": "C000529",
+   "withdrawals_debits": "C000530"
+  }
+ },
+ "coverage": {
+  "tables_found": 1,
+  "tables_assigned": 1,
+  "money_tokens": 155,
+  "money_tokens_assigned": 155,
+  "skipped": [
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 8,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 9,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 12,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 15,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 17,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 18,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 19,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 20,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 1,
+     "line": 53,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 2,
+     "line": 56,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 3,
+     "line": 57,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 4,
+     "line": 48,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 1,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 2,
+     "field": 1
+    },
+    "reason": "informational_table"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 3,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 4,
+     "field": 1
+    },
+    "reason": "header"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 5,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 6,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 7,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 8,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 9,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 10,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 11,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 12,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 13,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 14,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 15,
+     "field": 1
+    },
+    "reason": "title"
+   },
+   {
+    "locator": {
+     "kind": "pdf",
+     "page": 5,
+     "line": 16,
+     "field": 1
+    },
+    "reason": "title"
+   }
+  ]
+ },
+ "flags": []
+}

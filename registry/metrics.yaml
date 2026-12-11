@@ -1,0 +1,2751 @@
+# The metric registry (04-PIPELINE.md §10.2). Approved by the owner on 2026-11-14 as it stood that day
+# (build/reports/owner-questions-step8-2026-11-14.md, Q1; C7 #31, §9.2 item 101). A later change needs a new approval.
+# Every name must match what is summed (CLAUDE.md N13, R-038). Formulas use the grammar of 04 §10.2a
+# plus the extensions listed in packages/py/pg/compute/CONTRACT.md §3 (each one is a pack gap to confirm).
+status: approved
+version: "0.1"
+approved_by: owner
+approved_at: "2026-11-14"
+
+# Field defaults: scale money 6, ratio/pct/per_unit 10, count 0; rounding ROUND_HALF_EVEN; tax_basis not_applicable.
+metrics:
+  # ---------------- bank: cash in and out ----------------
+  - id: money_in
+    display_name: "Money in (bank)"
+    definition: "Every bank receipt in the period, all accounts, own-account transfers left out."
+    includes: "customer receipts, loans drawn, related-party money, government receipts, tax refunds, side sales"
+    excludes: "transfers between the client's own accounts"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = in and category != own_transfer_in)"
+
+  - id: money_out
+    display_name: "Money out (bank)"
+    definition: "Every bank payment in the period, own-account transfers left out."
+    includes: "operating payments, interest, loan repayments, related-party payments, owner drawings"
+    excludes: "transfers between the client's own accounts"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category != own_transfer_out)"
+
+  - id: bank_in_total
+    display_name: "All bank receipts, including own transfers"
+    definition: "Every bank receipt line in the period, own-account transfers included. Used only by the sources = uses check."
+    includes: "every credit on the statement"
+    excludes: "nothing"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in)"
+
+  - id: bank_out_total
+    display_name: "All bank payments, including own transfers"
+    definition: "Every bank payment line in the period, own-account transfers included. Used only by the sources = uses check."
+    includes: "every debit on the statement"
+    excludes: "nothing"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = out)"
+
+  - id: opening_cash
+    display_name: "Opening bank balance"
+    definition: "The bank balance just before the first day of the period, from the proved statement."
+    includes: "every bank account in the job, added together (owner decision C, 2026-10-20); one account when the job has one"
+    excludes: "savings and loan accounts with no statement in the job"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "opening_balance(records where doc_type = bank)"
+
+  - id: closing_cash
+    display_name: "Closing bank balance"
+    definition: "The bank balance at the end of the period, from the proved statement."
+    includes: "every bank account in the job, added together (owner decision C, 2026-10-20); one account when the job has one"
+    excludes: "savings and loan accounts with no statement in the job"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "closing_balance(records where doc_type = bank)"
+
+  - id: customer_receipts_total
+    display_name: "Receipts labelled as from customers"
+    definition: "Bank receipts labelled customer receipts, matched to an invoice or not."
+    includes: "every receipt labelled customer receipts"
+    excludes: "government money, tax refunds, side sales, related-party and financing money"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = customer_receipts)"
+
+  - id: customer_collections
+    display_name: "Customer collections (matched to invoices)"
+    definition: "Receipts from customers that are matched to sales invoices by the matching rule (04 §10.2b)."
+    includes: "receipts matched exactly, within the 0.5% tolerance, or as part payments"
+    excludes: "government money, tax refunds, side sales, related-party and financing money, unmatched receipts such as advances"
+    sources_required: [bank_statement, sales_register]
+    if_missing: "Needs both the bank statement and the sales register for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and matched = invoice)"
+
+  - id: collections_matched_share
+    display_name: "Share of customer receipts matched to invoices"
+    definition: "Customer collections divided by all receipts labelled customer receipts (X-09)."
+    includes: "value, not count"
+    excludes: "receipts not labelled customer receipts"
+    sources_required: []
+    if_missing: "No customer receipts in this period."
+    polarity: up_good
+    type: ratio
+    base: customer_receipts_total
+    display: pct
+    formula: "ratio(metric(customer_collections), metric(customer_receipts_total))"
+
+  - id: financing_in
+    display_name: "Loans and financing in"
+    definition: "Bank receipts labelled loans and financing in (drawdowns)."
+    includes: "loan and credit-line drawdowns"
+    excludes: "interest, related-party money"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = financing_in)"
+
+  - id: financing_out
+    display_name: "Loan principal repaid"
+    definition: "Bank payments labelled loan principal repaid. Interest is separate."
+    includes: "principal repayments"
+    excludes: "interest"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = out and category = loan_principal_repaid)"
+
+  - id: net_borrowing_flow
+    display_name: "Drawn minus repaid in the period"
+    definition: "Loans drawn minus loan principal repaid in the period. This is NOT the debt outstanding."
+    includes: "drawdowns, principal repayments"
+    excludes: "interest; the balance owed (see debt outstanding)"
+    sources_required: []
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad          # up = debt grew = bad (R-096)
+    type: money
+    display: money_short
+    formula: "metric(financing_in) - metric(financing_out)"
+
+  - id: debt_outstanding
+    display_name: "Debt outstanding (per lender statement)"
+    definition: "The balance owed at period end, read only from a lender statement or a loan ledger that ties to one."
+    includes: "every facility with a lender statement"
+    excludes: "anything worked out from drawn minus repaid"
+    sources_required: [lender_statement]
+    if_missing: "Needs the lender's statement. Until then see 'Drawn minus repaid in the period' and the interest-implied range (X-06)."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "balance_owed()"   # contract v26 (part B2): a linked loan ledger that ties stands in
+
+  - id: interest_cost
+    display_name: "Interest paid (cash)"
+    definition: "Bank payments labelled interest paid."
+    includes: "loan and credit-line interest"
+    excludes: "bank charges, principal"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category = interest_paid)"
+
+  - id: related_party_in
+    display_name: "Money from the related party"
+    definition: "Bank receipts labelled related party in (names from the client's fact file)."
+    includes: "transfers from the related party"
+    excludes: "every receipt not labelled related party in"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = in and category = related_party_in)"
+
+  - id: related_party_out
+    display_name: "Money to the related party"
+    definition: "Bank payments labelled related party out."
+    includes: "transfers to the related party"
+    excludes: "every payment not labelled related party out"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category = related_party_out)"
+
+  - id: related_party_net
+    display_name: "Net money from the related party"
+    definition: "Money from the related party minus money to it."
+    includes: "money from and to the related party"
+    excludes: "every line not labelled related party in or out"
+    sources_required: []
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "metric(related_party_in) - metric(related_party_out)"
+
+  - id: government_receipts
+    display_name: "Government receipts"
+    definition: "Bank receipts labelled government receipts (subsidy, incentive, grant)."
+    includes: "grants, subsidies, export incentives"
+    excludes: "tax refunds"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = in and category = government_receipts)"
+
+  - id: tax_refunds
+    display_name: "Tax refunds"
+    definition: "Bank receipts labelled tax refunds."
+    includes: "income tax, sales tax and GST refunds"
+    excludes: "every receipt not labelled tax refunds"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = in and category = tax_refunds)"
+
+  - id: side_sales
+    display_name: "Side sales"
+    definition: "Bank receipts labelled side sales (non-core sales the owner did not confirm as trade)."
+    includes: "scrap and other non-core sales"
+    excludes: "sales the owner confirmed as trade (they are customer receipts)"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = in and category = side_sales)"
+
+  - id: trade_type_receipts
+    display_name: "All non-financing, non-related-party receipts"
+    definition: "Money in minus financing in minus related-party money in. NOT customer collections."
+    includes: "customer receipts, government receipts, tax refunds, side sales, other income"
+    excludes: "financing, related-party money, own transfers"
+    sources_required: []
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "metric(money_in) - metric(financing_in) - metric(related_party_in)"
+
+  - id: operating_spend
+    display_name: "Operating spend (cash)"
+    definition: "Bank payments for running the business: every category flagged operating in labels.yaml."
+    includes: "materials, packing, freight, wages, salaries, power, repairs, rent, fees, insurance, bank charges, taxes paid"
+    excludes: "interest (separate), loan principal, related-party payments, owner drawings, capital spend, own transfers"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and label_flag:operating = yes)"
+
+  - id: raw_material_spend
+    display_name: "Raw-material purchases (cash)"
+    definition: "Bank payments labelled raw material."
+    includes: "raw material and stock purchases"
+    excludes: "packing, freight"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category = raw_material)"
+
+  - id: variable_spend
+    display_name: "Variable costs paid (cash)"
+    definition: "Bank payments in every category flagged variable in labels.yaml."
+    includes: "raw material, packing, freight, labour and wages, power and fuel"
+    excludes: "fixed costs"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and label_flag:variable = yes)"
+
+  # ---------------- sales register ----------------
+  - id: revenue_invoiced
+    display_name: "Sales invoiced"
+    definition: "Sum of invoice values in the sales register, minus credit notes (never the sheet's printed total)."
+    includes: "every invoice dated in the period"
+    excludes: "sales tax collected"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_good
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: "sum(records where doc_type = sales and direction = in) - sum(records where doc_type = sales and direction = out)"
+
+  - id: invoice_count
+    display_name: "Invoices"
+    definition: "Distinct invoice numbers in the sales register; credit notes not counted."
+    includes: "each distinct invoice number in the sales register"
+    excludes: "credit notes"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count_distinct(invoice_no)(records where doc_type = sales and direction = in)"
+
+  - id: units_sold
+    display_name: "Units sold (from invoices)"
+    definition: "Sum of the quantities printed on invoice lines; never an assumed conversion (R-040)."
+    includes: "invoice line quantities"
+    excludes: "credit notes"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_good
+    type: count
+    display: count
+    formula: "sum_of(units)(records where doc_type = sales and direction = in)"
+
+  - id: revenue_per_unit
+    display_name: "Sales per unit"
+    definition: "Sales invoiced divided by units sold."
+    includes: "sales invoiced and units sold for the same period"
+    excludes: "what sales invoiced and units sold each leave out"
+    sources_required: []
+    if_missing: "Needs units on the invoices."
+    polarity: up_good
+    type: per_unit
+    base: units_sold
+    display: money_full
+    formula: "ratio(metric(revenue_invoiced), metric(units_sold))"
+
+  - id: cost_per_unit
+    display_name: "Cost per piece (all spending)"
+    definition: "All spending on running the business divided by pieces shipped."
+    includes: "operating spend and units sold for the same period"
+    excludes: "what operating spend and units sold each leave out; costs are not split by order"
+    sources_required: []
+    if_missing: "Needs units on the invoices and a bank statement."
+    polarity: up_bad
+    type: per_unit
+    base: units_sold
+    display: money_full
+    formula: "ratio(metric(operating_spend), metric(units_sold))"
+    source: "owner 2026-12-03 (build/registry-drafts/key-numbers-proposed-2026-12-03.yaml; the hold of 2026-11-24 lifted with the wider meaning)"
+
+  - id: top_customer_share
+    display_name: "Largest customer's share of sales"
+    definition: "Sales invoiced to the largest customer, after its credit notes, divided by all sales invoiced after credit notes."
+    includes: "credit notes, netted in both parts (owner decision 8, 2026-10-15)"
+    excludes: "invoices taken out of sales by an exclusion fact"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_bad
+    type: ratio
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(top_net_sum(1, party_key)(records where doc_type = sales), metric(revenue_invoiced))"
+
+  # ---------------- purchase register (decision 17 stage 2; owner approval of 2026-10-23, P1-P3) ----------------
+  - id: purchases_billed
+    display_name: "Purchases billed"
+    definition: "Sum of bill values in the purchase register, minus debit and credit notes (never the sheet's printed total)."
+    includes: "every bill dated in the period"
+    excludes: "tax on the bills"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period."
+    polarity: neutral
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: "sum(records where doc_type = purchase and direction = in) - sum(records where doc_type = purchase and direction = out)"
+
+  - id: purchase_bill_count
+    display_name: "Purchase bills"
+    definition: "Number of bills in the purchase register (debit and credit notes not counted)."
+    includes: "every bill dated in the period"
+    excludes: "debit and credit notes"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count(records where doc_type = purchase and direction = in)"
+
+  - id: supplier_share
+    display_name: "Largest supplier's share of purchases"
+    definition: "Purchases billed by the largest supplier, after its notes, divided by all purchases billed after notes."
+    includes: "debit and credit notes, netted in both parts (as owner decision 8 does for customers)"
+    excludes: "purchases from every other supplier in the top part"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period."
+    polarity: up_bad
+    type: ratio
+    base: purchases_billed
+    display: pct
+    formula: "ratio(top_net_sum(1, party_key)(records where doc_type = purchase), metric(purchases_billed))"
+
+  - id: top3_customer_share
+    display_name: "Three largest customers' share of sales"
+    definition: "Sales invoiced to the three largest customers, after their credit notes, divided by all sales invoiced after credit notes."
+    includes: "credit notes, netted in both parts (owner decision 8, 2026-10-15)"
+    excludes: "invoices taken out of sales by an exclusion fact"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_bad
+    type: ratio
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(top_net_sum(3, party_key)(records where doc_type = sales), metric(revenue_invoiced))"
+
+  # ---------------- the margin ladder ----------------
+  - id: contribution
+    display_name: "Contribution (sales minus variable costs)"
+    definition: "Sales invoiced minus variable costs paid."
+    includes: "sales invoiced and variable spend for the same period"
+    excludes: "what sales invoiced and variable spend each leave out"
+    sources_required: []
+    if_missing: "Not measurable when sales invoiced or variable spend is not measurable for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(revenue_invoiced) - metric(variable_spend)"
+
+  - id: contribution_pct
+    display_name: "Contribution as a share of sales"
+    definition: "Contribution divided by sales invoiced."
+    includes: "contribution and sales invoiced for the same period"
+    excludes: "what contribution and sales invoiced each leave out"
+    sources_required: []
+    if_missing: "Not measurable when contribution or sales invoiced is not measurable for this period."
+    polarity: up_good
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(contribution), metric(revenue_invoiced))"
+
+  - id: operating_margin
+    display_name: "Margin before interest"
+    definition: "Sales invoiced minus operating spend."
+    includes: "sales invoiced and operating spend for the same period"
+    excludes: "interest, loan principal"
+    sources_required: []
+    if_missing: "Not measurable when sales invoiced or operating spend is not measurable for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(revenue_invoiced) - metric(operating_spend)"
+
+  - id: margin_before_interest_pct
+    display_name: "Margin before interest, as a share of sales"
+    definition: "Margin before interest divided by sales invoiced."
+    includes: "margin before interest and sales invoiced for the same period"
+    excludes: "what margin before interest and sales invoiced each leave out"
+    sources_required: []
+    if_missing: "Not measurable when margin before interest or sales invoiced is not measurable for this period."
+    polarity: up_good
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(operating_margin), metric(revenue_invoiced))"
+
+  - id: pc_interest
+    display_name: "Packing-credit interest"
+    definition: "04 §10.2: interest paid to the packing-credit lender, a part of interest paid; the lender is the party of a ledger a person classed packing-credit loan (owner, 2026-10-24; contract v20)."
+    includes: "bank lines labelled interest paid to the packing-credit lender"
+    excludes: "the ledger's own interest rows (they repeat the bank payment), other lenders' interest"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = out and category = interest_paid and facility_type = packing_credit)"
+
+  - id: cash_available
+    display_name: "Cash available, including unused loan limits"
+    definition: "04 §10.2: closing bank balance + the unused limits (sanctioned limit − the balance a lender statement shows on the limit's date) of the facility facts dated in the period; a facility with no covering lender statement adds nothing (owner, 2026-10-24; contract v21)."
+    includes: "closing cash; unused limits proved by a lender statement"
+    excludes: "limits with no lender statement on their date, limits in another currency"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(closing_cash) + unused_limits()"
+
+  - id: fixed_monthly
+    display_name: "Fixed costs per month"
+    definition: "04 §10.2: the average month of recurring payments over the six months up to the period's end (same payee, each month within 5% of its median, at least 5 of 6 months); never loan payments (owner, 2026-10-24; contract v22)."
+    includes: "recurring payments: salaries, rent and others found in the bank lines"
+    excludes: "loan principal, interest, drawdowns, own transfers, payments to a lender with a repayment schedule"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "fixed_monthly()"
+
+  - id: material_value
+    display_name: "Spent on the main raw material"
+    definition: "Σ line value of the main raw material's purchase lines (named by a person: suppliers, unit, optional line text), debit notes left out (owner, 2026-10-24; contract v25)."
+    includes: "purchase-bill lines of the named suppliers in the named unit"
+    excludes: "debit notes, other units, other suppliers"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period, or no main raw material is named."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "material_value()"
+
+  - id: material_quantity
+    display_name: "Main raw material bought"
+    definition: "Σ line quantity of the main raw material's purchase lines, in its unit only (owner, 2026-10-24; contract v25)."
+    includes: "purchase-bill lines of the named suppliers in the named unit"
+    excludes: "debit notes, other units, other suppliers"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period, or no main raw material is named."
+    polarity: up_good
+    type: quantity
+    display: count
+    formula: "material_quantity()"
+
+  - id: units_shipped_one_unit
+    display_name: "Units shipped (one unit only)"
+    definition: "Σ sales-line quantity, only when every sales line in the period prints one and the same unit; nothing converted (owner, 2026-10-26; contract v25)."
+    includes: "sales-invoice line quantities"
+    excludes: "credit notes; periods whose sales lines print more than one unit"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_good
+    type: quantity
+    display: count
+    formula: "shipped_units()"
+
+  - id: material_rate_per_unit
+    display_name: "Price paid per unit of the main raw material"
+    definition: "04 §10.2: spent on the main raw material ÷ the quantity bought, in its unit only (owner, 2026-10-24; contract v25)."
+    includes: "the main raw material's purchase lines"
+    excludes: "debit notes, other units, other suppliers"
+    sources_required: [purchase_register]
+    if_missing: "No purchase register covers this period, or no main raw material is named."
+    polarity: up_bad
+    type: per_unit
+    base: material_quantity
+    display: money_full
+    formula: "ratio(metric(material_value), metric(material_quantity))"
+
+  - id: material_in_per_unit_out
+    display_name: "Raw material bought per unit shipped"
+    definition: "04 §10.2: the main raw material bought ÷ units shipped, only when every sales line in the period prints one unit; nothing converted (owner, 2026-10-26; contract v25)."
+    includes: "the main raw material's purchase quantity; sales-line quantities"
+    excludes: "periods whose sales lines print more than one unit"
+    sources_required: [purchase_register, sales_register]
+    if_missing: "No purchase or sales register covers this period, or no main raw material is named."
+    polarity: up_bad
+    type: ratio
+    base: units_shipped_one_unit
+    display: ratio
+    formula: "ratio(metric(material_quantity), metric(units_shipped_one_unit))"
+
+  - id: breakeven_margin_pct
+    display_name: "Margin needed to break even, as a share of sales"
+    definition: "04 §10.2: (fixed operating costs + interest paid) ÷ sales invoiced; fixed operating costs = operating spend minus the categories flagged variable (owner, 2026-10-24)."
+    includes: "operating spend that is not flagged variable, and interest paid"
+    excludes: "variable categories (raw material, packing, freight, labour, power), loan principal"
+    sources_required: []
+    if_missing: "Not measurable when operating spend, variable spend, interest paid or sales invoiced is not measurable for this period."
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(operating_spend) - metric(variable_spend) + metric(interest_cost), metric(revenue_invoiced))"
+
+  - id: pl_after_interest
+    display_name: "Result after interest (invoiced basis)"
+    definition: "Margin before interest minus interest paid."
+    includes: "margin before interest and interest paid for the same period"
+    excludes: "loan principal"
+    sources_required: []
+    if_missing: "Not measurable when margin before interest or interest paid is not measurable for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(operating_margin) - metric(interest_cost)"
+
+  - id: margin_after_interest_pct
+    display_name: "Result after interest, as a share of sales"
+    definition: "Result after interest divided by sales invoiced."
+    includes: "result after interest and sales invoiced for the same period"
+    excludes: "what result after interest and sales invoiced each leave out"
+    sources_required: []
+    if_missing: "Not measurable when result after interest or sales invoiced is not measurable for this period."
+    polarity: up_good
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(pl_after_interest), metric(revenue_invoiced))"
+
+  - id: after_interest_cash
+    display_name: "After-interest result (cash received, matched receipts only)"
+    definition: "Customer collections minus operating spend minus interest paid. The headline (D-62)."
+    includes: "only receipts matched to invoices"
+    excludes: "government money, tax refunds, side sales, related-party and financing money, loan principal, capital spend"
+    sources_required: []
+    if_missing: "Not measurable when customer collections, operating spend or interest paid is not measurable for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(customer_collections) - metric(operating_spend) - metric(interest_cost)"
+
+  - id: after_interest_invoiced
+    display_name: "After-interest result (invoiced basis)"
+    definition: "Sales invoiced minus operating spend minus interest paid. The second figure (D-62)."
+    includes: "sales invoiced, operating spend and interest paid for the same period"
+    excludes: "loan principal, capital spend"
+    sources_required: []
+    if_missing: "Not measurable when sales invoiced, operating spend or interest paid is not measurable for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(revenue_invoiced) - metric(operating_spend) - metric(interest_cost)"
+
+  - id: duplicate_payment_amount
+    display_name: "Money possibly paid twice"
+    definition: "11 §3.6 spec D-1: an outgoing bank payment with the same payee and the same amount as an earlier one at most 7 days before it is a possible repeat; their amounts are summed, in the period of the repeat. One rule under 04's and 11's ids (owner, 2026-10-23)."
+    includes: "outgoing bank payments"
+    excludes: "own-account transfers, taxes, salaries, loan principal"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "repeat_sum(7)(records where doc_type in [bank, card] and direction = out and not category in [own_transfer_out, taxes_paid, salaries, loan_principal_repaid, sales_tax_paid, income_tax_paid, payroll_tax])"
+
+  - id: duplicate_payment_count
+    display_name: "Payments possibly made twice"
+    definition: "11 §3.6 spec D-1: an outgoing bank payment with the same payee and the same amount as an earlier one at most 7 days before it is a possible repeat; they are counted, in the period of the repeat. One rule under 04's and 11's ids (owner, 2026-10-23)."
+    includes: "outgoing bank payments"
+    excludes: "own-account transfers, taxes, salaries, loan principal"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: count
+    display: count
+    formula: "repeat_count(7)(records where doc_type in [bank, card] and direction = out and not category in [own_transfer_out, taxes_paid, salaries, loan_principal_repaid, sales_tax_paid, income_tax_paid, payroll_tax])"
+
+  - id: possible_duplicate_payments_amount
+    display_name: "Money possibly paid twice"
+    definition: "11 §3.6 spec D-1: an outgoing bank payment with the same payee and the same amount as an earlier one at most 7 days before it is a possible repeat; their amounts are summed, in the period of the repeat. One rule under 04's and 11's ids (owner, 2026-10-23)."
+    includes: "outgoing bank payments"
+    excludes: "own-account transfers, taxes, salaries, loan principal"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "repeat_sum(7)(records where doc_type in [bank, card] and direction = out and not category in [own_transfer_out, taxes_paid, salaries, loan_principal_repaid, sales_tax_paid, income_tax_paid, payroll_tax])"
+
+  - id: possible_duplicate_payments_count
+    display_name: "Payments possibly made twice"
+    definition: "11 §3.6 spec D-1: an outgoing bank payment with the same payee and the same amount as an earlier one at most 7 days before it is a possible repeat; they are counted, in the period of the repeat. One rule under 04's and 11's ids (owner, 2026-10-23)."
+    includes: "outgoing bank payments"
+    excludes: "own-account transfers, taxes, salaries, loan principal"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: count
+    display: count
+    formula: "repeat_count(7)(records where doc_type in [bank, card] and direction = out and not category in [own_transfer_out, taxes_paid, salaries, loan_principal_repaid, sales_tax_paid, income_tax_paid, payroll_tax])"
+
+  - id: owner_formula_result
+    display_name: "Owner's own P/L"
+    definition: "The client's own P/L formula from the fact file (04 §8: metric ids joined by + and −), computed by code beside the standard margin ladder (R-103)."
+    includes: "the metrics the owner's formula names"
+    excludes: "anything the formula does not name"
+    sources_required: []
+    if_missing: "There is no single owner's P/L formula in the fact file for this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "owner_formula()"
+
+  - id: days_receivable
+    display_name: "Days to get paid"
+    definition: "Average days from invoice date to matched receipt (04 §12), weighted by the amount each payment settled on each invoice."
+    includes: "every receipt in the period matched to invoices: code's matches, a person's choices and matches accepted in sub-step 8a"
+    excludes: "receipts not matched to an invoice"
+    sources_required: [bank_statement, sales_register]
+    if_missing: "No receipt in this period is matched to an invoice."
+    polarity: up_bad
+    type: days
+    display: days
+    formula: "days_to_pay(records where doc_type = bank and matched = invoice)"
+
+  - id: three_year_result
+    display_name: "Combined result"
+    definition: "The sum of each fiscal year's P/L after interest (04 §12), over the fiscal years the files are proven to cover in full."
+    includes: "every fiscal year proven complete by the recorded covered period of its files"
+    excludes: "a partial year (excluded and named in the figure's coverage note)"
+    sources_required: []
+    if_missing: "No fiscal year is proven to be fully covered by these files, so there is no combined result of full years."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum_full_years(metric(pl_after_interest))"
+
+  - id: interest_cover
+    display_name: "Interest cover"
+    definition: "Margin before interest divided by interest paid (04 §12: operating_margin ÷ interest_cost)."
+    includes: "every period with interest paid"
+    excludes: "periods with no interest paid (no cover to show)"
+    sources_required: []
+    if_missing: "No interest was paid in this period, so there is no interest cover to show."
+    if_negative: "The business did not cover its interest: its margin before interest was negative."
+    polarity: up_good
+    type: ratio
+    base: interest_cost
+    display: ratio
+    formula: "cover_ratio(metric(operating_margin), metric(interest_cost))"
+
+  - id: rm_pct_of_sales
+    display_name: "Raw material as a share of sales"
+    definition: "Raw-material purchases divided by sales invoiced."
+    includes: "raw-material purchases and sales invoiced for the same period"
+    excludes: "what raw-material purchases and sales invoiced each leave out"
+    sources_required: []
+    if_missing: "Not measurable when raw-material purchases or sales invoiced is not measurable for this period."
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(raw_material_spend), metric(revenue_invoiced))"
+
+  # ---------------- trial balance (owner decisions A1-A3, 2026-10-16; CONTRACT.md v5) ----------------
+  # A trial-balance line counts in a period when its confirmed "as at" date lies in it; classes come only from a
+  # person (A1). Used by X-11 (register revenue vs the books) and the trial balance's bank tie.
+  - id: tb_revenue
+    display_name: "Revenue in the trial balance"
+    definition: "Credit balances of the trial-balance accounts a person classed as revenue, minus their debit balances, in the trial balance dated in the period."
+    includes: "every account classed as revenue"
+    excludes: "accounts left unclassified; trial balances no one dated"
+    sources_required: [trial_balance]
+    if_missing: "No dated trial balance covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = tb and account_class = revenue and direction = in) - sum(records where doc_type = tb and account_class = revenue and direction = out)"
+
+  - id: tb_bank_balance
+    display_name: "Bank balance in the trial balance"
+    definition: "Debit balances of the trial-balance accounts a person classed as bank, minus their credit balances, in the trial balance dated in the period."
+    includes: "every account classed as bank"
+    excludes: "accounts left unclassified; trial balances no one dated"
+    sources_required: [trial_balance]
+    if_missing: "No dated trial balance covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = tb and account_class = bank and direction = out) - sum(records where doc_type = tb and account_class = bank and direction = in)"
+
+  - id: tb_revenue_lines
+    display_name: "Trial-balance lines classed as revenue"
+    definition: "Number of lines, in the trial balance dated in the period, whose account a person classed as revenue."
+    includes: "lines of a dated trial balance whose account is classed revenue"
+    excludes: "lines of other classes; trial balances no one dated"
+    sources_required: [trial_balance]
+    if_missing: "No dated trial balance covers this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count(records where doc_type = tb and account_class = revenue)"
+
+  - id: tb_bank_lines
+    display_name: "Trial-balance lines classed as bank"
+    definition: "Number of lines, in the trial balance dated in the period, whose account a person classed as bank."
+    includes: "lines of a dated trial balance whose account is classed bank"
+    excludes: "lines of other classes; trial balances no one dated"
+    sources_required: [trial_balance]
+    if_missing: "No dated trial balance covers this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count(records where doc_type = tb and account_class = bank)"
+
+  - id: tb_unclassified_lines
+    display_name: "Trial-balance lines with no class"
+    definition: "Number of lines, in the trial balance dated in the period, whose account no person has classed."
+    includes: "lines of a dated trial balance whose account has no class"
+    excludes: "lines of other classes; trial balances no one dated"
+    sources_required: [trial_balance]
+    if_missing: "No dated trial balance covers this period."
+    polarity: up_bad
+    type: count
+    display: count
+    formula: "count(records where doc_type = tb and account_class = unclassified)"
+
+  # ---------------- P&L by month and balance sheet (decision 17 stage 3; proposal approved 2026-10-28; CONTRACT.md
+  # v30, v31). Wording of the definitions awaits the owner's approval (04 §10.2), as the proposal says.
+  - id: pl_income
+    display_name: "Income in the P&L"
+    definition: "The P&L's income lines (section income) for the months of the period, as printed per month. Other income (interest, one-off gains) is not included."
+    includes: "every leaf line of the P&L's income section"
+    excludes: "other income; cost of sales; expenses; a P&L whose columns are not single months"
+    sources_required: [profit_and_loss]
+    if_missing: "No P&L by month covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = pl and section = income and direction = in) - sum(records where doc_type = pl and section = income and direction = out)"
+
+  - id: pl_net_result
+    display_name: "Net result in the P&L"
+    definition: "Every leaf line of the P&L for the months of the period: income and other income added, cost of sales, expenses and other expenses taken away."
+    includes: "every leaf line of the P&L, all five sections"
+    excludes: "a P&L whose columns are not single months"
+    sources_required: [profit_and_loss]
+    if_missing: "No P&L by month covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = pl and direction = in) - sum(records where doc_type = pl and direction = out)"
+
+  - id: bs_total_assets
+    display_name: "Total assets in the balance sheet"
+    definition: "The balance sheet's asset lines, as printed, on its \"as at\" date in the period."
+    includes: "every leaf line of the balance sheet's assets section"
+    excludes: "balance sheets no one dated; a period holding more than one balance sheet"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bs and section = assets and direction = in) - sum(records where doc_type = bs and section = assets and direction = out)"
+
+  - id: bs_total_liabilities
+    display_name: "Total liabilities in the balance sheet"
+    definition: "The balance sheet's liability lines, as printed, on its \"as at\" date in the period."
+    includes: "every leaf line of the balance sheet's liabilities section"
+    excludes: "balance sheets no one dated; a period holding more than one balance sheet"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bs and section = liabilities and direction = out) - sum(records where doc_type = bs and section = liabilities and direction = in)"
+
+  - id: bs_total_equity
+    display_name: "Total equity in the balance sheet"
+    definition: "The balance sheet's equity lines, as printed, on its \"as at\" date in the period."
+    includes: "every leaf line of the balance sheet's equity section"
+    excludes: "balance sheets no one dated; a period holding more than one balance sheet"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bs and section = equity and direction = out) - sum(records where doc_type = bs and section = equity and direction = in)"
+
+  - id: bs_bank_balance
+    display_name: "Bank balance in the balance sheet"
+    definition: "The balance sheet's lines whose account a person classed as bank, as printed, on its \"as at\" date in the period."
+    includes: "every balance-sheet line whose account is classed bank"
+    excludes: "lines left unclassified; balance sheets no one dated; a period holding more than one balance sheet"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bs and account_class = bank and direction = in) - sum(records where doc_type = bs and account_class = bank and direction = out)"
+
+  - id: bs_bank_lines
+    display_name: "Balance-sheet lines classed as bank"
+    definition: "Number of lines, in the balance sheet dated in the period, whose account a person classed as bank."
+    includes: "lines of a dated balance sheet whose account is classed bank"
+    excludes: "lines of other classes; balance sheets no one dated"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count(records where doc_type = bs and account_class = bank)"
+
+  - id: bs_unclassified_lines
+    display_name: "Balance-sheet lines with no class"
+    definition: "Number of lines, in the balance sheet dated in the period, whose account no person has classed."
+    includes: "lines of a dated balance sheet whose account has no class"
+    excludes: "lines of other classes; balance sheets no one dated"
+    sources_required: [balance_sheet]
+    if_missing: "No dated balance sheet is in this period."
+    polarity: up_bad
+    type: count
+    display: count
+    formula: "count(records where doc_type = bs and account_class = unclassified)"
+
+# Tables are computed for each fiscal year and ALL (CONTRACT.md §5).
+  # B2 payroll (owner 2026-11-14, contract-v34 proposal B2; contract v35: sum_of(overtime), count_distinct(date))
+  - id: payroll_cost_from_register
+    display_name: "Payroll cost (payroll register)"
+    definition: "Gross pay of every payroll-register line paid in the period (by pay date). Part of payroll_cost's definition: the register figure, shown so the source of payroll_cost is visible."
+    includes: "gross pay, overtime included"
+    excludes: "deductions are not added; lines with no pay date"
+    sources_required: [payroll_register]
+    if_missing: "No payroll register covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = payroll)"
+  - id: payroll_cost_from_bank
+    display_name: "Payroll cost (bank lines)"
+    definition: "Money out labelled salaries or labour and wages. Part of payroll_cost's definition: used only when no payroll register covers the period."
+    includes: "bank and card lines out labelled salaries or labour and wages"
+    excludes: "every other line"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category in [salaries, labour_wages])"
+  - id: payroll_cost
+    display_name: "Payroll cost"
+    definition: "Gross pay from the payroll register when one covers the period; otherwise salaries and labour and wages paid from the bank. payroll_cost_from_register and payroll_cost_from_bank show which."
+    includes: "gross pay (register) or salary and wage payments (bank)"
+    excludes: "deductions; both sources are never added together"
+    sources_required: []
+    if_missing: "Neither a payroll register nor a bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "if_present(metric(payroll_cost_from_register), metric(payroll_cost_from_bank))"
+  - id: payroll_pct_of_sales
+    display_name: "Payroll as a share of sales"
+    definition: "Payroll cost divided by sales invoiced."
+    includes: "payroll cost over sales invoiced"
+    excludes: "nothing else"
+    sources_required: []
+    if_missing: "Payroll cost or sales invoiced is not known for this period."
+    polarity: down_good
+    type: ratio
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(payroll_cost), metric(revenue_invoiced))"
+  - id: overtime_share
+    display_name: "Overtime share of gross pay"
+    definition: "Overtime pay divided by gross pay, on payroll-register lines paid in the period."
+    includes: "overtime as printed (part of gross)"
+    excludes: "lines with no pay date"
+    sources_required: [payroll_register]
+    if_missing: "No payroll register covers this period."
+    polarity: down_good
+    type: ratio
+    base: payroll_cost_from_register
+    display: pct
+    formula: "ratio(sum_of(overtime)(records where doc_type = payroll), metric(payroll_cost_from_register))"
+  - id: pay_run_count
+    display_name: "Pay runs"
+    definition: "The number of different pay dates in the period's payroll-register lines."
+    includes: "each pay date once"
+    excludes: "lines with no pay date"
+    sources_required: [payroll_register]
+    if_missing: "No payroll register covers this period."
+    polarity: neutral
+    type: count
+    display: count
+    formula: "count_distinct(date)(records where doc_type = payroll)"
+  # B3 receivables and payables (owner 2026-11-14, contract-v34 proposal B3; contract v35: an ageing list counts only as at the period's last day)
+  - id: receivables_open
+    display_name: "Receivables open"
+    definition: "What customers owe at the period's last day, from the receivable ageing list dated that day."
+    includes: "every line of the list; credit balances reduce it"
+    excludes: "lists dated on any other day; payable lists"
+    sources_required: [ageing]
+    if_missing: "No receivable ageing list is dated on this period's last day."
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = ageing and account_class = receivables and direction = in) - sum(records where doc_type = ageing and account_class = receivables and direction = out)"
+  - id: receivables_over_90
+    display_name: "Receivables over 90 days"
+    definition: "The part of receivables_open in the over-90-days band."
+    includes: "the over-90 band"
+    excludes: "every other band"
+    sources_required: [ageing]
+    if_missing: "No receivable ageing list is dated on this period's last day."
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = ageing and account_class = receivables and age_band = 'over-90' and direction = in) - sum(records where doc_type = ageing and account_class = receivables and age_band = 'over-90' and direction = out)"
+  - id: receivables_over_90_share
+    display_name: "Share of receivables over 90 days"
+    definition: "receivables_over_90 divided by receivables_open."
+    includes: "value, not count"
+    excludes: "nothing else"
+    sources_required: [ageing]
+    if_missing: "No receivable ageing list is dated on this period's last day."
+    polarity: down_good
+    type: ratio
+    base: receivables_open
+    display: pct
+    formula: "ratio(metric(receivables_over_90), metric(receivables_open))"
+  - id: payables_open
+    display_name: "Payables open"
+    definition: "What the business owes suppliers at the period's last day, from the payable ageing list dated that day."
+    includes: "every line of the list; debit balances reduce it"
+    excludes: "lists dated on any other day; receivable lists"
+    sources_required: [ageing]
+    if_missing: "No payable ageing list is dated on this period's last day."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = ageing and account_class = payables and direction = in) - sum(records where doc_type = ageing and account_class = payables and direction = out)"
+  - id: export_receivables_open
+    display_name: "Export receivables open"
+    definition: "The part of receivables_open owed by parties whose segment is export."
+    includes: "parties with the segment export"
+    excludes: "parties with another or no segment"
+    sources_required: [ageing]
+    if_missing: "No receivable ageing list is dated on this period's last day."
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = ageing and account_class = receivables and segment = export and direction = in) - sum(records where doc_type = ageing and account_class = receivables and segment = export and direction = out)"
+  - id: export_receivables_overdue
+    display_name: "Export receivables past their terms"
+    definition: "The part of export_receivables_open in age bands wholly past the party's payment terms (whole bands only; a band that straddles the terms, or a party with no terms, makes it not measurable)."
+    includes: "bands wholly past the terms"
+    excludes: "bands within the terms"
+    sources_required: [ageing]
+    if_missing: "No receivable ageing list is dated on this period's last day, or a party's terms do not fall on a band edge."
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = ageing and account_class = receivables and segment = export and past_terms = yes and direction = in) - sum(records where doc_type = ageing and account_class = receivables and segment = export and past_terms = yes and direction = out)"
+
+  # B1 audited statements (owner 2026-11-14, contract-v34 proposal B1; contract v36: printed_total)
+  - id: fs_revenue
+    display_name: "Revenue (audited statements)"
+    definition: "The revenue printed in the audited income statement for the fiscal year."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "every other line; quarters and months"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(revenue)"
+  - id: fs_net_income
+    display_name: "Net income (audited statements)"
+    definition: "The net income printed in the audited income statement for the fiscal year."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "every other line; quarters and months"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(net_income)"
+  - id: fs_total_assets
+    display_name: "Total assets (audited statements)"
+    definition: "The total assets printed in the audited balance sheet at the fiscal year's last day."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "balance sheets dated on any other day"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "printed_total(total_assets)"
+  - id: fs_total_liabilities
+    display_name: "Total liabilities (audited statements)"
+    definition: "The total liabilities printed in the audited balance sheet at the fiscal year's last day."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "balance sheets dated on any other day"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: "printed_total(total_liabilities)"
+  - id: fs_total_equity
+    display_name: "Total equity (audited statements)"
+    definition: "The total equity printed in the audited balance sheet at the fiscal year's last day."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "balance sheets dated on any other day"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(total_equity)"
+  - id: fs_cash_beginning
+    display_name: "Cash at the start of the year (audited statements)"
+    definition: "The cash at the beginning of the year printed in the audited cash flow statement."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "every other line"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "printed_total(cash_beginning)"
+  - id: fs_cash_ending
+    display_name: "Cash at the end of the year (audited statements)"
+    definition: "The cash at the end of the year printed in the audited cash flow statement."
+    includes: "the audited statements' printed total for the fiscal year, as printed"
+    excludes: "every other line"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(cash_ending)"
+  - id: net_cash_flow_ex_borrowing
+    display_name: "Net cash flow without borrowing"
+    definition: "The cash flow statement's net change in cash (cash at the end of the year minus cash at the start) minus its financing total, for the fiscal year."
+    includes: "net change in cash, less money from or to financing"
+    excludes: "quarters and months"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(cash_ending) - printed_total(cash_beginning) - printed_total(net_cash_financing)"
+  - id: cash_flow_before_debt_service
+    display_name: "Cash flow before debt service"
+    definition: "The cash flow statement's operating total for the fiscal year (owner 2026-11-14: approved with weak strength; the name may also mean before interest)."
+    includes: "net cash from operating activities, as printed"
+    excludes: "investing and financing; quarters and months"
+    sources_required: [financial_statements]
+    if_missing: "No audited statement prints this total for this fiscal year (whole fiscal years only)."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "printed_total(net_cash_operating)"
+
+  # ---------------- approved 2026-12-01: industry-pack and radar metrics (metrics-proposed-2026-12-01.yaml)
+  - id: cash_cover_months
+    display_name: Months of cash at the recent rate
+    definition: Closing bank balance divided by average monthly net cash out over the period.
+    includes: closing bank balance; average monthly net cash out over the period asked (the latest quarter by default)
+    excludes: unused credit lines
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_good
+    type: ratio
+    base: net_cash_burn
+    display: ratio
+    formula: ratio(metric(closing_cash) * days_in_period() / 30.4375, metric(net_cash_burn))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: credit_note_amount
+    status: approved
+    display_name: "Credit notes"
+    definition: "The period's credit notes in the sales register, shown as a positive amount."
+    includes: "every credit note dated in the period (the sales register's lines that reduce sales)"
+    excludes: "sales tax; invoices; discounts not issued as a credit note"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_bad
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: "sum(records where doc_type = sales and direction = out)"
+    basis: "Owner, 2026-12-01 (registry-review-solution-patterns-2026-12-01.md item 7, kept under the radar rules' id)."
+  - id: credit_note_rate
+    status: approved
+    display_name: "Credit notes as % of sales"
+    definition: "Credit notes divided by sales invoiced before credit notes, both from the sales register."
+    includes: "credit_note_amount, over every invoice dated in the period"
+    excludes: "sales tax"
+    sources_required: [sales_register]
+    if_missing: "Not measurable when no invoice is dated in the period."
+    polarity: up_bad
+    type: pct
+    base: invoiced_before_credit_notes
+    display: pct
+    display_precision: 1
+    formula: "ratio(metric(credit_note_amount), metric(invoiced_before_credit_notes))"
+    basis: "Owner, 2026-12-01 (registry-review-solution-patterns-2026-12-01.md item 8, kept under the radar rules' id)."
+
+  - id: card_settlements_total
+    display_name: "Card and merchant settlements"
+    definition: "Bank receipts labelled card or merchant settlements: money a card processor pays over, net of its fees."
+    includes: "every receipt labelled card or merchant settlements"
+    excludes: "customer receipts, government money, tax refunds, side sales, related-party and financing money"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = card_settlements_in)"
+
+  - id: invoiced_before_credit_notes
+    status: approved
+    display_name: "Sales invoiced before credit notes"
+    definition: "Sum of invoice values in the sales register, before any credit note is taken off."
+    includes: "every invoice dated in the period"
+    excludes: "sales tax; credit notes"
+    sources_required: [sales_register]
+    if_missing: "No sales register covers this period."
+    polarity: up_good
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: "sum(records where doc_type = sales and direction = in)"
+    basis: "The base of credit_note_rate as the owner approved it, 2026-12-01 (registry-review-solution-patterns-2026-12-01.md item 8)."
+  - id: debt_service_paid
+    display_name: Loan payments made
+    definition: Interest and loan principal paid from the bank (a helper for loan_cover_ratio; not in metrics_needed).
+    includes: interest paid and loan principal repaid from the bank
+    excludes: new borrowing drawn
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: metric(interest_cost) + sum(records where doc_type in [bank, card] and direction = out and category = loan_principal_repaid)
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: loan_cover_ratio
+    display_name: Loan cover
+    definition: Operating cash flow before debt service divided by interest and loan principal paid.
+    includes: the cash flow statement's operating cash flow; interest and principal paid
+    excludes: periods without a cash flow statement (not measurable)
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_good
+    type: ratio
+    base: debt_service_paid
+    display: ratio
+    formula: cover_ratio(metric(cash_flow_before_debt_service), metric(debt_service_paid))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: net_cash_burn
+    display_name: Net cash out
+    definition: Money out minus money in for the period (a positive number means cash shrank).
+    includes: every bank receipt and payment, own transfers left out
+    excludes: transfers between the client's own accounts
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: metric(money_out) - metric(money_in)
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: power_cost
+    display_name: Power and fuel
+    definition: Bank payments labelled power and fuel.
+    includes: bank payments labelled power and fuel
+    excludes: fuel for vehicles labelled elsewhere
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: down_good
+    type: money
+    display: money_short
+    formula: sum(records where doc_type in [bank, card] and direction = out and category = power_fuel)
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: prime_cost_pct
+    display_name: Prime cost
+    definition: Food and drink paid plus payroll cost, divided by sales invoiced.
+    includes: food and drink paid (raw material) and payroll cost
+    excludes: stock on hand (food paid, not food used)
+    sources_required:
+    - bank_statement
+    - sales_register
+    if_missing: Not measurable when no bank statement or sales register covers this period.
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    display_precision: 1
+    formula: ratio(metric(raw_material_spend) + metric(payroll_cost), metric(revenue_invoiced))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: related_party_in_share
+    display_name: Money from related parties, share of money in
+    definition: Money received from related parties divided by all money in.
+    includes: money received from related parties
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_bad
+    type: ratio
+    base: money_in
+    display: pct
+    display_precision: 1
+    formula: ratio(metric(related_party_in), metric(money_in))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: related_party_out_share
+    display_name: Money to related parties, share of money out
+    definition: Money paid to related parties divided by all money out.
+    includes: money paid to related parties
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_bad
+    type: ratio
+    base: money_out
+    display: pct
+    display_precision: 1
+    formula: ratio(metric(related_party_out), metric(money_out))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+  - id: top3_supplier_share
+    display_name: Three largest suppliers' share
+    definition: Purchases billed by the three largest suppliers, after their notes, divided by all purchases billed.
+    includes: debit and credit notes, netted in both parts
+    excludes: purchases from every supplier outside the top three in the top part
+    sources_required:
+    - purchase_register
+    if_missing: Not measurable when no purchase register covers this period.
+    polarity: up_bad
+    type: ratio
+    base: purchases_billed
+    display: pct
+    display_precision: 1
+    formula: ratio(top_net_sum(3, party_key)(records where doc_type = purchase), metric(purchases_billed))
+    source: Owner 2026-12-01, relayed in chat (suggested answers accepted; build/registry-drafts/metrics-proposed-2026-12-01.yaml)
+
+  # ---------------- live 2026-12-01 (task D3): key numbers approved 2026-11-24 and the P&L figures built on them
+  - id: cogs
+    display_name: Cost of goods sold
+    definition: The P&L's cost-of-sales section for the months of the period, as printed.
+    includes: Every leaf line of the cost-of-sales section.
+    excludes: Every other P&L section; the purchase register.
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable without a P&L by month, or when the P&L has no cost-of-sales section. Never zero for that reason.
+    polarity: up_bad
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: 0 - net_sum_present(records where doc_type = pl and section = cogs)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Text as approved by the owner 2026-11-24 (registry draft_metrics); net_sum_present gives the approved missing-section rule."
+    packs: [generic, retail_ecom, wholesale]
+  - id: gross_profit
+    display_name: Gross profit
+    definition: P&L income less P&L cost of sales, from one source.
+    includes: pl_income and cogs of the same period.
+    excludes: Other income, expenses, interest and tax; the sales register.
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when pl_income or cogs is not measurable.
+    polarity: up_good
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: metric(pl_income) - metric(cogs)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Approved text, 2026-11-24."
+    packs: [generic, retail_ecom, wholesale]
+  - id: gross_margin_pct
+    display_name: Gross margin
+    definition: Gross profit as a share of the P&L's income section, both from the same P&L.
+    includes: gross_profit over pl_income, same period.
+    excludes: Other income in the bottom figure; the sales register.
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when gross_profit is not measurable, or P&L income is zero, negative or missing.
+    polarity: up_good
+    type: pct
+    base: pl_income
+    display: pct
+    display_precision: 1
+    display_sign: true
+    formula: ratio(metric(gross_profit), metric(pl_income))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Approved text, 2026-11-24."
+    packs: [generic, retail_ecom, wholesale]
+    # display fields carried from the draft entry (owner, 2026-11-25, commit 98f8496b)
+    periods: any
+    review: margin
+  - id: cogs_pct_of_revenue
+    display_name: Cost of goods as % of sales
+    definition: 'Cost of goods sold as a share of the P&L''s income section, both from the same P&L. Note: restaurants show
+      it as food and drink cost; that holds only when the P&L''s cost-of-sales section has nothing but food and drink in it,
+      and it is cost as booked, not adjusted for stock on hand unless the P&L does that.'
+    includes: cogs over pl_income, same period.
+    excludes: Other income in the bottom figure; the sales register.
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when cogs is not measurable, or P&L income is zero, negative or missing.
+    polarity: up_bad
+    type: pct
+    base: pl_income
+    display: pct
+    display_precision: 1
+    display_sign: false
+    formula: ratio(metric(cogs), metric(pl_income))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Approved text, 2026-11-24, plus the note the owner asked for."
+    packs: [restaurants]
+    # display fields carried from the draft entry (owner, 2026-11-25, commit 98f8496b)
+    periods: any
+    review: margin
+  - id: cash_buffer_days
+    display_name: Days of money out the bank balance covers
+    definition: The closing bank balance divided by average daily money out in the period.
+    includes: closing_cash times the days in the period, over money_out.
+    excludes: Unused credit lines.
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when money out is zero, or the closing balance is not proved, or the bank statement covers
+      only part of the period (owner, 2026-11-24).
+    polarity: up_good
+    type: days
+    base: money_out
+    display: days
+    formula: ratio(metric(closing_cash) * whole_period_days(bank_statement), metric(money_out))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Approved text, 2026-11-24."
+    packs: [generic, restaurants]
+    # display fields carried from the draft entry (owner, 2026-11-25, commit 98f8496b)
+    periods: any
+  - id: bs_receivables
+    display_name: Money customers owe at period end
+    definition: Money customers owe in the balance sheet dated on the last day of the period, as printed.
+    includes: Every balance-sheet line whose account a person classed as receivables.
+    excludes: Lines of other classes; balance sheets of any other date.
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable without a balance sheet dated on the last day of the period, when it has no line of this class,
+      or while any of its lines has no class.
+    polarity: up_bad
+    type: money
+    tax_basis: not_applicable
+    display: money_short
+    formula: net_sum_at_end(records where doc_type = bs and account_class = receivables)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Same source and classes as the registered bs_bank_balance; the last-day rule keeps a mid-period balance sheet from being read as the period end."
+    packs: [generic]
+  - id: bs_payables
+    display_name: Money owed to suppliers at period end
+    definition: Money owed to suppliers in the balance sheet dated on the last day of the period, as printed.
+    includes: Every balance-sheet line whose account a person classed as payables.
+    excludes: Lines of other classes; balance sheets of any other date.
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable without a balance sheet dated on the last day of the period, when it has no line of this class,
+      or while any of its lines has no class.
+    polarity: neutral
+    type: money
+    tax_basis: not_applicable
+    display: money_short
+    formula: 0 - net_sum_at_end(records where doc_type = bs and account_class = payables)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Same source and classes as the registered bs_bank_balance; the last-day rule keeps a mid-period balance sheet from being read as the period end."
+    packs: [generic]
+  - id: days_sales_outstanding
+    display_name: Days to collect
+    definition: Money customers owe at period end, divided by average daily sales invoiced in the period.
+    includes: bs_receivables times the days in the period, over revenue_invoiced.
+    excludes: Matching of single payments to invoices (days_receivable is that figure).
+    sources_required:
+    - balance_sheet
+    - sales_register
+    if_missing: Not measurable when bs_receivables or sales invoiced is not measurable, or the sales register covers only
+      part of the period (owner, 2026-11-24).
+    polarity: up_bad
+    type: days
+    base: revenue_invoiced
+    display: days
+    formula: ratio(metric(bs_receivables) * whole_period_days(sales_register), metric(revenue_invoiced))
+    caveat: 'Printed with it: money owed may include GST or sales tax and sales do not, so the days can read high.'
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (generic days to collect); a standard accounting ratio."
+    packs: [generic, wholesale, construction, logistics, services, textiles]
+  - id: days_payable
+    display_name: Days to pay suppliers
+    definition: Money owed to suppliers at period end, divided by average daily cost of goods sold in the period.
+    includes: bs_payables times the days in the period, over cogs.
+    excludes: Matching of single payments to bills.
+    sources_required:
+    - balance_sheet
+    - profit_and_loss
+    if_missing: Not measurable when bs_payables or cogs is not measurable, or the P&L covers only part of the period (owner,
+      2026-11-24).
+    polarity: neutral
+    type: days
+    base: cogs
+    display: days
+    formula: ratio(metric(bs_payables) * whole_period_days(profit_and_loss), metric(cogs))
+    caveat: 'Printed with it: money owed to suppliers may include recoverable tax and cost of goods sold does not, so the
+      days can read high.'
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (generic days to pay; renamed from days_to_pay, the name of a formula word); a standard accounting ratio."
+    packs: [generic, manufacturing]
+  - id: contribution_per_unit
+    display_name: Margin per unit sold
+    definition: Sales invoiced minus variable costs paid, per unit on the sales invoices.
+    includes: contribution over units_sold, same period.
+    excludes: Fixed costs, interest; any conversion between units.
+    sources_required: []
+    if_missing: Not measurable when contribution or units sold is not measurable, or the sales lines print more than one unit.
+    polarity: up_good
+    type: per_unit
+    base: units_shipped_one_unit
+    display: money
+    formula: ratio(metric(contribution), metric(units_shipped_one_unit))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (margin a tonne). Divides by units_shipped_one_unit, not units_sold, so mixed units are never added."
+    packs: [agro_exports]
+  - id: bs_inventory
+    display_name: Stock at period end
+    definition: Stock in the balance sheet dated on the last day of the period, as printed.
+    includes: Every balance-sheet line whose account a person classed as inventory.
+    excludes: Lines of other classes; balance sheets of any other date.
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable without a balance sheet dated on the last day of the period, when it has no line of this class,
+      or while any of its lines has no class.
+    polarity: neutral
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: net_sum_at_end(records where doc_type = bs and account_class = inventory)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Same source and classes as the registered bs_bank_balance; the last-day rule keeps a mid-period balance sheet from being read as the period end."
+    packs: [wholesale, textiles, retail_ecom, manufacturing]
+  - id: stock_days
+    display_name: Days of stock
+    definition: Stock at period end, divided by average daily cost of goods sold in the period.
+    includes: bs_inventory times the days in the period, over cogs.
+    excludes: Stock age.
+    sources_required:
+    - balance_sheet
+    - profit_and_loss
+    if_missing: Not measurable when bs_inventory or cogs is not measurable, or the P&L covers only part of the period (owner,
+      2026-11-24).
+    polarity: up_bad
+    type: days
+    base: cogs
+    display: days
+    formula: ratio(metric(bs_inventory) * whole_period_days(profit_and_loss), metric(cogs))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (wholesale)."
+    packs: [wholesale, textiles, manufacturing]
+  - id: bs_inventory_average
+    display_name: Average stock
+    definition: Average of the balance sheets dated on the last day of this period and of the previous one.
+    includes: bs_inventory of this period and the previous one.
+    excludes: Any other date.
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable when either balance sheet is missing.
+    polarity: neutral
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: (metric(bs_inventory) + metric(bs_inventory@PREV)) * 0.5
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Opening-and-closing average."
+    packs: [retail_ecom]
+  - id: stock_turns
+    display_name: Stock turns
+    definition: Cost of goods sold divided by average stock.
+    includes: cogs over bs_inventory_average, same period.
+    excludes: Selling prices.
+    sources_required:
+    - balance_sheet
+    - profit_and_loss
+    if_missing: Not measurable when cogs or average stock is not measurable.
+    polarity: up_good
+    type: ratio
+    base: bs_inventory_average
+    display: ratio
+    formula: ratio(metric(cogs), metric(bs_inventory_average))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (retail). Not scaled to a year: a quarter shows a quarter."
+    packs: [retail_ecom]
+  - id: gmroi
+    display_name: Gross profit on average stock
+    definition: Gross profit divided by average stock.
+    includes: gross_profit over bs_inventory_average, same period.
+    excludes: Operating expenses.
+    sources_required:
+    - balance_sheet
+    - profit_and_loss
+    if_missing: Not measurable when gross profit or average stock is not measurable.
+    polarity: up_good
+    type: ratio
+    base: bs_inventory_average
+    display: ratio
+    formula: ratio(metric(gross_profit), metric(bs_inventory_average))
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (retail)."
+    packs: [retail_ecom]
+  - id: cash_conversion_days
+    display_name: Cash conversion days
+    definition: Days to collect plus days of stock minus days to pay suppliers.
+    includes: days_sales_outstanding, stock_days and days_payable, same period.
+    excludes: Anything those figures leave out.
+    sources_required: []
+    if_missing: Not measurable when any of the three is not measurable.
+    polarity: up_bad
+    type: days
+    display: days
+    formula: metric(days_sales_outstanding) + metric(stock_days) - metric(days_payable)
+    source: Owner 2026-11-24 (build/registry-drafts/key_numbers.yaml); live 2026-12-01 (task D3)
+    status: approved
+    basis: "Pack wording (manufacturing)."
+    packs: [manufacturing]
+  - id: operating_expenses
+    display_name: Operating expenses
+    definition: The P&L's expenses section for the months of the period, as printed.
+    includes: every leaf line of the P&L's expenses section
+    excludes: cost of sales, other expenses, interest and tax lines filed in other sections
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when no P&L by month covers this period, or the P&L has no expenses section (never zero).
+    polarity: up_bad
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: 0 - net_sum_present(records where doc_type = pl and section = expenses)
+    source: Owner 2026-11-24 (draft_metrics text); the missing-section rule of cogs applied 2026-12-01
+  - id: operating_profit
+    display_name: Operating profit
+    definition: 'Gross profit minus operating expenses from the P&L: profit before interest and tax.'
+    includes: the P&L's income, cost of sales and expenses sections
+    excludes: other income and other expenses
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when gross profit or operating expenses is not measurable.
+    polarity: up_good
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: metric(gross_profit) - metric(operating_expenses)
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: total_costs
+    display_name: Total costs
+    definition: Cost of sales plus operating expenses from the P&L.
+    includes: the P&L's cost of sales and expenses sections
+    excludes: other expenses, interest and tax
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when cost of sales or operating expenses is not measurable.
+    polarity: up_bad
+    type: money
+    tax_basis: excl_tax
+    display: money_short
+    formula: metric(cogs) + metric(operating_expenses)
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: gross_margin_change_pts
+    display_name: Change in gross margin
+    definition: Gross margin this period minus gross margin the previous period, in points.
+    includes: gross margin of this period and the previous period of the same kind
+    excludes: periods without a previous period
+    sources_required:
+    - profit_and_loss
+    if_missing: Not measurable when either gross margin is not measurable.
+    polarity: up_good
+    type: quantity
+    display: count
+    formula: metric(gross_margin_pct) - metric(gross_margin_pct@PREV)
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: paying_customers
+    display_name: Paying customers
+    definition: Distinct customers invoiced in the period.
+    includes: each distinct customer with an invoice in the period
+    excludes: customers with credit notes only
+    sources_required:
+    - sales_register
+    if_missing: Not measurable when no sales register covers this period.
+    polarity: neutral
+    type: count
+    display: count
+    formula: count_distinct(party_key)(records where doc_type = sales and direction = in)
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: unit_economics
+    display_name: Gross profit per customer
+    definition: Gross profit divided by paying customers.
+    includes: gross profit and customers invoiced in the same period
+    excludes: customers with credit notes only
+    sources_required:
+    - profit_and_loss
+    - sales_register
+    if_missing: Not measurable when gross profit is not measurable or no customer was invoiced.
+    polarity: up_good
+    type: per_unit
+    base: paying_customers
+    display: money_full
+    formula: ratio(metric(gross_profit), metric(paying_customers))
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: stock_value_change
+    display_name: Change in stock
+    definition: Stock on the balance sheet at period end minus stock a period earlier.
+    includes: inventory lines of balance sheets dated each period's last day
+    excludes: balance sheets dated inside a period
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable when either period-end stock is not measurable.
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: metric(bs_inventory) - metric(bs_inventory@PREV)
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: weeks_of_stock
+    display_name: Weeks of stock
+    definition: Days of stock divided by seven.
+    includes: days of stock for the period
+    excludes: what days of stock leaves out
+    sources_required:
+    - balance_sheet
+    - profit_and_loss
+    if_missing: Not measurable when days of stock is not measurable.
+    polarity: neutral
+    type: quantity
+    display: count
+    formula: metric(stock_days) / 7
+    source: Owner 2026-12-01, relayed in chat (build/registry-drafts/metrics-proposed-2026-12-01.yaml); live with the P&L-section
+      rule
+  - id: wip_value
+    display_name: Work in progress
+    definition: Work in progress on the balance sheet dated the period's last day.
+    includes: balance-sheet lines classed work in progress, dated the period's last day
+    excludes: stock of finished goods and materials (inventory); balance sheets dated inside the period
+    sources_required:
+    - balance_sheet
+    if_missing: Not measurable when no balance sheet is dated the period's last day, or a line of it has no class.
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: net_sum_at_end(records where doc_type = bs and account_class = work_in_progress)
+    source: Owner 2026-12-01, relayed in chat (metrics-proposed-2026-12-01.yaml); the account class added the same day
+
+  # ---------------- contract v38 (2026-12-01): new payees and round amounts (fraud checks of radar_rules.yaml)
+  - id: new_payees_amount
+    display_name: Paid to new payees
+    definition: Payments to parties not paid in the 365 days before, where the records reach back 365 days.
+    includes: the first payment to each party after a gap of more than 365 days
+    excludes: own-account transfers; payments with no party; payments in the first 365 days of the records (no history to
+      tell)
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: new_party_sum(365)(records where doc_type in [bank, card] and direction = out and category != own_transfer_out)
+    source: Owner 2026-12-01 (metrics-proposed-2026-12-01.yaml); built with contract v38
+  - id: new_payees_share
+    display_name: Share paid to new payees
+    definition: Payments to new payees divided by money out.
+    includes: payments to new payees and money out, same period
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when money out is zero or not measurable.
+    polarity: up_bad
+    type: ratio
+    base: money_out
+    display: pct
+    display_precision: 1
+    formula: ratio(metric(new_payees_amount), metric(money_out))
+    source: Owner 2026-12-01 (metrics-proposed-2026-12-01.yaml); built with contract v38
+  - id: round_amount_payments_amount
+    display_name: Round-amount payments
+    definition: 'Payments that are an exact multiple of the round step: 1,000 dollars, or 10,000 rupees.'
+    includes: each payment of at least one step that is an exact multiple of it
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: round_sum(currency)(records where doc_type in [bank, card] and direction = out and category != own_transfer_out)
+    source: Owner 2026-12-01 (metrics-proposed-2026-12-01.yaml); built with contract v38
+  - id: round_amount_payments_count
+    display_name: Round-amount payments (number)
+    definition: 'Number of payments that are an exact multiple of the round step: 1,000 dollars, or 10,000 rupees.'
+    includes: each payment of at least one step that is an exact multiple of it
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when no bank statement covers this period.
+    polarity: up_bad
+    type: count
+    display: count
+    formula: round_count(currency)(records where doc_type in [bank, card] and direction = out and category != own_transfer_out)
+    source: Owner 2026-12-01 (metrics-proposed-2026-12-01.yaml); built with contract v38
+  - id: round_amount_payments_share
+    display_name: Round-amount payments, share
+    definition: Round-amount payments divided by money out.
+    includes: round-amount payments and money out, same period
+    excludes: own-account transfers
+    sources_required:
+    - bank_statement
+    if_missing: Not measurable when money out is zero or not measurable.
+    polarity: up_bad
+    type: ratio
+    base: money_out
+    display: pct
+    display_precision: 1
+    formula: ratio(metric(round_amount_payments_amount), metric(money_out))
+    source: Owner 2026-12-01 (metrics-proposed-2026-12-01.yaml); built with contract v38
+
+  - id: asset_sale_proceeds
+    display_name: "Money from selling assets"
+    definition: "Bank receipts labelled asset sales."
+    includes: "asset_sales receipts"
+    excludes: "sales to customers, loans"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = asset_sales)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: capex
+    display_name: "Spending on equipment and assets (cash)"
+    definition: "Bank and card payments labelled capital spend."
+    includes: "capital_spend payments"
+    excludes: "repairs, running costs"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category = capital_spend)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: owner_draws
+    display_name: "Money the owner took out"
+    definition: "Bank and card payments labelled owner drawings."
+    includes: "owner_drawings payments"
+    excludes: "salaries, related-party payments"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category = owner_drawings)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: cash_after_owner_draws
+    display_name: "Cash left after interest and owner draws"
+    definition: "Cash after interest, less the money the owner took out."
+    includes: "after_interest_cash and owner_draws of the same period"
+    excludes: "loan principal, asset sales"
+    sources_required: [bank_statement]
+    if_missing: "Not measurable when after_interest_cash or owner_draws is not measurable."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(after_interest_cash) - metric(owner_draws)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: net_cash_change
+    display_name: "Change in the bank balance"
+    definition: "Closing bank balance less opening bank balance."
+    includes: "opening_cash and closing_cash of the same period"
+    excludes: "card balances owed"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_good
+    type: money
+    display: money_short
+    formula: "metric(closing_cash) - metric(opening_cash)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: other_receipts
+    display_name: "Other money received"
+    definition: "Bank receipts labelled other income."
+    includes: "other_income receipts"
+    excludes: "customer receipts, loans, own transfers"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = other_income)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: tax_paid_to_government
+    display_name: "Tax paid to the government"
+    definition: "Bank and card payments labelled sales tax, income tax, payroll tax or other taxes."
+    includes: "sales_tax_paid, income_tax_paid, payroll_tax and taxes_paid payments"
+    excludes: "tax refunds received"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: neutral
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category in [sales_tax_paid, income_tax_paid, payroll_tax, taxes_paid])"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: rent_pct_of_sales
+    display_name: "Rent as a share of sales"
+    definition: "Rent paid divided by sales invoiced."
+    includes: "rent payments and sales invoiced in the same period"
+    excludes: "other property costs"
+    sources_required: [bank_statement, sales_register]
+    if_missing: "Not measurable when no bank statement or sales register covers this period."
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(sum(records where doc_type in [bank, card] and direction = out and category = rent), metric(revenue_invoiced))"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: utilities_pct_of_sales
+    display_name: "Power and fuel as a share of sales"
+    definition: "Power and fuel paid divided by sales invoiced."
+    includes: "power_fuel payments and sales invoiced in the same period"
+    excludes: "other running costs"
+    sources_required: [bank_statement, sales_register]
+    if_missing: "Not measurable when no bank statement or sales register covers this period."
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(sum(records where doc_type in [bank, card] and direction = out and category = power_fuel), metric(revenue_invoiced))"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: unsorted_out
+    display_name: "Payments not yet sorted"
+    definition: "Bank and card payments whose category is not known yet."
+    includes: "unknown and unsorted_assumed payments"
+    excludes: "every sorted payment"
+    sources_required: [bank_statement]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type in [bank, card] and direction = out and category in [unknown, unsorted_assumed])"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: unmatched_receipts
+    display_name: "Customer receipts not matched to an invoice"
+    definition: "Bank receipts labelled customer receipts that no invoice was matched to."
+    includes: "customer_receipts receipts with no matched invoice"
+    excludes: "card settlements, other receipts"
+    sources_required: [bank_statement, sales_register]
+    if_missing: "No bank statement covers this period."
+    polarity: up_bad
+    type: money
+    display: money_short
+    formula: "sum(records where doc_type = bank and direction = in and category = customer_receipts and matched = none)"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+  - id: goods_purchased_pct_of_sales
+    display_name: "Purchases as a share of sales"
+    definition: "Purchases billed divided by sales invoiced."
+    includes: "purchases_billed and revenue_invoiced of the same period"
+    excludes: "tax on bills and invoices"
+    sources_required: [purchase_register, sales_register]
+    if_missing: "Not measurable when purchases_billed or revenue_invoiced is not measurable."
+    polarity: up_bad
+    type: pct
+    base: revenue_invoiced
+    display: pct
+    formula: "ratio(metric(purchases_billed), metric(revenue_invoiced))"
+    basis: "Ported from registry/diagnose/metrics.yaml (owner, 2026-12-02: one metric registry; the Diagnose copy is retired)."
+
+tables:
+  - id: category_out
+    display_name: "Every spending category"
+    # column headings (owner, 2026-12-01: B4 approved for all 15 tables, decision 5): the row key first, then
+    # one per column; {{t:...}} prints the model's rows under them
+    headings: {key: "What the money went on", amount: "Amount"}
+    group_by: category
+    rows: "records where doc_type in [bank, card] and direction = out and category != own_transfer_out"
+    columns:
+      - {id: amount, type: money, formula: "sum(records where doc_type in [bank, card] and direction = out and category != own_transfer_out)"}
+    share_of: amount
+    sort: [{column: amount, dir: desc}]
+    limit: null
+
+  - id: bank_in_by_category
+    display_name: "Money into the bank, by category"
+    headings: {key: "Money into the bank, by kind", amount: "Amount"}
+    group_by: category
+    rows: "records where doc_type = bank and direction = in"
+    columns:
+      - {id: amount, type: money, formula: "sum(records where doc_type = bank and direction = in)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: bank_out_by_category
+    display_name: "Money out of the bank, by category"
+    headings: {key: "Money out of the bank, by kind", amount: "Amount"}
+    group_by: category
+    rows: "records where doc_type = bank and direction = out"
+    columns:
+      - {id: amount, type: money, formula: "sum(records where doc_type = bank and direction = out)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: party_days_to_pay
+    display_name: "Days each customer takes to pay"
+    headings: {key: "Customer", days: "Days to pay"}
+    group_by: party_key
+    rows: "records where doc_type = bank and matched = invoice"
+    columns:
+      - {id: days, type: days, formula: "days_to_pay(records where doc_type = bank and matched = invoice)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: daily_sales_party
+    display_name: "Sales per day, by customer"
+    headings: {key: "Customer", per_day: "Sales per day"}
+    group_by: party_key
+    rows: "records where doc_type = sales"
+    columns:
+      - {id: per_day, type: per_unit, formula: "ratio(metric(revenue_invoiced), days_in_period())"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: party_collections
+    display_name: "What each paying customer was invoiced and paid"
+    headings: {key: "Customer", invoiced: "Invoiced", collections: "Paid"}
+    group_by: party_key
+    rows: "records where doc_type = bank and matched = invoice"
+    columns:
+      - {id: collections, type: money, formula: "metric(customer_collections)"}
+      - {id: invoiced, type: money, formula: "metric(revenue_invoiced)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: individuals_by_category
+    display_name: "Payments to people, by category"
+    headings: {key: "What it was for", individuals: "People paid", payments: "Payments", amount: "Amount"}
+    group_by: category
+    rows: "records where doc_type in [bank, card] and direction = out and payee_kind = person and category != own_transfer_out"
+    columns:
+      - {id: individuals, type: count, formula: "count_distinct(party_key)(records where doc_type in [bank, card] and direction = out and payee_kind = person and category != own_transfer_out)"}
+      - {id: payments, type: count, formula: "count(records where doc_type in [bank, card] and direction = out and payee_kind = person and category != own_transfer_out)"}
+      - {id: amount, type: money, formula: "sum(records where doc_type in [bank, card] and direction = out and payee_kind = person and category != own_transfer_out)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: facilities
+    display_name: "Loans by facility"
+    headings: {key: "Loan", facility_drawn: "Drawn", facility_repaid: "Repaid", interest_by_facility: "Interest"}
+    group_by: facility_id
+    rows: "records where doc_type = bank and category in [financing_in, loan_principal_repaid, interest_paid]"
+    columns:
+      - {id: facility_drawn, type: money, formula: "sum(records where doc_type = bank and direction = in and category = financing_in)"}
+      - {id: facility_repaid, type: money, formula: "sum(records where doc_type = bank and direction = out and category = loan_principal_repaid)"}
+      - {id: interest_by_facility, type: money, formula: "sum(records where doc_type = bank and direction = out and category = interest_paid)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: days_to_get_paid_by_segment
+    display_name: "Days to get paid, by segment"
+    headings: {key: "Kind of customer", days: "Days to get paid"}
+    group_by: segment
+    rows: "records where doc_type = bank and matched = invoice"
+    columns:
+      - {id: days, type: days, formula: "days_to_pay(records where doc_type = bank and matched = invoice)"}
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: category_in
+    display_name: "Where the money came from"
+    headings: {key: "Where the money came from", amount: "Amount"}
+    group_by: category
+    rows: "records where doc_type in [bank, card] and direction = in and category != own_transfer_in"
+    columns:
+      - {id: amount, type: money, formula: "sum(records where doc_type in [bank, card] and direction = in and category != own_transfer_in)"}
+    share_of: amount
+    sort: [{column: amount, dir: desc}]
+    limit: null
+
+  - id: month_wise
+    display_name: "Month by month"
+    headings: {key: "Month", revenue_invoiced: "Sales invoiced", operating_spend: "Running costs", operating_net: "Left after running costs"}
+    group_by: month
+    rows: "records where doc_type in [bank, sales]"
+    columns:
+      - {id: revenue_invoiced, type: money, formula: "metric(revenue_invoiced)"}
+      - {id: operating_spend, type: money, formula: "metric(operating_spend)"}
+      - {id: operating_net, type: money, formula: "metric(revenue_invoiced) - metric(operating_spend)"}
+    share_of: null
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: top_customers
+    display_name: "Top customers"
+    headings: {key: "Customer", revenue_invoiced: "Sales invoiced", invoice_count: "Invoices"}
+    group_by: party_key
+    rows: "records where doc_type = sales and direction = in"
+    columns:
+      - {id: revenue_invoiced, type: money, formula: "metric(revenue_invoiced)"}
+      - {id: invoice_count, type: count, formula: "metric(invoice_count)"}
+    share_of: revenue_invoiced
+    sort: [{column: revenue_invoiced, dir: desc}]
+    limit: 10
+
+  - id: top_suppliers
+    display_name: "Top suppliers"
+    headings: {key: "Supplier", purchases_billed: "Bills", purchase_bill_count: "Number of bills"}
+    # owner approval of 2026-10-23 (P4)
+    group_by: party_key
+    rows: "records where doc_type = purchase and direction = in"
+    columns:
+      - {id: purchases_billed, type: money, formula: "metric(purchases_billed)"}
+      - {id: purchase_bill_count, type: count, formula: "metric(purchase_bill_count)"}
+    share_of: purchases_billed
+    sort: [{column: purchases_billed, dir: desc}]
+    limit: 10
+
+# Metrics the pack names that this draft does not define yet (registry lint lists them, never invents them).
+  - id: related_party_flows
+    display_name: "Money with each related party"
+    headings: {key: "Related party", money_in: "Money in", money_out: "Money out"}
+    # owner decision 2026-10-17 (X-12): each related party's bank money in and out, by party, for the yearly tie with
+    # that party's ledger
+    group_by: party_key
+    rows: "records where doc_type in [bank, card] and category in [related_party_in, related_party_out]"
+    columns:
+      - {id: money_in, type: money, formula: "sum(records where doc_type in [bank, card] and category = related_party_in)"}
+      - {id: money_out, type: money, formula: "sum(records where doc_type in [bank, card] and category = related_party_out)"}
+    share_of: null
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+  - id: party_bank_flows
+    display_name: "Bank money with each party"
+    headings: {key: "Who", money_in: "Money in", money_out: "Money out"}
+    # owner decision 2026-10-22 (X-13 "ledger debits"): every party's bank money in and out, by party, whatever the
+    # category, for the yearly tie of the packing-credit ledger's debits with the bank's payments to it
+    group_by: party_key
+    rows: "records where doc_type = bank"
+    columns:
+      - {id: money_in, type: money, formula: "sum(records where doc_type = bank and direction = in)"}
+      - {id: money_out, type: money, formula: "sum(records where doc_type = bank and direction = out)"}
+    share_of: null
+    sort: [{column: key, dir: asc}]
+    limit: null
+
+engine_tables:
+  # 04 tables computed by both engines as payload sections of the compute contract (not registry formulas), so the
+  # registry names every table the model holds (part 4.4, 2026-10-24). `section` = the contract §7 key.
+  - id: units_sold_by_type
+    section: units_by_type
+    contract: "17"
+    definition: "04 §10.2: units sold per printed unit (shared unit id, never converted, R-040); invoice lines with a quantity and unit, else units_from_text; credit notes left out (owner, 2026-10-24)"
+  - id: price_per_unit_by_customer
+    section: price_per_unit_by_customer
+    contract: "17"
+    definition: "04 §10.2: per customer and unit, Σ line value ÷ Σ line quantity over lines with a quantity, unit and value; credit notes left out (owner, 2026-10-24)"
+  - id: biggest_payments_rows
+    section: biggest_payments_rows
+    contract: "19"
+    definition: "04 §10.2: per period, the 20 largest money-out bank lines, own-account transfers left out (owner, 2026-10-24), with the payee's person-vote answer and the cheque number or blank"
+  - id: facility_limits
+    section: facility_limits
+    contract: "21"
+    definition: "04 §10.2 cash_available's parts: each facility fact dated in the period, its limit, the balance a lender statement shows on its date, the unused limit, or why it adds nothing (no statement, another currency) (owner, 2026-10-24)"
+  - id: receivables_aged_by_segment
+    section: receivables_aged
+    contract: "23"
+    definition: "04 §10.2: money customers still owe on the period's last day, by segment and age band (0-30, 31-60, 61-90, over 90 days; a setting) (owner, 2026-10-24)"
+  - id: payables_due
+    section: payables_due
+    contract: "24"
+    definition: "04 §10.2: bills still unpaid on the period's last day, by when they fall due (overdue, 0-30, 31-60, 61-90, later, no due date known); due date = bill date + the supplier's terms, else its median days to pay (D) (owner, 2026-10-24)"
+  - id: supplier_matching
+    section: supplier_matching
+    contract: "24"
+    definition: "04 §10.2 payables_due's matching: supplier bills settled by payments to the same supplier, 04 §10.2b's rules mirrored (owner, 2026-10-24)"
+  - id: loan_monthly
+    section: loan_monthly
+    contract: "22"
+    definition: "04 §10.2: scheduled loan payments (principal + interest) due in each of the three months after the period's end, from repayment_schedule facts (owner, 2026-10-24)"
+  - id: credit_tranches_overdue
+    section: credit_tranches_overdue
+    contract: "22"
+    definition: "04 §10.2: scheduled tranches due by the period's end that no same-principal repayment on or before the due date settled, count and amount (owner, 2026-10-24)"
+  - id: possible_duplicate_payments
+    section: possible_duplicate_payments
+    contract: "15"
+    definition: "11 §3.6 spec D-1: each possible repeat payment with the nearest earlier one it repeats (owner, 2026-10-24: copied into the model)"
+  - id: account_balances
+    section: account_balances
+    contract: "37"
+    definition: "Change request 2026-11-22 H-4: per quarter, each bank account's opening and closing balance (opening_balance / closing_balance on that account alone) and each loan facility's balance owed just before the quarter and at its end (the rows balance_owed reads), so a re-check chains every account across two jobs (proposed contract addition, 2026-12-02)"
+
+shared_tables:
+  # 04 tables built by shared code after both engines agree, never by an engine: every cell comes from an agreed
+  # metric or table above. Listed here so the registry names every table the model holds (audit fix 3, 2026-10-24).
+  - id: sources_uses
+    built_by: pg.compute.sources_uses
+    built_from: [bank_in_by_category, bank_out_by_category, opening_cash, closing_cash]
+    definition: "04 §10.2 / §19.2a: rows {side, group, amount}; sources = opening cash + money in per label category, uses = money out per label category + closing cash; opening + sources = uses + closing, exactly (owner, 2026-10-23)"
+  - id: change_breakdown
+    built_by: pg.compute.change_breakdown
+    built_from: [category_out, bank_in_by_category, revenue_invoiced, customer_collections, operating_spend, operating_margin, interest_cost, pl_after_interest, money_in, money_out, closing_cash, owner_draws, receivables_open, days_sales_outstanding, payables_open]
+    definition: "What moved each figure from one fiscal year to the next, keyed by the later year: rows {kind: figure|spend|money_in, key, from, to, change}; headline figures, then spending and money-in categories biggest change first; change exact, None when a value is not measurable; a category absent in one year counts as zero (owner, 2026-12-09)"
+  - id: margin_ladder
+    built_by: pg.compute.margin_ladder
+    built_from: [revenue_invoiced, contribution, contribution_pct, operating_margin, margin_before_interest_pct, pl_after_interest, margin_after_interest_pct]
+    definition: "04 §10.2: rows {row, amount, pct} for revenue_invoiced, contribution, operating_margin, pl_after_interest with their _pct ratios; revenue has no % of its own (audit fix 2, 2026-10-24)"
+  - id: payments_to_individuals
+    built_by: pg.compute.named_people
+    function: payments_to_individuals
+    built_from: [individuals_by_category]
+    definition: "04 §10.2 / §19.2a, D-63: per category, payments to people step 7 confirmed are people: 'Payments to N individuals' (count = people), the number of payments and the amount, own-account transfers left out; an unknown purpose links to its label questions (owner, 2026-10-24)"
+  - id: biggest_payments
+    built_by: pg.compute.named_people
+    function: biggest_payments
+    built_from: [biggest_payments_rows]
+    definition: "04 §10.2 / §19.2a: the top 20 payments per period; the payee named only when confirmed not a person, else its category's label (D-63; owner, 2026-10-24)"
+  - id: related_party_verdict
+    built_by: pg.compute.related_party_verdict
+    built_from: [related_party_net, related_party_flows]
+    definition: "04 §10.2: a code-written phrase from related_party_net's sign (owner, 2026-10-24: sign only): net in > 0 'Funded by <related party>', net out > 0 'Money went to <related party>', 0 'Money in and out balanced'; the party as a {{p:}} placeholder"
+
+aliases:
+  # Diagnose-registry ids that mean what an existing id means (owner, 2026-12-02: one metric registry)
+  goods_purchased: purchases_billed
+  invoiced_sales: revenue_invoiced
+  gross_margin: gross_profit
+  credit_notes: credit_note_amount
+  credit_note_pct: credit_note_rate
+  food_and_drink_purchases: raw_material_spend
+  days_payables_outstanding: days_payable
+  labor_cost_pct: payroll_pct_of_sales     # owner answer G2, 2026-12-02
+  facility_drawn: facilities          # 04 §10.2 facility_drawn[*]: the table's column per facility (part A2)
+  facility_repaid: facilities         # 04 §10.2 facility_repaid[*]
+  interest_by_facility: facilities    # 04 §10.2 interest_by_facility[*]
+  # 04 §10.2 ids that mean exactly what an existing id means (owner, 2026-10-24: one meaning, one id, 09 §4.3)
+  operating_net: operating_margin     # 04: revenue_invoiced − operating_spend, operating_margin's formula
+  bank_debits: category_out           # 04: every bank payment by category with its share, tied exactly to money_out
+  customer_share: top3_customer_share # 04 (E2E C2): "the largest customers' share of sales" (owner, 2026-10-27)
+  # owner 2026-12-01 (metrics-proposed-2026-12-01.yaml): industry-pack ids that mean exactly what an existing id means
+  borrowing_used: debt_outstanding
+  buying_price_per_unit: material_rate_per_unit
+  client_net_cash: party_bank_flows
+  days_in_ar: days_sales_outstanding
+  days_to_pay: days_receivable
+  days_to_pay_by_payer: party_days_to_pay
+  dso_days: days_sales_outstanding
+  food_cost_pct: cogs_pct_of_revenue    # owner 2026-11-24 (key_numbers.yaml)
+  selling_price_per_unit: revenue_per_unit
+  stock_bought_at_cost: purchases_billed
+  top_supplier_share: supplier_share
+  # live with the P&L-section rule (owner 2026-12-01)
+  stock_sold_at_cost: cogs
+  factory_gross_margin_pct: gross_margin_pct
+  job_gross_margin_pct: gross_margin_pct
+  saas_gross_margin_pct: gross_margin_pct
+  trade_margin_pct: gross_margin_pct
+  delivery_margin_pct: gross_margin_pct
+  stock_value: bs_inventory
+
+metrics_needed:
+  # Every id 04 §10.2 lists that the registry does not compute yet (checked 2026-10-24 against 04 §10.2; 09 §4.3 DTP-53
+  # asks for every missing id to be listed here with a status). Status: buildable = the pack defines it fully;
+  # needs_owner = one point the owner must settle; blocked = a definition or data field the pack lacks;
+  # draft = named by the second request's registry drafts, awaiting the owner's approval;
+  # later_step = built with the sub-step named.
+  - {id: "card_fees", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(processing_fee of records where doc_type = sales); needs: a POS or card-processor export with each sale's processing fee"}
+  - {id: "card_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(card_amount of records where doc_type = sales); needs: a POS export with the card amount of each sale"}
+  - {id: "card_fee_rate", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(card_fees), metric(card_sales)); needs: card_fees and card_sales"}
+  - {id: "delivery_commission", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(commission of records where doc_type = delivery); needs: a delivery-platform report with each order's commission"}
+  - {id: "delivery_commission_pct_of_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(delivery_commission), metric(net_sales)); needs: delivery_commission"}
+  - {id: "delivery_commission_rate", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(delivery_commission), metric(delivery_sales)); needs: delivery_commission and delivery_sales"}
+  - {id: "delivery_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(records where doc_type = delivery); needs: a delivery-platform report"}
+  - {id: "delivery_share", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(delivery_sales), metric(net_sales)); needs: delivery_sales"}
+  - {id: "in_store_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(records where doc_type = sales); needs: a POS export (in-store sales apart from delivery)"}
+  - {id: "labor_hours", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(regular_hours of records where doc_type = payroll) + sum(overtime_hours of records where doc_type = payroll); needs: payroll hours (regular and overtime) per pay run"}
+  - {id: "overtime_hours_share", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(overtime_hours), metric(labor_hours)); needs: payroll hours"}
+  - {id: "overtime_pay", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(overtime_pay of records where doc_type = payroll); needs: the payroll register's overtime column in the record table"}
+  - {id: "sales_per_labor_hour", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: metric(net_sales) / metric(labor_hours); needs: payroll hours"}
+  - {id: "labor_cost", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(gross_wages of records where doc_type = payroll) + sum(employer_taxes of records where doc_type = payroll); needs: employer taxes per pay run in the record table (payroll_cost covers gross pay today)"}
+  - {id: "gross_wages", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(gross_wages of records where doc_type = payroll); needs: the payroll register's gross column as its own field"}
+  - {id: "bill_payments", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(bill_payments); needs: bills with due dates matched to the payments"}
+  - {id: "bill_payments_late", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(bill_payments_late); needs: bills with due dates matched to the payments"}
+  - {id: "bills_paid_late_share", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(bill_payments_late), metric(bill_payments)); needs: bill_payments and bill_payments_late"}
+  - {id: "receivables_overdue", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(receivables_overdue); needs: due dates on the ageing report or the invoices"}
+  - {id: "receivables_overdue_share", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(receivables_overdue), metric(receivables_open)); needs: receivables_overdue"}
+  - {id: "top_customer_dso", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(top_customer_receivables_open) * metric(days_in_period), metric(top_customer_invoiced_gross)); needs: top-customer receivables and invoices with tax"}
+  - {id: "top_customer_invoiced_gross", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(top_customer_invoiced_gross); needs: tax per invoice"}
+  - {id: "top_customer_overdue", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(top_customer_overdue); needs: due dates per invoice"}
+  - {id: "top_customer_overdue_share", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(top_customer_overdue), metric(receivables_overdue)); needs: top_customer_overdue"}
+  - {id: "top_customer_receivables_open", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(top_customer_receivables_open); needs: an ageing report by customer"}
+  - {id: "top_customer_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(top_customer_sales); needs: a top-customer value (top_customer_share holds the share today)"}
+  - {id: "stock_change", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: builtin(stock_change); needs: opening and closing stock counts or balances by period"}
+  - {id: "stock_build_up_proxy", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: metric(goods_purchased) - ratio(metric(goods_purchased@ALL), metric(net_sales@ALL)) * metric(net_sales); needs: a ratio-times-money rule and whole-data references in both engines"}
+  - {id: "tax_on_purchases", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(tax_amount of records where doc_type = bill); needs: tax per bill in the purchase register"}
+  - {id: "tax_on_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(tax_amount of records where doc_type = invoice); needs: tax per invoice in the sales register"}
+  - {id: "invoiced_gross", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: metric(invoiced_sales) + sum(tax_amount of records where doc_type = invoice); needs: tax per invoice"}
+  - {id: "purchases_billed_gross", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(records where doc_type = bill) + sum(tax_amount of records where doc_type = bill); needs: tax per bill"}
+  - {id: "contractor_cost_pct", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(metric(category_out[contract_labor]), metric(net_sales)); needs: a contract-labour category in labels.yaml"}
+  - {id: "other_overheads_pct_of_sales", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: ratio(sum(records where doc_type = bank and direction = out and category in [repairs, marketing, linen_supplies, software, insurance]), metric(net_sales)); needs: marketing, software and supplies categories in labels.yaml"}
+  - {id: "tax_penalties", status: blocked, note: "ported from registry/diagnose/metrics.yaml (owner, 2026-12-02); its draft formula there: sum(records where doc_type = bank and direction = out and category = tax_penalty); needs: a tax-penalty category in labels.yaml"}
+  - {id: "weight_loss_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for the check that the purchase and sales records print the same unit (both engines)"}
+  - {id: "days_shipment_to_cash", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: A `shipped_on` date on sales lines (from the shipping bill; export_documents). `days_between_weighted` is days_to_pay measured from the invoice's shipped_on instead of its invoice date."}
+  - {id: "net_sales", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: Sales lines marked as discount or comp (a `category` on sales lines), or the till export's `discounts` and `comps` (pos_export)."}
+  - {id: "fabric_per_unit", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: Cutting reports with fabric kg issued (production_log gains `fabric_kg`)."}
+  - {id: "sales_by_location", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A location (site) on sales and cost lines."}
+  - {id: "sales_by_channel", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A sales channel on sales lines (store, website, marketplace, delivery app)."}
+  - {id: "problem_cost_year", status: later_step, note: "04 §10.2 / 10 §5.2: built with sub-step 10b (solutions); also named by the second request's drafts: projections.yaml"}
+  # Named by the second request's registry drafts (build/registry-drafts/: industry packs, radar, modules, forecast,
+  # follow-up and projection rules) and not in this registry (09 §4.3, DTP-53). Owner, 2026-10-24: listed, none built
+  # until the owner approves the drafts (CLAUDE.md §0 item 20) and they are copied into registry/.
+  # Owner, 2026-10-28: the 167 ids approved; each is `blocked` until 04 §10.2 defines it (the drafts' one-line
+  # definitions are not 04 definitions; many also need record fields the pack lacks). The draft files themselves
+  # stay draft and are not copied into registry/ (owner's choice, 2026-10-28).
+  - {id: "acquisition_cost_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export; three bank categories (booking_commission, paid_boost, payment_fees) in registry/labels.yaml."}
+  - {id: "adr", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export"}
+  - {id: "adr_change", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A hotel property-management export (room nights sold and available, by channel) as a new document type."}
+  - {id: "appointment_slots", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A practice-management or claims export (visits, slots, claims sent, denied, paid) as a new document type."}
+  - {id: "arr", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: subscription_export; `at_end` = the value in the period's last month."}
+  - {id: "avg_check", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pos_export"}
+  - {id: "avg_drop_value", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: delivery_log"}
+  - {id: "backlog_months", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: wip_schedule; a 'months' display format."}
+  - {id: "billable_utilization_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: timesheet_export"}
+  - {id: "cac_payback_months", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: subscription_export; a `sales_and_marketing` bank category; a 'months' display format."}
+  - {id: "card_failure_rate", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A subscription-billing export (customers, plan amounts, starts, upgrades, cancellations, failed cards) as a new document type."}
+  - {id: "card_recovery_rate", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A subscription-billing export (customers, plan amounts, starts, upgrades, cancellations, failed cards) as a new document type."}
+  - {id: "change_orders_value", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A job-cost or WIP schedule (contract value, cost to date, billed to date, % complete) as a new document type."}
+  - {id: "channel_profit", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A sales channel on sales lines (store, website, marketplace, delivery app)."}
+  - {id: "claims_value", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A practice-management or claims export (visits, slots, claims sent, denied, paid) as a new document type."}
+  - {id: "client_profit", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A timesheet export (hours by person, client and job, billable or not) as a new document type."}
+  - {id: "cost_per_good_hour", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: production_log; a P&L (cogs exists)."}
+  - {id: "cost_per_loaded_km", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A trip log or GPS export (km loaded and empty, by truck) and fuel-card statements as new document types."}
+  - {id: "cost_to_serve_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: Two bank categories: salesmen_pay (separated from other salaries) and office_costs. freight_out and rent exist. (The 2026-12-01 definition stands, od-1203-2; this only gives it data.)"}
+  - {id: "covenant_headroom", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: A 'fact(...)' function in the formula grammar to read a covenant fact (the fact kind exists; reading it in a formula does not)."}
+  - {id: "covers", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A POS export (daily sales, covers, items) as a new document type."}
+  - {id: "days_to_collect_by_type", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A hotel property-management export (room nights sold and available, by channel) as a new document type."}
+  - {id: "demurrage_detention_cost", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Export documents (shipping bills, incentive claims, documents returned, demurrage bills) as new document types. Plus a 'demurrage' bank category."}
+  - {id: "denied_claims_value", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A practice-management or claims export (visits, slots, claims sent, denied, paid) as a new document type."}
+  - {id: "documents_returned_count", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Export documents (shipping bills, incentive claims, documents returned, demurrage bills) as new document types."}
+  - {id: "effective_billable_rate", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: timesheet_export"}
+  - {id: "empty_km_share", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: trip_log"}
+  - {id: "export_receivables_aged", status: blocked, note: "owner 2026-11-16: blocked until a source supports the older-than-6-month threshold; over 90 days is never used instead (an ageing list's bands stop at over 90 days)."}
+  - {id: "fabric_per_unit_costed", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: An order book export (order lines, promised and shipped dates) as a new document type. Plus costing sheets."}
+  - {id: "fc_cash_runway", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for sub-step 10c (forecasts): Built in sub-step 10c from chapter 15 forecasts, not in step 8."}
+  - {id: "fc_loan_service_gap", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for sub-step 10c (forecasts): Built in sub-step 10c; needs the repayment-schedule fact."}
+  - {id: "food_cost_change", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Item lines on purchase bills (the purchase register does not carry items today)."}
+  - {id: "fx_invoiced_amount_fc", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: The invoice currency and foreign-currency amount on sales lines."}
+  - {id: "fx_invoiced_share", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: The invoice currency and foreign-currency amount on sales lines."}
+  - {id: "fx_sensitivity_per_unit", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: The invoice currency and foreign-currency amount on sales lines."}
+  - {id: "goppar", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export and a P&L (gross_profit, operating_expenses exist)."}
+  - {id: "gross_operating_profit", status: blocked, note: "approved 2026-12-01 as an alias of ebitda; registered when ebitda is computed (P&L-section rule)"}
+  - {id: "gross_revenue_retention", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: as net_revenue_retention; `mrr_capped` = min(mrr, the customer's starting mrr), set when read."}
+  - {id: "hired_cost_per_km", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A trip log or GPS export (km loaded and empty, by truck) and fuel-card statements as new document types. Plus a 'hired trucks' bank category."}
+  - {id: "hours_sold", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A timesheet export (hours by person, client and job, billable or not) as a new document type."}
+  - {id: "hours_used", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A timesheet export (hours by person, client and job, billable or not) as a new document type."}
+  - {id: "incentives_earned", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Export documents (shipping bills, incentive claims, documents returned, demurrage bills) as new document types."}
+  - {id: "incentives_pending", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: export_documents"}
+  - {id: "initial_denial_rate", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: claims_export"}
+  - {id: "km_per_litre", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: trip_log, fuel_statement"}
+  - {id: "km_per_truck_month", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A trip log or GPS export (km loaded and empty, by truck) and fuel-card statements as new document types."}
+  - {id: "labour_cost_vs_budget", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A job-cost or WIP schedule (contract value, cost to date, billed to date, % complete) as a new document type."}
+  - {id: "leftover_fabric_value", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A stock ageing list (items, value at cost, date received) as a new document type."}
+  - {id: "line_loading_pct", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Cutting and sewing reports (pieces cut, standard minutes, line minutes) as a new document type."}
+  - {id: "loaded_km_per_truck_month", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A trip log or GPS export (km loaded and empty, by truck) and fuel-card statements as new document types."}
+  - {id: "markdown_loss", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Web analytics and marketplace exports (visits, returns, prices) as new document types."}
+  - {id: "mrr", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A subscription-billing export (customers, plan amounts, starts, upgrades, cancellations, failed cards) as a new document type."}
+  - {id: "mrr_lost", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A subscription-billing export (customers, plan amounts, starts, upgrades, cancellations, failed cards) as a new document type."}
+  - {id: "msme_payments_late_amount", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: Which suppliers are MSME-registered (a client fact per supplier) and bill-to-payment matching for purchases (matching exists for sales only)."}
+  - {id: "msme_payments_late_count", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: Which suppliers are MSME-registered (a client fact per supplier) and bill-to-payment matching for purchases (matching exists for sales only)."}
+  - {id: "net_over_under_billing", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: wip_schedule"}
+  - {id: "net_revenue_per_room_night", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A hotel property-management export (room nights sold and available, by channel) as a new document type."}
+  - {id: "net_revenue_per_visit", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: claims_export"}
+  - {id: "net_revenue_retention", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: subscription_export; `cohort = start` marks customers paying in the period's first month; at_start/at_end."}
+  - {id: "net_revpar", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export; acquisition_cost (below)."}
+  - {id: "no_show_rate", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: claims_export"}
+  - {id: "occupancy_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export"}
+  - {id: "oee_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: production_log with good hours as printed (the log's own OEE inputs)."}
+  - {id: "off_hours_payments_amount", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: The time of day on bank lines (most statements print only the date) and a holiday calendar."}
+  - {id: "off_hours_payments_count", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Time of day on bank lines."}
+  - {id: "off_hours_payments_share", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Time of day on bank lines."}
+  - {id: "on_time_delivery_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: order_book; `on_time` and `shipped` set when the book is read (shipped_on ≤ promised_on)."}
+  - {id: "on_time_orders_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: order_book"}
+  - {id: "online_return_rate", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pos_export with a channel (or a channel on sales lines)."}
+  - {id: "open_order_hours", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: An order book export (order lines, promised and shipped dates) as a new document type. Plus standard hours per part."}
+  - {id: "order_profit", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: An order book export (order lines, promised and shipped dates) as a new document type. Plus costs coded to orders."}
+  - {id: "ota_share", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A hotel property-management export (room nights sold and available, by channel) as a new document type."}
+  - {id: "overtime_hours", status: blocked, note: "owner 2026-11-14 (B2): stays blocked; no record type prints hours."}
+  - {id: "pieces_cut", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Cutting and sewing reports (pieces cut, standard minutes, line minutes) as a new document type."}
+  - {id: "price_gap_pts", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Web analytics and marketplace exports (visits, returns, prices) as new document types."}
+  - {id: "profit_after_cost_to_serve", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A delivery log (drops, vehicle, load) as a new document type. Plus item-level costs."}
+  - {id: "profit_fade", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: wip_schedule; `bid_profit` = earned_to_date × bid_margin per job, computed when the schedule is read."}
+  - {id: "realization_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: timesheet_export"}
+  - {id: "revenue_earned", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A job-cost or WIP schedule (contract value, cost to date, billed to date, % complete) as a new document type."}
+  - {id: "revenue_per_km", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: trip_log"}
+  - {id: "revenue_per_truck_month", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: trip_log"}
+  - {id: "revpar", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: pms_export"}
+  - {id: "running_cost_per_km", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: trip_log, fuel_statement; the seven categories in registry/labels.yaml."}
+  - {id: "scheduled_debt_service_next", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: Repayment schedules as facts and a function to read the next period's rows."}
+  - {id: "scheme_claims_pending", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: scheme_claims"}
+  - {id: "scheme_income_pct", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A brand scheme-claims register as a new document type."}
+  - {id: "scheme_passed_on", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A brand scheme-claims register as a new document type."}
+  - {id: "scrap_rework_cost", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A production log (machine hours scheduled, run, stopped, good units, scrap) as a new document type."}
+  - {id: "scrap_rework_pct", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: production_log"}
+  - {id: "segment_profit", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A segment on cost lines (sales lines carry party segments today)."}
+  - {id: "sewing_efficiency", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: production_log (sewing lines)"}
+  - {id: "shrink_pct", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A stock ageing list (items, value at cost, date received) as a new document type. Plus stock counts."}
+  - {id: "sold_out_nights", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A hotel property-management export (room nights sold and available, by channel) as a new document type."}
+  - {id: "staff_hours", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A POS export (daily sales, covers, items) as a new document type. Or a rota export."}
+  - {id: "statutory_dues_next", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: Verified statutory calendar entries (registry/followup_rules.yaml) and the amounts last paid."}
+  - {id: "statutory_payments_after_due_amount", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: The statutory calendar (due dates) and tax payments labelled by tax type."}
+  - {id: "statutory_payments_after_due_count", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the client facts named: The statutory calendar (due dates) and tax payments labelled by tax type."}
+  - {id: "stock_aged_share", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A stock ageing list (items, value at cost, date received) as a new document type."}
+  - {id: "stock_over_180_days", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: stock_ageing; `age_band` set when the list is read (period end − received_on > 180 days)."}
+  - {id: "stop_hours", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A production log (machine hours scheduled, run, stopped, good units, scrap) as a new document type."}
+  - {id: "trials_started", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A subscription-billing export (customers, plan amounts, starts, upgrades, cancellations, failed cards) as a new document type."}
+  - {id: "uncoded_hours", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A timesheet export (hours by person, client and job, billable or not) as a new document type. (construction: crew timecards)"}
+  - {id: "vehicle_load_used_pct", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: A delivery log (drops, vehicle, load) as a new document type."}
+  - {id: "visits_per_provider_day", status: blocked, note: "definition and formula approved 2026-12-03 (key-numbers-proposed-2026-12-03.yaml); waiting for: claims_export; `provider_day` = provider_id + clinic_day, built when the export is read."}
+  - {id: "web_visits", status: blocked, note: "definition approved 2026-12-01 (metrics-proposed-2026-12-01.yaml); waiting for the data named: Web analytics and marketplace exports (visits, returns, prices) as new document types."}
+
+# ---------------- draft_metrics (Task G4, 2026-11-21; rewritten 2026-11-24) ----------------
+# The owner approved sections 2-4 of build/notes/metric-definitions-proposal-2026-11-24.md and then this final text
+# (both 2026-11-24): EBIT includes other income; classes for depreciation/amortisation and bad debts; borrowing_rate is
+# percent per year (stated rate first); a customer payment-terms fact. `status: approved` is each text's approval.
+# Still kept OUT of `metrics:`: step 8 does not compute these yet (a separate section). The file's approval of 2026-11-14
+# does not cover them; the owner approved their text on 2026-11-24. The analysis input gate (S08) and step 13's O2 accept their ids. `blocked_on` says what code still lacks;
+# until then "not measurable". `draft_status` is the status Task 2 gives the same entry in
+# build/registry-drafts/metrics.yaml, which holds the same P&L formulas (tests/analysis/test_real_registry.py).
+# revenue_growth_pct was not changed.
+draft_metrics:
+  - id: revenue_growth_pct
+    status: approved
+    draft_status: proposed
+    version: 1
+    display_name: "Sales growth"
+    type: pct
+    definition: "Change in sales invoiced against the previous full fiscal year."
+    includes: "Full fiscal years only."
+    excludes: "Partial years and quarters."
+    sources_required: [sales_register]
+    if_missing: "Not measurable when either year is missing, or the previous year's sales are zero or negative."
+    polarity: up_good
+    source: "Tivor proposal"
+    meaning: "Change in invoiced sales against the previous full fiscal year"
+    formula: "ratio(metric(revenue_invoiced) - metric(revenue_invoiced@PREV), metric(revenue_invoiced@PREV))"
+    base: "revenue_invoiced@PREV"
+    periods: year
+    review: growth
+    display: pct
+    display_precision: 1
+    display_sign: true
+
+  - id: interest_expense
+    status: approved
+    draft_status: model
+    display_name: "Interest and finance costs (P&L)"
+    type: money
+    tax_basis: not_applicable
+    definition: "P&L lines a person classed as interest and finance costs, wherever the P&L prints them. interest_cost is the separate cash figure."
+    includes: "Every P&L line of class finance_costs."
+    excludes: "Interest only seen in the bank statement."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable without a P&L by month, or while any P&L line of the period has no confirmed class. Zero only when every line is classed and none is in this class."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_bad
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    record_formula: "sum(records where doc_type = pl and account_class = finance_costs and direction = out) - sum(records where doc_type = pl and account_class = finance_costs and direction = in)"
+    display: money
+
+  - id: income_tax
+    status: approved
+    draft_status: model
+    display_name: "Income tax (P&L)"
+    type: money
+    tax_basis: not_applicable
+    definition: "P&L lines a person classed as income tax, current and deferred."
+    includes: "Every P&L line of class tax_expense."
+    excludes: "GST, sales tax and payroll taxes."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable without a P&L by month, or while any P&L line of the period has no confirmed class. Zero only when every line is classed and none is in this class."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: neutral
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    record_formula: "sum(records where doc_type = pl and account_class = tax_expense and direction = out) - sum(records where doc_type = pl and account_class = tax_expense and direction = in)"
+    display: money
+
+  - id: depreciation_amortisation
+    status: approved
+    draft_status: model
+    display_name: "Depreciation and amortisation"
+    type: money
+    tax_basis: not_applicable
+    definition: "P&L lines a person classed as depreciation and amortisation."
+    includes: "Every P&L line of class depreciation_amortisation."
+    excludes: "Lines a person gave another class."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable without a P&L by month, or while any P&L line of the period has no confirmed class. Zero only when every line is classed and none is in this class."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: neutral
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    record_formula: "sum(records where doc_type = pl and account_class = depreciation_amortisation and direction = out) - sum(records where doc_type = pl and account_class = depreciation_amortisation and direction = in)"
+    display: money
+
+  - id: bad_debts
+    status: approved
+    draft_status: model
+    display_name: "Bad debts written off"
+    type: money
+    tax_basis: undeclared
+    definition: "P&L lines a person classed as bad debts written off."
+    includes: "Every P&L line of class bad_debts."
+    excludes: "Credit notes for returns or price changes; invoices still open, however old."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable without a P&L by month, or while any P&L line of the period has no confirmed class. Zero only when every line is classed and none is in this class. Open old invoices are never counted as written off."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_bad
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    record_formula: "sum(records where doc_type = pl and account_class = bad_debts and direction = out) - sum(records where doc_type = pl and account_class = bad_debts and direction = in)"
+    display: money
+
+  - id: profit_before_tax
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "Profit before tax"
+    type: money
+    tax_basis: excl_tax
+    definition: "The P&L's net result with income tax added back."
+    includes: "pl_net_result and income_tax of the same period; other income and other expenses are in it."
+    excludes: "Dividends."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when pl_net_result or income_tax is not measurable."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "metric(pl_net_result) + metric(income_tax)"
+    display: money
+
+  - id: ebit
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "Profit before interest and tax (EBIT)"
+    type: money
+    tax_basis: excl_tax
+    definition: "Profit before tax with interest and finance costs added back. It includes other income; operating_margin is the operating-only figure."
+    includes: "profit_before_tax and interest_expense of the same period."
+    excludes: "Interest, finance costs and income tax."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when profit before tax or interest is not measurable."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "metric(profit_before_tax) + metric(interest_expense)"
+    display: money
+
+  - id: ebitda
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "EBITDA"
+    type: money
+    tax_basis: excl_tax
+    definition: "EBIT with depreciation and amortisation added back."
+    includes: "ebit and depreciation_amortisation of the same period; other income is in it."
+    excludes: "Interest, tax, depreciation and amortisation."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when EBIT or depreciation and amortisation is not measurable."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "metric(ebit) + metric(depreciation_amortisation)"
+    display: money
+
+  - id: pat
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "Profit after tax"
+    type: money
+    tax_basis: excl_tax
+    definition: "The P&L's net result, all five sections, when the P&L carries income tax or the business pays none itself."
+    includes: "Every leaf line of the P&L."
+    excludes: "Dividends."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when the P&L has no income tax line and no fact says the business pays no income tax itself; pl_net_result is shown instead, under its own name."
+    blocked_on: "a rule in step 8 that an income tax line, or a no-income-tax fact, is present (needs classed P&L lines)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "metric(pl_net_result)"
+    display: money
+
+  - id: ebitda_margin_pct
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "EBITDA margin"
+    type: pct
+    definition: "EBITDA as a share of the P&L's income section, both from the same P&L."
+    includes: "ebitda over pl_income, same period."
+    excludes: "Other income in the bottom figure; the sales register."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when ebitda is not measurable, or P&L income is zero, negative or missing."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "ratio(metric(ebitda), metric(pl_income))"
+    base: pl_income
+    periods: any
+    review: margin
+    display: pct
+    display_precision: 1
+    display_sign: true
+
+  - id: ebit_margin_pct
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "EBIT margin"
+    type: pct
+    definition: "EBIT as a share of the P&L's income section, both from the same P&L."
+    includes: "ebit over pl_income, same period."
+    excludes: "Other income in the bottom figure; the sales register."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when ebit is not measurable, or P&L income is zero, negative or missing."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "ratio(metric(ebit), metric(pl_income))"
+    base: pl_income
+    periods: any
+    review: margin
+    display: pct
+    display_precision: 1
+    display_sign: true
+
+  - id: pat_margin_pct
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "Profit after tax margin"
+    type: pct
+    definition: "Profit after tax as a share of the P&L's income section, both from the same P&L."
+    includes: "pat over pl_income, same period."
+    excludes: "Other income in the bottom figure; the sales register."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when pat is not measurable, or P&L income is zero, negative or missing."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "ratio(metric(pat), metric(pl_income))"
+    base: pl_income
+    periods: any
+    review: margin
+    display: pct
+    display_precision: 1
+    display_sign: true
+
+  - id: interest_coverage_ebit
+    status: approved
+    draft_status: proposed
+    version: 2
+    display_name: "Interest coverage (EBIT basis)"
+    type: ratio
+    definition: "EBIT divided by interest and finance costs, both from the P&L. interest_cover is the separate cash figure."
+    includes: "ebit over interest_expense, same period."
+    excludes: "Principal repayments."
+    sources_required: [profit_and_loss]
+    if_missing: "Not measurable when interest is zero, or EBIT is negative (the business did not cover its interest)."
+    blocked_on: "a person-confirmed class on P&L lines, and account_class carried onto P&L rows in both engines (step 7 and step 8)"
+    polarity: up_good
+    source: "Owner 2026-11-24 (metric definitions proposal)"
+    formula: "cover_ratio(metric(ebit), metric(interest_expense))"
+    base: interest_expense
+    non_negative: ebit
+    periods: any
+    display: ratio
+
+  - id: borrowing_rate
+    status: approved
+    draft_status: tivor_draft_2026_11_23
+    version: 1
+    display_name: "Interest rate paid on borrowing"
+    type: pct
+    definition: "Yearly interest rate on the business's borrowing, in percent a year. The rate in the loan papers, or stated by the owner (tag A), is used when there is one; otherwise interest paid in the fiscal year over the average of the debt at the start and end of the year (tag D)."
+    includes: "The stated rate; otherwise interest_cost over the average of debt_outstanding at the two year ends."
+    excludes: "Bank charges and principal; debt worked out from drawn minus repaid (N13); a sample or market rate."
+    sources_required: [bank_statement, lender_statement]
+    if_missing: "Not measurable without a stated rate and without lender statements for both year ends, or when the average debt is zero. The two-year-end average is marked as rough for a limit that moves within the year."
+    blocked_on: "reading a stated rate: formulas cannot read a fact, and a rate fact can only be entered as money per unit. The calculated route (the formula) is ready"
+    polarity: up_bad
+    source: "Tivor draft (B5), corrected under the owner answers of 2026-11-24"
+    formula: "ratio(metric(interest_cost), (metric(debt_outstanding@PREV) + metric(debt_outstanding)) / 2)"
+    base: debt_outstanding
+    periods: year
+    display: pct
+    display_precision: 1
+    display_sign: false
+
+  - id: late_payment_cost
+    status: approved
+    draft_status: tivor_draft_2026_11_23
+    version: 1
+    display_name: "Yearly cost of customers paying late"
+    type: money
+    tax_basis: not_applicable
+    definition: "The interest cost, for the fiscal year, of the money held up because customers pay later than the agreed terms."
+    includes: "Days beyond terms times one day's invoiced sales, at borrowing_rate."
+    excludes: "Bad debts; late fees charged to customers; invoices still unpaid (days_receivable counts paid invoices only, so this can be too low)."
+    sources_required: [bank_statement, sales_register, lender_statement]
+    if_missing: "Not measurable when days to get paid or the borrowing rate is not measurable, or the owner has stated no customer payment terms."
+    blocked_on: "reading the customer payment-terms fact in a formula (the fact itself exists since 2026-11-24)"
+    polarity: up_bad
+    source: "Tivor draft (B5), corrected under the owner answers of 2026-11-24"
+    computation: "max(days_receivable - customer payment terms in days (payment_terms fact for all_customers, tag A), 0) * revenue_invoiced / days in the year * borrowing_rate as a share"
+    periods: year
+    display: money

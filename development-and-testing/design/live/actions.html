@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions · Tivor Live</title>
+<meta name="description" content="Tivor Live Actions: drafts waiting for a person. Each shows what it does, the amounts from code, why, proof and effect. Nothing happens without approval.">
+<link rel="stylesheet" href="../mockups-v3/assets/tokens.css">
+<link rel="stylesheet" href="assets/live.css">
+<script src="assets/live-data.js"></script>
+<script src="assets/live.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the drafts</a>
+<div id="lv-shell"></div>
+<main id="main" class="lv-page" tabindex="-1"><noscript><p>This mockup needs JavaScript to show the sample site.</p></noscript></main>
+<div id="lv-footer"></div>
+<script>
+(function () {
+  var esc = LV.esc;
+  var VIEW = 'waiting';
+  var RES = {}; // draft id -> {state, text} (sample, this page only)
+
+  var EFFECT = {
+    internal: { word: 'Stays inside Live', glyph: '○' },
+    file: { word: 'Makes a file for a person to load', glyph: '□' },
+    ledger: { word: 'Written to your books as a draft', glyph: '■' }
+  };
+
+  function card(x, i) {
+    var r = RES[x.id];
+    var e = EFFECT[x.effect];
+    var tags = '<span class="lv-pill lv-pill--soft">' + e.glyph + ' ' + esc(e.word) + '</span>' +
+      (x.stepUp ? '<span class="lv-pill lv-pill--soft">Needs your one-time code</span>' : '') +
+      (x.second ? '<span class="lv-pill lv-pill--q">Needs a second, different approver</span>' : '');
+    var foot;
+    if (r) {
+      foot = '<p class="lv-state">' + LV.st(r.state, r.word) + '</p><p class="lv-small lv-ink2">' + esc(r.text) + '</p>' +
+        (r.copy ? '<div class="lv-field"><label for="cp-' + x.id + '">Text to copy into your own email</label><textarea id="cp-' + x.id + '" class="lv-textarea" readonly>' + esc(r.copy) + '</textarea></div>' : '');
+    } else {
+      foot = '<div class="lv-actions-row">' +
+        '<button type="button" class="btn ' + (i === 0 ? 'btn--secondary' : 'btn--secondary') + ' btn--lg" data-act="approve" data-id="' + x.id + '">Approve</button>' +
+        '<button type="button" class="lv-link" data-act="decline" data-id="' + x.id + '">Decline</button>' +
+        (x.effect === 'internal' ? '<button type="button" class="lv-link" data-act="editp" data-id="' + x.id + '">Change the tone</button>' : '') +
+        '</div>';
+    }
+    return '<article class="lv-item' + (i === 0 && !r ? ' lv-item--top' : '') + '" id="dr-' + x.id + '" tabindex="-1" aria-labelledby="dr-' + x.id + '-h">' +
+      '<div class="lv-item__head"><span class="lv-item__n" aria-hidden="true">' + (i + 1) + '</span><div>' +
+        '<h2 class="lv-item__h" id="dr-' + x.id + '-h">' + esc(x.type) + '</h2>' +
+        '<p class="lv-item__meta"><a href="explore.html?o=' + esc(x.obj) + '">' + esc(x.thing) + '</a><span>' + esc(x.drafted) + '</span><span>' + esc(x.expires) + '</span></p>' +
+      '</div></div>' +
+      '<div class="lv-item__body">' +
+        '<div class="so-kinds">' + tags + '</div>' +
+        '<ul class="lv-lines">' + x.lines.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><span>' + LV.fig(l[1], l[2]) + '</span></li>'; }).join('') + '</ul>' +
+        '<p><b>Why:</b> ' + esc(x.why) + '</p>' +
+        '<details class="lv-fold"><summary>Proof</summary><div>' + LV.proof(x.proof) + '</div></details>' +
+        '<p class="lv-happens"><b>If you approve:</b> <span>' + esc(x.happens) + '</span></p>' +
+        foot +
+      '</div></article>';
+  }
+
+  function render(d) {
+    var A = d.actions;
+    var waiting = A.drafts.filter(function (x) { return !RES[x.id]; }).length;
+    var body = VIEW === 'waiting'
+      ? '<div class="lv-cards">' + A.drafts.map(card).join('') + '</div>'
+      : '<div class="lv-rows">' + A.history.map(function (h) {
+          return '<div class="lv-row"><div class="lv-row__main"><b>' + esc(h.what) + '</b><span class="lv-small lv-ink2">' + esc(h.detail) + '</span></div><div class="lv-row__side"><span class="lv-small">' + esc(h.result) + '</span><br><span class="lv-xs lv-ink2">' + esc(h.when) + '</span></div></div>';
+        }).join('') + '</div><p class="lv-small lv-ink2">To undo something already written, use “Reverse” on its history item: it makes a new reversing draft that needs its own approval. Nothing is ever deleted.</p>';
+    return LV.head({ eyebrow: 'Actions', title: waiting ? waiting + ' drafts are waiting for you' : 'Nothing is waiting for you',
+        lede: 'Drafts made by an AI helper or by a person. You approve or decline each one here, on the website.',
+        action: waiting ? LV.big('Approve', 'approveTop') : '' }) +
+      '<div class="lv-banner"><span class="lv-note__i" aria-hidden="true">!</span><div><b>Nothing happens without approval.</b>' +
+        '<span class="lv-small">Live never sends messages, pays, moves money or deletes records. Approving a reminder gives you text to send yourself. Money drafts need your one-time code; above ' + esc(A.threshold) + ' a second, different person must approve too. AI helpers can never approve.</span></div></div>' +
+      '<div class="lv-filter" role="group" aria-label="Show">' +
+        [['waiting', 'Waiting (' + waiting + ')'], ['history', 'History']].map(function (f) {
+          return '<button type="button" data-act="view" data-view="' + f[0] + '" aria-pressed="' + (VIEW === f[0]) + '">' + f[1] + '</button>';
+        }).join('') + '</div>' +
+      (VIEW === 'waiting' ? '<p class="lv-codenote"><span class="lv-codenote__i" aria-hidden="true">123</span><span>Every amount on a draft is worked out again by code from the checked records when you open it. The AI helper picks the thing and writes the why. It never types a number.</span></p>' : '') + body;
+  }
+
+  function find(id) { var r = null; LV.data().actions.drafts.forEach(function (x) { if (x.id === id) { r = x; } }); return r; }
+  function reminderText(x) {
+    return 'Hello,\n\nA friendly reminder about ' + x.thing + ': ' + x.lines.map(function (l) { return l[0].toLowerCase() + ' ' + l[1]; }).join(', ') +
+      '. Could you let us know when we can expect payment?\n\nThank you,\n' + LV.data().me.name + ', ' + LV.data().name;
+  }
+  function approved(x) {
+    if (x.second) {
+      RES[x.id] = { state: 'wait', word: 'Approved by you: waiting for a second approver', text: 'Over ' + LV.data().actions.threshold + ', so another approver (not you) must approve it too before the file is made.' };
+    } else if (x.effect === 'internal') {
+      RES[x.id] = { state: 'ok', word: 'Approved by you', text: 'Copy the text below into your own email. Live sends nothing. Recorded in the activity log.', copy: /reminder/i.test(x.type) ? reminderText(x) : null };
+    } else {
+      RES[x.id] = { state: 'run', word: 'Approved: file ready for your accountant', text: 'Marked done only when the record shows up in your books. Until then it stays “waiting for your books”.' };
+    }
+    LV.rerender();
+    var c = LV.$('#dr-' + x.id); if (c) { c.focus(); }
+  }
+  function approve(x) {
+    var body = '<p><b>' + esc(x.type) + '</b><br>' + esc(x.thing) + '</p><ul class="lv-lines">' + x.lines.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><span>' + LV.fig(l[1], l[2]) + '</span></li>'; }).join('') + '</ul>' +
+      '<p class="lv-happens"><b>What happens:</b> <span>' + esc(x.happens) + '</span></p>';
+    if (x.stepUp) {
+      LV.stepUp({ title: 'Approve this draft', body: body, because: 'draft has a money effect', ok: 'Approve', onOk: function () { approved(x); LV.toast('Approved. Recorded in the activity log.'); } });
+    } else {
+      LV.modal({ title: 'Approve this draft', body: body, ok: 'Approve', onOk: function () { approved(x); LV.toast('Approved. Recorded in the activity log.'); } });
+    }
+  }
+  LV.on('view', function (el) { VIEW = el.getAttribute('data-view'); LV.rerender(); LV.$('[data-act="view"][data-view="' + VIEW + '"]').focus(); });
+  LV.on('approve', function (el) { approve(find(el.getAttribute('data-id'))); });
+  LV.on('approveTop', function () {
+    var x = null; LV.data().actions.drafts.forEach(function (d) { if (!x && !RES[d.id]) { x = d; } });
+    if (x) { approve(x); }
+  });
+  LV.on('decline', function (el) {
+    var x = find(el.getAttribute('data-id'));
+    LV.reason({ title: 'Decline this draft', body: '<p>' + esc(x.type) + ' · ' + esc(x.thing) + '</p>', label: 'Why are you declining it?', required: true, ok: 'Decline',
+      onOk: function (r, t) { RES[x.id] = { state: 'off', word: 'Declined by you', text: 'Reason: ' + t }; LV.rerender(); LV.toast('Declined. Your reason helps the AI helper draft better next time.'); } });
+  });
+  LV.on('editp', function (el) {
+    LV.reason({ title: 'Change the tone', legend: 'Tone', choices: ['Polite', 'Firm'], label: 'Anything to add', ok: 'Save',
+      onOk: function (r) { LV.toast('Tone set to “' + r + '”. Code checked the draft again.'); } });
+  });
+  LV.page('actions', render, { title: 'Actions' });
+})();
+</script>
+</body>
+</html>

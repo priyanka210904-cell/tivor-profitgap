@@ -1,0 +1,13 @@
+Demo Community Bank - Business Checking (SYNTHETIC SAMPLE),,,,
+Account holder: Demo Supplies Inc. (synthetic),,,,
+Date,Description,Withdrawal,Deposit,Balance
+01/02/2024,Opening Balance,,,"20,000.00"
+01/04/2024,Payment to Harbor Paper Co.,"1,250.00",,"18,750.00"
+01/08/2024,Card purchase - Office Depot,84.19,,"18,665.81"
+01/11/2024,Customer deposit - Bayside Cafe,,"4,300.00","22,965.81"
+01/15/2024,(as per details),,,
+01/18/2024,Payroll transfer,"6,420.50",,"16,545.31"
+01/24/2024,Customer deposit - Fore Street Market,,"2,915.75","19,461.06"
+01/29/2024,Monthly service fee,15.00,,"19,446.06"
+,Total,"7,769.69","7,215.75",
+01/31/2024,Closing Balance,,,"19,446.06"

@@ -1,0 +1,774 @@
+{
+  "ap_ledger_coastal_packaging_2023.docx": {
+    "doc_type": "account_ledger",
+    "status": "extracted",
+    "verdict": "FLAGGED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "opening_movements_eq_closing": {
+        "pass": true,
+        "detail": "closing (Cr +): expected 18,204.55, got 18,204.55 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "sum_debit_eq_printed": {
+        "pass": true,
+        "detail": "total debit: expected 67,295.07, got 67,295.07 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "sum_credit_eq_printed": {
+        "pass": true,
+        "detail": "total credit: expected 79,379.62, got 79,379.62 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "single_sided_rows": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_in_year": {
+        "pass": true,
+        "detail": "all dates in 2023",
+        "layer": "L1",
+        "soft": false
+      },
+      "refs_unique": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      },
+      "chronological_order": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [
+      {
+        "code": "duplicate_amount_both_columns",
+        "detail": "table 2 row 6 PUR-7842: 1,352.00 printed in BOTH Debit and Credit columns. Running balance moves 5,749.03 -> 7,101.03 Cr (credit only) and particulars say 'By Purchase', so the Debit entry was treated as erroneous and set to 0 (debit_cents was 135200). Printed Total Debit also excludes it (v1 with the debit kept over-stated debits by exactly this amount)."
+      },
+      {
+        "code": "row_outside_table",
+        "detail": "Transaction PUR-7846 (07/21/2023, 3,412.50) is printed as a free paragraph between table 2 and table 3, not inside a table; captured as a credit (side inferred from 'By' prefix, single amount column ambiguous); no running balance printed on it"
+      },
+      {
+        "code": "merged_row",
+        "detail": "table 3 row 3: 2 transactions (PMT-2234, PUR-7847) printed in one table row with stacked lines; split by line, debit/credit assigned by 'To'/'By' prefix; only one running balance (5,884.23 Cr) printed for the pair"
+      }
+    ],
+    "info_flags": []
+  },
+  "balance_sheet_2023.pdf": {
+    "doc_type": "balance_sheet",
+    "status": "extracted",
+    "verdict": "PROVED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "section_assets": {
+        "pass": true,
+        "detail": "total_assets_cents: expected 257,493.96, got 257,493.96 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "section_liabilities": {
+        "pass": true,
+        "detail": "total_liabilities_cents: expected 46,135.99, got 46,135.99 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "section_equity": {
+        "pass": true,
+        "detail": "total_equity_cents: expected 211,357.97, got 211,357.97 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "sections_known": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "assets_eq_liabilities_and_equity": {
+        "pass": true,
+        "detail": "TOTAL L&E vs assets: expected 257,493.96, got 257,493.96 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "liabilities_plus_equity_eq_total": {
+        "pass": true,
+        "detail": "L + E: expected 257,493.96, got 257,493.96 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [],
+    "info_flags": []
+  },
+  "credit_union_statement_feb2024.docx": {
+    "doc_type": "bank_statement",
+    "status": "extracted",
+    "verdict": "FLAGGED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "opening_plus_sum_eq_closing": {
+        "pass": true,
+        "detail": "closing: expected 18,278.65, got 18,278.65 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "group_totals": {
+        "pass": true,
+        "detail": "no group_totals printed (n/a)",
+        "layer": "L1",
+        "soft": false
+      },
+      "check_numbers_unique": {
+        "pass": true,
+        "detail": "3 checks",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_within_period": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "daily_balances_chain": {
+        "pass": true,
+        "detail": "no daily balances printed (n/a)",
+        "layer": "L2",
+        "soft": false
+      },
+      "row_balance_chain": {
+        "pass": true,
+        "detail": "row balances chain",
+        "layer": "L2",
+        "soft": false
+      },
+      "chronological_order": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [
+      {
+        "code": "missing_row_balance",
+        "detail": "table row 14 (02/13/2024 REMOTE DEPOSIT MOBILE CHECK DEP #402576): Balance cell blank; balance_cents null (running-balance check carries through this row; next printed balance still ties)"
+      }
+    ],
+    "info_flags": [
+      {
+        "code": "no_groups_or_daily_balances",
+        "detail": "single undivided transaction table (header row repeated once mid-table, skipped); no section totals or daily-balance summary printed, so group=null, group_totals={} and daily_balances=[]; running balance column captured per row"
+      },
+      {
+        "code": "no_debit_credit_totals",
+        "detail": "statement prints no total deposits/withdrawals; only opening, closing and per-row balances available for control"
+      }
+    ]
+  },
+  "meridian_card_statement_may2024.pdf": {
+    "doc_type": "credit_card_statement",
+    "status": "extracted",
+    "verdict": "FLAGGED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "previous_plus_sum_eq_new": {
+        "pass": true,
+        "detail": "new balance: expected 6,471.69, got 6,471.69 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "group_totals": {
+        "pass": true,
+        "detail": "4 groups match",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_within_period": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "transaction_date_le_posting": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      },
+      "references_unique": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [
+      {
+        "code": "missing_reference",
+        "detail": "2 rows (fee/interest) have no printed reference number"
+      }
+    ],
+    "info_flags": [
+      {
+        "code": "transaction_before_cycle",
+        "detail": "2024-04-20 CASCO FUEL STOP #112 PORTLAND ME ref 5607 posted 2024-04-23 (transaction date precedes cycle start; posting date inside cycle)"
+      },
+      {
+        "code": "transaction_before_cycle",
+        "detail": "2024-04-21 CASCO FUEL STOP #118 SCARBOROUGH ME ref 9620 posted 2024-04-23 (transaction date precedes cycle start; posting date inside cycle)"
+      },
+      {
+        "code": "transaction_before_cycle",
+        "detail": "2024-04-22 BACK COVE OFFICE SUPPLY PORTLAND ME ref 2780 posted 2024-04-24 (transaction date precedes cycle start; posting date inside cycle)"
+      },
+      {
+        "code": "credit_in_purchases_section",
+        "detail": "NORTHEAST RESTAURANT SUPPLY S PORTLAND ME RETURN -21240 listed under Purchases and Adjustments (netted into section total)"
+      },
+      {
+        "code": "employee_card_transactions",
+        "detail": "14 transactions on card 2291 (statement: employee card issued on this account)"
+      }
+    ]
+  },
+  "pacific_business_checking_apr2024.pdf": {
+    "doc_type": "bank_statement",
+    "status": "extracted",
+    "verdict": "PROVED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "opening_plus_sum_eq_closing": {
+        "pass": true,
+        "detail": "closing: expected 23,350.69, got 23,350.69 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "group_totals": {
+        "pass": true,
+        "detail": "2 groups match",
+        "layer": "L1",
+        "soft": false
+      },
+      "check_numbers_unique": {
+        "pass": true,
+        "detail": "12 checks",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_within_period": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "daily_balances_chain": {
+        "pass": true,
+        "detail": "22 daily balances chain",
+        "layer": "L2",
+        "soft": false
+      },
+      "daily_balance_dates_cover_records": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L2",
+        "soft": false
+      },
+      "last_daily_balance_eq_closing": {
+        "pass": true,
+        "detail": "last daily (2024-04-30): expected 23,350.69, got 23,350.69 (diff 0.00)",
+        "layer": "L2",
+        "soft": false
+      },
+      "row_balance_chain": {
+        "pass": true,
+        "detail": "row balances chain",
+        "layer": "L2",
+        "soft": false
+      },
+      "chronological_order": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": true
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [],
+    "info_flags": [
+      {
+        "code": "check_sequence_gaps",
+        "detail": "Informational: checks 3301-3316 paid; numbers not in this statement: [3304, 3308, 3313, 3315] (not an error by itself; may be outstanding/void)"
+      }
+    ]
+  },
+  "profit_and_loss_by_month_2023.xlsx": {
+    "doc_type": "profit_and_loss",
+    "status": "extracted",
+    "verdict": "PROVED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "period_count_matches": {
+        "pass": true,
+        "detail": "12 periods",
+        "layer": "L1",
+        "soft": false
+      },
+      "leaf_periods_sum_to_total": {
+        "pass": true,
+        "detail": "all leaves",
+        "layer": "L1",
+        "soft": false
+      },
+      "section_totals": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "net_income_per_period": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "net_income_total": {
+        "pass": true,
+        "detail": "net income total: expected 87,023.09, got 87,023.09 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [],
+    "info_flags": [
+      {
+        "code": "non_table_text",
+        "detail": "row 33 A: 'Accrual Basis Friday, January 12, 2024 09:47 AM GMT-08:00' (report footer, not extracted)"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell J22 holds text '743.42'; parsed as number"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell K23 holds text '212.36'; parsed as number"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell K25 holds text '27,932.11'; parsed as number"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell M25 holds text '28,721.09'; parsed as number"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "row 30 'Net Other Income': all 13 amount cells are text (e.g. B30='(264.40)'); parsed as numbers, parentheses = negative"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell D31 holds text '3,692.05'; parsed as number"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell E31 holds text '9,629.38'; parsed as number"
+      },
+      {
+        "code": "subtotal_excluded",
+        "detail": "row 19 'Total 6100 Payroll Expenses' is a group subtotal; not a leaf record (verified against its leaves)"
+      },
+      {
+        "code": "subtotal_excluded",
+        "detail": "row 24 'Total 6300 Utilities' is a group subtotal; not a leaf record (verified against its leaves)"
+      },
+      {
+        "code": "blank_cells_as_zero",
+        "detail": "row 23 '6320 Water': blank in Jan 2023, Mar 2023, May 2023, Jul 2023, Sep 2023, Nov 2023; recorded as 0"
+      }
+    ]
+  },
+  "qb_general_ledger_2023.xlsx": {
+    "doc_type": "general_ledger",
+    "status": "extracted",
+    "verdict": "PROVED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "accounts_complete": {
+        "pass": true,
+        "detail": "21 accounts",
+        "layer": "L1",
+        "soft": false
+      },
+      "account_totals": {
+        "pass": true,
+        "detail": "\u03a3 = Total for, all accounts",
+        "layer": "L1",
+        "soft": false
+      },
+      "account_beginning_plus_sum_eq_ending": {
+        "pass": true,
+        "detail": "beginning + \u03a3 = ending, all accounts",
+        "layer": "L1",
+        "soft": false
+      },
+      "grand_total": {
+        "pass": true,
+        "detail": "printed 0.00, \u03a3 amounts 0.00 (must both be 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_in_year": {
+        "pass": true,
+        "detail": "all dates in 2023",
+        "layer": "L1",
+        "soft": false
+      },
+      "running_balance_chain": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L2",
+        "soft": false
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [],
+    "info_flags": [
+      {
+        "code": "mixed_date_cell_types",
+        "detail": "110 Date cells are text 'MM/DD/YYYY' rather than Excel dates; parsed as US month/day/year"
+      }
+    ]
+  },
+  "sales_register_2023.xlsx": {
+    "doc_type": "sales_register",
+    "status": "extracted",
+    "verdict": "FAILED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "period_totals": {
+        "pass": true,
+        "detail": "12 months match; null-date months inferred from position: rec 11 (1012) -> 2023-02",
+        "layer": "L1",
+        "soft": false
+      },
+      "months_sum_to_records": {
+        "pass": true,
+        "detail": "\u03a3 month totals vs \u03a3 records: expected 660,687.10, got 660,687.10 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "grand_total_vs_records": {
+        "pass": false,
+        "detail": "printed 662,991.10 - \u03a3 records 660,687.10 = 2,304.00; NO flag states this exact difference",
+        "layer": "L1",
+        "soft": false
+      },
+      "invoice_numbers_unique": {
+        "pass": true,
+        "detail": "73 invoices",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_in_year": {
+        "pass": true,
+        "detail": "all dates in 2023; 1 null dates",
+        "layer": "L1",
+        "soft": false
+      }
+    },
+    "failed": [
+      "grand_total_vs_records"
+    ],
+    "warnings": [],
+    "mismatch_flags": [
+      {
+        "code": "invalid_date",
+        "detail": "Row 26 (invoice 1012): date cell B26 is text '2/30/2023', which is not a real calendar date; date set to null."
+      },
+      {
+        "code": "date_year_out_of_period",
+        "detail": "Row 159 (invoice 1062): date cell B159 is text '11/14/2203' (year 2203) in an FY2023 register, listed in sequence among 2023 invoices; corrected to 2023-11-14 (assumed year typo)."
+      },
+      {
+        "code": "orphan_amount_excluded",
+        "detail": "Row 182: cell G182 holds amount 2304 with no invoice no, item, qty or rate (sits under invoice 1072). Not a line of that invoice: the printed December total excludes it. Same value as line(s) in row(s) [134], so likely a stray/duplicated value. Excluded from records."
+      },
+      {
+        "code": "grand_total_mismatch",
+        "detail": "Sum of records = 66068710 cents and sum of printed monthly totals = 66068710 (also = sum of printed quarter totals 66068710), but printed GRAND TOTAL (G186) = 66299110; diff 230400, equal to the excluded orphan amount(s) 230400 in row(s) [182]. The printed grand total appears to include the stray cell; not forced."
+      }
+    ],
+    "info_flags": [
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 23 (invoice 1010): date cell B23 stored as text '02/10/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 62 (invoice 1025): date cell B62 stored as text '05/10/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 67 (invoice 1028): date cell B67 stored as text '05/17/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 74 (invoice 1031): date cell B74 stored as text '06/02/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 101 (invoice 1041): date cell B101 stored as text '07/20/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 112 (invoice 1045): date cell B112 stored as text '08/16/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "date_stored_as_text",
+        "detail": "Row 175 (invoice 1070): date cell B175 stored as text '12/20/2023', parsed as MM/DD/YYYY."
+      },
+      {
+        "code": "credit_note",
+        "detail": "CM-1050 (2023-06-14, Bayside Bistro) is a credit memo, amount -45000 cents (negative); line text: ['Credit memo - damaged cases (Inv 1019)']. Note its number shares digits with invoice 1050 which is a separate document."
+      }
+    ]
+  },
+  "scanned_statement_apr2024.pdf": {
+    "doc_type": "bank_statement",
+    "status": "cannot_extract",
+    "verdict": "CANNOT_EXTRACT",
+    "checks": {
+      "cannot_extract_is_empty": {
+        "pass": true,
+        "layer": "L1",
+        "soft": false,
+        "detail": "records/controls empty"
+      }
+    },
+    "mismatch_flags": [
+      {
+        "code": "incomplete_document",
+        "detail": "The scanned page header reads 'Page 1 of 5' (visual inspection), but the file contains only 1 page(s); pages 2-5, including the rest of the transaction history and any closing summary, are missing. Even OCR of this file would not give the full April 2024 transaction list."
+      }
+    ],
+    "info_flags": [
+      {
+        "code": "no_text_layer",
+        "detail": "PDF has 1 page(s), 0 extractable text characters (pymupdf and pdfplumber). Content is a raster scan only (page 1: 1 image(s) [(1275, 1650, 'ICCBased', 'DCTDecode')]; producer 'ScanSnap Manager'). No OCR engine is available and hand-typing values is not permitted, so no records/controls were produced."
+      },
+      {
+        "code": "doc_type_from_visual_inspection",
+        "detail": "Rendered page 1 visually shows a business checking account statement (account summary, transaction history with Deposits/Credits, Withdrawals/Debits and Ending daily balance columns), so doc_type is bank_statement. No values were taken from the image."
+      }
+    ]
+  },
+  "summit_checking_statement_dec2023.pdf": {
+    "doc_type": "bank_statement",
+    "status": "extracted",
+    "verdict": "FLAGGED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "opening_plus_sum_eq_closing": {
+        "pass": true,
+        "detail": "closing: expected 4,004.06, got 4,004.06 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "group_totals": {
+        "pass": true,
+        "detail": "4 groups match",
+        "layer": "L1",
+        "soft": false
+      },
+      "check_numbers_unique": {
+        "pass": true,
+        "detail": "14 checks",
+        "layer": "L1",
+        "soft": false
+      },
+      "dates_within_period": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "daily_balances_chain": {
+        "pass": true,
+        "detail": "20 daily balances chain",
+        "layer": "L2",
+        "soft": false
+      },
+      "daily_balance_dates_cover_records": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L2",
+        "soft": false
+      },
+      "last_daily_balance_eq_closing": {
+        "pass": true,
+        "detail": "last daily (2024-01-16): expected 4,004.06, got 4,004.06 (diff 0.00)",
+        "layer": "L2",
+        "soft": false
+      },
+      "row_balance_chain": {
+        "pass": true,
+        "detail": "no row balances (n/a)",
+        "layer": "L2",
+        "soft": false
+      },
+      "chronological_order": {
+        "pass": false,
+        "detail": "out of order at rec [27, 29, 31, 34, 35, 36, 38, 40]",
+        "layer": "L1",
+        "soft": true
+      }
+    },
+    "failed": [],
+    "warnings": [
+      "chronological_order"
+    ],
+    "mismatch_flags": [
+      {
+        "code": "service_charge_txn_count_differs",
+        "detail": "SERVICE CHARGE SUMMARY 'Transactions This Period' 82 vs 84 posted records (bank's fee-count basis may exclude some items; informational)"
+      }
+    ],
+    "info_flags": [
+      {
+        "code": "check_sequence_gaps",
+        "detail": "check numbers missing from sequence 1042-1064: [1043, 1044, 1047, 1048, 1052, 1053, 1055, 1056, 1062] (statement marks breaks with *)"
+      }
+    ]
+  },
+  "trial_balance_2023.xlsx": {
+    "doc_type": "trial_balance",
+    "status": "extracted",
+    "verdict": "PROVED",
+    "checks": {
+      "schema_valid": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "sum_debit_eq_printed": {
+        "pass": true,
+        "detail": "total debit: expected 865,158.01, got 865,158.01 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "sum_credit_eq_printed": {
+        "pass": true,
+        "detail": "total credit: expected 865,158.01, got 865,158.01 (diff 0.00)",
+        "layer": "L1",
+        "soft": false
+      },
+      "debits_eq_credits": {
+        "pass": true,
+        "detail": "\u03a3dr 865,158.01 \u03a3cr 865,158.01 printed 865,158.01 / 865,158.01",
+        "layer": "L1",
+        "soft": false
+      },
+      "single_sided_rows": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      },
+      "codes_unique": {
+        "pass": true,
+        "detail": "ok",
+        "layer": "L1",
+        "soft": false
+      }
+    },
+    "failed": [],
+    "warnings": [],
+    "mismatch_flags": [],
+    "info_flags": [
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell C16 holds text '236,737.51'; parsed as 236737.51"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell C18 holds text '9,934.53'; parsed as 9934.53"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell C25 holds text '57,491.85'; parsed as 57491.85"
+      },
+      {
+        "code": "number_stored_as_text",
+        "detail": "cell C26 holds text '48,117.93'; parsed as 48117.93"
+      }
+    ]
+  }
+}

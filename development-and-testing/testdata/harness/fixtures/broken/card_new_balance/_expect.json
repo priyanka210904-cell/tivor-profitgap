@@ -1,0 +1,8 @@
+{
+  "doc": "fx_card.pdf",
+  "checks": [
+    "previous_plus_sum_eq_new"
+  ],
+  "crosscheck": [],
+  "exact": true
+}

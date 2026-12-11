@@ -1,0 +1,8 @@
+{
+  "doc": "fx_trial_balance.xlsx",
+  "checks": [],
+  "crosscheck": [
+    "tb_vs_gl_ending"
+  ],
+  "exact": true
+}

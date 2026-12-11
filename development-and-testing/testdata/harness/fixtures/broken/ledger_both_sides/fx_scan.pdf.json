@@ -1,0 +1,16 @@
+{
+  "doc": "fx_scan.pdf",
+  "status": "cannot_extract",
+  "doc_type": "bank_statement",
+  "records": [],
+  "controls": {},
+  "flags": [
+    {
+      "code": "no_text_layer",
+      "detail": "image-only PDF"
+    }
+  ],
+  "expected_flags": [
+    "image-only PDF / no text layer; must not guess"
+  ]
+}

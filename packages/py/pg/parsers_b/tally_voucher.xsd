@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Our own structural contract for the Tally voucher fields we read (Tally publishes no XSD).
+     Unknown elements are allowed (processContents="lax") so new Tally versions do not break it,
+     but every field we USE must have the exact lexical form we expect. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="TallyDate"><xs:restriction base="xs:string"><xs:pattern value="(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="TallyAmount"><xs:restriction base="xs:string">
+    <xs:pattern value="-?\d+(\.\d{1,4})?"/>
+    <xs:pattern value="-?\d+(\.\d+)? [A-Z]{3} @ .+ = -?.?\s?\d+(\.\d+)?"/>
+  </xs:restriction></xs:simpleType>
+  <xs:simpleType name="YesNo"><xs:restriction base="xs:string"><xs:enumeration value="Yes"/><xs:enumeration value="No"/></xs:restriction></xs:simpleType>
+  <xs:element name="ENVELOPE"><xs:complexType><xs:sequence><xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="VOUCHER"><xs:complexType><xs:sequence>
+      <xs:element name="DATE" type="TallyDate"/>
+      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence><xs:anyAttribute processContents="skip"/></xs:complexType></xs:element>
+  <xs:element name="ALLLEDGERENTRIES.LIST"><xs:complexType><xs:sequence>
+      <xs:element name="LEDGERNAME" type="xs:string"/>
+      <xs:element name="ISDEEMEDPOSITIVE" type="YesNo"/>
+      <xs:element name="AMOUNT" type="TallyAmount"/>
+      <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence></xs:complexType></xs:element>
+  <xs:element name="BILLALLOCATIONS.LIST"><xs:complexType><xs:sequence><xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="AMOUNT" type="TallyAmount"/>
+</xs:schema>

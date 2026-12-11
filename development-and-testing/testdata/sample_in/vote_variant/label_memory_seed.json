@@ -1,0 +1,25 @@
+{
+ "client": [
+  {
+   "category": "customer_receipts",
+   "name": "Kaveri Foods Pvt Ltd"
+  },
+  {
+   "category": "customer_receipts",
+   "name": "Global Spice Imports LLC"
+  },
+  {
+   "category": "raw_material",
+   "name": "Shakti Chemicals Pvt Ltd"
+  },
+  {
+   "category": "packing",
+   "name": "Prime Packaging"
+  },
+  {
+   "category": "salaries",
+   "name": "Staff Salary"
+  }
+ ],
+ "cross_client": []
+}

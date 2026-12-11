@@ -1,0 +1,836 @@
+# registry/forecast_rules.yaml  (DRAFT, owner feature C3 of build/CHANGE-SPEC-2026-10-02b.md, Addendum C)
+# Team edition: "What's coming" (build/15-FORECAST-TEAM.md). Copied to registry/forecast_rules.yaml in Phase 1 with
+# status: draft (the CLAUDE.md §9.2 item 129 pattern). Domain content: drafted by Claude Code, approved by the owner
+# (04 §12.4 pattern; CLAUDE.md §9.2 item 101). Production refuses real client jobs while `status` is draft.
+#
+# WHAT THIS FILE IS
+#  - The only forecasting methods, gates, impact rules ("negative impacts") and preventive actions ("actions now")
+#    the team edition may use. Code runs everything here; the AI only chooses among what code found and words it.
+#  - Both forecast engines read this one parsed file: engine A packages/py/forecast/ (Python Decimal) and engine B
+#    packages/py/compute_sql/forecast/ (DuckDB SQL), written in separate sessions (15 §5.13).
+#  - ProfitGap Live reuses the `methods`, `selection`, `backtest`, `intervals`, `gates` and `impact_rules` blocks
+#    (proposal for chapter 12; Live's own agent owns its additions).
+#
+# CONVENTIONS (the registry lint, chapter 15 tests FC-40 to FC-43, checks every one):
+#  - Every decimal is a quoted string. Integers appear only as counts (periods, origins, items, weeks, months).
+#    No floats anywhere.
+#  - Client-facing text (`plain`, copy.*, assumptions, counter_evidence, would_change_if, next-step text) has no
+#    digit and no number word outside placeholders (04 §14.3), no banned word (05-UI §3.2: never "model",
+#    "accuracy", "agent", "template", "pipeline"), no selling word (radar_rules.yaml copy_rules), no alarm word.
+#    English only (Addendum C1).
+#  - Placeholders (15 §7.9, the one list):  {{fc:<forecast_id>.<field>}}  {{fi:<impact_id>.<field>}}  {{fa:<action_key>.<field>}}
+#    {{rp:<rule_or_action_id>.<param>}}  {{m:<metric_id>@<period>}}  {{p:<party_key>}}. Code renders every one with pg.core.format.
+#    Registry-only ids ($self, $impact, $event, $action, $block, $party, $pack, $latest ...) are substituted by code before
+#    rendering; they are allowed in this file only and refused in AI text (check C-F6).
+#  - Thresholds used in formulas are bound as fixed `l.` values (tag A, Tivor default) so every formula stays inside the
+#    grammar of projections.yaml v1 (literals 0, 1, 2, 12, 100, 365 only; check FC-43).
+#  - Effect formulas use the grammar of registry/projections.yaml (version 1): names b. (inputs bound by code),
+#    l. (levers), o. (earlier outputs); literals only from its literals_allowed list. No other names.
+#  - Thresholds marked "Default [est]" are our own defaults; the owner can change every one.
+#  - Lever ranges: every range has a `source` of kind own_history (computed by code from this client's records,
+#    tag D, shown with the period), playbook_target (the analyst's action target, tag A) or benchmark (a cited
+#    public source from docs/81, tag A). A range with no source is refused.
+#  - Owner answer 4b (2026-11-27): code takes every lever value from the presets below; it does not yet work a range
+#    out from the client's records or read the playbook's target. Until it does, those levers say what they are:
+#    kind tivor_default (Tivor's default range, tag A), with the intended kind and wording kept as planned_kind and
+#    planned_text. A lever of kind own_history or playbook_target is not served (pg.prescribe.forecast_impacts
+#    lever_source_problem), so the old labels cannot come back by accident.
+
+schema_version: 1
+status: approved        # owner, 2026-11-27, answers 4a, 4b (build/notes/registry-review-playbook-2026-11-27.md)
+approved_by: owner
+approved_at: "2026-11-27"
+owner_changes:   # owner-decided differences from the seed build/registry-drafts/forecast_rules.yaml (item 129)
+  - date: "2026-11-27"
+    decision: "4b"
+    what: "the own_history and playbook_target lever ranges say what code uses: Tivor's default range (tivor_default, tag A), with the intended kind kept as planned_kind"
+    paths:
+      - actions.fa_claim_pending_money.levers.share.source
+      - actions.fa_claim_pending_money.levers.by_week.source
+      - actions.fa_split_purchase_order.levers.share.source
+      - actions.fa_split_purchase_order.levers.delay_weeks.source
+      - actions.fa_customer_payment_plan.levers.days_sooner.source
+      - actions.fa_customer_payment_plan.levers.by_week.source
+      - actions.fa_customer_payment_plan.levers.from_month.source
+      - actions.fa_chase_largest_debtors.levers.share.source
+      - actions.fa_chase_largest_debtors.levers.by_week.source
+      - actions.fa_agree_supplier_dates.levers.share.source
+      - actions.fa_agree_supplier_dates.levers.delay_weeks.source
+      - actions.fa_move_one_off_payment.levers.share.source
+      - actions.fa_move_one_off_payment.levers.delay_weeks.source
+      - actions.fa_stop_extra_discount.levers.share.source
+      - actions.fa_stop_extra_discount.levers.from_month.source
+      - actions.fa_pass_price_rise.levers.share.source
+      - actions.fa_pass_price_rise.levers.from_month.source
+      - actions.fa_cut_cost_line.levers.share.source
+      - actions.fa_cut_cost_line.levers.from_month.source
+      - actions.fa_credit_hold.levers.days.source
+      - actions.fa_credit_hold.levers.from_month.source
+  - date: '2026-12-02'
+    decision: B1a
+    what: "every changeable lever's approved label (B2a: as drafted), and unit_label \"weeks from now\" on the by-week levers (build/notes/registry-review-lever-labels-2026-12-01.md)"
+    paths:
+      - actions.fa_claim_pending_money.levers.share.label
+      - actions.fa_claim_pending_money.levers.by_week.label
+      - actions.fa_claim_pending_money.levers.by_week.unit_label
+      - actions.fa_split_purchase_order.levers.share.label
+      - actions.fa_split_purchase_order.levers.delay_weeks.label
+      - actions.fa_customer_payment_plan.levers.days_sooner.label
+      - actions.fa_customer_payment_plan.levers.by_week.label
+      - actions.fa_customer_payment_plan.levers.by_week.unit_label
+      - actions.fa_chase_largest_debtors.levers.share.label
+      - actions.fa_chase_largest_debtors.levers.by_week.label
+      - actions.fa_chase_largest_debtors.levers.by_week.unit_label
+      - actions.fa_agree_supplier_dates.levers.share.label
+      - actions.fa_agree_supplier_dates.levers.delay_weeks.label
+      - actions.fa_move_one_off_payment.levers.share.label
+      - actions.fa_move_one_off_payment.levers.delay_weeks.label
+      - actions.fa_stop_extra_discount.levers.share.label
+      - actions.fa_pass_price_rise.levers.share.label
+      - actions.fa_cut_cost_line.levers.share.label
+      - actions.fa_credit_hold.levers.days.label
+drafted_by: "Claude Code, with build/15-FORECAST-TEAM.md"
+drafted_on: "2026-10-02"
+
+# ───────────────────────────────────────────────────────────────────────────── defaults
+defaults:
+  range_level: "0.8"                 # TARGET only (setting forecast_range_level): sets which order statistics form the range.
+                                     # Client copy never claims it; it shows only the measured count (15 §5.7).
+  quantile_rule: split_conformal     # with n past errors sorted: low = the floor((n+1)*0.1)-th, high = the ceil((n+1)*0.9)-th
+                                     # (1-based; Lei et al. 2018). When n < 9 the target cannot be reached: low = smallest,
+                                     # high = largest, and the period is labelled "rough". Deterministic, no interpolation.
+  centre_rule: median_past_error     # the middle = forecast + the ceil(n/2)-th smallest past error (never outside the range)
+  horizon:
+    month: {default: 6, max: 6}      # never more than half the usable history (gate G-F8)
+    week: {default: 13, max: 13}
+    quarter: {default: 2, max: 2}
+  max_series_on_dashboard: 6         # chart tabs in block 5b
+  max_impacts_shown: 3               # setting forecast_max_impacts; the setting wins
+  max_actions_per_impact: 3
+  max_cant_forecast_notes: 2
+  statuses_allowed: [verified, derived]      # inputs tagged A never enter the main forecast
+  file_trust_min: single
+  freshness_months: 3                # the last basis period ends no more than 3 months before the job's clock start
+  engines_must_match: byte_equal     # canonical JSON of both engines (04 §10.4 rule 2)
+  stored_scale: {money: 6, ratio: 10, days: 10, count: 0}
+  rounding: ROUND_HALF_EVEN          # stored values; display rounding ROUND_HALF_UP in pg.core.format only
+
+# ───────────────────────────────────────────────────────────────────────────── methods (closed list)
+# Each method has one plain sentence a business owner can follow (shown on the dashboard and in the playbook)
+# and a technical description (shown only inside "How we tested this", which is a data-technical region).
+methods:
+  - id: naive
+    simplicity: 1
+    grains: [month, week, quarter]
+    min_train: {month: 12, week: 26, quarter: 6}
+    plain: "Next period looks like the period just ended."
+    plain_balance: "The balance stays where it is, apart from payments already scheduled."
+    technical: "y(T+h) = y(T). Benchmark for series without a yearly pattern. For balance series (cash_available, closing_cash) every method, this one included, also takes off the scheduled payments and known events of 15 §5.11, so the benchmark is y(T) minus what is already scheduled."
+    params: {}
+  - id: seasonal_naive
+    simplicity: 2
+    grains: [month, week]
+    min_train: {month: 13, week: 53}
+    plain: "Next month looks like the same month last year."
+    technical: "y(T+h) = y(T+h-m*k), k = ceil(h/m), m = 12 (month) or 52 (week). Benchmark for series with a yearly pattern."
+    params: {}
+  - id: seasonal_naive_growth
+    simplicity: 3
+    grains: [month]
+    min_train: {month: 24}
+    plain: "The same month last year, scaled by how much the business grew over the past year."
+    technical: "y(T+h) = y(T+h-12) x g, g = sum(last 12) / sum(previous 12), stored at scale 10."
+    params: {}
+  - id: ets_level
+    simplicity: 4
+    grains: [month, week, quarter]
+    min_train: {month: 12, week: 26, quarter: 8}
+    plain: "A running average that gives recent months more weight."
+    technical: "Simple exponential smoothing. l(t) = a*y(t) + (1-a)*l(t-1), l(1) = y(1). Forecast = l(T)."
+    params: {alpha: ["0.1", "0.2", "0.3", "0.5", "0.7", "0.9"]}
+  - id: ets_trend_damped
+    simplicity: 5
+    grains: [month, week, quarter]
+    min_train: {month: 12, week: 26, quarter: 8}
+    plain: "A running average that gives recent months more weight and follows the recent trend, flattening it over time."
+    technical: "Holt's linear method with a damped trend. l(t) = a*y(t) + (1-a)*(l(t-1) + phi*b(t-1)); b(t) = beta*(l(t)-l(t-1)) + (1-beta)*phi*b(t-1); l(1) = y(1), b(1) = y(2)-y(1). Forecast = l(T) + (phi + ... + phi^h)*b(T)."
+    params: {alpha: ["0.1", "0.2", "0.3", "0.5", "0.7", "0.9"], beta: ["0.05", "0.1", "0.2"], phi: ["0.8", "0.9", "0.98"]}
+  - id: ets_seasonal
+    simplicity: 6
+    grains: [month]
+    min_train: {month: 24}
+    plain: "A running average that gives recent months more weight, follows the trend and repeats the usual pattern of the year."
+    technical: "Additive Holt-Winters with a damped trend. Start: l = mean of the first 12; b = (mean of months 13-24 - mean of months 1-12)/12; s(i) = y(i) - l. Recursion as ets_trend_damped on y - s(t-12), plus s(t) = gamma*(y(t)-l(t)) + (1-gamma)*s(t-12). Forecast = l(T) + (phi + ... + phi^h)*b(T) + s(T+h-12k)."
+    params: {alpha: ["0.1", "0.2", "0.3", "0.5", "0.7", "0.9"], beta: ["0.05", "0.1", "0.2"], gamma: ["0.05", "0.1", "0.2"], phi: ["0.8", "0.9", "0.98"]}
+  - id: linear_trend
+    simplicity: 4
+    grains: [month, quarter]
+    min_train: {month: 12, quarter: 6}
+    plain: "A straight line through the past year of figures, carried forward."
+    technical: "Ordinary least squares on the last k points (k = 12 months or 6 quarters), x = 0..k-1; the existing trend_projection of 11-PROACTIVE §4.3 with exact decimals."
+    params: {k: {month: 12, quarter: 6}}
+  - id: driver_ratio
+    simplicity: 5
+    grains: [month]
+    min_train: {month: 12}
+    plain: "Follows {{fc:$self.driver_label}} with the delay and rate seen in your records."
+    technical: "y(t) = a + b*x(t-lag), ordinary least squares over the training window, lag chosen from the series' `lags` by in-sample squared error (ties: the shorter lag). The driver's own future values come from the driver's own procedure; in the back-test, at each origin the driver's method is chosen with only the tests before that origin (the same nested rule as selection.nested)."
+    params: {lags: [0, 1, 2]}
+  - id: cash_roll_forward
+    simplicity: 7
+    grains: [week, month]
+    min_train: {week: 52, month: 12}
+    plain: "Starts from today's money available, adds the money we expect in, and takes off payments already scheduled and the usual pattern of the rest."
+    technical: "B(w) = B(w-1) + receipts(w) - supplier_payments(w) - loan_payments(w) - statutory(w) - fixed_recurring(w) - known_events(w) + other(w). Each bank line belongs to exactly one category (by its label); each category is removed from the history by the same labels it is added back with in the forecast, so nothing is counted twice. receipts: open invoices at due date + the customer's median delay over the last six months (D), plus forecast new invoices spread by the collection curve of the last twelve months; supplier_payments: open bills at due date (V) plus forecast new purchases (forecast sales x the purchase share of the last twelve months, D) spread by the payment curve; loan_payments: repayment_schedule facts only (V); statutory: verified calendar entries (V); fixed_recurring: salaries, rent and other recurring payments (metric fixed_monthly; never loan payments) on their usual day (D); known_events: dated one-off items with a document (V); other: every remaining line, forecast by the average of the same week of the quarter over the last four quarters, times the quarter-on-quarter growth (scale 10). Code checks that the categories add up exactly to each week's net flow (no plug)."
+    params: {quarters_averaged: 4}
+    categories: [receipts, supplier_payments, loan_payments, statutory, fixed_recurring, known_events, other]
+  - id: combo_mean
+    simplicity: 8
+    grains: [month, quarter]
+    min_train: {month: "the largest min_train of its components", quarter: "the largest min_train of its components"}
+    plain: "The average of several of the methods above."
+    technical: "Equal-weight mean of the three component forecasts named by the series (`combo`), each with its own fitted parameters at each origin; mean stored at scale 10. Combinations are a well-known cheap gain (FPP3 section 13.4); it competes like any other candidate and wins only on measured misses."
+    params: {}
+
+parameter_fitting:
+  rule: "For methods with params, every grid point is run on the training window; the point with the smallest in-sample sum of squared one-step errors wins; ties go to the earlier grid value in the order listed (alpha, then beta, then gamma, then phi). No optimiser, so both engines pick the same point."
+
+# ───────────────────────────────────────────────────────────────────────────── selection (per series)
+selection:
+  benchmark: {with_yearly_pattern: seasonal_naive, without: naive}
+  score: mase                      # mean absolute scaled error, scaled by the benchmark's in-sample mean absolute one-step change
+  evaluate_horizons: {month: [1, 2, 3], week: [1, 4, 13], quarter: [1, 2]}
+  parsimony_band: "0.1"            # Default [est]: within 10% of the smallest average MASE counts as tied
+  interval_screen: "0.1"           # Default [est]: a range score more than 10% worse than the best is dropped
+  rule:   # applied in this order; deterministic
+    - "1. Candidates: every method of the series that is eligible (backtest.test_origins); all run on the same test origins."
+    - "2. Drop a candidate whose measured range-holding at horizon 1 is below the gate G-F4 floor (only when it has at least warm_up checks)."
+    - "3. Drop a candidate whose mean interval score at horizon 1 is more than interval_screen worse than the benchmark's."
+    - "4. Band: the candidates whose average MASE over evaluate_horizons is at most (1 + parsimony_band) x the smallest."
+    - "5. Inside the band, drop a candidate whose mean interval score is more than interval_screen worse than the best interval score in the band."
+    - "6. The simplest left wins (lowest simplicity); ties: the lower interval score, then the id."
+    - "7. If the winner is the benchmark (or naive), say so in plain words (copy.only_benchmark)."
+    - "8. If nothing passes the gates: status cant_forecast with the first failing gate's reason."
+  nested:
+    rule: "The choice itself is tested. At each test origin with at least min_select_tests earlier one-step tests, steps 1-6 run using only tests whose targets were known before that origin (scale from the data before it); the method chosen then makes that origin's forecast and its range (built from its own errors known then). The track record shown under the chart scores this whole procedure, never the best candidate's score on the same tests (which flatters it)."
+    min_select_tests: {month: 6, week: 6, quarter: 4}
+    shown_as: "copy.track_record (nested counts and typical miss)"
+    sources: "Tashman (2000), IJF 16; Cawley and Talbot (2010), JMLR 11"
+  honesty: "The method is chosen by measured error on this client's own past only. No method is preferred because it is newer, cleverer or gives a nicer result."
+
+# ───────────────────────────────────────────────────────────────────────────── back-testing
+backtest:
+  scheme: rolling_origin           # train on everything before the origin, forecast h = 1..H, compare with what happened
+  test_origins:
+    rule: "The most recent origins, at most `max`, all at or after o_start = the largest min_train among eligible candidates. A candidate is eligible when its min_train leaves at least `min` origins. At horizon h the tests are the origins whose h-step target is in the history (count = origins - h + 1)."
+    max: {month: 24, week: 52, quarter: 8}     # Default [est]
+    min: {month: 12, week: 26, quarter: 6}     # Default [est]
+  replay_origins:
+    rule: "For the chosen method and an impact's window W: every origin o >= the method's min_train whose W periods are all in the history (o + W - 1 <= last period), the most recent `max`. Each gives one error path. Replay origins may reach before the test origins; every path is still out of sample (training ends before its origin)."
+    max: {month: 24, week: 52, quarter: 8}     # Default [est]
+    independent_windows: "ceil(replays / W): the number of non-overlapping stretches; used for the few-tests note and the word caps (likelihood.windows)"
+  min_tests_h1: {month: 6, week: 13, quarter: 4}
+  error_form:
+    relative: "actual / forecast - 1 (scale 10); used for money series that grow with the business"
+    additive: "actual - forecast; used for balances, ratios, percentages and days"
+  sequential_range_check: "To measure range-holding without peeking, the range at each origin is built only from errors of the method chosen then, whose targets were already known at that origin (most recent max); checks with fewer than warm_up such errors are not counted."
+  warm_up: {month: 6, week: 6, quarter: 4}
+  no_peeking: "No input dated after an origin may reach the forecast made at that origin: facts, schedules, thresholds (floor, break-even) and open-invoice lists are taken as they stood on that date (as_of filters on every query)."
+  error_replays: "Replays apply each error path of replay_origins to today's forecast; they set the range of totals and lowest points, and the likelihood of every impact."
+  measures:
+    mase: {plain: "How big the misses were compared with simply repeating the past", technical: "MAE / in-sample MAE of the benchmark's one-step change"}
+    miss_share: {plain: "Typical miss as a share of the figure", technical: "MAE / mean absolute actual over the same tests (sMAPE is not used: FPP3 section 5.8)"}
+    mae: {plain: "Typical miss", technical: "mean absolute error, in the series' unit"}
+    coverage: {plain: "How often the range held the real figure", technical: "count inside / count tested, sequential (no peeking); reported per horizon and at the horizon where each impact fires"}
+    interval_score: {plain: "How tight the ranges were, with a penalty each time they missed", technical: "Winkler score (FPP3 section 5.9): (high - low) + (2/0.2) x distance outside when the actual falls outside; mean over the sequential checks; a gate and a tiebreak in selection"}
+    bias: {plain: "Whether it tends to be high or low", technical: "median error sign and size"}
+
+# ───────────────────────────────────────────────────────────────────────────── ranges
+intervals:
+  method: split_conformal_past_errors
+  rule: "At each horizon h, with the chosen method's n past h-step errors (its replay-free test pool: origins >= its min_train, targets known, most recent backtest.test_origins.max) sorted ascending: low = forecast + e(floor((n+1)*0.1)), high = forecast + e(ceil((n+1)*0.9)), middle = forecast + e(ceil(n/2)). Relative errors multiply: forecast x (1 + e). When n < 9, low = smallest and high = largest, and the period is rough. Totals and lowest points come from the error replays with the same order statistics, never by adding ends."
+  never_claimed: "No client text states the target level. The only statement of how often ranges hold is the measured count (copy.track_record)."
+  clips: {shares: ["0", "1"], days_min: "0", counts_min: "0"}     # a clip is recorded in the forecast object
+  rough_after: "a horizon is drawn lighter and labelled 'rough' when n < 9 past errors, or fewer than 4 nested checks, or nested range-holding below 5 in 10 (with at least 4 checks)"
+
+# ───────────────────────────────────────────────────────────────────────────── gates (each failure has a plain reason)
+gates:
+  G-F1: {name: enough_history, rule: "at least one candidate is eligible: its min_train leaves at least backtest.test_origins.min origins", copy: cant.short_history}
+  G-F2: {name: enough_tests, rule: "at least min_tests_h1 nested horizon-1 checks", copy: cant.few_tests}
+  G-F3: {name: clean_inputs, rule: "every input V or D; no missing period (never filled in); freshness_months met", copy: [cant.assumption_input, cant.missing_months, cant.stale]}
+  G-F4: {name: range_held, rule: "nested range-holding at horizon 1 (selection.nested) at least 6 in 10, with at least warm_up checks", params: {floor: "0.6"}, copy: cant.range_missed}
+  G-F5: {name: misses_small_enough, rule: "typical miss share at horizon 1 at most 0.25 for money series; MAE at most the series' max_mae for ratios and days", params: {miss_share_max: "0.25"}, copy: cant.misses_too_big}
+  G-F6: {name: no_unhandled_change, rule: "structural-break check (below); when found, refit on the months since the change if G-F1 and G-F2 still pass, else stop", copy: [note.changed_since, cant.changed_recently]}
+  G-F7: {name: not_intermittent, rule: "at most 30% of periods are zero (no method for patchy series in v1)", params: {zero_share_max: "0.3"}, copy: cant.patchy}
+  G-F8: {name: horizon_cap, rule: "horizon at most the series' max and at most half the usable history", copy: null}
+  G-F9: {name: engines_agree, rule: "both engines byte-equal; a mismatch is a bug: stop and escalate (04 §2.4, no retries)", copy: null}
+
+break_check:
+  on: "the chosen method's horizon-1 back-test errors, in origin order"
+  rule: "the last 4 errors are all on the same side, and their median absolute size is more than 2 times the median absolute size of the earlier errors (at least 6 earlier errors)"
+  params: {recent: 4, factor: "2", earlier_min: 6}
+  dated_at: "the origin of the first of those recent errors"
+  also: "a client fact of kind business_change (a new branch, a lost customer, a new product line) dated inside the history counts as a change at that date"
+
+# ───────────────────────────────────────────────────────────────────────────── known future events
+known_events:
+  in_main_forecast:   # only items with a document behind them (V) or code-derived from registers (D)
+    - {kind: loan_repayment, from: "repayment_schedule fact with a locator in a lender schedule or sanction letter", tag: V}
+    - {kind: open_bill, from: "purchase register: open bills with due dates", tag: V}
+    - {kind: open_invoice, from: "sales register + the matching rule (04 §10.2b): open invoices placed by the customer's median delay", tag: D}
+    - {kind: statutory_due, from: "followup_rules.yaml statutory calendar entries with verified: true only", tag: V}
+    - {kind: dated_contract_payment, from: "client fact known_event with a document locator (agreement, order, quote)", tag: V}
+  scenario_only:      # never inside the main forecast; drawn as a separate dashed line and listed on the sign-off list
+    - {kind: stated_event, from: "client fact known_event stated by the client, no document", tag: A, copy: note.stated_event_line}
+    - {kind: planned_change, from: "client fact planned_change (price rise, new branch, new hire)", tag: A, copy: note.stated_event_line}
+  rules:
+    - "A known event must be one-off (the person ticks 'not part of the normal monthly pattern'); recurring items are already in the history."
+    - "Events dated after the horizon are listed, not used."
+    - "Adding or changing an event re-runs the code part of sub-step 10c and marks forecast_write stale (tool #133)."
+
+# ───────────────────────────────────────────────────────────────────────────── what is forecast
+# Metric ids: existing 04 §10.2 ids, the radar_rules.yaml proposals, and the new ids marked new (15 §4.3).
+series:
+  - {id: fc_cash_available_w, metric: cash_available, label: "Money available (bank balance plus unused cash-credit or overdraft limit)", grain: week, horizon: 13, candidates: [cash_roll_forward, naive], error_form: additive, benchmark: naive, needs: [bank_statement], new_metric: true}
+  - {id: fc_cash_m, metric: closing_cash, label: "Bank balance at month end", grain: month, horizon: 6, candidates: [cash_roll_forward, naive], error_form: additive, benchmark: naive, needs: [bank_statement]}
+  - {id: fc_revenue_m, metric: revenue_invoiced, label: "Sales invoiced", grain: month, horizon: 6, candidates: [seasonal_naive, seasonal_naive_growth, ets_level, ets_trend_damped, ets_seasonal, naive, combo_mean], combo: [seasonal_naive_growth, ets_seasonal, ets_trend_damped], error_form: relative, benchmark: seasonal_naive, needs: [sales_register]}
+  - {id: fc_collections_m, metric: customer_collections, label: "Money received from customers", grain: month, horizon: 6, candidates: [driver_ratio, seasonal_naive_growth, ets_seasonal, seasonal_naive, naive], error_form: relative, benchmark: seasonal_naive, driver: fc_revenue_m, driver_label: "your sales", lags: [0, 1, 2], needs: [bank_statement, sales_register]}
+  - {id: fc_margin_pct_m, metric: "$pack.margin_metric", label: "Gross margin", grain: month, horizon: 6, candidates: [linear_trend, ets_level, ets_trend_damped, naive, combo_mean], combo: [linear_trend, ets_level, ets_trend_damped], error_form: additive, benchmark: naive, max_mae: "1.5", note: "contribution_pct by default; the pack names its own margin metric (wholesale: gross_margin_pct)"}
+  - {id: fc_operating_spend_m, metric: operating_spend, label: "Operating spend", grain: month, horizon: 6, candidates: [seasonal_naive_growth, ets_seasonal, ets_trend_damped, seasonal_naive, naive, combo_mean], combo: [seasonal_naive_growth, ets_seasonal, ets_trend_damped], error_form: relative, benchmark: seasonal_naive}
+  - {id: fc_days_receivable_m, metric: days_receivable, label: "Days customers take to pay", grain: month, horizon: 6, candidates: [linear_trend, ets_trend_damped, ets_level, naive, combo_mean], combo: [linear_trend, ets_level, ets_trend_damped], error_form: additive, benchmark: naive, max_mae: "10"}
+  - {id: "fc_party_days_to_pay_m[*]", metric: "party_days_to_pay[$party]", label: "Days {{p:$party}} takes to pay", grain: month, horizon: 3, candidates: [linear_trend, ets_trend_damped, ets_level, naive, combo_mean], combo: [linear_trend, ets_level, ets_trend_damped], error_form: additive, benchmark: naive, max_mae: "10", subjects: "the top five customers by revenue_invoiced in the latest fiscal year", new_metric: true}
+  - {id: fc_payables_due_m, metric: payables_due, label: "Payments due to suppliers", grain: month, horizon: 6, candidates: [cash_roll_forward, seasonal_naive_growth, ets_seasonal, seasonal_naive], error_form: relative, benchmark: seasonal_naive, needs: [purchase_register], new_metric: true}
+  - {id: fc_top_customer_share_q, metric: top_customer_share, label: "Largest customer's share of sales", grain: quarter, horizon: 2, candidates: [linear_trend, ets_level, naive], error_form: additive, benchmark: naive, max_mae: "0.1"}
+  - {id: "fc_covenant_q[*]", metric: "the covenant fact's metric", label: "{{fc:$self.covenant_label}}", grain: quarter, horizon: 2, candidates: [linear_trend, ets_level, naive], error_form: additive, benchmark: naive, needs_fact: covenant}
+  - {id: "fc_pack_kpi_m[*]", metric: "a KPI the industry pack marks forecastable (registry/industries/<id>.yaml forecastable_kpis)", label: "the KPI's display_name", grain: month, horizon: 6, candidates: "listed per KPI in the pack", error_form: "per KPI", benchmark: "per KPI"}
+
+known_not_forecast:
+  # Shown as fixed facts on the timeline, never as a forecast: they come from documents.
+  - {id: scheduled_debt_service_next, label: "Loan payments scheduled", from: repayment_schedule}
+  - {id: statutory_dues_next, label: "Tax and statutory payments due", from: "verified statutory calendar"}
+
+floors:
+  safety_floor:
+    default_rule: two_weeks_fixed
+    rules:
+      two_weeks_fixed: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.floor_days", levers: {floor_days: {value: "14", fixed: true, tag: A, source: "Tivor default [est]: {{rp:floors.floor_days}} days of fixed payments; owner can change (setting forecast_floor_days)"}}, inputs: {fixed_monthly: "salaries + rent + other recurring payments found in the bank lines, monthly average of the last six months (D); never loan payments", loan_monthly: "scheduled loan payments over the next three months from repayment_schedule facts, per month (V)"}}
+      client_fact: {from: "client fact safety_floor (the client's own minimum balance, stated: A, or from a loan agreement: V)"}
+    copy: "Your safety floor: {{fi:$impact.floor}} ({{fi:$impact.floor_basis}})."
+  materiality_base:   # fixed levers used by impact_rules[].materiality formulas (tag A, Tivor defaults [est]; owner can change)
+    levers:
+      week_days: {value: "7", fixed: true, tag: A, source: "one week of fixed payments [est]"}
+      few_days: {value: "3", fixed: true, tag: A, source: "three days of fixed payments [est]"}
+      share_of_payment_pct: {value: "10", fixed: true, tag: A, source: "a tenth of the smallest scheduled payment [est]"}
+  breakeven_margin:
+    formula: "b.fixed_cost_share+b.interest_share"
+    inputs: {fixed_cost_share: "cost to serve or fixed operating costs as % of sales, latest fiscal year (D)", interest_share: "interest_cost / revenue_invoiced, latest fiscal year (D)"}
+
+# ───────────────────────────────────────────────────────────────────────────── likelihood and severity words
+likelihood:
+  from: error_replays
+  shown_as: "{{fi:$impact.likelihood_word}}: in {{fi:$impact.hits}} of {{fi:$impact.replays}} tests on your past records"
+  words:   # share = hits / replays; boundaries are inclusive at the lower end. Default [est]
+    likely: {min_share: "0.6", label: "Likely"}
+    possible: {min_share: "0.25", label: "Possible"}
+    unlikely: {min_share: "0.08", label: "Unlikely, but worth knowing"}
+    hidden: {below_share: "0.08", rule: "not raised as an impact; listed for the team only"}
+  windows:   # independent windows = backtest.replay_origins.independent_windows (overlapping replays are not separate trials)
+    none_below: 2          # fewer: no likelihood word (copy.cant_say_how_likely); severity at most Keep an eye on it
+    cap_below: 4           # fewer: the word is shown with copy.few_tests_note and severity is at most Keep an eye on it
+    note_below: 8          # fewer: the word is shown with copy.few_tests_note
+  backtest:
+    rule: "The likelihood itself is tested. At each test origin whose window is in the history and that has at least 6 earlier complete paths of the method chosen then: compute the share as code would have then (threshold as it stood then), and record whether the event really happened on the actual path. Report, per likelihood word, how many tests were called that word and in how many the event happened, and the Brier score (mean squared gap between share and outcome; Gneiting and Raftery 2007)."
+    shown_when: "at least 5 tests in which the event happened (copy.reliability_line); otherwise copy.reliability_none"
+    where: "'How we tested this' (Brier score: technical) and the card's How likely fact (plain line)"
+
+severity:
+  # One rule set, decided in this order: (1) likelihood word, (2) size, (3) date. Default [est].
+  # size = the middle shortfall (or depth, or money tied up) among the replays that fired, in the rule's unit;
+  # materiality = the rule's materiality (value or formula).
+  steps:
+    - "1. Likelihood word: hidden -> not raised. Unlikely -> Good to know (stop). Fewer than likelihood.windows.none_below independent windows -> no word, at most Keep an eye on it."
+    - "2. Size: below materiality -> not raised (listed for the team). At least twice materiality -> Act soon. Otherwise -> Keep an eye on it."
+    - "3. Date: Act soon needs the earliest firing period within act_soon_within of the records' end; otherwise Keep an eye on it. Fewer than likelihood.windows.cap_below independent windows also caps at Keep an eye on it."
+  act_soon_within: {week: 13, month: 3, quarter: 1}
+  high: {label: "Act soon", icon: "!"}
+  medium: {label: "Keep an eye on it", icon: "◆"}
+  low: {label: "Good to know", icon: "i"}
+  order_on_screen: ["severity", "likelihood share", "first date", "rule id"]
+
+# ───────────────────────────────────────────────────────────────────────────── negative impacts (event rules)
+# when    = the most common first period among the replays where the rule fired (ties: the earlier); earliest and latest
+#           = the first and last of those first periods. The middle path's own first period is stored too (it may not fire).
+# likely  = hits / replays (replays of the window); words above
+# size    = the impact's own measure: the replay range (order statistics of intervals.rule) and, among the replays that fired,
+#           the middle and high
+# held_at_when = nested range-holding at the horizon of `when` (backtest.measures.coverage), shown on the card
+impact_rules:
+
+  - id: fi_cash_below_floor
+    version: 1
+    title: "Money may fall below your safety floor"
+    family: cash
+    series: fc_cash_available_w
+    window: {weeks: 13}
+    test: "min over the window of the path < floor (floors.safety_floor)"
+    size: {measure: "floor - lowest point", unit: money}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.week_days"}
+    must_show_at: high
+    problem_types: [slow_collections, stock_too_high, export_cash_delay]
+    proof_refs: ["m:cash_available@$latest", "fc:fc_cash_available_w.track_h1", "m:scheduled_debt_service_next@$next_q"]
+    copy:
+      headline: "Money available may fall below your safety floor around the week of {{fi:fi_cash_below_floor.when}} (forecast)."
+      when: "First around the week of {{fi:fi_cash_below_floor.when}}; in the tests, between {{fi:fi_cash_below_floor.earliest}} and {{fi:fi_cash_below_floor.latest}}."
+      size: "Lowest point between {{fi:fi_cash_below_floor.lowest_low}} and {{fi:fi_cash_below_floor.lowest_high}} (middle {{fi:fi_cash_below_floor.lowest_mid}}). Where it fell below, it went up to {{fi:fi_cash_below_floor.short_high}} under the floor."
+    assumptions:
+      - "Uses the payments already scheduled in your documents and the usual pattern of money in and out from {{fc:fc_cash_available_w.basis_from}} to {{fc:fc_cash_available_w.basis_to}}."
+      - "Counts unused cash-credit or overdraft limit as money available; not loans that are not yet approved."
+      - "A forecast, not a promise."
+    counter_evidence:
+      - "A large receipt already agreed but not yet in the records (an advance, a claim already approved) would lift the low point."
+      - "Seasonal businesses can dip and recover within the same quarter."
+    would_change_if:
+      - "Bank statements for the next weeks show money coming in faster than the usual pattern."
+      - "A dated payment in the forecast is moved or cancelled."
+    actions: [fa_claim_pending_money, fa_split_purchase_order, fa_customer_payment_plan, fa_chase_largest_debtors, fa_agree_supplier_dates, fa_move_one_off_payment]
+    followups: [fu_forecast_near, fu_recheck_before_window]
+
+  - id: fi_cash_below_zero
+    version: 1
+    title: "The bank balance may run out"
+    family: cash
+    series: fc_cash_m
+    window: {months: 6}
+    applies_when: "no overdraft or cash-credit facility fact"
+    test: "min over the window of the path < 0"
+    size: {measure: "0 - lowest point", unit: money}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.week_days"}
+    must_show_at: high
+    problem_types: [slow_collections, stock_too_high]
+    proof_refs: ["m:closing_cash@$latest", "fc:fc_cash_m.track_h1"]
+    copy:
+      headline: "The bank balance may run out around {{fi:fi_cash_below_zero.when}} (forecast)."
+    assumptions: ["Uses the payments already scheduled in your documents and the usual pattern of money in and out from {{fc:fc_cash_m.basis_from}} to {{fc:fc_cash_m.basis_to}}.", "A forecast, not a promise."]
+    counter_evidence: ["An overdraft or loan not shown in the files would change this."]
+    would_change_if: ["The client confirms a facility with a document."]
+    actions: [fa_chase_largest_debtors, fa_customer_payment_plan, fa_agree_supplier_dates, fa_move_one_off_payment]
+    followups: [fu_forecast_near, fu_recheck_before_window]
+
+  - id: fi_loan_payment_gap
+    version: 1
+    title: "Loan payments may be larger than the money available"
+    family: debt
+    series: fc_cash_available_w
+    window: {weeks: 13}
+    test: "for any scheduled loan payment date d in the window: path(d) < scheduled amount due at d"
+    size: {measure: "scheduled amount - path at the date", unit: money}
+    materiality: {formula: "b.scheduled_payment_smallest*l.share_of_payment_pct/100"}
+    must_show_at: high
+    problem_types: []
+    proof_refs: ["m:scheduled_debt_service_next@$next_q", "fc:fc_cash_available_w.track_h1"]
+    copy:
+      headline: "The loan payment due around {{fi:fi_loan_payment_gap.when}} may be larger than the money available then (forecast)."
+    assumptions: ["Uses the repayment schedule in your documents.", "A forecast, not a promise."]
+    counter_evidence: ["Lenders often agree a short delay when asked early."]
+    would_change_if: ["A revised schedule from the lender."]
+    actions: [fa_claim_pending_money, fa_chase_largest_debtors, fa_split_purchase_order, fa_move_one_off_payment]
+    followups: [fu_forecast_near]
+
+  - id: fi_margin_below_breakeven
+    version: 1
+    title: "Margin may fall below break-even"
+    family: margin
+    series: fc_margin_pct_m
+    window: {months: 6}
+    test: "any month of the path < breakeven_margin"
+    params: {step_points: {value: "0.1", format: points}}
+    size: {measure: "breakeven - lowest month", unit: points, also: "profit lost below break-even = sum over months below of (breakeven - margin) x forecast sales"}
+    materiality: {value: "0.15", unit: points}            # a plain threshold, not a formula
+    must_show_at: high
+    problem_types: [costs_not_passed_on, cost_to_serve_loss, quotes_below_cost]
+    proof_refs: ["m:$pack.margin_metric@$fy", "m:$pack.margin_metric@$prev_fy", "fc:fc_margin_pct_m.track_h1"]
+    copy:
+      headline: "Gross margin may fall below the {{fi:fi_margin_below_breakeven.floor}} you need to break even, first around {{fi:fi_margin_below_breakeven.when}} (forecast)."
+      size: "By {{fi:fi_margin_below_breakeven.window_end}} it could sit up to {{fi:fi_margin_below_breakeven.depth_high}} below break-even. Every {{fi:fi_margin_below_breakeven.step_points}} of margin is worth about {{fi:fi_margin_below_breakeven.value_per_step}} of profit over these months."
+    assumptions:
+      - "Assumes the straight-line fall from {{fc:fc_margin_pct_m.basis_from}} to {{fc:fc_margin_pct_m.basis_to}} continues."
+      - "Break-even uses your cost to serve and interest as a share of sales in {{fi:fi_margin_below_breakeven.floor_period}}."
+      - "A forecast, not a promise."
+    counter_evidence: ["A price rise already agreed with the brand companies or customers is not in the records yet."]
+    would_change_if: ["Margins for the next months come in above the range."]
+    actions: [fa_stop_extra_discount, fa_pass_price_rise, fa_cut_cost_line]
+    followups: [fu_forecast_near, fu_recheck_before_window]
+
+  - id: fi_customer_late_pay
+    version: 1
+    title: "A large customer may start paying late"
+    family: customers
+    series: "fc_party_days_to_pay_m[*]"
+    window: {months: 3}
+    test: "any month of the path > agreed terms + late_margin_days"
+    params: {late_margin_days: {value: "10", format: days}}
+    needs_fact: credit_terms           # agreed terms with a document locator (V) or stated (A: then the rule runs but the strength is capped weak)
+    size: {measure: "(days - agreed terms) x daily sales to this customer (D)", unit: money, label: "money tied up beyond the agreed terms"}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.few_days"}
+    must_show_at: high
+    problem_types: [slow_collections]
+    proof_refs: ["m:party_days_to_pay[$party]@$latest", "m:receivables_open[$party]@$latest", "f:$credit_terms_fact"]
+    copy:
+      headline: "{{p:$party}} may take longer than {{fi:fi_customer_late_pay.limit}} to pay by {{fi:fi_customer_late_pay.when}} (forecast)."
+      size: "Money tied up beyond your agreed terms: between {{fi:fi_customer_late_pay.size_low}} and {{fi:fi_customer_late_pay.size_high}} (middle {{fi:fi_customer_late_pay.size_mid}})."
+    assumptions: ["Assumes their payment times keep moving as they did from {{fc:fc_party_days_to_pay_m[$party].basis_from}} to {{fc:fc_party_days_to_pay_m[$party].basis_to}}.", "A forecast, not a promise."]
+    counter_evidence: ["A one-off dispute over a few invoices can stretch the average without a lasting change."]
+    would_change_if: ["Their next payments arrive inside the agreed terms."]
+    actions: [fa_customer_payment_plan, fa_credit_hold]
+    followups: [fu_forecast_near]
+
+  - id: fi_concentration_rising
+    version: 1
+    title: "Your largest customer may become too large a share of sales"
+    family: customers
+    series: fc_top_customer_share_q
+    window: {quarters: 2}
+    test: "any quarter of the path >= share_limit"
+    params: {share_limit: {value: "0.4", format: pct}}
+    size: {measure: "share - share_limit", unit: points}
+    materiality: {value: "0.02"}
+    must_show_at: none
+    problem_types: []
+    proof_refs: ["m:top_customer_share@$latest_q", "m:top_customer_share@$first"]
+    copy: {headline: "Your largest customer's share of sales may reach {{fi:fi_concentration_rising.size_mid}} by {{fi:fi_concentration_rising.when}} (forecast)."}
+    assumptions: ["Assumes the trend from {{fc:fc_top_customer_share_q.basis_from}} to {{fc:fc_top_customer_share_q.basis_to}} continues.", "A forecast, not a promise."]
+    counter_evidence: ["A new customer already signed is not in the records yet."]
+    would_change_if: ["Sales to other customers grow faster than the trend."]
+    actions: [fa_credit_hold]
+    followups: [fu_recheck_before_window]
+
+  - id: fi_collections_slowdown
+    version: 1
+    title: "Customers as a whole may pay more slowly"
+    family: customers
+    series: fc_days_receivable_m
+    window: {months: 6}
+    test: "any month of the path > limit"
+    params: {days_margin: {value: "10", format: days}}
+    limit: "the pack's days benchmark when sourced and owner-confirmed; else b.days_receivable_latest + l.days_margin (formula)"
+    size: {measure: "(days - latest) x daily sales (D)", unit: money, label: "extra money tied up in what customers owe"}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.week_days"}
+    must_show_at: none
+    problem_types: [slow_collections]
+    proof_refs: ["m:days_receivable@$fy", "m:days_receivable@$prev_fy"]
+    copy: {headline: "Customers may take {{fi:fi_collections_slowdown.size_days}} longer to pay by {{fi:fi_collections_slowdown.when}} (forecast)."}
+    assumptions: ["Assumes the trend from {{fc:fc_days_receivable_m.basis_from}} to {{fc:fc_days_receivable_m.basis_to}} continues.", "A forecast, not a promise."]
+    counter_evidence: ["Year-end collection drives can make the latest month look better than usual."]
+    would_change_if: ["The next months' collections keep pace with sales."]
+    actions: [fa_chase_largest_debtors, fa_credit_hold]
+    followups: [fu_forecast_near]
+
+  - id: fi_payables_bunching
+    version: 1
+    title: "Supplier payments may bunch in the same week"
+    family: cash
+    series: fc_cash_available_w
+    window: {weeks: 13}
+    test: "for any week: payables due that week > path at the start of that week"
+    size: {measure: "payables due - path", unit: money}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.week_days"}
+    must_show_at: none
+    problem_types: [stock_too_high]
+    proof_refs: ["m:payables_due@$next_q"]
+    copy: {headline: "Payments due to suppliers in the week of {{fi:fi_payables_bunching.when}} may be larger than the money available that week (forecast)."}
+    assumptions: ["Uses the due dates in your purchase records.", "A forecast, not a promise."]
+    counter_evidence: ["Suppliers may already have agreed later dates that are not in the records."]
+    would_change_if: ["Revised due dates from the suppliers."]
+    actions: [fa_agree_supplier_dates, fa_split_purchase_order]
+    followups: [fu_forecast_near]
+
+  - id: fi_statutory_due_shortfall
+    version: 1
+    title: "A tax payment may fall in a short week"
+    family: cash
+    series: fc_cash_available_w
+    window: {weeks: 13}
+    applies_when: "a verified statutory calendar entry falls in the window"
+    test: "path at the due date < amount due (from the latest comparable payment, D)"
+    size: {measure: "amount due - path", unit: money}
+    materiality: {formula: "(b.fixed_monthly+b.loan_monthly)*12/365*l.few_days"}
+    must_show_at: high
+    problem_types: []
+    proof_refs: ["m:statutory_dues_next@$next_q"]
+    copy: {headline: "The tax payment due around {{fi:fi_statutory_due_shortfall.when}} may be larger than the money available that week (forecast)."}
+    assumptions: ["Uses the official due date and your last comparable payment.", "A forecast, not a promise."]
+    counter_evidence: ["The amount due may differ from the last comparable payment."]
+    would_change_if: ["The accountant confirms the amount."]
+    actions: [fa_chase_largest_debtors, fa_move_one_off_payment]
+    followups: [fu_forecast_near]
+
+  - id: fi_revenue_drop
+    version: 1
+    title: "Sales may fall below last year"
+    family: sales
+    series: fc_revenue_m
+    window: {months: 6}
+    test: "sum of the path over the window < (1 - drop_limit) x the same months last year"
+    params: {drop_limit: {value: "0.05", format: pct}}
+    size: {measure: "same months last year - path total", unit: money}
+    materiality: {formula: "b.fixed_monthly+b.loan_monthly"}
+    must_show_at: none
+    problem_types: []
+    proof_refs: ["m:revenue_invoiced@$fy", "fc:fc_revenue_m.track_h1"]
+    copy: {headline: "Sales for {{fi:fi_revenue_drop.window_label}} may come in below the same months last year (forecast)."}
+    assumptions: ["Assumes the yearly pattern and growth from {{fc:fc_revenue_m.basis_from}} to {{fc:fc_revenue_m.basis_to}} continue.", "A forecast, not a promise."]
+    counter_evidence: ["Orders already signed are not in the records until invoiced."]
+    would_change_if: ["The next months' invoices come in above the range."]
+    actions: []
+    followups: [fu_recheck_before_window]
+
+  - id: "fi_covenant_breach[*]"
+    version: 1
+    title: "A loan condition may be broken"
+    family: debt
+    series: "fc_covenant_q[*]"
+    window: {quarters: 2}
+    test: "the path crosses the covenant fact's limit in the bad direction"
+    size: {measure: "distance past the limit", unit: "the covenant metric's unit"}
+    materiality: {value: "0"}
+    must_show_at: high
+    problem_types: []
+    proof_refs: ["f:$covenant_fact", "m:$covenant_metric@$latest_q"]
+    copy: {headline: "Your loan condition on {{fc:$self.covenant_label}} may be broken around {{fi:$self.when}} (forecast)."}
+    assumptions: ["Uses the limit in your loan documents.", "A forecast, not a promise."]
+    counter_evidence: ["Lenders measure on their own dates and definitions; check the agreement."]
+    would_change_if: ["The lender's own calculation differs."]
+    actions: [fa_cut_cost_line, fa_chase_largest_debtors]
+    followups: [fu_forecast_near]
+
+  - id: "fi_pack_kpi_breach[*]"
+    version: 1
+    title: "A key number for your industry may cross its limit"
+    family: pack
+    series: "fc_pack_kpi_m[*]"
+    window: {months: 6}
+    test: "the path crosses the pack's sourced and owner-confirmed limit for that KPI"
+    size: {measure: "distance past the limit", unit: "the KPI's unit"}
+    materiality: {value: "per KPI in the pack"}
+    must_show_at: none
+    problem_types: "the pack KPI's problem types (solution_patterns.yaml)"
+    proof_refs: ["m:$kpi@$fy"]
+    copy: {headline: "{{fc:$self.kpi_label}} may pass {{fi:$self.limit}} around {{fi:$self.when}} (forecast)."}
+    assumptions: ["Assumes the pattern from {{fc:$self.basis_from}} to {{fc:$self.basis_to}} continues.", "A forecast, not a promise."]
+    counter_evidence: ["Industry limits are averages; your own break-even matters more."]
+    would_change_if: ["The next months come in inside the range."]
+    actions: "listed per KPI in the pack"
+    followups: [fu_recheck_before_window]
+
+# ───────────────────────────────────────────────────────────────────────────── effect kinds (how an action changes a path)
+effect_kinds:
+  one_off_inflow: {applies: "adds the amount to every period from the `at` period onward (a balance series)", needs: [amount, at]}
+  receipts_sooner: {applies: "as one_off_inflow: money that arrives earlier is extra money available from the start period", needs: [amount, at]}
+  shift_outflow: {applies: "adds the amount from the `at` period and takes it off again from `at + delay` (a payment moved later)", needs: [amount, at, delay]}
+  reduce_outflow_recurring: {applies: "adds the amount to the balance once per period from the `at` period, cumulatively", needs: [amount, at]}
+  margin_points: {applies: "adds points to a margin path from the `at` period", needs: [points, at]}
+  days_reduction: {applies: "takes days off a days-to-pay path from the `at` period", needs: [days, at]}
+  by_series: "An action may change different series: the effect kind applies per series kind. fa_customer_payment_plan is receipts_sooner on a balance series (output amount) and days_reduction on that customer's days-to-pay series (output days)."
+  rule: "Code applies the effect to the middle path and to every error replay, then recomputes the impact: hits, likelihood word, when and size, at the Cautious and the Expected preset (both shown; Ambitious only in panel C20 and the Job page). The AI never sees or types the result."
+
+# ───────────────────────────────────────────────────────────────────────────── actions now (preventive actions)
+# Every action is a recommendation with proof (03 §6.9). Its effect uses a formula here (grammar of projections.yaml).
+# `playbook_link`: the analyst action types (step 10) that this action matches; when the job's plan has such an
+# action, the card says "This is also <Fix n, action m> in your playbook" (code). Strength is at most moderate
+# (forecast figures count as A, radar_rules.yaml defaults.strength).
+actions:
+
+  - id: fa_claim_pending_money
+    money_pool: "claims"
+    effect_kind: one_off_inflow
+    params: {window_weeks: {value: "6", format: count}}
+    inputs: {pending: "money owed to the client by a counterparty that is not a customer invoice: brand scheme claims, insurance claims, tax refunds due (V from a statement or ledger)"}
+    formula: {amount: "b.pending*l.share/100", at: "l.by_week"}
+    levers:
+      share: {label: "Share of the claims you get paid", unit: "%", range: {min: "25", max: "50", step: "5"}, presets: {cautious: "25", expected: "40", ambitious: "50"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "share of such claims paid within {{rp:fa_claim_pending_money.window_weeks}} weeks of being chased, {{fc:$self.history_period}}", fallback: {kind: benchmark, ref: "docs/81 (to be filled; the action is not offered without a source)"}}}
+      by_week: {label: "Week the money comes in", unit_label: "weeks from now", unit: week, range: {min: "4", max: "8", step: "1"}, presets: {cautious: "8", expected: "6", ambitious: "4"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+    text: "Chase the claims the largest counterparties owe you and agree a payment date for each."
+    owner_role: "the owner or the accounts team"
+    playbook_link: [collect_claims, collections]
+    problem_types: [export_cash_delay, slow_collections]
+
+  - id: fa_split_purchase_order
+    money_pool: "purchases_due_in_window"
+    effect_kind: shift_outflow
+    inputs: {extra_purchase: "the purchase above a normal fortnight in the same weeks of the last four quarters (D)", push_week: "the forecast week in which that extra purchase usually falls, from the same quarters (D)"}
+    formula: {amount: "b.extra_purchase*l.share/100", at: "b.push_week", delay: "l.delay_weeks"}
+    levers:
+      share: {label: "Share of the order that arrives later", unit: "%", range: {min: "30", max: "50", step: "10"}, presets: {cautious: "30", expected: "40", ambitious: "50"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "the share of the extra purchase that arrived after the quarter end in {{fc:$self.history_period}}"}}
+      delay_weeks: {label: "How many weeks later it arrives", unit: week, range: {min: "3", max: "5", step: "1"}, presets: {cautious: "3", expected: "4", ambitious: "5"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the supplier's usual next delivery slot"}}
+    text: "Ask your suppliers to split the quarter-end stock order so that part of it arrives after the low weeks."
+    owner_role: "the owner or the purchasing manager"
+    playbook_link: [buying, stock]
+    problem_types: [stock_too_high]
+
+  - id: fa_customer_payment_plan
+    money_pool: "receipts:$party"
+    effect_kind: receipts_sooner
+    inputs: {daily_sales_party: "sales to this customer in the latest fiscal year / days in that year (D)"}
+    effect_kind_by_series: {balance: receipts_sooner, party_days_to_pay: days_reduction}
+    formula: {amount: "b.daily_sales_party*l.days_sooner", at: "l.by_week", days: "l.days_sooner", at_month: "l.from_month"}
+    levers:
+      days_sooner: {label: "How many days sooner they pay", unit: days, range: {min: "5", max: "15", step: "5"}, presets: {cautious: "5", expected: "10", ambitious: "15"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "how much faster this customer paid in {{fc:$self.best_period}} than now"}}
+      by_week: {label: "Week the plan is agreed", unit_label: "weeks from now", unit: week, range: {min: "2", max: "6", step: "1"}, presets: {cautious: "6", expected: "4", ambitious: "2"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+      from_month: {unit: month, fixed: "2", source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+    text: "Agree a payment-date plan with {{p:$party}} for the overdue invoices and the next orders."
+    owner_role: "the owner"
+    playbook_link: [collections, credit_terms]
+    problem_types: [slow_collections]
+
+  - id: fa_chase_largest_debtors
+    money_pool: "receipts:largest_debtors"
+    effect_kind: receipts_sooner
+    params: {window_weeks: {value: "4", format: count}}
+    inputs: {overdue_top: "overdue amounts of the largest debtors at the latest month end (D)"}
+    formula: {amount: "b.overdue_top*l.share/100", at: "l.by_week"}
+    levers:
+      share: {label: "Share of what they owe that comes in", unit: "%", range: {min: "20", max: "40", step: "5"}, presets: {cautious: "20", expected: "30", ambitious: "40"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "share of overdue amounts collected within {{rp:fa_chase_largest_debtors.window_weeks}} weeks after past reminders, {{fc:$self.history_period}}"}}
+      by_week: {label: "Week the money comes in", unit_label: "weeks from now", unit: week, range: {min: "2", max: "6", step: "1"}, presets: {cautious: "6", expected: "4", ambitious: "2"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+    text: "Chase the customers who owe you the most this week, oldest invoices first."
+    owner_role: "the accounts team"
+    playbook_link: [collections]
+    problem_types: [slow_collections]
+
+  - id: fa_agree_supplier_dates
+    money_pool: "purchases_due_in_window"
+    effect_kind: shift_outflow
+    inputs: {bills_in_window: "open bills due in the low weeks (V)", low_weeks_start: "the impact's earliest firing week (code, from the replays)"}
+    formula: {amount: "b.bills_in_window*l.share/100", at: "b.low_weeks_start", delay: "l.delay_weeks"}
+    levers:
+      share: {label: "Share of the bills moved", unit: "%", range: {min: "20", max: "40", step: "10"}, presets: {cautious: "20", expected: "30", ambitious: "40"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "share of bills paid after their due date without penalty in {{fc:$self.history_period}}"}}
+      delay_weeks: {label: "How many weeks later they are paid", unit: week, range: {min: "2", max: "4", step: "1"}, presets: {cautious: "2", expected: "3", ambitious: "4"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "what the supplier agrees"}}
+    text: "Agree new dates with your largest suppliers for the bills that fall in the low weeks, before they are due."
+    owner_role: "the owner"
+    playbook_link: [suppliers, buying]
+    problem_types: []
+
+  - id: fa_move_one_off_payment
+    money_pool: "event:$event"
+    effect_kind: shift_outflow
+    inputs: {event_amount: "a dated known event in the window (V)", event_week: "the forecast week of that event (V, from its date)"}
+    formula: {amount: "b.event_amount*l.share/100", at: "b.event_week", delay: "l.delay_weeks"}
+    levers:
+      share: {label: "Share of the payment moved", unit: "%", range: {min: "50", max: "100", step: "25"}, presets: {cautious: "50", expected: "50", ambitious: "100"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "what the other party agrees"}}
+      delay_weeks: {label: "How many weeks later it is paid", unit: week, range: {min: "2", max: "6", step: "1"}, presets: {cautious: "2", expected: "4", ambitious: "6"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "what the other party agrees"}}
+    text: "Ask to move or split the dated payment of {{fi:$impact.event_label}} so it does not fall in the low weeks."
+    owner_role: "the owner"
+    playbook_link: []
+    problem_types: []
+
+  - id: fa_stop_extra_discount
+    money_pool: "margin:discounts"
+    effect_kind: margin_points
+    inputs: {discount_points: "the extra discount given to the customer group with the thinnest margin, as points of total sales (D)"}
+    formula: {points: "b.discount_points*l.share/100", at: "l.from_month"}
+    levers:
+      share: {label: "Share of the extra discount stopped", unit: "%", range: {min: "40", max: "80", step: "20"}, presets: {cautious: "40", expected: "60", ambitious: "80"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the target in the playbook action"}}
+      from_month: {unit: month, fixed: "2", source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "a month to agree new terms"}}
+    text: "Stop the extra discount to the customer group whose margin is thinnest, starting with the next orders."
+    owner_role: "the owner or the sales manager"
+    playbook_link: [pricing, discounts]
+    problem_types: [costs_not_passed_on, cost_to_serve_loss]
+
+  - id: fa_pass_price_rise
+    money_pool: "margin:prices"
+    effect_kind: margin_points
+    inputs: {cost_rise_points: "the rise in cost of goods as points of sales over the last twelve months that prices did not follow (D)"}
+    formula: {points: "b.cost_rise_points*l.share/100", at: "l.from_month"}
+    levers:
+      share: {label: "Share of the price rise passed on", unit: "%", range: {min: "25", max: "75", step: "25"}, presets: {cautious: "25", expected: "50", ambitious: "75"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "the share of past cost rises passed on within a month, {{fc:$self.history_period}}"}}
+      from_month: {unit: month, fixed: "2", source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "a month to update price lists"}}
+    text: "Pass the suppliers' price rises on to your customers within a week of each rise."
+    owner_role: "the owner or the sales manager"
+    playbook_link: [pricing]
+    problem_types: [costs_not_passed_on]
+
+  - id: fa_cut_cost_line
+    money_pool: "cost:$cost_line"
+    effect_kind: reduce_outflow_recurring
+    inputs: {cost_line_monthly: "the spending category the analyst named in a cost action, monthly average (D)"}
+    formula: {amount: "b.cost_line_monthly*l.share/100", at: "l.from_month"}
+    levers:
+      share: {label: "Share of that cost saved", unit: "%", range: {min: "5", max: "15", step: "5"}, presets: {cautious: "5", expected: "10", ambitious: "15"}, source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the target in the playbook action"}}
+      from_month: {unit: month, fixed: "2", source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+    text: "Start the cost action on {{fi:$action.cost_line_label}} this month instead of next quarter."
+    owner_role: "the role named in the playbook action"
+    playbook_link: [cost_reduction]
+    problem_types: [input_cost_overrun]
+
+  - id: fa_credit_hold
+    money_pool: "receipts:$party"
+    effect_kind: days_reduction
+    inputs: {days_over_limit: "days this customer's open invoices sit beyond the agreed limit (D)"}
+    formula: {days: "l.days", at: "l.from_month"}
+    levers:
+      days: {label: "How many days sooner this customer pays", unit: days, range: {min: "3", max: "8", step: "1"}, presets: {cautious: "3", expected: "5", ambitious: "8"}, source: {kind: tivor_default, planned_kind: own_history, text: "Tivor's default range, not yet worked out from this client's records", planned_text: "the change in this customer's payment time after past order holds, {{fc:$self.history_period}}"}}
+      from_month: {unit: month, fixed: "2", source: {kind: tivor_default, planned_kind: playbook_target, text: "Tivor's default range, not yet taken from the playbook action", planned_text: "the date in the action"}}
+    text: "Hold new orders above {{p:$party}}'s credit limit until the overdue invoices are paid."
+    owner_role: "the owner or the accounts team"
+    playbook_link: [credit_terms, collections]
+    problem_types: [slow_collections]
+
+action_rules:
+  order: "By the code-measured effect on the impact at the Expected preset: fewer hits first, then the larger gain in the impact's size; ties by strength, then id. The AI cannot reorder."
+  combined: "Code also works out 'if all the actions shown are done' at the Expected and the Cautious presets and shows both once per impact. Actions in the same money_pool pull in or hold back the same money, so they are never added: within a pool only the action with the largest amount counts, and the line says so (copy.all_done_pool_note)."
+  show_cautious: "Every effect line shows the Expected result and the Cautious result side by side (copy.effect_line); an effect is never presented as certain."
+  never: ["an action that needs buying software or a service", "an action whose effect has no registered formula", "an action with a lever range that has no source"]
+  solution_link: "When a confirmed, client-visible solution (chapter 10) lists one of the impact rule's problem_types, code adds the quiet line copy.solution_link under the actions. No AI text, no figure, no name."
+
+# ───────────────────────────────────────────────────────────────────────────── re-check jobs: how the last forecast did
+lastcheck:
+  applies_when: "the job has recheck_of_job_id and that job delivered a What's coming block"
+  compares:
+    - "every delivered forecast whose periods are now in this job's verified records: actual vs range (inside / above / below)"
+    - "every delivered impact: did it happen (the same test on the actual path), was it avoided, and were its actions marked done in follow-ups"
+  shown_as: "a strip at the top of block 5b and a part of playbook section 2a (copy.lastcheck_line)"
+  never: "hidden when a forecast missed; a miss is shown with the same weight as a hit"
+  feeds: "the owner's track record across clients (tool #135): ranges held by series and method; per likelihood word, impacts called that word and how many happened, counted only where none of the impact's actions were marked done"
+
+# ───────────────────────────────────────────────────────────────────────────── follow-up hooks (followup_rules.yaml kinds)
+followup_hooks:
+  fu_forecast_near: {kind: forecast_near, due: "earliest date of the impact minus lead_days", params: {lead_days: "21"}, text: "Check with the client whether the actions now for {{fi:$impact.title}} are under way."}
+  fu_recheck_before_window: {kind: recheck_data, due: "earliest date of the impact minus recheck_lead_days", params: {recheck_lead_days: "35"}, text: "Ask for the latest bank statements and registers so a re-check can run before {{fi:$impact.earliest}}."}
+
+# ───────────────────────────────────────────────────────────────────────────── fixed texts (registry/copy.yaml keys; English only)
+copy:
+  block_title: "What's coming"
+  block_sub: "Worked out by code from your records, {{fc:$block.basis_from}} to {{fc:$block.basis_to}}. Each forecast was tested on your own past. A forecast, not a promise."
+  chip: "Forecast"
+  note: "Forecast, not a promise. Worked out from your verified records and the assumptions listed. Each range is built from how far off the same way of forecasting was on your past; under each chart we say how often such ranges held when we tested them."
+  track_record: "Tested on your own past: {{fc:$self.horizon_label}} ahead, the range held the real figure {{fc:$self.held}} times out of {{fc:$self.tested}}. Typical miss: {{fc:$self.typical_miss}}."
+  track_record_how: "In each test, code chose the way of forecasting using only what was known on that date, as it does today."
+  track_record_far: "Further ahead ({{fc:$self.horizon_far_label}}), the range held {{fc:$self.held_far}} times out of {{fc:$self.tested_far}}."
+  track_record_rough: "Where there were too few past tests, we mark the period as rough."
+  method_line: "How it is worked out: {{fc:$self.method_plain}}"
+  only_benchmark: "No method beat simply repeating the past on your records by enough to be worth it, so that is what we show."
+  few_tests_note: "These tests overlap and cover only {{fi:$impact.windows}} separate stretches of your past, so treat how likely it is as rough."
+  cant_say_how_likely: "We can't say how likely this is: too few separate stretches of your past to test."
+  held_at_when: "At that distance ahead ({{fi:$impact.when_distance}}), our ranges held {{fi:$impact.held_at_when}} times out of {{fi:$impact.tested_at_when}} in the tests."
+  reliability_line: "When we tried this on your past, of the tests where we would have said {{fi:$impact.likelihood_word}}, it happened in {{fi:$impact.rel_happened}} of {{fi:$impact.rel_called}}."
+  reliability_none: "In your past records this never happened, so we cannot yet check how well this likelihood works for it."
+  effect_line: "If done by {{fa:$action.by}}: {{fa:$action.from_word}} → {{fa:$action.to_word}} ({{fa:$action.from_hits}} → {{fa:$action.to_hits}} of {{fa:$action.replays}} tests); if it goes less well: {{fa:$action.to_hits|sc=cautious}} of {{fa:$action.replays}}."
+  all_done: "If all the actions above are done: {{fa:all@$impact.from_word}} → {{fa:all@$impact.to_word}} ({{fa:all@$impact.from_hits}} → {{fa:all@$impact.to_hits}} of {{fa:all@$impact.replays}} tests); if they go less well: {{fa:all@$impact.to_hits|sc=cautious}}."
+  all_done_pool_note: "Some of these actions bring in the same money, so their effects are not added together."
+  also_helps: "Also helps here: {{fa:$action.title}} (above): {{fa:$action.from_word}} → {{fa:$action.to_word}} ({{fa:$action.from_hits}} → {{fa:$action.to_hits}} of {{fa:$action.replays}} tests)."
+  solution_link: "A way to keep this from coming back is described under Making the fixes stick."
+  cant:
+    title: "Can't forecast this reliably from these records"
+    short_history: "We need at least {{fc:$self.needed}} of records; we have {{fc:$self.have}}."
+    few_tests: "There are too few past months to test a forecast on."
+    assumption_input: "Some figures it needs are assumptions, not verified numbers."
+    missing_months: "Some months are missing from the records; we never fill them in."
+    stale: "The latest records are too old."
+    range_missed: "When we tested it on your past, the range missed too often."
+    misses_too_big: "When we tested it on your past, the misses were too big to be useful."
+    changed_recently: "Your figures changed around {{fc:$self.change_at}}, and there are not enough months since then."
+    patchy: "This comes in too irregularly to forecast: in many months there was none."
+    fix_line: "What would let us forecast it: {{fc:$self.fix_needed}}."
+  note_changed_since: "Your figures changed around {{fc:$self.change_at}}, so we use only the months since then."
+  note_stated_event_line: "Dashed line: if {{fi:$impact.event_label}} happens as you told us. Not in the main forecast, because there is no document for it yet."
+  lastcheck_title: "How our last forecast did"
+  lastcheck_line: "{{fc:$block.lastcheck_inside}} of {{fc:$block.lastcheck_total}} forecasts from your last review landed inside their range."

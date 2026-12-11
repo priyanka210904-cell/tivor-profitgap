@@ -1,0 +1,8 @@
+# Number-format bounds (04-PIPELINE.md §14.5; CLAUDE.md §9.2 item 24). Read by packages/py/pg/core/format.py, the one
+# formatter. Values are decimal strings in major units (rupees, dollars), never floats.
+# Default, owner can change.
+version: "1"
+# money_short (INR): money_lakh when |value| < this, else money_cr. ₹10 crore = ₹1,000 L.
+short_crore_from: "100000000"
+# money_short (USD): money_k when |value| < this, else money_m. $1 million.
+short_million_from: "1000000"

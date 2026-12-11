@@ -1,0 +1,138 @@
+{
+ "recipe_a": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-bank-in-out-balance-csv-A",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: bank account CSV download, money out and money in in two columns (Withdrawal/Deposit or Debit/Credit), a running balance on every line (layout of common Indian net-banking downloads; synthetic samples only, not yet checked against a real export)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)(^|,)(txn |tran |transaction |posting )?date,.*(withdrawal|debit).*,.*(deposit|credit).*,.*balance"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^(txn |tran |transaction |posting )?date$"
+    }
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^(narration|description|particulars|transaction remarks|remarks|details)$"
+    }
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^(withdrawal|debit)"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^(deposit|credit)"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^(closing )?balance"
+    }
+   },
+   "reference": {
+    "col": {
+     "header_regex": "(?i)^(chq|cheque|ref)"
+    },
+    "output": false
+   },
+   "serial": {
+    "col": {
+     "header_regex": "(?i)^(s\\.? ?no\\.?|sl\\.? ?no\\.?|sr\\.? ?no\\.?)$"
+    },
+    "output": false
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": false,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ],
+  "text": {
+   "delimiter": ",",
+   "quote_char": "\""
+  }
+ },
+ "recipe_b": {
+  "schema": "pg.recipe.v1",
+  "recipe_id": "R-library-bank-in-out-balance-csv-B",
+  "version": 1,
+  "format": "csv",
+  "doc_type": "bank_statement",
+  "format_fingerprint": {
+   "producer": "Library: bank account CSV download, money out and money in in two columns, running balance (reader B)",
+   "doc_type": "bank_statement",
+   "header_regex": "(?i)date.*(withdrawal|debit).*(deposit|credit).*balance"
+  },
+  "columns": {
+   "date": {
+    "col": {
+     "header_regex": "(?i)^(?:(?:txn|tran|transaction|posting)\\s+)?date\\s*$"
+    }
+   },
+   "description": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:narration|description|particulars|(?:transaction\\s+)?remarks|details)\\s*$"
+    }
+   },
+   "amount_out": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:withdrawal|debit)"
+    }
+   },
+   "amount_in": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:deposit|credit)"
+    }
+   },
+   "balance": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:closing\\s+)?bal(?:ance)?\\b"
+    }
+   },
+   "reference": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:chq|cheque|ref)"
+    },
+    "output": false
+   },
+   "serial": {
+    "col": {
+     "header_regex": "(?i)^\\s*(?:s|sl|sr)\\.?\\s*no\\.?\\s*$"
+    },
+    "output": false
+   }
+  },
+  "sign": {
+   "convention": "in_out_columns",
+   "brackets_negative": true,
+   "trailing_minus": true,
+   "unicode_minus": true
+  },
+  "scale": {
+   "default": "units"
+  },
+  "row_classes": [
+   {
+    "class": "record",
+    "when": "default"
+   }
+  ]
+ }
+}

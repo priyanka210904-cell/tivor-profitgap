@@ -1,0 +1,110 @@
+{
+ "columns": {
+  "amount": {
+   "col": 8
+  },
+  "customer": {
+   "col": 3
+  },
+  "date": {
+   "col": 2,
+   "format": "MM/DD/YYYY"
+  },
+  "description": {
+   "col": 4
+  },
+  "invoice_no": {
+   "col": 1
+  },
+  "qty": {
+   "col": 5
+  },
+  "rate": {
+   "col": 7
+  },
+  "unit": {
+   "col": 6
+  },
+  "value": {
+   "col": 9
+  }
+ },
+ "controls": {
+  "printed_grand_total": {
+   "label_regex": "^GRAND TOTAL",
+   "region": "lines"
+  }
+ },
+ "date_blocks": {
+  "pattern": "none"
+ },
+ "doc_type": "sales_register",
+ "foots": [
+  {
+   "fields": [
+    "value"
+   ],
+   "label_regex": "^GRAND TOTAL",
+   "sums": "records_in_region",
+   "total_row_class": "total"
+  }
+ ],
+ "format": "csv",
+ "format_fingerprint": {
+  "column_count": 9,
+  "doc_type": "sales_register",
+  "header_regex": "^Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total$",
+  "producer": "Unknown CSV export (invoice line listing)"
+ },
+ "recipe_id": "R-sales-register-csv-invoice-lines",
+ "regions": [
+  {
+   "header_row_regex": "^Invoice No,Date,Customer,Description,Qty,Unit,Rate,Line Amount,Invoice Total$",
+   "id": "lines",
+   "repeat_header": false,
+   "where": {
+    "range": "used",
+    "sheet": "csv"
+   }
+  }
+ ],
+ "row_classes": [
+  {
+   "class": "header",
+   "when": {
+    "invoice_no_regex": "^Invoice No$"
+   }
+  },
+  {
+   "class": "total",
+   "when": {
+    "invoice_no_regex": "^GRAND TOTAL$"
+   }
+  },
+  {
+   "class": "record",
+   "when": "default"
+  }
+ ],
+ "scale": {
+  "default": "units"
+ },
+ "schema": "pg.recipe.v1",
+ "sign": {
+  "brackets_negative": true,
+  "convention": "signed_amount",
+  "trailing_minus": true
+ },
+ "skip": [],
+ "text": {
+  "delimiter": ",",
+  "quote_char": "\""
+ },
+ "version": 1,
+ "voucher_series": [
+  {
+   "expect_contiguous": true,
+   "type": "INV"
+  }
+ ]
+}
